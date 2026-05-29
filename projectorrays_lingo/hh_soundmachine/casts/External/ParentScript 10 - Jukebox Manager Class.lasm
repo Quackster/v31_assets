@@ -1,0 +1,1768 @@
+property pOwner, pConnectionId, pDiskList, pSelectedDisk, pSelectedEject, pSelectedLoad, pDiskListRenderList, pDiskListImage, pWriterID, pPlaylistWriterID, pItemWidth, pItemHeight, pItemMarginX, pItemMarginY, pDiskArrayWidth, pDiskArrayHeight, pPlaylistWidth, pPlaylistHeight, pPlaylistLimit, pItemName, pItemNameSelected, pItemNameEmpty, pItemNameEmptySelected, pEjectName, pEjectNameSelected, pTextEmpty, pTextLoadTrax
+
+on construct me
+  [  0] pushcons 0 .............................. <"connection.info.id">
+  [  2] pushsymb 123 ............................ <#Info>
+  [  4] pusharglist 2 ........................... <"connection.info.id", #Info>
+  [  6] extcall 596 ............................. <getVariable("connection.info.id", #Info)>
+  [  9] setprop 121 ............................. pConnectionId = getVariable("connection.info.id", #Info)
+  [ 11] pusharglist 0 ........................... <>
+  [ 13] extcall 109 ............................. <getUniqueID()>
+  [ 15] setprop 108 ............................. pWriterID = getUniqueID()
+  [ 17] pushcons 1 .............................. <"struct.font.plain">
+  [ 19] pusharglist 1 ........................... <"struct.font.plain">
+  [ 21] extcall 110 ............................. <getStructVariable("struct.font.plain")>
+  [ 23] setlocal 0 .............................. tBold = getStructVariable("struct.font.plain")
+  [ 25] pushsymb 111 ............................ <#font>
+  [ 27] getlocal 0 .............................. <tBold>
+  [ 29] pushsymb 111 ............................ <#font>
+  [ 31] pusharglist 2 ........................... <tBold, #font>
+  [ 33] objcall 112 ............................. <tBold.getaProp(#font)>
+  [ 35] pushsymb 113 ............................ <#fontStyle>
+  [ 37] getlocal 0 .............................. <tBold>
+  [ 39] pushsymb 113 ............................ <#fontStyle>
+  [ 41] pusharglist 2 ........................... <tBold, #fontStyle>
+  [ 43] objcall 112 ............................. <tBold.getaProp(#fontStyle)>
+  [ 45] pushsymb 114 ............................ <#color>
+  [ 47] pushcons 2 .............................. <"#000000">
+  [ 49] pusharglist 1 ........................... <"#000000">
+  [ 51] extcall 115 ............................. <rgb("#000000")>
+  [ 53] pusharglist 6 ........................... <[#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#000000")]>
+  [ 55] pushproplist ............................ <[#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#000000")]>
+  [ 56] setlocal 1 .............................. tMetrics = [#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#000000")]
+  [ 58] getprop 108 ............................. <pWriterID>
+  [ 60] getlocal 1 .............................. <tMetrics>
+  [ 62] pusharglistnoret 2 ...................... <pWriterID, tMetrics>
+  [ 64] extcall 116 ............................. createWriter(pWriterID, tMetrics)
+  [ 66] pusharglist 0 ........................... <>
+  [ 68] extcall 109 ............................. <getUniqueID()>
+  [ 70] setprop 740 ............................. pPlaylistWriterID = getUniqueID()
+  [ 73] pushsymb 111 ............................ <#font>
+  [ 75] getlocal 0 .............................. <tBold>
+  [ 77] pushsymb 111 ............................ <#font>
+  [ 79] pusharglist 2 ........................... <tBold, #font>
+  [ 81] objcall 112 ............................. <tBold.getaProp(#font)>
+  [ 83] pushsymb 113 ............................ <#fontStyle>
+  [ 85] getlocal 0 .............................. <tBold>
+  [ 87] pushsymb 113 ............................ <#fontStyle>
+  [ 89] pusharglist 2 ........................... <tBold, #fontStyle>
+  [ 91] objcall 112 ............................. <tBold.getaProp(#fontStyle)>
+  [ 93] pushsymb 114 ............................ <#color>
+  [ 95] pushcons 3 .............................. <"#F59F0A">
+  [ 97] pusharglist 1 ........................... <"#F59F0A">
+  [ 99] extcall 115 ............................. <rgb("#F59F0A")>
+  [101] pusharglist 6 ........................... <[#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#F59F0A")]>
+  [103] pushproplist ............................ <[#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#F59F0A")]>
+  [104] setlocal 1 .............................. tMetrics = [#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#F59F0A")]
+  [106] getprop 740 ............................. <pPlaylistWriterID>
+  [109] getlocal 1 .............................. <tMetrics>
+  [111] pusharglistnoret 2 ...................... <pPlaylistWriterID, tMetrics>
+  [113] extcall 116 ............................. createWriter(pPlaylistWriterID, tMetrics)
+  [115] pushsymb 342 ............................ <#name>
+  [118] pushcons 4 .............................. <"Kiss my nose, baby">
+  [120] pushsymb 407 ............................ <#author>
+  [123] pushcons 5 .............................. <"Painimies">
+  [125] pusharglist 4 ........................... <[#name: "Kiss my nose, baby", #author: "Painimies"]>
+  [127] pushproplist ............................ <[#name: "Kiss my nose, baby", #author: "Painimies"]>
+  [128] pushsymb 342 ............................ <#name>
+  [131] pushcons 4 .............................. <"Kiss my nose, baby">
+  [133] pusharglist 2 ........................... <[#name: "Kiss my nose, baby"]>
+  [135] pushproplist ............................ <[#name: "Kiss my nose, baby"]>
+  [136] pushsymb 342 ............................ <#name>
+  [139] pushcons 4 .............................. <"Kiss my nose, baby">
+  [141] pusharglist 2 ........................... <[#name: "Kiss my nose, baby"]>
+  [143] pushproplist ............................ <[#name: "Kiss my nose, baby"]>
+  [144] pusharglist 0 ........................... <>
+  [146] extcall 153 ............................. <VOID>
+  [148] pusharglist 0 ........................... <>
+  [150] extcall 153 ............................. <VOID>
+  [152] pushsymb 342 ............................ <#name>
+  [155] pushcons 4 .............................. <"Kiss my nose, baby">
+  [157] pusharglist 2 ........................... <[#name: "Kiss my nose, baby"]>
+  [159] pushproplist ............................ <[#name: "Kiss my nose, baby"]>
+  [160] pushsymb 342 ............................ <#name>
+  [163] pushcons 4 .............................. <"Kiss my nose, baby">
+  [165] pusharglist 2 ........................... <[#name: "Kiss my nose, baby"]>
+  [167] pushproplist ............................ <[#name: "Kiss my nose, baby"]>
+  [168] pusharglist 7 ........................... <[[#name: "Kiss my nose, baby", #author: "Painimies"], [#name: "Kiss my nose, baby"], [#name: "Kiss my nose, baby"], VOID, VOID, [#name: "Kiss my nose, baby"], [#name: "Kiss my nose, baby"]]>
+  [170] pushlist ................................ <[[#name: "Kiss my nose, baby", #author: "Painimies"], [#name: "Kiss my nose, baby"], [#name: "Kiss my nose, baby"], VOID, VOID, [#name: "Kiss my nose, baby"], [#name: "Kiss my nose, baby"]]>
+  [171] setprop 120 ............................. pDiskList = [[#name: "Kiss my nose, baby", #author: "Painimies"], [#name: "Kiss my nose, baby"], [#name: "Kiss my nose, baby"], VOID, VOID, [#name: "Kiss my nose, baby"], [#name: "Kiss my nose, baby"]]
+  [173] pushzero ................................ <0>
+  [174] setprop 706 ............................. pSelectedDisk = 0
+  [177] pushzero ................................ <0>
+  [178] setprop 741 ............................. pSelectedEject = 0
+  [181] pushzero ................................ <0>
+  [182] setprop 742 ............................. pSelectedLoad = 0
+  [185] pushint16 156 ........................... <156>
+  [188] setprop 692 ............................. pItemWidth = 156
+  [191] pushint8 39 ............................. <39>
+  [193] setprop 693 ............................. pItemHeight = 39
+  [196] pushint8 6 .............................. <6>
+  [198] setprop 743 ............................. pItemMarginX = 6
+  [201] pushint8 1 .............................. <1>
+  [203] setprop 744 ............................. pItemMarginY = 1
+  [206] pushint8 2 .............................. <2>
+  [208] setprop 745 ............................. pDiskArrayWidth = 2
+  [211] pushint8 5 .............................. <5>
+  [213] setprop 746 ............................. pDiskArrayHeight = 5
+  [216] pushint8 9 .............................. <9>
+  [218] setprop 690 ............................. pPlaylistLimit = 9
+  [221] pushint8 122 ............................ <122>
+  [223] setprop 747 ............................. pPlaylistWidth = 122
+  [226] pushint8 14 ............................. <14>
+  [228] getprop 690 ............................. <pPlaylistLimit>
+  [231] mul ..................................... <14 * pPlaylistLimit>
+  [232] setprop 748 ............................. pPlaylistHeight = 14 * pPlaylistLimit
+  [235] pushcons 6 .............................. <"Jukebox slot">
+  [237] setprop 695 ............................. pItemName = "Jukebox slot"
+  [240] pushcons 7 .............................. <"Jukebox slot2">
+  [242] setprop 696 ............................. pItemNameSelected = "Jukebox slot2"
+  [245] pushcons 8 .............................. <"Jukebox slot empty">
+  [247] setprop 749 ............................. pItemNameEmpty = "Jukebox slot empty"
+  [250] pushcons 9 .............................. <"Jukebox slot empty2">
+  [252] setprop 750 ............................. pItemNameEmptySelected = "Jukebox slot empty2"
+  [255] pushcons 10 ............................. <"Jukebox eject">
+  [257] setprop 751 ............................. pEjectName = "Jukebox eject"
+  [260] pushcons 11 ............................. <"Jukebox eject2">
+  [262] setprop 752 ............................. pEjectNameSelected = "Jukebox eject2"
+  [265] pushcons 12 ............................. <"jukebox_empty">
+  [267] pusharglist 1 ........................... <"jukebox_empty">
+  [269] extcall 206 ............................. <getText("jukebox_empty")>
+  [271] setprop 753 ............................. pTextEmpty = getText("jukebox_empty")
+  [274] pushcons 13 ............................. <"jukebox_load_trax">
+  [276] pusharglist 1 ........................... <"jukebox_load_trax">
+  [278] extcall 206 ............................. <getText("jukebox_load_trax")>
+  [280] setprop 754 ............................. pTextLoadTrax = getText("jukebox_load_trax")
+  [283] pushint8 1 .............................. <1>
+  [285] setprop 755 ............................. pOwner = 1
+  [288] pusharglist 0 ........................... <>
+  [290] extcall 153 ............................. <VOID>
+  [292] setprop 708 ............................. pDiskListImage = VOID
+  [295] pushzero ................................ <0>
+  [296] setlocal 2 .............................. pEditorSongID = 0
+  [298] ret
+end
+
+on deconstruct me
+  [  0] getprop 108 ............................. <pWriterID>
+  [  2] pusharglist 1 ........................... <pWriterID>
+  [  4] extcall 146 ............................. <writerExists(pWriterID)>
+  [  6] jmpifz [ 15] ............................ if writerExists(pWriterID) then
+  [  9] getprop 108 ............................. <pWriterID>
+  [ 11] pusharglistnoret 1 ...................... <pWriterID>
+  [ 13] extcall 147 ............................. removeWriter(pWriterID)
+  [ 15] getprop 740 ............................. <pPlaylistWriterID>
+  [ 18] pusharglist 1 ........................... <pPlaylistWriterID>
+  [ 20] extcall 146 ............................. <writerExists(pPlaylistWriterID)>
+  [ 22] jmpifz [ 32] ............................ if writerExists(pPlaylistWriterID) then
+  [ 25] getprop 740 ............................. <pPlaylistWriterID>
+  [ 28] pusharglistnoret 1 ...................... <pPlaylistWriterID>
+  [ 30] extcall 147 ............................. removeWriter(pPlaylistWriterID)
+  [ 32] ret
+end
+
+on setOwner me, towner
+  [  0] getparam 1 .............................. <towner>
+  [  2] setprop 755 ............................. pOwner = towner
+  [  5] ret
+end
+
+on getOwner me
+  [  0] getprop 755 ............................. <pOwner>
+  [  3] pusharglistnoret 1 ...................... <pOwner>
+  [  5] extcall 142 ............................. return pOwner
+  [  7] ret
+end
+
+on renderDiskList me
+  [  0] getprop 708 ............................. <pDiskListImage>
+  [  3] pusharglist 1 ........................... <pDiskListImage>
+  [  5] extcall 201 ............................. <voidp(pDiskListImage)>
+  [  7] jmpifz [ 20] ............................ if voidp(pDiskListImage) then / else
+  [ 10] pusharglist 0 ........................... <>
+  [ 12] extcall 153 ............................. <VOID>
+  [ 14] setprop 707 ............................. pDiskListRenderList = VOID
+  [ 17] jmp [ 47]
+  [ 20] getprop 707 ............................. <pDiskListRenderList>
+  [ 23] getprop 706 ............................. <pSelectedDisk>
+  [ 26] pusharglist 2 ........................... <pDiskListRenderList, pSelectedDisk>
+  [ 28] objcall 627 ............................. <pDiskListRenderList.findPos(pSelectedDisk)>
+  [ 31] pushzero ................................ <0>
+  [ 32] eq ...................................... <pDiskListRenderList.findPos(pSelectedDisk) = 0>
+  [ 33] jmpifz [ 47] ............................ if pDiskListRenderList.findPos(pSelectedDisk) = 0 then
+  [ 36] getprop 707 ............................. <pDiskListRenderList>
+  [ 39] getprop 706 ............................. <pSelectedDisk>
+  [ 42] pusharglistnoret 2 ...................... <pDiskListRenderList, pSelectedDisk>
+  [ 44] objcall 343 ............................. pDiskListRenderList.add(pSelectedDisk)
+  [ 47] getparam 0 .............................. <me>
+  [ 49] getprop 708 ............................. <pDiskListImage>
+  [ 52] pusharglist 2 ........................... <me, pDiskListImage>
+  [ 54] objcall 685 ............................. <me.renderList(pDiskListImage)>
+  [ 57] setlocal 0 .............................. tRetVal = me.renderList(pDiskListImage)
+  [ 59] getlocal 0 .............................. <tRetVal>
+  [ 61] pushzero ................................ <0>
+  [ 62] nteq .................................... <tRetVal <> 0>
+  [ 63] jmpifz [ 71] ............................ if tRetVal <> 0 then
+  [ 66] getlocal 0 .............................. <tRetVal>
+  [ 68] setprop 708 ............................. pDiskListImage = tRetVal
+  [ 71] pusharglist 0 ........................... <[]>
+  [ 73] pushlist ................................ <[]>
+  [ 74] setprop 707 ............................. pDiskListRenderList = []
+  [ 77] getlocal 0 .............................. <tRetVal>
+  [ 79] pusharglistnoret 1 ...................... <tRetVal>
+  [ 81] extcall 142 ............................. return tRetVal
+  [ 83] ret
+end
+
+on renderPlaylist me, tSongList
+  [  0] getparam 1 .............................. <tSongList>
+  [  2] pusharglist 1 ........................... <tSongList>
+  [  4] extcall 401 ............................. <ilk(tSongList)>
+  [  7] pushsymb 722 ............................ <#list>
+  [ 10] nteq .................................... <ilk(tSongList) <> #list>
+  [ 11] jmpifz [ 19] ............................ if ilk(tSongList) <> #list then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 142 ............................. return 0
+  [ 19] getprop 747 ............................. <pPlaylistWidth>
+  [ 22] getprop 748 ............................. <pPlaylistHeight>
+  [ 25] pushint8 32 ............................. <32>
+  [ 27] pusharglist 3 ........................... <pPlaylistWidth, pPlaylistHeight, 32>
+  [ 29] extcall 283 ............................. <image(pPlaylistWidth, pPlaylistHeight, 32)>
+  [ 32] setlocal 0 .............................. tImg = image(pPlaylistWidth, pPlaylistHeight, 32)
+  [ 34] getprop 740 ............................. <pPlaylistWriterID>
+  [ 37] pusharglist 1 ........................... <pPlaylistWriterID>
+  [ 39] extcall 328 ............................. <getWriter(pPlaylistWriterID)>
+  [ 42] setlocal 1 .............................. tWriterObj = getWriter(pPlaylistWriterID)
+  [ 44] getlocal 1 .............................. <tWriterObj>
+  [ 46] pushzero ................................ <0>
+  [ 47] nteq .................................... <tWriterObj <> 0>
+  [ 48] jmpifz [317] ............................ if tWriterObj <> 0 then
+  [ 51] getprop 748 ............................. <pPlaylistHeight>
+  [ 54] getprop 690 ............................. <pPlaylistLimit>
+  [ 57] div ..................................... <pPlaylistHeight / pPlaylistLimit>
+  [ 58] setlocal 2 .............................. tLineSpace = pPlaylistHeight / pPlaylistLimit
+  [ 60] getparam 1 .............................. <tSongList>
+  [ 62] getobjprop 200 .......................... <tSongList.count>
+  [ 64] getprop 690 ............................. <pPlaylistLimit>
+  [ 67] pusharglist 2 ........................... <tSongList.count, pPlaylistLimit>
+  [ 69] extcall 235 ............................. <min(tSongList.count, pPlaylistLimit)>
+  [ 71] setlocal 3
+  [ 73] getlocal 3
+  [ 75] pushint8 1 .............................. <1>
+  [ 77] gteq
+  [ 78] jmpifz [317] ............................ repeat with i = min(tSongList.count, pPlaylistLimit) down to 1
+  [ 81] getlocal 1 .............................. <tWriterObj>
+  [ 83] getparam 1 .............................. <tSongList>
+  [ 85] getlocal 3 .............................. <i>
+  [ 87] pusharglist 2 ........................... <tSongList, i>
+  [ 89] objcall 202 ............................. <tSongList[i]>
+  [ 91] pusharglist 2 ........................... <tWriterObj, tSongList[i]>
+  [ 93] objcall 329 ............................. <tWriterObj.render(tSongList[i])>
+  [ 96] pusharglist 1 ........................... <tWriterObj.render(tSongList[i])>
+  [ 98] objcall 279 ............................. <tWriterObj.render(tSongList[i]).duplicate()>
+  [101] setlocal 4 .............................. tTextImg = tWriterObj.render(tSongList[i]).duplicate()
+  [103] getlocal 4 .............................. <tTextImg>
+  [105] pushsymb 286 ............................ <#rect>
+  [108] pushint8 3 .............................. <3>
+  [110] pusharglist 3 ........................... <tTextImg, #rect, 3>
+  [112] objcall 327 ............................. <tTextImg.rect[3]>
+  [115] getlocal 4 .............................. <tTextImg>
+  [117] pushsymb 286 ............................ <#rect>
+  [120] pushint8 4 .............................. <4>
+  [122] pusharglist 3 ........................... <tTextImg, #rect, 4>
+  [124] objcall 327 ............................. <tTextImg.rect[4]>
+  [127] pushint8 32 ............................. <32>
+  [129] pusharglist 3 ........................... <tTextImg.rect[3], tTextImg.rect[4], 32>
+  [131] extcall 283 ............................. <image(tTextImg.rect[3], tTextImg.rect[4], 32)>
+  [134] setlocal 5 .............................. tTextImgTrimmed = image(tTextImg.rect[3], tTextImg.rect[4], 32)
+  [136] getlocal 5 .............................. <tTextImgTrimmed>
+  [138] getlocal 4 .............................. <tTextImg>
+  [140] getlocal 4 .............................. <tTextImg>
+  [142] getobjprop 286 .......................... <tTextImg.rect>
+  [145] getlocal 4 .............................. <tTextImg>
+  [147] getobjprop 286 .......................... <tTextImg.rect>
+  [150] pushsymb 288 ............................ <#ink>
+  [153] pushint8 8 .............................. <8>
+  [155] pushsymb 289 ............................ <#maskImage>
+  [158] getlocal 4 .............................. <tTextImg>
+  [160] pusharglist 1 ........................... <tTextImg>
+  [162] objcall 290 ............................. <tTextImg.createMatte()>
+  [165] pusharglist 4 ........................... <[#ink: 8, #maskImage: tTextImg.createMatte()]>
+  [167] pushproplist ............................ <[#ink: 8, #maskImage: tTextImg.createMatte()]>
+  [168] pusharglistnoret 5 ...................... <tTextImgTrimmed, tTextImg, tTextImg.rect, tTextImg.rect, [#ink: 8, #maskImage: tTextImg.createMatte()]>
+  [170] objcall 291 ............................. tTextImgTrimmed.copyPixels(tTextImg, tTextImg.rect, tTextImg.rect, [#ink: 8, #maskImage: tTextImg.createMatte()])
+  [173] getlocal 5 .............................. <tTextImgTrimmed>
+  [175] pusharglist 1 ........................... <tTextImgTrimmed>
+  [177] objcall 330 ............................. <tTextImgTrimmed.trimWhiteSpace()>
+  [180] setlocal 4 .............................. tTextImg = tTextImgTrimmed.trimWhiteSpace()
+  [182] getlocal 4 .............................. <tTextImg>
+  [184] getobjprop 286 .......................... <tTextImg.rect>
+  [187] setlocal 6 .............................. tSourceRect = tTextImg.rect
+  [189] getlocal 6 .............................. <tSourceRect>
+  [191] pushint8 3 .............................. <3>
+  [193] pusharglist 2 ........................... <tSourceRect, 3>
+  [195] objcall 202 ............................. <tSourceRect[3]>
+  [197] getprop 747 ............................. <pPlaylistWidth>
+  [200] gt ...................................... <tSourceRect[3] > pPlaylistWidth>
+  [201] jmpifz [216] ............................ if tSourceRect[3] > pPlaylistWidth then
+  [204] getlocal 6 .............................. <tSourceRect>
+  [206] pushint8 3 .............................. <3>
+  [208] getprop 747 ............................. <pPlaylistWidth>
+  [211] pusharglistnoret 3 ...................... <tSourceRect, 3, pPlaylistWidth>
+  [213] objcall 287 ............................. tSourceRect[3] = pPlaylistWidth
+  [216] getlocal 6 .............................. <tSourceRect>
+  [218] pusharglist 1 ........................... <tSourceRect>
+  [220] objcall 279 ............................. <tSourceRect.duplicate()>
+  [223] setlocal 7 .............................. tTargetRect = tSourceRect.duplicate()
+  [225] getlocal 7 .............................. <tTargetRect>
+  [227] pushint8 2 .............................. <2>
+  [229] getlocal 7 .............................. <tTargetRect>
+  [231] pushint8 2 .............................. <2>
+  [233] pusharglist 2 ........................... <tTargetRect, 2>
+  [235] objcall 202 ............................. <tTargetRect[2]>
+  [237] getlocal 2 .............................. <tLineSpace>
+  [239] getlocal 3 .............................. <i>
+  [241] pushint8 1 .............................. <1>
+  [243] sub ..................................... <i - 1>
+  [244] mul ..................................... <tLineSpace * (i - 1)>
+  [245] add ..................................... <tTargetRect[2] + (tLineSpace * (i - 1))>
+  [246] pusharglistnoret 3 ...................... <tTargetRect, 2, tTargetRect[2] + (tLineSpace * (i - 1))>
+  [248] objcall 287 ............................. tTargetRect[2] = tTargetRect[2] + (tLineSpace * (i - 1))
+  [251] getlocal 7 .............................. <tTargetRect>
+  [253] pushint8 4 .............................. <4>
+  [255] getlocal 7 .............................. <tTargetRect>
+  [257] pushint8 4 .............................. <4>
+  [259] pusharglist 2 ........................... <tTargetRect, 4>
+  [261] objcall 202 ............................. <tTargetRect[4]>
+  [263] getlocal 2 .............................. <tLineSpace>
+  [265] getlocal 3 .............................. <i>
+  [267] pushint8 1 .............................. <1>
+  [269] sub ..................................... <i - 1>
+  [270] mul ..................................... <tLineSpace * (i - 1)>
+  [271] add ..................................... <tTargetRect[4] + (tLineSpace * (i - 1))>
+  [272] pusharglistnoret 3 ...................... <tTargetRect, 4, tTargetRect[4] + (tLineSpace * (i - 1))>
+  [274] objcall 287 ............................. tTargetRect[4] = tTargetRect[4] + (tLineSpace * (i - 1))
+  [277] getlocal 0 .............................. <tImg>
+  [279] getlocal 4 .............................. <tTextImg>
+  [281] getlocal 7 .............................. <tTargetRect>
+  [283] getlocal 6 .............................. <tSourceRect>
+  [285] pushsymb 288 ............................ <#ink>
+  [288] pushint8 36 ............................. <36>
+  [290] pushsymb 289 ............................ <#maskImage>
+  [293] getlocal 4 .............................. <tTextImg>
+  [295] pusharglist 1 ........................... <tTextImg>
+  [297] objcall 290 ............................. <tTextImg.createMatte()>
+  [300] pusharglist 4 ........................... <[#ink: 36, #maskImage: tTextImg.createMatte()]>
+  [302] pushproplist ............................ <[#ink: 36, #maskImage: tTextImg.createMatte()]>
+  [303] pusharglistnoret 5 ...................... <tImg, tTextImg, tTargetRect, tSourceRect, [#ink: 36, #maskImage: tTextImg.createMatte()]>
+  [305] objcall 291 ............................. tImg.copyPixels(tTextImg, tTargetRect, tSourceRect, [#ink: 36, #maskImage: tTextImg.createMatte()])
+  [308] pushint8 -1
+  [310] getlocal 3
+  [312] add
+  [313] setlocal 3
+  [315] endrepeat [ 73]
+  [317] getlocal 0 .............................. <tImg>
+  [319] pusharglistnoret 1 ...................... <tImg>
+  [321] extcall 142 ............................. return tImg
+  [323] ret
+end
+
+on diskListMouseClick me, tX, tY
+  [  0] pushzero ................................ <0>
+  [  1] setlocal 0 .............................. tEmpty = 0
+  [  3] getprop 706 ............................. <pSelectedDisk>
+  [  6] pushint8 1 .............................. <1>
+  [  8] lt ...................................... <pSelectedDisk < 1>
+  [  9] getprop 706 ............................. <pSelectedDisk>
+  [ 12] getprop 120 ............................. <pDiskList>
+  [ 14] getobjprop 200 .......................... <pDiskList.count>
+  [ 16] gt ...................................... <pSelectedDisk > pDiskList.count>
+  [ 17] or ...................................... <(pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count)>
+  [ 18] jmpifz [ 59] ............................ if (pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count) then / else
+  [ 21] getprop 706 ............................. <pSelectedDisk>
+  [ 24] getprop 120 ............................. <pDiskList>
+  [ 26] getobjprop 200 .......................... <pDiskList.count>
+  [ 28] gt ...................................... <pSelectedDisk > pDiskList.count>
+  [ 29] getprop 706 ............................. <pSelectedDisk>
+  [ 32] getprop 745 ............................. <pDiskArrayWidth>
+  [ 35] getprop 746 ............................. <pDiskArrayHeight>
+  [ 38] mul ..................................... <pDiskArrayWidth * pDiskArrayHeight>
+  [ 39] lteq .................................... <pSelectedDisk <= (pDiskArrayWidth * pDiskArrayHeight)>
+  [ 40] and ..................................... <(pSelectedDisk > pDiskList.count) and (pSelectedDisk <= (pDiskArrayWidth * pDiskArrayHeight))>
+  [ 41] jmpifz [ 51] ............................ if (pSelectedDisk > pDiskList.count) and (pSelectedDisk <= (pDiskArrayWidth * pDiskArrayHeight)) then / else
+  [ 44] pushint8 1 .............................. <1>
+  [ 46] setlocal 0 .............................. tEmpty = 1
+  [ 48] jmp [ 56]
+  [ 51] pushzero ................................ <0>
+  [ 52] pusharglistnoret 1 ...................... <0>
+  [ 54] extcall 142 ............................. return 0
+  [ 56] jmp [ 79]
+  [ 59] getprop 120 ............................. <pDiskList>
+  [ 61] getprop 706 ............................. <pSelectedDisk>
+  [ 64] pusharglist 2 ........................... <pDiskList, pSelectedDisk>
+  [ 66] objcall 202 ............................. <pDiskList[pSelectedDisk]>
+  [ 68] pusharglist 1 ........................... <pDiskList[pSelectedDisk]>
+  [ 70] extcall 201 ............................. <voidp(pDiskList[pSelectedDisk])>
+  [ 72] jmpifz [ 79] ............................ if voidp(pDiskList[pSelectedDisk]) then
+  [ 75] pushint8 1 .............................. <1>
+  [ 77] setlocal 0 .............................. tEmpty = 1
+  [ 79] getlocal 0 .............................. <tEmpty>
+  [ 81] jmpifz [ 94] ............................ if tEmpty then / else
+  [ 84] getparam 0 .............................. <me>
+  [ 86] pusharglistnoret 1 ...................... <me>
+  [ 88] objcall 737 ............................. me.showLoadDisk()
+  [ 91] jmp [117]
+  [ 94] getprop 741 ............................. <pSelectedEject>
+  [ 97] jmpifz [110] ............................ if pSelectedEject then / else
+  [100] getparam 0 .............................. <me>
+  [102] pusharglistnoret 1 ...................... <me>
+  [104] objcall 738 ............................. me.removeDisk()
+  [107] jmp [117]
+  [110] getparam 0 .............................. <me>
+  [112] pusharglistnoret 1 ...................... <me>
+  [114] objcall 739 ............................. me.addPlaylistDisk()
+  [117] pushzero ................................ <0>
+  [118] pusharglistnoret 1 ...................... <0>
+  [120] extcall 142 ............................. return 0
+  [122] ret
+end
+
+on diskListMouseOver me, tX, tY
+  [  0] pushint8 1 .............................. <1>
+  [  2] getparam 1 .............................. <tX>
+  [  4] getprop 692 ............................. <pItemWidth>
+  [  7] getprop 743 ............................. <pItemMarginX>
+  [ 10] add ..................................... <pItemWidth + pItemMarginX>
+  [ 11] div ..................................... <tX / (pItemWidth + pItemMarginX)>
+  [ 12] add ..................................... <1 + (tX / (pItemWidth + pItemMarginX))>
+  [ 13] setlocal 0 .............................. tItemX = 1 + (tX / (pItemWidth + pItemMarginX))
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] getparam 2 .............................. <tY>
+  [ 19] getprop 693 ............................. <pItemHeight>
+  [ 22] getprop 744 ............................. <pItemMarginY>
+  [ 25] add ..................................... <pItemHeight + pItemMarginY>
+  [ 26] div ..................................... <tY / (pItemHeight + pItemMarginY)>
+  [ 27] add ..................................... <1 + (tY / (pItemHeight + pItemMarginY))>
+  [ 28] setlocal 1 .............................. tItemY = 1 + (tY / (pItemHeight + pItemMarginY))
+  [ 30] getlocal 0 .............................. <tItemX>
+  [ 32] getlocal 1 .............................. <tItemY>
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] sub ..................................... <tItemY - 1>
+  [ 37] getprop 745 ............................. <pDiskArrayWidth>
+  [ 40] mul ..................................... <(tItemY - 1) * pDiskArrayWidth>
+  [ 41] add ..................................... <tItemX + ((tItemY - 1) * pDiskArrayWidth)>
+  [ 42] setlocal 2 .............................. tItem = tItemX + ((tItemY - 1) * pDiskArrayWidth)
+  [ 44] getlocal 2 .............................. <tItem>
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] gteq .................................... <tItem >= 1>
+  [ 49] getlocal 2 .............................. <tItem>
+  [ 51] getprop 120 ............................. <pDiskList>
+  [ 53] getobjprop 200 .......................... <pDiskList.count>
+  [ 55] lteq .................................... <tItem <= pDiskList.count>
+  [ 56] and ..................................... <(tItem >= 1) and (tItem <= pDiskList.count)>
+  [ 57] jmpifz [371] ............................ if (tItem >= 1) and (tItem <= pDiskList.count) then
+  [ 60] pushzero ................................ <0>
+  [ 61] setlocal 3 .............................. tRetVal = 0
+  [ 63] getprop 752 ............................. <pEjectNameSelected>
+  [ 66] pusharglist 1 ........................... <pEjectNameSelected>
+  [ 68] extcall 285 ............................. <getMember(pEjectNameSelected)>
+  [ 71] setlocal 4 .............................. tmember = getMember(pEjectNameSelected)
+  [ 73] getlocal 4 .............................. <tmember>
+  [ 75] pushzero ................................ <0>
+  [ 76] nteq .................................... <tmember <> 0>
+  [ 77] getprop 755 ............................. <pOwner>
+  [ 80] and ..................................... <(tmember <> 0) and pOwner>
+  [ 81] jmpifz [371] ............................ if (tmember <> 0) and pOwner then
+  [ 84] getlocal 4 .............................. <tmember>
+  [ 86] getobjprop 283 .......................... <tmember.image>
+  [ 89] setlocal 5 .............................. tSourceImg = tmember.image
+  [ 91] getlocal 5 .............................. <tSourceImg>
+  [ 93] getobjprop 286 .......................... <tSourceImg.rect>
+  [ 96] setlocal 6 .............................. tRect = tSourceImg.rect
+  [ 98] getlocal 6 .............................. <tRect>
+  [100] pushint8 3 .............................. <3>
+  [102] pusharglist 2 ........................... <tRect, 3>
+  [104] objcall 202 ............................. <tRect[3]>
+  [106] getlocal 6 .............................. <tRect>
+  [108] pushint8 1 .............................. <1>
+  [110] pusharglist 2 ........................... <tRect, 1>
+  [112] objcall 202 ............................. <tRect[1]>
+  [114] sub ..................................... <tRect[3] - tRect[1]>
+  [115] setlocal 7 .............................. tImgWd = tRect[3] - tRect[1]
+  [117] getlocal 6 .............................. <tRect>
+  [119] pushint8 4 .............................. <4>
+  [121] pusharglist 2 ........................... <tRect, 4>
+  [123] objcall 202 ............................. <tRect[4]>
+  [125] getlocal 6 .............................. <tRect>
+  [127] pushint8 2 .............................. <2>
+  [129] pusharglist 2 ........................... <tRect, 2>
+  [131] objcall 202 ............................. <tRect[2]>
+  [133] sub ..................................... <tRect[4] - tRect[2]>
+  [134] setlocal 8 .............................. tImgHt = tRect[4] - tRect[2]
+  [136] getlocal 6 .............................. <tRect>
+  [138] pushint8 1 .............................. <1>
+  [140] getlocal 6 .............................. <tRect>
+  [142] pushint8 1 .............................. <1>
+  [144] pusharglist 2 ........................... <tRect, 1>
+  [146] objcall 202 ............................. <tRect[1]>
+  [148] getprop 692 ............................. <pItemWidth>
+  [151] getprop 743 ............................. <pItemMarginX>
+  [154] add ..................................... <pItemWidth + pItemMarginX>
+  [155] getlocal 0 .............................. <tItemX>
+  [157] pushint8 1 .............................. <1>
+  [159] sub ..................................... <tItemX - 1>
+  [160] mul ..................................... <(pItemWidth + pItemMarginX) * (tItemX - 1)>
+  [161] add ..................................... <tRect[1] + ((pItemWidth + pItemMarginX) * (tItemX - 1))>
+  [162] getprop 692 ............................. <pItemWidth>
+  [165] getlocal 7 .............................. <tImgWd>
+  [167] sub ..................................... <pItemWidth - tImgWd>
+  [168] add ..................................... <tRect[1] + ((pItemWidth + pItemMarginX) * (tItemX - 1)) + (pItemWidth - tImgWd)>
+  [169] pusharglistnoret 3 ...................... <tRect, 1, tRect[1] + ((pItemWidth + pItemMarginX) * (tItemX - 1)) + (pItemWidth - tImgWd)>
+  [171] objcall 287 ............................. tRect[1] = tRect[1] + ((pItemWidth + pItemMarginX) * (tItemX - 1)) + (pItemWidth - tImgWd)
+  [174] getlocal 6 .............................. <tRect>
+  [176] pushint8 2 .............................. <2>
+  [178] getlocal 6 .............................. <tRect>
+  [180] pushint8 2 .............................. <2>
+  [182] pusharglist 2 ........................... <tRect, 2>
+  [184] objcall 202 ............................. <tRect[2]>
+  [186] getprop 693 ............................. <pItemHeight>
+  [189] getprop 744 ............................. <pItemMarginY>
+  [192] add ..................................... <pItemHeight + pItemMarginY>
+  [193] getlocal 1 .............................. <tItemY>
+  [195] pushint8 1 .............................. <1>
+  [197] sub ..................................... <tItemY - 1>
+  [198] mul ..................................... <(pItemHeight + pItemMarginY) * (tItemY - 1)>
+  [199] add ..................................... <tRect[2] + ((pItemHeight + pItemMarginY) * (tItemY - 1))>
+  [200] getprop 693 ............................. <pItemHeight>
+  [203] getlocal 8 .............................. <tImgHt>
+  [205] sub ..................................... <pItemHeight - tImgHt>
+  [206] add ..................................... <tRect[2] + ((pItemHeight + pItemMarginY) * (tItemY - 1)) + (pItemHeight - tImgHt)>
+  [207] pusharglistnoret 3 ...................... <tRect, 2, tRect[2] + ((pItemHeight + pItemMarginY) * (tItemY - 1)) + (pItemHeight - tImgHt)>
+  [209] objcall 287 ............................. tRect[2] = tRect[2] + ((pItemHeight + pItemMarginY) * (tItemY - 1)) + (pItemHeight - tImgHt)
+  [212] getlocal 6 .............................. <tRect>
+  [214] pushint8 3 .............................. <3>
+  [216] getlocal 6 .............................. <tRect>
+  [218] pushint8 3 .............................. <3>
+  [220] pusharglist 2 ........................... <tRect, 3>
+  [222] objcall 202 ............................. <tRect[3]>
+  [224] getprop 692 ............................. <pItemWidth>
+  [227] getprop 743 ............................. <pItemMarginX>
+  [230] add ..................................... <pItemWidth + pItemMarginX>
+  [231] getlocal 0 .............................. <tItemX>
+  [233] pushint8 1 .............................. <1>
+  [235] sub ..................................... <tItemX - 1>
+  [236] mul ..................................... <(pItemWidth + pItemMarginX) * (tItemX - 1)>
+  [237] add ..................................... <tRect[3] + ((pItemWidth + pItemMarginX) * (tItemX - 1))>
+  [238] getprop 692 ............................. <pItemWidth>
+  [241] getlocal 7 .............................. <tImgWd>
+  [243] sub ..................................... <pItemWidth - tImgWd>
+  [244] add ..................................... <tRect[3] + ((pItemWidth + pItemMarginX) * (tItemX - 1)) + (pItemWidth - tImgWd)>
+  [245] pusharglistnoret 3 ...................... <tRect, 3, tRect[3] + ((pItemWidth + pItemMarginX) * (tItemX - 1)) + (pItemWidth - tImgWd)>
+  [247] objcall 287 ............................. tRect[3] = tRect[3] + ((pItemWidth + pItemMarginX) * (tItemX - 1)) + (pItemWidth - tImgWd)
+  [250] getlocal 6 .............................. <tRect>
+  [252] pushint8 4 .............................. <4>
+  [254] getlocal 6 .............................. <tRect>
+  [256] pushint8 4 .............................. <4>
+  [258] pusharglist 2 ........................... <tRect, 4>
+  [260] objcall 202 ............................. <tRect[4]>
+  [262] getprop 693 ............................. <pItemHeight>
+  [265] getprop 744 ............................. <pItemMarginY>
+  [268] add ..................................... <pItemHeight + pItemMarginY>
+  [269] getlocal 1 .............................. <tItemY>
+  [271] pushint8 1 .............................. <1>
+  [273] sub ..................................... <tItemY - 1>
+  [274] mul ..................................... <(pItemHeight + pItemMarginY) * (tItemY - 1)>
+  [275] add ..................................... <tRect[4] + ((pItemHeight + pItemMarginY) * (tItemY - 1))>
+  [276] getprop 693 ............................. <pItemHeight>
+  [279] getlocal 8 .............................. <tImgHt>
+  [281] sub ..................................... <pItemHeight - tImgHt>
+  [282] add ..................................... <tRect[4] + ((pItemHeight + pItemMarginY) * (tItemY - 1)) + (pItemHeight - tImgHt)>
+  [283] pusharglistnoret 3 ...................... <tRect, 4, tRect[4] + ((pItemHeight + pItemMarginY) * (tItemY - 1)) + (pItemHeight - tImgHt)>
+  [285] objcall 287 ............................. tRect[4] = tRect[4] + ((pItemHeight + pItemMarginY) * (tItemY - 1)) + (pItemHeight - tImgHt)
+  [288] getparam 1 .............................. <tX>
+  [290] getlocal 6 .............................. <tRect>
+  [292] pushint8 1 .............................. <1>
+  [294] pusharglist 2 ........................... <tRect, 1>
+  [296] objcall 202 ............................. <tRect[1]>
+  [298] gteq .................................... <tX >= tRect[1]>
+  [299] getparam 1 .............................. <tX>
+  [301] getlocal 6 .............................. <tRect>
+  [303] pushint8 3 .............................. <3>
+  [305] pusharglist 2 ........................... <tRect, 3>
+  [307] objcall 202 ............................. <tRect[3]>
+  [309] lteq .................................... <tX <= tRect[3]>
+  [310] and ..................................... <(tX >= tRect[1]) and (tX <= tRect[3])>
+  [311] getparam 2 .............................. <tY>
+  [313] getlocal 6 .............................. <tRect>
+  [315] pushint8 2 .............................. <2>
+  [317] pusharglist 2 ........................... <tRect, 2>
+  [319] objcall 202 ............................. <tRect[2]>
+  [321] gteq .................................... <tY >= tRect[2]>
+  [322] and ..................................... <(tX >= tRect[1]) and (tX <= tRect[3]) and (tY >= tRect[2])>
+  [323] getparam 2 .............................. <tY>
+  [325] getlocal 6 .............................. <tRect>
+  [327] pushint8 4 .............................. <4>
+  [329] pusharglist 2 ........................... <tRect, 4>
+  [331] objcall 202 ............................. <tRect[4]>
+  [333] lteq .................................... <tY <= tRect[4]>
+  [334] and ..................................... <(tX >= tRect[1]) and (tX <= tRect[3]) and (tY >= tRect[2]) and (tY <= tRect[4])>
+  [335] jmpifz [357] ............................ if (tX >= tRect[1]) and (tX <= tRect[3]) and (tY >= tRect[2]) and (tY <= tRect[4]) then / else
+  [338] getprop 741 ............................. <pSelectedEject>
+  [341] not ..................................... <not pSelectedEject>
+  [342] jmpifz [354] ............................ if not pSelectedEject then
+  [345] pushint8 1 .............................. <1>
+  [347] setlocal 3 .............................. tRetVal = 1
+  [349] pushint8 1 .............................. <1>
+  [351] setprop 741 ............................. pSelectedEject = 1
+  [354] jmp [371]
+  [357] getprop 741 ............................. <pSelectedEject>
+  [360] jmpifz [371] ............................ if pSelectedEject then
+  [363] pushint8 1 .............................. <1>
+  [365] setlocal 3 .............................. tRetVal = 1
+  [367] pushzero ................................ <0>
+  [368] setprop 741 ............................. pSelectedEject = 0
+  [371] getlocal 2 .............................. <tItem>
+  [373] getprop 706 ............................. <pSelectedDisk>
+  [376] nteq .................................... <tItem <> pSelectedDisk>
+  [377] jmpifz [418] ............................ if tItem <> pSelectedDisk then
+  [380] getprop 707 ............................. <pDiskListRenderList>
+  [383] getprop 706 ............................. <pSelectedDisk>
+  [386] pusharglist 2 ........................... <pDiskListRenderList, pSelectedDisk>
+  [388] objcall 627 ............................. <pDiskListRenderList.findPos(pSelectedDisk)>
+  [391] pushzero ................................ <0>
+  [392] eq ...................................... <pDiskListRenderList.findPos(pSelectedDisk) = 0>
+  [393] jmpifz [407] ............................ if pDiskListRenderList.findPos(pSelectedDisk) = 0 then
+  [396] getprop 707 ............................. <pDiskListRenderList>
+  [399] getprop 706 ............................. <pSelectedDisk>
+  [402] pusharglistnoret 2 ...................... <pDiskListRenderList, pSelectedDisk>
+  [404] objcall 343 ............................. pDiskListRenderList.add(pSelectedDisk)
+  [407] getlocal 2 .............................. <tItem>
+  [409] setprop 706 ............................. pSelectedDisk = tItem
+  [412] pushint8 1 .............................. <1>
+  [414] pusharglistnoret 1 ...................... <1>
+  [416] extcall 142 ............................. return 1
+  [418] getlocal 3 .............................. <tRetVal>
+  [420] pusharglistnoret 1 ...................... <tRetVal>
+  [422] extcall 142 ............................. return tRetVal
+  [424] ret
+end
+
+on getJukeboxDisks me
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setprop 120 ............................. pDiskList = []
+  [  5] pushzero ................................ <0>
+  [  6] setprop 706 ............................. pSelectedDisk = 0
+  [  9] pushzero ................................ <0>
+  [ 10] setprop 741 ............................. pSelectedEject = 0
+  [ 13] getprop 121 ............................. <pConnectionId>
+  [ 15] pusharglist 1 ........................... <pConnectionId>
+  [ 17] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 19] pushzero ................................ <0>
+  [ 20] nteq .................................... <getConnection(pConnectionId) <> 0>
+  [ 21] jmpifz [ 40] ............................ if getConnection(pConnectionId) <> 0 then
+  [ 24] getprop 121 ............................. <pConnectionId>
+  [ 26] pusharglist 1 ........................... <pConnectionId>
+  [ 28] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 30] pushcons 14 ............................. <"GET_JUKEBOX_DISCS">
+  [ 32] pusharglist 2 ........................... <getConnection(pConnectionId), "GET_JUKEBOX_DISCS">
+  [ 34] objcall 157 ............................. <getConnection(pConnectionId).send("GET_JUKEBOX_DISCS")>
+  [ 36] pusharglistnoret 1 ...................... <getConnection(pConnectionId).send("GET_JUKEBOX_DISCS")>
+  [ 38] extcall 142 ............................. return getConnection(pConnectionId).send("GET_JUKEBOX_DISCS")
+  [ 40] pushzero ................................ <0>
+  [ 41] pusharglistnoret 1 ...................... <0>
+  [ 43] extcall 142 ............................. return 0
+  [ 45] ret
+end
+
+on renderList me, tImg
+  [  0] getprop 120 ............................. <pDiskList>
+  [  2] pusharglist 1 ........................... <pDiskList>
+  [  4] extcall 401 ............................. <ilk(pDiskList)>
+  [  7] pushsymb 722 ............................ <#list>
+  [ 10] nteq .................................... <ilk(pDiskList) <> #list>
+  [ 11] jmpifz [ 19] ............................ if ilk(pDiskList) <> #list then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 142 ............................. return 0
+  [ 19] getprop 692 ............................. <pItemWidth>
+  [ 22] getprop 743 ............................. <pItemMarginX>
+  [ 25] add ..................................... <pItemWidth + pItemMarginX>
+  [ 26] getprop 745 ............................. <pDiskArrayWidth>
+  [ 29] mul ..................................... <(pItemWidth + pItemMarginX) * pDiskArrayWidth>
+  [ 30] getprop 743 ............................. <pItemMarginX>
+  [ 33] sub ..................................... <((pItemWidth + pItemMarginX) * pDiskArrayWidth) - pItemMarginX>
+  [ 34] setlocal 0 .............................. tWidth = ((pItemWidth + pItemMarginX) * pDiskArrayWidth) - pItemMarginX
+  [ 36] getprop 693 ............................. <pItemHeight>
+  [ 39] getprop 744 ............................. <pItemMarginY>
+  [ 42] add ..................................... <pItemHeight + pItemMarginY>
+  [ 43] getprop 746 ............................. <pDiskArrayHeight>
+  [ 46] mul ..................................... <(pItemHeight + pItemMarginY) * pDiskArrayHeight>
+  [ 47] getprop 744 ............................. <pItemMarginY>
+  [ 50] sub ..................................... <((pItemHeight + pItemMarginY) * pDiskArrayHeight) - pItemMarginY>
+  [ 51] setlocal 1 .............................. tHeight = ((pItemHeight + pItemMarginY) * pDiskArrayHeight) - pItemMarginY
+  [ 53] getparam 1 .............................. <tImg>
+  [ 55] pusharglist 1 ........................... <tImg>
+  [ 57] extcall 201 ............................. <voidp(tImg)>
+  [ 59] jmpifz [ 75] ............................ if voidp(tImg) then
+  [ 62] getlocal 0 .............................. <tWidth>
+  [ 64] getlocal 1 .............................. <tHeight>
+  [ 66] pushint8 32 ............................. <32>
+  [ 68] pusharglist 3 ........................... <tWidth, tHeight, 32>
+  [ 70] extcall 283 ............................. <image(tWidth, tHeight, 32)>
+  [ 73] setparam 1 .............................. tImg = image(tWidth, tHeight, 32)
+  [ 75] getprop 695 ............................. <pItemName>
+  [ 78] pusharglist 1 ........................... <pItemName>
+  [ 80] extcall 285 ............................. <getMember(pItemName)>
+  [ 83] setlocal 2 .............................. tMemberNormal = getMember(pItemName)
+  [ 85] getprop 696 ............................. <pItemNameSelected>
+  [ 88] pusharglist 1 ........................... <pItemNameSelected>
+  [ 90] extcall 285 ............................. <getMember(pItemNameSelected)>
+  [ 93] setlocal 3 .............................. tMemberSelected = getMember(pItemNameSelected)
+  [ 95] getprop 749 ............................. <pItemNameEmpty>
+  [ 98] pusharglist 1 ........................... <pItemNameEmpty>
+  [100] extcall 285 ............................. <getMember(pItemNameEmpty)>
+  [103] setlocal 4 .............................. tMemberEmptyNormal = getMember(pItemNameEmpty)
+  [105] getprop 750 ............................. <pItemNameEmptySelected>
+  [108] pusharglist 1 ........................... <pItemNameEmptySelected>
+  [110] extcall 285 ............................. <getMember(pItemNameEmptySelected)>
+  [113] setlocal 5 .............................. tMemberEmptySelected = getMember(pItemNameEmptySelected)
+  [115] getprop 108 ............................. <pWriterID>
+  [117] pusharglist 1 ........................... <pWriterID>
+  [119] extcall 328 ............................. <getWriter(pWriterID)>
+  [122] setlocal 6 .............................. tWriterObj = getWriter(pWriterID)
+  [124] pushzero ................................ <0>
+  [125] setlocal 7
+  [127] getlocal 7
+  [129] getprop 746 ............................. <pDiskArrayHeight>
+  [132] pushint8 1 .............................. <1>
+  [134] sub ..................................... <pDiskArrayHeight - 1>
+  [135] lteq
+  [136] jmpifz [1001] ........................... repeat with tY = 0 to pDiskArrayHeight - 1
+  [139] pushzero ................................ <0>
+  [140] setlocal 8
+  [142] getlocal 8
+  [144] getprop 745 ............................. <pDiskArrayWidth>
+  [147] pushint8 1 .............................. <1>
+  [149] sub ..................................... <pDiskArrayWidth - 1>
+  [150] lteq
+  [151] jmpifz [991] ............................ repeat with tX = 0 to pDiskArrayWidth - 1
+  [154] pushint8 1 .............................. <1>
+  [156] getlocal 8 .............................. <tX>
+  [158] add ..................................... <1 + tX>
+  [159] getlocal 7 .............................. <tY>
+  [161] getprop 745 ............................. <pDiskArrayWidth>
+  [164] mul ..................................... <tY * pDiskArrayWidth>
+  [165] add ..................................... <1 + tX + (tY * pDiskArrayWidth)>
+  [166] setlocal 9 .............................. tIndex = 1 + tX + (tY * pDiskArrayWidth)
+  [168] pushint8 1 .............................. <1>
+  [170] setlocal 10 ............................. tRender = 1
+  [172] getprop 707 ............................. <pDiskListRenderList>
+  [175] pusharglist 1 ........................... <pDiskListRenderList>
+  [177] extcall 201 ............................. <voidp(pDiskListRenderList)>
+  [179] not ..................................... <not voidp(pDiskListRenderList)>
+  [180] jmpifz [201] ............................ if not voidp(pDiskListRenderList) then
+  [183] getprop 707 ............................. <pDiskListRenderList>
+  [186] getlocal 9 .............................. <tIndex>
+  [188] pusharglist 2 ........................... <pDiskListRenderList, tIndex>
+  [190] objcall 627 ............................. <pDiskListRenderList.findPos(tIndex)>
+  [193] pushzero ................................ <0>
+  [194] eq ...................................... <pDiskListRenderList.findPos(tIndex) = 0>
+  [195] jmpifz [201] ............................ if pDiskListRenderList.findPos(tIndex) = 0 then
+  [198] pushzero ................................ <0>
+  [199] setlocal 10 ............................. tRender = 0
+  [201] getlocal 10 ............................. <tRender>
+  [203] jmpifz [281] ............................ if tRender then
+  [206] getlocal 9 .............................. <tIndex>
+  [208] getprop 706 ............................. <pSelectedDisk>
+  [211] nteq .................................... <tIndex <> pSelectedDisk>
+  [212] getprop 755 ............................. <pOwner>
+  [215] not ..................................... <not pOwner>
+  [216] or ...................................... <(tIndex <> pSelectedDisk) or not pOwner>
+  [217] jmpifz [227] ............................ if (tIndex <> pSelectedDisk) or not pOwner then / else
+  [220] getlocal 4 .............................. <tMemberEmptyNormal>
+  [222] setlocal 11 ............................. tmember = tMemberEmptyNormal
+  [224] jmp [231]
+  [227] getlocal 5 .............................. <tMemberEmptySelected>
+  [229] setlocal 11 ............................. tmember = tMemberEmptySelected
+  [231] getlocal 9 .............................. <tIndex>
+  [233] getprop 120 ............................. <pDiskList>
+  [235] getobjprop 200 .......................... <pDiskList.count>
+  [237] lteq .................................... <tIndex <= pDiskList.count>
+  [238] jmpifz [281] ............................ if tIndex <= pDiskList.count then
+  [241] getprop 120 ............................. <pDiskList>
+  [243] getlocal 9 .............................. <tIndex>
+  [245] pusharglist 2 ........................... <pDiskList, tIndex>
+  [247] objcall 202 ............................. <pDiskList[tIndex]>
+  [249] pusharglist 0 ........................... <>
+  [251] extcall 153 ............................. <VOID>
+  [253] nteq .................................... <pDiskList[tIndex] <> VOID>
+  [254] jmpifz [281] ............................ if pDiskList[tIndex] <> VOID then
+  [257] getlocal 9 .............................. <tIndex>
+  [259] getprop 706 ............................. <pSelectedDisk>
+  [262] nteq .................................... <tIndex <> pSelectedDisk>
+  [263] getprop 741 ............................. <pSelectedEject>
+  [266] or ...................................... <(tIndex <> pSelectedDisk) or pSelectedEject>
+  [267] jmpifz [277] ............................ if (tIndex <> pSelectedDisk) or pSelectedEject then / else
+  [270] getlocal 2 .............................. <tMemberNormal>
+  [272] setlocal 11 ............................. tmember = tMemberNormal
+  [274] jmp [281]
+  [277] getlocal 3 .............................. <tMemberSelected>
+  [279] setlocal 11 ............................. tmember = tMemberSelected
+  [281] getlocal 11 ............................. <tmember>
+  [283] pushzero ................................ <0>
+  [284] nteq .................................... <tmember <> 0>
+  [285] getlocal 10 ............................. <tRender>
+  [287] pushint8 1 .............................. <1>
+  [289] eq ...................................... <tRender = 1>
+  [290] and ..................................... <(tmember <> 0) and (tRender = 1)>
+  [291] jmpifz [981] ............................ if (tmember <> 0) and (tRender = 1) then
+  [294] getlocal 11 ............................. <tmember>
+  [296] getobjprop 283 .......................... <tmember.image>
+  [299] setlocal 12 ............................. tSourceImg = tmember.image
+  [301] getlocal 12 ............................. <tSourceImg>
+  [303] getobjprop 286 .......................... <tSourceImg.rect>
+  [306] setlocal 13 ............................. tRect = tSourceImg.rect
+  [308] getlocal 13 ............................. <tRect>
+  [310] pushint8 3 .............................. <3>
+  [312] pusharglist 2 ........................... <tRect, 3>
+  [314] objcall 202 ............................. <tRect[3]>
+  [316] getlocal 13 ............................. <tRect>
+  [318] pushint8 1 .............................. <1>
+  [320] pusharglist 2 ........................... <tRect, 1>
+  [322] objcall 202 ............................. <tRect[1]>
+  [324] sub ..................................... <tRect[3] - tRect[1]>
+  [325] setlocal 14 ............................. tImgWd = tRect[3] - tRect[1]
+  [327] getlocal 13 ............................. <tRect>
+  [329] pushint8 4 .............................. <4>
+  [331] pusharglist 2 ........................... <tRect, 4>
+  [333] objcall 202 ............................. <tRect[4]>
+  [335] getlocal 13 ............................. <tRect>
+  [337] pushint8 2 .............................. <2>
+  [339] pusharglist 2 ........................... <tRect, 2>
+  [341] objcall 202 ............................. <tRect[2]>
+  [343] sub ..................................... <tRect[4] - tRect[2]>
+  [344] setlocal 15 ............................. tImgHt = tRect[4] - tRect[2]
+  [346] getlocal 13 ............................. <tRect>
+  [348] pushint8 1 .............................. <1>
+  [350] getlocal 13 ............................. <tRect>
+  [352] pushint8 1 .............................. <1>
+  [354] pusharglist 2 ........................... <tRect, 1>
+  [356] objcall 202 ............................. <tRect[1]>
+  [358] getprop 692 ............................. <pItemWidth>
+  [361] getprop 743 ............................. <pItemMarginX>
+  [364] add ..................................... <pItemWidth + pItemMarginX>
+  [365] getlocal 8 .............................. <tX>
+  [367] mul ..................................... <(pItemWidth + pItemMarginX) * tX>
+  [368] add ..................................... <tRect[1] + ((pItemWidth + pItemMarginX) * tX)>
+  [369] pusharglistnoret 3 ...................... <tRect, 1, tRect[1] + ((pItemWidth + pItemMarginX) * tX)>
+  [371] objcall 287 ............................. tRect[1] = tRect[1] + ((pItemWidth + pItemMarginX) * tX)
+  [374] getlocal 13 ............................. <tRect>
+  [376] pushint8 2 .............................. <2>
+  [378] getlocal 13 ............................. <tRect>
+  [380] pushint8 2 .............................. <2>
+  [382] pusharglist 2 ........................... <tRect, 2>
+  [384] objcall 202 ............................. <tRect[2]>
+  [386] getprop 693 ............................. <pItemHeight>
+  [389] getprop 744 ............................. <pItemMarginY>
+  [392] add ..................................... <pItemHeight + pItemMarginY>
+  [393] getlocal 7 .............................. <tY>
+  [395] mul ..................................... <(pItemHeight + pItemMarginY) * tY>
+  [396] add ..................................... <tRect[2] + ((pItemHeight + pItemMarginY) * tY)>
+  [397] pusharglistnoret 3 ...................... <tRect, 2, tRect[2] + ((pItemHeight + pItemMarginY) * tY)>
+  [399] objcall 287 ............................. tRect[2] = tRect[2] + ((pItemHeight + pItemMarginY) * tY)
+  [402] getlocal 13 ............................. <tRect>
+  [404] pushint8 3 .............................. <3>
+  [406] getlocal 13 ............................. <tRect>
+  [408] pushint8 3 .............................. <3>
+  [410] pusharglist 2 ........................... <tRect, 3>
+  [412] objcall 202 ............................. <tRect[3]>
+  [414] getprop 692 ............................. <pItemWidth>
+  [417] getprop 743 ............................. <pItemMarginX>
+  [420] add ..................................... <pItemWidth + pItemMarginX>
+  [421] getlocal 8 .............................. <tX>
+  [423] mul ..................................... <(pItemWidth + pItemMarginX) * tX>
+  [424] add ..................................... <tRect[3] + ((pItemWidth + pItemMarginX) * tX)>
+  [425] pusharglistnoret 3 ...................... <tRect, 3, tRect[3] + ((pItemWidth + pItemMarginX) * tX)>
+  [427] objcall 287 ............................. tRect[3] = tRect[3] + ((pItemWidth + pItemMarginX) * tX)
+  [430] getlocal 13 ............................. <tRect>
+  [432] pushint8 4 .............................. <4>
+  [434] getlocal 13 ............................. <tRect>
+  [436] pushint8 4 .............................. <4>
+  [438] pusharglist 2 ........................... <tRect, 4>
+  [440] objcall 202 ............................. <tRect[4]>
+  [442] getprop 693 ............................. <pItemHeight>
+  [445] getprop 744 ............................. <pItemMarginY>
+  [448] add ..................................... <pItemHeight + pItemMarginY>
+  [449] getlocal 7 .............................. <tY>
+  [451] mul ..................................... <(pItemHeight + pItemMarginY) * tY>
+  [452] add ..................................... <tRect[4] + ((pItemHeight + pItemMarginY) * tY)>
+  [453] pusharglistnoret 3 ...................... <tRect, 4, tRect[4] + ((pItemHeight + pItemMarginY) * tY)>
+  [455] objcall 287 ............................. tRect[4] = tRect[4] + ((pItemHeight + pItemMarginY) * tY)
+  [458] getparam 1 .............................. <tImg>
+  [460] getlocal 12 ............................. <tSourceImg>
+  [462] getlocal 13 ............................. <tRect>
+  [464] getlocal 12 ............................. <tSourceImg>
+  [466] getobjprop 286 .......................... <tSourceImg.rect>
+  [469] pushsymb 288 ............................ <#ink>
+  [472] pushint8 8 .............................. <8>
+  [474] pushsymb 289 ............................ <#maskImage>
+  [477] getlocal 12 ............................. <tSourceImg>
+  [479] pusharglist 1 ........................... <tSourceImg>
+  [481] objcall 290 ............................. <tSourceImg.createMatte()>
+  [484] pusharglist 4 ........................... <[#ink: 8, #maskImage: tSourceImg.createMatte()]>
+  [486] pushproplist ............................ <[#ink: 8, #maskImage: tSourceImg.createMatte()]>
+  [487] pusharglistnoret 5 ...................... <tImg, tSourceImg, tRect, tSourceImg.rect, [#ink: 8, #maskImage: tSourceImg.createMatte()]>
+  [489] objcall 291 ............................. tImg.copyPixels(tSourceImg, tRect, tSourceImg.rect, [#ink: 8, #maskImage: tSourceImg.createMatte()])
+  [492] getlocal 6 .............................. <tWriterObj>
+  [494] pushzero ................................ <0>
+  [495] nteq .................................... <tWriterObj <> 0>
+  [496] jmpifz [981] ............................ if tWriterObj <> 0 then
+  [499] getparam 0 .............................. <me>
+  [501] getlocal 9 .............................. <tIndex>
+  [503] pusharglist 2 ........................... <me, tIndex>
+  [505] objcall 735 ............................. <me.getDiskName(tIndex)>
+  [508] setlocal 16 ............................. tDiskName = me.getDiskName(tIndex)
+  [510] getparam 0 .............................. <me>
+  [512] getlocal 9 .............................. <tIndex>
+  [514] pusharglist 2 ........................... <me, tIndex>
+  [516] objcall 736 ............................. <me.getDiskAuthor(tIndex)>
+  [519] setlocal 17 ............................. tDiskAuthor = me.getDiskAuthor(tIndex)
+  [521] getlocal 16 ............................. <tDiskName>
+  [523] getlocal 17 ............................. <tDiskAuthor>
+  [525] pusharglist 2 ........................... <[tDiskName, tDiskAuthor]>
+  [527] pushlist ................................ <[tDiskName, tDiskAuthor]>
+  [528] setlocal 18 ............................. tTextList = [tDiskName, tDiskAuthor]
+  [530] pushint8 20 ............................. <20>
+  [532] setlocal 19 ............................. tTextMarginX = 20
+  [534] pushint8 7 .............................. <7>
+  [536] setlocal 20 ............................. tTextMarginY = 7
+  [538] pushint8 17 ............................. <17>
+  [540] setlocal 21 ............................. tLineSpace = 17
+  [542] pushint8 1 .............................. <1>
+  [544] setlocal 22
+  [546] getlocal 22
+  [548] getlocal 18 ............................. <tTextList>
+  [550] getobjprop 200 .......................... <tTextList.count>
+  [552] lteq
+  [553] jmpifz [981] ............................ repeat with i = 1 to tTextList.count
+  [556] getlocal 6 .............................. <tWriterObj>
+  [558] getlocal 18 ............................. <tTextList>
+  [560] getlocal 22 ............................. <i>
+  [562] pusharglist 2 ........................... <tTextList, i>
+  [564] objcall 202 ............................. <tTextList[i]>
+  [566] pusharglist 2 ........................... <tWriterObj, tTextList[i]>
+  [568] objcall 329 ............................. <tWriterObj.render(tTextList[i])>
+  [571] pusharglist 1 ........................... <tWriterObj.render(tTextList[i])>
+  [573] objcall 279 ............................. <tWriterObj.render(tTextList[i]).duplicate()>
+  [576] setlocal 23 ............................. tTextImg = tWriterObj.render(tTextList[i]).duplicate()
+  [578] getlocal 23 ............................. <tTextImg>
+  [580] pushsymb 286 ............................ <#rect>
+  [583] pushint8 3 .............................. <3>
+  [585] pusharglist 3 ........................... <tTextImg, #rect, 3>
+  [587] objcall 327 ............................. <tTextImg.rect[3]>
+  [590] getlocal 23 ............................. <tTextImg>
+  [592] pushsymb 286 ............................ <#rect>
+  [595] pushint8 4 .............................. <4>
+  [597] pusharglist 3 ........................... <tTextImg, #rect, 4>
+  [599] objcall 327 ............................. <tTextImg.rect[4]>
+  [602] pushint8 32 ............................. <32>
+  [604] pusharglist 3 ........................... <tTextImg.rect[3], tTextImg.rect[4], 32>
+  [606] extcall 283 ............................. <image(tTextImg.rect[3], tTextImg.rect[4], 32)>
+  [609] setlocal 24 ............................. tTextImgTrimmed = image(tTextImg.rect[3], tTextImg.rect[4], 32)
+  [611] getlocal 24 ............................. <tTextImgTrimmed>
+  [613] getlocal 23 ............................. <tTextImg>
+  [615] getlocal 23 ............................. <tTextImg>
+  [617] getobjprop 286 .......................... <tTextImg.rect>
+  [620] getlocal 23 ............................. <tTextImg>
+  [622] getobjprop 286 .......................... <tTextImg.rect>
+  [625] pushsymb 288 ............................ <#ink>
+  [628] pushint8 8 .............................. <8>
+  [630] pushsymb 289 ............................ <#maskImage>
+  [633] getlocal 23 ............................. <tTextImg>
+  [635] pusharglist 1 ........................... <tTextImg>
+  [637] objcall 290 ............................. <tTextImg.createMatte()>
+  [640] pusharglist 4 ........................... <[#ink: 8, #maskImage: tTextImg.createMatte()]>
+  [642] pushproplist ............................ <[#ink: 8, #maskImage: tTextImg.createMatte()]>
+  [643] pusharglistnoret 5 ...................... <tTextImgTrimmed, tTextImg, tTextImg.rect, tTextImg.rect, [#ink: 8, #maskImage: tTextImg.createMatte()]>
+  [645] objcall 291 ............................. tTextImgTrimmed.copyPixels(tTextImg, tTextImg.rect, tTextImg.rect, [#ink: 8, #maskImage: tTextImg.createMatte()])
+  [648] getlocal 24 ............................. <tTextImgTrimmed>
+  [650] pusharglist 1 ........................... <tTextImgTrimmed>
+  [652] objcall 330 ............................. <tTextImgTrimmed.trimWhiteSpace()>
+  [655] setlocal 23 ............................. tTextImg = tTextImgTrimmed.trimWhiteSpace()
+  [657] getlocal 23 ............................. <tTextImg>
+  [659] getobjprop 286 .......................... <tTextImg.rect>
+  [662] setlocal 25 ............................. tSourceRect = tTextImg.rect
+  [664] getlocal 25 ............................. <tSourceRect>
+  [666] pushint8 3 .............................. <3>
+  [668] pusharglist 2 ........................... <tSourceRect, 3>
+  [670] objcall 202 ............................. <tSourceRect[3]>
+  [672] getprop 692 ............................. <pItemWidth>
+  [675] getlocal 19 ............................. <tTextMarginX>
+  [677] pushint8 2 .............................. <2>
+  [679] mul ..................................... <tTextMarginX * 2>
+  [680] sub ..................................... <pItemWidth - (tTextMarginX * 2)>
+  [681] gt ...................................... <tSourceRect[3] > (pItemWidth - (tTextMarginX * 2))>
+  [682] jmpifz [703] ............................ if tSourceRect[3] > (pItemWidth - (tTextMarginX * 2)) then
+  [685] getlocal 25 ............................. <tSourceRect>
+  [687] pushint8 3 .............................. <3>
+  [689] getprop 692 ............................. <pItemWidth>
+  [692] getlocal 19 ............................. <tTextMarginX>
+  [694] pushint8 2 .............................. <2>
+  [696] mul ..................................... <tTextMarginX * 2>
+  [697] sub ..................................... <pItemWidth - (tTextMarginX * 2)>
+  [698] pusharglistnoret 3 ...................... <tSourceRect, 3, pItemWidth - (tTextMarginX * 2)>
+  [700] objcall 287 ............................. tSourceRect[3] = pItemWidth - (tTextMarginX * 2)
+  [703] getlocal 25 ............................. <tSourceRect>
+  [705] pusharglist 1 ........................... <tSourceRect>
+  [707] objcall 279 ............................. <tSourceRect.duplicate()>
+  [710] setlocal 26 ............................. tTargetRect = tSourceRect.duplicate()
+  [712] getlocal 26 ............................. <tTargetRect>
+  [714] pushint8 3 .............................. <3>
+  [716] pusharglist 2 ........................... <tTargetRect, 3>
+  [718] objcall 202 ............................. <tTargetRect[3]>
+  [720] getlocal 26 ............................. <tTargetRect>
+  [722] pushint8 1 .............................. <1>
+  [724] pusharglist 2 ........................... <tTargetRect, 1>
+  [726] objcall 202 ............................. <tTargetRect[1]>
+  [728] sub ..................................... <tTargetRect[3] - tTargetRect[1]>
+  [729] setlocal 14 ............................. tImgWd = tTargetRect[3] - tTargetRect[1]
+  [731] getlocal 26 ............................. <tTargetRect>
+  [733] pushint8 4 .............................. <4>
+  [735] pusharglist 2 ........................... <tTargetRect, 4>
+  [737] objcall 202 ............................. <tTargetRect[4]>
+  [739] getlocal 26 ............................. <tTargetRect>
+  [741] pushint8 2 .............................. <2>
+  [743] pusharglist 2 ........................... <tTargetRect, 2>
+  [745] objcall 202 ............................. <tTargetRect[2]>
+  [747] sub ..................................... <tTargetRect[4] - tTargetRect[2]>
+  [748] setlocal 15 ............................. tImgHt = tTargetRect[4] - tTargetRect[2]
+  [750] getlocal 26 ............................. <tTargetRect>
+  [752] pushint8 1 .............................. <1>
+  [754] getlocal 26 ............................. <tTargetRect>
+  [756] pushint8 1 .............................. <1>
+  [758] pusharglist 2 ........................... <tTargetRect, 1>
+  [760] objcall 202 ............................. <tTargetRect[1]>
+  [762] getprop 692 ............................. <pItemWidth>
+  [765] getprop 743 ............................. <pItemMarginX>
+  [768] add ..................................... <pItemWidth + pItemMarginX>
+  [769] getlocal 8 .............................. <tX>
+  [771] mul ..................................... <(pItemWidth + pItemMarginX) * tX>
+  [772] add ..................................... <tTargetRect[1] + ((pItemWidth + pItemMarginX) * tX)>
+  [773] getprop 692 ............................. <pItemWidth>
+  [776] getlocal 14 ............................. <tImgWd>
+  [778] sub ..................................... <pItemWidth - tImgWd>
+  [779] pushint8 2 .............................. <2>
+  [781] div ..................................... <(pItemWidth - tImgWd) / 2>
+  [782] add ..................................... <tTargetRect[1] + ((pItemWidth + pItemMarginX) * tX) + ((pItemWidth - tImgWd) / 2)>
+  [783] pusharglistnoret 3 ...................... <tTargetRect, 1, tTargetRect[1] + ((pItemWidth + pItemMarginX) * tX) + ((pItemWidth - tImgWd) / 2)>
+  [785] objcall 287 ............................. tTargetRect[1] = tTargetRect[1] + ((pItemWidth + pItemMarginX) * tX) + ((pItemWidth - tImgWd) / 2)
+  [788] getlocal 26 ............................. <tTargetRect>
+  [790] pushint8 2 .............................. <2>
+  [792] getlocal 26 ............................. <tTargetRect>
+  [794] pushint8 2 .............................. <2>
+  [796] pusharglist 2 ........................... <tTargetRect, 2>
+  [798] objcall 202 ............................. <tTargetRect[2]>
+  [800] getprop 693 ............................. <pItemHeight>
+  [803] getprop 744 ............................. <pItemMarginY>
+  [806] add ..................................... <pItemHeight + pItemMarginY>
+  [807] getlocal 7 .............................. <tY>
+  [809] mul ..................................... <(pItemHeight + pItemMarginY) * tY>
+  [810] add ..................................... <tTargetRect[2] + ((pItemHeight + pItemMarginY) * tY)>
+  [811] getlocal 20 ............................. <tTextMarginY>
+  [813] add ..................................... <tTargetRect[2] + ((pItemHeight + pItemMarginY) * tY) + tTextMarginY>
+  [814] pusharglistnoret 3 ...................... <tTargetRect, 2, tTargetRect[2] + ((pItemHeight + pItemMarginY) * tY) + tTextMarginY>
+  [816] objcall 287 ............................. tTargetRect[2] = tTargetRect[2] + ((pItemHeight + pItemMarginY) * tY) + tTextMarginY
+  [819] getlocal 26 ............................. <tTargetRect>
+  [821] pushint8 3 .............................. <3>
+  [823] getlocal 26 ............................. <tTargetRect>
+  [825] pushint8 3 .............................. <3>
+  [827] pusharglist 2 ........................... <tTargetRect, 3>
+  [829] objcall 202 ............................. <tTargetRect[3]>
+  [831] getprop 692 ............................. <pItemWidth>
+  [834] getprop 743 ............................. <pItemMarginX>
+  [837] add ..................................... <pItemWidth + pItemMarginX>
+  [838] getlocal 8 .............................. <tX>
+  [840] mul ..................................... <(pItemWidth + pItemMarginX) * tX>
+  [841] add ..................................... <tTargetRect[3] + ((pItemWidth + pItemMarginX) * tX)>
+  [842] getprop 692 ............................. <pItemWidth>
+  [845] getlocal 14 ............................. <tImgWd>
+  [847] sub ..................................... <pItemWidth - tImgWd>
+  [848] pushint8 2 .............................. <2>
+  [850] div ..................................... <(pItemWidth - tImgWd) / 2>
+  [851] add ..................................... <tTargetRect[3] + ((pItemWidth + pItemMarginX) * tX) + ((pItemWidth - tImgWd) / 2)>
+  [852] pusharglistnoret 3 ...................... <tTargetRect, 3, tTargetRect[3] + ((pItemWidth + pItemMarginX) * tX) + ((pItemWidth - tImgWd) / 2)>
+  [854] objcall 287 ............................. tTargetRect[3] = tTargetRect[3] + ((pItemWidth + pItemMarginX) * tX) + ((pItemWidth - tImgWd) / 2)
+  [857] getlocal 26 ............................. <tTargetRect>
+  [859] pushint8 4 .............................. <4>
+  [861] getlocal 26 ............................. <tTargetRect>
+  [863] pushint8 4 .............................. <4>
+  [865] pusharglist 2 ........................... <tTargetRect, 4>
+  [867] objcall 202 ............................. <tTargetRect[4]>
+  [869] getprop 693 ............................. <pItemHeight>
+  [872] getprop 744 ............................. <pItemMarginY>
+  [875] add ..................................... <pItemHeight + pItemMarginY>
+  [876] getlocal 7 .............................. <tY>
+  [878] mul ..................................... <(pItemHeight + pItemMarginY) * tY>
+  [879] add ..................................... <tTargetRect[4] + ((pItemHeight + pItemMarginY) * tY)>
+  [880] getlocal 20 ............................. <tTextMarginY>
+  [882] add ..................................... <tTargetRect[4] + ((pItemHeight + pItemMarginY) * tY) + tTextMarginY>
+  [883] pusharglistnoret 3 ...................... <tTargetRect, 4, tTargetRect[4] + ((pItemHeight + pItemMarginY) * tY) + tTextMarginY>
+  [885] objcall 287 ............................. tTargetRect[4] = tTargetRect[4] + ((pItemHeight + pItemMarginY) * tY) + tTextMarginY
+  [888] getlocal 26 ............................. <tTargetRect>
+  [890] pushint8 2 .............................. <2>
+  [892] getlocal 26 ............................. <tTargetRect>
+  [894] pushint8 2 .............................. <2>
+  [896] pusharglist 2 ........................... <tTargetRect, 2>
+  [898] objcall 202 ............................. <tTargetRect[2]>
+  [900] getlocal 21 ............................. <tLineSpace>
+  [902] getlocal 22 ............................. <i>
+  [904] pushint8 1 .............................. <1>
+  [906] sub ..................................... <i - 1>
+  [907] mul ..................................... <tLineSpace * (i - 1)>
+  [908] add ..................................... <tTargetRect[2] + (tLineSpace * (i - 1))>
+  [909] pusharglistnoret 3 ...................... <tTargetRect, 2, tTargetRect[2] + (tLineSpace * (i - 1))>
+  [911] objcall 287 ............................. tTargetRect[2] = tTargetRect[2] + (tLineSpace * (i - 1))
+  [914] getlocal 26 ............................. <tTargetRect>
+  [916] pushint8 4 .............................. <4>
+  [918] getlocal 26 ............................. <tTargetRect>
+  [920] pushint8 4 .............................. <4>
+  [922] pusharglist 2 ........................... <tTargetRect, 4>
+  [924] objcall 202 ............................. <tTargetRect[4]>
+  [926] getlocal 21 ............................. <tLineSpace>
+  [928] getlocal 22 ............................. <i>
+  [930] pushint8 1 .............................. <1>
+  [932] sub ..................................... <i - 1>
+  [933] mul ..................................... <tLineSpace * (i - 1)>
+  [934] add ..................................... <tTargetRect[4] + (tLineSpace * (i - 1))>
+  [935] pusharglistnoret 3 ...................... <tTargetRect, 4, tTargetRect[4] + (tLineSpace * (i - 1))>
+  [937] objcall 287 ............................. tTargetRect[4] = tTargetRect[4] + (tLineSpace * (i - 1))
+  [940] getparam 1 .............................. <tImg>
+  [942] getlocal 23 ............................. <tTextImg>
+  [944] getlocal 26 ............................. <tTargetRect>
+  [946] getlocal 25 ............................. <tSourceRect>
+  [948] pushsymb 288 ............................ <#ink>
+  [951] pushint8 36 ............................. <36>
+  [953] pushsymb 289 ............................ <#maskImage>
+  [956] getlocal 23 ............................. <tTextImg>
+  [958] pusharglist 1 ........................... <tTextImg>
+  [960] objcall 290 ............................. <tTextImg.createMatte()>
+  [963] pusharglist 4 ........................... <[#ink: 36, #maskImage: tTextImg.createMatte()]>
+  [965] pushproplist ............................ <[#ink: 36, #maskImage: tTextImg.createMatte()]>
+  [966] pusharglistnoret 5 ...................... <tImg, tTextImg, tTargetRect, tSourceRect, [#ink: 36, #maskImage: tTextImg.createMatte()]>
+  [968] objcall 291 ............................. tImg.copyPixels(tTextImg, tTargetRect, tSourceRect, [#ink: 36, #maskImage: tTextImg.createMatte()])
+  [971] pushint8 1
+  [973] getlocal 22
+  [975] add
+  [976] setlocal 22
+  [978] endrepeat [546]
+  [981] pushint8 1
+  [983] getlocal 8
+  [985] add
+  [986] setlocal 8
+  [988] endrepeat [142]
+  [991] pushint8 1
+  [993] getlocal 7
+  [995] add
+  [996] setlocal 7
+  [998] endrepeat [127]
+  [1001] getprop 755 ............................ <pOwner>
+  [1004] jmpifz [1018] .......................... if pOwner then
+  [1007] getparam 0 ............................. <me>
+  [1009] getparam 1 ............................. <tImg>
+  [1011] pusharglist 2 .......................... <me, tImg>
+  [1013] objcall 734 ............................ <me.renderEjectImage(tImg)>
+  [1016] setparam 1 ............................. tImg = me.renderEjectImage(tImg)
+  [1018] getparam 1 ............................. <tImg>
+  [1020] pusharglistnoret 1 ..................... <tImg>
+  [1022] extcall 142 ............................ return tImg
+  [1024] ret
+end
+
+on renderEjectImage me, tImg
+  [  0] getprop 692 ............................. <pItemWidth>
+  [  3] getprop 743 ............................. <pItemMarginX>
+  [  6] add ..................................... <pItemWidth + pItemMarginX>
+  [  7] getprop 745 ............................. <pDiskArrayWidth>
+  [ 10] mul ..................................... <(pItemWidth + pItemMarginX) * pDiskArrayWidth>
+  [ 11] getprop 743 ............................. <pItemMarginX>
+  [ 14] sub ..................................... <((pItemWidth + pItemMarginX) * pDiskArrayWidth) - pItemMarginX>
+  [ 15] setlocal 0 .............................. tWidth = ((pItemWidth + pItemMarginX) * pDiskArrayWidth) - pItemMarginX
+  [ 17] getprop 693 ............................. <pItemHeight>
+  [ 20] getprop 744 ............................. <pItemMarginY>
+  [ 23] add ..................................... <pItemHeight + pItemMarginY>
+  [ 24] getprop 746 ............................. <pDiskArrayHeight>
+  [ 27] mul ..................................... <(pItemHeight + pItemMarginY) * pDiskArrayHeight>
+  [ 28] getprop 744 ............................. <pItemMarginY>
+  [ 31] sub ..................................... <((pItemHeight + pItemMarginY) * pDiskArrayHeight) - pItemMarginY>
+  [ 32] setlocal 1 .............................. tHeight = ((pItemHeight + pItemMarginY) * pDiskArrayHeight) - pItemMarginY
+  [ 34] getparam 1 .............................. <tImg>
+  [ 36] pusharglist 1 ........................... <tImg>
+  [ 38] extcall 201 ............................. <voidp(tImg)>
+  [ 40] jmpifz [ 56] ............................ if voidp(tImg) then
+  [ 43] getlocal 0 .............................. <tWidth>
+  [ 45] getlocal 1 .............................. <tHeight>
+  [ 47] pushint8 32 ............................. <32>
+  [ 49] pusharglist 3 ........................... <tWidth, tHeight, 32>
+  [ 51] extcall 283 ............................. <image(tWidth, tHeight, 32)>
+  [ 54] setparam 1 .............................. tImg = image(tWidth, tHeight, 32)
+  [ 56] getprop 741 ............................. <pSelectedEject>
+  [ 59] jmpifz [ 75] ............................ if pSelectedEject then / else
+  [ 62] getprop 752 ............................. <pEjectNameSelected>
+  [ 65] pusharglist 1 ........................... <pEjectNameSelected>
+  [ 67] extcall 285 ............................. <getMember(pEjectNameSelected)>
+  [ 70] setlocal 2 .............................. tmember = getMember(pEjectNameSelected)
+  [ 72] jmp [ 85]
+  [ 75] getprop 751 ............................. <pEjectName>
+  [ 78] pusharglist 1 ........................... <pEjectName>
+  [ 80] extcall 285 ............................. <getMember(pEjectName)>
+  [ 83] setlocal 2 .............................. tmember = getMember(pEjectName)
+  [ 85] getprop 706 ............................. <pSelectedDisk>
+  [ 88] pushint8 1 .............................. <1>
+  [ 90] lt ...................................... <pSelectedDisk < 1>
+  [ 91] getprop 706 ............................. <pSelectedDisk>
+  [ 94] getprop 120 ............................. <pDiskList>
+  [ 96] getobjprop 200 .......................... <pDiskList.count>
+  [ 98] gt ...................................... <pSelectedDisk > pDiskList.count>
+  [ 99] or ...................................... <(pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count)>
+  [100] jmpifz [109] ............................ if (pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count) then
+  [103] getparam 1 .............................. <tImg>
+  [105] pusharglistnoret 1 ...................... <tImg>
+  [107] extcall 142 ............................. return tImg
+  [109] getprop 120 ............................. <pDiskList>
+  [111] getprop 706 ............................. <pSelectedDisk>
+  [114] pusharglist 2 ........................... <pDiskList, pSelectedDisk>
+  [116] objcall 202 ............................. <pDiskList[pSelectedDisk]>
+  [118] pusharglist 1 ........................... <pDiskList[pSelectedDisk]>
+  [120] extcall 201 ............................. <voidp(pDiskList[pSelectedDisk])>
+  [122] jmpifz [131] ............................ if voidp(pDiskList[pSelectedDisk]) then
+  [125] getparam 1 .............................. <tImg>
+  [127] pusharglistnoret 1 ...................... <tImg>
+  [129] extcall 142 ............................. return tImg
+  [131] getprop 706 ............................. <pSelectedDisk>
+  [134] pushint8 1 .............................. <1>
+  [136] sub ..................................... <pSelectedDisk - 1>
+  [137] getprop 745 ............................. <pDiskArrayWidth>
+  [140] div ..................................... <(pSelectedDisk - 1) / pDiskArrayWidth>
+  [141] setlocal 3 .............................. tY = (pSelectedDisk - 1) / pDiskArrayWidth
+  [143] getprop 706 ............................. <pSelectedDisk>
+  [146] pushint8 1 .............................. <1>
+  [148] sub ..................................... <pSelectedDisk - 1>
+  [149] getprop 745 ............................. <pDiskArrayWidth>
+  [152] mod ..................................... <(pSelectedDisk - 1) mod pDiskArrayWidth>
+  [153] setlocal 4 .............................. tX = (pSelectedDisk - 1) mod pDiskArrayWidth
+  [155] getlocal 2 .............................. <tmember>
+  [157] pushzero ................................ <0>
+  [158] nteq .................................... <tmember <> 0>
+  [159] jmpifz [388] ............................ if tmember <> 0 then
+  [162] getlocal 2 .............................. <tmember>
+  [164] getobjprop 283 .......................... <tmember.image>
+  [167] setlocal 5 .............................. tSourceImg = tmember.image
+  [169] getlocal 5 .............................. <tSourceImg>
+  [171] getobjprop 286 .......................... <tSourceImg.rect>
+  [174] setlocal 6 .............................. tRect = tSourceImg.rect
+  [176] getlocal 6 .............................. <tRect>
+  [178] pushint8 3 .............................. <3>
+  [180] pusharglist 2 ........................... <tRect, 3>
+  [182] objcall 202 ............................. <tRect[3]>
+  [184] getlocal 6 .............................. <tRect>
+  [186] pushint8 1 .............................. <1>
+  [188] pusharglist 2 ........................... <tRect, 1>
+  [190] objcall 202 ............................. <tRect[1]>
+  [192] sub ..................................... <tRect[3] - tRect[1]>
+  [193] setlocal 7 .............................. tImgWd = tRect[3] - tRect[1]
+  [195] getlocal 6 .............................. <tRect>
+  [197] pushint8 4 .............................. <4>
+  [199] pusharglist 2 ........................... <tRect, 4>
+  [201] objcall 202 ............................. <tRect[4]>
+  [203] getlocal 6 .............................. <tRect>
+  [205] pushint8 2 .............................. <2>
+  [207] pusharglist 2 ........................... <tRect, 2>
+  [209] objcall 202 ............................. <tRect[2]>
+  [211] sub ..................................... <tRect[4] - tRect[2]>
+  [212] setlocal 8 .............................. tImgHt = tRect[4] - tRect[2]
+  [214] getlocal 6 .............................. <tRect>
+  [216] pushint8 1 .............................. <1>
+  [218] getlocal 6 .............................. <tRect>
+  [220] pushint8 1 .............................. <1>
+  [222] pusharglist 2 ........................... <tRect, 1>
+  [224] objcall 202 ............................. <tRect[1]>
+  [226] getprop 692 ............................. <pItemWidth>
+  [229] getprop 743 ............................. <pItemMarginX>
+  [232] add ..................................... <pItemWidth + pItemMarginX>
+  [233] getlocal 4 .............................. <tX>
+  [235] mul ..................................... <(pItemWidth + pItemMarginX) * tX>
+  [236] add ..................................... <tRect[1] + ((pItemWidth + pItemMarginX) * tX)>
+  [237] getprop 692 ............................. <pItemWidth>
+  [240] getlocal 7 .............................. <tImgWd>
+  [242] sub ..................................... <pItemWidth - tImgWd>
+  [243] add ..................................... <tRect[1] + ((pItemWidth + pItemMarginX) * tX) + (pItemWidth - tImgWd)>
+  [244] pusharglistnoret 3 ...................... <tRect, 1, tRect[1] + ((pItemWidth + pItemMarginX) * tX) + (pItemWidth - tImgWd)>
+  [246] objcall 287 ............................. tRect[1] = tRect[1] + ((pItemWidth + pItemMarginX) * tX) + (pItemWidth - tImgWd)
+  [249] getlocal 6 .............................. <tRect>
+  [251] pushint8 2 .............................. <2>
+  [253] getlocal 6 .............................. <tRect>
+  [255] pushint8 2 .............................. <2>
+  [257] pusharglist 2 ........................... <tRect, 2>
+  [259] objcall 202 ............................. <tRect[2]>
+  [261] getprop 693 ............................. <pItemHeight>
+  [264] getprop 744 ............................. <pItemMarginY>
+  [267] add ..................................... <pItemHeight + pItemMarginY>
+  [268] getlocal 3 .............................. <tY>
+  [270] mul ..................................... <(pItemHeight + pItemMarginY) * tY>
+  [271] add ..................................... <tRect[2] + ((pItemHeight + pItemMarginY) * tY)>
+  [272] getprop 693 ............................. <pItemHeight>
+  [275] getlocal 8 .............................. <tImgHt>
+  [277] sub ..................................... <pItemHeight - tImgHt>
+  [278] add ..................................... <tRect[2] + ((pItemHeight + pItemMarginY) * tY) + (pItemHeight - tImgHt)>
+  [279] pusharglistnoret 3 ...................... <tRect, 2, tRect[2] + ((pItemHeight + pItemMarginY) * tY) + (pItemHeight - tImgHt)>
+  [281] objcall 287 ............................. tRect[2] = tRect[2] + ((pItemHeight + pItemMarginY) * tY) + (pItemHeight - tImgHt)
+  [284] getlocal 6 .............................. <tRect>
+  [286] pushint8 3 .............................. <3>
+  [288] getlocal 6 .............................. <tRect>
+  [290] pushint8 3 .............................. <3>
+  [292] pusharglist 2 ........................... <tRect, 3>
+  [294] objcall 202 ............................. <tRect[3]>
+  [296] getprop 692 ............................. <pItemWidth>
+  [299] getprop 743 ............................. <pItemMarginX>
+  [302] add ..................................... <pItemWidth + pItemMarginX>
+  [303] getlocal 4 .............................. <tX>
+  [305] mul ..................................... <(pItemWidth + pItemMarginX) * tX>
+  [306] add ..................................... <tRect[3] + ((pItemWidth + pItemMarginX) * tX)>
+  [307] getprop 692 ............................. <pItemWidth>
+  [310] getlocal 7 .............................. <tImgWd>
+  [312] sub ..................................... <pItemWidth - tImgWd>
+  [313] add ..................................... <tRect[3] + ((pItemWidth + pItemMarginX) * tX) + (pItemWidth - tImgWd)>
+  [314] pusharglistnoret 3 ...................... <tRect, 3, tRect[3] + ((pItemWidth + pItemMarginX) * tX) + (pItemWidth - tImgWd)>
+  [316] objcall 287 ............................. tRect[3] = tRect[3] + ((pItemWidth + pItemMarginX) * tX) + (pItemWidth - tImgWd)
+  [319] getlocal 6 .............................. <tRect>
+  [321] pushint8 4 .............................. <4>
+  [323] getlocal 6 .............................. <tRect>
+  [325] pushint8 4 .............................. <4>
+  [327] pusharglist 2 ........................... <tRect, 4>
+  [329] objcall 202 ............................. <tRect[4]>
+  [331] getprop 693 ............................. <pItemHeight>
+  [334] getprop 744 ............................. <pItemMarginY>
+  [337] add ..................................... <pItemHeight + pItemMarginY>
+  [338] getlocal 3 .............................. <tY>
+  [340] mul ..................................... <(pItemHeight + pItemMarginY) * tY>
+  [341] add ..................................... <tRect[4] + ((pItemHeight + pItemMarginY) * tY)>
+  [342] getprop 693 ............................. <pItemHeight>
+  [345] getlocal 8 .............................. <tImgHt>
+  [347] sub ..................................... <pItemHeight - tImgHt>
+  [348] add ..................................... <tRect[4] + ((pItemHeight + pItemMarginY) * tY) + (pItemHeight - tImgHt)>
+  [349] pusharglistnoret 3 ...................... <tRect, 4, tRect[4] + ((pItemHeight + pItemMarginY) * tY) + (pItemHeight - tImgHt)>
+  [351] objcall 287 ............................. tRect[4] = tRect[4] + ((pItemHeight + pItemMarginY) * tY) + (pItemHeight - tImgHt)
+  [354] getparam 1 .............................. <tImg>
+  [356] getlocal 5 .............................. <tSourceImg>
+  [358] getlocal 6 .............................. <tRect>
+  [360] getlocal 5 .............................. <tSourceImg>
+  [362] getobjprop 286 .......................... <tSourceImg.rect>
+  [365] pushsymb 288 ............................ <#ink>
+  [368] pushint8 8 .............................. <8>
+  [370] pushsymb 289 ............................ <#maskImage>
+  [373] getlocal 5 .............................. <tSourceImg>
+  [375] pusharglist 1 ........................... <tSourceImg>
+  [377] objcall 290 ............................. <tSourceImg.createMatte()>
+  [380] pusharglist 4 ........................... <[#ink: 8, #maskImage: tSourceImg.createMatte()]>
+  [382] pushproplist ............................ <[#ink: 8, #maskImage: tSourceImg.createMatte()]>
+  [383] pusharglistnoret 5 ...................... <tImg, tSourceImg, tRect, tSourceImg.rect, [#ink: 8, #maskImage: tSourceImg.createMatte()]>
+  [385] objcall 291 ............................. tImg.copyPixels(tSourceImg, tRect, tSourceImg.rect, [#ink: 8, #maskImage: tSourceImg.createMatte()])
+  [388] getparam 1 .............................. <tImg>
+  [390] pusharglistnoret 1 ...................... <tImg>
+  [392] extcall 142 ............................. return tImg
+  [394] ret
+end
+
+on getDiskName me, tIndex
+  [  0] getparam 1 .............................. <tIndex>
+  [  2] pushint8 1 .............................. <1>
+  [  4] lt ...................................... <tIndex < 1>
+  [  5] getparam 1 .............................. <tIndex>
+  [  7] getprop 120 ............................. <pDiskList>
+  [  9] getobjprop 200 .......................... <pDiskList.count>
+  [ 11] gt ...................................... <tIndex > pDiskList.count>
+  [ 12] or ...................................... <(tIndex < 1) or (tIndex > pDiskList.count)>
+  [ 13] jmpifz [ 23] ............................ if (tIndex < 1) or (tIndex > pDiskList.count) then
+  [ 16] getprop 753 ............................. <pTextEmpty>
+  [ 19] pusharglistnoret 1 ...................... <pTextEmpty>
+  [ 21] extcall 142 ............................. return pTextEmpty
+  [ 23] getprop 120 ............................. <pDiskList>
+  [ 25] getparam 1 .............................. <tIndex>
+  [ 27] pusharglist 2 ........................... <pDiskList, tIndex>
+  [ 29] objcall 202 ............................. <pDiskList[tIndex]>
+  [ 31] pusharglist 1 ........................... <pDiskList[tIndex]>
+  [ 33] extcall 401 ............................. <ilk(pDiskList[tIndex])>
+  [ 36] pushsymb 402 ............................ <#propList>
+  [ 39] eq ...................................... <ilk(pDiskList[tIndex]) = #propList>
+  [ 40] jmpifz [ 85] ............................ if ilk(pDiskList[tIndex]) = #propList then
+  [ 43] getprop 120 ............................. <pDiskList>
+  [ 45] getparam 1 .............................. <tIndex>
+  [ 47] pusharglist 2 ........................... <pDiskList, tIndex>
+  [ 49] objcall 202 ............................. <pDiskList[tIndex]>
+  [ 51] pushsymb 342 ............................ <#name>
+  [ 54] pusharglist 2 ........................... <pDiskList[tIndex], #name>
+  [ 56] objcall 202 ............................. <pDiskList[tIndex][#name]>
+  [ 58] pusharglist 1 ........................... <pDiskList[tIndex][#name]>
+  [ 60] extcall 201 ............................. <voidp(pDiskList[tIndex][#name])>
+  [ 62] not ..................................... <not voidp(pDiskList[tIndex][#name])>
+  [ 63] jmpifz [ 85] ............................ if not voidp(pDiskList[tIndex][#name]) then
+  [ 66] getprop 120 ............................. <pDiskList>
+  [ 68] getparam 1 .............................. <tIndex>
+  [ 70] pusharglist 2 ........................... <pDiskList, tIndex>
+  [ 72] objcall 202 ............................. <pDiskList[tIndex]>
+  [ 74] pushsymb 342 ............................ <#name>
+  [ 77] pusharglist 2 ........................... <pDiskList[tIndex], #name>
+  [ 79] objcall 202 ............................. <pDiskList[tIndex][#name]>
+  [ 81] pusharglistnoret 1 ...................... <pDiskList[tIndex][#name]>
+  [ 83] extcall 142 ............................. return pDiskList[tIndex][#name]
+  [ 85] getprop 753 ............................. <pTextEmpty>
+  [ 88] pusharglistnoret 1 ...................... <pTextEmpty>
+  [ 90] extcall 142 ............................. return pTextEmpty
+  [ 92] ret
+end
+
+on getDiskAuthor me, tIndex
+  [  0] pushzero ................................ <0>
+  [  1] setlocal 0 .............................. tLoad = 0
+  [  3] getparam 1 .............................. <tIndex>
+  [  5] pushint8 1 .............................. <1>
+  [  7] lt ...................................... <tIndex < 1>
+  [  8] getparam 1 .............................. <tIndex>
+  [ 10] getprop 120 ............................. <pDiskList>
+  [ 12] getobjprop 200 .......................... <pDiskList.count>
+  [ 14] gt ...................................... <tIndex > pDiskList.count>
+  [ 15] or ...................................... <(tIndex < 1) or (tIndex > pDiskList.count)>
+  [ 16] jmpifz [ 26] ............................ if (tIndex < 1) or (tIndex > pDiskList.count) then / else
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] setlocal 0 .............................. tLoad = 1
+  [ 23] jmp [ 95]
+  [ 26] getprop 120 ............................. <pDiskList>
+  [ 28] getparam 1 .............................. <tIndex>
+  [ 30] pusharglist 2 ........................... <pDiskList, tIndex>
+  [ 32] objcall 202 ............................. <pDiskList[tIndex]>
+  [ 34] pusharglist 1 ........................... <pDiskList[tIndex]>
+  [ 36] extcall 401 ............................. <ilk(pDiskList[tIndex])>
+  [ 39] pushsymb 402 ............................ <#propList>
+  [ 42] eq ...................................... <ilk(pDiskList[tIndex]) = #propList>
+  [ 43] jmpifz [ 91] ............................ if ilk(pDiskList[tIndex]) = #propList then / else
+  [ 46] getprop 120 ............................. <pDiskList>
+  [ 48] getparam 1 .............................. <tIndex>
+  [ 50] pusharglist 2 ........................... <pDiskList, tIndex>
+  [ 52] objcall 202 ............................. <pDiskList[tIndex]>
+  [ 54] pushsymb 407 ............................ <#author>
+  [ 57] pusharglist 2 ........................... <pDiskList[tIndex], #author>
+  [ 59] objcall 202 ............................. <pDiskList[tIndex][#author]>
+  [ 61] pusharglist 1 ........................... <pDiskList[tIndex][#author]>
+  [ 63] extcall 201 ............................. <voidp(pDiskList[tIndex][#author])>
+  [ 65] not ..................................... <not voidp(pDiskList[tIndex][#author])>
+  [ 66] jmpifz [ 88] ............................ if not voidp(pDiskList[tIndex][#author]) then
+  [ 69] getprop 120 ............................. <pDiskList>
+  [ 71] getparam 1 .............................. <tIndex>
+  [ 73] pusharglist 2 ........................... <pDiskList, tIndex>
+  [ 75] objcall 202 ............................. <pDiskList[tIndex]>
+  [ 77] pushsymb 407 ............................ <#author>
+  [ 80] pusharglist 2 ........................... <pDiskList[tIndex], #author>
+  [ 82] objcall 202 ............................. <pDiskList[tIndex][#author]>
+  [ 84] pusharglistnoret 1 ...................... <pDiskList[tIndex][#author]>
+  [ 86] extcall 142 ............................. return pDiskList[tIndex][#author]
+  [ 88] jmp [ 95]
+  [ 91] pushint8 1 .............................. <1>
+  [ 93] setlocal 0 .............................. tLoad = 1
+  [ 95] getlocal 0 .............................. <tLoad>
+  [ 97] getprop 755 ............................. <pOwner>
+  [100] and ..................................... <tLoad and pOwner>
+  [101] jmpifz [111] ............................ if tLoad and pOwner then
+  [104] getprop 754 ............................. <pTextLoadTrax>
+  [107] pusharglistnoret 1 ...................... <pTextLoadTrax>
+  [109] extcall 142 ............................. return pTextLoadTrax
+  [111] pushcons 15 ............................. <EMPTY>
+  [113] pusharglistnoret 1 ...................... <EMPTY>
+  [115] extcall 142 ............................. return EMPTY
+  [117] ret
+end
+
+on parseDiskList me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 338 .......................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] extcall 201 ............................. <voidp(tMsg.connection)>
+  [  9] jmpifz [ 17] ............................ if voidp(tMsg.connection) then
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 1 ...................... <0>
+  [ 15] extcall 142 ............................. return 0
+  [ 17] getparam 1 .............................. <tMsg>
+  [ 19] getchainedprop 338 ...................... <tMsg.connection>
+  [ 22] pusharglist 1 ........................... <tMsg.connection>
+  [ 24] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 27] setlocal 0 .............................. tSlotCount = tMsg.connection.GetIntFrom()
+  [ 29] pusharglist 0 ........................... <[]>
+  [ 31] pushlist ................................ <[]>
+  [ 32] setprop 120 ............................. pDiskList = []
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] setlocal 1
+  [ 38] getlocal 1
+  [ 40] getlocal 0 .............................. <tSlotCount>
+  [ 42] lteq
+  [ 43] jmpifz [ 66] ............................ repeat with i = 1 to tSlotCount
+  [ 46] getprop 120 ............................. <pDiskList>
+  [ 48] pusharglist 0 ........................... <>
+  [ 50] extcall 153 ............................. <VOID>
+  [ 52] pusharglistnoret 2 ...................... <pDiskList, VOID>
+  [ 54] objcall 343 ............................. pDiskList.add(VOID)
+  [ 57] pushint8 1
+  [ 59] getlocal 1
+  [ 61] add
+  [ 62] setlocal 1
+  [ 64] endrepeat [ 38]
+  [ 66] getparam 1 .............................. <tMsg>
+  [ 68] getchainedprop 338 ...................... <tMsg.connection>
+  [ 71] pusharglist 1 ........................... <tMsg.connection>
+  [ 73] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 76] setlocal 2 .............................. tDiskCount = tMsg.connection.GetIntFrom()
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] setlocal 1
+  [ 82] getlocal 1
+  [ 84] getlocal 2 .............................. <tDiskCount>
+  [ 86] lteq
+  [ 87] jmpifz [223] ............................ repeat with i = 1 to tDiskCount
+  [ 90] getparam 1 .............................. <tMsg>
+  [ 92] getchainedprop 338 ...................... <tMsg.connection>
+  [ 95] pusharglist 1 ........................... <tMsg.connection>
+  [ 97] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [100] setlocal 3 .............................. tSlot = tMsg.connection.GetIntFrom()
+  [102] getparam 1 .............................. <tMsg>
+  [104] getchainedprop 338 ...................... <tMsg.connection>
+  [107] pusharglist 1 ........................... <tMsg.connection>
+  [109] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [112] setlocal 4 .............................. tID = tMsg.connection.GetIntFrom()
+  [114] getparam 1 .............................. <tMsg>
+  [116] getchainedprop 338 ...................... <tMsg.connection>
+  [119] pusharglist 1 ........................... <tMsg.connection>
+  [121] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [124] setlocal 5 .............................. tLength = tMsg.connection.GetIntFrom()
+  [126] getparam 1 .............................. <tMsg>
+  [128] getchainedprop 338 ...................... <tMsg.connection>
+  [131] pusharglist 1 ........................... <tMsg.connection>
+  [133] objcall 340 ............................. <tMsg.connection.GetStrFrom()>
+  [136] setlocal 6 .............................. tName = tMsg.connection.GetStrFrom()
+  [138] getparam 1 .............................. <tMsg>
+  [140] getchainedprop 338 ...................... <tMsg.connection>
+  [143] pusharglist 1 ........................... <tMsg.connection>
+  [145] objcall 340 ............................. <tMsg.connection.GetStrFrom()>
+  [148] setlocal 7 .............................. tAuthor = tMsg.connection.GetStrFrom()
+  [150] getlocal 6 .............................. <tName>
+  [152] pushzero ................................ <0>
+  [153] pusharglist 2 ........................... <tName, 0>
+  [155] extcall 341 ............................. <convertSpecialChars(tName, 0)>
+  [158] setlocal 6 .............................. tName = convertSpecialChars(tName, 0)
+  [160] getlocal 7 .............................. <tAuthor>
+  [162] pushzero ................................ <0>
+  [163] pusharglist 2 ........................... <tAuthor, 0>
+  [165] extcall 341 ............................. <convertSpecialChars(tAuthor, 0)>
+  [168] setlocal 7 .............................. tAuthor = convertSpecialChars(tAuthor, 0)
+  [170] pushsymb 203 ............................ <#id>
+  [172] getlocal 4 .............................. <tID>
+  [174] pushsymb 342 ............................ <#name>
+  [177] getlocal 6 .............................. <tName>
+  [179] pushsymb 407 ............................ <#author>
+  [182] getlocal 7 .............................. <tAuthor>
+  [184] pusharglist 6 ........................... <[#id: tID, #name: tName, #author: tAuthor]>
+  [186] pushproplist ............................ <[#id: tID, #name: tName, #author: tAuthor]>
+  [187] setlocal 8 .............................. tDisk = [#id: tID, #name: tName, #author: tAuthor]
+  [189] getlocal 3 .............................. <tSlot>
+  [191] pushint8 1 .............................. <1>
+  [193] gteq .................................... <tSlot >= 1>
+  [194] getlocal 3 .............................. <tSlot>
+  [196] getlocal 0 .............................. <tSlotCount>
+  [198] lteq .................................... <tSlot <= tSlotCount>
+  [199] and ..................................... <(tSlot >= 1) and (tSlot <= tSlotCount)>
+  [200] jmpifz [214] ............................ if (tSlot >= 1) and (tSlot <= tSlotCount) then
+  [203] getprop 120 ............................. <pDiskList>
+  [205] getlocal 3 .............................. <tSlot>
+  [207] getlocal 8 .............................. <tDisk>
+  [209] pusharglistnoret 3 ...................... <pDiskList, tSlot, tDisk>
+  [211] objcall 287 ............................. pDiskList[tSlot] = tDisk
+  [214] pushint8 1
+  [216] getlocal 1
+  [218] add
+  [219] setlocal 1
+  [221] endrepeat [ 82]
+  [223] pusharglist 0 ........................... <>
+  [225] extcall 153 ............................. <VOID>
+  [227] setprop 708 ............................. pDiskListImage = VOID
+  [230] pushint8 1 .............................. <1>
+  [232] pusharglistnoret 1 ...................... <1>
+  [234] extcall 142 ............................. return 1
+  [236] ret
+end
+
+on showLoadDisk me
+  [  0] getprop 755 ............................. <pOwner>
+  [  3] jmpifz [ 20] ............................ if pOwner then
+  [  6] getprop 706 ............................. <pSelectedDisk>
+  [  9] setprop 742 ............................. pSelectedLoad = pSelectedDisk
+  [ 12] pushsymb 457 ............................ <#show_select_disk>
+  [ 15] pusharglistnoret 1 ...................... <#show_select_disk>
+  [ 17] extcall 508 ............................. executeMessage(#show_select_disk)
+  [ 20] ret
+end
+
+on insertDisk me, tID
+  [  0] getprop 742 ............................. <pSelectedLoad>
+  [  3] pushint8 1 .............................. <1>
+  [  5] lt ...................................... <pSelectedLoad < 1>
+  [  6] getprop 742 ............................. <pSelectedLoad>
+  [  9] getprop 120 ............................. <pDiskList>
+  [ 11] getobjprop 200 .......................... <pDiskList.count>
+  [ 13] gt ...................................... <pSelectedLoad > pDiskList.count>
+  [ 14] or ...................................... <(pSelectedLoad < 1) or (pSelectedLoad > pDiskList.count)>
+  [ 15] jmpifz [ 23] ............................ if (pSelectedLoad < 1) or (pSelectedLoad > pDiskList.count) then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 142 ............................. return 0
+  [ 23] getprop 120 ............................. <pDiskList>
+  [ 25] getprop 742 ............................. <pSelectedLoad>
+  [ 28] pusharglist 2 ........................... <pDiskList, pSelectedLoad>
+  [ 30] objcall 202 ............................. <pDiskList[pSelectedLoad]>
+  [ 32] pusharglist 1 ........................... <pDiskList[pSelectedLoad]>
+  [ 34] extcall 201 ............................. <voidp(pDiskList[pSelectedLoad])>
+  [ 36] not ..................................... <not voidp(pDiskList[pSelectedLoad])>
+  [ 37] jmpifz [ 45] ............................ if not voidp(pDiskList[pSelectedLoad]) then
+  [ 40] pushzero ................................ <0>
+  [ 41] pusharglistnoret 1 ...................... <0>
+  [ 43] extcall 142 ............................. return 0
+  [ 45] getprop 121 ............................. <pConnectionId>
+  [ 47] pusharglist 1 ........................... <pConnectionId>
+  [ 49] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 51] pushzero ................................ <0>
+  [ 52] nteq .................................... <getConnection(pConnectionId) <> 0>
+  [ 53] jmpifz [ 86] ............................ if getConnection(pConnectionId) <> 0 then
+  [ 56] getprop 121 ............................. <pConnectionId>
+  [ 58] pusharglist 1 ........................... <pConnectionId>
+  [ 60] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 62] pushcons 16 ............................. <"ADD_JUKEBOX_DISC">
+  [ 64] pushsymb 363 ............................ <#integer>
+  [ 67] getparam 1 .............................. <tID>
+  [ 69] pushsymb 363 ............................ <#integer>
+  [ 72] getprop 742 ............................. <pSelectedLoad>
+  [ 75] pusharglist 4 ........................... <[#integer: tID, #integer: pSelectedLoad]>
+  [ 77] pushproplist ............................ <[#integer: tID, #integer: pSelectedLoad]>
+  [ 78] pusharglist 3 ........................... <getConnection(pConnectionId), "ADD_JUKEBOX_DISC", [#integer: tID, #integer: pSelectedLoad]>
+  [ 80] objcall 157 ............................. <getConnection(pConnectionId).send("ADD_JUKEBOX_DISC", [#integer: tID, #integer: pSelectedLoad])>
+  [ 82] pusharglistnoret 1 ...................... <getConnection(pConnectionId).send("ADD_JUKEBOX_DISC", [#integer: tID, #integer: pSelectedLoad])>
+  [ 84] extcall 142 ............................. return getConnection(pConnectionId).send("ADD_JUKEBOX_DISC", [#integer: tID, #integer: pSelectedLoad])
+  [ 86] pushzero ................................ <0>
+  [ 87] pusharglistnoret 1 ...................... <0>
+  [ 89] extcall 142 ............................. return 0
+  [ 91] ret
+end
+
+on removeDisk me
+  [  0] getprop 706 ............................. <pSelectedDisk>
+  [  3] pushint8 1 .............................. <1>
+  [  5] lt ...................................... <pSelectedDisk < 1>
+  [  6] getprop 706 ............................. <pSelectedDisk>
+  [  9] getprop 120 ............................. <pDiskList>
+  [ 11] getobjprop 200 .......................... <pDiskList.count>
+  [ 13] gt ...................................... <pSelectedDisk > pDiskList.count>
+  [ 14] or ...................................... <(pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count)>
+  [ 15] jmpifz [ 23] ............................ if (pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count) then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 142 ............................. return 0
+  [ 23] getprop 120 ............................. <pDiskList>
+  [ 25] getprop 706 ............................. <pSelectedDisk>
+  [ 28] pusharglist 2 ........................... <pDiskList, pSelectedDisk>
+  [ 30] objcall 202 ............................. <pDiskList[pSelectedDisk]>
+  [ 32] pusharglist 1 ........................... <pDiskList[pSelectedDisk]>
+  [ 34] extcall 201 ............................. <voidp(pDiskList[pSelectedDisk])>
+  [ 36] jmpifz [ 44] ............................ if voidp(pDiskList[pSelectedDisk]) then
+  [ 39] pushzero ................................ <0>
+  [ 40] pusharglistnoret 1 ...................... <0>
+  [ 42] extcall 142 ............................. return 0
+  [ 44] getprop 120 ............................. <pDiskList>
+  [ 46] getprop 706 ............................. <pSelectedDisk>
+  [ 49] pusharglist 0 ........................... <>
+  [ 51] extcall 153 ............................. <VOID>
+  [ 53] pusharglistnoret 3 ...................... <pDiskList, pSelectedDisk, VOID>
+  [ 55] objcall 287 ............................. pDiskList[pSelectedDisk] = VOID
+  [ 58] getprop 121 ............................. <pConnectionId>
+  [ 60] pusharglist 1 ........................... <pConnectionId>
+  [ 62] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 64] pushzero ................................ <0>
+  [ 65] nteq .................................... <getConnection(pConnectionId) <> 0>
+  [ 66] jmpifz [ 94] ............................ if getConnection(pConnectionId) <> 0 then
+  [ 69] getprop 121 ............................. <pConnectionId>
+  [ 71] pusharglist 1 ........................... <pConnectionId>
+  [ 73] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 75] pushcons 17 ............................. <"REMOVE_JUKEBOX_DISC">
+  [ 77] pushsymb 363 ............................ <#integer>
+  [ 80] getprop 706 ............................. <pSelectedDisk>
+  [ 83] pusharglist 2 ........................... <[#integer: pSelectedDisk]>
+  [ 85] pushproplist ............................ <[#integer: pSelectedDisk]>
+  [ 86] pusharglist 3 ........................... <getConnection(pConnectionId), "REMOVE_JUKEBOX_DISC", [#integer: pSelectedDisk]>
+  [ 88] objcall 157 ............................. <getConnection(pConnectionId).send("REMOVE_JUKEBOX_DISC", [#integer: pSelectedDisk])>
+  [ 90] pusharglistnoret 1 ...................... <getConnection(pConnectionId).send("REMOVE_JUKEBOX_DISC", [#integer: pSelectedDisk])>
+  [ 92] extcall 142 ............................. return getConnection(pConnectionId).send("REMOVE_JUKEBOX_DISC", [#integer: pSelectedDisk])
+  [ 94] pushzero ................................ <0>
+  [ 95] pusharglistnoret 1 ...................... <0>
+  [ 97] extcall 142 ............................. return 0
+  [ 99] ret
+end
+
+on addPlaylistDisk me
+  [  0] getprop 706 ............................. <pSelectedDisk>
+  [  3] pushint8 1 .............................. <1>
+  [  5] lt ...................................... <pSelectedDisk < 1>
+  [  6] getprop 706 ............................. <pSelectedDisk>
+  [  9] getprop 120 ............................. <pDiskList>
+  [ 11] getobjprop 200 .......................... <pDiskList.count>
+  [ 13] gt ...................................... <pSelectedDisk > pDiskList.count>
+  [ 14] or ...................................... <(pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count)>
+  [ 15] jmpifz [ 23] ............................ if (pSelectedDisk < 1) or (pSelectedDisk > pDiskList.count) then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 142 ............................. return 0
+  [ 23] getprop 120 ............................. <pDiskList>
+  [ 25] getprop 706 ............................. <pSelectedDisk>
+  [ 28] pusharglist 2 ........................... <pDiskList, pSelectedDisk>
+  [ 30] objcall 202 ............................. <pDiskList[pSelectedDisk]>
+  [ 32] pusharglist 1 ........................... <pDiskList[pSelectedDisk]>
+  [ 34] extcall 201 ............................. <voidp(pDiskList[pSelectedDisk])>
+  [ 36] jmpifz [ 44] ............................ if voidp(pDiskList[pSelectedDisk]) then
+  [ 39] pushzero ................................ <0>
+  [ 40] pusharglistnoret 1 ...................... <0>
+  [ 42] extcall 142 ............................. return 0
+  [ 44] getprop 120 ............................. <pDiskList>
+  [ 46] getprop 706 ............................. <pSelectedDisk>
+  [ 49] pusharglist 2 ........................... <pDiskList, pSelectedDisk>
+  [ 51] objcall 202 ............................. <pDiskList[pSelectedDisk]>
+  [ 53] pushsymb 203 ............................ <#id>
+  [ 55] pusharglist 2 ........................... <pDiskList[pSelectedDisk], #id>
+  [ 57] objcall 202 ............................. <pDiskList[pSelectedDisk][#id]>
+  [ 59] setlocal 0 .............................. tID = pDiskList[pSelectedDisk][#id]
+  [ 61] getprop 121 ............................. <pConnectionId>
+  [ 63] pusharglist 1 ........................... <pConnectionId>
+  [ 65] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 67] pushzero ................................ <0>
+  [ 68] nteq .................................... <getConnection(pConnectionId) <> 0>
+  [ 69] jmpifz [ 96] ............................ if getConnection(pConnectionId) <> 0 then
+  [ 72] getprop 121 ............................. <pConnectionId>
+  [ 74] pusharglist 1 ........................... <pConnectionId>
+  [ 76] extcall 156 ............................. <getConnection(pConnectionId)>
+  [ 78] pushcons 18 ............................. <"JUKEBOX_PLAYLIST_ADD">
+  [ 80] pushsymb 363 ............................ <#integer>
+  [ 83] getlocal 0 .............................. <tID>
+  [ 85] pusharglist 2 ........................... <[#integer: tID]>
+  [ 87] pushproplist ............................ <[#integer: tID]>
+  [ 88] pusharglist 3 ........................... <getConnection(pConnectionId), "JUKEBOX_PLAYLIST_ADD", [#integer: tID]>
+  [ 90] objcall 157 ............................. <getConnection(pConnectionId).send("JUKEBOX_PLAYLIST_ADD", [#integer: tID])>
+  [ 92] pusharglistnoret 1 ...................... <getConnection(pConnectionId).send("JUKEBOX_PLAYLIST_ADD", [#integer: tID])>
+  [ 94] extcall 142 ............................. return getConnection(pConnectionId).send("JUKEBOX_PLAYLIST_ADD", [#integer: tID])
+  [ 96] pushzero ................................ <0>
+  [ 97] pusharglistnoret 1 ...................... <0>
+  [ 99] extcall 142 ............................. return 0
+  [101] ret
+end

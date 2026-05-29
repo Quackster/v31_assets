@@ -1,0 +1,189 @@
+on setID me, tID
+  [  0] pushsymb 848 ............................ <#setID>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <[me]>
+  [  7] pushlist ................................ <[me]>
+  [  8] getparam 1 .............................. <tID>
+  [ 10] pusharglistnoret 3 ...................... <#setID, [me], tID>
+  [ 12] extcall 851 ............................. callAncestor(#setID, [me], tID)
+  [ 15] pushsymb 136 ............................ <#sound_machine_created>
+  [ 17] getparam 0 .............................. <me>
+  [ 19] pusharglist 1 ........................... <me>
+  [ 21] objcall 132 ............................. <me.getID()>
+  [ 23] pushint8 1 .............................. <1>
+  [ 25] pusharglistnoret 3 ...................... <#sound_machine_created, me.getID(), 1>
+  [ 27] extcall 508 ............................. executeMessage(#sound_machine_created, me.getID(), 1)
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglistnoret 1 ...................... <1>
+  [ 34] extcall 142 ............................. return 1
+  [ 36] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 135 ............................ <#sound_machine_removed>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <me>
+  [  6] objcall 132 ............................. <me.getID()>
+  [  8] pusharglistnoret 2 ...................... <#sound_machine_removed, me.getID()>
+  [ 10] extcall 508 ............................. executeMessage(#sound_machine_removed, me.getID())
+  [ 13] pushsymb 1 .............................. <#deconstruct>
+  [ 15] getparam 0 .............................. <me>
+  [ 17] pusharglist 1 ........................... <[me]>
+  [ 19] pushlist ................................ <[me]>
+  [ 20] pusharglistnoret 2 ...................... <#deconstruct, [me]>
+  [ 22] extcall 851 ............................. callAncestor(#deconstruct, [me])
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] pusharglistnoret 1 ...................... <1>
+  [ 29] extcall 142 ............................. return 1
+  [ 31] ret
+end
+
+on define me, tProps
+  [  0] pushsymb 849 ............................ <#define>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <[me]>
+  [  7] pushlist ................................ <[me]>
+  [  8] getparam 1 .............................. <tProps>
+  [ 10] pusharglist 3 ........................... <#define, [me], tProps>
+  [ 12] extcall 851 ............................. <callAncestor(#define, [me], tProps)>
+  [ 15] setlocal 0 .............................. tRetVal = callAncestor(#define, [me], tProps)
+  [ 17] getparam 1 .............................. <tProps>
+  [ 19] pushsymb 852 ............................ <#stripId>
+  [ 22] pusharglist 2 ........................... <tProps, #stripId>
+  [ 24] objcall 202 ............................. <tProps[#stripId]>
+  [ 26] pusharglist 1 ........................... <tProps[#stripId]>
+  [ 28] extcall 201 ............................. <voidp(tProps[#stripId])>
+  [ 30] jmpifz [ 46] ............................ if voidp(tProps[#stripId]) then
+  [ 33] pushsymb 137 ............................ <#sound_machine_defined>
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglist 1 ........................... <me>
+  [ 39] objcall 132 ............................. <me.getID()>
+  [ 41] pusharglistnoret 2 ...................... <#sound_machine_defined, me.getID()>
+  [ 43] extcall 508 ............................. executeMessage(#sound_machine_defined, me.getID())
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] pusharglistnoret 1 ...................... <1>
+  [ 50] extcall 142 ............................. return 1
+  [ 52] ret
+end
+
+on select me
+  [  0] pushzero ................................ <0>
+  [  1] setlocal 0 .............................. towner = 0
+  [  3] pushsymb 853 ............................ <#session>
+  [  6] pusharglist 1 ........................... <#session>
+  [  8] extcall 159 ............................. <getObject(#session)>
+  [ 10] setlocal 1 .............................. tSession = getObject(#session)
+  [ 12] getlocal 1 .............................. <tSession>
+  [ 14] pushzero ................................ <0>
+  [ 15] nteq .................................... <tSession <> 0>
+  [ 16] jmpifz [ 35] ............................ if tSession <> 0 then
+  [ 19] getlocal 1 .............................. <tSession>
+  [ 21] pushcons 0 .............................. <"room_owner">
+  [ 23] pusharglist 2 ........................... <tSession, "room_owner">
+  [ 25] objcall 854 ............................. <tSession.GET("room_owner")>
+  [ 28] jmpifz [ 35] ............................ if tSession.GET("room_owner") then
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] setlocal 0 .............................. towner = 1
+  [ 35] pusharglist 0 ........................... <>
+  [ 37] thebuiltin 855 .......................... <the doubleClick>
+  [ 40] getlocal 0 .............................. <towner>
+  [ 42] and ..................................... <the doubleClick and towner>
+  [ 43] jmpifz [ 89] ............................ if the doubleClick and towner then / else
+  [ 46] pushzero ................................ <0>
+  [ 47] setlocal 2 .............................. tStateOn = 0
+  [ 49] getparam 0 .............................. <me>
+  [ 51] getobjprop 856 .......................... <me.pState>
+  [ 54] pushint8 2 .............................. <2>
+  [ 56] eq ...................................... <me.pState = 2>
+  [ 57] jmpifz [ 64] ............................ if me.pState = 2 then
+  [ 60] pushint8 1 .............................. <1>
+  [ 62] setlocal 2 .............................. tStateOn = 1
+  [ 64] pushsymb 131 ............................ <#sound_machine_selected>
+  [ 66] pushsymb 203 ............................ <#id>
+  [ 68] getparam 0 .............................. <me>
+  [ 70] pusharglist 1 ........................... <me>
+  [ 72] objcall 132 ............................. <me.getID()>
+  [ 74] pushsymb 239 ............................ <#furniOn>
+  [ 76] getlocal 2 .............................. <tStateOn>
+  [ 78] pusharglist 4 ........................... <[#id: me.getID(), #furniOn: tStateOn]>
+  [ 80] pushproplist ............................ <[#id: me.getID(), #furniOn: tStateOn]>
+  [ 81] pusharglistnoret 2 ...................... <#sound_machine_selected, [#id: me.getID(), #furniOn: tStateOn]>
+  [ 83] extcall 508 ............................. executeMessage(#sound_machine_selected, [#id: me.getID(), #furniOn: tStateOn])
+  [ 86] jmp [106]
+  [ 89] pushsymb 850 ............................ <#select>
+  [ 92] getparam 0 .............................. <me>
+  [ 94] pusharglist 1 ........................... <[me]>
+  [ 96] pushlist ................................ <[me]>
+  [ 97] pusharglist 2 ........................... <#select, [me]>
+  [ 99] extcall 851 ............................. <callAncestor(#select, [me])>
+  [102] pusharglistnoret 1 ...................... <callAncestor(#select, [me])>
+  [104] extcall 142 ............................. return callAncestor(#select, [me])
+  [106] pushint8 1 .............................. <1>
+  [108] pusharglistnoret 1 ...................... <1>
+  [110] extcall 142 ............................. return 1
+  [112] ret
+end
+
+on changeState me, tStateOn
+  [  0] pushsymb 262 ............................ <#room>
+  [  3] pusharglist 1 ........................... <#room>
+  [  5] extcall 216 ............................. <getThread(#room)>
+  [  7] pusharglist 1 ........................... <getThread(#room)>
+  [  9] objcall 217 ............................. <getThread(#room).getComponent()>
+  [ 11] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 13] objcall 859 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 16] pushcons 1 .............................. <"USEFURNITURE">
+  [ 18] pushsymb 363 ............................ <#integer>
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pusharglist 1 ........................... <me>
+  [ 25] objcall 132 ............................. <me.getID()>
+  [ 27] pusharglist 1 ........................... <me.getID()>
+  [ 29] extcall 363 ............................. <integer(me.getID())>
+  [ 32] pushsymb 363 ............................ <#integer>
+  [ 35] pushzero ................................ <0>
+  [ 36] pusharglist 4 ........................... <[#integer: integer(me.getID()), #integer: 0]>
+  [ 38] pushproplist ............................ <[#integer: integer(me.getID()), #integer: 0]>
+  [ 39] pusharglist 3 ........................... <getThread(#room).getComponent().getRoomConnection(), "USEFURNITURE", [#integer: integer(me.getID()), #integer: 0]>
+  [ 41] objcall 157 ............................. <getThread(#room).getComponent().getRoomConnection().send("USEFURNITURE", [#integer: integer(me.getID()), #integer: 0])>
+  [ 43] pusharglistnoret 1 ...................... <getThread(#room).getComponent().getRoomConnection().send("USEFURNITURE", [#integer: integer(me.getID()), #integer: 0])>
+  [ 45] extcall 142 ............................. return getThread(#room).getComponent().getRoomConnection().send("USEFURNITURE", [#integer: integer(me.getID()), #integer: 0])
+  [ 47] ret
+end
+
+on setState me, tNewState
+  [  0] pushsymb 249 ............................ <#setState>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <[me]>
+  [  6] pushlist ................................ <[me]>
+  [  7] getparam 1 .............................. <tNewState>
+  [  9] pusharglistnoret 3 ...................... <#setState, [me], tNewState>
+  [ 11] extcall 851 ............................. callAncestor(#setState, [me], tNewState)
+  [ 14] getparam 1 .............................. <tNewState>
+  [ 16] pusharglist 1 ........................... <tNewState>
+  [ 18] extcall 201 ............................. <voidp(tNewState)>
+  [ 20] jmpifz [ 28] ............................ if voidp(tNewState) then
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 142 ............................. return 0
+  [ 28] pushzero ................................ <0>
+  [ 29] setlocal 0 .............................. tStateOn = 0
+  [ 31] getparam 0 .............................. <me>
+  [ 33] getobjprop 856 .......................... <me.pState>
+  [ 36] pushint8 2 .............................. <2>
+  [ 38] eq ...................................... <me.pState = 2>
+  [ 39] jmpifz [ 46] ............................ if me.pState = 2 then
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] setlocal 0 .............................. tStateOn = 1
+  [ 46] pushsymb 134 ............................ <#sound_machine_set_state>
+  [ 48] pushsymb 203 ............................ <#id>
+  [ 50] getparam 0 .............................. <me>
+  [ 52] pusharglist 1 ........................... <me>
+  [ 54] objcall 132 ............................. <me.getID()>
+  [ 56] pushsymb 239 ............................ <#furniOn>
+  [ 58] getlocal 0 .............................. <tStateOn>
+  [ 60] pusharglist 4 ........................... <[#id: me.getID(), #furniOn: tStateOn]>
+  [ 62] pushproplist ............................ <[#id: me.getID(), #furniOn: tStateOn]>
+  [ 63] pusharglistnoret 2 ...................... <#sound_machine_set_state, [#id: me.getID(), #furniOn: tStateOn]>
+  [ 65] extcall 508 ............................. executeMessage(#sound_machine_set_state, [#id: me.getID(), #furniOn: tStateOn])
+  [ 68] ret
+end

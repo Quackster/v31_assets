@@ -1,0 +1,728 @@
+property pConnectionId, pTempPassword
+
+on construct me
+  [  0] pushcons 0 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 29 .............................. <getVariable("connection.info.id")>
+  [  6] setprop 244 ............................. pConnectionId = getVariable("connection.info.id")
+  [  8] pushcons 1 .............................. <EMPTY>
+  [ 10] setprop 245 ............................. pTempPassword = EMPTY
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] pusharglistnoret 1 ...................... <1>
+  [ 16] extcall 48 .............................. return 1
+  [ 18] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 247 ............................ <#login_b>
+  [  2] pusharglist 1 ........................... <#login_b>
+  [  4] extcall 246 ............................. <windowExists(#login_b)>
+  [  6] jmpifz [ 15] ............................ if windowExists(#login_b) then
+  [  9] pushsymb 247 ............................ <#login_b>
+  [ 11] pusharglistnoret 1 ...................... <#login_b>
+  [ 13] extcall 248 ............................. removeWindow(#login_b)
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] pusharglistnoret 1 ...................... <1>
+  [ 19] extcall 48 .............................. return 1
+  [ 21] ret
+end
+
+on showLogin me
+  [  0] pushsymb 38 ............................. <#session>
+  [  2] pusharglist 1 ........................... <#session>
+  [  4] extcall 36 .............................. <getObject(#session)>
+  [  6] pushsymb 78 ............................. <#userName>
+  [  8] pushcons 1 .............................. <EMPTY>
+  [ 10] pusharglistnoret 3 ...................... <getObject(#session), #userName, EMPTY>
+  [ 12] objcall 39 .............................. getObject(#session).set(#userName, EMPTY)
+  [ 14] pushsymb 38 ............................. <#session>
+  [ 16] pusharglist 1 ........................... <#session>
+  [ 18] extcall 36 .............................. <getObject(#session)>
+  [ 20] pushsymb 79 ............................. <#Password>
+  [ 22] pushcons 1 .............................. <EMPTY>
+  [ 24] pusharglistnoret 3 ...................... <getObject(#session), #Password, EMPTY>
+  [ 26] objcall 39 .............................. getObject(#session).set(#Password, EMPTY)
+  [ 28] pushcons 1 .............................. <EMPTY>
+  [ 30] setprop 245 ............................. pTempPassword = EMPTY
+  [ 32] pushsymb 247 ............................ <#login_b>
+  [ 34] pushcons 2 .............................. <"habbo_simple.window">
+  [ 36] pushint16 444 ........................... <444>
+  [ 39] pushint16 230 ........................... <230>
+  [ 42] pusharglist 4 ........................... <#login_b, "habbo_simple.window", 444, 230>
+  [ 44] extcall 249 ............................. <createWindow(#login_b, "habbo_simple.window", 444, 230)>
+  [ 46] jmpifz [284] ............................ if createWindow(#login_b, "habbo_simple.window", 444, 230) then
+  [ 49] pushsymb 247 ............................ <#login_b>
+  [ 51] pusharglist 1 ........................... <#login_b>
+  [ 53] extcall 250 ............................. <getWindow(#login_b)>
+  [ 55] setlocal 0 .............................. tWndObj = getWindow(#login_b)
+  [ 57] getlocal 0 .............................. <tWndObj>
+  [ 59] pushcons 3 .............................. <"login_b.window">
+  [ 61] pusharglistnoret 2 ...................... <tWndObj, "login_b.window">
+  [ 63] objcall 251 ............................. tWndObj.merge("login_b.window")
+  [ 65] getlocal 0 .............................. <tWndObj>
+  [ 67] getparam 0 .............................. <me>
+  [ 69] pusharglist 1 ........................... <me>
+  [ 71] objcall 42 .............................. <me.getID()>
+  [ 73] pusharglistnoret 2 ...................... <tWndObj, me.getID()>
+  [ 75] objcall 252 ............................. tWndObj.registerClient(me.getID())
+  [ 77] getlocal 0 .............................. <tWndObj>
+  [ 79] pushsymb 242 ............................ <#eventProcLogin>
+  [ 81] getparam 0 .............................. <me>
+  [ 83] pusharglist 1 ........................... <me>
+  [ 85] objcall 42 .............................. <me.getID()>
+  [ 87] pushsymb 253 ............................ <#mouseUp>
+  [ 89] pusharglistnoret 4 ...................... <tWndObj, #eventProcLogin, me.getID(), #mouseUp>
+  [ 91] objcall 254 ............................. tWndObj.registerProcedure(#eventProcLogin, me.getID(), #mouseUp)
+  [ 93] getlocal 0 .............................. <tWndObj>
+  [ 95] pushsymb 242 ............................ <#eventProcLogin>
+  [ 97] getparam 0 .............................. <me>
+  [ 99] pusharglist 1 ........................... <me>
+  [101] objcall 42 .............................. <me.getID()>
+  [103] pushsymb 255 ............................ <#keyDown>
+  [105] pusharglistnoret 4 ...................... <tWndObj, #eventProcLogin, me.getID(), #keyDown>
+  [107] objcall 254 ............................. tWndObj.registerProcedure(#eventProcLogin, me.getID(), #keyDown)
+  [109] getlocal 0 .............................. <tWndObj>
+  [111] pushcons 4 .............................. <"login_username">
+  [113] pusharglist 2 ........................... <tWndObj, "login_username">
+  [115] objcall 256 ............................. <tWndObj.getElement("login_username")>
+  [118] pushint8 1 .............................. <1>
+  [120] pusharglistnoret 2 ...................... <tWndObj.getElement("login_username"), 1>
+  [122] objcall 257 ............................. tWndObj.getElement("login_username").setFocus(1)
+  [125] pushcons 5 .............................. <"username_input.font.size">
+  [127] pusharglist 1 ........................... <"username_input.font.size">
+  [129] extcall 28 .............................. <variableExists("username_input.font.size")>
+  [131] jmpifz [284] ............................ if variableExists("username_input.font.size") then
+  [134] getlocal 0 .............................. <tWndObj>
+  [136] pushcons 4 .............................. <"login_username">
+  [138] pusharglist 2 ........................... <tWndObj, "login_username">
+  [140] objcall 256 ............................. <tWndObj.getElement("login_username")>
+  [143] setlocal 1 .............................. tElem = tWndObj.getElement("login_username")
+  [145] getlocal 1 .............................. <tElem>
+  [147] pushzero ................................ <0>
+  [148] eq ...................................... <tElem = 0>
+  [149] jmpifz [157] ............................ if tElem = 0 then
+  [152] pushzero ................................ <0>
+  [153] pusharglistnoret 1 ...................... <0>
+  [155] extcall 48 .............................. return 0
+  [157] getlocal 1 .............................. <tElem>
+  [159] getobjprop 258 .......................... <tElem.pMember>
+  [162] pusharglist 0 ........................... <>
+  [164] extcall 98 .............................. <VOID>
+  [166] eq ...................................... <tElem.pMember = VOID>
+  [167] jmpifz [175] ............................ if tElem.pMember = VOID then
+  [170] pushzero ................................ <0>
+  [171] pusharglistnoret 1 ...................... <0>
+  [173] extcall 48 .............................. return 0
+  [175] getlocal 1 .............................. <tElem>
+  [177] getchainedprop 258 ...................... <tElem.pMember>
+  [180] getobjprop 259 .......................... <tElem.pMember.type>
+  [183] pushsymb 260 ............................ <#field>
+  [186] nteq .................................... <tElem.pMember.type <> #field>
+  [187] jmpifz [195] ............................ if tElem.pMember.type <> #field then
+  [190] pushzero ................................ <0>
+  [191] pusharglistnoret 1 ...................... <0>
+  [193] extcall 48 .............................. return 0
+  [195] getlocal 1 .............................. <tElem>
+  [197] getchainedprop 258 ...................... <tElem.pMember>
+  [200] pushcons 5 .............................. <"username_input.font.size">
+  [202] pusharglist 1 ........................... <"username_input.font.size">
+  [204] extcall 56 .............................. <getIntVariable("username_input.font.size")>
+  [206] setobjprop 261 .......................... tElem.pMember.fontSize = getIntVariable("username_input.font.size")
+  [209] getlocal 0 .............................. <tWndObj>
+  [211] pushcons 6 .............................. <"login_password">
+  [213] pusharglist 2 ........................... <tWndObj, "login_password">
+  [215] objcall 256 ............................. <tWndObj.getElement("login_password")>
+  [218] setlocal 1 .............................. tElem = tWndObj.getElement("login_password")
+  [220] getlocal 1 .............................. <tElem>
+  [222] pushzero ................................ <0>
+  [223] eq ...................................... <tElem = 0>
+  [224] jmpifz [232] ............................ if tElem = 0 then
+  [227] pushzero ................................ <0>
+  [228] pusharglistnoret 1 ...................... <0>
+  [230] extcall 48 .............................. return 0
+  [232] getlocal 1 .............................. <tElem>
+  [234] getobjprop 258 .......................... <tElem.pMember>
+  [237] pusharglist 0 ........................... <>
+  [239] extcall 98 .............................. <VOID>
+  [241] eq ...................................... <tElem.pMember = VOID>
+  [242] jmpifz [250] ............................ if tElem.pMember = VOID then
+  [245] pushzero ................................ <0>
+  [246] pusharglistnoret 1 ...................... <0>
+  [248] extcall 48 .............................. return 0
+  [250] getlocal 1 .............................. <tElem>
+  [252] getchainedprop 258 ...................... <tElem.pMember>
+  [255] getobjprop 259 .......................... <tElem.pMember.type>
+  [258] pushsymb 260 ............................ <#field>
+  [261] nteq .................................... <tElem.pMember.type <> #field>
+  [262] jmpifz [270] ............................ if tElem.pMember.type <> #field then
+  [265] pushzero ................................ <0>
+  [266] pusharglistnoret 1 ...................... <0>
+  [268] extcall 48 .............................. return 0
+  [270] getlocal 1 .............................. <tElem>
+  [272] getchainedprop 258 ...................... <tElem.pMember>
+  [275] pushcons 5 .............................. <"username_input.font.size">
+  [277] pusharglist 1 ........................... <"username_input.font.size">
+  [279] extcall 56 .............................. <getIntVariable("username_input.font.size")>
+  [281] setobjprop 261 .......................... tElem.pMember.fontSize = getIntVariable("username_input.font.size")
+  [284] pushcons 7 .............................. <"xxx.username">
+  [286] pusharglist 1 ........................... <"xxx.username">
+  [288] extcall 28 .............................. <variableExists("xxx.username")>
+  [290] pushcons 8 .............................. <"xxx.password">
+  [292] pusharglist 1 ........................... <"xxx.password">
+  [294] extcall 28 .............................. <variableExists("xxx.password")>
+  [296] and ..................................... <variableExists("xxx.username") and variableExists("xxx.password")>
+  [297] jmpifz [360] ............................ if variableExists("xxx.username") and variableExists("xxx.password") then
+  [300] pushcons 7 .............................. <"xxx.username">
+  [302] pusharglist 1 ........................... <"xxx.username">
+  [304] extcall 29 .............................. <getVariable("xxx.username")>
+  [306] setlocal 2 .............................. tUserName = getVariable("xxx.username")
+  [308] pushcons 8 .............................. <"xxx.password">
+  [310] pusharglist 1 ........................... <"xxx.password">
+  [312] extcall 29 .............................. <getVariable("xxx.password")>
+  [314] setlocal 3 .............................. tPassword = getVariable("xxx.password")
+  [316] getlocal 3 .............................. <tPassword>
+  [318] setprop 245 ............................. pTempPassword = tPassword
+  [320] getlocal 0 .............................. <tWndObj>
+  [322] pushcons 4 .............................. <"login_username">
+  [324] pusharglist 2 ........................... <tWndObj, "login_username">
+  [326] objcall 256 ............................. <tWndObj.getElement("login_username")>
+  [329] getlocal 2 .............................. <tUserName>
+  [331] pusharglistnoret 2 ...................... <tWndObj.getElement("login_username"), tUserName>
+  [333] objcall 262 ............................. tWndObj.getElement("login_username").setText(tUserName)
+  [336] pushcons 7 .............................. <"xxx.username">
+  [338] pushcons 1 .............................. <EMPTY>
+  [340] pusharglistnoret 2 ...................... <"xxx.username", EMPTY>
+  [342] extcall 263 ............................. setVariable("xxx.username", EMPTY)
+  [345] pushcons 8 .............................. <"xxx.password">
+  [347] pushcons 1 .............................. <EMPTY>
+  [349] pusharglistnoret 2 ...................... <"xxx.password", EMPTY>
+  [351] extcall 263 ............................. setVariable("xxx.password", EMPTY)
+  [354] getparam 0 .............................. <me>
+  [356] pusharglistnoret 1 ...................... <me>
+  [358] objcall 239 ............................. me.tryLogin()
+  [360] pushint8 1 .............................. <1>
+  [362] pusharglistnoret 1 ...................... <1>
+  [364] extcall 48 .............................. return 1
+  [366] ret
+end
+
+on hideLogin me
+  [  0] pushsymb 247 ............................ <#login_b>
+  [  2] pusharglist 1 ........................... <#login_b>
+  [  4] extcall 246 ............................. <windowExists(#login_b)>
+  [  6] jmpifz [ 15] ............................ if windowExists(#login_b) then
+  [  9] pushsymb 247 ............................ <#login_b>
+  [ 11] pusharglistnoret 1 ...................... <#login_b>
+  [ 13] extcall 248 ............................. removeWindow(#login_b)
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] pusharglistnoret 1 ...................... <1>
+  [ 19] extcall 48 .............................. return 1
+  [ 21] ret
+end
+
+on showDisconnect me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tList = [:]
+  [  5] pushsymb 266 ............................ <#getHotelClosedDisconnectStatus>
+  [  8] getlocal 0 .............................. <tList>
+  [ 10] pusharglistnoret 2 ...................... <#getHotelClosedDisconnectStatus, tList>
+  [ 12] extcall 66 .............................. executeMessage(#getHotelClosedDisconnectStatus, tList)
+  [ 14] getlocal 0 .............................. <tList>
+  [ 16] pushcons 9 .............................. <"retval">
+  [ 18] pusharglist 2 ........................... <tList, "retval">
+  [ 20] objcall 102 ............................. <tList["retval"]>
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] eq ...................................... <tList["retval"] = 1>
+  [ 25] jmpifz [ 34] ............................ if tList["retval"] = 1 then
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] pusharglistnoret 1 ...................... <1>
+  [ 32] extcall 48 .............................. return 1
+  [ 34] pushsymb 86 ............................. <#error>
+  [ 36] pushcons 10 ............................. <"error.window">
+  [ 38] pushzero ................................ <0>
+  [ 39] pushzero ................................ <0>
+  [ 40] pushsymb 267 ............................ <#modalcorner>
+  [ 43] pusharglistnoret 5 ...................... <#error, "error.window", 0, 0, #modalcorner>
+  [ 45] extcall 249 ............................. createWindow(#error, "error.window", 0, 0, #modalcorner)
+  [ 47] pushsymb 86 ............................. <#error>
+  [ 49] pusharglist 1 ........................... <#error>
+  [ 51] extcall 250 ............................. <getWindow(#error)>
+  [ 53] setlocal 1 .............................. tWndObj = getWindow(#error)
+  [ 55] getlocal 1 .............................. <tWndObj>
+  [ 57] pushcons 11 ............................. <"error_title">
+  [ 59] pusharglist 2 ........................... <tWndObj, "error_title">
+  [ 61] objcall 256 ............................. <tWndObj.getElement("error_title")>
+  [ 64] pushcons 12 ............................. <"Alert_ConnectionFailure">
+  [ 66] pusharglist 1 ........................... <"Alert_ConnectionFailure">
+  [ 68] extcall 268 ............................. <getText("Alert_ConnectionFailure")>
+  [ 71] pusharglistnoret 2 ...................... <tWndObj.getElement("error_title"), getText("Alert_ConnectionFailure")>
+  [ 73] objcall 262 ............................. tWndObj.getElement("error_title").setText(getText("Alert_ConnectionFailure"))
+  [ 76] getlocal 1 .............................. <tWndObj>
+  [ 78] pushcons 13 ............................. <"error_text">
+  [ 80] pusharglist 2 ........................... <tWndObj, "error_text">
+  [ 82] objcall 256 ............................. <tWndObj.getElement("error_text")>
+  [ 85] pushcons 14 ............................. <"Alert_ConnectionDisconnected">
+  [ 87] pusharglist 1 ........................... <"Alert_ConnectionDisconnected">
+  [ 89] extcall 268 ............................. <getText("Alert_ConnectionDisconnected")>
+  [ 92] pusharglistnoret 2 ...................... <tWndObj.getElement("error_text"), getText("Alert_ConnectionDisconnected")>
+  [ 94] objcall 262 ............................. tWndObj.getElement("error_text").setText(getText("Alert_ConnectionDisconnected"))
+  [ 97] getlocal 1 .............................. <tWndObj>
+  [ 99] getparam 0 .............................. <me>
+  [101] pusharglist 1 ........................... <me>
+  [103] objcall 42 .............................. <me.getID()>
+  [105] pusharglistnoret 2 ...................... <tWndObj, me.getID()>
+  [107] objcall 252 ............................. tWndObj.registerClient(me.getID())
+  [109] getlocal 1 .............................. <tWndObj>
+  [111] pushsymb 243 ............................ <#eventProcDisconnect>
+  [113] getparam 0 .............................. <me>
+  [115] pusharglist 1 ........................... <me>
+  [117] objcall 42 .............................. <me.getID()>
+  [119] pushsymb 253 ............................ <#mouseUp>
+  [121] pusharglistnoret 4 ...................... <tWndObj, #eventProcDisconnect, me.getID(), #mouseUp>
+  [123] objcall 254 ............................. tWndObj.registerProcedure(#eventProcDisconnect, me.getID(), #mouseUp)
+  [125] pushzero ................................ <0>
+  [126] setmovieprop 269 ........................ the keyboardFocusSprite = 0
+  [129] ret
+end
+
+on tryLogin me
+  [  0] pushsymb 247 ............................ <#login_b>
+  [  2] pusharglist 1 ........................... <#login_b>
+  [  4] extcall 246 ............................. <windowExists(#login_b)>
+  [  6] not ..................................... <not windowExists(#login_b)>
+  [  7] jmpifz [ 29] ............................ if not windowExists(#login_b) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 15 ............................. <"Window not found:">
+  [ 14] pushsymb 247 ............................ <#login_b>
+  [ 16] joinpadstr .............................. <"Window not found:" && #login_b>
+  [ 17] pushsymb 239 ............................ <#tryLogin>
+  [ 19] pushsymb 87 ............................. <#major>
+  [ 21] pusharglist 4 ........................... <me, "Window not found:" && #login_b, #tryLogin, #major>
+  [ 23] extcall 86 .............................. <error(me, "Window not found:" && #login_b, #tryLogin, #major)>
+  [ 25] pusharglistnoret 1 ...................... <error(me, "Window not found:" && #login_b, #tryLogin, #major)>
+  [ 27] extcall 48 .............................. return error(me, "Window not found:" && #login_b, #tryLogin, #major)
+  [ 29] pushsymb 247 ............................ <#login_b>
+  [ 31] pusharglist 1 ........................... <#login_b>
+  [ 33] extcall 250 ............................. <getWindow(#login_b)>
+  [ 35] setlocal 0 .............................. tWndObj = getWindow(#login_b)
+  [ 37] getlocal 0 .............................. <tWndObj>
+  [ 39] pushcons 4 .............................. <"login_username">
+  [ 41] pusharglist 2 ........................... <tWndObj, "login_username">
+  [ 43] objcall 256 ............................. <tWndObj.getElement("login_username")>
+  [ 46] pusharglist 1 ........................... <tWndObj.getElement("login_username")>
+  [ 48] objcall 268 ............................. <tWndObj.getElement("login_username").getText()>
+  [ 51] setlocal 1 .............................. tUserName = tWndObj.getElement("login_username").getText()
+  [ 53] getprop 245 ............................. <pTempPassword>
+  [ 55] setlocal 2 .............................. tPassword = pTempPassword
+  [ 57] getlocal 1 .............................. <tUserName>
+  [ 59] pushcons 1 .............................. <EMPTY>
+  [ 61] eq ...................................... <tUserName = EMPTY>
+  [ 62] jmpifz [ 70] ............................ if tUserName = EMPTY then
+  [ 65] pushzero ................................ <0>
+  [ 66] pusharglistnoret 1 ...................... <0>
+  [ 68] extcall 48 .............................. return 0
+  [ 70] getlocal 2 .............................. <tPassword>
+  [ 72] pushcons 1 .............................. <EMPTY>
+  [ 74] eq ...................................... <tPassword = EMPTY>
+  [ 75] jmpifz [ 83] ............................ if tPassword = EMPTY then
+  [ 78] pushzero ................................ <0>
+  [ 79] pusharglistnoret 1 ...................... <0>
+  [ 81] extcall 48 .............................. return 0
+  [ 83] pushsymb 38 ............................. <#session>
+  [ 85] pusharglist 1 ........................... <#session>
+  [ 87] extcall 36 .............................. <getObject(#session)>
+  [ 89] pushsymb 78 ............................. <#userName>
+  [ 91] getlocal 1 .............................. <tUserName>
+  [ 93] pusharglistnoret 3 ...................... <getObject(#session), #userName, tUserName>
+  [ 95] objcall 39 .............................. getObject(#session).set(#userName, tUserName)
+  [ 97] pushsymb 38 ............................. <#session>
+  [ 99] pusharglist 1 ........................... <#session>
+  [101] extcall 36 .............................. <getObject(#session)>
+  [103] pushsymb 79 ............................. <#Password>
+  [105] getlocal 2 .............................. <tPassword>
+  [107] pusharglistnoret 3 ...................... <getObject(#session), #Password, tPassword>
+  [109] objcall 39 .............................. getObject(#session).set(#Password, tPassword)
+  [111] getlocal 0 .............................. <tWndObj>
+  [113] pushcons 16 ............................. <"login_ok">
+  [115] pusharglist 2 ........................... <tWndObj, "login_ok">
+  [117] objcall 256 ............................. <tWndObj.getElement("login_ok")>
+  [120] pusharglistnoret 1 ...................... <tWndObj.getElement("login_ok")>
+  [122] objcall 271 ............................. tWndObj.getElement("login_ok").hide()
+  [125] getlocal 0 .............................. <tWndObj>
+  [127] pushcons 17 ............................. <"login_connecting">
+  [129] pusharglist 2 ........................... <tWndObj, "login_connecting">
+  [131] objcall 256 ............................. <tWndObj.getElement("login_connecting")>
+  [134] pushsymb 272 ............................ <#blend>
+  [137] pushint8 100 ............................ <100>
+  [139] pusharglistnoret 3 ...................... <tWndObj.getElement("login_connecting"), #blend, 100>
+  [141] objcall 273 ............................. tWndObj.getElement("login_connecting").setProperty(#blend, 100)
+  [144] getparam 0 .............................. <me>
+  [146] pusharglistnoret 1 ...................... <me>
+  [148] objcall 240 ............................. me.blinkConnection()
+  [150] getparam 0 .............................. <me>
+  [152] pusharglist 1 ........................... <me>
+  [154] objcall 73 .............................. <me.getComponent()>
+  [156] pushsymb 16 ............................. <#pOkToLogin>
+  [158] pushint8 1 .............................. <1>
+  [160] pusharglistnoret 3 ...................... <me.getComponent(), #pOkToLogin, 1>
+  [162] objcall 85 .............................. me.getComponent().setaProp(#pOkToLogin, 1)
+  [164] getparam 0 .............................. <me>
+  [166] pusharglist 1 ........................... <me>
+  [168] objcall 73 .............................. <me.getComponent()>
+  [170] pusharglist 1 ........................... <me.getComponent()>
+  [172] objcall 6 ............................... <me.getComponent().connect()>
+  [174] pusharglistnoret 1 ...................... <me.getComponent().connect()>
+  [176] extcall 48 .............................. return me.getComponent().connect()
+  [178] ret
+end
+
+on blinkConnection me
+  [  0] pushsymb 247 ............................ <#login_b>
+  [  2] pusharglist 1 ........................... <#login_b>
+  [  4] extcall 246 ............................. <windowExists(#login_b)>
+  [  6] not ..................................... <not windowExists(#login_b)>
+  [  7] jmpifz [ 15] ............................ if not windowExists(#login_b) then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 48 .............................. return 0
+  [ 15] pushsymb 274 ............................ <#login_blinker>
+  [ 18] pusharglist 1 ........................... <#login_blinker>
+  [ 20] extcall 96 .............................. <timeoutExists(#login_blinker)>
+  [ 22] jmpifz [ 30] ............................ if timeoutExists(#login_blinker) then
+  [ 25] pushzero ................................ <0>
+  [ 26] pusharglistnoret 1 ...................... <0>
+  [ 28] extcall 48 .............................. return 0
+  [ 30] pushsymb 247 ............................ <#login_b>
+  [ 32] pusharglist 1 ........................... <#login_b>
+  [ 34] extcall 250 ............................. <getWindow(#login_b)>
+  [ 36] pushcons 17 ............................. <"login_connecting">
+  [ 38] pusharglist 2 ........................... <getWindow(#login_b), "login_connecting">
+  [ 40] objcall 256 ............................. <getWindow(#login_b).getElement("login_connecting")>
+  [ 43] setlocal 0 .............................. tElem = getWindow(#login_b).getElement("login_connecting")
+  [ 45] getlocal 0 .............................. <tElem>
+  [ 47] not ..................................... <not tElem>
+  [ 48] jmpifz [ 56] ............................ if not tElem then
+  [ 51] pushzero ................................ <0>
+  [ 52] pusharglistnoret 1 ...................... <0>
+  [ 54] extcall 48 .............................. return 0
+  [ 56] pushsymb 247 ............................ <#login_b>
+  [ 58] pusharglist 1 ........................... <#login_b>
+  [ 60] extcall 250 ............................. <getWindow(#login_b)>
+  [ 62] pushcons 16 ............................. <"login_ok">
+  [ 64] pusharglist 2 ........................... <getWindow(#login_b), "login_ok">
+  [ 66] objcall 256 ............................. <getWindow(#login_b).getElement("login_ok")>
+  [ 69] pushsymb 275 ............................ <#visible>
+  [ 72] pusharglist 2 ........................... <getWindow(#login_b).getElement("login_ok"), #visible>
+  [ 74] objcall 276 ............................. <getWindow(#login_b).getElement("login_ok").getProperty(#visible)>
+  [ 77] pushint8 1 .............................. <1>
+  [ 79] eq ...................................... <getWindow(#login_b).getElement("login_ok").getProperty(#visible) = 1>
+  [ 80] jmpifz [ 88] ............................ if getWindow(#login_b).getElement("login_ok").getProperty(#visible) = 1 then
+  [ 83] pushzero ................................ <0>
+  [ 84] pusharglistnoret 1 ...................... <0>
+  [ 86] extcall 48 .............................. return 0
+  [ 88] getlocal 0 .............................. <tElem>
+  [ 90] pushsymb 275 ............................ <#visible>
+  [ 93] getlocal 0 .............................. <tElem>
+  [ 95] pushsymb 275 ............................ <#visible>
+  [ 98] pusharglist 2 ........................... <tElem, #visible>
+  [100] objcall 276 ............................. <tElem.getProperty(#visible)>
+  [103] not ..................................... <not tElem.getProperty(#visible)>
+  [104] pusharglistnoret 3 ...................... <tElem, #visible, not tElem.getProperty(#visible)>
+  [106] objcall 273 ............................. tElem.setProperty(#visible, not tElem.getProperty(#visible))
+  [109] pushsymb 274 ............................ <#login_blinker>
+  [112] pushint16 500 ........................... <500>
+  [115] pushsymb 240 ............................ <#blinkConnection>
+  [117] getparam 0 .............................. <me>
+  [119] pusharglist 1 ........................... <me>
+  [121] objcall 42 .............................. <me.getID()>
+  [123] pusharglist 0 ........................... <>
+  [125] extcall 98 .............................. <VOID>
+  [127] pushint8 1 .............................. <1>
+  [129] pusharglist 6 ........................... <#login_blinker, 500, #blinkConnection, me.getID(), VOID, 1>
+  [131] extcall 97 .............................. <createTimeout(#login_blinker, 500, #blinkConnection, me.getID(), VOID, 1)>
+  [133] pusharglistnoret 1 ...................... <createTimeout(#login_blinker, 500, #blinkConnection, me.getID(), VOID, 1)>
+  [135] extcall 48 .............................. return createTimeout(#login_blinker, 500, #blinkConnection, me.getID(), VOID, 1)
+  [137] ret
+end
+
+on updatePasswordAsterisks me
+  [  0] pushsymb 247 ............................ <#login_b>
+  [  2] pusharglist 1 ........................... <#login_b>
+  [  4] extcall 246 ............................. <windowExists(#login_b)>
+  [  6] not ..................................... <not windowExists(#login_b)>
+  [  7] jmpifz [ 15] ............................ if not windowExists(#login_b) then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 48 .............................. return 0
+  [ 15] pushsymb 247 ............................ <#login_b>
+  [ 17] pusharglist 1 ........................... <#login_b>
+  [ 19] extcall 250 ............................. <getWindow(#login_b)>
+  [ 21] pushcons 6 .............................. <"login_password">
+  [ 23] pusharglist 2 ........................... <getWindow(#login_b), "login_password">
+  [ 25] objcall 256 ............................. <getWindow(#login_b).getElement("login_password")>
+  [ 28] pusharglist 1 ........................... <getWindow(#login_b).getElement("login_password")>
+  [ 30] objcall 268 ............................. <getWindow(#login_b).getElement("login_password").getText()>
+  [ 33] setlocal 0 .............................. tPwdTxt = getWindow(#login_b).getElement("login_password").getText()
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] setlocal 1
+  [ 39] getlocal 1
+  [ 41] getlocal 0 .............................. <tPwdTxt>
+  [ 43] getobjprop 62 ........................... <tPwdTxt.length>
+  [ 45] lteq
+  [ 46] jmpifz [122] ............................ repeat with i = 1 to tPwdTxt.length
+  [ 49] getlocal 0 .............................. <tPwdTxt>
+  [ 51] getlocal 1 .............................. <i>
+  [ 53] getlocal 1 .............................. <i>
+  [ 55] pusharglist 3 ........................... <tPwdTxt, i, i>
+  [ 57] extcall 277 ............................. <chars(tPwdTxt, i, i)>
+  [ 60] setlocal 2 .............................. tChar = chars(tPwdTxt, i, i)
+  [ 62] getlocal 2 .............................. <tChar>
+  [ 64] pushcons 18 ............................. <"*">
+  [ 66] nteq .................................... <tChar <> "*">
+  [ 67] getlocal 2 .............................. <tChar>
+  [ 69] pushcons 19 ............................. <" ">
+  [ 71] nteq .................................... <tChar <> " ">
+  [ 72] and ..................................... <(tChar <> "*") and (tChar <> " ")>
+  [ 73] jmpifz [113] ............................ if (tChar <> "*") and (tChar <> " ") then
+  [ 76] getprop 245 ............................. <pTempPassword>
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] getlocal 1 .............................. <i>
+  [ 82] pushint8 1 .............................. <1>
+  [ 84] sub ..................................... <i - 1>
+  [ 85] pusharglist 3 ........................... <pTempPassword, 1, i - 1>
+  [ 87] extcall 277 ............................. <chars(pTempPassword, 1, i - 1)>
+  [ 90] getlocal 2 .............................. <tChar>
+  [ 92] joinstr ................................. <chars(pTempPassword, 1, i - 1) & tChar>
+  [ 93] getprop 245 ............................. <pTempPassword>
+  [ 95] getlocal 1 .............................. <i>
+  [ 97] pushint8 1 .............................. <1>
+  [ 99] add ..................................... <i + 1>
+  [100] getlocal 1 .............................. <i>
+  [102] pushint8 1 .............................. <1>
+  [104] add ..................................... <i + 1>
+  [105] pusharglist 3 ........................... <pTempPassword, i + 1, i + 1>
+  [107] extcall 277 ............................. <chars(pTempPassword, i + 1, i + 1)>
+  [110] joinstr ................................. <chars(pTempPassword, 1, i - 1) & tChar & chars(pTempPassword, i + 1, i + 1)>
+  [111] setprop 245 ............................. pTempPassword = chars(pTempPassword, 1, i - 1) & tChar & chars(pTempPassword, i + 1, i + 1)
+  [113] pushint8 1
+  [115] getlocal 1
+  [117] add
+  [118] setlocal 1
+  [120] endrepeat [ 39]
+  [122] pushcons 1 .............................. <EMPTY>
+  [124] setlocal 3 .............................. tStars = EMPTY
+  [126] pushint8 1 .............................. <1>
+  [128] setlocal 1
+  [130] getlocal 1
+  [132] getprop 245 ............................. <pTempPassword>
+  [134] getobjprop 62 ........................... <pTempPassword.length>
+  [136] lteq
+  [137] jmpifz [156] ............................ repeat with i = 1 to pTempPassword.length
+  [140] getlocal 3 .............................. <tStars>
+  [142] pushcons 18 ............................. <"*">
+  [144] joinstr ................................. <tStars & "*">
+  [145] setlocal 3 .............................. tStars = tStars & "*"
+  [147] pushint8 1
+  [149] getlocal 1
+  [151] add
+  [152] setlocal 1
+  [154] endrepeat [130]
+  [156] pushsymb 247 ............................ <#login_b>
+  [158] pusharglist 1 ........................... <#login_b>
+  [160] extcall 250 ............................. <getWindow(#login_b)>
+  [162] pushcons 6 .............................. <"login_password">
+  [164] pusharglist 2 ........................... <getWindow(#login_b), "login_password">
+  [166] objcall 256 ............................. <getWindow(#login_b).getElement("login_password")>
+  [169] getlocal 3 .............................. <tStars>
+  [171] pusharglistnoret 2 ...................... <getWindow(#login_b).getElement("login_password"), tStars>
+  [173] objcall 262 ............................. getWindow(#login_b).getElement("login_password").setText(tStars)
+  [176] ret
+end
+
+on eventProcLogin me, tEvent, tSprID, tParam
+  [  0] pushsymb 247 ............................ <#login_b>
+  [  2] pusharglist 1 ........................... <#login_b>
+  [  4] extcall 250 ............................. <getWindow(#login_b)>
+  [  6] setlocal 0 .............................. tWndObj = getWindow(#login_b)
+  [  8] getlocal 0 .............................. <tWndObj>
+  [ 10] not ..................................... <not tWndObj>
+  [ 11] jmpifz [ 19] ............................ if not tWndObj then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 48 .............................. return 0
+  [ 19] getparam 1 .............................. <tEvent>
+  [ 21] peek 0 .................................. case tEvent of
+  [ 23] pushsymb 253 ............................ <#mouseUp>
+  [ 25] eq
+  [ 26] jmpifz [ 97] ............................ (case) #mouseUp:
+  [ 29] getparam 2 .............................. <tSprID>
+  [ 31] peek 0 .................................. case tSprID of
+  [ 33] pushcons 6 .............................. <"login_password">
+  [ 35] eq
+  [ 36] jmpifz [ 72] ............................ (case) "login_password":
+  [ 39] getlocal 0 .............................. <tWndObj>
+  [ 41] getparam 2 .............................. <tSprID>
+  [ 43] pusharglist 2 ........................... <tWndObj, tSprID>
+  [ 45] objcall 256 ............................. <tWndObj.getElement(tSprID)>
+  [ 48] pusharglist 1 ........................... <tWndObj.getElement(tSprID)>
+  [ 50] objcall 268 ............................. <tWndObj.getElement(tSprID).getText()>
+  [ 53] getobjprop 62 ........................... <tWndObj.getElement(tSprID).getText().length>
+  [ 55] setlocal 1 .............................. tCount = tWndObj.getElement(tSprID).getText().length
+  [ 57] getlocal 1 .............................. <tCount>
+  [ 59] pushint8 24 ............................. <24>
+  [ 61] set 7 ................................... set the selStart to tCount
+  [ 63] getlocal 1 .............................. <tCount>
+  [ 65] pushint8 23 ............................. <23>
+  [ 67] set 7 ................................... set the selEnd to tCount
+  [ 69] jmp [ 92]
+  [ 72] peek 0
+  [ 74] pushcons 16 ............................. <"login_ok">
+  [ 76] eq
+  [ 77] jmpifz [ 92] ............................ (case) "login_ok":
+  [ 80] pop 2
+  [ 82] getparam 0 .............................. <me>
+  [ 84] pusharglist 1 ........................... <me>
+  [ 86] objcall 239 ............................. <me.tryLogin()>
+  [ 88] pusharglistnoret 1 ...................... <me.tryLogin()>
+  [ 90] extcall 48 .............................. return me.tryLogin()
+  [ 92] pop 1 ................................... end case
+  [ 94] jmp [333]
+  [ 97] peek 0
+  [ 99] pushsymb 255 ............................ <#keyDown>
+  [101] eq
+  [102] jmpifz [333] ............................ (case) #keyDown:
+  [105] pushcons 20 ............................. <"pwdhide">
+  [107] getmovieprop 100 ........................ <the milliSeconds>
+  [109] joinstr ................................. <"pwdhide" & the milliSeconds>
+  [110] setlocal 2 .............................. tTimeoutHideName = "pwdhide" & the milliSeconds
+  [112] pusharglist 0 ........................... <>
+  [114] thebuiltin 281 .......................... <the keyCode>
+  [117] pushint8 36 ............................. <36>
+  [119] eq ...................................... <the keyCode = 36>
+  [120] jmpifz [137] ............................ if the keyCode = 36 then
+  [123] getparam 0 .............................. <me>
+  [125] pusharglistnoret 1 ...................... <me>
+  [127] objcall 239 ............................. me.tryLogin()
+  [129] pop 1
+  [131] pushint8 1 .............................. <1>
+  [133] pusharglistnoret 1 ...................... <1>
+  [135] extcall 48 .............................. return 1
+  [137] getparam 2 .............................. <tSprID>
+  [139] peek 0 .................................. case tSprID of
+  [141] pushcons 6 .............................. <"login_password">
+  [143] eq
+  [144] jmpifz [331] ............................ (case) "login_password":
+  [147] pusharglist 0 ........................... <>
+  [149] thebuiltin 281 .......................... <the keyCode>
+  [152] peek 0 .................................. case the keyCode of
+  [154] pushint8 48 ............................. <48>
+  [156] eq
+  [157] jmpifz [170] ............................ (case) 48:
+  [160] pop 3
+  [162] pushzero ................................ <0>
+  [163] pusharglistnoret 1 ...................... <0>
+  [165] extcall 48 .............................. return 0
+  [167] jmp [307]
+  [170] peek 0
+  [172] pushint8 49 ............................. <49>
+  [174] eq
+  [175] jmpifz [189] ............................ (case) 49:
+  [178] pop 3
+  [180] pushint8 1 .............................. <1>
+  [182] pusharglistnoret 1 ...................... <1>
+  [184] extcall 48 .............................. return 1
+  [186] jmp [307]
+  [189] peek 0
+  [191] pushint8 51 ............................. <51>
+  [193] eq
+  [194] jmpifz [227] ............................ (case) 51:
+  [197] getprop 245 ............................. <pTempPassword>
+  [199] getobjprop 62 ........................... <pTempPassword.length>
+  [201] pushzero ................................ <0>
+  [202] gt ...................................... <pTempPassword.length > 0>
+  [203] jmpifz [224] ............................ if pTempPassword.length > 0 then
+  [206] getprop 245 ............................. <pTempPassword>
+  [208] pushint8 1 .............................. <1>
+  [210] getprop 245 ............................. <pTempPassword>
+  [212] getobjprop 62 ........................... <pTempPassword.length>
+  [214] pushint8 1 .............................. <1>
+  [216] sub ..................................... <pTempPassword.length - 1>
+  [217] pusharglist 3 ........................... <pTempPassword, 1, pTempPassword.length - 1>
+  [219] extcall 277 ............................. <chars(pTempPassword, 1, pTempPassword.length - 1)>
+  [222] setprop 245 ............................. pTempPassword = chars(pTempPassword, 1, pTempPassword.length - 1)
+  [224] jmp [307]
+  [227] peek 0
+  [229] pushint8 123 ............................ <123>
+  [231] nteq
+  [232] jmpifz [259] ............................ (case) 123, ...
+  [235] peek 0
+  [237] pushint8 124 ............................ <124>
+  [239] nteq
+  [240] jmpifz [259] ............................ (case) ..., 124, ...
+  [243] peek 0
+  [245] pushint8 125 ............................ <125>
+  [247] nteq
+  [248] jmpifz [259] ............................ (case) ..., 125, ...
+  [251] peek 0
+  [253] pushint8 126 ............................ <126>
+  [255] eq
+  [256] jmpifz [270] ............................ (case) ..., 126:
+  [259] pop 3
+  [261] pushint8 1 .............................. <1>
+  [263] pusharglistnoret 1 ...................... <1>
+  [265] extcall 48 .............................. return 1
+  [267] jmp [307]
+  [270] peek 0
+  [272] pushint8 117 ............................ <117>
+  [274] eq
+  [275] jmpifz [307] ............................ (case) 117:
+  [278] pushsymb 247 ............................ <#login_b>
+  [280] pusharglist 1 ........................... <#login_b>
+  [282] extcall 246 ............................. <windowExists(#login_b)>
+  [284] jmpifz [307] ............................ if windowExists(#login_b) then
+  [287] getlocal 0 .............................. <tWndObj>
+  [289] getparam 2 .............................. <tSprID>
+  [291] pusharglist 2 ........................... <tWndObj, tSprID>
+  [293] objcall 256 ............................. <tWndObj.getElement(tSprID)>
+  [296] pushcons 1 .............................. <EMPTY>
+  [298] pusharglistnoret 2 ...................... <tWndObj.getElement(tSprID), EMPTY>
+  [300] objcall 262 ............................. tWndObj.getElement(tSprID).setText(EMPTY)
+  [303] pushcons 1 .............................. <EMPTY>
+  [305] setprop 245 ............................. pTempPassword = EMPTY
+  [307] pop 1 ................................... end case
+  [309] getlocal 2 .............................. <tTimeoutHideName>
+  [311] pushint8 1 .............................. <1>
+  [313] pushsymb 241 ............................ <#updatePasswordAsterisks>
+  [315] getparam 0 .............................. <me>
+  [317] pusharglist 1 ........................... <me>
+  [319] objcall 42 .............................. <me.getID()>
+  [321] pusharglist 0 ........................... <>
+  [323] extcall 98 .............................. <VOID>
+  [325] pushint8 1 .............................. <1>
+  [327] pusharglistnoret 6 ...................... <tTimeoutHideName, 1, #updatePasswordAsterisks, me.getID(), VOID, 1>
+  [329] extcall 97 .............................. createTimeout(tTimeoutHideName, 1, #updatePasswordAsterisks, me.getID(), VOID, 1)
+  [331] pop 1
+  [333] pop 1 ................................... end case
+  [335] pushzero ................................ <0>
+  [336] pusharglistnoret 1 ...................... <0>
+  [338] extcall 48 .............................. return 0
+  [340] ret
+end
+
+on eventProcDisconnect me, tEvent, tElemID, tParam
+  [  0] getparam 1 .............................. <tEvent>
+  [  2] pushsymb 253 ............................ <#mouseUp>
+  [  4] eq ...................................... <tEvent = #mouseUp>
+  [  5] jmpifz [ 27] ............................ if tEvent = #mouseUp then
+  [  8] getparam 2 .............................. <tElemID>
+  [ 10] pushcons 21 ............................. <"error_close">
+  [ 12] eq ...................................... <tElemID = "error_close">
+  [ 13] jmpifz [ 27] ............................ if tElemID = "error_close" then
+  [ 16] pushsymb 86 ............................. <#error>
+  [ 18] pusharglistnoret 1 ...................... <#error>
+  [ 20] extcall 248 ............................. removeWindow(#error)
+  [ 22] pusharglistnoret 0 ...................... <>
+  [ 24] extcall 286 ............................. resetClient()
+  [ 27] ret
+end

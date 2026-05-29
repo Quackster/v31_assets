@@ -1,0 +1,1904 @@
+property pPhFigure, pPelleFigure, pFigure, pSwim, pSwimAndStay, pSign, pSwimShadowH, pSignMember, pSwimAnimCount
+
+on define me, tdata
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0 .............................. pValid = 1
+  [  4] getparam 1 .............................. <tdata>
+  [  6] pushsymb 890 ............................ <#phfigure>
+  [  9] pusharglist 2 ........................... <tdata, #phfigure>
+  [ 11] objcall 30 .............................. <tdata[#phfigure]>
+  [ 13] setprop 889 ............................. pPhFigure = tdata[#phfigure]
+  [ 16] getparam 1 .............................. <tdata>
+  [ 18] pushsymb 707 ............................ <#figure>
+  [ 21] pusharglist 2 ........................... <tdata, #figure>
+  [ 23] objcall 30 .............................. <tdata[#figure]>
+  [ 25] setprop 891 ............................. pFigure = tdata[#figure]
+  [ 28] pushzero ................................ <0>
+  [ 29] setprop 892 ............................. pSwimAnimCount = 0
+  [ 32] pushzero ................................ <0>
+  [ 33] setprop 893 ............................. pSwimAndStay = 0
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getparam 1 .............................. <tdata>
+  [ 40] pushsymb 789 ............................ <#class>
+  [ 43] pusharglist 2 ........................... <tdata, #class>
+  [ 45] objcall 30 .............................. <tdata[#class]>
+  [ 47] setobjprop 788 .......................... me.pClass = tdata[#class]
+  [ 50] getparam 0 .............................. <me>
+  [ 52] getparam 1 .............................. <tdata>
+  [ 54] pushsymb 894 ............................ <#sex>
+  [ 57] pusharglist 2 ........................... <tdata, #sex>
+  [ 59] objcall 30 .............................. <tdata[#sex]>
+  [ 61] setobjprop 850 .......................... me.pSex = tdata[#sex]
+  [ 64] getparam 0 .............................. <me>
+  [ 66] getparam 1 .............................. <tdata>
+  [ 68] pushsymb 708 ............................ <#direction>
+  [ 71] pusharglist 2 ........................... <tdata, #direction>
+  [ 73] objcall 30 .............................. <tdata[#direction]>
+  [ 75] pushint8 1 .............................. <1>
+  [ 77] pusharglist 2 ........................... <tdata[#direction], 1>
+  [ 79] objcall 30 .............................. <tdata[#direction][1]>
+  [ 81] setobjprop 790 .......................... me.pDirection = tdata[#direction][1]
+  [ 84] getparam 0 .............................. <me>
+  [ 86] getparam 0 .............................. <me>
+  [ 88] getobjprop 790 .......................... <me.pDirection>
+  [ 91] setobjprop 791 .......................... me.pLastDir = me.pDirection
+  [ 94] getparam 0 .............................. <me>
+  [ 96] getparam 1 .............................. <tdata>
+  [ 98] pushsymb 709 ............................ <#x>
+  [101] pusharglist 2 ........................... <tdata, #x>
+  [103] objcall 30 .............................. <tdata[#x]>
+  [105] setobjprop 410 .......................... me.pLocX = tdata[#x]
+  [108] getparam 0 .............................. <me>
+  [110] getparam 1 .............................. <tdata>
+  [112] pushsymb 710 ............................ <#y>
+  [115] pusharglist 2 ........................... <tdata, #y>
+  [117] objcall 30 .............................. <tdata[#y]>
+  [119] setobjprop 412 .......................... me.pLocY = tdata[#y]
+  [122] getparam 0 .............................. <me>
+  [124] getparam 1 .............................. <tdata>
+  [126] pushsymb 711 ............................ <#h>
+  [129] pusharglist 2 ........................... <tdata, #h>
+  [131] objcall 30 .............................. <tdata[#h]>
+  [133] setobjprop 810 .......................... me.pLocH = tdata[#h]
+  [136] getparam 0 .............................. <me>
+  [138] pushcons 0 .............................. <"human.size.">
+  [140] getparam 0 .............................. <me>
+  [142] getobjprop 895 .......................... <me.pXFactor>
+  [145] pusharglist 1 ........................... <me.pXFactor>
+  [147] extcall 162 ............................. <integer(me.pXFactor)>
+  [149] joinstr ................................. <"human.size." & integer(me.pXFactor)>
+  [150] pusharglist 1 ........................... <"human.size." & integer(me.pXFactor)>
+  [152] extcall 55 .............................. <getVariable("human.size." & integer(me.pXFactor))>
+  [154] setobjprop 726 .......................... me.pPeopleSize = getVariable("human.size." & integer(me.pXFactor))
+  [157] getparam 0 .............................. <me>
+  [159] getobjprop 726 .......................... <me.pPeopleSize>
+  [162] not ..................................... <not me.pPeopleSize>
+  [163] jmpifz [186] ............................ if not me.pPeopleSize then
+  [166] getparam 0 .............................. <me>
+  [168] pushcons 1 .............................. <"People size not found, using default!">
+  [170] pushsymb 469 ............................ <#define>
+  [173] pushsymb 223 ............................ <#minor>
+  [175] pusharglistnoret 4 ...................... <me, "People size not found, using default!", #define, #minor>
+  [177] extcall 170 ............................. error(me, "People size not found, using default!", #define, #minor)
+  [179] getparam 0 .............................. <me>
+  [181] pushcons 2 .............................. <"sh">
+  [183] setobjprop 726 .......................... me.pPeopleSize = "sh"
+  [186] getparam 0 .............................. <me>
+  [188] pushcons 3 .............................. <"human.canvas.">
+  [190] getparam 0 .............................. <me>
+  [192] getobjprop 726 .......................... <me.pPeopleSize>
+  [195] joinstr ................................. <"human.canvas." & me.pPeopleSize>
+  [196] pusharglist 1 ........................... <"human.canvas." & me.pPeopleSize>
+  [198] extcall 55 .............................. <getVariable("human.canvas." & me.pPeopleSize)>
+  [200] pusharglist 1 ........................... <getVariable("human.canvas." & me.pPeopleSize)>
+  [202] extcall 338 ............................. <value(getVariable("human.canvas." & me.pPeopleSize))>
+  [205] setobjprop 792 .......................... me.pCanvasSize = value(getVariable("human.canvas." & me.pPeopleSize))
+  [208] getparam 0 .............................. <me>
+  [210] getchainedprop 792 ...................... <me.pCanvasSize>
+  [213] pushsymb 896 ............................ <#swm>
+  [216] pushint8 60 ............................. <60>
+  [218] pushint8 60 ............................. <60>
+  [220] pushint8 32 ............................. <32>
+  [222] pushint8 8 .............................. <8>
+  [224] inv ..................................... <-8>
+  [225] pusharglist 4 ........................... <[60, 60, 32, -8]>
+  [227] pushlist ................................ <[60, 60, 32, -8]>
+  [228] pusharglistnoret 3 ...................... <me.pCanvasSize, #swm, [60, 60, 32, -8]>
+  [230] objcall 342 ............................. me.pCanvasSize.addProp(#swm, [60, 60, 32, -8])
+  [233] getparam 0 .............................. <me>
+  [235] getobjprop 792 .......................... <me.pCanvasSize>
+  [238] not ..................................... <not me.pCanvasSize>
+  [239] jmpifz [293] ............................ if not me.pCanvasSize then
+  [242] getparam 0 .............................. <me>
+  [244] pushcons 4 .............................. <"Canvas size not found, using default!">
+  [246] pushsymb 469 ............................ <#define>
+  [249] pushsymb 223 ............................ <#minor>
+  [251] pusharglistnoret 4 ...................... <me, "Canvas size not found, using default!", #define, #minor>
+  [253] extcall 170 ............................. error(me, "Canvas size not found, using default!", #define, #minor)
+  [255] getparam 0 .............................. <me>
+  [257] pushsymb 793 ............................ <#std>
+  [260] pushint8 64 ............................. <64>
+  [262] pushint8 102 ............................ <102>
+  [264] pushint8 32 ............................. <32>
+  [266] pushint8 8 .............................. <8>
+  [268] inv ..................................... <-8>
+  [269] pusharglist 4 ........................... <[64, 102, 32, -8]>
+  [271] pushlist ................................ <[64, 102, 32, -8]>
+  [272] pushsymb 794 ............................ <#lay>
+  [275] pushint8 89 ............................. <89>
+  [277] pushint8 102 ............................ <102>
+  [279] pushint8 32 ............................. <32>
+  [281] pushint8 4 .............................. <4>
+  [283] inv ..................................... <-4>
+  [284] pusharglist 4 ........................... <[89, 102, 32, -4]>
+  [286] pushlist ................................ <[89, 102, 32, -4]>
+  [287] pusharglist 4 ........................... <[#std: [64, 102, 32, -8], #lay: [89, 102, 32, -4]]>
+  [289] pushproplist ............................ <[#std: [64, 102, 32, -8], #lay: [89, 102, 32, -4]]>
+  [290] setobjprop 792 .......................... me.pCanvasSize = [#std: [64, 102, 32, -8], #lay: [89, 102, 32, -4]]
+  [293] getparam 0 .............................. <me>
+  [295] getobjprop 786 .......................... <me.pCanvasName>
+  [298] pusharglist 0 ........................... <>
+  [300] extcall 93 .............................. <VOID>
+  [302] eq ...................................... <me.pCanvasName = VOID>
+  [303] jmpifz [332] ............................ if me.pCanvasName = VOID then
+  [306] getparam 0 .............................. <me>
+  [308] getparam 0 .............................. <me>
+  [310] getobjprop 788 .......................... <me.pClass>
+  [313] getparam 0 .............................. <me>
+  [315] getobjprop 787 .......................... <me.pName>
+  [318] joinpadstr .............................. <me.pClass && me.pName>
+  [319] getparam 0 .............................. <me>
+  [321] pusharglist 1 ........................... <me>
+  [323] objcall 56 .............................. <me.getID()>
+  [325] joinpadstr .............................. <me.pClass && me.pName && me.getID()>
+  [326] pushcons 5 .............................. <"Canvas">
+  [328] joinpadstr .............................. <me.pClass && me.pName && me.getID() && "Canvas">
+  [329] setobjprop 786 .......................... me.pCanvasName = me.pClass && me.pName && me.getID() && "Canvas"
+  [332] getparam 0 .............................. <me>
+  [334] getobjprop 786 .......................... <me.pCanvasName>
+  [337] pusharglist 1 ........................... <me.pCanvasName>
+  [339] extcall 192 ............................. <memberExists(me.pCanvasName)>
+  [341] not ..................................... <not memberExists(me.pCanvasName)>
+  [342] jmpifz [357] ............................ if not memberExists(me.pCanvasName) then
+  [345] getparam 0 .............................. <me>
+  [347] getobjprop 786 .......................... <me.pCanvasName>
+  [350] pushsymb 206 ............................ <#bitmap>
+  [352] pusharglistnoret 2 ...................... <me.pCanvasName, #bitmap>
+  [354] extcall 417 ............................. createMember(me.pCanvasName, #bitmap)
+  [357] getparam 0 .............................. <me>
+  [359] pushsymb 792 ............................ <#pCanvasSize>
+  [362] pushsymb 793 ............................ <#std>
+  [365] pusharglist 3 ........................... <me, #pCanvasSize, #std>
+  [367] objcall 165 ............................. <me.pCanvasSize[#std]>
+  [369] setlocal 1 .............................. tSize = me.pCanvasSize[#std]
+  [371] getparam 0 .............................. <me>
+  [373] getparam 0 .............................. <me>
+  [375] getobjprop 786 .......................... <me.pCanvasName>
+  [378] pusharglist 1 ........................... <me.pCanvasName>
+  [380] extcall 121 ............................. <getmemnum(me.pCanvasName)>
+  [382] pusharglist 1 ........................... <getmemnum(me.pCanvasName)>
+  [384] extcall 160 ............................. <member(getmemnum(me.pCanvasName))>
+  [386] setobjprop 556 .......................... me.pMember = member(getmemnum(me.pCanvasName))
+  [389] getparam 0 .............................. <me>
+  [391] getchainedprop 556 ...................... <me.pMember>
+  [394] getlocal 1 .............................. <tSize>
+  [396] pushint8 1 .............................. <1>
+  [398] pusharglist 2 ........................... <tSize, 1>
+  [400] objcall 30 .............................. <tSize[1]>
+  [402] getlocal 1 .............................. <tSize>
+  [404] pushint8 2 .............................. <2>
+  [406] pusharglist 2 ........................... <tSize, 2>
+  [408] objcall 30 .............................. <tSize[2]>
+  [410] getlocal 1 .............................. <tSize>
+  [412] pushint8 3 .............................. <3>
+  [414] pusharglist 2 ........................... <tSize, 3>
+  [416] objcall 30 .............................. <tSize[3]>
+  [418] pusharglist 3 ........................... <tSize[1], tSize[2], tSize[3]>
+  [420] extcall 194 ............................. <image(tSize[1], tSize[2], tSize[3])>
+  [422] setobjprop 194 .......................... me.pMember.image = image(tSize[1], tSize[2], tSize[3])
+  [424] getparam 0 .............................. <me>
+  [426] getchainedprop 556 ...................... <me.pMember>
+  [429] pushzero ................................ <0>
+  [430] getparam 0 .............................. <me>
+  [432] getchainedprop 556 ...................... <me.pMember>
+  [435] getchainedprop 194 ...................... <me.pMember.image>
+  [437] getobjprop 645 .......................... <me.pMember.image.height>
+  [440] getlocal 1 .............................. <tSize>
+  [442] pushint8 4 .............................. <4>
+  [444] pusharglist 2 ........................... <tSize, 4>
+  [446] objcall 30 .............................. <tSize[4]>
+  [448] add ..................................... <me.pMember.image.height + tSize[4]>
+  [449] pusharglist 2 ........................... <0, me.pMember.image.height + tSize[4]>
+  [451] extcall 124 ............................. <point(0, me.pMember.image.height + tSize[4])>
+  [453] setobjprop 795 .......................... me.pMember.regPoint = point(0, me.pMember.image.height + tSize[4])
+  [456] getparam 0 .............................. <me>
+  [458] getparam 0 .............................. <me>
+  [460] getchainedprop 556 ...................... <me.pMember>
+  [463] getobjprop 194 .......................... <me.pMember.image>
+  [465] setobjprop 729 .......................... me.pBuffer = me.pMember.image
+  [468] getparam 0 .............................. <me>
+  [470] getparam 0 .............................. <me>
+  [472] pusharglist 1 ........................... <me>
+  [474] objcall 56 .............................. <me.getID()>
+  [476] pusharglist 1 ........................... <me.getID()>
+  [478] extcall 120 ............................. <reserveSprite(me.getID())>
+  [480] pusharglist 1 ........................... <reserveSprite(me.getID())>
+  [482] extcall 113 ............................. <sprite(reserveSprite(me.getID()))>
+  [484] setobjprop 897 .......................... me.pSprite = sprite(reserveSprite(me.getID()))
+  [487] getparam 0 .............................. <me>
+  [489] getchainedprop 897 ...................... <me.pSprite>
+  [492] getparam 0 .............................. <me>
+  [494] getobjprop 556 .......................... <me.pMember>
+  [497] setobjprop 160 .......................... me.pSprite.member = me.pMember
+  [499] getparam 0 .............................. <me>
+  [501] getchainedprop 897 ...................... <me.pSprite>
+  [504] pushint8 36 ............................. <36>
+  [506] setobjprop 123 .......................... me.pSprite.ink = 36
+  [508] getparam 0 .............................. <me>
+  [510] getparam 0 .............................. <me>
+  [512] pusharglist 1 ........................... <me>
+  [514] objcall 56 .............................. <me.getID()>
+  [516] pusharglist 1 ........................... <me.getID()>
+  [518] extcall 120 ............................. <reserveSprite(me.getID())>
+  [520] pusharglist 1 ........................... <reserveSprite(me.getID())>
+  [522] extcall 113 ............................. <sprite(reserveSprite(me.getID()))>
+  [524] setobjprop 898 .......................... me.pMatteSpr = sprite(reserveSprite(me.getID()))
+  [527] getparam 0 .............................. <me>
+  [529] getchainedprop 898 ...................... <me.pMatteSpr>
+  [532] getparam 0 .............................. <me>
+  [534] getobjprop 556 .......................... <me.pMember>
+  [537] setobjprop 160 .......................... me.pMatteSpr.member = me.pMember
+  [539] getparam 0 .............................. <me>
+  [541] getchainedprop 898 ...................... <me.pMatteSpr>
+  [544] pushint8 8 .............................. <8>
+  [546] setobjprop 123 .......................... me.pMatteSpr.ink = 8
+  [548] getparam 0 .............................. <me>
+  [550] getchainedprop 898 ...................... <me.pMatteSpr>
+  [553] pushzero ................................ <0>
+  [554] setobjprop 899 .......................... me.pMatteSpr.blend = 0
+  [557] getparam 0 .............................. <me>
+  [559] getparam 0 .............................. <me>
+  [561] pusharglist 1 ........................... <me>
+  [563] objcall 56 .............................. <me.getID()>
+  [565] pusharglist 1 ........................... <me.getID()>
+  [567] extcall 120 ............................. <reserveSprite(me.getID())>
+  [569] pusharglist 1 ........................... <reserveSprite(me.getID())>
+  [571] extcall 113 ............................. <sprite(reserveSprite(me.getID()))>
+  [573] setobjprop 900 .......................... me.pShadowSpr = sprite(reserveSprite(me.getID()))
+  [576] getparam 0 .............................. <me>
+  [578] getchainedprop 900 ...................... <me.pShadowSpr>
+  [581] pushint8 10 ............................. <10>
+  [583] setobjprop 899 .......................... me.pShadowSpr.blend = 10
+  [586] getparam 0 .............................. <me>
+  [588] getchainedprop 900 ...................... <me.pShadowSpr>
+  [591] pushint8 8 .............................. <8>
+  [593] setobjprop 123 .......................... me.pShadowSpr.ink = 8
+  [595] getparam 0 .............................. <me>
+  [597] pushzero ................................ <0>
+  [598] setobjprop 849 .......................... me.pShadowFix = 0
+  [601] getparam 0 .............................. <me>
+  [603] getparam 0 .............................. <me>
+  [605] getobjprop 726 .......................... <me.pPeopleSize>
+  [608] pushcons 6 .............................. <"_std_sd_001_0_0">
+  [610] joinstr ................................. <me.pPeopleSize & "_std_sd_001_0_0">
+  [611] pusharglist 1 ........................... <me.pPeopleSize & "_std_sd_001_0_0">
+  [613] extcall 121 ............................. <getmemnum(me.pPeopleSize & "_std_sd_001_0_0")>
+  [615] pusharglist 1 ........................... <getmemnum(me.pPeopleSize & "_std_sd_001_0_0")>
+  [617] extcall 160 ............................. <member(getmemnum(me.pPeopleSize & "_std_sd_001_0_0"))>
+  [619] setobjprop 784 .......................... me.pDefShadowMem = member(getmemnum(me.pPeopleSize & "_std_sd_001_0_0"))
+  [622] pushsymb 902 ............................ <#room>
+  [625] pusharglist 1 ........................... <#room>
+  [627] extcall 901 ............................. <getThread(#room)>
+  [630] pusharglist 1 ........................... <getThread(#room)>
+  [632] objcall 247 ............................. <getThread(#room).getInterface()>
+  [634] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [636] objcall 56 .............................. <getThread(#room).getInterface().getID()>
+  [638] setlocal 2 .............................. tTargetID = getThread(#room).getInterface().getID()
+  [640] getparam 0 .............................. <me>
+  [642] getchainedprop 898 ...................... <me.pMatteSpr>
+  [645] getobjprop 115 .......................... <me.pMatteSpr.spriteNum>
+  [647] getparam 0 .............................. <me>
+  [649] pusharglist 1 ........................... <me>
+  [651] objcall 56 .............................. <me.getID()>
+  [653] pusharglistnoret 2 ...................... <me.pMatteSpr.spriteNum, me.getID()>
+  [655] extcall 127 ............................. setEventBroker(me.pMatteSpr.spriteNum, me.getID())
+  [657] pushsymb 129 ............................ <#registerProcedure>
+  [659] getparam 0 .............................. <me>
+  [661] getchainedprop 898 ...................... <me.pMatteSpr>
+  [664] getobjprop 903 .......................... <me.pMatteSpr.scriptInstanceList>
+  [667] pushsymb 904 ............................ <#eventProcUserObj>
+  [670] getlocal 2 .............................. <tTargetID>
+  [672] pushsymb 905 ............................ <#mouseDown>
+  [675] pusharglistnoret 5 ...................... <#registerProcedure, me.pMatteSpr.scriptInstanceList, #eventProcUserObj, tTargetID, #mouseDown>
+  [677] extcall 712 ............................. call(#registerProcedure, me.pMatteSpr.scriptInstanceList, #eventProcUserObj, tTargetID, #mouseDown)
+  [680] pushsymb 129 ............................ <#registerProcedure>
+  [682] getparam 0 .............................. <me>
+  [684] getchainedprop 898 ...................... <me.pMatteSpr>
+  [687] getobjprop 903 .......................... <me.pMatteSpr.scriptInstanceList>
+  [690] pushsymb 906 ............................ <#eventProcUserRollOver>
+  [693] getlocal 2 .............................. <tTargetID>
+  [695] pushsymb 907 ............................ <#mouseEnter>
+  [698] pusharglistnoret 5 ...................... <#registerProcedure, me.pMatteSpr.scriptInstanceList, #eventProcUserRollOver, tTargetID, #mouseEnter>
+  [700] extcall 712 ............................. call(#registerProcedure, me.pMatteSpr.scriptInstanceList, #eventProcUserRollOver, tTargetID, #mouseEnter)
+  [703] pushsymb 129 ............................ <#registerProcedure>
+  [705] getparam 0 .............................. <me>
+  [707] getchainedprop 898 ...................... <me.pMatteSpr>
+  [710] getobjprop 903 .......................... <me.pMatteSpr.scriptInstanceList>
+  [713] pushsymb 906 ............................ <#eventProcUserRollOver>
+  [716] getlocal 2 .............................. <tTargetID>
+  [718] pushsymb 908 ............................ <#mouseLeave>
+  [721] pusharglistnoret 5 ...................... <#registerProcedure, me.pMatteSpr.scriptInstanceList, #eventProcUserRollOver, tTargetID, #mouseLeave>
+  [723] extcall 712 ............................. call(#registerProcedure, me.pMatteSpr.scriptInstanceList, #eventProcUserRollOver, tTargetID, #mouseLeave)
+  [726] getparam 1 .............................. <tdata>
+  [728] pushsymb 796 ............................ <#parts>
+  [731] pusharglist 2 ........................... <tdata, #parts>
+  [733] objcall 30 .............................. <tdata[#parts]>
+  [735] setlocal 3 .............................. tPartSymbols = tdata[#parts]
+  [737] getparam 0 .............................. <me>
+  [739] getparam 1 .............................. <tdata>
+  [741] pushsymb 707 ............................ <#figure>
+  [744] pusharglist 2 ........................... <tdata, #figure>
+  [746] objcall 30 .............................. <tdata[#figure]>
+  [748] pusharglist 2 ........................... <me, tdata[#figure]>
+  [750] localcall 4 ............................. <setPartLists(me, tdata[#figure])>
+  [752] not ..................................... <not setPartLists(me, tdata[#figure])>
+  [753] jmpifz [773] ............................ if not setPartLists(me, tdata[#figure]) then
+  [756] getparam 0 .............................. <me>
+  [758] pushcons 7 .............................. <"Couldn't create part lists!">
+  [760] pushsymb 469 ............................ <#define>
+  [763] pushsymb 171 ............................ <#major>
+  [765] pusharglist 4 ........................... <me, "Couldn't create part lists!", #define, #major>
+  [767] extcall 170 ............................. <error(me, "Couldn't create part lists!", #define, #major)>
+  [769] pusharglistnoret 1 ...................... <error(me, "Couldn't create part lists!", #define, #major)>
+  [771] extcall 7 ............................... return error(me, "Couldn't create part lists!", #define, #major)
+  [773] getparam 0 .............................. <me>
+  [775] pusharglistnoret 1 ...................... <me>
+  [777] objcall 752 ............................. me.arrangeParts()
+  [780] getparam 0 .............................. <me>
+  [782] getparam 0 .............................. <me>
+  [784] getobjprop 410 .......................... <me.pLocX>
+  [787] getparam 0 .............................. <me>
+  [789] getobjprop 412 .......................... <me.pLocY>
+  [792] getparam 0 .............................. <me>
+  [794] getobjprop 810 .......................... <me.pLocH>
+  [797] getparam 0 .............................. <me>
+  [799] getobjprop 790 .......................... <me.pDirection>
+  [802] getparam 0 .............................. <me>
+  [804] getobjprop 790 .......................... <me.pDirection>
+  [807] pusharglistnoret 6 ...................... <me, me.pLocX, me.pLocY, me.pLocH, me.pDirection, me.pDirection>
+  [809] objcall 740 ............................. me.Refresh(me.pLocX, me.pLocY, me.pLocH, me.pDirection, me.pDirection)
+  [812] pushint8 1 .............................. <1>
+  [814] pusharglistnoret 1 ...................... <1>
+  [816] extcall 7 ............................... return 1
+  [818] ret
+end
+
+on getPelleFigure me
+  [  0] getprop 910 ............................. <pPelleFigure>
+  [  3] pusharglistnoret 1 ...................... <pPelleFigure>
+  [  5] extcall 7 ............................... return pPelleFigure
+  [  7] ret
+end
+
+on getFigure me
+  [  0] getprop 891 ............................. <pFigure>
+  [  3] pusharglistnoret 1 ...................... <pFigure>
+  [  5] extcall 7 ............................... return pFigure
+  [  7] ret
+end
+
+on Refresh me, tX, tY, tH, tDirHead, tDirBody
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] setobjprop 775 .......................... me.pMoving = 0
+  [  6] getparam 0 .............................. <me>
+  [  8] pushzero ................................ <0>
+  [  9] setobjprop 779 .......................... me.pDancing = 0
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushzero ................................ <0>
+  [ 15] setobjprop 776 .......................... me.pTalking = 0
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 777 .......................... me.pCarrying = 0
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pushzero ................................ <0>
+  [ 27] setobjprop 780 .......................... me.pWaving = 0
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pushzero ................................ <0>
+  [ 33] setobjprop 798 .......................... me.pTrading = 0
+  [ 36] getparam 0 .............................. <me>
+  [ 38] pushzero ................................ <0>
+  [ 39] setobjprop 811 .......................... me.pCtrlType = 0
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pushzero ................................ <0>
+  [ 45] setobjprop 799 .......................... me.pAnimating = 0
+  [ 48] getparam 0 .............................. <me>
+  [ 50] pushzero ................................ <0>
+  [ 51] setobjprop 809 .......................... me.pModState = 0
+  [ 54] pushzero ................................ <0>
+  [ 55] setprop 911 ............................. pSwim = 0
+  [ 58] pushzero ................................ <0>
+  [ 59] setprop 893 ............................. pSwimAndStay = 0
+  [ 62] pushzero ................................ <0>
+  [ 63] setprop 912 ............................. pSign = 0
+  [ 66] getparam 0 .............................. <me>
+  [ 68] pushzero ................................ <0>
+  [ 69] pushzero ................................ <0>
+  [ 70] pusharglist 2 ........................... <0, 0>
+  [ 72] extcall 124 ............................. <point(0, 0)>
+  [ 74] setobjprop 769 .......................... me.pLocFix = point(0, 0)
+  [ 77] pushsymb 520 ............................ <#reset>
+  [ 80] getparam 0 .............................. <me>
+  [ 82] getobjprop 766 .......................... <me.pPartList>
+  [ 85] pusharglistnoret 2 ...................... <#reset, me.pPartList>
+  [ 87] extcall 712 ............................. call(#reset, me.pPartList)
+  [ 90] getparam 0 .............................. <me>
+  [ 92] getobjprop 774 .......................... <me.pMainAction>
+  [ 95] pushcons 8 .............................. <"sit">
+  [ 97] eq ...................................... <me.pMainAction = "sit">
+  [ 98] jmpifz [128] ............................ if me.pMainAction = "sit" then / else
+  [101] getparam 0 .............................. <me>
+  [103] getparam 0 .............................. <me>
+  [105] getchainedprop 913 ...................... <me.pGeometry>
+  [108] getparam 1 .............................. <tX>
+  [110] getparam 2 .............................. <tY>
+  [112] getparam 0 .............................. <me>
+  [114] getobjprop 812 .......................... <me.pRestingHeight>
+  [117] pusharglist 4 ........................... <me.pGeometry, tX, tY, me.pRestingHeight>
+  [119] objcall 914 ............................. <me.pGeometry.getScreenCoordinate(tX, tY, me.pRestingHeight)>
+  [122] setobjprop 915 .......................... me.pScreenLoc = me.pGeometry.getScreenCoordinate(tX, tY, me.pRestingHeight)
+  [125] jmp [149]
+  [128] getparam 0 .............................. <me>
+  [130] getparam 0 .............................. <me>
+  [132] getchainedprop 913 ...................... <me.pGeometry>
+  [135] getparam 1 .............................. <tX>
+  [137] getparam 2 .............................. <tY>
+  [139] getparam 3 .............................. <tH>
+  [141] pusharglist 4 ........................... <me.pGeometry, tX, tY, tH>
+  [143] objcall 914 ............................. <me.pGeometry.getScreenCoordinate(tX, tY, tH)>
+  [146] setobjprop 915 .......................... me.pScreenLoc = me.pGeometry.getScreenCoordinate(tX, tY, tH)
+  [149] pushsymb 802 ............................ <#defineDir>
+  [152] getparam 0 .............................. <me>
+  [154] getobjprop 766 .......................... <me.pPartList>
+  [157] getparam 5 .............................. <tDirBody>
+  [159] pusharglistnoret 3 ...................... <#defineDir, me.pPartList, tDirBody>
+  [161] extcall 712 ............................. call(#defineDir, me.pPartList, tDirBody)
+  [164] getparam 0 .............................. <me>
+  [166] pushcons 9 .............................. <"std">
+  [168] setobjprop 774 .......................... me.pMainAction = "std"
+  [171] getparam 0 .............................. <me>
+  [173] getparam 1 .............................. <tX>
+  [175] setobjprop 410 .......................... me.pLocX = tX
+  [178] getparam 0 .............................. <me>
+  [180] getparam 2 .............................. <tY>
+  [182] setobjprop 412 .......................... me.pLocY = tY
+  [185] getparam 0 .............................. <me>
+  [187] getparam 3 .............................. <tH>
+  [189] setobjprop 810 .......................... me.pLocH = tH
+  [192] getparam 0 .............................. <me>
+  [194] pushfloat32 0.0 ......................... <0.0>
+  [199] setobjprop 812 .......................... me.pRestingHeight = 0.0
+  [202] getparam 0 .............................. <me>
+  [204] getparam 5 .............................. <tDirBody>
+  [206] setobjprop 790 .......................... me.pDirection = tDirBody
+  [209] getparam 0 .............................. <me>
+  [211] pusharglistnoret 1 ...................... <me>
+  [213] objcall 752 ............................. me.arrangeParts()
+  [216] getparam 0 .............................. <me>
+  [218] pushsymb 916 ............................ <#pExtraObjs>
+  [221] pusharglist 2 ........................... <me, #pExtraObjs>
+  [223] objcall 143 ............................. <me.pExtraObjs.count>
+  [225] pushzero ................................ <0>
+  [226] gt ...................................... <me.pExtraObjs.count > 0>
+  [227] jmpifz [243] ............................ if me.pExtraObjs.count > 0 then
+  [230] pushsymb 740 ............................ <#Refresh>
+  [233] getparam 0 .............................. <me>
+  [235] getobjprop 916 .......................... <me.pExtraObjs>
+  [238] pusharglistnoret 2 ...................... <#Refresh, me.pExtraObjs>
+  [240] extcall 712 ............................. call(#Refresh, me.pExtraObjs)
+  [243] getparam 0 .............................. <me>
+  [245] pushzero ................................ <0>
+  [246] setobjprop 772 .......................... me.pSync = 0
+  [249] ret
+end
+
+on setPartLists me, tmodels
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 774 .......................... <me.pMainAction>
+  [  5] setlocal 0 .............................. tAction = me.pMainAction
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 0 ........................... <[]>
+  [ 11] pushlist ................................ <[]>
+  [ 12] setobjprop 766 .......................... me.pPartList = []
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getobjprop 850 .......................... <me.pSex>
+  [ 20] pushcons 10 ............................. <"F">
+  [ 22] eq ...................................... <me.pSex = "F">
+  [ 23] jmpifz [ 33] ............................ if me.pSex = "F" then / else
+  [ 26] pushcons 11 ............................. <"s01">
+  [ 28] setlocal 1 .............................. tphModel = "s01"
+  [ 30] jmp [ 37]
+  [ 33] pushcons 12 ............................. <"s02">
+  [ 35] setlocal 1 .............................. tphModel = "s02"
+  [ 37] getprop 889 ............................. <pPhFigure>
+  [ 40] pushcons 13 ............................. <"color">
+  [ 42] pusharglist 2 ........................... <pPhFigure, "color">
+  [ 44] objcall 30 .............................. <pPhFigure["color"]>
+  [ 46] setlocal 2 .............................. tColor = pPhFigure["color"]
+  [ 48] getparam 1 .............................. <tmodels>
+  [ 50] pushcons 14 ............................. <"ch">
+  [ 52] pushcons 15 ............................. <"model">
+  [ 54] getlocal 1 .............................. <tphModel>
+  [ 56] pushcons 13 ............................. <"color">
+  [ 58] getlocal 2 .............................. <tColor>
+  [ 60] pusharglist 4 ........................... <["model": tphModel, "color": tColor]>
+  [ 62] pushproplist ............................ <["model": tphModel, "color": tColor]>
+  [ 63] pusharglistnoret 3 ...................... <tmodels, "ch", ["model": tphModel, "color": tColor]>
+  [ 65] objcall 14 .............................. tmodels["ch"] = ["model": tphModel, "color": tColor]
+  [ 67] pushcons 16 ............................. <"bd">
+  [ 69] pushcons 17 ............................. <"lh">
+  [ 71] pushcons 18 ............................. <"rh">
+  [ 73] pusharglist 3 ........................... <["bd", "lh", "rh"]>
+  [ 75] pushlist ................................ <["bd", "lh", "rh"]>
+  [ 76] peek 0
+  [ 78] pusharglist 1
+  [ 80] extcall 143
+  [ 82] pushint8 1
+  [ 84] peek 0
+  [ 86] peek 2
+  [ 88] lteq
+  [ 89] jmpifz [145] ............................ repeat with f in ["bd", "lh", "rh"]
+  [ 92] peek 2
+  [ 94] peek 1
+  [ 96] pusharglist 2
+  [ 98] extcall 30
+  [100] setlocal 3
+  [102] getparam 1 .............................. <tmodels>
+  [104] getlocal 3 .............................. <f>
+  [106] pusharglist 2 ........................... <tmodels, f>
+  [108] objcall 30 .............................. <tmodels[f]>
+  [110] pusharglist 1 ........................... <tmodels[f]>
+  [112] extcall 137 ............................. <voidp(tmodels[f])>
+  [114] jmpifz [140] ............................ if voidp(tmodels[f]) then
+  [117] getparam 1 .............................. <tmodels>
+  [119] getlocal 3 .............................. <f>
+  [121] pushcons 15 ............................. <"model">
+  [123] pushcons 19 ............................. <"001">
+  [125] pushcons 13 ............................. <"color">
+  [127] pushcons 20 ............................. <"#EEEEEE">
+  [129] pusharglist 1 ........................... <"#EEEEEE">
+  [131] extcall 180 ............................. <rgb("#EEEEEE")>
+  [133] pusharglist 4 ........................... <["model": "001", "color": rgb("#EEEEEE")]>
+  [135] pushproplist ............................ <["model": "001", "color": rgb("#EEEEEE")]>
+  [136] pusharglistnoret 3 ...................... <tmodels, f, ["model": "001", "color": rgb("#EEEEEE")]>
+  [138] objcall 14 .............................. tmodels[f] = ["model": "001", "color": rgb("#EEEEEE")]
+  [140] pushint8 1
+  [142] add
+  [143] endrepeat [ 84]
+  [145] pop 3
+  [147] getparam 1 .............................. <tmodels>
+  [149] pushcons 16 ............................. <"bd">
+  [151] pusharglist 2 ........................... <tmodels, "bd">
+  [153] objcall 30 .............................. <tmodels["bd"]>
+  [155] pushcons 15 ............................. <"model">
+  [157] pushcons 21 ............................. <"s">
+  [159] getparam 1 .............................. <tmodels>
+  [161] pushcons 16 ............................. <"bd">
+  [163] pusharglist 2 ........................... <tmodels, "bd">
+  [165] objcall 30 .............................. <tmodels["bd"]>
+  [167] pushcons 15 ............................. <"model">
+  [169] pusharglist 2 ........................... <tmodels["bd"], "model">
+  [171] objcall 30 .............................. <tmodels["bd"]["model"]>
+  [173] pushsymb 163 ............................ <#char>
+  [175] pushint8 2 .............................. <2>
+  [177] pushint8 3 .............................. <3>
+  [179] pusharglist 4 ........................... <tmodels["bd"]["model"], #char, 2, 3>
+  [181] objcall 165 ............................. <tmodels["bd"]["model"].char[2..3]>
+  [183] joinstr ................................. <"s" & tmodels["bd"]["model"].char[2..3]>
+  [184] pusharglistnoret 3 ...................... <tmodels["bd"], "model", "s" & tmodels["bd"]["model"].char[2..3]>
+  [186] objcall 14 .............................. tmodels["bd"]["model"] = "s" & tmodels["bd"]["model"].char[2..3]
+  [188] getparam 1 .............................. <tmodels>
+  [190] pushcons 17 ............................. <"lh">
+  [192] pusharglist 2 ........................... <tmodels, "lh">
+  [194] objcall 30 .............................. <tmodels["lh"]>
+  [196] pushcons 15 ............................. <"model">
+  [198] pushcons 21 ............................. <"s">
+  [200] getparam 1 .............................. <tmodels>
+  [202] pushcons 16 ............................. <"bd">
+  [204] pusharglist 2 ........................... <tmodels, "bd">
+  [206] objcall 30 .............................. <tmodels["bd"]>
+  [208] pushcons 15 ............................. <"model">
+  [210] pusharglist 2 ........................... <tmodels["bd"], "model">
+  [212] objcall 30 .............................. <tmodels["bd"]["model"]>
+  [214] pushsymb 163 ............................ <#char>
+  [216] pushint8 2 .............................. <2>
+  [218] pushint8 3 .............................. <3>
+  [220] pusharglist 4 ........................... <tmodels["bd"]["model"], #char, 2, 3>
+  [222] objcall 165 ............................. <tmodels["bd"]["model"].char[2..3]>
+  [224] joinstr ................................. <"s" & tmodels["bd"]["model"].char[2..3]>
+  [225] pusharglistnoret 3 ...................... <tmodels["lh"], "model", "s" & tmodels["bd"]["model"].char[2..3]>
+  [227] objcall 14 .............................. tmodels["lh"]["model"] = "s" & tmodels["bd"]["model"].char[2..3]
+  [229] getparam 1 .............................. <tmodels>
+  [231] pushcons 18 ............................. <"rh">
+  [233] pusharglist 2 ........................... <tmodels, "rh">
+  [235] objcall 30 .............................. <tmodels["rh"]>
+  [237] pushcons 15 ............................. <"model">
+  [239] pushcons 21 ............................. <"s">
+  [241] getparam 1 .............................. <tmodels>
+  [243] pushcons 16 ............................. <"bd">
+  [245] pusharglist 2 ........................... <tmodels, "bd">
+  [247] objcall 30 .............................. <tmodels["bd"]>
+  [249] pushcons 15 ............................. <"model">
+  [251] pusharglist 2 ........................... <tmodels["bd"], "model">
+  [253] objcall 30 .............................. <tmodels["bd"]["model"]>
+  [255] pushsymb 163 ............................ <#char>
+  [257] pushint8 2 .............................. <2>
+  [259] pushint8 3 .............................. <3>
+  [261] pusharglist 4 ........................... <tmodels["bd"]["model"], #char, 2, 3>
+  [263] objcall 165 ............................. <tmodels["bd"]["model"].char[2..3]>
+  [265] joinstr ................................. <"s" & tmodels["bd"]["model"].char[2..3]>
+  [266] pusharglistnoret 3 ...................... <tmodels["rh"], "model", "s" & tmodels["bd"]["model"].char[2..3]>
+  [268] objcall 14 .............................. tmodels["rh"]["model"] = "s" & tmodels["bd"]["model"].char[2..3]
+  [270] getparam 1 .............................. <tmodels>
+  [272] setprop 910 ............................. pPelleFigure = tmodels
+  [275] pushcons 22 ............................. <"li">
+  [277] pushcons 17 ............................. <"lh">
+  [279] pushcons 16 ............................. <"bd">
+  [281] pushcons 14 ............................. <"ch">
+  [283] pushcons 23 ............................. <"hd">
+  [285] pushcons 24 ............................. <"fc">
+  [287] pushcons 25 ............................. <"ey">
+  [289] pushcons 26 ............................. <"hr">
+  [291] pushcons 27 ............................. <"ri">
+  [293] pushcons 18 ............................. <"rh">
+  [295] pusharglist 10 .......................... <["li", "lh", "bd", "ch", "hd", "fc", "ey", "hr", "ri", "rh"]>
+  [297] pushlist ................................ <["li", "lh", "bd", "ch", "hd", "fc", "ey", "hr", "ri", "rh"]>
+  [298] setlocal 4 .............................. tPartDefinition = ["li", "lh", "bd", "ch", "hd", "fc", "ey", "hr", "ri", "rh"]
+  [300] pushint8 1 .............................. <1>
+  [302] setlocal 5
+  [304] getlocal 5
+  [306] getlocal 4 .............................. <tPartDefinition>
+  [308] getobjprop 143 .......................... <tPartDefinition.count>
+  [310] lteq
+  [311] jmpifz [739] ............................ repeat with i = 1 to tPartDefinition.count
+  [314] getlocal 4 .............................. <tPartDefinition>
+  [316] getlocal 5 .............................. <i>
+  [318] pusharglist 2 ........................... <tPartDefinition, i>
+  [320] objcall 30 .............................. <tPartDefinition[i]>
+  [322] setlocal 6 .............................. tPartSymbol = tPartDefinition[i]
+  [324] getparam 1 .............................. <tmodels>
+  [326] getlocal 6 .............................. <tPartSymbol>
+  [328] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [330] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [332] pusharglist 1 ........................... <tmodels[tPartSymbol]>
+  [334] extcall 137 ............................. <voidp(tmodels[tPartSymbol])>
+  [336] jmpifz [350] ............................ if voidp(tmodels[tPartSymbol]) then
+  [339] getparam 1 .............................. <tmodels>
+  [341] getlocal 6 .............................. <tPartSymbol>
+  [343] pusharglist 0 ........................... <[:]>
+  [345] pushproplist ............................ <[:]>
+  [346] pusharglistnoret 3 ...................... <tmodels, tPartSymbol, [:]>
+  [348] objcall 14 .............................. tmodels[tPartSymbol] = [:]
+  [350] getparam 1 .............................. <tmodels>
+  [352] getlocal 6 .............................. <tPartSymbol>
+  [354] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [356] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [358] pushcons 15 ............................. <"model">
+  [360] pusharglist 2 ........................... <tmodels[tPartSymbol], "model">
+  [362] objcall 30 .............................. <tmodels[tPartSymbol]["model"]>
+  [364] pusharglist 1 ........................... <tmodels[tPartSymbol]["model"]>
+  [366] extcall 137 ............................. <voidp(tmodels[tPartSymbol]["model"])>
+  [368] jmpifz [387] ............................ if voidp(tmodels[tPartSymbol]["model"]) then
+  [371] getparam 1 .............................. <tmodels>
+  [373] getlocal 6 .............................. <tPartSymbol>
+  [375] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [377] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [379] pushcons 15 ............................. <"model">
+  [381] pushcons 19 ............................. <"001">
+  [383] pusharglistnoret 3 ...................... <tmodels[tPartSymbol], "model", "001">
+  [385] objcall 14 .............................. tmodels[tPartSymbol]["model"] = "001"
+  [387] getparam 1 .............................. <tmodels>
+  [389] getlocal 6 .............................. <tPartSymbol>
+  [391] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [393] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [395] pushcons 13 ............................. <"color">
+  [397] pusharglist 2 ........................... <tmodels[tPartSymbol], "color">
+  [399] objcall 30 .............................. <tmodels[tPartSymbol]["color"]>
+  [401] pusharglist 1 ........................... <tmodels[tPartSymbol]["color"]>
+  [403] extcall 137 ............................. <voidp(tmodels[tPartSymbol]["color"])>
+  [405] jmpifz [428] ............................ if voidp(tmodels[tPartSymbol]["color"]) then
+  [408] getparam 1 .............................. <tmodels>
+  [410] getlocal 6 .............................. <tPartSymbol>
+  [412] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [414] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [416] pushcons 13 ............................. <"color">
+  [418] pushcons 20 ............................. <"#EEEEEE">
+  [420] pusharglist 1 ........................... <"#EEEEEE">
+  [422] extcall 180 ............................. <rgb("#EEEEEE")>
+  [424] pusharglistnoret 3 ...................... <tmodels[tPartSymbol], "color", rgb("#EEEEEE")>
+  [426] objcall 14 .............................. tmodels[tPartSymbol]["color"] = rgb("#EEEEEE")
+  [428] getlocal 6 .............................. <tPartSymbol>
+  [430] pushcons 24 ............................. <"fc">
+  [432] eq ...................................... <tPartSymbol = "fc">
+  [433] getlocal 6 .............................. <tPartSymbol>
+  [435] pushcons 23 ............................. <"hd">
+  [437] eq ...................................... <tPartSymbol = "hd">
+  [438] or ...................................... <(tPartSymbol = "fc") or (tPartSymbol = "hd")>
+  [439] getparam 1 .............................. <tmodels>
+  [441] getlocal 6 .............................. <tPartSymbol>
+  [443] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [445] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [447] pushcons 15 ............................. <"model">
+  [449] pusharglist 2 ........................... <tmodels[tPartSymbol], "model">
+  [451] objcall 30 .............................. <tmodels[tPartSymbol]["model"]>
+  [453] pushcons 28 ............................. <"002">
+  [455] eq ...................................... <tmodels[tPartSymbol]["model"] = "002">
+  [456] and ..................................... <((tPartSymbol = "fc") or (tPartSymbol = "hd")) and (tmodels[tPartSymbol]["model"] = "002")>
+  [457] getparam 0 .............................. <me>
+  [459] getobjprop 895 .......................... <me.pXFactor>
+  [462] pushint8 33 ............................. <33>
+  [464] lt ...................................... <me.pXFactor < 33>
+  [465] and ..................................... <((tPartSymbol = "fc") or (tPartSymbol = "hd")) and (tmodels[tPartSymbol]["model"] = "002") and (me.pXFactor < 33)>
+  [466] jmpifz [485] ............................ if ((tPartSymbol = "fc") or (tPartSymbol = "hd")) and (tmodels[tPartSymbol]["model"] = "002") and (me.pXFactor < 33) then
+  [469] getparam 1 .............................. <tmodels>
+  [471] getlocal 6 .............................. <tPartSymbol>
+  [473] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [475] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [477] pushcons 15 ............................. <"model">
+  [479] pushcons 19 ............................. <"001">
+  [481] pusharglistnoret 3 ...................... <tmodels[tPartSymbol], "model", "001">
+  [483] objcall 14 .............................. tmodels[tPartSymbol]["model"] = "001"
+  [485] pushsymb 902 ............................ <#room>
+  [488] pusharglist 1 ........................... <#room>
+  [490] extcall 901 ............................. <getThread(#room)>
+  [493] pusharglist 1 ........................... <getThread(#room)>
+  [495] objcall 36 .............................. <getThread(#room).getComponent()>
+  [497] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [499] objcall 917 ............................. <getThread(#room).getComponent().getClassContainer()>
+  [502] pushcons 29 ............................. <"swimpart">
+  [504] pusharglist 2 ........................... <getThread(#room).getComponent().getClassContainer(), "swimpart">
+  [506] objcall 135 ............................. <getThread(#room).getComponent().getClassContainer().GET("swimpart")>
+  [508] pusharglist 1 ........................... <getThread(#room).getComponent().getClassContainer().GET("swimpart")>
+  [510] extcall 338 ............................. <value(getThread(#room).getComponent().getClassContainer().GET("swimpart"))>
+  [513] setlocal 7 .............................. tPartCls = value(getThread(#room).getComponent().getClassContainer().GET("swimpart"))
+  [515] pushsymb 517 ............................ <#temp>
+  [518] getlocal 7 .............................. <tPartCls>
+  [520] pusharglist 2 ........................... <#temp, tPartCls>
+  [522] extcall 516 ............................. <createObject(#temp, tPartCls)>
+  [525] setlocal 8 .............................. tPartObj = createObject(#temp, tPartCls)
+  [527] getparam 1 .............................. <tmodels>
+  [529] getlocal 6 .............................. <tPartSymbol>
+  [531] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [533] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [535] pushcons 13 ............................. <"color">
+  [537] pusharglist 2 ........................... <tmodels[tPartSymbol], "color">
+  [539] objcall 30 .............................. <tmodels[tPartSymbol]["color"]>
+  [541] pusharglist 1 ........................... <tmodels[tPartSymbol]["color"]>
+  [543] extcall 167 ............................. <stringp(tmodels[tPartSymbol]["color"])>
+  [545] jmpifz [575] ............................ if stringp(tmodels[tPartSymbol]["color"]) then
+  [548] pushcons 30 ............................. <"rgb(">
+  [550] getparam 1 .............................. <tmodels>
+  [552] getlocal 6 .............................. <tPartSymbol>
+  [554] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [556] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [558] pushcons 13 ............................. <"color">
+  [560] pusharglist 2 ........................... <tmodels[tPartSymbol], "color">
+  [562] objcall 30 .............................. <tmodels[tPartSymbol]["color"]>
+  [564] joinstr ................................. <"rgb(" & tmodels[tPartSymbol]["color"]>
+  [565] pushcons 31 ............................. <")">
+  [567] joinstr ................................. <"rgb(" & tmodels[tPartSymbol]["color"] & ")">
+  [568] pusharglist 1 ........................... <"rgb(" & tmodels[tPartSymbol]["color"] & ")">
+  [570] extcall 338 ............................. <value("rgb(" & tmodels[tPartSymbol]["color"] & ")")>
+  [573] setlocal 2 .............................. tColor = value("rgb(" & tmodels[tPartSymbol]["color"] & ")")
+  [575] getparam 1 .............................. <tmodels>
+  [577] getlocal 6 .............................. <tPartSymbol>
+  [579] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [581] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [583] pushcons 13 ............................. <"color">
+  [585] pusharglist 2 ........................... <tmodels[tPartSymbol], "color">
+  [587] objcall 30 .............................. <tmodels[tPartSymbol]["color"]>
+  [589] getobjprop 112 .......................... <tmodels[tPartSymbol]["color"].ilk>
+  [591] pushsymb 179 ............................ <#color>
+  [593] nteq .................................... <tmodels[tPartSymbol]["color"].ilk <> #color>
+  [594] jmpifz [620] ............................ if tmodels[tPartSymbol]["color"].ilk <> #color then / else
+  [597] getparam 1 .............................. <tmodels>
+  [599] getlocal 6 .............................. <tPartSymbol>
+  [601] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [603] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [605] pushcons 13 ............................. <"color">
+  [607] pusharglist 2 ........................... <tmodels[tPartSymbol], "color">
+  [609] objcall 30 .............................. <tmodels[tPartSymbol]["color"]>
+  [611] pusharglist 1 ........................... <tmodels[tPartSymbol]["color"]>
+  [613] extcall 180 ............................. <rgb(tmodels[tPartSymbol]["color"])>
+  [615] setlocal 2 .............................. tColor = rgb(tmodels[tPartSymbol]["color"])
+  [617] jmp [636]
+  [620] getparam 1 .............................. <tmodels>
+  [622] getlocal 6 .............................. <tPartSymbol>
+  [624] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [626] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [628] pushcons 13 ............................. <"color">
+  [630] pusharglist 2 ........................... <tmodels[tPartSymbol], "color">
+  [632] objcall 30 .............................. <tmodels[tPartSymbol]["color"]>
+  [634] setlocal 2 .............................. tColor = tmodels[tPartSymbol]["color"]
+  [636] getlocal 2 .............................. <tColor>
+  [638] getobjprop 377 .......................... <tColor.red>
+  [641] getlocal 2 .............................. <tColor>
+  [643] getobjprop 378 .......................... <tColor.green>
+  [646] add ..................................... <tColor.red + tColor.green>
+  [647] getlocal 2 .............................. <tColor>
+  [649] getobjprop 379 .......................... <tColor.blue>
+  [652] add ..................................... <tColor.red + tColor.green + tColor.blue>
+  [653] pushint16 238 ........................... <238>
+  [656] pushint8 3 .............................. <3>
+  [658] mul ..................................... <238 * 3>
+  [659] gt ...................................... <(tColor.red + tColor.green + tColor.blue) > (238 * 3)>
+  [660] jmpifz [671] ............................ if (tColor.red + tColor.green + tColor.blue) > (238 * 3) then
+  [663] pushcons 32 ............................. <"EEEEEE">
+  [665] pusharglist 1 ........................... <"EEEEEE">
+  [667] extcall 180 ............................. <rgb("EEEEEE")>
+  [669] setlocal 2 .............................. tColor = rgb("EEEEEE")
+  [671] getlocal 8 .............................. <tPartObj>
+  [673] getlocal 6 .............................. <tPartSymbol>
+  [675] getparam 1 .............................. <tmodels>
+  [677] getlocal 6 .............................. <tPartSymbol>
+  [679] pusharglist 2 ........................... <tmodels, tPartSymbol>
+  [681] objcall 30 .............................. <tmodels[tPartSymbol]>
+  [683] pushcons 15 ............................. <"model">
+  [685] pusharglist 2 ........................... <tmodels[tPartSymbol], "model">
+  [687] objcall 30 .............................. <tmodels[tPartSymbol]["model"]>
+  [689] getlocal 2 .............................. <tColor>
+  [691] getparam 0 .............................. <me>
+  [693] getobjprop 790 .......................... <me.pDirection>
+  [696] getlocal 0 .............................. <tAction>
+  [698] getparam 0 .............................. <me>
+  [700] pusharglistnoret 7 ...................... <tPartObj, tPartSymbol, tmodels[tPartSymbol]["model"], tColor, me.pDirection, tAction, me>
+  [702] objcall 469 ............................. tPartObj.define(tPartSymbol, tmodels[tPartSymbol]["model"], tColor, me.pDirection, tAction, me)
+  [705] getparam 0 .............................. <me>
+  [707] getchainedprop 766 ...................... <me.pPartList>
+  [710] getlocal 8 .............................. <tPartObj>
+  [712] pusharglistnoret 2 ...................... <me.pPartList, tPartObj>
+  [714] objcall 198 ............................. me.pPartList.add(tPartObj)
+  [716] getparam 0 .............................. <me>
+  [718] getchainedprop 783 ...................... <me.pColors>
+  [721] getlocal 6 .............................. <tPartSymbol>
+  [723] getlocal 2 .............................. <tColor>
+  [725] pusharglistnoret 3 ...................... <me.pColors, tPartSymbol, tColor>
+  [727] objcall 53 .............................. me.pColors.setaProp(tPartSymbol, tColor)
+  [729] pushint8 1
+  [731] getlocal 5
+  [733] add
+  [734] setlocal 5
+  [736] endrepeat [304]
+  [739] getparam 0 .............................. <me>
+  [741] pusharglist 0 ........................... <[:]>
+  [743] pushproplist ............................ <[:]>
+  [744] setobjprop 767 .......................... me.pPartIndex = [:]
+  [747] pushint8 1 .............................. <1>
+  [749] setlocal 5
+  [751] getlocal 5
+  [753] getparam 0 .............................. <me>
+  [755] pushsymb 766 ............................ <#pPartList>
+  [758] pusharglist 2 ........................... <me, #pPartList>
+  [760] objcall 143 ............................. <me.pPartList.count>
+  [762] lteq
+  [763] jmpifz [802] ............................ repeat with i = 1 to me.pPartList.count
+  [766] getparam 0 .............................. <me>
+  [768] pushsymb 767 ............................ <#pPartIndex>
+  [771] getparam 0 .............................. <me>
+  [773] pushsymb 766 ............................ <#pPartList>
+  [776] getlocal 5 .............................. <i>
+  [778] pusharglist 3 ........................... <me, #pPartList, i>
+  [780] objcall 274 ............................. <me.pPartList[i]>
+  [783] getobjprop 820 .......................... <me.pPartList[i].pPart>
+  [786] getlocal 5 .............................. <i>
+  [788] pusharglistnoret 4 ...................... <me, #pPartIndex, me.pPartList[i].pPart, i>
+  [790] objcall 918 ............................. me.pPartIndex[me.pPartList[i].pPart] = i
+  [793] pushint8 1
+  [795] getlocal 5
+  [797] add
+  [798] setlocal 5
+  [800] endrepeat [751]
+  [802] pushint8 1 .............................. <1>
+  [804] pusharglistnoret 1 ...................... <1>
+  [806] extcall 7 ............................... return 1
+  [808] ret
+end
+
+on arrangeParts me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 766 ............................ <#pPartList>
+  [  5] getparam 0 .............................. <me>
+  [  7] pushsymb 767 ............................ <#pPartIndex>
+  [ 10] pushcons 18 ............................. <"rh">
+  [ 12] pusharglist 3 ........................... <me, #pPartIndex, "rh">
+  [ 14] objcall 165 ............................. <me.pPartIndex["rh"]>
+  [ 16] pusharglist 3 ........................... <me, #pPartList, me.pPartIndex["rh"]>
+  [ 18] objcall 165 ............................. <me.pPartList[me.pPartIndex["rh"]]>
+  [ 20] setlocal 0 .............................. tRH = me.pPartList[me.pPartIndex["rh"]]
+  [ 22] getparam 0 .............................. <me>
+  [ 24] pushsymb 766 ............................ <#pPartList>
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushsymb 767 ............................ <#pPartIndex>
+  [ 32] pushcons 27 ............................. <"ri">
+  [ 34] pusharglist 3 ........................... <me, #pPartIndex, "ri">
+  [ 36] objcall 165 ............................. <me.pPartIndex["ri"]>
+  [ 38] pusharglist 3 ........................... <me, #pPartList, me.pPartIndex["ri"]>
+  [ 40] objcall 165 ............................. <me.pPartList[me.pPartIndex["ri"]]>
+  [ 42] setlocal 1 .............................. tRI = me.pPartList[me.pPartIndex["ri"]]
+  [ 44] getparam 0 .............................. <me>
+  [ 46] getchainedprop 766 ...................... <me.pPartList>
+  [ 49] getparam 0 .............................. <me>
+  [ 51] pushsymb 767 ............................ <#pPartIndex>
+  [ 54] pushcons 18 ............................. <"rh">
+  [ 56] pusharglist 3 ........................... <me, #pPartIndex, "rh">
+  [ 58] objcall 165 ............................. <me.pPartIndex["rh"]>
+  [ 60] pusharglistnoret 2 ...................... <me.pPartList, me.pPartIndex["rh"]>
+  [ 62] objcall 597 ............................. me.pPartList.deleteAt(me.pPartIndex["rh"])
+  [ 65] getparam 0 .............................. <me>
+  [ 67] getchainedprop 766 ...................... <me.pPartList>
+  [ 70] getparam 0 .............................. <me>
+  [ 72] pushsymb 767 ............................ <#pPartIndex>
+  [ 75] pushcons 27 ............................. <"ri">
+  [ 77] pusharglist 3 ........................... <me, #pPartIndex, "ri">
+  [ 79] objcall 165 ............................. <me.pPartIndex["ri"]>
+  [ 81] pusharglistnoret 2 ...................... <me.pPartList, me.pPartIndex["ri"]>
+  [ 83] objcall 597 ............................. me.pPartList.deleteAt(me.pPartIndex["ri"])
+  [ 86] getlocal 0 .............................. <tRH>
+  [ 88] getobjprop 825 .......................... <tRH.pActionRh>
+  [ 91] pushcons 33 ............................. <"drk">
+  [ 93] eq ...................................... <tRH.pActionRh = "drk">
+  [ 94] pushzero ................................ <0>
+  [ 95] pushint8 6 .............................. <6>
+  [ 97] pusharglist 2 ........................... <[0, 6]>
+  [ 99] pushlist ................................ <[0, 6]>
+  [100] getparam 0 .............................. <me>
+  [102] getobjprop 790 .......................... <me.pDirection>
+  [105] pusharglist 2 ........................... <[0, 6], me.pDirection>
+  [107] objcall 599 ............................. <[0, 6].getPos(me.pDirection)>
+  [110] pushzero ................................ <0>
+  [111] nteq .................................... <[0, 6].getPos(me.pDirection) <> 0>
+  [112] and ..................................... <(tRH.pActionRh = "drk") and ([0, 6].getPos(me.pDirection) <> 0)>
+  [113] jmpifz [147] ............................ if (tRH.pActionRh = "drk") and ([0, 6].getPos(me.pDirection) <> 0) then / else
+  [116] getparam 0 .............................. <me>
+  [118] getchainedprop 766 ...................... <me.pPartList>
+  [121] pushint8 8 .............................. <8>
+  [123] getlocal 1 .............................. <tRI>
+  [125] pusharglistnoret 3 ...................... <me.pPartList, 8, tRI>
+  [127] objcall 826 ............................. me.pPartList.addAt(8, tRI)
+  [130] getparam 0 .............................. <me>
+  [132] getchainedprop 766 ...................... <me.pPartList>
+  [135] pushint8 9 .............................. <9>
+  [137] getlocal 0 .............................. <tRH>
+  [139] pusharglistnoret 3 ...................... <me.pPartList, 9, tRH>
+  [141] objcall 826 ............................. me.pPartList.addAt(9, tRH)
+  [144] jmp [213]
+  [147] getparam 0 .............................. <me>
+  [149] getobjprop 790 .......................... <me.pDirection>
+  [152] pushint8 7 .............................. <7>
+  [154] eq ...................................... <me.pDirection = 7>
+  [155] jmpifz [189] ............................ if me.pDirection = 7 then / else
+  [158] getparam 0 .............................. <me>
+  [160] getchainedprop 766 ...................... <me.pPartList>
+  [163] pushint8 1 .............................. <1>
+  [165] getlocal 1 .............................. <tRI>
+  [167] pusharglistnoret 3 ...................... <me.pPartList, 1, tRI>
+  [169] objcall 826 ............................. me.pPartList.addAt(1, tRI)
+  [172] getparam 0 .............................. <me>
+  [174] getchainedprop 766 ...................... <me.pPartList>
+  [177] pushint8 2 .............................. <2>
+  [179] getlocal 0 .............................. <tRH>
+  [181] pusharglistnoret 3 ...................... <me.pPartList, 2, tRH>
+  [183] objcall 826 ............................. me.pPartList.addAt(2, tRH)
+  [186] jmp [213]
+  [189] getparam 0 .............................. <me>
+  [191] getchainedprop 766 ...................... <me.pPartList>
+  [194] getlocal 1 .............................. <tRI>
+  [196] pusharglistnoret 2 ...................... <me.pPartList, tRI>
+  [198] objcall 827 ............................. me.pPartList.append(tRI)
+  [201] getparam 0 .............................. <me>
+  [203] getchainedprop 766 ...................... <me.pPartList>
+  [206] getlocal 0 .............................. <tRH>
+  [208] pusharglistnoret 2 ...................... <me.pPartList, tRH>
+  [210] objcall 827 ............................. me.pPartList.append(tRH)
+  [213] pushint8 1 .............................. <1>
+  [215] setlocal 2
+  [217] getlocal 2
+  [219] getparam 0 .............................. <me>
+  [221] pushsymb 766 ............................ <#pPartList>
+  [224] pusharglist 2 ........................... <me, #pPartList>
+  [226] objcall 143 ............................. <me.pPartList.count>
+  [228] lteq
+  [229] jmpifz [268] ............................ repeat with i = 1 to me.pPartList.count
+  [232] getparam 0 .............................. <me>
+  [234] pushsymb 767 ............................ <#pPartIndex>
+  [237] getparam 0 .............................. <me>
+  [239] pushsymb 766 ............................ <#pPartList>
+  [242] getlocal 2 .............................. <i>
+  [244] pusharglist 3 ........................... <me, #pPartList, i>
+  [246] objcall 274 ............................. <me.pPartList[i]>
+  [249] getobjprop 820 .......................... <me.pPartList[i].pPart>
+  [252] getlocal 2 .............................. <i>
+  [254] pusharglistnoret 4 ...................... <me, #pPartIndex, me.pPartList[i].pPart, i>
+  [256] objcall 918 ............................. me.pPartIndex[me.pPartList[i].pPart] = i
+  [259] pushint8 1
+  [261] getlocal 2
+  [263] add
+  [264] setlocal 2
+  [266] endrepeat [217]
+  [268] getparam 0 .............................. <me>
+  [270] getobjprop 791 .......................... <me.pLastDir>
+  [273] getparam 0 .............................. <me>
+  [275] getobjprop 790 .......................... <me.pDirection>
+  [278] eq ...................................... <me.pLastDir = me.pDirection>
+  [279] jmpifz [286] ............................ if me.pLastDir = me.pDirection then
+  [282] pusharglistnoret 0 ...................... <>
+  [284] extcall 7 ............................... return 
+  [286] getparam 0 .............................. <me>
+  [288] getparam 0 .............................. <me>
+  [290] getobjprop 790 .......................... <me.pDirection>
+  [293] setobjprop 791 .......................... me.pLastDir = me.pDirection
+  [296] getparam 0 .............................. <me>
+  [298] pushsymb 766 ............................ <#pPartList>
+  [301] getparam 0 .............................. <me>
+  [303] pushsymb 767 ............................ <#pPartIndex>
+  [306] pushcons 17 ............................. <"lh">
+  [308] pusharglist 3 ........................... <me, #pPartIndex, "lh">
+  [310] objcall 165 ............................. <me.pPartIndex["lh"]>
+  [312] pusharglist 3 ........................... <me, #pPartList, me.pPartIndex["lh"]>
+  [314] objcall 165 ............................. <me.pPartList[me.pPartIndex["lh"]]>
+  [316] setlocal 3 .............................. tLH = me.pPartList[me.pPartIndex["lh"]]
+  [318] getparam 0 .............................. <me>
+  [320] pushsymb 766 ............................ <#pPartList>
+  [323] getparam 0 .............................. <me>
+  [325] pushsymb 767 ............................ <#pPartIndex>
+  [328] pushcons 22 ............................. <"li">
+  [330] pusharglist 3 ........................... <me, #pPartIndex, "li">
+  [332] objcall 165 ............................. <me.pPartIndex["li"]>
+  [334] pusharglist 3 ........................... <me, #pPartList, me.pPartIndex["li"]>
+  [336] objcall 165 ............................. <me.pPartList[me.pPartIndex["li"]]>
+  [338] setlocal 4 .............................. tLI = me.pPartList[me.pPartIndex["li"]]
+  [340] getparam 0 .............................. <me>
+  [342] getchainedprop 766 ...................... <me.pPartList>
+  [345] getparam 0 .............................. <me>
+  [347] pushsymb 767 ............................ <#pPartIndex>
+  [350] pushcons 17 ............................. <"lh">
+  [352] pusharglist 3 ........................... <me, #pPartIndex, "lh">
+  [354] objcall 165 ............................. <me.pPartIndex["lh"]>
+  [356] pusharglistnoret 2 ...................... <me.pPartList, me.pPartIndex["lh"]>
+  [358] objcall 597 ............................. me.pPartList.deleteAt(me.pPartIndex["lh"])
+  [361] getparam 0 .............................. <me>
+  [363] getchainedprop 766 ...................... <me.pPartList>
+  [366] getparam 0 .............................. <me>
+  [368] pushsymb 767 ............................ <#pPartIndex>
+  [371] pushcons 22 ............................. <"li">
+  [373] pusharglist 3 ........................... <me, #pPartIndex, "li">
+  [375] objcall 165 ............................. <me.pPartIndex["li"]>
+  [377] pusharglistnoret 2 ...................... <me.pPartList, me.pPartIndex["li"]>
+  [379] objcall 597 ............................. me.pPartList.deleteAt(me.pPartIndex["li"])
+  [382] getparam 0 .............................. <me>
+  [384] getobjprop 790 .......................... <me.pDirection>
+  [387] peek 0 .................................. case me.pDirection of
+  [389] pushint8 3 .............................. <3>
+  [391] eq
+  [392] jmpifz [426] ............................ (case) 3:
+  [395] getparam 0 .............................. <me>
+  [397] getchainedprop 766 ...................... <me.pPartList>
+  [400] pushint8 8 .............................. <8>
+  [402] getlocal 4 .............................. <tLI>
+  [404] pusharglistnoret 3 ...................... <me.pPartList, 8, tLI>
+  [406] objcall 826 ............................. me.pPartList.addAt(8, tLI)
+  [409] getparam 0 .............................. <me>
+  [411] getchainedprop 766 ...................... <me.pPartList>
+  [414] pushint8 9 .............................. <9>
+  [416] getlocal 3 .............................. <tLH>
+  [418] pusharglistnoret 3 ...................... <me.pPartList, 9, tLH>
+  [420] objcall 826 ............................. me.pPartList.addAt(9, tLH)
+  [423] jmp [454] ............................... (case) otherwise:
+  [426] getparam 0 .............................. <me>
+  [428] getchainedprop 766 ...................... <me.pPartList>
+  [431] pushint8 1 .............................. <1>
+  [433] getlocal 4 .............................. <tLI>
+  [435] pusharglistnoret 3 ...................... <me.pPartList, 1, tLI>
+  [437] objcall 826 ............................. me.pPartList.addAt(1, tLI)
+  [440] getparam 0 .............................. <me>
+  [442] getchainedprop 766 ...................... <me.pPartList>
+  [445] pushint8 2 .............................. <2>
+  [447] getlocal 3 .............................. <tLH>
+  [449] pusharglistnoret 3 ...................... <me.pPartList, 2, tLH>
+  [451] objcall 826 ............................. me.pPartList.addAt(2, tLH)
+  [454] pop 1 ................................... end case
+  [456] pushint8 1 .............................. <1>
+  [458] setlocal 2
+  [460] getlocal 2
+  [462] getparam 0 .............................. <me>
+  [464] pushsymb 766 ............................ <#pPartList>
+  [467] pusharglist 2 ........................... <me, #pPartList>
+  [469] objcall 143 ............................. <me.pPartList.count>
+  [471] lteq
+  [472] jmpifz [511] ............................ repeat with i = 1 to me.pPartList.count
+  [475] getparam 0 .............................. <me>
+  [477] pushsymb 767 ............................ <#pPartIndex>
+  [480] getparam 0 .............................. <me>
+  [482] pushsymb 766 ............................ <#pPartList>
+  [485] getlocal 2 .............................. <i>
+  [487] pusharglist 3 ........................... <me, #pPartList, i>
+  [489] objcall 274 ............................. <me.pPartList[i]>
+  [492] getobjprop 820 .......................... <me.pPartList[i].pPart>
+  [495] getlocal 2 .............................. <i>
+  [497] pusharglistnoret 4 ...................... <me, #pPartIndex, me.pPartList[i].pPart, i>
+  [499] objcall 918 ............................. me.pPartIndex[me.pPartList[i].pPart] = i
+  [502] pushint8 1
+  [504] getlocal 2
+  [506] add
+  [507] setlocal 2
+  [509] endrepeat [460]
+  [511] ret
+end
+
+on prepare me
+  [  0] getprop 911 ............................. <pSwim>
+  [  3] jmpifz [246] ............................ if pSwim then / else
+  [  6] getparam 0 .............................. <me>
+  [  8] getobjprop 775 .......................... <me.pMoving>
+  [ 11] jmpifz [ 54] ............................ if me.pMoving then / else
+  [ 14] pushzero ................................ <0>
+  [ 15] setprop 893 ............................. pSwimAndStay = 0
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushcons 34 ............................. <"swm">
+  [ 22] setobjprop 774 .......................... me.pMainAction = "swm"
+  [ 25] pushsymb 816 ............................ <#defineActMultiple>
+  [ 28] getparam 0 .............................. <me>
+  [ 30] getobjprop 766 .......................... <me.pPartList>
+  [ 33] pushcons 34 ............................. <"swm">
+  [ 35] pushcons 16 ............................. <"bd">
+  [ 37] pushcons 17 ............................. <"lh">
+  [ 39] pushcons 14 ............................. <"ch">
+  [ 41] pushcons 18 ............................. <"rh">
+  [ 43] pusharglist 4 ........................... <["bd", "lh", "ch", "rh"]>
+  [ 45] pushlist ................................ <["bd", "lh", "ch", "rh"]>
+  [ 46] pusharglistnoret 4 ...................... <#defineActMultiple, me.pPartList, "swm", ["bd", "lh", "ch", "rh"]>
+  [ 48] extcall 712 ............................. call(#defineActMultiple, me.pPartList, "swm", ["bd", "lh", "ch", "rh"])
+  [ 51] jmp [ 92]
+  [ 54] pushint8 1 .............................. <1>
+  [ 56] setprop 893 ............................. pSwimAndStay = 1
+  [ 59] getparam 0 .............................. <me>
+  [ 61] pushcons 35 ............................. <"sws">
+  [ 63] setobjprop 774 .......................... me.pMainAction = "sws"
+  [ 66] pushsymb 816 ............................ <#defineActMultiple>
+  [ 69] getparam 0 .............................. <me>
+  [ 71] getobjprop 766 .......................... <me.pPartList>
+  [ 74] pushcons 35 ............................. <"sws">
+  [ 76] pushcons 16 ............................. <"bd">
+  [ 78] pushcons 17 ............................. <"lh">
+  [ 80] pushcons 14 ............................. <"ch">
+  [ 82] pushcons 18 ............................. <"rh">
+  [ 84] pusharglist 4 ........................... <["bd", "lh", "ch", "rh"]>
+  [ 86] pushlist ................................ <["bd", "lh", "ch", "rh"]>
+  [ 87] pusharglistnoret 4 ...................... <#defineActMultiple, me.pPartList, "sws", ["bd", "lh", "ch", "rh"]>
+  [ 89] extcall 712 ............................. call(#defineActMultiple, me.pPartList, "sws", ["bd", "lh", "ch", "rh"])
+  [ 92] pushzero ................................ <0>
+  [ 93] pushint8 1 .............................. <1>
+  [ 95] pushint8 2 .............................. <2>
+  [ 97] pushint8 3 .............................. <3>
+  [ 99] pushint8 2 .............................. <2>
+  [101] pushint8 1 .............................. <1>
+  [103] pusharglist 6 ........................... <[0, 1, 2, 3, 2, 1]>
+  [105] pushlist ................................ <[0, 1, 2, 3, 2, 1]>
+  [106] setlocal 0 .............................. tSwimAnim = [0, 1, 2, 3, 2, 1]
+  [108] getprop 892 ............................. <pSwimAnimCount>
+  [111] pushint8 1 .............................. <1>
+  [113] add ..................................... <pSwimAnimCount + 1>
+  [114] setprop 892 ............................. pSwimAnimCount = pSwimAnimCount + 1
+  [117] getprop 892 ............................. <pSwimAnimCount>
+  [120] getlocal 0 .............................. <tSwimAnim>
+  [122] getobjprop 143 .......................... <tSwimAnim.count>
+  [124] gt ...................................... <pSwimAnimCount > tSwimAnim.count>
+  [125] jmpifz [133] ............................ if pSwimAnimCount > tSwimAnim.count then
+  [128] pushint8 1 .............................. <1>
+  [130] setprop 892 ............................. pSwimAnimCount = 1
+  [133] getparam 0 .............................. <me>
+  [135] getlocal 0 .............................. <tSwimAnim>
+  [137] getprop 892 ............................. <pSwimAnimCount>
+  [140] pusharglist 2 ........................... <tSwimAnim, pSwimAnimCount>
+  [142] objcall 30 .............................. <tSwimAnim[pSwimAnimCount]>
+  [144] setobjprop 770 .......................... me.pAnimCounter = tSwimAnim[pSwimAnimCount]
+  [147] pushsymb 921 ............................ <#waterripples>
+  [150] pusharglist 1 ........................... <#waterripples>
+  [152] extcall 441 ............................. <objectExists(#waterripples)>
+  [155] pushint8 2 .............................. <2>
+  [157] pusharglist 1 ........................... <2>
+  [159] extcall 817 ............................. <random(2)>
+  [162] pushint8 1 .............................. <1>
+  [164] eq ...................................... <random(2) = 1>
+  [165] and ..................................... <objectExists(#waterripples) and (random(2) = 1)>
+  [166] jmpifz [236] ............................ if objectExists(#waterripples) and (random(2) = 1) then
+  [169] getparam 0 .............................. <me>
+  [171] pusharglist 1 ........................... <me>
+  [173] objcall 922 ............................. <me.getTileCenter()>
+  [176] setlocal 1 .............................. tPos = me.getTileCenter()
+  [178] getlocal 1 .............................. <tPos>
+  [180] pushint8 1 .............................. <1>
+  [182] getlocal 1 .............................. <tPos>
+  [184] pushint8 1 .............................. <1>
+  [186] pusharglist 2 ........................... <tPos, 1>
+  [188] objcall 30 .............................. <tPos[1]>
+  [190] getparam 0 .............................. <me>
+  [192] getobjprop 895 .......................... <me.pXFactor>
+  [195] sub ..................................... <tPos[1] - me.pXFactor>
+  [196] pusharglistnoret 3 ...................... <tPos, 1, tPos[1] - me.pXFactor>
+  [198] objcall 14 .............................. tPos[1] = tPos[1] - me.pXFactor
+  [200] getlocal 1 .............................. <tPos>
+  [202] pushint8 2 .............................. <2>
+  [204] getlocal 1 .............................. <tPos>
+  [206] pushint8 2 .............................. <2>
+  [208] pusharglist 2 ........................... <tPos, 2>
+  [210] objcall 30 .............................. <tPos[2]>
+  [212] getparam 0 .............................. <me>
+  [214] getobjprop 895 .......................... <me.pXFactor>
+  [217] sub ..................................... <tPos[2] - me.pXFactor>
+  [218] pusharglistnoret 3 ...................... <tPos, 2, tPos[2] - me.pXFactor>
+  [220] objcall 14 .............................. tPos[2] = tPos[2] - me.pXFactor
+  [222] pushsymb 921 ............................ <#waterripples>
+  [225] pusharglist 1 ........................... <#waterripples>
+  [227] extcall 133 ............................. <getObject(#waterripples)>
+  [229] getlocal 1 .............................. <tPos>
+  [231] pusharglistnoret 2 ...................... <getObject(#waterripples), tPos>
+  [233] objcall 923 ............................. getObject(#waterripples).NewRipple(tPos)
+  [236] getparam 0 .............................. <me>
+  [238] pushint8 1 .............................. <1>
+  [240] setobjprop 773 .......................... me.pChanges = 1
+  [243] jmp [294]
+  [246] getparam 0 .............................. <me>
+  [248] getobjprop 775 .......................... <me.pMoving>
+  [251] jmpifz [278] ............................ if me.pMoving then
+  [254] pushsymb 816 ............................ <#defineActMultiple>
+  [257] getparam 0 .............................. <me>
+  [259] getobjprop 766 .......................... <me.pPartList>
+  [262] pushcons 36 ............................. <"wlk">
+  [264] pushcons 16 ............................. <"bd">
+  [266] pushcons 17 ............................. <"lh">
+  [268] pushcons 18 ............................. <"rh">
+  [270] pusharglist 3 ........................... <["bd", "lh", "rh"]>
+  [272] pushlist ................................ <["bd", "lh", "rh"]>
+  [273] pusharglistnoret 4 ...................... <#defineActMultiple, me.pPartList, "wlk", ["bd", "lh", "rh"]>
+  [275] extcall 712 ............................. call(#defineActMultiple, me.pPartList, "wlk", ["bd", "lh", "rh"])
+  [278] getparam 0 .............................. <me>
+  [280] getparam 0 .............................. <me>
+  [282] getobjprop 770 .......................... <me.pAnimCounter>
+  [285] pushint8 1 .............................. <1>
+  [287] add ..................................... <me.pAnimCounter + 1>
+  [288] pushint8 4 .............................. <4>
+  [290] mod ..................................... <(me.pAnimCounter + 1) mod 4>
+  [291] setobjprop 770 .......................... me.pAnimCounter = (me.pAnimCounter + 1) mod 4
+  [294] getparam 0 .............................. <me>
+  [296] getobjprop 771 .......................... <me.pEyesClosed>
+  [299] getparam 0 .............................. <me>
+  [301] getobjprop 778 .......................... <me.pSleeping>
+  [304] not ..................................... <not me.pSleeping>
+  [305] and ..................................... <me.pEyesClosed and not me.pSleeping>
+  [306] jmpifz [319] ............................ if me.pEyesClosed and not me.pSleeping then / else
+  [309] getparam 0 .............................. <me>
+  [311] pusharglistnoret 1 ...................... <me>
+  [313] objcall 747 ............................. me.openEyes()
+  [316] jmp [339]
+  [319] pushint8 30 ............................. <30>
+  [321] pusharglist 1 ........................... <30>
+  [323] extcall 817 ............................. <random(30)>
+  [326] pushint8 3 .............................. <3>
+  [328] eq ...................................... <random(30) = 3>
+  [329] jmpifz [339] ............................ if random(30) = 3 then
+  [332] getparam 0 .............................. <me>
+  [334] pusharglistnoret 1 ...................... <me>
+  [336] objcall 746 ............................. me.closeEyes()
+  [339] getparam 0 .............................. <me>
+  [341] getobjprop 776 .......................... <me.pTalking>
+  [344] pushint8 3 .............................. <3>
+  [346] pusharglist 1 ........................... <3>
+  [348] extcall 817 ............................. <random(3)>
+  [351] pushint8 1 .............................. <1>
+  [353] gt ...................................... <random(3) > 1>
+  [354] and ..................................... <me.pTalking and (random(3) > 1)>
+  [355] jmpifz [429] ............................ if me.pTalking and (random(3) > 1) then
+  [358] getparam 0 .............................. <me>
+  [360] getobjprop 774 .......................... <me.pMainAction>
+  [363] pushcons 37 ............................. <"lay">
+  [365] eq ...................................... <me.pMainAction = "lay">
+  [366] jmpifz [396] ............................ if me.pMainAction = "lay" then / else
+  [369] pushsymb 816 ............................ <#defineActMultiple>
+  [372] getparam 0 .............................. <me>
+  [374] getobjprop 766 .......................... <me.pPartList>
+  [377] pushcons 38 ............................. <"lsp">
+  [379] pushcons 23 ............................. <"hd">
+  [381] pushcons 26 ............................. <"hr">
+  [383] pushcons 24 ............................. <"fc">
+  [385] pusharglist 3 ........................... <["hd", "hr", "fc"]>
+  [387] pushlist ................................ <["hd", "hr", "fc"]>
+  [388] pusharglistnoret 4 ...................... <#defineActMultiple, me.pPartList, "lsp", ["hd", "hr", "fc"]>
+  [390] extcall 712 ............................. call(#defineActMultiple, me.pPartList, "lsp", ["hd", "hr", "fc"])
+  [393] jmp [422]
+  [396] pushsymb 816 ............................ <#defineActMultiple>
+  [399] getparam 0 .............................. <me>
+  [401] getobjprop 766 .......................... <me.pPartList>
+  [404] pushcons 39 ............................. <"spk">
+  [406] pushcons 23 ............................. <"hd">
+  [408] pushcons 26 ............................. <"hr">
+  [410] pushcons 24 ............................. <"fc">
+  [412] pushcons 25 ............................. <"ey">
+  [414] pusharglist 4 ........................... <["hd", "hr", "fc", "ey"]>
+  [416] pushlist ................................ <["hd", "hr", "fc", "ey"]>
+  [417] pusharglistnoret 4 ...................... <#defineActMultiple, me.pPartList, "spk", ["hd", "hr", "fc", "ey"]>
+  [419] extcall 712 ............................. call(#defineActMultiple, me.pPartList, "spk", ["hd", "hr", "fc", "ey"])
+  [422] getparam 0 .............................. <me>
+  [424] pushint8 1 .............................. <1>
+  [426] setobjprop 773 .......................... me.pChanges = 1
+  [429] getprop 911 ............................. <pSwim>
+  [432] not ..................................... <not pSwim>
+  [433] jmpifz [469] ............................ if not pSwim then / else
+  [436] getparam 0 .............................. <me>
+  [438] getobjprop 775 .......................... <me.pMoving>
+  [441] getprop 893 ............................. <pSwimAndStay>
+  [444] or ...................................... <me.pMoving or pSwimAndStay>
+  [445] jmpifz [466] ............................ if me.pMoving or pSwimAndStay then
+  [448] getparam 0 .............................. <me>
+  [450] pushzero ................................ <0>
+  [451] getparam 0 .............................. <me>
+  [453] getobjprop 770 .......................... <me.pAnimCounter>
+  [456] pushint8 1 .............................. <1>
+  [458] gt ...................................... <me.pAnimCounter > 1>
+  [459] pusharglist 2 ........................... <0, me.pAnimCounter > 1>
+  [461] extcall 124 ............................. <point(0, me.pAnimCounter > 1)>
+  [463] setobjprop 769 .......................... me.pLocFix = point(0, me.pAnimCounter > 1)
+  [466] jmp [513]
+  [469] getparam 0 .............................. <me>
+  [471] pushzero ................................ <0>
+  [472] setobjprop 779 .......................... me.pDancing = 0
+  [475] getprop 893 ............................. <pSwimAndStay>
+  [478] jmpifz [502] ............................ if pSwimAndStay then / else
+  [481] getparam 0 .............................. <me>
+  [483] pushzero ................................ <0>
+  [484] getparam 0 .............................. <me>
+  [486] getobjprop 770 .......................... <me.pAnimCounter>
+  [489] pushint8 1 .............................. <1>
+  [491] gt ...................................... <me.pAnimCounter > 1>
+  [492] pusharglist 2 ........................... <0, me.pAnimCounter > 1>
+  [494] extcall 124 ............................. <point(0, me.pAnimCounter > 1)>
+  [496] setobjprop 769 .......................... me.pLocFix = point(0, me.pAnimCounter > 1)
+  [499] jmp [513]
+  [502] getparam 0 .............................. <me>
+  [504] pushzero ................................ <0>
+  [505] pushzero ................................ <0>
+  [506] pusharglist 2 ........................... <0, 0>
+  [508] extcall 124 ............................. <point(0, 0)>
+  [510] setobjprop 769 .......................... me.pLocFix = point(0, 0)
+  [513] getparam 0 .............................. <me>
+  [515] getobjprop 775 .......................... <me.pMoving>
+  [518] jmpifz [605] ............................ if me.pMoving then
+  [521] getmovieprop 546 ........................ <the milliSeconds>
+  [524] getparam 0 .............................. <me>
+  [526] getobjprop 925 .......................... <me.pMoveStart>
+  [529] sub ..................................... <the milliSeconds - me.pMoveStart>
+  [530] pusharglist 1 ........................... <the milliSeconds - me.pMoveStart>
+  [532] extcall 924 ............................. <float(the milliSeconds - me.pMoveStart)>
+  [535] getparam 0 .............................. <me>
+  [537] getobjprop 926 .......................... <me.pMoveTime>
+  [540] pushfloat32 1.0 ......................... <1.0>
+  [545] mul ..................................... <me.pMoveTime * 1.0>
+  [546] div ..................................... <float(the milliSeconds - me.pMoveStart) / (me.pMoveTime * 1.0)>
+  [547] setlocal 2 .............................. tFactor = float(the milliSeconds - me.pMoveStart) / (me.pMoveTime * 1.0)
+  [549] getlocal 2 .............................. <tFactor>
+  [551] pushfloat32 1.0 ......................... <1.0>
+  [556] gt ...................................... <tFactor > 1.0>
+  [557] jmpifz [567] ............................ if tFactor > 1.0 then
+  [560] pushfloat32 1.0 ......................... <1.0>
+  [565] setlocal 2 .............................. tFactor = 1.0
+  [567] getparam 0 .............................. <me>
+  [569] getparam 0 .............................. <me>
+  [571] getobjprop 927 .......................... <me.pDestLScreen>
+  [574] getparam 0 .............................. <me>
+  [576] getobjprop 928 .......................... <me.pStartLScreen>
+  [579] sub ..................................... <me.pDestLScreen - me.pStartLScreen>
+  [580] pushfloat32 1.0 ......................... <1.0>
+  [585] mul ..................................... <(me.pDestLScreen - me.pStartLScreen) * 1.0>
+  [586] getlocal 2 .............................. <tFactor>
+  [588] mul ..................................... <(me.pDestLScreen - me.pStartLScreen) * 1.0 * tFactor>
+  [589] getparam 0 .............................. <me>
+  [591] getobjprop 928 .......................... <me.pStartLScreen>
+  [594] add ..................................... <((me.pDestLScreen - me.pStartLScreen) * 1.0 * tFactor) + me.pStartLScreen>
+  [595] setobjprop 915 .......................... me.pScreenLoc = ((me.pDestLScreen - me.pStartLScreen) * 1.0 * tFactor) + me.pStartLScreen
+  [598] getparam 0 .............................. <me>
+  [600] pushint8 1 .............................. <1>
+  [602] setobjprop 773 .......................... me.pChanges = 1
+  [605] getparam 0 .............................. <me>
+  [607] getobjprop 780 .......................... <me.pWaving>
+  [610] jmpifz [635] ............................ if me.pWaving then
+  [613] pushsymb 818 ............................ <#doHandWorkLeft>
+  [616] getparam 0 .............................. <me>
+  [618] getobjprop 766 .......................... <me.pPartList>
+  [621] pushcons 40 ............................. <"wav">
+  [623] pusharglistnoret 3 ...................... <#doHandWorkLeft, me.pPartList, "wav">
+  [625] extcall 712 ............................. call(#doHandWorkLeft, me.pPartList, "wav")
+  [628] getparam 0 .............................. <me>
+  [630] pushint8 1 .............................. <1>
+  [632] setobjprop 773 .......................... me.pChanges = 1
+  [635] getparam 0 .............................. <me>
+  [637] getobjprop 779 .......................... <me.pDancing>
+  [640] jmpifz [657] ............................ if me.pDancing then
+  [643] getparam 0 .............................. <me>
+  [645] pushint8 1 .............................. <1>
+  [647] setobjprop 799 .......................... me.pAnimating = 1
+  [650] getparam 0 .............................. <me>
+  [652] pushint8 1 .............................. <1>
+  [654] setobjprop 773 .......................... me.pChanges = 1
+  [657] ret
+end
+
+on render me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 773 .......................... <me.pChanges>
+  [  5] not ..................................... <not me.pChanges>
+  [  6] jmpifz [ 13] ............................ if not me.pChanges then
+  [  9] pusharglistnoret 0 ...................... <>
+  [ 11] extcall 7 ............................... return 
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 773 .......................... me.pChanges = 0
+  [ 19] getparam 0 .............................. <me>
+  [ 21] getobjprop 774 .......................... <me.pMainAction>
+  [ 24] pushcons 8 .............................. <"sit">
+  [ 26] eq ...................................... <me.pMainAction = "sit">
+  [ 27] jmpifz [ 77] ............................ if me.pMainAction = "sit" then / else
+  [ 30] getparam 0 .............................. <me>
+  [ 32] getchainedprop 900 ...................... <me.pShadowSpr>
+  [ 35] getparam 0 .............................. <me>
+  [ 37] getobjprop 726 .......................... <me.pPeopleSize>
+  [ 40] pushcons 41 ............................. <"_sit_sd_001_">
+  [ 42] joinstr ................................. <me.pPeopleSize & "_sit_sd_001_">
+  [ 43] getparam 0 .............................. <me>
+  [ 45] pushsymb 727 ............................ <#pFlipList>
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getobjprop 790 .......................... <me.pDirection>
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] add ..................................... <me.pDirection + 1>
+  [ 56] pusharglist 3 ........................... <me, #pFlipList, me.pDirection + 1>
+  [ 58] objcall 165 ............................. <me.pFlipList[me.pDirection + 1]>
+  [ 60] joinstr ................................. <me.pPeopleSize & "_sit_sd_001_" & me.pFlipList[me.pDirection + 1]>
+  [ 61] pushcons 42 ............................. <"_0">
+  [ 63] joinstr ................................. <me.pPeopleSize & "_sit_sd_001_" & me.pFlipList[me.pDirection + 1] & "_0">
+  [ 64] pusharglist 1 ........................... <me.pPeopleSize & "_sit_sd_001_" & me.pFlipList[me.pDirection + 1] & "_0">
+  [ 66] extcall 121 ............................. <getmemnum(me.pPeopleSize & "_sit_sd_001_" & me.pFlipList[me.pDirection + 1] & "_0")>
+  [ 68] pusharglist 1 ........................... <getmemnum(me.pPeopleSize & "_sit_sd_001_" & me.pFlipList[me.pDirection + 1] & "_0")>
+  [ 70] extcall 160 ............................. <member(getmemnum(me.pPeopleSize & "_sit_sd_001_" & me.pFlipList[me.pDirection + 1] & "_0"))>
+  [ 72] setobjprop 160 .......................... me.pShadowSpr.member = member(getmemnum(me.pPeopleSize & "_sit_sd_001_" & me.pFlipList[me.pDirection + 1] & "_0"))
+  [ 74] jmp [105]
+  [ 77] getparam 0 .............................. <me>
+  [ 79] getchainedprop 900 ...................... <me.pShadowSpr>
+  [ 82] getobjprop 160 .......................... <me.pShadowSpr.member>
+  [ 84] getparam 0 .............................. <me>
+  [ 86] getobjprop 784 .......................... <me.pDefShadowMem>
+  [ 89] nteq .................................... <me.pShadowSpr.member <> me.pDefShadowMem>
+  [ 90] jmpifz [105] ............................ if me.pShadowSpr.member <> me.pDefShadowMem then
+  [ 93] getparam 0 .............................. <me>
+  [ 95] getchainedprop 900 ...................... <me.pShadowSpr>
+  [ 98] getparam 0 .............................. <me>
+  [100] getobjprop 784 .......................... <me.pDefShadowMem>
+  [103] setobjprop 160 .......................... me.pShadowSpr.member = me.pDefShadowMem
+  [105] getparam 0 .............................. <me>
+  [107] getobjprop 774 .......................... <me.pMainAction>
+  [110] pushcons 34 ............................. <"swm">
+  [112] eq ...................................... <me.pMainAction = "swm">
+  [113] jmpifz [133] ............................ if me.pMainAction = "swm" then / else
+  [116] getparam 0 .............................. <me>
+  [118] pushsymb 792 ............................ <#pCanvasSize>
+  [121] pushsymb 896 ............................ <#swm>
+  [124] pusharglist 3 ........................... <me, #pCanvasSize, #swm>
+  [126] objcall 165 ............................. <me.pCanvasSize[#swm]>
+  [128] setlocal 0 .............................. tSize = me.pCanvasSize[#swm]
+  [130] jmp [147]
+  [133] getparam 0 .............................. <me>
+  [135] pushsymb 792 ............................ <#pCanvasSize>
+  [138] pushsymb 793 ............................ <#std>
+  [141] pusharglist 3 ........................... <me, #pCanvasSize, #std>
+  [143] objcall 165 ............................. <me.pCanvasSize[#std]>
+  [145] setlocal 0 .............................. tSize = me.pCanvasSize[#std]
+  [147] getparam 0 .............................. <me>
+  [149] getchainedprop 729 ...................... <me.pBuffer>
+  [152] getobjprop 644 .......................... <me.pBuffer.width>
+  [155] getlocal 0 .............................. <tSize>
+  [157] pushint8 1 .............................. <1>
+  [159] pusharglist 2 ........................... <tSize, 1>
+  [161] objcall 30 .............................. <tSize[1]>
+  [163] nteq .................................... <me.pBuffer.width <> tSize[1]>
+  [164] getparam 0 .............................. <me>
+  [166] getchainedprop 729 ...................... <me.pBuffer>
+  [169] getobjprop 645 .......................... <me.pBuffer.height>
+  [172] getlocal 0 .............................. <tSize>
+  [174] pushint8 2 .............................. <2>
+  [176] pusharglist 2 ........................... <tSize, 2>
+  [178] objcall 30 .............................. <tSize[2]>
+  [180] nteq .................................... <me.pBuffer.height <> tSize[2]>
+  [181] or ...................................... <(me.pBuffer.width <> tSize[1]) or (me.pBuffer.height <> tSize[2])>
+  [182] jmpifz [326] ............................ if (me.pBuffer.width <> tSize[1]) or (me.pBuffer.height <> tSize[2]) then
+  [185] getparam 0 .............................. <me>
+  [187] getchainedprop 556 ...................... <me.pMember>
+  [190] getlocal 0 .............................. <tSize>
+  [192] pushint8 1 .............................. <1>
+  [194] pusharglist 2 ........................... <tSize, 1>
+  [196] objcall 30 .............................. <tSize[1]>
+  [198] getlocal 0 .............................. <tSize>
+  [200] pushint8 2 .............................. <2>
+  [202] pusharglist 2 ........................... <tSize, 2>
+  [204] objcall 30 .............................. <tSize[2]>
+  [206] getlocal 0 .............................. <tSize>
+  [208] pushint8 3 .............................. <3>
+  [210] pusharglist 2 ........................... <tSize, 3>
+  [212] objcall 30 .............................. <tSize[3]>
+  [214] pusharglist 3 ........................... <tSize[1], tSize[2], tSize[3]>
+  [216] extcall 194 ............................. <image(tSize[1], tSize[2], tSize[3])>
+  [218] setobjprop 194 .......................... me.pMember.image = image(tSize[1], tSize[2], tSize[3])
+  [220] getparam 0 .............................. <me>
+  [222] getchainedprop 556 ...................... <me.pMember>
+  [225] pushzero ................................ <0>
+  [226] getlocal 0 .............................. <tSize>
+  [228] pushint8 2 .............................. <2>
+  [230] pusharglist 2 ........................... <tSize, 2>
+  [232] objcall 30 .............................. <tSize[2]>
+  [234] getlocal 0 .............................. <tSize>
+  [236] pushint8 4 .............................. <4>
+  [238] pusharglist 2 ........................... <tSize, 4>
+  [240] objcall 30 .............................. <tSize[4]>
+  [242] add ..................................... <tSize[2] + tSize[4]>
+  [243] pusharglist 2 ........................... <0, tSize[2] + tSize[4]>
+  [245] extcall 124 ............................. <point(0, tSize[2] + tSize[4])>
+  [247] setobjprop 795 .......................... me.pMember.regPoint = point(0, tSize[2] + tSize[4])
+  [250] getparam 0 .............................. <me>
+  [252] getchainedprop 897 ...................... <me.pSprite>
+  [255] getlocal 0 .............................. <tSize>
+  [257] pushint8 1 .............................. <1>
+  [259] pusharglist 2 ........................... <tSize, 1>
+  [261] objcall 30 .............................. <tSize[1]>
+  [263] setobjprop 644 .......................... me.pSprite.width = tSize[1]
+  [266] getparam 0 .............................. <me>
+  [268] getchainedprop 897 ...................... <me.pSprite>
+  [271] getlocal 0 .............................. <tSize>
+  [273] pushint8 2 .............................. <2>
+  [275] pusharglist 2 ........................... <tSize, 2>
+  [277] objcall 30 .............................. <tSize[2]>
+  [279] setobjprop 645 .......................... me.pSprite.height = tSize[2]
+  [282] getparam 0 .............................. <me>
+  [284] getchainedprop 898 ...................... <me.pMatteSpr>
+  [287] getlocal 0 .............................. <tSize>
+  [289] pushint8 1 .............................. <1>
+  [291] pusharglist 2 ........................... <tSize, 1>
+  [293] objcall 30 .............................. <tSize[1]>
+  [295] setobjprop 644 .......................... me.pMatteSpr.width = tSize[1]
+  [298] getparam 0 .............................. <me>
+  [300] getchainedprop 898 ...................... <me.pMatteSpr>
+  [303] getlocal 0 .............................. <tSize>
+  [305] pushint8 2 .............................. <2>
+  [307] pusharglist 2 ........................... <tSize, 2>
+  [309] objcall 30 .............................. <tSize[2]>
+  [311] setobjprop 645 .......................... me.pMatteSpr.height = tSize[2]
+  [314] getparam 0 .............................. <me>
+  [316] getparam 0 .............................. <me>
+  [318] getchainedprop 556 ...................... <me.pMember>
+  [321] getobjprop 194 .......................... <me.pMember.image>
+  [323] setobjprop 729 .......................... me.pBuffer = me.pMember.image
+  [326] getparam 0 .............................. <me>
+  [328] pushsymb 727 ............................ <#pFlipList>
+  [331] getparam 0 .............................. <me>
+  [333] getobjprop 790 .......................... <me.pDirection>
+  [336] pushint8 1 .............................. <1>
+  [338] add ..................................... <me.pDirection + 1>
+  [339] pusharglist 3 ........................... <me, #pFlipList, me.pDirection + 1>
+  [341] objcall 165 ............................. <me.pFlipList[me.pDirection + 1]>
+  [343] getparam 0 .............................. <me>
+  [345] getobjprop 790 .......................... <me.pDirection>
+  [348] nteq .................................... <me.pFlipList[me.pDirection + 1] <> me.pDirection>
+  [349] jmpifz [443] ............................ if me.pFlipList[me.pDirection + 1] <> me.pDirection then / else
+  [352] getparam 0 .............................. <me>
+  [354] getchainedprop 897 ...................... <me.pSprite>
+  [357] getobjprop 931 .......................... <me.pSprite.flipH>
+  [360] not ..................................... <not me.pSprite.flipH>
+  [361] jmpifz [404] ............................ if not me.pSprite.flipH then
+  [364] getparam 0 .............................. <me>
+  [366] getchainedprop 897 ...................... <me.pSprite>
+  [369] pushint8 1 .............................. <1>
+  [371] setobjprop 931 .......................... me.pSprite.flipH = 1
+  [374] getparam 0 .............................. <me>
+  [376] getchainedprop 898 ...................... <me.pMatteSpr>
+  [379] pushint8 1 .............................. <1>
+  [381] setobjprop 931 .......................... me.pMatteSpr.flipH = 1
+  [384] getparam 0 .............................. <me>
+  [386] getchainedprop 900 ...................... <me.pShadowSpr>
+  [389] pushint8 1 .............................. <1>
+  [391] setobjprop 931 .......................... me.pShadowSpr.flipH = 1
+  [394] getparam 0 .............................. <me>
+  [396] getparam 0 .............................. <me>
+  [398] getobjprop 895 .......................... <me.pXFactor>
+  [401] setobjprop 849 .......................... me.pShadowFix = me.pXFactor
+  [404] getparam 0 .............................. <me>
+  [406] getchainedprop 556 ...................... <me.pMember>
+  [409] getparam 0 .............................. <me>
+  [411] getchainedprop 556 ...................... <me.pMember>
+  [414] getchainedprop 194 ...................... <me.pMember.image>
+  [416] getobjprop 644 .......................... <me.pMember.image.width>
+  [419] getparam 0 .............................. <me>
+  [421] getchainedprop 556 ...................... <me.pMember>
+  [424] pushsymb 795 ............................ <#regPoint>
+  [427] pushint8 2 .............................. <2>
+  [429] pusharglist 3 ........................... <me.pMember, #regPoint, 2>
+  [431] objcall 165 ............................. <me.pMember.regPoint[2]>
+  [433] pusharglist 2 ........................... <me.pMember.image.width, me.pMember.regPoint[2]>
+  [435] extcall 124 ............................. <point(me.pMember.image.width, me.pMember.regPoint[2])>
+  [437] setobjprop 795 .......................... me.pMember.regPoint = point(me.pMember.image.width, me.pMember.regPoint[2])
+  [440] jmp [514]
+  [443] getparam 0 .............................. <me>
+  [445] getchainedprop 897 ...................... <me.pSprite>
+  [448] getobjprop 931 .......................... <me.pSprite.flipH>
+  [451] jmpifz [487] ............................ if me.pSprite.flipH then
+  [454] getparam 0 .............................. <me>
+  [456] getchainedprop 897 ...................... <me.pSprite>
+  [459] pushzero ................................ <0>
+  [460] setobjprop 931 .......................... me.pSprite.flipH = 0
+  [463] getparam 0 .............................. <me>
+  [465] getchainedprop 898 ...................... <me.pMatteSpr>
+  [468] pushzero ................................ <0>
+  [469] setobjprop 931 .......................... me.pMatteSpr.flipH = 0
+  [472] getparam 0 .............................. <me>
+  [474] getchainedprop 900 ...................... <me.pShadowSpr>
+  [477] pushzero ................................ <0>
+  [478] setobjprop 931 .......................... me.pShadowSpr.flipH = 0
+  [481] getparam 0 .............................. <me>
+  [483] pushzero ................................ <0>
+  [484] setobjprop 849 .......................... me.pShadowFix = 0
+  [487] getparam 0 .............................. <me>
+  [489] getchainedprop 556 ...................... <me.pMember>
+  [492] pushzero ................................ <0>
+  [493] getparam 0 .............................. <me>
+  [495] getchainedprop 556 ...................... <me.pMember>
+  [498] pushsymb 795 ............................ <#regPoint>
+  [501] pushint8 2 .............................. <2>
+  [503] pusharglist 3 ........................... <me.pMember, #regPoint, 2>
+  [505] objcall 165 ............................. <me.pMember.regPoint[2]>
+  [507] pusharglist 2 ........................... <0, me.pMember.regPoint[2]>
+  [509] extcall 124 ............................. <point(0, me.pMember.regPoint[2])>
+  [511] setobjprop 795 .......................... me.pMember.regPoint = point(0, me.pMember.regPoint[2])
+  [514] getparam 0 .............................. <me>
+  [516] getchainedprop 897 ...................... <me.pSprite>
+  [519] getparam 0 .............................. <me>
+  [521] pushsymb 915 ............................ <#pScreenLoc>
+  [524] pushint8 1 .............................. <1>
+  [526] pusharglist 3 ........................... <me, #pScreenLoc, 1>
+  [528] objcall 165 ............................. <me.pScreenLoc[1]>
+  [530] setobjprop 427 .......................... me.pSprite.locH = me.pScreenLoc[1]
+  [533] getparam 0 .............................. <me>
+  [535] getchainedprop 897 ...................... <me.pSprite>
+  [538] getparam 0 .............................. <me>
+  [540] pushsymb 915 ............................ <#pScreenLoc>
+  [543] pushint8 2 .............................. <2>
+  [545] pusharglist 3 ........................... <me, #pScreenLoc, 2>
+  [547] objcall 165 ............................. <me.pScreenLoc[2]>
+  [549] setobjprop 428 .......................... me.pSprite.locV = me.pScreenLoc[2]
+  [552] getparam 0 .............................. <me>
+  [554] getchainedprop 897 ...................... <me.pSprite>
+  [557] getparam 0 .............................. <me>
+  [559] pushsymb 915 ............................ <#pScreenLoc>
+  [562] pushint8 3 .............................. <3>
+  [564] pusharglist 3 ........................... <me, #pScreenLoc, 3>
+  [566] objcall 165 ............................. <me.pScreenLoc[3]>
+  [568] pushint8 2 .............................. <2>
+  [570] add ..................................... <me.pScreenLoc[3] + 2>
+  [571] setobjprop 126 .......................... me.pSprite.locZ = me.pScreenLoc[3] + 2
+  [573] getparam 0 .............................. <me>
+  [575] getchainedprop 898 ...................... <me.pMatteSpr>
+  [578] getparam 0 .............................. <me>
+  [580] getchainedprop 897 ...................... <me.pSprite>
+  [583] getobjprop 125 .......................... <me.pSprite.loc>
+  [585] setobjprop 125 .......................... me.pMatteSpr.loc = me.pSprite.loc
+  [587] getparam 0 .............................. <me>
+  [589] getchainedprop 898 ...................... <me.pMatteSpr>
+  [592] getparam 0 .............................. <me>
+  [594] getchainedprop 897 ...................... <me.pSprite>
+  [597] getobjprop 126 .......................... <me.pSprite.locZ>
+  [599] pushint8 1 .............................. <1>
+  [601] add ..................................... <me.pSprite.locZ + 1>
+  [602] setobjprop 126 .......................... me.pMatteSpr.locZ = me.pSprite.locZ + 1
+  [604] getparam 0 .............................. <me>
+  [606] getchainedprop 900 ...................... <me.pShadowSpr>
+  [609] getparam 0 .............................. <me>
+  [611] getchainedprop 897 ...................... <me.pSprite>
+  [614] getobjprop 125 .......................... <me.pSprite.loc>
+  [616] getparam 0 .............................. <me>
+  [618] getobjprop 849 .......................... <me.pShadowFix>
+  [621] pushzero ................................ <0>
+  [622] pusharglist 2 ........................... <[me.pShadowFix, 0]>
+  [624] pushlist ................................ <[me.pShadowFix, 0]>
+  [625] add ..................................... <me.pSprite.loc + [me.pShadowFix, 0]>
+  [626] setobjprop 125 .......................... me.pShadowSpr.loc = me.pSprite.loc + [me.pShadowFix, 0]
+  [628] getparam 0 .............................. <me>
+  [630] getchainedprop 900 ...................... <me.pShadowSpr>
+  [633] getparam 0 .............................. <me>
+  [635] getchainedprop 897 ...................... <me.pSprite>
+  [638] getobjprop 126 .......................... <me.pSprite.locZ>
+  [640] pushint8 3 .............................. <3>
+  [642] sub ..................................... <me.pSprite.locZ - 3>
+  [643] setobjprop 126 .......................... me.pShadowSpr.locZ = me.pSprite.locZ - 3
+  [645] getparam 0 .............................. <me>
+  [647] getobjprop 774 .......................... <me.pMainAction>
+  [650] pushcons 34 ............................. <"swm">
+  [652] eq ...................................... <me.pMainAction = "swm">
+  [653] jmpifz [691] ............................ if me.pMainAction = "swm" then
+  [656] getparam 0 .............................. <me>
+  [658] getchainedprop 897 ...................... <me.pSprite>
+  [661] getparam 0 .............................. <me>
+  [663] getchainedprop 897 ...................... <me.pSprite>
+  [666] getobjprop 427 .......................... <me.pSprite.locH>
+  [669] pushint8 12 ............................. <12>
+  [671] sub ..................................... <me.pSprite.locH - 12>
+  [672] setobjprop 427 .......................... me.pSprite.locH = me.pSprite.locH - 12
+  [675] getparam 0 .............................. <me>
+  [677] getchainedprop 898 ...................... <me.pMatteSpr>
+  [680] getparam 0 .............................. <me>
+  [682] getchainedprop 897 ...................... <me.pSprite>
+  [685] getobjprop 427 .......................... <me.pSprite.locH>
+  [688] setobjprop 427 .......................... me.pMatteSpr.locH = me.pSprite.locH
+  [691] getparam 0 .............................. <me>
+  [693] getchainedprop 729 ...................... <me.pBuffer>
+  [696] getparam 0 .............................. <me>
+  [698] getchainedprop 729 ...................... <me.pBuffer>
+  [701] getobjprop 402 .......................... <me.pBuffer.rect>
+  [704] getparam 0 .............................. <me>
+  [706] getobjprop 782 .......................... <me.pAlphaColor>
+  [709] pusharglistnoret 3 ...................... <me.pBuffer, me.pBuffer.rect, me.pAlphaColor>
+  [711] objcall 819 ............................. me.pBuffer.fill(me.pBuffer.rect, me.pAlphaColor)
+  [714] pushsymb 77 ............................. <#update>
+  [716] getparam 0 .............................. <me>
+  [718] getobjprop 766 .......................... <me.pPartList>
+  [721] pusharglistnoret 2 ...................... <#update, me.pPartList>
+  [723] extcall 712 ............................. call(#update, me.pPartList)
+  [726] ret
+end
+
+on action_mv me, tProps
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] setobjprop 775 .......................... me.pMoving = 1
+  [  7] getmovieprop 259 ........................ <the itemDelimiter>
+  [ 10] setlocal 0 .............................. tTempDelim = the itemDelimiter
+  [ 12] pushcons 43 ............................. <",">
+  [ 14] setmovieprop 259 ........................ the itemDelimiter = ","
+  [ 17] getparam 1 .............................. <tProps>
+  [ 19] pushsymb 843 ............................ <#word>
+  [ 22] pushint8 2 .............................. <2>
+  [ 24] pusharglist 3 ........................... <tProps, #word, 2>
+  [ 26] objcall 165 ............................. <tProps.word[2]>
+  [ 28] setlocal 1 .............................. tloc = tProps.word[2]
+  [ 30] getlocal 1 .............................. <tloc>
+  [ 32] pushsymb 260 ............................ <#item>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] pusharglist 3 ........................... <tloc, #item, 1>
+  [ 39] objcall 165 ............................. <tloc.item[1]>
+  [ 41] pusharglist 1 ........................... <tloc.item[1]>
+  [ 43] extcall 162 ............................. <integer(tloc.item[1])>
+  [ 45] setlocal 2 .............................. tX = integer(tloc.item[1])
+  [ 47] getlocal 1 .............................. <tloc>
+  [ 49] pushsymb 260 ............................ <#item>
+  [ 52] pushint8 2 .............................. <2>
+  [ 54] pusharglist 3 ........................... <tloc, #item, 2>
+  [ 56] objcall 165 ............................. <tloc.item[2]>
+  [ 58] pusharglist 1 ........................... <tloc.item[2]>
+  [ 60] extcall 162 ............................. <integer(tloc.item[2])>
+  [ 62] setlocal 3 .............................. tY = integer(tloc.item[2])
+  [ 64] getlocal 1 .............................. <tloc>
+  [ 66] pushsymb 260 ............................ <#item>
+  [ 69] pushint8 3 .............................. <3>
+  [ 71] pusharglist 3 ........................... <tloc, #item, 3>
+  [ 73] objcall 165 ............................. <tloc.item[3]>
+  [ 75] pusharglist 1 ........................... <tloc.item[3]>
+  [ 77] extcall 162 ............................. <integer(tloc.item[3])>
+  [ 79] setlocal 4 .............................. tH = integer(tloc.item[3])
+  [ 81] getlocal 4 .............................. <tH>
+  [ 83] pushint8 7 .............................. <7>
+  [ 85] lt ...................................... <tH < 7>
+  [ 86] jmpifz [ 98] ............................ if tH < 7 then
+  [ 89] getlocal 4 .............................. <tH>
+  [ 91] setprop 932 ............................. pSwimShadowH = tH
+  [ 94] pushint8 4 .............................. <4>
+  [ 96] setlocal 4 .............................. tH = 4
+  [ 98] getlocal 0 .............................. <tTempDelim>
+  [100] setmovieprop 259 ........................ the itemDelimiter = tTempDelim
+  [103] getparam 0 .............................. <me>
+  [105] getparam 0 .............................. <me>
+  [107] getchainedprop 913 ...................... <me.pGeometry>
+  [110] getparam 0 .............................. <me>
+  [112] getobjprop 410 .......................... <me.pLocX>
+  [115] getparam 0 .............................. <me>
+  [117] getobjprop 412 .......................... <me.pLocY>
+  [120] getparam 0 .............................. <me>
+  [122] getobjprop 810 .......................... <me.pLocH>
+  [125] pusharglist 4 ........................... <me.pGeometry, me.pLocX, me.pLocY, me.pLocH>
+  [127] objcall 914 ............................. <me.pGeometry.getScreenCoordinate(me.pLocX, me.pLocY, me.pLocH)>
+  [130] setobjprop 928 .......................... me.pStartLScreen = me.pGeometry.getScreenCoordinate(me.pLocX, me.pLocY, me.pLocH)
+  [133] getparam 0 .............................. <me>
+  [135] getparam 0 .............................. <me>
+  [137] getchainedprop 913 ...................... <me.pGeometry>
+  [140] getlocal 2 .............................. <tX>
+  [142] getlocal 3 .............................. <tY>
+  [144] getlocal 4 .............................. <tH>
+  [146] pusharglist 4 ........................... <me.pGeometry, tX, tY, tH>
+  [148] objcall 914 ............................. <me.pGeometry.getScreenCoordinate(tX, tY, tH)>
+  [151] setobjprop 927 .......................... me.pDestLScreen = me.pGeometry.getScreenCoordinate(tX, tY, tH)
+  [154] getparam 0 .............................. <me>
+  [156] getmovieprop 546 ........................ <the milliSeconds>
+  [159] setobjprop 925 .......................... me.pMoveStart = the milliSeconds
+  [162] ret
+end
+
+on action_swim me, props
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 911 ............................. pSwim = 1
+  [  5] ret
+end
+
+on action_wave me, tProps
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] setobjprop 780 .......................... me.pWaving = 1
+  [  7] ret
+end
+
+on action_sign me, props
+  [  0] getprop 911 ............................. <pSwim>
+  [  3] jmpifz [ 10] ............................ if pSwim then
+  [  6] pusharglistnoret 0 ...................... <>
+  [  8] extcall 7 ............................... return 
+  [ 10] pushcons 44 ............................. <"sign">
+  [ 12] getparam 1 .............................. <props>
+  [ 14] pushsymb 843 ............................ <#word>
+  [ 17] pushint8 2 .............................. <2>
+  [ 19] pusharglist 3 ........................... <props, #word, 2>
+  [ 21] objcall 165 ............................. <props.word[2]>
+  [ 23] joinstr ................................. <"sign" & props.word[2]>
+  [ 24] setlocal 0 .............................. tSignMem = "sign" & props.word[2]
+  [ 26] pushsymb 818 ............................ <#doHandWorkLeft>
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getobjprop 766 .......................... <me.pPartList>
+  [ 34] pushcons 45 ............................. <"sig">
+  [ 36] pusharglistnoret 3 ...................... <#doHandWorkLeft, me.pPartList, "sig">
+  [ 38] extcall 712 ............................. call(#doHandWorkLeft, me.pPartList, "sig")
+  [ 41] pushcons 46 ............................. <"SIGN_EXTRA">
+  [ 43] setlocal 1 .............................. tSignObjID = "SIGN_EXTRA"
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pushsymb 916 ............................ <#pExtraObjs>
+  [ 50] getlocal 1 .............................. <tSignObjID>
+  [ 52] pusharglist 3 ........................... <me, #pExtraObjs, tSignObjID>
+  [ 54] objcall 165 ............................. <me.pExtraObjs[tSignObjID]>
+  [ 56] pusharglist 1 ........................... <me.pExtraObjs[tSignObjID]>
+  [ 58] extcall 137 ............................. <voidp(me.pExtraObjs[tSignObjID])>
+  [ 60] jmpifz [ 85] ............................ if voidp(me.pExtraObjs[tSignObjID]) then
+  [ 63] getparam 0 .............................. <me>
+  [ 65] getchainedprop 916 ...................... <me.pExtraObjs>
+  [ 68] getlocal 1 .............................. <tSignObjID>
+  [ 70] pushsymb 517 ............................ <#temp>
+  [ 73] pushcons 47 ............................. <"HumanExtra Sign Class">
+  [ 75] pusharglist 2 ........................... <#temp, "HumanExtra Sign Class">
+  [ 77] extcall 516 ............................. <createObject(#temp, "HumanExtra Sign Class")>
+  [ 80] pusharglistnoret 3 ...................... <me.pExtraObjs, tSignObjID, createObject(#temp, "HumanExtra Sign Class")>
+  [ 82] objcall 342 ............................. me.pExtraObjs.addProp(tSignObjID, createObject(#temp, "HumanExtra Sign Class"))
+  [ 85] pushsymb 935 ............................ <#show_sign>
+  [ 88] getparam 0 .............................. <me>
+  [ 90] getobjprop 916 .......................... <me.pExtraObjs>
+  [ 93] pushcons 48 ............................. <"sprite">
+  [ 95] getparam 0 .............................. <me>
+  [ 97] getobjprop 897 .......................... <me.pSprite>
+  [100] pushcons 49 ............................. <"direction">
+  [102] getparam 0 .............................. <me>
+  [104] getobjprop 790 .......................... <me.pDirection>
+  [107] pushcons 50 ............................. <"signmember">
+  [109] getlocal 0 .............................. <tSignMem>
+  [111] pusharglist 6 ........................... <["sprite": me.pSprite, "direction": me.pDirection, "signmember": tSignMem]>
+  [113] pushproplist ............................ <["sprite": me.pSprite, "direction": me.pDirection, "signmember": tSignMem]>
+  [114] pusharglistnoret 3 ...................... <#show_sign, me.pExtraObjs, ["sprite": me.pSprite, "direction": me.pDirection, "signmember": tSignMem]>
+  [116] extcall 712 ............................. call(#show_sign, me.pExtraObjs, ["sprite": me.pSprite, "direction": me.pDirection, "signmember": tSignMem])
+  [119] ret
+end

@@ -1,0 +1,1371 @@
+property pHelpStatusData, pPostponedHelps, pOpenHelps, pInvitationRoomID, pInviting, pGuidesFoundCount, pGuidelist, pAutoSelectGuide, pAskingForSkip, pTutorialStructName
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 197 ............................. pHelpStatusData = [:]
+  [  5] pusharglist 0 ........................... <[]>
+  [  7] pushlist ................................ <[]>
+  [  8] setprop 198 ............................. pPostponedHelps = []
+  [ 10] pusharglist 0 ........................... <[]>
+  [ 12] pushlist ................................ <[]>
+  [ 13] setprop 199 ............................. pOpenHelps = []
+  [ 15] pusharglist 0 ........................... <[]>
+  [ 17] pushlist ................................ <[]>
+  [ 18] setprop 200 ............................. pGuidelist = []
+  [ 20] pushcons 0 .............................. <"NUH.ids">
+  [ 22] setprop 201 ............................. pTutorialStructName = "NUH.ids"
+  [ 24] pushzero ................................ <0>
+  [ 25] setprop 202 ............................. pInvitationRoomID = 0
+  [ 27] pushzero ................................ <0>
+  [ 28] setprop 203 ............................. pInviting = 0
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] setprop 204 ............................. pAutoSelectGuide = 1
+  [ 34] pushzero ................................ <0>
+  [ 35] setprop 205 ............................. pAskingForSkip = 0
+  [ 37] pushsymb 41 ............................. <#roomReady>
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pusharglist 1 ........................... <me>
+  [ 43] objcall 40 .............................. <me.getID()>
+  [ 45] pushsymb 180 ............................ <#initHelpOnRoomEntry>
+  [ 47] pusharglistnoret 3 ...................... <#roomReady, me.getID(), #initHelpOnRoomEntry>
+  [ 49] extcall 38 .............................. registerMessage(#roomReady, me.getID(), #initHelpOnRoomEntry)
+  [ 51] pushsymb 206 ............................ <#leaveRoom>
+  [ 53] getparam 0 .............................. <me>
+  [ 55] pusharglist 1 ........................... <me>
+  [ 57] objcall 40 .............................. <me.getID()>
+  [ 59] pushsymb 181 ............................ <#removeHelp>
+  [ 61] pusharglistnoret 3 ...................... <#leaveRoom, me.getID(), #removeHelp>
+  [ 63] extcall 38 .............................. registerMessage(#leaveRoom, me.getID(), #removeHelp)
+  [ 65] pushsymb 207 ............................ <#changeRoom>
+  [ 67] getparam 0 .............................. <me>
+  [ 69] pusharglist 1 ........................... <me>
+  [ 71] objcall 40 .............................. <me.getID()>
+  [ 73] pushsymb 181 ............................ <#removeHelp>
+  [ 75] pusharglistnoret 3 ...................... <#changeRoom, me.getID(), #removeHelp>
+  [ 77] extcall 38 .............................. registerMessage(#changeRoom, me.getID(), #removeHelp)
+  [ 79] pushsymb 208 ............................ <#enterRoom>
+  [ 81] getparam 0 .............................. <me>
+  [ 83] pusharglist 1 ........................... <me>
+  [ 85] objcall 40 .............................. <me.getID()>
+  [ 87] pushsymb 181 ............................ <#removeHelp>
+  [ 89] pusharglistnoret 3 ...................... <#enterRoom, me.getID(), #removeHelp>
+  [ 91] extcall 38 .............................. registerMessage(#enterRoom, me.getID(), #removeHelp)
+  [ 93] pushsymb 209 ............................ <#roomInterfaceHidden>
+  [ 95] getparam 0 .............................. <me>
+  [ 97] pusharglist 1 ........................... <me>
+  [ 99] objcall 40 .............................. <me.getID()>
+  [101] pushsymb 181 ............................ <#removeHelp>
+  [103] pusharglistnoret 3 ...................... <#roomInterfaceHidden, me.getID(), #removeHelp>
+  [105] extcall 38 .............................. registerMessage(#roomInterfaceHidden, me.getID(), #removeHelp)
+  [107] pushsymb 210 ............................ <#NUH_close>
+  [109] getparam 0 .............................. <me>
+  [111] pusharglist 1 ........................... <me>
+  [113] objcall 40 .............................. <me.getID()>
+  [115] pushsymb 176 ............................ <#setHelpItemClosed>
+  [117] pusharglistnoret 3 ...................... <#NUH_close, me.getID(), #setHelpItemClosed>
+  [119] extcall 38 .............................. registerMessage(#NUH_close, me.getID(), #setHelpItemClosed)
+  [121] pushint8 1 .............................. <1>
+  [123] pusharglistnoret 1 ...................... <1>
+  [125] extcall 42 .............................. return 1
+  [127] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 41 ............................. <#roomReady>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <me>
+  [  6] objcall 40 .............................. <me.getID()>
+  [  8] pusharglistnoret 2 ...................... <#roomReady, me.getID()>
+  [ 10] extcall 46 .............................. unregisterMessage(#roomReady, me.getID())
+  [ 12] pushsymb 211 ............................ <#leaveReady>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 1 ........................... <me>
+  [ 18] objcall 40 .............................. <me.getID()>
+  [ 20] pusharglistnoret 2 ...................... <#leaveReady, me.getID()>
+  [ 22] extcall 46 .............................. unregisterMessage(#leaveReady, me.getID())
+  [ 24] pushsymb 212 ............................ <#changeReady>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pusharglist 1 ........................... <me>
+  [ 30] objcall 40 .............................. <me.getID()>
+  [ 32] pusharglistnoret 2 ...................... <#changeReady, me.getID()>
+  [ 34] extcall 46 .............................. unregisterMessage(#changeReady, me.getID())
+  [ 36] pushsymb 213 ............................ <#enterReady>
+  [ 38] getparam 0 .............................. <me>
+  [ 40] pusharglist 1 ........................... <me>
+  [ 42] objcall 40 .............................. <me.getID()>
+  [ 44] pusharglistnoret 2 ...................... <#enterReady, me.getID()>
+  [ 46] extcall 46 .............................. unregisterMessage(#enterReady, me.getID())
+  [ 48] pushsymb 209 ............................ <#roomInterfaceHidden>
+  [ 50] getparam 0 .............................. <me>
+  [ 52] pusharglist 1 ........................... <me>
+  [ 54] objcall 40 .............................. <me.getID()>
+  [ 56] pusharglistnoret 2 ...................... <#roomInterfaceHidden, me.getID()>
+  [ 58] extcall 46 .............................. unregisterMessage(#roomInterfaceHidden, me.getID())
+  [ 60] pushsymb 210 ............................ <#NUH_close>
+  [ 62] getparam 0 .............................. <me>
+  [ 64] pusharglist 1 ........................... <me>
+  [ 66] objcall 40 .............................. <me.getID()>
+  [ 68] pusharglistnoret 2 ...................... <#NUH_close, me.getID()>
+  [ 70] extcall 46 .............................. unregisterMessage(#NUH_close, me.getID())
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglistnoret 1 ...................... <1>
+  [ 76] extcall 42 .............................. return 1
+  [ 78] ret
+end
+
+on getHelpItemKeyId me, tHelpItemName
+  [  0] getprop 201 ............................. <pTutorialStructName>
+  [  2] pusharglist 1 ........................... <pTutorialStructName>
+  [  4] extcall 113 ............................. <variableExists(pTutorialStructName)>
+  [  6] jmpifz [ 45] ............................ if variableExists(pTutorialStructName) then
+  [  9] getprop 201 ............................. <pTutorialStructName>
+  [ 11] pusharglist 1 ........................... <pTutorialStructName>
+  [ 13] extcall 60 .............................. <getVariableValue(pTutorialStructName)>
+  [ 15] setlocal 0 .............................. tKeys = getVariableValue(pTutorialStructName)
+  [ 17] getlocal 0 .............................. <tKeys>
+  [ 19] pusharglist 1 ........................... <tKeys>
+  [ 21] extcall 214 ............................. <ilk(tKeys)>
+  [ 23] pushsymb 215 ............................ <#propList>
+  [ 25] eq ...................................... <ilk(tKeys) = #propList>
+  [ 26] jmpifz [ 45] ............................ if ilk(tKeys) = #propList then
+  [ 29] getlocal 0 .............................. <tKeys>
+  [ 31] getparam 1 .............................. <tHelpItemName>
+  [ 33] pusharglist 2 ........................... <tKeys, tHelpItemName>
+  [ 35] objcall 69 .............................. <tKeys.getaProp(tHelpItemName)>
+  [ 37] setlocal 1 .............................. tKey = tKeys.getaProp(tHelpItemName)
+  [ 39] getlocal 1 .............................. <tKey>
+  [ 41] pusharglistnoret 1 ...................... <tKey>
+  [ 43] extcall 42 .............................. return tKey
+  [ 45] ret
+end
+
+on getHelpItemName me, tKeyId
+  [  0] getprop 201 ............................. <pTutorialStructName>
+  [  2] pusharglist 1 ........................... <pTutorialStructName>
+  [  4] extcall 113 ............................. <variableExists(pTutorialStructName)>
+  [  6] jmpifz [ 45] ............................ if variableExists(pTutorialStructName) then
+  [  9] getprop 201 ............................. <pTutorialStructName>
+  [ 11] pusharglist 1 ........................... <pTutorialStructName>
+  [ 13] extcall 60 .............................. <getVariableValue(pTutorialStructName)>
+  [ 15] setlocal 0 .............................. tKeys = getVariableValue(pTutorialStructName)
+  [ 17] getlocal 0 .............................. <tKeys>
+  [ 19] pusharglist 1 ........................... <tKeys>
+  [ 21] extcall 214 ............................. <ilk(tKeys)>
+  [ 23] pushsymb 215 ............................ <#propList>
+  [ 25] eq ...................................... <ilk(tKeys) = #propList>
+  [ 26] jmpifz [ 45] ............................ if ilk(tKeys) = #propList then
+  [ 29] getlocal 0 .............................. <tKeys>
+  [ 31] getparam 1 .............................. <tKeyId>
+  [ 33] pusharglist 2 ........................... <tKeys, tKeyId>
+  [ 35] objcall 217 ............................. <tKeys.getOne(tKeyId)>
+  [ 37] setlocal 1 .............................. tName = tKeys.getOne(tKeyId)
+  [ 39] getlocal 1 .............................. <tName>
+  [ 41] pusharglistnoret 1 ...................... <tName>
+  [ 43] extcall 42 .............................. return tName
+  [ 45] ret
+end
+
+on setHelpItemClosed me, tHelpItemName
+  [  0] getprop 199 ............................. <pOpenHelps>
+  [  2] getparam 1 .............................. <tHelpItemName>
+  [  4] pusharglist 2 ........................... <pOpenHelps, tHelpItemName>
+  [  6] objcall 220 ............................. <pOpenHelps.getPos(tHelpItemName)>
+  [  8] pushzero ................................ <0>
+  [  9] eq ...................................... <pOpenHelps.getPos(tHelpItemName) = 0>
+  [ 10] jmpifz [ 18] ............................ if pOpenHelps.getPos(tHelpItemName) = 0 then
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglistnoret 1 ...................... <0>
+  [ 16] extcall 42 .............................. return 0
+  [ 18] getprop 197 ............................. <pHelpStatusData>
+  [ 20] getparam 1 .............................. <tHelpItemName>
+  [ 22] pusharglist 2 ........................... <pHelpStatusData, tHelpItemName>
+  [ 24] objcall 69 .............................. <pHelpStatusData.getaProp(tHelpItemName)>
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] nteq .................................... <pHelpStatusData.getaProp(tHelpItemName) <> 1>
+  [ 29] jmpifz [ 37] ............................ if pHelpStatusData.getaProp(tHelpItemName) <> 1 then
+  [ 32] pushzero ................................ <0>
+  [ 33] pusharglistnoret 1 ...................... <0>
+  [ 35] extcall 42 .............................. return 0
+  [ 37] getprop 197 ............................. <pHelpStatusData>
+  [ 39] getparam 1 .............................. <tHelpItemName>
+  [ 41] pushzero ................................ <0>
+  [ 42] pusharglistnoret 3 ...................... <pHelpStatusData, tHelpItemName, 0>
+  [ 44] objcall 70 .............................. pHelpStatusData[tHelpItemName] = 0
+  [ 46] pushcons 1 .............................. <"connection.info.id">
+  [ 48] pusharglist 1 ........................... <"connection.info.id">
+  [ 50] extcall 126 ............................. <getVariable("connection.info.id")>
+  [ 52] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 54] extcall 221 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 56] setlocal 0 .............................. tConn = getConnection(getVariable("connection.info.id"))
+  [ 58] pushcons 2 .............................. <EMPTY>
+  [ 60] setlocal 1 .............................. tKey = EMPTY
+  [ 62] getparam 0 .............................. <me>
+  [ 64] getparam 1 .............................. <tHelpItemName>
+  [ 66] pusharglist 2 ........................... <me, tHelpItemName>
+  [ 68] objcall 174 ............................. <me.getHelpItemKeyId(tHelpItemName)>
+  [ 70] setlocal 1 .............................. tKey = me.getHelpItemKeyId(tHelpItemName)
+  [ 72] getlocal 1 .............................. <tKey>
+  [ 74] pushzero ................................ <0>
+  [ 75] nteq .................................... <tKey <> 0>
+  [ 76] jmpifz [ 94] ............................ if tKey <> 0 then
+  [ 79] getlocal 0 .............................. <tConn>
+  [ 81] pushcons 3 .............................. <"MSG_REMOVE_ACCOUNT_HELP_TEXT">
+  [ 83] pushsymb 222 ............................ <#integer>
+  [ 85] getlocal 1 .............................. <tKey>
+  [ 87] pusharglist 2 ........................... <[#integer: tKey]>
+  [ 89] pushproplist ............................ <[#integer: tKey]>
+  [ 90] pusharglistnoret 3 ...................... <tConn, "MSG_REMOVE_ACCOUNT_HELP_TEXT", [#integer: tKey]>
+  [ 92] objcall 223 ............................. tConn.send("MSG_REMOVE_ACCOUNT_HELP_TEXT", [#integer: tKey])
+  [ 94] getparam 0 .............................. <me>
+  [ 96] getparam 1 .............................. <tHelpItemName>
+  [ 98] pusharglistnoret 2 ...................... <me, tHelpItemName>
+  [100] objcall 177 ............................. me.removeOpenHelp(tHelpItemName)
+  [102] getparam 0 .............................. <me>
+  [104] pusharglist 1 ........................... <me>
+  [106] objcall 224 ............................. <me.getInterface()>
+  [108] getparam 1 .............................. <tHelpItemName>
+  [110] pusharglistnoret 2 ...................... <me.getInterface(), tHelpItemName>
+  [112] objcall 8 ............................... me.getInterface().removeHelpBubble(tHelpItemName)
+  [114] getprop 198 ............................. <pPostponedHelps>
+  [116] getobjprop 47 ........................... <pPostponedHelps.count>
+  [118] pushzero ................................ <0>
+  [119] gt ...................................... <pPostponedHelps.count > 0>
+  [120] jmpifz [210] ............................ if pPostponedHelps.count > 0 then
+  [123] pushzero ................................ <0>
+  [124] setlocal 2 .............................. i = 0
+  [126] getprop 198 ............................. <pPostponedHelps>
+  [128] peek 0
+  [130] pusharglist 1
+  [132] extcall 47
+  [134] pushint8 1
+  [136] peek 0
+  [138] peek 2
+  [140] lteq
+  [141] jmpifz [203] ............................ repeat with tHelpId in pPostponedHelps
+  [144] peek 2
+  [146] peek 1
+  [148] pusharglist 2
+  [150] extcall 48
+  [152] setlocal 3
+  [154] pushcons 4 .............................. <"NUH_help_">
+  [156] getlocal 3 .............................. <tHelpId>
+  [158] joinstr ................................. <"NUH_help_" & tHelpId>
+  [159] pushcons 5 .............................. <"_postponed">
+  [161] joinstr ................................. <"NUH_help_" & tHelpId & "_postponed">
+  [162] setlocal 4 .............................. tTimeoutID = "NUH_help_" & tHelpId & "_postponed"
+  [164] getlocal 4 .............................. <tTimeoutID>
+  [166] pushint16 1000 .......................... <1000>
+  [169] pushint8 100 ............................ <100>
+  [171] getlocal 2 .............................. <i>
+  [173] mul ..................................... <100 * i>
+  [174] add ..................................... <1000 + (100 * i)>
+  [175] pushsymb 183 ............................ <#tryToShowHelp>
+  [177] getparam 0 .............................. <me>
+  [179] pusharglist 1 ........................... <me>
+  [181] objcall 40 .............................. <me.getID()>
+  [183] getlocal 3 .............................. <tHelpId>
+  [185] pushint8 1 .............................. <1>
+  [187] pusharglistnoret 6 ...................... <tTimeoutID, 1000 + (100 * i), #tryToShowHelp, me.getID(), tHelpId, 1>
+  [189] extcall 137 ............................. createTimeout(tTimeoutID, 1000 + (100 * i), #tryToShowHelp, me.getID(), tHelpId, 1)
+  [191] getlocal 2 .............................. <i>
+  [193] pushint8 1 .............................. <1>
+  [195] add ..................................... <i + 1>
+  [196] setlocal 2 .............................. i = i + 1
+  [198] pushint8 1
+  [200] add
+  [201] endrepeat [136]
+  [203] pop 3
+  [205] pusharglist 0 ........................... <[]>
+  [207] pushlist ................................ <[]>
+  [208] setprop 198 ............................. pPostponedHelps = []
+  [210] ret
+end
+
+on removeOpenHelp me, tHelpId
+  [  0] getprop 199 ............................. <pOpenHelps>
+  [  2] getparam 1 .............................. <tHelpId>
+  [  4] pusharglist 2 ........................... <pOpenHelps, tHelpId>
+  [  6] objcall 227 ............................. <pOpenHelps.findPos(tHelpId)>
+  [  8] setlocal 0 .............................. tPos = pOpenHelps.findPos(tHelpId)
+  [ 10] getlocal 0 .............................. <tPos>
+  [ 12] pushzero ................................ <0>
+  [ 13] gt ...................................... <tPos > 0>
+  [ 14] jmpifz [ 25] ............................ if tPos > 0 then
+  [ 17] getprop 199 ............................. <pOpenHelps>
+  [ 19] getlocal 0 .............................. <tPos>
+  [ 21] pusharglistnoret 2 ...................... <pOpenHelps, tPos>
+  [ 23] objcall 228 ............................. pOpenHelps.deleteAt(tPos)
+  [ 25] ret
+end
+
+on setHelpStatusData me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] setprop 197 ............................. pHelpStatusData = tdata
+  [  4] ret
+end
+
+on closeInvitation me, tResult
+  [  0] getparam 1 .............................. <tResult>
+  [  2] peek 0 .................................. case tResult of
+  [  4] pushsymb 158 ............................ <#yes>
+  [  6] eq
+  [  7] jmpifz [ 19] ............................ (case) #yes:
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pusharglistnoret 1 ...................... <me>
+  [ 14] objcall 187 ............................. me.sendInvitations()
+  [ 16] jmp [ 60]
+  [ 19] peek 0
+  [ 21] pushsymb 160 ............................ <#no>
+  [ 23] eq
+  [ 24] jmpifz [ 34] ............................ (case) #no:
+  [ 27] pusharglistnoret 0 ...................... <>
+  [ 29] extcall 231 ............................. nothing()
+  [ 31] jmp [ 60]
+  [ 34] peek 0
+  [ 36] pushsymb 161 ............................ <#never>
+  [ 38] eq
+  [ 39] jmpifz [ 53] ............................ (case) #never:
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pushcons 6 .............................. <"invite">
+  [ 46] pusharglistnoret 2 ...................... <me, "invite">
+  [ 48] objcall 176 ............................. me.setHelpItemClosed("invite")
+  [ 50] jmp [ 60] ............................... (case) otherwise:
+  [ 53] pop 1
+  [ 55] pushzero ................................ <0>
+  [ 56] pusharglistnoret 1 ...................... <0>
+  [ 58] extcall 42 .............................. return 0
+  [ 60] pop 1 ................................... end case
+  [ 62] getparam 0 .............................. <me>
+  [ 64] pushcons 6 .............................. <"invite">
+  [ 66] pusharglistnoret 2 ...................... <me, "invite">
+  [ 68] objcall 177 ............................. me.removeOpenHelp("invite")
+  [ 70] getparam 0 .............................. <me>
+  [ 72] pusharglist 1 ........................... <me>
+  [ 74] objcall 224 ............................. <me.getInterface()>
+  [ 76] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 78] objcall 10 .............................. me.getInterface().hideInvitationWindow()
+  [ 80] ret
+end
+
+on isChatHelpOn me
+  [  0] getprop 197 ............................. <pHelpStatusData>
+  [  2] pushcons 7 .............................. <"chat">
+  [  4] pusharglist 2 ........................... <pHelpStatusData, "chat">
+  [  6] objcall 48 .............................. <pHelpStatusData["chat"]>
+  [  8] pusharglist 1 ........................... <pHelpStatusData["chat"]>
+  [ 10] extcall 148 ............................. <voidp(pHelpStatusData["chat"])>
+  [ 12] not ..................................... <not voidp(pHelpStatusData["chat"])>
+  [ 13] jmpifz [ 28] ............................ if not voidp(pHelpStatusData["chat"]) then
+  [ 16] getprop 197 ............................. <pHelpStatusData>
+  [ 18] pushcons 7 .............................. <"chat">
+  [ 20] pusharglist 2 ........................... <pHelpStatusData, "chat">
+  [ 22] objcall 48 .............................. <pHelpStatusData["chat"]>
+  [ 24] pusharglistnoret 1 ...................... <pHelpStatusData["chat"]>
+  [ 26] extcall 42 .............................. return pHelpStatusData["chat"]
+  [ 28] pushzero ................................ <0>
+  [ 29] pusharglistnoret 1 ...................... <0>
+  [ 31] extcall 42 .............................. return 0
+  [ 33] ret
+end
+
+on initHelpOnRoomEntry me
+  [  0] pushsymb 78 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 51 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 52 .............................. <getThread(#room).getComponent()>
+  [ 10] getobjprop 233 .......................... <getThread(#room).getComponent().pSaveData>
+  [ 12] setlocal 0 .............................. tRoomData = getThread(#room).getComponent().pSaveData
+  [ 14] pushsymb 54 ............................. <#session>
+  [ 16] pusharglist 1 ........................... <#session>
+  [ 18] extcall 53 .............................. <getObject(#session)>
+  [ 20] pushsymb 234 ............................ <#userName>
+  [ 22] pusharglist 2 ........................... <getObject(#session), #userName>
+  [ 24] objcall 55 .............................. <getObject(#session).GET(#userName)>
+  [ 26] setlocal 1 .............................. tUserName = getObject(#session).GET(#userName)
+  [ 28] getlocal 0 .............................. <tRoomData>
+  [ 30] pushsymb 235 ............................ <#owner>
+  [ 32] pusharglist 2 ........................... <tRoomData, #owner>
+  [ 34] objcall 48 .............................. <tRoomData[#owner]>
+  [ 36] getlocal 1 .............................. <tUserName>
+  [ 38] eq ...................................... <tRoomData[#owner] = tUserName>
+  [ 39] jmpifz [ 48] ............................ if tRoomData[#owner] = tUserName then
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pusharglistnoret 1 ...................... <me>
+  [ 46] objcall 182 ............................. me.showNewUserHelpItems()
+  [ 48] pushcons 8 .............................. <"infofeed">
+  [ 50] pusharglist 1 ........................... <"infofeed">
+  [ 52] extcall 51 .............................. <getThread("infofeed")>
+  [ 54] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 56] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [ 58] pushsymb 236 ............................ <#next>
+  [ 60] pushsymb 194 ............................ <#nextInfofeedItemCallback>
+  [ 62] getparam 0 .............................. <me>
+  [ 64] pusharglistnoret 4 ...................... <getThread("infofeed").getComponent(), #next, #nextInfofeedItemCallback, me>
+  [ 66] objcall 237 ............................. getThread("infofeed").getComponent().registerButtonCallback(#next, #nextInfofeedItemCallback, me)
+  [ 68] pushcons 8 .............................. <"infofeed">
+  [ 70] pusharglist 1 ........................... <"infofeed">
+  [ 72] extcall 51 .............................. <getThread("infofeed")>
+  [ 74] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 76] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [ 78] pushsymb 238 ............................ <#prev>
+  [ 80] pushsymb 195 ............................ <#prevInfofeedItemCallback>
+  [ 82] getparam 0 .............................. <me>
+  [ 84] pusharglistnoret 4 ...................... <getThread("infofeed").getComponent(), #prev, #prevInfofeedItemCallback, me>
+  [ 86] objcall 237 ............................. getThread("infofeed").getComponent().registerButtonCallback(#prev, #prevInfofeedItemCallback, me)
+  [ 88] ret
+end
+
+on removeHelp me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getprop 197 ............................. <pHelpStatusData>
+  [  8] getobjprop 47 ........................... <pHelpStatusData.count>
+  [ 10] lteq
+  [ 11] jmpifz [ 65] ............................ repeat with tItemNo = 1 to pHelpStatusData.count
+  [ 14] getprop 197 ............................. <pHelpStatusData>
+  [ 16] getlocal 0 .............................. <tItemNo>
+  [ 18] pusharglist 2 ........................... <pHelpStatusData, tItemNo>
+  [ 20] objcall 150 ............................. <pHelpStatusData.getPropAt(tItemNo)>
+  [ 22] setlocal 1 .............................. tItem = pHelpStatusData.getPropAt(tItemNo)
+  [ 24] getprop 197 ............................. <pHelpStatusData>
+  [ 26] getlocal 0 .............................. <tItemNo>
+  [ 28] pusharglist 2 ........................... <pHelpStatusData, tItemNo>
+  [ 30] objcall 48 .............................. <pHelpStatusData[tItemNo]>
+  [ 32] setlocal 2 .............................. tItemOn = pHelpStatusData[tItemNo]
+  [ 34] pushcons 4 .............................. <"NUH_help_">
+  [ 36] getlocal 1 .............................. <tItem>
+  [ 38] joinstr ................................. <"NUH_help_" & tItem>
+  [ 39] setlocal 3 .............................. tTimeoutID = "NUH_help_" & tItem
+  [ 41] getlocal 3 .............................. <tTimeoutID>
+  [ 43] pusharglist 1 ........................... <tTimeoutID>
+  [ 45] extcall 135 ............................. <timeoutExists(tTimeoutID)>
+  [ 47] jmpifz [ 56] ............................ if timeoutExists(tTimeoutID) then
+  [ 50] getlocal 3 .............................. <tTimeoutID>
+  [ 52] pusharglistnoret 1 ...................... <tTimeoutID>
+  [ 54] extcall 136 ............................. removeTimeout(tTimeoutID)
+  [ 56] pushint8 1
+  [ 58] getlocal 0
+  [ 60] add
+  [ 61] setlocal 0
+  [ 63] endrepeat [  4]
+  [ 65] getparam 0 .............................. <me>
+  [ 67] pusharglist 1 ........................... <me>
+  [ 69] objcall 224 ............................. <me.getInterface()>
+  [ 71] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 73] objcall 2 ............................... me.getInterface().removeAll()
+  [ 75] pusharglist 0 ........................... <[]>
+  [ 77] pushlist ................................ <[]>
+  [ 78] setprop 198 ............................. pPostponedHelps = []
+  [ 80] pusharglist 0 ........................... <[]>
+  [ 82] pushlist ................................ <[]>
+  [ 83] setprop 199 ............................. pOpenHelps = []
+  [ 85] pushsymb 241 ............................ <#create_user>
+  [ 87] getparam 0 .............................. <me>
+  [ 89] pusharglist 1 ........................... <me>
+  [ 91] objcall 40 .............................. <me.getID()>
+  [ 93] pusharglistnoret 2 ...................... <#create_user, me.getID()>
+  [ 95] extcall 46 .............................. unregisterMessage(#create_user, me.getID())
+  [ 97] pushcons 8 .............................. <"infofeed">
+  [ 99] pusharglist 1 ........................... <"infofeed">
+  [101] extcall 51 .............................. <getThread("infofeed")>
+  [103] pusharglist 1 ........................... <getThread("infofeed")>
+  [105] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [107] pushsymb 236 ............................ <#next>
+  [109] pushsymb 194 ............................ <#nextInfofeedItemCallback>
+  [111] getparam 0 .............................. <me>
+  [113] pusharglistnoret 4 ...................... <getThread("infofeed").getComponent(), #next, #nextInfofeedItemCallback, me>
+  [115] objcall 242 ............................. getThread("infofeed").getComponent().removeButtonCallback(#next, #nextInfofeedItemCallback, me)
+  [117] pushcons 8 .............................. <"infofeed">
+  [119] pusharglist 1 ........................... <"infofeed">
+  [121] extcall 51 .............................. <getThread("infofeed")>
+  [123] pusharglist 1 ........................... <getThread("infofeed")>
+  [125] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [127] pushsymb 238 ............................ <#prev>
+  [129] pushsymb 195 ............................ <#prevInfofeedItemCallback>
+  [131] getparam 0 .............................. <me>
+  [133] pusharglistnoret 4 ...................... <getThread("infofeed").getComponent(), #prev, #prevInfofeedItemCallback, me>
+  [135] objcall 242 ............................. getThread("infofeed").getComponent().removeButtonCallback(#prev, #prevInfofeedItemCallback, me)
+  [137] ret
+end
+
+on showNewUserHelpItems me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getprop 197 ............................. <pHelpStatusData>
+  [  8] getobjprop 47 ........................... <pHelpStatusData.count>
+  [ 10] lteq
+  [ 11] jmpifz [158] ............................ repeat with tItemNo = 1 to pHelpStatusData.count
+  [ 14] getprop 197 ............................. <pHelpStatusData>
+  [ 16] getlocal 0 .............................. <tItemNo>
+  [ 18] pusharglist 2 ........................... <pHelpStatusData, tItemNo>
+  [ 20] objcall 150 ............................. <pHelpStatusData.getPropAt(tItemNo)>
+  [ 22] setlocal 1 .............................. tItem = pHelpStatusData.getPropAt(tItemNo)
+  [ 24] getprop 197 ............................. <pHelpStatusData>
+  [ 26] getlocal 0 .............................. <tItemNo>
+  [ 28] pusharglist 2 ........................... <pHelpStatusData, tItemNo>
+  [ 30] objcall 48 .............................. <pHelpStatusData[tItemNo]>
+  [ 32] setlocal 2 .............................. tItemOn = pHelpStatusData[tItemNo]
+  [ 34] getlocal 2 .............................. <tItemOn>
+  [ 36] jmpifz [149] ............................ if tItemOn then
+  [ 39] pushcons 9 .............................. <"NUH.">
+  [ 41] getlocal 1 .............................. <tItem>
+  [ 43] joinstr ................................. <"NUH." & tItem>
+  [ 44] pushcons 10 ............................. <".timeout">
+  [ 46] joinstr ................................. <"NUH." & tItem & ".timeout">
+  [ 47] setlocal 3 .............................. tTimeoutVarId = "NUH." & tItem & ".timeout"
+  [ 49] pushcons 9 .............................. <"NUH.">
+  [ 51] getlocal 1 .............................. <tItem>
+  [ 53] joinstr ................................. <"NUH." & tItem>
+  [ 54] pushcons 11 ............................. <".default.timeout">
+  [ 56] joinstr ................................. <"NUH." & tItem & ".default.timeout">
+  [ 57] setlocal 4 .............................. tDefaultTimeoutVarId = "NUH." & tItem & ".default.timeout"
+  [ 59] getlocal 3 .............................. <tTimeoutVarId>
+  [ 61] pusharglist 1 ........................... <tTimeoutVarId>
+  [ 63] extcall 113 ............................. <variableExists(tTimeoutVarId)>
+  [ 65] jmpifz [ 79] ............................ if variableExists(tTimeoutVarId) then / else
+  [ 68] getlocal 3 .............................. <tTimeoutVarId>
+  [ 70] pusharglist 1 ........................... <tTimeoutVarId>
+  [ 72] extcall 126 ............................. <getVariable(tTimeoutVarId)>
+  [ 74] setlocal 5 .............................. tTimeout = getVariable(tTimeoutVarId)
+  [ 76] jmp [ 87]
+  [ 79] getlocal 4 .............................. <tDefaultTimeoutVarId>
+  [ 81] pusharglist 1 ........................... <tDefaultTimeoutVarId>
+  [ 83] extcall 126 ............................. <getVariable(tDefaultTimeoutVarId)>
+  [ 85] setlocal 5 .............................. tTimeout = getVariable(tDefaultTimeoutVarId)
+  [ 87] getlocal 5 .............................. <tTimeout>
+  [ 89] pusharglist 1 ........................... <tTimeout>
+  [ 91] extcall 108 ............................. <value(tTimeout)>
+  [ 93] pusharglist 1 ........................... <value(tTimeout)>
+  [ 95] extcall 244 ............................. <integerp(value(tTimeout))>
+  [ 97] not ..................................... <not integerp(value(tTimeout))>
+  [ 98] jmpifz [104] ............................ if not integerp(value(tTimeout)) then
+  [101] pushzero ................................ <0>
+  [102] setlocal 5 .............................. tTimeout = 0
+  [104] getlocal 5 .............................. <tTimeout>
+  [106] pushzero ................................ <0>
+  [107] eq ...................................... <tTimeout = 0>
+  [108] jmpifz [122] ............................ if tTimeout = 0 then
+  [111] getprop 199 ............................. <pOpenHelps>
+  [113] getlocal 1 .............................. <tItem>
+  [115] pusharglistnoret 2 ...................... <pOpenHelps, tItem>
+  [117] objcall 245 ............................. pOpenHelps.add(tItem)
+  [119] jmp [149] ............................... next repeat
+  [122] pushcons 4 .............................. <"NUH_help_">
+  [124] getlocal 1 .............................. <tItem>
+  [126] joinstr ................................. <"NUH_help_" & tItem>
+  [127] setlocal 6 .............................. tTimeoutID = "NUH_help_" & tItem
+  [129] getlocal 6 .............................. <tTimeoutID>
+  [131] getlocal 5 .............................. <tTimeout>
+  [133] pushsymb 183 ............................ <#tryToShowHelp>
+  [135] getparam 0 .............................. <me>
+  [137] pusharglist 1 ........................... <me>
+  [139] objcall 40 .............................. <me.getID()>
+  [141] getlocal 1 .............................. <tItem>
+  [143] pushint8 1 .............................. <1>
+  [145] pusharglistnoret 6 ...................... <tTimeoutID, tTimeout, #tryToShowHelp, me.getID(), tItem, 1>
+  [147] extcall 137 ............................. createTimeout(tTimeoutID, tTimeout, #tryToShowHelp, me.getID(), tItem, 1)
+  [149] pushint8 1
+  [151] getlocal 0
+  [153] add
+  [154] setlocal 0
+  [156] endrepeat [  4]
+  [158] ret
+end
+
+on tryToShowHelp me, tHelpId
+  [  0] getprop 205 ............................. <pAskingForSkip>
+  [  2] getprop 203 ............................. <pInviting>
+  [  4] or ...................................... <pAskingForSkip or pInviting>
+  [  5] getprop 199 ............................. <pOpenHelps>
+  [  7] pushcons 12 ............................. <"own_user">
+  [  9] pusharglist 2 ........................... <pOpenHelps, "own_user">
+  [ 11] objcall 220 ............................. <pOpenHelps.getPos("own_user")>
+  [ 13] or ...................................... <pAskingForSkip or pInviting or pOpenHelps.getPos("own_user")>
+  [ 14] jmpifz [ 31] ............................ if pAskingForSkip or pInviting or pOpenHelps.getPos("own_user") then
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getparam 1 .............................. <tHelpId>
+  [ 21] pusharglistnoret 2 ...................... <me, tHelpId>
+  [ 23] objcall 184 ............................. me.postponeHelp(tHelpId)
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] pusharglistnoret 1 ...................... <1>
+  [ 29] extcall 42 .............................. return 1
+  [ 31] getparam 1 .............................. <tHelpId>
+  [ 33] peek 0 .................................. case tHelpId of
+  [ 35] pushcons 13 ............................. <"asktoshowhelp">
+  [ 37] eq
+  [ 38] jmpifz [ 68] ............................ (case) "asktoshowhelp":
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pusharglist 1 ........................... <me>
+  [ 45] objcall 224 ............................. <me.getInterface()>
+  [ 47] getparam 1 .............................. <tHelpId>
+  [ 49] pusharglistnoret 2 ...................... <me.getInterface(), tHelpId>
+  [ 51] objcall 4 ............................... me.getInterface().showSkipOrNotWindow(tHelpId)
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] setprop 205 ............................. pAskingForSkip = 1
+  [ 57] getprop 199 ............................. <pOpenHelps>
+  [ 59] getparam 1 .............................. <tHelpId>
+  [ 61] pusharglistnoret 2 ...................... <pOpenHelps, tHelpId>
+  [ 63] objcall 245 ............................. pOpenHelps.add(tHelpId)
+  [ 65] jmp [205]
+  [ 68] peek 0
+  [ 70] pushcons 12 ............................. <"own_user">
+  [ 72] eq
+  [ 73] jmpifz [ 99] ............................ (case) "own_user":
+  [ 76] getparam 0 .............................. <me>
+  [ 78] pusharglist 1 ........................... <me>
+  [ 80] objcall 224 ............................. <me.getInterface()>
+  [ 82] getparam 1 .............................. <tHelpId>
+  [ 84] pusharglistnoret 2 ...................... <me.getInterface(), tHelpId>
+  [ 86] objcall 3 ............................... me.getInterface().showOwnUserHelp(tHelpId)
+  [ 88] getprop 199 ............................. <pOpenHelps>
+  [ 90] getparam 1 .............................. <tHelpId>
+  [ 92] pusharglistnoret 2 ...................... <pOpenHelps, tHelpId>
+  [ 94] objcall 245 ............................. pOpenHelps.add(tHelpId)
+  [ 96] jmp [205]
+  [ 99] peek 0
+  [101] pushcons 14 ............................. <"hand">
+  [103] eq
+  [104] jmpifz [149] ............................ (case) "hand":
+  [107] pushsymb 54 ............................. <#session>
+  [109] pusharglist 1 ........................... <#session>
+  [111] extcall 53 .............................. <getObject(#session)>
+  [113] pushsymb 249 ............................ <#room_owner>
+  [115] pusharglist 2 ........................... <getObject(#session), #room_owner>
+  [117] objcall 55 .............................. <getObject(#session).GET(#room_owner)>
+  [119] setlocal 0 .............................. towner = getObject(#session).GET(#room_owner)
+  [121] getlocal 0 .............................. <towner>
+  [123] jmpifz [146] ............................ if towner then
+  [126] getparam 0 .............................. <me>
+  [128] pusharglist 1 ........................... <me>
+  [130] objcall 224 ............................. <me.getInterface()>
+  [132] getparam 1 .............................. <tHelpId>
+  [134] pusharglistnoret 2 ...................... <me.getInterface(), tHelpId>
+  [136] objcall 6 ............................... me.getInterface().showGenericHelp(tHelpId)
+  [138] getprop 199 ............................. <pOpenHelps>
+  [140] getparam 1 .............................. <tHelpId>
+  [142] pusharglistnoret 2 ...................... <pOpenHelps, tHelpId>
+  [144] objcall 245 ............................. pOpenHelps.add(tHelpId)
+  [146] jmp [205]
+  [149] peek 0
+  [151] pushcons 6 .............................. <"invite">
+  [153] eq
+  [154] jmpifz [185] ............................ (case) "invite":
+  [157] pushsymb 54 ............................. <#session>
+  [159] pusharglist 1 ........................... <#session>
+  [161] extcall 53 .............................. <getObject(#session)>
+  [163] pushsymb 249 ............................ <#room_owner>
+  [165] pusharglist 2 ........................... <getObject(#session), #room_owner>
+  [167] objcall 55 .............................. <getObject(#session).GET(#room_owner)>
+  [169] setlocal 0 .............................. towner = getObject(#session).GET(#room_owner)
+  [171] getlocal 0 .............................. <towner>
+  [173] jmpifz [182] ............................ if towner then
+  [176] getparam 0 .............................. <me>
+  [178] pusharglistnoret 1 ...................... <me>
+  [180] objcall 185 ............................. me.checkHelpers()
+  [182] jmp [205] ............................... (case) otherwise:
+  [185] getparam 0 .............................. <me>
+  [187] pusharglist 1 ........................... <me>
+  [189] objcall 224 ............................. <me.getInterface()>
+  [191] getparam 1 .............................. <tHelpId>
+  [193] pusharglistnoret 2 ...................... <me.getInterface(), tHelpId>
+  [195] objcall 6 ............................... me.getInterface().showGenericHelp(tHelpId)
+  [197] getprop 199 ............................. <pOpenHelps>
+  [199] getparam 1 .............................. <tHelpId>
+  [201] pusharglistnoret 2 ...................... <pOpenHelps, tHelpId>
+  [203] objcall 245 ............................. pOpenHelps.add(tHelpId)
+  [205] pop 1 ................................... end case
+  [207] getprop 199 ............................. <pOpenHelps>
+  [209] pusharglist 1 ........................... <pOpenHelps>
+  [211] objcall 250 ............................. <pOpenHelps.duplicate()>
+  [213] setlocal 1 .............................. tInfoFeedHelps = pOpenHelps.duplicate()
+  [215] getlocal 1 .............................. <tInfoFeedHelps>
+  [217] pushcons 12 ............................. <"own_user">
+  [219] pusharglistnoret 2 ...................... <tInfoFeedHelps, "own_user">
+  [221] objcall 251 ............................. tInfoFeedHelps.deleteOne("own_user")
+  [223] getlocal 1 .............................. <tInfoFeedHelps>
+  [225] pushcons 13 ............................. <"asktoshowhelp">
+  [227] pusharglistnoret 2 ...................... <tInfoFeedHelps, "asktoshowhelp">
+  [229] objcall 251 ............................. tInfoFeedHelps.deleteOne("asktoshowhelp")
+  [231] getlocal 1 .............................. <tInfoFeedHelps>
+  [233] pushcons 7 .............................. <"chat">
+  [235] pusharglistnoret 2 ...................... <tInfoFeedHelps, "chat">
+  [237] objcall 251 ............................. tInfoFeedHelps.deleteOne("chat")
+  [239] getlocal 1 .............................. <tInfoFeedHelps>
+  [241] getobjprop 47 ........................... <tInfoFeedHelps.count>
+  [243] pushint8 1 .............................. <1>
+  [245] eq ...................................... <tInfoFeedHelps.count = 1>
+  [246] jmpifz [329] ............................ if tInfoFeedHelps.count = 1 then
+  [249] getparam 0 .............................. <me>
+  [251] pusharglist 1 ........................... <me>
+  [253] objcall 224 ............................. <me.getInterface()>
+  [255] pusharglistnoret 1 ...................... <me.getInterface()>
+  [257] objcall 15 .............................. me.getInterface().hideHighlighters()
+  [259] getparam 0 .............................. <me>
+  [261] pusharglist 1 ........................... <me>
+  [263] objcall 224 ............................. <me.getInterface()>
+  [265] getparam 1 .............................. <tHelpId>
+  [267] pusharglistnoret 2 ...................... <me.getInterface(), tHelpId>
+  [269] objcall 16 .............................. me.getInterface().showHighlighter(tHelpId)
+  [271] getparam 0 .............................. <me>
+  [273] getparam 1 .............................. <tHelpId>
+  [275] pusharglist 2 ........................... <me, tHelpId>
+  [277] objcall 174 ............................. <me.getHelpItemKeyId(tHelpId)>
+  [279] setlocal 2 .............................. tKey = me.getHelpItemKeyId(tHelpId)
+  [281] getlocal 2 .............................. <tKey>
+  [283] pushzero ................................ <0>
+  [284] nteq .................................... <tKey <> 0>
+  [285] jmpifz [315] ............................ if tKey <> 0 then
+  [288] pushcons 1 .............................. <"connection.info.id">
+  [290] pusharglist 1 ........................... <"connection.info.id">
+  [292] extcall 126 ............................. <getVariable("connection.info.id")>
+  [294] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [296] extcall 221 ............................. <getConnection(getVariable("connection.info.id"))>
+  [298] setlocal 3 .............................. tConn = getConnection(getVariable("connection.info.id"))
+  [300] getlocal 3 .............................. <tConn>
+  [302] pushcons 3 .............................. <"MSG_REMOVE_ACCOUNT_HELP_TEXT">
+  [304] pushsymb 222 ............................ <#integer>
+  [306] getlocal 2 .............................. <tKey>
+  [308] pusharglist 2 ........................... <[#integer: tKey]>
+  [310] pushproplist ............................ <[#integer: tKey]>
+  [311] pusharglistnoret 3 ...................... <tConn, "MSG_REMOVE_ACCOUNT_HELP_TEXT", [#integer: tKey]>
+  [313] objcall 223 ............................. tConn.send("MSG_REMOVE_ACCOUNT_HELP_TEXT", [#integer: tKey])
+  [315] getparam 1 .............................. <tHelpId>
+  [317] pushcons 15 ............................. <"achievements">
+  [319] eq ...................................... <tHelpId = "achievements">
+  [320] jmpifz [329] ............................ if tHelpId = "achievements" then
+  [323] getparam 0 .............................. <me>
+  [325] pusharglistnoret 1 ...................... <me>
+  [327] objcall 196 ............................. me.handleAchievementsSelection()
+  [329] ret
+end
+
+on postponeHelp me, tHelpId
+  [  0] getprop 198 ............................. <pPostponedHelps>
+  [  2] getparam 1 .............................. <tHelpId>
+  [  4] pusharglist 2 ........................... <pPostponedHelps, tHelpId>
+  [  6] objcall 227 ............................. <pPostponedHelps.findPos(tHelpId)>
+  [  8] setlocal 0 .............................. tPos = pPostponedHelps.findPos(tHelpId)
+  [ 10] getlocal 0 .............................. <tPos>
+  [ 12] pushzero ................................ <0>
+  [ 13] gt ...................................... <tPos > 0>
+  [ 14] jmpifz [ 23] ............................ if tPos > 0 then
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] pusharglistnoret 1 ...................... <1>
+  [ 21] extcall 42 .............................. return 1
+  [ 23] getprop 198 ............................. <pPostponedHelps>
+  [ 25] getparam 1 .............................. <tHelpId>
+  [ 27] pusharglistnoret 2 ...................... <pPostponedHelps, tHelpId>
+  [ 29] objcall 245 ............................. pPostponedHelps.add(tHelpId)
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] pusharglistnoret 1 ...................... <1>
+  [ 35] extcall 42 .............................. return 1
+  [ 37] ret
+end
+
+on checkHelpers me
+  [  0] pushcons 1 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 126 ............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 221 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 10] setlocal 0 .............................. tConn = getConnection(getVariable("connection.info.id"))
+  [ 12] getlocal 0 .............................. <tConn>
+  [ 14] pusharglist 1 ........................... <tConn>
+  [ 16] extcall 148 ............................. <voidp(tConn)>
+  [ 18] jmpifz [ 37] ............................ if voidp(tConn) then
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pushcons 16 ............................. <"Connection not found.">
+  [ 25] pushsymb 185 ............................ <#checkHelpers>
+  [ 27] pushsymb 84 ............................. <#major>
+  [ 29] pusharglist 4 ........................... <me, "Connection not found.", #checkHelpers, #major>
+  [ 31] extcall 83 .............................. <error(me, "Connection not found.", #checkHelpers, #major)>
+  [ 33] pusharglistnoret 1 ...................... <error(me, "Connection not found.", #checkHelpers, #major)>
+  [ 35] extcall 42 .............................. return error(me, "Connection not found.", #checkHelpers, #major)
+  [ 37] getlocal 0 .............................. <tConn>
+  [ 39] pushcons 17 ............................. <"MSG_GET_TUTORS_AVAILABLE">
+  [ 41] pusharglistnoret 2 ...................... <tConn, "MSG_GET_TUTORS_AVAILABLE">
+  [ 43] objcall 223 ............................. tConn.send("MSG_GET_TUTORS_AVAILABLE")
+  [ 45] ret
+end
+
+on showInviteWindow me
+  [  0] getprop 199 ............................. <pOpenHelps>
+  [  2] pushcons 6 .............................. <"invite">
+  [  4] pusharglistnoret 2 ...................... <pOpenHelps, "invite">
+  [  6] objcall 245 ............................. pOpenHelps.add("invite")
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglist 1 ........................... <me>
+  [ 12] objcall 224 ............................. <me.getInterface()>
+  [ 14] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 16] objcall 9 ............................... me.getInterface().showInviteWindow()
+  [ 18] ret
+end
+
+on inviterLeftRoom me, tRoomID
+  [  0] pushzero ................................ <0>
+  [  1] setprop 203 ............................. pInviting = 0
+  [  3] getparam 1 .............................. <tRoomID>
+  [  5] setprop 202 ............................. pInvitationRoomID = tRoomID
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 1 ........................... <me>
+  [ 11] objcall 224 ............................. <me.getInterface()>
+  [ 13] pushsymb 132 ............................ <#room_left>
+  [ 15] pusharglistnoret 2 ...................... <me.getInterface(), #room_left>
+  [ 17] objcall 11 .............................. me.getInterface().showInvitationStatusWindow(#room_left)
+  [ 19] ret
+end
+
+on goToInvitationRoom me
+  [  0] getprop 202 ............................. <pInvitationRoomID>
+  [  2] pushzero ................................ <0>
+  [  3] gt ...................................... <pInvitationRoomID > 0>
+  [  4] jmpifz [ 17] ............................ if pInvitationRoomID > 0 then
+  [  7] pushsymb 254 ............................ <#roomForward>
+  [  9] getprop 202 ............................. <pInvitationRoomID>
+  [ 11] pushsymb 255 ............................ <#private>
+  [ 13] pusharglistnoret 3 ...................... <#roomForward, pInvitationRoomID, #private>
+  [ 15] extcall 166 ............................. executeMessage(#roomForward, pInvitationRoomID, #private)
+  [ 17] ret
+end
+
+on sendInvitations me
+  [  0] pushcons 1 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 126 ............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 221 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 10] setlocal 0 .............................. tConn = getConnection(getVariable("connection.info.id"))
+  [ 12] getlocal 0 .............................. <tConn>
+  [ 14] pusharglist 1 ........................... <tConn>
+  [ 16] extcall 148 ............................. <voidp(tConn)>
+  [ 18] jmpifz [ 37] ............................ if voidp(tConn) then
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pushcons 16 ............................. <"Connection not found.">
+  [ 25] pushsymb 187 ............................ <#sendInvitations>
+  [ 27] pushsymb 84 ............................. <#major>
+  [ 29] pusharglist 4 ........................... <me, "Connection not found.", #sendInvitations, #major>
+  [ 31] extcall 83 .............................. <error(me, "Connection not found.", #sendInvitations, #major)>
+  [ 33] pusharglistnoret 1 ...................... <error(me, "Connection not found.", #sendInvitations, #major)>
+  [ 35] extcall 42 .............................. return error(me, "Connection not found.", #sendInvitations, #major)
+  [ 37] pushsymb 54 ............................. <#session>
+  [ 39] pusharglist 1 ........................... <#session>
+  [ 41] extcall 53 .............................. <getObject(#session)>
+  [ 43] pushsymb 249 ............................ <#room_owner>
+  [ 45] pusharglist 2 ........................... <getObject(#session), #room_owner>
+  [ 47] objcall 55 .............................. <getObject(#session).GET(#room_owner)>
+  [ 49] setlocal 1 .............................. towner = getObject(#session).GET(#room_owner)
+  [ 51] getlocal 1 .............................. <towner>
+  [ 53] jmpifz [ 64] ............................ if towner then
+  [ 56] getlocal 0 .............................. <tConn>
+  [ 58] pushcons 18 ............................. <"MSG_INVITE_TUTORS">
+  [ 60] pusharglistnoret 2 ...................... <tConn, "MSG_INVITE_TUTORS">
+  [ 62] objcall 223 ............................. tConn.send("MSG_INVITE_TUTORS")
+  [ 64] ret
+end
+
+on cancelInvitations me
+  [  0] pushcons 1 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 126 ............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 221 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 10] setlocal 0 .............................. tConn = getConnection(getVariable("connection.info.id"))
+  [ 12] getlocal 0 .............................. <tConn>
+  [ 14] pusharglist 1 ........................... <tConn>
+  [ 16] extcall 148 ............................. <voidp(tConn)>
+  [ 18] jmpifz [ 37] ............................ if voidp(tConn) then
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pushcons 16 ............................. <"Connection not found.">
+  [ 25] pushsymb 187 ............................ <#sendInvitations>
+  [ 27] pushsymb 84 ............................. <#major>
+  [ 29] pusharglist 4 ........................... <me, "Connection not found.", #sendInvitations, #major>
+  [ 31] extcall 83 .............................. <error(me, "Connection not found.", #sendInvitations, #major)>
+  [ 33] pusharglistnoret 1 ...................... <error(me, "Connection not found.", #sendInvitations, #major)>
+  [ 35] extcall 42 .............................. return error(me, "Connection not found.", #sendInvitations, #major)
+  [ 37] getlocal 0 .............................. <tConn>
+  [ 39] pushcons 19 ............................. <"MSG_CANCEL_TUTOR_INVITATIONS">
+  [ 41] pusharglistnoret 2 ...................... <tConn, "MSG_CANCEL_TUTOR_INVITATIONS">
+  [ 43] objcall 223 ............................. tConn.send("MSG_CANCEL_TUTOR_INVITATIONS")
+  [ 45] pushzero ................................ <0>
+  [ 46] setprop 203 ............................. pInviting = 0
+  [ 48] ret
+end
+
+on invitingStarted me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 203 ............................. pInviting = 1
+  [  4] pushzero ................................ <0>
+  [  5] setprop 256 ............................. pGuidesFoundCount = 0
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglist 1 ........................... <me>
+  [ 12] objcall 224 ............................. <me.getInterface()>
+  [ 14] pushsymb 131 ............................ <#search>
+  [ 16] pusharglistnoret 2 ...................... <me.getInterface(), #search>
+  [ 18] objcall 11 .............................. me.getInterface().showInvitationStatusWindow(#search)
+  [ 20] ret
+end
+
+on invitingCompleted me, tAcceptCount
+  [  0] pushzero ................................ <0>
+  [  1] setprop 203 ............................. pInviting = 0
+  [  3] getparam 1 .............................. <tAcceptCount>
+  [  5] pushzero ................................ <0>
+  [  6] eq ...................................... <tAcceptCount = 0>
+  [  7] jmpifz [ 17] ............................ if tAcceptCount = 0 then / else
+  [ 10] pushsymb 134 ............................ <#failure>
+  [ 12] setlocal 0 .............................. tstate = #failure
+  [ 14] jmp [ 21]
+  [ 17] pushsymb 133 ............................ <#success>
+  [ 19] setlocal 0 .............................. tstate = #success
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pusharglist 1 ........................... <me>
+  [ 25] objcall 224 ............................. <me.getInterface()>
+  [ 27] getlocal 0 .............................. <tstate>
+  [ 29] pusharglistnoret 2 ...................... <me.getInterface(), tstate>
+  [ 31] objcall 11 .............................. me.getInterface().showInvitationStatusWindow(tstate)
+  [ 33] pushsymb 241 ............................ <#create_user>
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglist 1 ........................... <me>
+  [ 39] objcall 40 .............................. <me.getID()>
+  [ 41] pusharglistnoret 2 ...................... <#create_user, me.getID()>
+  [ 43] extcall 46 .............................. unregisterMessage(#create_user, me.getID())
+  [ 45] ret
+end
+
+on invitationExists me
+  [  0] pushsymb 258 ............................ <#alert>
+  [  3] pushcons 20 ............................. <"invitation_exists">
+  [  5] pusharglistnoret 2 ...................... <#alert, "invitation_exists">
+  [  7] extcall 166 ............................. executeMessage(#alert, "invitation_exists")
+  [  9] ret
+end
+
+on getGuideCount me
+  [  0] getprop 256 ............................. <pGuidesFoundCount>
+  [  3] pusharglistnoret 1 ...................... <pGuidesFoundCount>
+  [  5] extcall 42 .............................. return pGuidesFoundCount
+  [  7] ret
+end
+
+on guideFound me, tAccountID
+  [  0] getprop 256 ............................. <pGuidesFoundCount>
+  [  3] pushint8 1 .............................. <1>
+  [  5] add ..................................... <pGuidesFoundCount + 1>
+  [  6] setprop 256 ............................. pGuidesFoundCount = pGuidesFoundCount + 1
+  [  9] getprop 200 ............................. <pGuidelist>
+  [ 11] getparam 1 .............................. <tAccountID>
+  [ 13] pusharglistnoret 2 ...................... <pGuidelist, tAccountID>
+  [ 15] objcall 245 ............................. pGuidelist.add(tAccountID)
+  [ 17] pushsymb 241 ............................ <#create_user>
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pusharglist 1 ........................... <me>
+  [ 23] objcall 40 .............................. <me.getID()>
+  [ 25] pushsymb 193 ............................ <#createUserListerner>
+  [ 27] pusharglistnoret 3 ...................... <#create_user, me.getID(), #createUserListerner>
+  [ 29] extcall 38 .............................. registerMessage(#create_user, me.getID(), #createUserListerner)
+  [ 31] ret
+end
+
+on selectUserInRoom me, tUserObj
+  [  0] pushsymb 78 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 51 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 224 ............................. <getThread(#room).getInterface()>
+  [ 10] setlocal 0 .............................. tRoomInterface = getThread(#room).getInterface()
+  [ 12] getparam 1 .............................. <tUserObj>
+  [ 14] pusharglistnoret 1 ...................... <tUserObj>
+  [ 16] objcall 259 ............................. tUserObj.select()
+  [ 19] getlocal 0 .............................. <tRoomInterface>
+  [ 21] getparam 1 .............................. <tUserObj>
+  [ 23] pusharglist 1 ........................... <tUserObj>
+  [ 25] objcall 40 .............................. <tUserObj.getID()>
+  [ 27] pusharglistnoret 2 ...................... <tRoomInterface, tUserObj.getID()>
+  [ 29] objcall 260 ............................. tRoomInterface.setSelectedObject(tUserObj.getID())
+  [ 32] getlocal 0 .............................. <tRoomInterface>
+  [ 34] getparam 1 .............................. <tUserObj>
+  [ 36] pusharglist 1 ........................... <tUserObj>
+  [ 38] objcall 40 .............................. <tUserObj.getID()>
+  [ 40] pusharglistnoret 2 ...................... <tRoomInterface, tUserObj.getID()>
+  [ 42] objcall 261 ............................. tRoomInterface.showArrowHiliter(tUserObj.getID())
+  [ 45] getparam 1 .............................. <tUserObj>
+  [ 47] pusharglist 1 ........................... <tUserObj>
+  [ 49] objcall 262 ............................. <tUserObj.getClass()>
+  [ 52] setlocal 1 .............................. tSelectedType = tUserObj.getClass()
+  [ 54] pushsymb 263 ............................ <#showObjectInfo>
+  [ 57] getlocal 1 .............................. <tSelectedType>
+  [ 59] pusharglistnoret 2 ...................... <#showObjectInfo, tSelectedType>
+  [ 61] extcall 166 ............................. executeMessage(#showObjectInfo, tSelectedType)
+  [ 63] pushsymb 264 ............................ <#updateInfostandAvatar>
+  [ 66] pusharglistnoret 1 ...................... <#updateInfostandAvatar>
+  [ 68] extcall 166 ............................. executeMessage(#updateInfostandAvatar)
+  [ 70] ret
+end
+
+on createUserListerner me, tName, tID
+  [  0] pushcons 21 ............................. <"room">
+  [  2] pusharglist 1 ........................... <"room">
+  [  4] extcall 51 .............................. <getThread("room")>
+  [  6] pusharglist 1 ........................... <getThread("room")>
+  [  8] objcall 52 .............................. <getThread("room").getComponent()>
+  [ 10] setlocal 0 .............................. tRoomComponent = getThread("room").getComponent()
+  [ 12] getlocal 0 .............................. <tRoomComponent>
+  [ 14] getparam 2 .............................. <tID>
+  [ 16] pusharglist 2 ........................... <tRoomComponent, tID>
+  [ 18] objcall 57 .............................. <tRoomComponent.getUserObject(tID)>
+  [ 20] setlocal 1 .............................. tUserObj = tRoomComponent.getUserObject(tID)
+  [ 22] getlocal 1 .............................. <tUserObj>
+  [ 24] pushzero ................................ <0>
+  [ 25] eq ...................................... <tUserObj = 0>
+  [ 26] jmpifz [ 33] ............................ if tUserObj = 0 then
+  [ 29] pusharglistnoret 0 ...................... <>
+  [ 31] extcall 42 .............................. return 
+  [ 33] getlocal 1 .............................. <tUserObj>
+  [ 35] pusharglist 1 ........................... <tUserObj>
+  [ 37] objcall 268 ............................. <tUserObj.getWebID()>
+  [ 40] pusharglist 1 ........................... <tUserObj.getWebID()>
+  [ 42] extcall 108 ............................. <value(tUserObj.getWebID())>
+  [ 44] setlocal 2 .............................. tWebID = value(tUserObj.getWebID())
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] setlocal 3 .............................. i = 1
+  [ 50] getlocal 3 .............................. <i>
+  [ 52] getprop 200 ............................. <pGuidelist>
+  [ 54] getobjprop 47 ........................... <pGuidelist.count>
+  [ 56] lteq .................................... <i <= pGuidelist.count>
+  [ 57] jmpifz [128] ............................ repeat while i <= pGuidelist.count
+  [ 60] getprop 200 ............................. <pGuidelist>
+  [ 62] getlocal 3 .............................. <i>
+  [ 64] pusharglist 2 ........................... <pGuidelist, i>
+  [ 66] objcall 48 .............................. <pGuidelist[i]>
+  [ 68] setlocal 4 .............................. tUserID = pGuidelist[i]
+  [ 70] getlocal 2 .............................. <tWebID>
+  [ 72] getlocal 4 .............................. <tUserID>
+  [ 74] eq ...................................... <tWebID = tUserID>
+  [ 75] jmpifz [119] ............................ if tWebID = tUserID then
+  [ 78] getparam 0 .............................. <me>
+  [ 80] pusharglist 1 ........................... <me>
+  [ 82] objcall 224 ............................. <me.getInterface()>
+  [ 84] getlocal 4 .............................. <tUserID>
+  [ 86] getprop 204 ............................. <pAutoSelectGuide>
+  [ 88] pusharglistnoret 3 ...................... <me.getInterface(), tUserID, pAutoSelectGuide>
+  [ 90] objcall 7 ............................... me.getInterface().showGuideArrivedBubble(tUserID, pAutoSelectGuide)
+  [ 92] getprop 200 ............................. <pGuidelist>
+  [ 94] getlocal 4 .............................. <tUserID>
+  [ 96] pusharglistnoret 2 ...................... <pGuidelist, tUserID>
+  [ 98] objcall 251 ............................. pGuidelist.deleteOne(tUserID)
+  [100] getprop 204 ............................. <pAutoSelectGuide>
+  [102] jmpifz [116] ............................ if pAutoSelectGuide then
+  [105] getparam 0 .............................. <me>
+  [107] getlocal 1 .............................. <tUserObj>
+  [109] pusharglistnoret 2 ...................... <me, tUserObj>
+  [111] objcall 192 ............................. me.selectUserInRoom(tUserObj)
+  [113] pushzero ................................ <0>
+  [114] setprop 204 ............................. pAutoSelectGuide = 0
+  [116] jmp [126] ............................... next repeat
+  [119] getlocal 3 .............................. <i>
+  [121] pushint8 1 .............................. <1>
+  [123] add ..................................... <i + 1>
+  [124] setlocal 3 .............................. i = i + 1
+  [126] endrepeat [ 50]
+  [128] ret
+end
+
+on nextInfofeedItemCallback me, tItemObj
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 224 ............................. <me.getInterface()>
+  [  6] pusharglistnoret 1 ...................... <me.getInterface()>
+  [  8] objcall 15 .............................. me.getInterface().hideHighlighters()
+  [ 10] getparam 1 .............................. <tItemObj>
+  [ 12] pusharglist 1 ........................... <tItemObj>
+  [ 14] objcall 272 ............................. <tItemObj.getData()>
+  [ 17] pushsymb 109 ............................ <#helpId>
+  [ 19] pusharglist 2 ........................... <tItemObj.getData(), #helpId>
+  [ 21] objcall 69 .............................. <tItemObj.getData().getaProp(#helpId)>
+  [ 23] setlocal 0 .............................. tHelpId = tItemObj.getData().getaProp(#helpId)
+  [ 25] getlocal 0 .............................. <tHelpId>
+  [ 27] pusharglist 1 ........................... <tHelpId>
+  [ 29] extcall 148 ............................. <voidp(tHelpId)>
+  [ 31] not ..................................... <not voidp(tHelpId)>
+  [ 32] jmpifz [ 43] ............................ if not voidp(tHelpId) then
+  [ 35] getparam 0 .............................. <me>
+  [ 37] getlocal 0 .............................. <tHelpId>
+  [ 39] pusharglistnoret 2 ...................... <me, tHelpId>
+  [ 41] objcall 176 ............................. me.setHelpItemClosed(tHelpId)
+  [ 43] pushcons 8 .............................. <"infofeed">
+  [ 45] pusharglist 1 ........................... <"infofeed">
+  [ 47] extcall 51 .............................. <getThread("infofeed")>
+  [ 49] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 51] objcall 224 ............................. <getThread("infofeed").getInterface()>
+  [ 53] pusharglist 1 ........................... <getThread("infofeed").getInterface()>
+  [ 55] objcall 273 ............................. <getThread("infofeed").getInterface().getItemPointer()>
+  [ 58] setlocal 1 .............................. tItemPointer = getThread("infofeed").getInterface().getItemPointer()
+  [ 60] pushcons 8 .............................. <"infofeed">
+  [ 62] pusharglist 1 ........................... <"infofeed">
+  [ 64] extcall 51 .............................. <getThread("infofeed")>
+  [ 66] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 68] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [ 70] getlocal 1 .............................. <tItemPointer>
+  [ 72] pusharglist 2 ........................... <getThread("infofeed").getComponent(), tItemPointer>
+  [ 74] objcall 274 ............................. <getThread("infofeed").getComponent().getNextFrom(tItemPointer)>
+  [ 77] setlocal 2 .............................. tID = getThread("infofeed").getComponent().getNextFrom(tItemPointer)
+  [ 79] pushcons 8 .............................. <"infofeed">
+  [ 81] pusharglist 1 ........................... <"infofeed">
+  [ 83] extcall 51 .............................. <getThread("infofeed")>
+  [ 85] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 87] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [ 89] getlocal 2 .............................. <tID>
+  [ 91] pusharglist 2 ........................... <getThread("infofeed").getComponent(), tID>
+  [ 93] objcall 275 ............................. <getThread("infofeed").getComponent().getItem(tID)>
+  [ 96] setlocal 3 .............................. tNextItem = getThread("infofeed").getComponent().getItem(tID)
+  [ 98] getlocal 3 .............................. <tNextItem>
+  [100] pusharglist 1 ........................... <tNextItem>
+  [102] objcall 272 ............................. <tNextItem.getData()>
+  [105] pushsymb 109 ............................ <#helpId>
+  [107] pusharglist 2 ........................... <tNextItem.getData(), #helpId>
+  [109] objcall 69 .............................. <tNextItem.getData().getaProp(#helpId)>
+  [111] setlocal 0 .............................. tHelpId = tNextItem.getData().getaProp(#helpId)
+  [113] getlocal 0 .............................. <tHelpId>
+  [115] pusharglist 1 ........................... <tHelpId>
+  [117] extcall 148 ............................. <voidp(tHelpId)>
+  [119] jmpifz [126] ............................ if voidp(tHelpId) then
+  [122] pusharglistnoret 0 ...................... <>
+  [124] extcall 42 .............................. return 
+  [126] getparam 0 .............................. <me>
+  [128] getlocal 0 .............................. <tHelpId>
+  [130] pusharglistnoret 2 ...................... <me, tHelpId>
+  [132] objcall 176 ............................. me.setHelpItemClosed(tHelpId)
+  [134] getparam 0 .............................. <me>
+  [136] pusharglist 1 ........................... <me>
+  [138] objcall 224 ............................. <me.getInterface()>
+  [140] getlocal 0 .............................. <tHelpId>
+  [142] pusharglistnoret 2 ...................... <me.getInterface(), tHelpId>
+  [144] objcall 16 .............................. me.getInterface().showHighlighter(tHelpId)
+  [146] getlocal 0 .............................. <tHelpId>
+  [148] pushcons 15 ............................. <"achievements">
+  [150] eq ...................................... <tHelpId = "achievements">
+  [151] jmpifz [160] ............................ if tHelpId = "achievements" then
+  [154] getparam 0 .............................. <me>
+  [156] pusharglistnoret 1 ...................... <me>
+  [158] objcall 196 ............................. me.handleAchievementsSelection()
+  [160] pushcons 8 .............................. <"infofeed">
+  [162] pusharglist 1 ........................... <"infofeed">
+  [164] extcall 51 .............................. <getThread("infofeed")>
+  [166] pusharglist 1 ........................... <getThread("infofeed")>
+  [168] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [170] pusharglist 1 ........................... <getThread("infofeed").getComponent()>
+  [172] objcall 276 ............................. <getThread("infofeed").getComponent().getItemCount()>
+  [175] setlocal 4 .............................. tLastItem = getThread("infofeed").getComponent().getItemCount()
+  [177] pushcons 8 .............................. <"infofeed">
+  [179] pusharglist 1 ........................... <"infofeed">
+  [181] extcall 51 .............................. <getThread("infofeed")>
+  [183] pusharglist 1 ........................... <getThread("infofeed")>
+  [185] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [187] getlocal 2 .............................. <tID>
+  [189] pusharglist 2 ........................... <getThread("infofeed").getComponent(), tID>
+  [191] objcall 277 ............................. <getThread("infofeed").getComponent().getItemPos(tID)>
+  [194] getlocal 4 .............................. <tLastItem>
+  [196] eq ...................................... <getThread("infofeed").getComponent().getItemPos(tID) = tLastItem>
+  [197] jmpifz [206] ............................ if getThread("infofeed").getComponent().getItemPos(tID) = tLastItem then
+  [200] getparam 0 .............................. <me>
+  [202] pusharglistnoret 1 ...................... <me>
+  [204] objcall 173 ............................. me.setTutorialFinished()
+  [206] ret
+end
+
+on prevInfofeedItemCallback me, tItemObj
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 224 ............................. <me.getInterface()>
+  [  6] pusharglistnoret 1 ...................... <me.getInterface()>
+  [  8] objcall 15 .............................. me.getInterface().hideHighlighters()
+  [ 10] pushcons 8 .............................. <"infofeed">
+  [ 12] pusharglist 1 ........................... <"infofeed">
+  [ 14] extcall 51 .............................. <getThread("infofeed")>
+  [ 16] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 18] objcall 224 ............................. <getThread("infofeed").getInterface()>
+  [ 20] pusharglist 1 ........................... <getThread("infofeed").getInterface()>
+  [ 22] objcall 273 ............................. <getThread("infofeed").getInterface().getItemPointer()>
+  [ 25] setlocal 0 .............................. tItemPointer = getThread("infofeed").getInterface().getItemPointer()
+  [ 27] pushcons 8 .............................. <"infofeed">
+  [ 29] pusharglist 1 ........................... <"infofeed">
+  [ 31] extcall 51 .............................. <getThread("infofeed")>
+  [ 33] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 35] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [ 37] getlocal 0 .............................. <tItemPointer>
+  [ 39] pusharglist 2 ........................... <getThread("infofeed").getComponent(), tItemPointer>
+  [ 41] objcall 282 ............................. <getThread("infofeed").getComponent().getPreviousFrom(tItemPointer)>
+  [ 44] setlocal 1 .............................. tID = getThread("infofeed").getComponent().getPreviousFrom(tItemPointer)
+  [ 46] pushcons 8 .............................. <"infofeed">
+  [ 48] pusharglist 1 ........................... <"infofeed">
+  [ 50] extcall 51 .............................. <getThread("infofeed")>
+  [ 52] pusharglist 1 ........................... <getThread("infofeed")>
+  [ 54] objcall 52 .............................. <getThread("infofeed").getComponent()>
+  [ 56] getlocal 1 .............................. <tID>
+  [ 58] pusharglist 2 ........................... <getThread("infofeed").getComponent(), tID>
+  [ 60] objcall 275 ............................. <getThread("infofeed").getComponent().getItem(tID)>
+  [ 63] setlocal 2 .............................. tPrevItem = getThread("infofeed").getComponent().getItem(tID)
+  [ 65] getlocal 2 .............................. <tPrevItem>
+  [ 67] pusharglist 1 ........................... <tPrevItem>
+  [ 69] objcall 272 ............................. <tPrevItem.getData()>
+  [ 72] pushsymb 109 ............................ <#helpId>
+  [ 74] pusharglist 2 ........................... <tPrevItem.getData(), #helpId>
+  [ 76] objcall 69 .............................. <tPrevItem.getData().getaProp(#helpId)>
+  [ 78] setlocal 3 .............................. tHelpId = tPrevItem.getData().getaProp(#helpId)
+  [ 80] getlocal 3 .............................. <tHelpId>
+  [ 82] pusharglist 1 ........................... <tHelpId>
+  [ 84] extcall 148 ............................. <voidp(tHelpId)>
+  [ 86] jmpifz [ 93] ............................ if voidp(tHelpId) then
+  [ 89] pusharglistnoret 0 ...................... <>
+  [ 91] extcall 42 .............................. return 
+  [ 93] getparam 0 .............................. <me>
+  [ 95] pusharglist 1 ........................... <me>
+  [ 97] objcall 224 ............................. <me.getInterface()>
+  [ 99] getlocal 3 .............................. <tHelpId>
+  [101] pusharglistnoret 2 ...................... <me.getInterface(), tHelpId>
+  [103] objcall 16 .............................. me.getInterface().showHighlighter(tHelpId)
+  [105] getlocal 3 .............................. <tHelpId>
+  [107] pushcons 15 ............................. <"achievements">
+  [109] eq ...................................... <tHelpId = "achievements">
+  [110] jmpifz [119] ............................ if tHelpId = "achievements" then
+  [113] getparam 0 .............................. <me>
+  [115] pusharglistnoret 1 ...................... <me>
+  [117] objcall 196 ............................. me.handleAchievementsSelection()
+  [119] ret
+end
+
+on handleAchievementsSelection me
+  [  0] pushcons 21 ............................. <"room">
+  [  2] pusharglist 1 ........................... <"room">
+  [  4] extcall 51 .............................. <getThread("room")>
+  [  6] pusharglist 1 ........................... <getThread("room")>
+  [  8] objcall 52 .............................. <getThread("room").getComponent()>
+  [ 10] setlocal 0 .............................. tRoomComponent = getThread("room").getComponent()
+  [ 12] getlocal 0 .............................. <tRoomComponent>
+  [ 14] pushsymb 54 ............................. <#session>
+  [ 16] pusharglist 1 ........................... <#session>
+  [ 18] extcall 53 .............................. <getObject(#session)>
+  [ 20] pushcons 22 ............................. <"user_index">
+  [ 22] pusharglist 2 ........................... <getObject(#session), "user_index">
+  [ 24] objcall 55 .............................. <getObject(#session).GET("user_index")>
+  [ 26] pusharglist 2 ........................... <tRoomComponent, getObject(#session).GET("user_index")>
+  [ 28] objcall 57 .............................. <tRoomComponent.getUserObject(getObject(#session).GET("user_index"))>
+  [ 30] setlocal 1 .............................. tUserObj = tRoomComponent.getUserObject(getObject(#session).GET("user_index"))
+  [ 32] getlocal 1 .............................. <tUserObj>
+  [ 34] pusharglist 1 ........................... <tUserObj>
+  [ 36] extcall 68 .............................. <objectp(tUserObj)>
+  [ 38] jmpifz [ 49] ............................ if objectp(tUserObj) then
+  [ 41] getparam 0 .............................. <me>
+  [ 43] getlocal 1 .............................. <tUserObj>
+  [ 45] pusharglistnoret 2 ...................... <me, tUserObj>
+  [ 47] objcall 192 ............................. me.selectUserInRoom(tUserObj)
+  [ 49] ret
+end
+
+on setAskingSkip me, tVal
+  [  0] getparam 1 .............................. <tVal>
+  [  2] setprop 205 ............................. pAskingForSkip = tVal
+  [  4] getparam 1 .............................. <tVal>
+  [  6] pushzero ................................ <0>
+  [  7] eq ...................................... <tVal = 0>
+  [  8] jmpifz [ 19] ............................ if tVal = 0 then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushcons 13 ............................. <"asktoshowhelp">
+  [ 15] pusharglistnoret 2 ...................... <me, "asktoshowhelp">
+  [ 17] objcall 176 ............................. me.setHelpItemClosed("asktoshowhelp")
+  [ 19] ret
+end
+
+on setTutorialFinished me
+  [  0] getprop 201 ............................. <pTutorialStructName>
+  [  2] pushcons 23 ............................. <"NUH.finish">
+  [  4] eq ...................................... <pTutorialStructName = "NUH.finish">
+  [  5] jmpifz [ 12] ............................ if pTutorialStructName = "NUH.finish" then
+  [  8] pusharglistnoret 0 ...................... <>
+  [ 10] extcall 42 .............................. return 
+  [ 12] pusharglist 0 ........................... <[]>
+  [ 14] pushlist ................................ <[]>
+  [ 15] setprop 198 ............................. pPostponedHelps = []
+  [ 17] getprop 205 ............................. <pAskingForSkip>
+  [ 19] jmpifz [ 33] ............................ if pAskingForSkip then
+  [ 22] getparam 0 .............................. <me>
+  [ 24] pushcons 13 ............................. <"asktoshowhelp">
+  [ 26] pusharglistnoret 2 ...................... <me, "asktoshowhelp">
+  [ 28] objcall 176 ............................. me.setHelpItemClosed("asktoshowhelp")
+  [ 30] pushzero ................................ <0>
+  [ 31] setprop 205 ............................. pAskingForSkip = 0
+  [ 33] getprop 201 ............................. <pTutorialStructName>
+  [ 35] pusharglist 1 ........................... <pTutorialStructName>
+  [ 37] extcall 149 ............................. <getStructVariable(pTutorialStructName)>
+  [ 39] setlocal 0 .............................. tKeys = getStructVariable(pTutorialStructName)
+  [ 41] pushint8 1 .............................. <1>
+  [ 43] setlocal 1
+  [ 45] getlocal 1
+  [ 47] getlocal 0 .............................. <tKeys>
+  [ 49] getobjprop 47 ........................... <tKeys.count>
+  [ 51] lteq
+  [ 52] jmpifz [106] ............................ repeat with i = 1 to tKeys.count
+  [ 55] getparam 0 .............................. <me>
+  [ 57] getlocal 0 .............................. <tKeys>
+  [ 59] getlocal 1 .............................. <i>
+  [ 61] pusharglist 2 ........................... <tKeys, i>
+  [ 63] objcall 150 ............................. <tKeys.getPropAt(i)>
+  [ 65] pusharglistnoret 2 ...................... <me, tKeys.getPropAt(i)>
+  [ 67] objcall 176 ............................. me.setHelpItemClosed(tKeys.getPropAt(i))
+  [ 69] pushcons 4 .............................. <"NUH_help_">
+  [ 71] getlocal 0 .............................. <tKeys>
+  [ 73] getlocal 1 .............................. <i>
+  [ 75] pusharglist 2 ........................... <tKeys, i>
+  [ 77] objcall 150 ............................. <tKeys.getPropAt(i)>
+  [ 79] joinstr ................................. <"NUH_help_" & tKeys.getPropAt(i)>
+  [ 80] setlocal 2 .............................. tTimeoutID = "NUH_help_" & tKeys.getPropAt(i)
+  [ 82] getlocal 2 .............................. <tTimeoutID>
+  [ 84] pusharglist 1 ........................... <tTimeoutID>
+  [ 86] extcall 135 ............................. <timeoutExists(tTimeoutID)>
+  [ 88] jmpifz [ 97] ............................ if timeoutExists(tTimeoutID) then
+  [ 91] getlocal 2 .............................. <tTimeoutID>
+  [ 93] pusharglistnoret 1 ...................... <tTimeoutID>
+  [ 95] extcall 136 ............................. removeTimeout(tTimeoutID)
+  [ 97] pushint8 1
+  [ 99] getlocal 1
+  [101] add
+  [102] setlocal 1
+  [104] endrepeat [ 45]
+  [106] pushcons 23 ............................. <"NUH.finish">
+  [108] setprop 201 ............................. pTutorialStructName = "NUH.finish"
+  [110] pusharglist 0 ........................... <[:]>
+  [112] pushproplist ............................ <[:]>
+  [113] setprop 197 ............................. pHelpStatusData = [:]
+  [115] getprop 201 ............................. <pTutorialStructName>
+  [117] pusharglist 1 ........................... <pTutorialStructName>
+  [119] extcall 149 ............................. <getStructVariable(pTutorialStructName)>
+  [121] setlocal 0 .............................. tKeys = getStructVariable(pTutorialStructName)
+  [123] pushint8 1 .............................. <1>
+  [125] setlocal 1
+  [127] getlocal 1
+  [129] getlocal 0 .............................. <tKeys>
+  [131] getobjprop 47 ........................... <tKeys.count>
+  [133] lteq
+  [134] jmpifz [163] ............................ repeat with i = 1 to tKeys.count
+  [137] getprop 197 ............................. <pHelpStatusData>
+  [139] getlocal 0 .............................. <tKeys>
+  [141] getlocal 1 .............................. <i>
+  [143] pusharglist 2 ........................... <tKeys, i>
+  [145] objcall 150 ............................. <tKeys.getPropAt(i)>
+  [147] pushint8 1 .............................. <1>
+  [149] pusharglistnoret 3 ...................... <pHelpStatusData, tKeys.getPropAt(i), 1>
+  [151] objcall 285 ............................. pHelpStatusData.addProp(tKeys.getPropAt(i), 1)
+  [154] pushint8 1
+  [156] getlocal 1
+  [158] add
+  [159] setlocal 1
+  [161] endrepeat [127]
+  [163] getparam 0 .............................. <me>
+  [165] pusharglistnoret 1 ...................... <me>
+  [167] objcall 182 ............................. me.showNewUserHelpItems()
+  [169] ret
+end

@@ -1,0 +1,180 @@
+property pWindowID, pFurniID, pPrice
+
+on construct me
+  [  0] pushsymb 607 ............................ <#openOneClickGameBuyWindow>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 56 .............................. <me.getID()>
+  [  9] pushsymb 603 ............................ <#createUiWindow>
+  [ 12] pusharglistnoret 3 ...................... <#openOneClickGameBuyWindow, me.getID(), #createUiWindow>
+  [ 14] extcall 104 ............................. registerMessage(#openOneClickGameBuyWindow, me.getID(), #createUiWindow)
+  [ 16] pushcons 0 .............................. <"notickets_window_header">
+  [ 18] pusharglist 1 ........................... <"notickets_window_header">
+  [ 20] extcall 90 .............................. <getText("notickets_window_header")>
+  [ 22] setprop 285 ............................. pWindowID = getText("notickets_window_header")
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] pusharglistnoret 1 ...................... <1>
+  [ 29] extcall 7 ............................... return 1
+  [ 31] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 607 ............................ <#openOneClickGameBuyWindow>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 56 .............................. <me.getID()>
+  [  9] pusharglistnoret 2 ...................... <#openOneClickGameBuyWindow, me.getID()>
+  [ 11] extcall 116 ............................. unregisterMessage(#openOneClickGameBuyWindow, me.getID())
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pusharglistnoret 1 ...................... <me>
+  [ 17] objcall 604 ............................. me.closeUiWindow()
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] pusharglistnoret 1 ...................... <1>
+  [ 24] extcall 7 ............................... return 1
+  [ 26] ret
+end
+
+on Init me
+  [  0] ret
+end
+
+on createUiWindow me
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pushcons 1 .............................. <"habbo_full.window">
+  [  5] pusharglist 2 ........................... <pWindowID, "habbo_full.window">
+  [  7] extcall 144 ............................. <createWindow(pWindowID, "habbo_full.window")>
+  [  9] not ..................................... <not createWindow(pWindowID, "habbo_full.window")>
+  [ 10] jmpifz [ 18] ............................ if not createWindow(pWindowID, "habbo_full.window") then
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglistnoret 1 ...................... <0>
+  [ 16] extcall 7 ............................... return 0
+  [ 18] getprop 285 ............................. <pWindowID>
+  [ 21] pusharglist 1 ........................... <pWindowID>
+  [ 23] extcall 141 ............................. <getWindow(pWindowID)>
+  [ 25] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [ 27] getlocal 0 .............................. <tWndObj>
+  [ 29] pushcons 2 .............................. <"habbo_games_notickets.window">
+  [ 31] pusharglistnoret 2 ...................... <tWndObj, "habbo_games_notickets.window">
+  [ 33] objcall 145 ............................. tWndObj.merge("habbo_games_notickets.window")
+  [ 35] getlocal 0 .............................. <tWndObj>
+  [ 37] pusharglistnoret 1 ...................... <tWndObj>
+  [ 39] objcall 294 ............................. tWndObj.center()
+  [ 42] getlocal 0 .............................. <tWndObj>
+  [ 44] getparam 0 .............................. <me>
+  [ 46] pusharglist 1 ........................... <me>
+  [ 48] objcall 56 .............................. <me.getID()>
+  [ 50] pusharglistnoret 2 ...................... <tWndObj, me.getID()>
+  [ 52] objcall 146 ............................. tWndObj.registerClient(me.getID())
+  [ 54] getlocal 0 .............................. <tWndObj>
+  [ 56] pushsymb 605 ............................ <#eventProcMouseUp>
+  [ 59] getparam 0 .............................. <me>
+  [ 61] pusharglist 1 ........................... <me>
+  [ 63] objcall 56 .............................. <me.getID()>
+  [ 65] pushsymb 128 ............................ <#mouseUp>
+  [ 67] pusharglistnoret 4 ...................... <tWndObj, #eventProcMouseUp, me.getID(), #mouseUp>
+  [ 69] objcall 129 ............................. tWndObj.registerProcedure(#eventProcMouseUp, me.getID(), #mouseUp)
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] pusharglistnoret 1 ...................... <1>
+  [ 75] extcall 7 ............................... return 1
+  [ 77] ret
+end
+
+on closeUiWindow me
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pusharglist 1 ........................... <pWindowID>
+  [  5] extcall 141 ............................. <getWindow(pWindowID)>
+  [  7] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [  9] getlocal 0 .............................. <tWndObj>
+  [ 11] not ..................................... <not tWndObj>
+  [ 12] pusharglist 0 ........................... <>
+  [ 14] extcall 93 .............................. <VOID>
+  [ 16] eq ...................................... <not tWndObj = VOID>
+  [ 17] jmpifz [ 27] ............................ if not tWndObj = VOID then
+  [ 20] getlocal 0 .............................. <tWndObj>
+  [ 22] pusharglistnoret 1 ...................... <tWndObj>
+  [ 24] objcall 582 ............................. tWndObj.close()
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] pusharglistnoret 1 ...................... <1>
+  [ 31] extcall 7 ............................... return 1
+  [ 33] ret
+end
+
+on eventProcMouseUp me, tEvent, tSprID, tParam
+  [  0] getparam 2 .............................. <tSprID>
+  [  2] peek 0 .................................. case tSprID of
+  [  4] pushcons 3 .............................. <"notickets_buygame">
+  [  6] eq
+  [  7] jmpifz [ 27] ............................ (case) "notickets_buygame":
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pusharglistnoret 1 ...................... <me>
+  [ 14] objcall 606 ............................. me.sendBuyTwoCredits()
+  [ 17] getparam 0 .............................. <me>
+  [ 19] pusharglistnoret 1 ...................... <me>
+  [ 21] objcall 604 ............................. me.closeUiWindow()
+  [ 24] jmp [ 75]
+  [ 27] peek 0
+  [ 29] pushcons 4 .............................. <"close">
+  [ 31] nteq
+  [ 32] jmpifz [ 43] ............................ (case) "close", ...
+  [ 35] peek 0
+  [ 37] pushcons 5 .............................. <"notickets_cancel">
+  [ 39] eq
+  [ 40] jmpifz [ 53] ............................ (case) ..., "notickets_cancel":
+  [ 43] getparam 0 .............................. <me>
+  [ 45] pusharglistnoret 1 ...................... <me>
+  [ 47] objcall 604 ............................. me.closeUiWindow()
+  [ 50] jmp [ 75]
+  [ 53] peek 0
+  [ 55] pushcons 6 .............................. <"notickets_store_link">
+  [ 57] eq
+  [ 58] jmpifz [ 75] ............................ (case) "notickets_store_link":
+  [ 61] pushsymb 454 ............................ <#show_ticketWindow>
+  [ 64] pusharglistnoret 1 ...................... <#show_ticketWindow>
+  [ 66] extcall 49 .............................. executeMessage(#show_ticketWindow)
+  [ 68] getparam 0 .............................. <me>
+  [ 70] pusharglistnoret 1 ...................... <me>
+  [ 72] objcall 604 ............................. me.closeUiWindow()
+  [ 75] pop 1 ................................... end case
+  [ 77] pushint8 1 .............................. <1>
+  [ 79] pusharglistnoret 1 ...................... <1>
+  [ 81] extcall 7 ............................... return 1
+  [ 83] ret
+end
+
+on sendBuyTwoCredits me
+  [  0] pushsymb 134 ............................ <#session>
+  [  2] pusharglist 1 ........................... <#session>
+  [  4] extcall 133 ............................. <getObject(#session)>
+  [  6] pushcons 7 .............................. <"user_name">
+  [  8] pusharglist 2 ........................... <getObject(#session), "user_name">
+  [ 10] objcall 135 ............................. <getObject(#session).GET("user_name")>
+  [ 12] setlocal 0 .............................. tMyName = getObject(#session).GET("user_name")
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] setlocal 1 .............................. tAmount = 1
+  [ 18] pushsymb 162 ............................ <#integer>
+  [ 20] getlocal 1 .............................. <tAmount>
+  [ 22] pushsymb 33 ............................. <#string>
+  [ 24] getlocal 0 .............................. <tMyName>
+  [ 26] pusharglist 4 ........................... <[#integer: tAmount, #string: tMyName]>
+  [ 28] pushproplist ............................ <[#integer: tAmount, #string: tMyName]>
+  [ 29] setlocal 2 .............................. tParams = [#integer: tAmount, #string: tMyName]
+  [ 31] pushcons 8 .............................. <"connection.info.id">
+  [ 33] pusharglist 1 ........................... <"connection.info.id">
+  [ 35] extcall 55 .............................. <getVariable("connection.info.id")>
+  [ 37] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 39] extcall 249 ............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 41] jmpifz [ 62] ............................ if connectionExists(getVariable("connection.info.id")) then
+  [ 44] pushcons 8 .............................. <"connection.info.id">
+  [ 46] pusharglist 1 ........................... <"connection.info.id">
+  [ 48] extcall 55 .............................. <getVariable("connection.info.id")>
+  [ 50] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 52] extcall 210 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 54] pushcons 9 .............................. <"BTCKS">
+  [ 56] getlocal 2 .............................. <tParams>
+  [ 58] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.info.id")), "BTCKS", tParams>
+  [ 60] objcall 211 ............................. getConnection(getVariable("connection.info.id")).send("BTCKS", tParams)
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] pusharglistnoret 1 ...................... <1>
+  [ 66] extcall 7 ............................... return 1
+  [ 68] ret
+end

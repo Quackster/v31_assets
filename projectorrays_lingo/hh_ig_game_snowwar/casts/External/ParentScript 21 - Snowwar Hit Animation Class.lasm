@@ -1,0 +1,151 @@
+property pActive, pStep, pAnimFrame, pSprite
+
+on construct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 65 .............................. pActive = 1
+  [  4] pushint8 1 .............................. <1>
+  [  6] pusharglistnoret 1 ...................... <1>
+  [  8] extcall 24 .............................. return 1
+  [ 10] ret ..................................... exit
+  [ 11] ret
+end
+
+on deconstruct me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 65 .............................. pActive = 0
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglistnoret 1 ...................... <me>
+  [  7] objcall 773 ............................. me.removeSprites()
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] pusharglistnoret 1 ...................... <1>
+  [ 14] extcall 24 .............................. return 1
+  [ 16] ret ..................................... exit
+  [ 17] ret
+end
+
+on define me, tScreenLoc, tlocz
+  [  0] pushzero ................................ <0>
+  [  1] setprop 871 ............................. pStep = 0
+  [  4] pushint8 1 .............................. <1>
+  [  6] setprop 872 ............................. pAnimFrame = 1
+  [  9] getparam 0 .............................. <me>
+  [ 11] getparam 1 .............................. <tScreenLoc>
+  [ 13] getparam 2 .............................. <tlocz>
+  [ 15] pusharglistnoret 3 ...................... <me, tScreenLoc, tlocz>
+  [ 17] objcall 772 ............................. me.createSprites(tScreenLoc, tlocz)
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] pusharglistnoret 1 ...................... <1>
+  [ 24] extcall 24 .............................. return 1
+  [ 26] ret ..................................... exit
+  [ 27] ret
+end
+
+on update me
+  [  0] getprop 65 .............................. <pActive>
+  [  2] not ..................................... <not pActive>
+  [  3] jmpifz [ 11] ............................ if not pActive then
+  [  6] pushzero ................................ <0>
+  [  7] pusharglistnoret 1 ...................... <0>
+  [  9] extcall 24 .............................. return 0
+  [ 11] getprop 871 ............................. <pStep>
+  [ 14] not ..................................... <not pStep>
+  [ 15] setprop 871 ............................. pStep = not pStep
+  [ 18] getprop 871 ............................. <pStep>
+  [ 21] jmpifz [ 30] ............................ if pStep then
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] pusharglistnoret 1 ...................... <1>
+  [ 28] extcall 24 .............................. return 1
+  [ 30] getprop 872 ............................. <pAnimFrame>
+  [ 33] pushint8 4 .............................. <4>
+  [ 35] eq ...................................... <pAnimFrame = 4>
+  [ 36] jmpifz [ 49] ............................ if pAnimFrame = 4 then
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pusharglist 1 ........................... <me>
+  [ 43] objcall 1 ............................... <me.deconstruct()>
+  [ 45] pusharglistnoret 1 ...................... <me.deconstruct()>
+  [ 47] extcall 24 .............................. return me.deconstruct()
+  [ 49] getprop 200 ............................. <pSprite>
+  [ 51] pushcons 0 .............................. <"hit">
+  [ 53] getprop 872 ............................. <pAnimFrame>
+  [ 56] joinstr ................................. <"hit" & pAnimFrame>
+  [ 57] pusharglist 1 ........................... <"hit" & pAnimFrame>
+  [ 59] extcall 246 ............................. <getmemnum("hit" & pAnimFrame)>
+  [ 61] pusharglist 1 ........................... <getmemnum("hit" & pAnimFrame)>
+  [ 63] extcall 238 ............................. <member(getmemnum("hit" & pAnimFrame))>
+  [ 65] setobjprop 238 .......................... pSprite.member = member(getmemnum("hit" & pAnimFrame))
+  [ 67] getprop 872 ............................. <pAnimFrame>
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] add ..................................... <pAnimFrame + 1>
+  [ 73] setprop 872 ............................. pAnimFrame = pAnimFrame + 1
+  [ 76] pushint8 1 .............................. <1>
+  [ 78] pusharglistnoret 1 ...................... <1>
+  [ 80] extcall 24 .............................. return 1
+  [ 82] ret ..................................... exit
+  [ 83] ret
+end
+
+on createSprites me, tScreenLoc, tlocz
+  [  0] pushcons 1 .............................. <"snowball_hit_">
+  [  2] pusharglist 0 ........................... <>
+  [  4] extcall 873 ............................. <getUniqueID()>
+  [  7] joinstr ................................. <"snowball_hit_" & getUniqueID()>
+  [  8] pusharglist 1 ........................... <"snowball_hit_" & getUniqueID()>
+  [ 10] extcall 234 ............................. <reserveSprite("snowball_hit_" & getUniqueID())>
+  [ 12] pusharglist 1 ........................... <reserveSprite("snowball_hit_" & getUniqueID())>
+  [ 14] extcall 237 ............................. <sprite(reserveSprite("snowball_hit_" & getUniqueID()))>
+  [ 16] setprop 200 ............................. pSprite = sprite(reserveSprite("snowball_hit_" & getUniqueID()))
+  [ 18] getprop 200 ............................. <pSprite>
+  [ 20] pushcons 2 .............................. <"hit1">
+  [ 22] pusharglist 1 ........................... <"hit1">
+  [ 24] extcall 246 ............................. <getmemnum("hit1")>
+  [ 26] pusharglist 1 ........................... <getmemnum("hit1")>
+  [ 28] extcall 238 ............................. <member(getmemnum("hit1"))>
+  [ 30] setobjprop 238 .......................... pSprite.member = member(getmemnum("hit1"))
+  [ 32] getprop 200 ............................. <pSprite>
+  [ 34] getparam 2 .............................. <tlocz>
+  [ 36] setobjprop 201 .......................... pSprite.locZ = tlocz
+  [ 38] getprop 200 ............................. <pSprite>
+  [ 40] pushint8 8 .............................. <8>
+  [ 42] setobjprop 245 .......................... pSprite.ink = 8
+  [ 44] getprop 200 ............................. <pSprite>
+  [ 46] getparam 1 .............................. <tScreenLoc>
+  [ 48] pushint8 1 .............................. <1>
+  [ 50] pusharglist 2 ........................... <tScreenLoc, 1>
+  [ 52] objcall 29 .............................. <tScreenLoc[1]>
+  [ 54] getparam 1 .............................. <tScreenLoc>
+  [ 56] pushint8 2 .............................. <2>
+  [ 58] pusharglist 2 ........................... <tScreenLoc, 2>
+  [ 60] objcall 29 .............................. <tScreenLoc[2]>
+  [ 62] pusharglist 2 ........................... <tScreenLoc[1], tScreenLoc[2]>
+  [ 64] extcall 241 ............................. <point(tScreenLoc[1], tScreenLoc[2])>
+  [ 66] setobjprop 244 .......................... pSprite.loc = point(tScreenLoc[1], tScreenLoc[2])
+  [ 68] pushint8 1 .............................. <1>
+  [ 70] pusharglistnoret 1 ...................... <1>
+  [ 72] extcall 24 .............................. return 1
+  [ 74] ret ..................................... exit
+  [ 75] ret
+end
+
+on removeSprites me
+  [  0] getprop 200 ............................. <pSprite>
+  [  2] pusharglist 1 ........................... <pSprite>
+  [  4] extcall 324 ............................. <ilk(pSprite)>
+  [  7] pushsymb 237 ............................ <#sprite>
+  [  9] nteq .................................... <ilk(pSprite) <> #sprite>
+  [ 10] jmpifz [ 18] ............................ if ilk(pSprite) <> #sprite then
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglistnoret 1 ...................... <0>
+  [ 16] extcall 24 .............................. return 0
+  [ 18] getprop 200 ............................. <pSprite>
+  [ 20] getobjprop 808 .......................... <pSprite.spriteNum>
+  [ 23] pusharglistnoret 1 ...................... <pSprite.spriteNum>
+  [ 25] extcall 259 ............................. releaseSprite(pSprite.spriteNum)
+  [ 28] pusharglist 0 ........................... <>
+  [ 30] extcall 39 .............................. <VOID>
+  [ 32] setprop 200 ............................. pSprite = VOID
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] pusharglistnoret 1 ...................... <1>
+  [ 38] extcall 24 .............................. return 1
+  [ 40] ret ..................................... exit
+  [ 41] ret
+end

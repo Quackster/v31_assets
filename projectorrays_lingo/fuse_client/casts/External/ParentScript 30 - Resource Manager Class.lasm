@@ -1,0 +1,1123 @@
+property pAllMemNumList, pDynMemNumList, pBmpMemNumList, pLegalDuplicates, pBin
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 823 ............................. pAllMemNumList = [:]
+  [  6] getprop 823 ............................. <pAllMemNumList>
+  [  9] pusharglistnoret 1 ...................... <pAllMemNumList>
+  [ 11] objcall 686 ............................. pAllMemNumList.sort()
+  [ 14] pusharglist 0 ........................... <[]>
+  [ 16] pushlist ................................ <[]>
+  [ 17] setprop 824 ............................. pDynMemNumList = []
+  [ 20] getprop 824 ............................. <pDynMemNumList>
+  [ 23] pusharglistnoret 1 ...................... <pDynMemNumList>
+  [ 25] objcall 686 ............................. pDynMemNumList.sort()
+  [ 28] pusharglist 0 ........................... <[]>
+  [ 30] pushlist ................................ <[]>
+  [ 31] setprop 825 ............................. pBmpMemNumList = []
+  [ 34] getprop 825 ............................. <pBmpMemNumList>
+  [ 37] pusharglistnoret 1 ...................... <pBmpMemNumList>
+  [ 39] objcall 686 ............................. pBmpMemNumList.sort()
+  [ 42] pushcons 0 .............................. <"dynamic.bin.cast">
+  [ 44] pushcons 1 .............................. <"bin">
+  [ 46] pusharglist 2 ........................... <"dynamic.bin.cast", "bin">
+  [ 48] extcall 399 ............................. <getVariable("dynamic.bin.cast", "bin")>
+  [ 51] setprop 826 ............................. pBin = getVariable("dynamic.bin.cast", "bin")
+  [ 54] pusharglist 0 ........................... <[]>
+  [ 56] pushlist ................................ <[]>
+  [ 57] setprop 827 ............................. pLegalDuplicates = []
+  [ 60] getprop 827 ............................. <pLegalDuplicates>
+  [ 63] pushcons 2 .............................. <"thread.index.field">
+  [ 65] pusharglist 1 ........................... <"thread.index.field">
+  [ 67] extcall 399 ............................. <getVariable("thread.index.field")>
+  [ 70] pusharglistnoret 2 ...................... <pLegalDuplicates, getVariable("thread.index.field")>
+  [ 72] objcall 135 ............................. pLegalDuplicates.add(getVariable("thread.index.field"))
+  [ 74] getprop 827 ............................. <pLegalDuplicates>
+  [ 77] pushcons 3 .............................. <"alias.index.field">
+  [ 79] pusharglist 1 ........................... <"alias.index.field">
+  [ 81] extcall 399 ............................. <getVariable("alias.index.field")>
+  [ 84] pusharglistnoret 2 ...................... <pLegalDuplicates, getVariable("alias.index.field")>
+  [ 86] objcall 135 ............................. pLegalDuplicates.add(getVariable("alias.index.field"))
+  [ 88] getprop 827 ............................. <pLegalDuplicates>
+  [ 91] pushcons 4 .............................. <"texts.index.field">
+  [ 93] pusharglist 1 ........................... <"texts.index.field">
+  [ 95] extcall 399 ............................. <getVariable("texts.index.field")>
+  [ 98] pusharglistnoret 2 ...................... <pLegalDuplicates, getVariable("texts.index.field")>
+  [100] objcall 135 ............................. pLegalDuplicates.add(getVariable("texts.index.field"))
+  [102] getprop 827 ............................. <pLegalDuplicates>
+  [105] pushcons 5 .............................. <"props.index.field">
+  [107] pusharglist 1 ........................... <"props.index.field">
+  [109] extcall 399 ............................. <getVariable("props.index.field")>
+  [112] pusharglistnoret 2 ...................... <pLegalDuplicates, getVariable("props.index.field")>
+  [114] objcall 135 ............................. pLegalDuplicates.add(getVariable("props.index.field"))
+  [116] getmovieprop 96 ......................... <the runMode>
+  [118] pushcons 6 .............................. <"Author">
+  [120] containsstr ............................. <the runMode contains "Author">
+  [121] jmpifz [131] ............................ if the runMode contains "Author" then
+  [124] getparam 0 .............................. <me>
+  [126] pusharglistnoret 1 ...................... <me>
+  [128] objcall 821 ............................. me.emptyDynamicBin()
+  [131] pushint8 1 .............................. <1>
+  [133] pusharglistnoret 1 ...................... <1>
+  [135] extcall 26 .............................. return 1
+  [137] ret
+end
+
+on deconstruct me
+  [  0] getmovieprop 96 ......................... <the runMode>
+  [  2] pushcons 6 .............................. <"Author">
+  [  4] containsstr ............................. <the runMode contains "Author">
+  [  5] jmpifz [ 15] ............................ if the runMode contains "Author" then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] objcall 822 ............................. me.deleteDynamicMembers()
+  [ 15] pusharglist 0 ........................... <[:]>
+  [ 17] pushproplist ............................ <[:]>
+  [ 18] setprop 823 ............................. pAllMemNumList = [:]
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] pusharglistnoret 1 ...................... <1>
+  [ 25] extcall 26 .............................. return 1
+  [ 27] ret
+end
+
+on getProperty me, tPropID
+  [  0] getparam 1 .............................. <tPropID>
+  [  2] peek 0 .................................. case tPropID of
+  [  4] pushsymb 828 ............................ <#memberCount>
+  [  7] eq
+  [  8] jmpifz [ 27] ............................ (case) #memberCount:
+  [ 11] pop 1
+  [ 13] getprop 823 ............................. <pAllMemNumList>
+  [ 16] pusharglist 1 ........................... <pAllMemNumList>
+  [ 18] objcall 23 .............................. <pAllMemNumList.count()>
+  [ 20] pusharglistnoret 1 ...................... <pAllMemNumList.count()>
+  [ 22] extcall 26 .............................. return pAllMemNumList.count()
+  [ 24] jmp [ 59]
+  [ 27] peek 0
+  [ 29] pushsymb 829 ............................ <#dynMemCount>
+  [ 32] eq
+  [ 33] jmpifz [ 52] ............................ (case) #dynMemCount:
+  [ 36] pop 1
+  [ 38] getprop 824 ............................. <pDynMemNumList>
+  [ 41] pusharglist 1 ........................... <pDynMemNumList>
+  [ 43] objcall 23 .............................. <pDynMemNumList.count()>
+  [ 45] pusharglistnoret 1 ...................... <pDynMemNumList.count()>
+  [ 47] extcall 26 .............................. return pDynMemNumList.count()
+  [ 49] jmp [ 59] ............................... (case) otherwise:
+  [ 52] pop 1
+  [ 54] pushzero ................................ <0>
+  [ 55] pusharglistnoret 1 ...................... <0>
+  [ 57] extcall 26 .............................. return 0
+  [ 59] pop 1 ................................... end case
+  [ 61] ret
+end
+
+on setProperty me, tPropID, tValue
+  [  0] getparam 1 .............................. <tPropID>
+  [  2] jmp [ 12] ............................... case tPropID of / otherwise:
+  [  5] pop 1
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 26 .............................. return 0
+  [ 12] pop 1 ................................... end case
+  [ 14] ret
+end
+
+on createMember me, tMemName, ttype, tForcedDuplicate
+  [  0] getprop 823 ............................. <pAllMemNumList>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pAllMemNumList, tMemName>
+  [  7] objcall 56 .............................. <pAllMemNumList[tMemName]>
+  [  9] pusharglist 1 ........................... <pAllMemNumList[tMemName]>
+  [ 11] extcall 21 .............................. <voidp(pAllMemNumList[tMemName])>
+  [ 13] not ..................................... <not voidp(pAllMemNumList[tMemName])>
+  [ 14] getparam 3 .............................. <tForcedDuplicate>
+  [ 16] not ..................................... <not tForcedDuplicate>
+  [ 17] and ..................................... <not voidp(pAllMemNumList[tMemName]) and not tForcedDuplicate>
+  [ 18] jmpifz [ 49] ............................ if not voidp(pAllMemNumList[tMemName]) and not tForcedDuplicate then
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pushcons 7 .............................. <"Member already exists:">
+  [ 25] getparam 1 .............................. <tMemName>
+  [ 27] joinpadstr .............................. <"Member already exists:" && tMemName>
+  [ 28] pushsymb 184 ............................ <#createMember>
+  [ 30] pushsymb 718 ............................ <#minor>
+  [ 33] pusharglistnoret 4 ...................... <me, "Member already exists:" && tMemName, #createMember, #minor>
+  [ 35] extcall 40 .............................. error(me, "Member already exists:" && tMemName, #createMember, #minor)
+  [ 37] getparam 0 .............................. <me>
+  [ 39] getparam 1 .............................. <tMemName>
+  [ 41] pusharglist 2 ........................... <me, tMemName>
+  [ 43] objcall 54 .............................. <me.getmemnum(tMemName)>
+  [ 45] pusharglistnoret 1 ...................... <me.getmemnum(tMemName)>
+  [ 47] extcall 26 .............................. return me.getmemnum(tMemName)
+  [ 49] getparam 2 .............................. <ttype>
+  [ 51] pushsymb 831 ............................ <#bitmap>
+  [ 54] eq ...................................... <ttype = #bitmap>
+  [ 55] getprop 825 ............................. <pBmpMemNumList>
+  [ 58] getobjprop 23 ........................... <pBmpMemNumList.count>
+  [ 60] pushzero ................................ <0>
+  [ 61] gt ...................................... <pBmpMemNumList.count > 0>
+  [ 62] and ..................................... <(ttype = #bitmap) and (pBmpMemNumList.count > 0)>
+  [ 63] jmpifz [ 94] ............................ if (ttype = #bitmap) and (pBmpMemNumList.count > 0) then / else
+  [ 66] getprop 825 ............................. <pBmpMemNumList>
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] pusharglist 2 ........................... <pBmpMemNumList, 1>
+  [ 73] objcall 56 .............................. <pBmpMemNumList[1]>
+  [ 75] pusharglist 1 ........................... <pBmpMemNumList[1]>
+  [ 77] extcall 43 .............................. <member(pBmpMemNumList[1])>
+  [ 79] setlocal 0 .............................. tmember = member(pBmpMemNumList[1])
+  [ 81] getprop 825 ............................. <pBmpMemNumList>
+  [ 84] pushint8 1 .............................. <1>
+  [ 86] pusharglistnoret 2 ...................... <pBmpMemNumList, 1>
+  [ 88] objcall 572 ............................. pBmpMemNumList.deleteAt(1)
+  [ 91] jmp [145]
+  [ 94] getparam 2 .............................. <ttype>
+  [ 96] getprop 826 ............................. <pBin>
+  [ 99] pusharglist 1 ........................... <pBin>
+  [101] extcall 832 ............................. <castLib(pBin)>
+  [104] pusharglist 2 ........................... <ttype, castLib(pBin)>
+  [106] extcall 129 ............................. <new(ttype, castLib(pBin))>
+  [108] setlocal 0 .............................. tmember = new(ttype, castLib(pBin))
+  [110] getlocal 0 .............................. <tmember>
+  [112] pushsymb 43 ............................. <#member>
+  [114] pusharglist 2 ........................... <tmember, #member>
+  [116] extcall 499 ............................. <ilk(tmember, #member)>
+  [119] not ..................................... <not ilk(tmember, #member)>
+  [120] jmpifz [145] ............................ if not ilk(tmember, #member) then
+  [123] getparam 0 .............................. <me>
+  [125] pushcons 8 .............................. <"Failed to create member:">
+  [127] getparam 1 .............................. <tMemName>
+  [129] joinpadstr .............................. <"Failed to create member:" && tMemName>
+  [130] getparam 2 .............................. <ttype>
+  [132] joinpadstr .............................. <"Failed to create member:" && tMemName && ttype>
+  [133] pushsymb 184 ............................ <#createMember>
+  [135] pushsymb 41 ............................. <#major>
+  [137] pusharglist 4 ........................... <me, "Failed to create member:" && tMemName && ttype, #createMember, #major>
+  [139] extcall 40 .............................. <error(me, "Failed to create member:" && tMemName && ttype, #createMember, #major)>
+  [141] pusharglistnoret 1 ...................... <error(me, "Failed to create member:" && tMemName && ttype, #createMember, #major)>
+  [143] extcall 26 .............................. return error(me, "Failed to create member:" && tMemName && ttype, #createMember, #major)
+  [145] getlocal 0 .............................. <tmember>
+  [147] getparam 1 .............................. <tMemName>
+  [149] setobjprop 722 .......................... tmember.name = tMemName
+  [152] getlocal 0 .............................. <tmember>
+  [154] getobjprop 705 .......................... <tmember.number>
+  [157] setlocal 1 .............................. tMemNum = tmember.number
+  [159] getprop 823 ............................. <pAllMemNumList>
+  [162] getparam 1 .............................. <tMemName>
+  [164] getlocal 1 .............................. <tMemNum>
+  [166] pusharglistnoret 3 ...................... <pAllMemNumList, tMemName, tMemNum>
+  [168] objcall 25 .............................. pAllMemNumList[tMemName] = tMemNum
+  [170] getprop 824 ............................. <pDynMemNumList>
+  [173] getlocal 1 .............................. <tMemNum>
+  [175] pusharglist 2 ........................... <pDynMemNumList, tMemNum>
+  [177] objcall 563 ............................. <pDynMemNumList.getPos(tMemNum)>
+  [180] pushzero ................................ <0>
+  [181] eq ...................................... <pDynMemNumList.getPos(tMemNum) = 0>
+  [182] jmpifz [194] ............................ if pDynMemNumList.getPos(tMemNum) = 0 then
+  [185] getprop 824 ............................. <pDynMemNumList>
+  [188] getlocal 1 .............................. <tMemNum>
+  [190] pusharglistnoret 2 ...................... <pDynMemNumList, tMemNum>
+  [192] objcall 135 ............................. pDynMemNumList.add(tMemNum)
+  [194] getlocal 1 .............................. <tMemNum>
+  [196] pusharglistnoret 1 ...................... <tMemNum>
+  [198] extcall 26 .............................. return tMemNum
+  [200] ret
+end
+
+on removeMember me, tMemName
+  [  0] getprop 823 ............................. <pAllMemNumList>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pAllMemNumList, tMemName>
+  [  7] objcall 56 .............................. <pAllMemNumList[tMemName]>
+  [  9] setlocal 0 .............................. tMemNum = pAllMemNumList[tMemName]
+  [ 11] getprop 824 ............................. <pDynMemNumList>
+  [ 14] getlocal 0 .............................. <tMemNum>
+  [ 16] pusharglist 2 ........................... <pDynMemNumList, tMemNum>
+  [ 18] objcall 563 ............................. <pDynMemNumList.getPos(tMemNum)>
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] lt ...................................... <pDynMemNumList.getPos(tMemNum) < 1>
+  [ 24] jmpifz [ 47] ............................ if pDynMemNumList.getPos(tMemNum) < 1 then
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushcons 9 .............................. <"Can't delete member:">
+  [ 31] getparam 1 .............................. <tMemName>
+  [ 33] joinpadstr .............................. <"Can't delete member:" && tMemName>
+  [ 34] pushsymb 185 ............................ <#removeMember>
+  [ 36] pushsymb 718 ............................ <#minor>
+  [ 39] pusharglist 4 ........................... <me, "Can't delete member:" && tMemName, #removeMember, #minor>
+  [ 41] extcall 40 .............................. <error(me, "Can't delete member:" && tMemName, #removeMember, #minor)>
+  [ 43] pusharglistnoret 1 ...................... <error(me, "Can't delete member:" && tMemName, #removeMember, #minor)>
+  [ 45] extcall 26 .............................. return error(me, "Can't delete member:" && tMemName, #removeMember, #minor)
+  [ 47] getlocal 0 .............................. <tMemNum>
+  [ 49] pusharglist 1 ........................... <tMemNum>
+  [ 51] extcall 43 .............................. <member(tMemNum)>
+  [ 53] setlocal 1 .............................. tmember = member(tMemNum)
+  [ 55] getlocal 1 .............................. <tmember>
+  [ 57] getobjprop 501 .......................... <tmember.type>
+  [ 60] pushsymb 831 ............................ <#bitmap>
+  [ 63] eq ...................................... <tmember.type = #bitmap>
+  [ 64] jmpifz [ 86] ............................ if tmember.type = #bitmap then / else
+  [ 67] getlocal 1 .............................. <tmember>
+  [ 69] pushcons 10 ............................. <EMPTY>
+  [ 71] setobjprop 722 .......................... tmember.name = EMPTY
+  [ 74] getprop 825 ............................. <pBmpMemNumList>
+  [ 77] getlocal 0 .............................. <tMemNum>
+  [ 79] pusharglistnoret 2 ...................... <pBmpMemNumList, tMemNum>
+  [ 81] objcall 135 ............................. pBmpMemNumList.add(tMemNum)
+  [ 83] jmp [ 93]
+  [ 86] getlocal 1 .............................. <tmember>
+  [ 88] pusharglistnoret 1 ...................... <tmember>
+  [ 90] objcall 833 ............................. tmember.erase()
+  [ 93] getprop 824 ............................. <pDynMemNumList>
+  [ 96] getlocal 0 .............................. <tMemNum>
+  [ 98] pusharglistnoret 2 ...................... <pDynMemNumList, tMemNum>
+  [100] objcall 574 ............................. pDynMemNumList.deleteOne(tMemNum)
+  [103] getprop 823 ............................. <pAllMemNumList>
+  [106] getparam 1 .............................. <tMemName>
+  [108] pusharglistnoret 2 ...................... <pAllMemNumList, tMemName>
+  [110] objcall 706 ............................. pAllMemNumList.deleteProp(tMemName)
+  [113] pushint8 1 .............................. <1>
+  [115] pusharglistnoret 1 ...................... <1>
+  [117] extcall 26 .............................. return 1
+  [119] ret
+end
+
+on getMember me, tMemName
+  [  0] getprop 823 ............................. <pAllMemNumList>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pAllMemNumList, tMemName>
+  [  7] objcall 32 .............................. <pAllMemNumList.getaProp(tMemName)>
+  [  9] setlocal 0 .............................. tMemNum = pAllMemNumList.getaProp(tMemName)
+  [ 11] getlocal 0 .............................. <tMemNum>
+  [ 13] pusharglist 1 ........................... <tMemNum>
+  [ 15] extcall 21 .............................. <voidp(tMemNum)>
+  [ 17] jmpifz [ 23] ............................ if voidp(tMemNum) then
+  [ 20] pushzero ................................ <0>
+  [ 21] setlocal 0 .............................. tMemNum = 0
+  [ 23] getlocal 0 .............................. <tMemNum>
+  [ 25] pusharglist 1 ........................... <tMemNum>
+  [ 27] extcall 43 .............................. <member(tMemNum)>
+  [ 29] pusharglistnoret 1 ...................... <member(tMemNum)>
+  [ 31] extcall 26 .............................. return member(tMemNum)
+  [ 33] ret
+end
+
+on updateMember me, tMemName
+  [  0] getparam 1 .............................. <tMemName>
+  [  2] getobjprop 499 .......................... <tMemName.ilk>
+  [  5] pushsymb 639 ............................ <#string>
+  [  8] nteq .................................... <tMemName.ilk <> #string>
+  [  9] jmpifz [ 32] ............................ if tMemName.ilk <> #string then
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushcons 11 ............................. <"Member's name required:">
+  [ 16] getparam 1 .............................. <tMemName>
+  [ 18] joinpadstr .............................. <"Member's name required:" && tMemName>
+  [ 19] pushsymb 186 ............................ <#updateMember>
+  [ 21] pushsymb 718 ............................ <#minor>
+  [ 24] pusharglist 4 ........................... <me, "Member's name required:" && tMemName, #updateMember, #minor>
+  [ 26] extcall 40 .............................. <error(me, "Member's name required:" && tMemName, #updateMember, #minor)>
+  [ 28] pusharglistnoret 1 ...................... <error(me, "Member's name required:" && tMemName, #updateMember, #minor)>
+  [ 30] extcall 26 .............................. return error(me, "Member's name required:" && tMemName, #updateMember, #minor)
+  [ 32] getparam 0 .............................. <me>
+  [ 34] getparam 1 .............................. <tMemName>
+  [ 36] pusharglist 2 ........................... <me, tMemName>
+  [ 38] objcall 188 ............................. <me.unregisterMember(tMemName)>
+  [ 40] not ..................................... <not me.unregisterMember(tMemName)>
+  [ 41] jmpifz [ 49] ............................ if not me.unregisterMember(tMemName) then
+  [ 44] pushzero ................................ <0>
+  [ 45] pusharglistnoret 1 ...................... <0>
+  [ 47] extcall 26 .............................. return 0
+  [ 49] getparam 0 .............................. <me>
+  [ 51] getparam 1 .............................. <tMemName>
+  [ 53] pusharglist 2 ........................... <me, tMemName>
+  [ 55] objcall 187 ............................. <me.registerMember(tMemName)>
+  [ 57] not ..................................... <not me.registerMember(tMemName)>
+  [ 58] jmpifz [ 66] ............................ if not me.registerMember(tMemName) then
+  [ 61] pushzero ................................ <0>
+  [ 62] pusharglistnoret 1 ...................... <0>
+  [ 64] extcall 26 .............................. return 0
+  [ 66] pushint8 1 .............................. <1>
+  [ 68] pusharglistnoret 1 ...................... <1>
+  [ 70] extcall 26 .............................. return 1
+  [ 72] ret
+end
+
+on registerMember me, tMemName, tMemberNum
+  [  0] getparam 2 .............................. <tMemberNum>
+  [  2] pusharglist 1 ........................... <tMemberNum>
+  [  4] extcall 21 .............................. <voidp(tMemberNum)>
+  [  6] jmpifz [ 20] ............................ if voidp(tMemberNum) then
+  [  9] getparam 1 .............................. <tMemName>
+  [ 11] pusharglist 1 ........................... <tMemName>
+  [ 13] extcall 43 .............................. <member(tMemName)>
+  [ 15] getobjprop 705 .......................... <member(tMemName).number>
+  [ 18] setparam 2 .............................. tMemberNum = member(tMemName).number
+  [ 20] getparam 2 .............................. <tMemberNum>
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] lt ...................................... <tMemberNum < 1>
+  [ 25] jmpifz [ 33] ............................ if tMemberNum < 1 then
+  [ 28] pushzero ................................ <0>
+  [ 29] pusharglistnoret 1 ...................... <0>
+  [ 31] extcall 26 .............................. return 0
+  [ 33] getprop 823 ............................. <pAllMemNumList>
+  [ 36] getparam 1 .............................. <tMemName>
+  [ 38] getparam 2 .............................. <tMemberNum>
+  [ 40] pusharglistnoret 3 ...................... <pAllMemNumList, tMemName, tMemberNum>
+  [ 42] objcall 25 .............................. pAllMemNumList[tMemName] = tMemberNum
+  [ 44] getparam 2 .............................. <tMemberNum>
+  [ 46] pusharglistnoret 1 ...................... <tMemberNum>
+  [ 48] extcall 26 .............................. return tMemberNum
+  [ 50] ret
+end
+
+on unregisterMember me, tMemName
+  [  0] getprop 823 ............................. <pAllMemNumList>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pAllMemNumList, tMemName>
+  [  7] objcall 56 .............................. <pAllMemNumList[tMemName]>
+  [  9] pusharglist 1 ........................... <pAllMemNumList[tMemName]>
+  [ 11] extcall 21 .............................. <voidp(pAllMemNumList[tMemName])>
+  [ 13] jmpifz [ 21] ............................ if voidp(pAllMemNumList[tMemName]) then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 26 .............................. return 0
+  [ 21] getprop 823 ............................. <pAllMemNumList>
+  [ 24] getparam 1 .............................. <tMemName>
+  [ 26] pusharglistnoret 2 ...................... <pAllMemNumList, tMemName>
+  [ 28] objcall 706 ............................. pAllMemNumList.deleteProp(tMemName)
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] pusharglistnoret 1 ...................... <1>
+  [ 35] extcall 26 .............................. return 1
+  [ 37] ret
+end
+
+on preIndexMembers me, tCastNum
+  [  0] getparam 1 .............................. <tCastNum>
+  [  2] pusharglist 1 ........................... <tCastNum>
+  [  4] extcall 752 ............................. <integerp(tCastNum)>
+  [  7] jmpifz [ 21] ............................ if integerp(tCastNum) then / else
+  [ 10] getparam 1 .............................. <tCastNum>
+  [ 12] setlocal 0 .............................. tFirstCast = tCastNum
+  [ 14] getparam 1 .............................. <tCastNum>
+  [ 16] setlocal 1 .............................. tLastCast = tCastNum
+  [ 18] jmp [ 45]
+  [ 21] pusharglist 0 ........................... <[:]>
+  [ 23] pushproplist ............................ <[:]>
+  [ 24] setprop 823 ............................. pAllMemNumList = [:]
+  [ 27] getprop 823 ............................. <pAllMemNumList>
+  [ 30] pusharglistnoret 1 ...................... <pAllMemNumList>
+  [ 32] objcall 686 ............................. pAllMemNumList.sort()
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] setlocal 0 .............................. tFirstCast = 1
+  [ 39] pushint8 4 .............................. <4>
+  [ 41] get 8 ................................... <the number of castLibs>
+  [ 43] setlocal 1 .............................. tLastCast = the number of castLibs
+  [ 45] pushcons 12 ............................. <"duplicate.name.alert">
+  [ 47] pusharglist 1 ........................... <"duplicate.name.alert">
+  [ 49] extcall 400 ............................. <getIntVariable("duplicate.name.alert")>
+  [ 52] setlocal 2 .............................. tNameAlertFlag = getIntVariable("duplicate.name.alert")
+  [ 54] getlocal 0 .............................. <tFirstCast>
+  [ 56] setlocal 3
+  [ 58] getlocal 3
+  [ 60] getlocal 1 .............................. <tLastCast>
+  [ 62] lteq
+  [ 63] jmpifz [497] ............................ repeat with tCastLib = tFirstCast to tLastCast
+  [ 66] getlocal 3 .............................. <tCastLib>
+  [ 68] pushint8 2 .............................. <2>
+  [ 70] get 8 ................................... <the number of castMembers of castLib tCastLib>
+  [ 72] setlocal 4 .............................. tMemberCount = the number of castMembers of castLib tCastLib
+  [ 74] pushint8 1 .............................. <1>
+  [ 76] setlocal 5
+  [ 78] getlocal 5
+  [ 80] getlocal 4 .............................. <tMemberCount>
+  [ 82] lteq
+  [ 83] jmpifz [304] ............................ repeat with i = 1 to tMemberCount
+  [ 86] getlocal 5 .............................. <i>
+  [ 88] getlocal 3 .............................. <tCastLib>
+  [ 90] pusharglist 2 ........................... <i, tCastLib>
+  [ 92] extcall 43 .............................. <member(i, tCastLib)>
+  [ 94] setlocal 6 .............................. tmember = member(i, tCastLib)
+  [ 96] getlocal 6 .............................. <tmember>
+  [ 98] getobjprop 722 .......................... <tmember.name>
+  [101] pusharglist 1 ........................... <tmember.name>
+  [103] extcall 318 ............................. <length(tmember.name)>
+  [106] pushzero ................................ <0>
+  [107] gt ...................................... <length(tmember.name) > 0>
+  [108] jmpifz [295] ............................ if length(tmember.name) > 0 then
+  [111] getlocal 2 .............................. <tNameAlertFlag>
+  [113] jmpifz [278] ............................ if tNameAlertFlag then
+  [116] getprop 823 ............................. <pAllMemNumList>
+  [119] getlocal 6 .............................. <tmember>
+  [121] getobjprop 722 .......................... <tmember.name>
+  [124] pusharglist 2 ........................... <pAllMemNumList, tmember.name>
+  [126] objcall 56 .............................. <pAllMemNumList[tmember.name]>
+  [128] pusharglist 1 ........................... <pAllMemNumList[tmember.name]>
+  [130] extcall 21 .............................. <voidp(pAllMemNumList[tmember.name])>
+  [132] not ..................................... <not voidp(pAllMemNumList[tmember.name])>
+  [133] jmpifz [278] ............................ if not voidp(pAllMemNumList[tmember.name]) then
+  [136] getprop 827 ............................. <pLegalDuplicates>
+  [139] getlocal 6 .............................. <tmember>
+  [141] getobjprop 722 .......................... <tmember.name>
+  [144] pusharglist 2 ........................... <pLegalDuplicates, tmember.name>
+  [146] objcall 563 ............................. <pLegalDuplicates.getPos(tmember.name)>
+  [149] pushzero ................................ <0>
+  [150] eq ...................................... <pLegalDuplicates.getPos(tmember.name) = 0>
+  [151] jmpifz [278] ............................ if pLegalDuplicates.getPos(tmember.name) = 0 then
+  [154] getprop 823 ............................. <pAllMemNumList>
+  [157] getlocal 6 .............................. <tmember>
+  [159] getobjprop 722 .......................... <tmember.name>
+  [162] pusharglist 2 ........................... <pAllMemNumList, tmember.name>
+  [164] objcall 56 .............................. <pAllMemNumList[tmember.name]>
+  [166] getlocal 6 .............................. <tmember>
+  [168] getobjprop 705 .......................... <tmember.number>
+  [171] nteq .................................... <pAllMemNumList[tmember.name] <> tmember.number>
+  [172] jmpifz [278] ............................ if pAllMemNumList[tmember.name] <> tmember.number then
+  [175] getprop 823 ............................. <pAllMemNumList>
+  [178] getlocal 6 .............................. <tmember>
+  [180] getobjprop 722 .......................... <tmember.name>
+  [183] pusharglist 2 ........................... <pAllMemNumList, tmember.name>
+  [185] objcall 56 .............................. <pAllMemNumList[tmember.name]>
+  [187] pusharglist 1 ........................... <pAllMemNumList[tmember.name]>
+  [189] extcall 43 .............................. <member(pAllMemNumList[tmember.name])>
+  [191] setlocal 7 .............................. tMemA = member(pAllMemNumList[tmember.name])
+  [193] getlocal 6 .............................. <tmember>
+  [195] setlocal 8 .............................. tMemB = tmember
+  [197] getlocal 7 .............................. <tMemA>
+  [199] getobjprop 722 .......................... <tMemA.name>
+  [202] pushcons 10 ............................. <EMPTY>
+  [204] nteq .................................... <tMemA.name <> EMPTY>
+  [205] getlocal 8 .............................. <tMemB>
+  [207] getobjprop 722 .......................... <tMemB.name>
+  [210] pushcons 10 ............................. <EMPTY>
+  [212] nteq .................................... <tMemB.name <> EMPTY>
+  [213] and ..................................... <(tMemA.name <> EMPTY) and (tMemB.name <> EMPTY)>
+  [214] jmpifz [278] ............................ if (tMemA.name <> EMPTY) and (tMemB.name <> EMPTY) then
+  [217] getlocal 7 .............................. <tMemA>
+  [219] getobjprop 802 .......................... <tMemA.castLibNum>
+  [222] pusharglist 1 ........................... <tMemA.castLibNum>
+  [224] extcall 832 ............................. <castLib(tMemA.castLibNum)>
+  [227] getobjprop 722 .......................... <castLib(tMemA.castLibNum).name>
+  [230] setlocal 9 .............................. tLibA = castLib(tMemA.castLibNum).name
+  [232] getlocal 8 .............................. <tMemB>
+  [234] getobjprop 802 .......................... <tMemB.castLibNum>
+  [237] pusharglist 1 ........................... <tMemB.castLibNum>
+  [239] extcall 832 ............................. <castLib(tMemB.castLibNum)>
+  [242] getobjprop 722 .......................... <castLib(tMemB.castLibNum).name>
+  [245] setlocal 10 ............................. tLibB = castLib(tMemB.castLibNum).name
+  [247] getparam 0 .............................. <me>
+  [249] pushcons 13 ............................. <"Duplicate member names:">
+  [251] getlocal 6 .............................. <tmember>
+  [253] getobjprop 722 .......................... <tmember.name>
+  [256] joinpadstr .............................. <"Duplicate member names:" && tmember.name>
+  [257] pushcons 14 ............................. <"/">
+  [259] joinpadstr .............................. <"Duplicate member names:" && tmember.name && "/">
+  [260] getlocal 9 .............................. <tLibA>
+  [262] joinpadstr .............................. <"Duplicate member names:" && tmember.name && "/" && tLibA>
+  [263] pushcons 14 ............................. <"/">
+  [265] joinpadstr .............................. <"Duplicate member names:" && tmember.name && "/" && tLibA && "/">
+  [266] getlocal 10 ............................. <tLibB>
+  [268] joinpadstr .............................. <"Duplicate member names:" && tmember.name && "/" && tLibA && "/" && tLibB>
+  [269] pushsymb 91 ............................. <#preIndexMembers>
+  [271] pushsymb 718 ............................ <#minor>
+  [274] pusharglistnoret 4 ...................... <me, "Duplicate member names:" && tmember.name && "/" && tLibA && "/" && tLibB, #preIndexMembers, #minor>
+  [276] extcall 40 .............................. error(me, "Duplicate member names:" && tmember.name && "/" && tLibA && "/" && tLibB, #preIndexMembers, #minor)
+  [278] getprop 823 ............................. <pAllMemNumList>
+  [281] getlocal 6 .............................. <tmember>
+  [283] getobjprop 722 .......................... <tmember.name>
+  [286] getlocal 6 .............................. <tmember>
+  [288] getobjprop 705 .......................... <tmember.number>
+  [291] pusharglistnoret 3 ...................... <pAllMemNumList, tmember.name, tmember.number>
+  [293] objcall 25 .............................. pAllMemNumList[tmember.name] = tmember.number
+  [295] pushint8 1
+  [297] getlocal 5
+  [299] add
+  [300] setlocal 5
+  [302] endrepeat [ 78]
+  [304] pushcons 5 .............................. <"props.index.field">
+  [306] pusharglist 1 ........................... <"props.index.field">
+  [308] extcall 399 ............................. <getVariable("props.index.field")>
+  [311] setlocal 11 ............................. tVarIndex = getVariable("props.index.field")
+  [313] getlocal 11 ............................. <tVarIndex>
+  [315] getlocal 3 .............................. <tCastLib>
+  [317] pusharglist 2 ........................... <tVarIndex, tCastLib>
+  [319] extcall 43 .............................. <member(tVarIndex, tCastLib)>
+  [321] getobjprop 705 .......................... <member(tVarIndex, tCastLib).number>
+  [324] pushzero ................................ <0>
+  [325] gt ...................................... <member(tVarIndex, tCastLib).number > 0>
+  [326] jmpifz [353] ............................ if member(tVarIndex, tCastLib).number > 0 then
+  [329] pusharglist 0 ........................... <>
+  [331] extcall 395 ............................. <getVariableManager()>
+  [334] getlocal 11 ............................. <tVarIndex>
+  [336] getlocal 3 .............................. <tCastLib>
+  [338] pusharglist 2 ........................... <tVarIndex, tCastLib>
+  [340] extcall 43 .............................. <member(tVarIndex, tCastLib)>
+  [342] getobjprop 705 .......................... <member(tVarIndex, tCastLib).number>
+  [345] pushcons 15 ............................. <RETURN>
+  [347] pushzero ................................ <0>
+  [348] pusharglistnoret 4 ...................... <getVariableManager(), member(tVarIndex, tCastLib).number, RETURN, 0>
+  [350] objcall 290 ............................. getVariableManager().dump(member(tVarIndex, tCastLib).number, RETURN, 0)
+  [353] pushcons 16 ............................. <"override.props.index.field">
+  [355] pusharglist 1 ........................... <"override.props.index.field">
+  [357] extcall 399 ............................. <getVariable("override.props.index.field")>
+  [360] setlocal 11 ............................. tVarIndex = getVariable("override.props.index.field")
+  [362] getlocal 11 ............................. <tVarIndex>
+  [364] getlocal 3 .............................. <tCastLib>
+  [366] pusharglist 2 ........................... <tVarIndex, tCastLib>
+  [368] extcall 43 .............................. <member(tVarIndex, tCastLib)>
+  [370] getobjprop 705 .......................... <member(tVarIndex, tCastLib).number>
+  [373] pushzero ................................ <0>
+  [374] gt ...................................... <member(tVarIndex, tCastLib).number > 0>
+  [375] jmpifz [403] ............................ if member(tVarIndex, tCastLib).number > 0 then
+  [378] pusharglist 0 ........................... <>
+  [380] extcall 395 ............................. <getVariableManager()>
+  [383] getlocal 11 ............................. <tVarIndex>
+  [385] getlocal 3 .............................. <tCastLib>
+  [387] pusharglist 2 ........................... <tVarIndex, tCastLib>
+  [389] extcall 43 .............................. <member(tVarIndex, tCastLib)>
+  [391] getobjprop 705 .......................... <member(tVarIndex, tCastLib).number>
+  [394] pushcons 15 ............................. <RETURN>
+  [396] pushint8 1 .............................. <1>
+  [398] pusharglistnoret 4 ...................... <getVariableManager(), member(tVarIndex, tCastLib).number, RETURN, 1>
+  [400] objcall 290 ............................. getVariableManager().dump(member(tVarIndex, tCastLib).number, RETURN, 1)
+  [403] pushcons 3 .............................. <"alias.index.field">
+  [405] pusharglist 1 ........................... <"alias.index.field">
+  [407] extcall 399 ............................. <getVariable("alias.index.field")>
+  [410] setlocal 12 ............................. tAliasIndex = getVariable("alias.index.field")
+  [412] getlocal 12 ............................. <tAliasIndex>
+  [414] getlocal 3 .............................. <tCastLib>
+  [416] pusharglist 2 ........................... <tAliasIndex, tCastLib>
+  [418] extcall 43 .............................. <member(tAliasIndex, tCastLib)>
+  [420] getobjprop 705 .......................... <member(tAliasIndex, tCastLib).number>
+  [423] pushzero ................................ <0>
+  [424] gt ...................................... <member(tAliasIndex, tCastLib).number > 0>
+  [425] jmpifz [439] ............................ if member(tAliasIndex, tCastLib).number > 0 then
+  [428] getparam 0 .............................. <me>
+  [430] getlocal 12 ............................. <tAliasIndex>
+  [432] getlocal 3 .............................. <tCastLib>
+  [434] pusharglistnoret 3 ...................... <me, tAliasIndex, tCastLib>
+  [436] objcall 818 ............................. me.readAliasIndexesFromField(tAliasIndex, tCastLib)
+  [439] pushcons 17 ............................. <"class.index.field">
+  [441] pusharglist 1 ........................... <"class.index.field">
+  [443] extcall 399 ............................. <getVariable("class.index.field")>
+  [446] setlocal 13 ............................. tClsIndex = getVariable("class.index.field")
+  [448] getlocal 13 ............................. <tClsIndex>
+  [450] getlocal 3 .............................. <tCastLib>
+  [452] pusharglist 2 ........................... <tClsIndex, tCastLib>
+  [454] extcall 43 .............................. <member(tClsIndex, tCastLib)>
+  [456] getobjprop 705 .......................... <member(tClsIndex, tCastLib).number>
+  [459] pushzero ................................ <0>
+  [460] gt ...................................... <member(tClsIndex, tCastLib).number > 0>
+  [461] jmpifz [487] ............................ if member(tClsIndex, tCastLib).number > 0 then
+  [464] pushsymb 835 ............................ <#classes>
+  [467] pusharglist 1 ........................... <#classes>
+  [469] extcall 60 .............................. <getObject(#classes)>
+  [471] getlocal 13 ............................. <tClsIndex>
+  [473] getlocal 3 .............................. <tCastLib>
+  [475] pusharglist 2 ........................... <tClsIndex, tCastLib>
+  [477] extcall 43 .............................. <member(tClsIndex, tCastLib)>
+  [479] getobjprop 705 .......................... <member(tClsIndex, tCastLib).number>
+  [482] pusharglistnoret 2 ...................... <getObject(#classes), member(tClsIndex, tCastLib).number>
+  [484] objcall 290 ............................. getObject(#classes).dump(member(tClsIndex, tCastLib).number)
+  [487] pushint8 1
+  [489] getlocal 3
+  [491] add
+  [492] setlocal 3
+  [494] endrepeat [ 58]
+  [497] pushint8 1 .............................. <1>
+  [499] pusharglistnoret 1 ...................... <1>
+  [501] extcall 26 .............................. return 1
+  [503] ret
+end
+
+on readAliasIndexesFromField me, tAliasIndex, tCastlibNo
+  [  0] getparam 1 .............................. <tAliasIndex>
+  [  2] getparam 2 .............................. <tCastlibNo>
+  [  4] getfield ................................ <field(tAliasIndex, tCastlibNo)>
+  [  5] setlocal 0 .............................. tAliasList = field(tAliasIndex, tCastlibNo)
+  [  7] getmovieprop 311 ........................ <the itemDelimiter>
+  [ 10] setlocal 1 .............................. tItemDeLim = the itemDelimiter
+  [ 12] pushcons 18 ............................. <"=">
+  [ 14] setmovieprop 311 ........................ the itemDelimiter = "="
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] setlocal 2
+  [ 21] getlocal 2
+  [ 23] getlocal 0 .............................. <tAliasList>
+  [ 25] pushsymb 644 ............................ <#line>
+  [ 28] pusharglist 2 ........................... <tAliasList, #line>
+  [ 30] objcall 23 .............................. <tAliasList.line.count>
+  [ 32] lteq
+  [ 33] jmpifz [207] ............................ repeat with i = 1 to tAliasList.line.count
+  [ 36] getlocal 0 .............................. <tAliasList>
+  [ 38] pushsymb 644 ............................ <#line>
+  [ 41] getlocal 2 .............................. <i>
+  [ 43] pusharglist 3 ........................... <tAliasList, #line, i>
+  [ 45] objcall 315 ............................. <tAliasList.line[i]>
+  [ 48] setlocal 3 .............................. tLine = tAliasList.line[i]
+  [ 50] getlocal 3 .............................. <tLine>
+  [ 52] pusharglist 1 ........................... <tLine>
+  [ 54] extcall 318 ............................. <length(tLine)>
+  [ 57] pushint8 2 .............................. <2>
+  [ 59] gt ...................................... <length(tLine) > 2>
+  [ 60] jmpifz [198] ............................ if length(tLine) > 2 then
+  [ 63] pushzero ................................ <0>
+  [ 64] pushzero ................................ <0>
+  [ 65] pushzero ................................ <0>
+  [ 66] pushzero ................................ <0>
+  [ 67] pushint8 2 .............................. <2>
+  [ 69] getlocal 3 .............................. <tLine>
+  [ 71] pushint8 3 .............................. <3>
+  [ 73] get 1 ................................... <the number of items in tLine>
+  [ 75] pushzero ................................ <0>
+  [ 76] pushzero ................................ <0>
+  [ 77] getlocal 3 .............................. <tLine>
+  [ 79] getchunk ................................ <item 2 to (the number of items in tLine) of tLine>
+  [ 80] setlocal 4 .............................. tName = item 2 to (the number of items in tLine) of tLine
+  [ 82] getlocal 4 .............................. <tName>
+  [ 84] pushint8 12 ............................. <12>
+  [ 86] get 0 ................................... <the last char in tName>
+  [ 88] pushcons 19 ............................. <"*">
+  [ 90] eq ...................................... <the last char in tName = "*">
+  [ 91] jmpifz [151] ............................ if the last char in tName = "*" then / else
+  [ 94] getlocal 4 .............................. <tName>
+  [ 96] pushsymb 316 ............................ <#char>
+  [ 99] pushint8 1 .............................. <1>
+  [101] getlocal 4 .............................. <tName>
+  [103] pusharglist 1 ........................... <tName>
+  [105] extcall 318 ............................. <length(tName)>
+  [108] pushint8 1 .............................. <1>
+  [110] sub ..................................... <length(tName) - 1>
+  [111] pusharglist 4 ........................... <tName, #char, 1, length(tName) - 1>
+  [113] objcall 315 ............................. <tName.char[1..length(tName) - 1]>
+  [116] setlocal 4 .............................. tName = tName.char[1..length(tName) - 1]
+  [118] getprop 823 ............................. <pAllMemNumList>
+  [121] getlocal 4 .............................. <tName>
+  [123] pusharglist 2 ........................... <pAllMemNumList, tName>
+  [125] objcall 56 .............................. <pAllMemNumList[tName]>
+  [127] setlocal 5 .............................. tNumber = pAllMemNumList[tName]
+  [129] getlocal 5 .............................. <tNumber>
+  [131] pushzero ................................ <0>
+  [132] gt ...................................... <tNumber > 0>
+  [133] jmpifz [144] ............................ if tNumber > 0 then / else
+  [136] getlocal 5 .............................. <tNumber>
+  [138] inv ..................................... <-tNumber>
+  [139] setlocal 6 .............................. tReplacingNum = -tNumber
+  [141] jmp [148]
+  [144] getlocal 5 .............................. <tNumber>
+  [146] setlocal 6 .............................. tReplacingNum = tNumber
+  [148] jmp [166]
+  [151] getprop 823 ............................. <pAllMemNumList>
+  [154] getlocal 4 .............................. <tName>
+  [156] pusharglist 2 ........................... <pAllMemNumList, tName>
+  [158] objcall 56 .............................. <pAllMemNumList[tName]>
+  [160] setlocal 5 .............................. tNumber = pAllMemNumList[tName]
+  [162] getlocal 5 .............................. <tNumber>
+  [164] setlocal 6 .............................. tReplacingNum = tNumber
+  [166] getlocal 5 .............................. <tNumber>
+  [168] pushzero ................................ <0>
+  [169] gt ...................................... <tNumber > 0>
+  [170] jmpifz [198] ............................ if tNumber > 0 then
+  [173] pushzero ................................ <0>
+  [174] pushzero ................................ <0>
+  [175] pushzero ................................ <0>
+  [176] pushzero ................................ <0>
+  [177] pushint8 1 .............................. <1>
+  [179] pushzero ................................ <0>
+  [180] pushzero ................................ <0>
+  [181] pushzero ................................ <0>
+  [182] getlocal 3 .............................. <tLine>
+  [184] getchunk ................................ <item 1 of tLine>
+  [185] setlocal 7 .............................. tMemName = item 1 of tLine
+  [187] getprop 823 ............................. <pAllMemNumList>
+  [190] getlocal 7 .............................. <tMemName>
+  [192] getlocal 6 .............................. <tReplacingNum>
+  [194] pusharglistnoret 3 ...................... <pAllMemNumList, tMemName, tReplacingNum>
+  [196] objcall 25 .............................. pAllMemNumList[tMemName] = tReplacingNum
+  [198] pushint8 1
+  [200] getlocal 2
+  [202] add
+  [203] setlocal 2
+  [205] endrepeat [ 21]
+  [207] getlocal 1 .............................. <tItemDeLim>
+  [209] setmovieprop 311 ........................ the itemDelimiter = tItemDeLim
+  [212] ret
+end
+
+on unregisterMembers me, tCastNum
+  [  0] getparam 1 .............................. <tCastNum>
+  [  2] pusharglist 1 ........................... <tCastNum>
+  [  4] extcall 21 .............................. <voidp(tCastNum)>
+  [  6] jmpifz [ 20] ............................ if voidp(tCastNum) then
+  [  9] getparam 0 .............................. <me>
+  [ 11] pusharglist 1 ........................... <me>
+  [ 13] objcall 820 ............................. <me.clearMemNumLists()>
+  [ 16] pusharglistnoret 1 ...................... <me.clearMemNumLists()>
+  [ 18] extcall 26 .............................. return me.clearMemNumLists()
+  [ 20] getparam 1 .............................. <tCastNum>
+  [ 22] pushint8 2 .............................. <2>
+  [ 24] get 8 ................................... <the number of castMembers of castLib tCastNum>
+  [ 26] setlocal 0 .............................. tMemberCount = the number of castMembers of castLib tCastNum
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] setlocal 1
+  [ 32] getlocal 1
+  [ 34] getlocal 0 .............................. <tMemberCount>
+  [ 36] lteq
+  [ 37] jmpifz [146] ............................ repeat with i = 1 to tMemberCount
+  [ 40] getlocal 1 .............................. <i>
+  [ 42] getparam 1 .............................. <tCastNum>
+  [ 44] pusharglist 2 ........................... <i, tCastNum>
+  [ 46] extcall 43 .............................. <member(i, tCastNum)>
+  [ 48] setlocal 2 .............................. tmember = member(i, tCastNum)
+  [ 50] getprop 823 ............................. <pAllMemNumList>
+  [ 53] getlocal 2 .............................. <tmember>
+  [ 55] getobjprop 722 .......................... <tmember.name>
+  [ 58] pusharglist 2 ........................... <pAllMemNumList, tmember.name>
+  [ 60] objcall 56 .............................. <pAllMemNumList[tmember.name]>
+  [ 62] setlocal 3 .............................. tTempNum = pAllMemNumList[tmember.name]
+  [ 64] getlocal 3 .............................. <tTempNum>
+  [ 66] pusharglist 0 ........................... <>
+  [ 68] extcall 33 .............................. <VOID>
+  [ 70] nteq .................................... <tTempNum <> VOID>
+  [ 71] jmpifz [ 98] ............................ if tTempNum <> VOID then
+  [ 74] getlocal 3 .............................. <tTempNum>
+  [ 76] getlocal 2 .............................. <tmember>
+  [ 78] getobjprop 705 .......................... <tmember.number>
+  [ 81] eq ...................................... <tTempNum = tmember.number>
+  [ 82] jmpifz [ 98] ............................ if tTempNum = tmember.number then
+  [ 85] getprop 823 ............................. <pAllMemNumList>
+  [ 88] getlocal 2 .............................. <tmember>
+  [ 90] getobjprop 722 .......................... <tmember.name>
+  [ 93] pusharglistnoret 2 ...................... <pAllMemNumList, tmember.name>
+  [ 95] objcall 706 ............................. pAllMemNumList.deleteProp(tmember.name)
+  [ 98] getprop 824 ............................. <pDynMemNumList>
+  [101] getlocal 2 .............................. <tmember>
+  [103] getobjprop 722 .......................... <tmember.name>
+  [106] pusharglist 2 ........................... <pDynMemNumList, tmember.name>
+  [108] objcall 563 ............................. <pDynMemNumList.getPos(tmember.name)>
+  [111] pushzero ................................ <0>
+  [112] gt ...................................... <pDynMemNumList.getPos(tmember.name) > 0>
+  [113] jmpifz [137] ............................ if pDynMemNumList.getPos(tmember.name) > 0 then
+  [116] getprop 824 ............................. <pDynMemNumList>
+  [119] getprop 824 ............................. <pDynMemNumList>
+  [122] getlocal 2 .............................. <tmember>
+  [124] getobjprop 722 .......................... <tmember.name>
+  [127] pusharglist 2 ........................... <pDynMemNumList, tmember.name>
+  [129] objcall 563 ............................. <pDynMemNumList.getPos(tmember.name)>
+  [132] pusharglistnoret 2 ...................... <pDynMemNumList, pDynMemNumList.getPos(tmember.name)>
+  [134] objcall 572 ............................. pDynMemNumList.deleteAt(pDynMemNumList.getPos(tmember.name))
+  [137] pushint8 1
+  [139] getlocal 1
+  [141] add
+  [142] setlocal 1
+  [144] endrepeat [ 32]
+  [146] pushcons 3 .............................. <"alias.index.field">
+  [148] pusharglist 1 ........................... <"alias.index.field">
+  [150] extcall 399 ............................. <getVariable("alias.index.field")>
+  [153] setlocal 4 .............................. tAliasIndex = getVariable("alias.index.field")
+  [155] getlocal 4 .............................. <tAliasIndex>
+  [157] getparam 1 .............................. <tCastNum>
+  [159] pusharglist 2 ........................... <tAliasIndex, tCastNum>
+  [161] extcall 43 .............................. <member(tAliasIndex, tCastNum)>
+  [163] getobjprop 705 .......................... <member(tAliasIndex, tCastNum).number>
+  [166] pushzero ................................ <0>
+  [167] gt ...................................... <member(tAliasIndex, tCastNum).number > 0>
+  [168] jmpifz [336] ............................ if member(tAliasIndex, tCastNum).number > 0 then
+  [171] getlocal 4 .............................. <tAliasIndex>
+  [173] getparam 1 .............................. <tCastNum>
+  [175] getfield ................................ <field(tAliasIndex, tCastNum)>
+  [176] setlocal 5 .............................. tAliasList = field(tAliasIndex, tCastNum)
+  [178] pushint8 1 .............................. <1>
+  [180] setlocal 1
+  [182] getlocal 1
+  [184] getlocal 5 .............................. <tAliasList>
+  [186] pushint8 4 .............................. <4>
+  [188] get 1 ................................... <the number of lines in tAliasList>
+  [190] lteq
+  [191] jmpifz [336] ............................ repeat with i = 1 to the number of lines in tAliasList
+  [194] getlocal 5 .............................. <tAliasList>
+  [196] pushsymb 644 ............................ <#line>
+  [199] getlocal 1 .............................. <i>
+  [201] pusharglist 3 ........................... <tAliasList, #line, i>
+  [203] objcall 315 ............................. <tAliasList.line[i]>
+  [206] setlocal 6 .............................. tLine = tAliasList.line[i]
+  [208] getlocal 6 .............................. <tLine>
+  [210] pusharglist 1 ........................... <tLine>
+  [212] extcall 318 ............................. <length(tLine)>
+  [215] pushint8 2 .............................. <2>
+  [217] gt ...................................... <length(tLine) > 2>
+  [218] jmpifz [327] ............................ if length(tLine) > 2 then
+  [221] pushzero ................................ <0>
+  [222] pushzero ................................ <0>
+  [223] pushzero ................................ <0>
+  [224] pushzero ................................ <0>
+  [225] pushint8 2 .............................. <2>
+  [227] getlocal 6 .............................. <tLine>
+  [229] pushint8 3 .............................. <3>
+  [231] get 1 ................................... <the number of items in tLine>
+  [233] pushzero ................................ <0>
+  [234] pushzero ................................ <0>
+  [235] getlocal 6 .............................. <tLine>
+  [237] getchunk ................................ <item 2 to (the number of items in tLine) of tLine>
+  [238] setlocal 7 .............................. tName = item 2 to (the number of items in tLine) of tLine
+  [240] getlocal 7 .............................. <tName>
+  [242] pushint8 12 ............................. <12>
+  [244] get 0 ................................... <the last char in tName>
+  [246] pushcons 19 ............................. <"*">
+  [248] eq ...................................... <the last char in tName = "*">
+  [249] jmpifz [276] ............................ if the last char in tName = "*" then
+  [252] getlocal 7 .............................. <tName>
+  [254] pushsymb 316 ............................ <#char>
+  [257] pushint8 1 .............................. <1>
+  [259] getlocal 7 .............................. <tName>
+  [261] pusharglist 1 ........................... <tName>
+  [263] extcall 318 ............................. <length(tName)>
+  [266] pushint8 1 .............................. <1>
+  [268] sub ..................................... <length(tName) - 1>
+  [269] pusharglist 4 ........................... <tName, #char, 1, length(tName) - 1>
+  [271] objcall 315 ............................. <tName.char[1..length(tName) - 1]>
+  [274] setlocal 7 .............................. tName = tName.char[1..length(tName) - 1]
+  [276] getprop 823 ............................. <pAllMemNumList>
+  [279] getlocal 7 .............................. <tName>
+  [281] pusharglist 2 ........................... <pAllMemNumList, tName>
+  [283] objcall 56 .............................. <pAllMemNumList[tName]>
+  [285] pusharglist 1 ........................... <pAllMemNumList[tName]>
+  [287] extcall 21 .............................. <voidp(pAllMemNumList[tName])>
+  [289] not ..................................... <not voidp(pAllMemNumList[tName])>
+  [290] jmpifz [327] ............................ if not voidp(pAllMemNumList[tName]) then
+  [293] pushzero ................................ <0>
+  [294] pushzero ................................ <0>
+  [295] pushzero ................................ <0>
+  [296] pushzero ................................ <0>
+  [297] pushint8 1 .............................. <1>
+  [299] pushzero ................................ <0>
+  [300] pushzero ................................ <0>
+  [301] pushzero ................................ <0>
+  [302] getlocal 6 .............................. <tLine>
+  [304] getchunk ................................ <item 1 of tLine>
+  [305] setlocal 8 .............................. tMemName = item 1 of tLine
+  [307] getlocal 8 .............................. <tMemName>
+  [309] pusharglist 1 ........................... <tMemName>
+  [311] extcall 21 .............................. <voidp(tMemName)>
+  [313] not ..................................... <not voidp(tMemName)>
+  [314] jmpifz [327] ............................ if not voidp(tMemName) then
+  [317] getprop 823 ............................. <pAllMemNumList>
+  [320] getlocal 8 .............................. <tMemName>
+  [322] pusharglistnoret 2 ...................... <pAllMemNumList, tMemName>
+  [324] objcall 706 ............................. pAllMemNumList.deleteProp(tMemName)
+  [327] pushint8 1
+  [329] getlocal 1
+  [331] add
+  [332] setlocal 1
+  [334] endrepeat [182]
+  [336] pushint8 1 .............................. <1>
+  [338] pusharglistnoret 1 ...................... <1>
+  [340] extcall 26 .............................. return 1
+  [342] ret
+end
+
+on replaceMember me, tExistingMemName, tReplacingMemName
+  [  0] getprop 823 ............................. <pAllMemNumList>
+  [  3] getparam 2 .............................. <tReplacingMemName>
+  [  5] pusharglist 2 ........................... <pAllMemNumList, tReplacingMemName>
+  [  7] objcall 56 .............................. <pAllMemNumList[tReplacingMemName]>
+  [  9] pusharglist 1 ........................... <pAllMemNumList[tReplacingMemName]>
+  [ 11] extcall 21 .............................. <voidp(pAllMemNumList[tReplacingMemName])>
+  [ 13] jmpifz [ 21] ............................ if voidp(pAllMemNumList[tReplacingMemName]) then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 26 .............................. return 0
+  [ 21] getprop 823 ............................. <pAllMemNumList>
+  [ 24] getparam 1 .............................. <tExistingMemName>
+  [ 26] getprop 823 ............................. <pAllMemNumList>
+  [ 29] getparam 2 .............................. <tReplacingMemName>
+  [ 31] pusharglist 2 ........................... <pAllMemNumList, tReplacingMemName>
+  [ 33] objcall 56 .............................. <pAllMemNumList[tReplacingMemName]>
+  [ 35] pusharglistnoret 3 ...................... <pAllMemNumList, tExistingMemName, pAllMemNumList[tReplacingMemName]>
+  [ 37] objcall 25 .............................. pAllMemNumList[tExistingMemName] = pAllMemNumList[tReplacingMemName]
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] pusharglistnoret 1 ...................... <1>
+  [ 43] extcall 26 .............................. return 1
+  [ 45] ret
+end
+
+on exists me, tMemName
+  [  0] getprop 823 ............................. <pAllMemNumList>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pAllMemNumList, tMemName>
+  [  7] objcall 56 .............................. <pAllMemNumList[tMemName]>
+  [  9] pusharglist 1 ........................... <pAllMemNumList[tMemName]>
+  [ 11] extcall 21 .............................. <voidp(pAllMemNumList[tMemName])>
+  [ 13] not ..................................... <not voidp(pAllMemNumList[tMemName])>
+  [ 14] pusharglistnoret 1 ...................... <not voidp(pAllMemNumList[tMemName])>
+  [ 16] extcall 26 .............................. return not voidp(pAllMemNumList[tMemName])
+  [ 18] ret
+end
+
+on getmemnum me, tMemName
+  [  0] getprop 823 ............................. <pAllMemNumList>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pAllMemNumList, tMemName>
+  [  7] objcall 56 .............................. <pAllMemNumList[tMemName]>
+  [  9] setlocal 0 .............................. tMemNum = pAllMemNumList[tMemName]
+  [ 11] getlocal 0 .............................. <tMemNum>
+  [ 13] pusharglist 1 ........................... <tMemNum>
+  [ 15] extcall 21 .............................. <voidp(tMemNum)>
+  [ 17] jmpifz [ 23] ............................ if voidp(tMemNum) then
+  [ 20] pushzero ................................ <0>
+  [ 21] setlocal 0 .............................. tMemNum = 0
+  [ 23] getlocal 0 .............................. <tMemNum>
+  [ 25] pusharglistnoret 1 ...................... <tMemNum>
+  [ 27] extcall 26 .............................. return tMemNum
+  [ 29] ret
+end
+
+on print me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getprop 823 ............................. <pAllMemNumList>
+  [  9] getobjprop 23 ........................... <pAllMemNumList.count>
+  [ 11] lteq
+  [ 12] jmpifz [ 51] ............................ repeat with i = 1 to pAllMemNumList.count
+  [ 15] getprop 823 ............................. <pAllMemNumList>
+  [ 18] getlocal 0 .............................. <i>
+  [ 20] pusharglist 2 ........................... <pAllMemNumList, i>
+  [ 22] objcall 24 .............................. <pAllMemNumList.getPropAt(i)>
+  [ 24] pushcons 20 ............................. <"--">
+  [ 26] joinpadstr .............................. <pAllMemNumList.getPropAt(i) && "--">
+  [ 27] getprop 823 ............................. <pAllMemNumList>
+  [ 30] getlocal 0 .............................. <i>
+  [ 32] pusharglist 2 ........................... <pAllMemNumList, i>
+  [ 34] objcall 56 .............................. <pAllMemNumList[i]>
+  [ 36] joinpadstr .............................. <pAllMemNumList.getPropAt(i) && "--" && pAllMemNumList[i]>
+  [ 37] pusharglistnoret 1 ...................... <pAllMemNumList.getPropAt(i) && "--" && pAllMemNumList[i]>
+  [ 39] extcall 690 ............................. put pAllMemNumList.getPropAt(i) && "--" && pAllMemNumList[i]
+  [ 42] pushint8 1
+  [ 44] getlocal 0
+  [ 46] add
+  [ 47] setlocal 0
+  [ 49] endrepeat [  4]
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] pusharglistnoret 1 ...................... <1>
+  [ 55] extcall 26 .............................. return 1
+  [ 57] ret
+end
+
+on clearMemNumLists me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 823 ............................. pAllMemNumList = [:]
+  [  6] getprop 823 ............................. <pAllMemNumList>
+  [  9] pusharglistnoret 1 ...................... <pAllMemNumList>
+  [ 11] objcall 686 ............................. pAllMemNumList.sort()
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglistnoret 1 ...................... <1>
+  [ 18] extcall 26 .............................. return 1
+  [ 20] ret
+end
+
+on emptyDynamicBin me
+  [  0] getprop 826 ............................. <pBin>
+  [  3] pushint8 2 .............................. <2>
+  [  5] get 8 ................................... <the number of castMembers of castLib pBin>
+  [  7] setlocal 0 .............................. tMemberAmount = the number of castMembers of castLib pBin
+  [  9] pushint8 1 .............................. <1>
+  [ 11] setlocal 1
+  [ 13] getlocal 1
+  [ 15] getlocal 0 .............................. <tMemberAmount>
+  [ 17] lteq
+  [ 18] jmpifz [ 60] ............................ repeat with i = 1 to tMemberAmount
+  [ 21] getlocal 1 .............................. <i>
+  [ 23] getprop 826 ............................. <pBin>
+  [ 26] pusharglist 2 ........................... <i, pBin>
+  [ 28] extcall 43 .............................. <member(i, pBin)>
+  [ 30] setlocal 2 .............................. tmember = member(i, pBin)
+  [ 32] getlocal 2 .............................. <tmember>
+  [ 34] getobjprop 501 .......................... <tmember.type>
+  [ 37] pushsymb 855 ............................ <#empty>
+  [ 40] nteq .................................... <tmember.type <> #empty>
+  [ 41] jmpifz [ 51] ............................ if tmember.type <> #empty then
+  [ 44] getlocal 2 .............................. <tmember>
+  [ 46] pusharglistnoret 1 ...................... <tmember>
+  [ 48] objcall 833 ............................. tmember.erase()
+  [ 51] pushint8 1
+  [ 53] getlocal 1
+  [ 55] add
+  [ 56] setlocal 1
+  [ 58] endrepeat [ 13]
+  [ 60] pusharglist 0 ........................... <[]>
+  [ 62] pushlist ................................ <[]>
+  [ 63] setprop 824 ............................. pDynMemNumList = []
+  [ 66] pusharglist 0 ........................... <[]>
+  [ 68] pushlist ................................ <[]>
+  [ 69] setprop 825 ............................. pBmpMemNumList = []
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglistnoret 1 ...................... <1>
+  [ 76] extcall 26 .............................. return 1
+  [ 78] ret
+end
+
+on deleteDynamicMembers me
+  [  0] getprop 824 ............................. <pDynMemNumList>
+  [  3] peek 0
+  [  5] pusharglist 1
+  [  7] extcall 23
+  [  9] pushint8 1
+  [ 11] peek 0
+  [ 13] peek 2
+  [ 15] lteq
+  [ 16] jmpifz [ 45] ............................ repeat with tMemNum in pDynMemNumList
+  [ 19] peek 2
+  [ 21] peek 1
+  [ 23] pusharglist 2
+  [ 25] extcall 56
+  [ 27] setlocal 0
+  [ 29] getlocal 0 .............................. <tMemNum>
+  [ 31] pusharglist 1 ........................... <tMemNum>
+  [ 33] extcall 43 .............................. <member(tMemNum)>
+  [ 35] pusharglistnoret 1 ...................... <member(tMemNum)>
+  [ 37] objcall 833 ............................. member(tMemNum).erase()
+  [ 40] pushint8 1
+  [ 42] add
+  [ 43] endrepeat [ 11]
+  [ 45] pop 3
+  [ 47] getprop 825 ............................. <pBmpMemNumList>
+  [ 50] peek 0
+  [ 52] pusharglist 1
+  [ 54] extcall 23
+  [ 56] pushint8 1
+  [ 58] peek 0
+  [ 60] peek 2
+  [ 62] lteq
+  [ 63] jmpifz [ 92] ............................ repeat with tMemNum in pBmpMemNumList
+  [ 66] peek 2
+  [ 68] peek 1
+  [ 70] pusharglist 2
+  [ 72] extcall 56
+  [ 74] setlocal 0
+  [ 76] getlocal 0 .............................. <tMemNum>
+  [ 78] pusharglist 1 ........................... <tMemNum>
+  [ 80] extcall 43 .............................. <member(tMemNum)>
+  [ 82] pusharglistnoret 1 ...................... <member(tMemNum)>
+  [ 84] objcall 833 ............................. member(tMemNum).erase()
+  [ 87] pushint8 1
+  [ 89] add
+  [ 90] endrepeat [ 58]
+  [ 92] pop 3
+  [ 94] pusharglist 0 ........................... <[]>
+  [ 96] pushlist ................................ <[]>
+  [ 97] setprop 824 ............................. pDynMemNumList = []
+  [100] pusharglist 0 ........................... <[]>
+  [102] pushlist ................................ <[]>
+  [103] setprop 825 ............................. pBmpMemNumList = []
+  [106] pushint8 1 .............................. <1>
+  [108] pusharglistnoret 1 ...................... <1>
+  [110] extcall 26 .............................. return 1
+  [112] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

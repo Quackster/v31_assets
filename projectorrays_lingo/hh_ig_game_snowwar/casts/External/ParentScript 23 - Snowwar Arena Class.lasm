@@ -1,0 +1,198 @@
+property pFrameworkId
+
+on construct me
+  [  0] pushcons 0 .............................. <"snowwar.gamesystem.id">
+  [  2] pusharglist 1 ........................... <"snowwar.gamesystem.id">
+  [  4] extcall 265 ............................. <getVariable("snowwar.gamesystem.id")>
+  [  7] setprop 879 ............................. pFrameworkId = getVariable("snowwar.gamesystem.id")
+  [ 10] pushsymb 880 ............................ <#gamesystem_getfacade>
+  [ 13] pushcons 0 .............................. <"snowwar.gamesystem.id">
+  [ 15] pusharglist 1 ........................... <"snowwar.gamesystem.id">
+  [ 17] extcall 265 ............................. <getVariable("snowwar.gamesystem.id")>
+  [ 20] pusharglistnoret 2 ...................... <#gamesystem_getfacade, getVariable("snowwar.gamesystem.id")>
+  [ 22] extcall 521 ............................. executeMessage(#gamesystem_getfacade, getVariable("snowwar.gamesystem.id"))
+  [ 25] pushsymb 455 ............................ <#create_user>
+  [ 28] getparam 0 .............................. <me>
+  [ 30] pusharglist 1 ........................... <me>
+  [ 32] objcall 414 ............................. <me.getID()>
+  [ 35] pushsymb 877 ............................ <#handleUserCreated>
+  [ 38] pusharglistnoret 3 ...................... <#create_user, me.getID(), #handleUserCreated>
+  [ 40] extcall 454 ............................. registerMessage(#create_user, me.getID(), #handleUserCreated)
+  [ 43] pushsymb 316 ............................ <#game_started>
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pusharglist 1 ........................... <me>
+  [ 50] objcall 414 ............................. <me.getID()>
+  [ 53] pushsymb 878 ............................ <#hideArrowHiliter>
+  [ 56] pusharglistnoret 3 ...................... <#game_started, me.getID(), #hideArrowHiliter>
+  [ 58] extcall 454 ............................. registerMessage(#game_started, me.getID(), #hideArrowHiliter)
+  [ 61] pushsymb 881 ............................ <#spectatorMode_off>
+  [ 64] getparam 0 .............................. <me>
+  [ 66] pusharglist 1 ........................... <me>
+  [ 68] objcall 414 ............................. <me.getID()>
+  [ 71] pushsymb 876 ............................ <#handleSpectatorModeOff>
+  [ 74] pusharglistnoret 3 ...................... <#spectatorMode_off, me.getID(), #handleSpectatorModeOff>
+  [ 76] extcall 454 ............................. registerMessage(#spectatorMode_off, me.getID(), #handleSpectatorModeOff)
+  [ 79] pushsymb 882 ............................ <#SetMinigameHandler>
+  [ 82] pushcons 1 .............................. <"snowwar.minigamehandler.class">
+  [ 84] pusharglist 1 ........................... <"snowwar.minigamehandler.class">
+  [ 86] extcall 220 ............................. <getClassVariable("snowwar.minigamehandler.class")>
+  [ 88] pusharglistnoret 2 ...................... <#SetMinigameHandler, getClassVariable("snowwar.minigamehandler.class")>
+  [ 90] extcall 521 ............................. executeMessage(#SetMinigameHandler, getClassVariable("snowwar.minigamehandler.class"))
+  [ 93] pushsymb 883 ............................ <#pause_messeger_update>
+  [ 96] pusharglistnoret 1 ...................... <#pause_messeger_update>
+  [ 98] extcall 521 ............................. executeMessage(#pause_messeger_update)
+  [101] pushint8 1 .............................. <1>
+  [103] pusharglistnoret 1 ...................... <1>
+  [105] extcall 24 .............................. return 1
+  [107] ret ..................................... exit
+  [108] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 455 ............................ <#create_user>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 414 ............................. <me.getID()>
+  [ 10] pusharglistnoret 2 ...................... <#create_user, me.getID()>
+  [ 12] extcall 456 ............................. unregisterMessage(#create_user, me.getID())
+  [ 15] pushsymb 316 ............................ <#game_started>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pusharglist 1 ........................... <me>
+  [ 22] objcall 414 ............................. <me.getID()>
+  [ 25] pusharglistnoret 2 ...................... <#game_started, me.getID()>
+  [ 27] extcall 456 ............................. unregisterMessage(#game_started, me.getID())
+  [ 30] pushsymb 884 ............................ <#gamesystem_removefacade>
+  [ 33] pushcons 0 .............................. <"snowwar.gamesystem.id">
+  [ 35] pusharglist 1 ........................... <"snowwar.gamesystem.id">
+  [ 37] extcall 265 ............................. <getVariable("snowwar.gamesystem.id")>
+  [ 40] pusharglistnoret 2 ...................... <#gamesystem_removefacade, getVariable("snowwar.gamesystem.id")>
+  [ 42] extcall 521 ............................. executeMessage(#gamesystem_removefacade, getVariable("snowwar.gamesystem.id"))
+  [ 45] pushsymb 885 ............................ <#resume_messeger_update>
+  [ 48] pusharglistnoret 1 ...................... <#resume_messeger_update>
+  [ 50] extcall 521 ............................. executeMessage(#resume_messeger_update)
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] pusharglistnoret 1 ...................... <1>
+  [ 57] extcall 24 .............................. return 1
+  [ 59] ret ..................................... exit
+  [ 60] ret
+end
+
+on prepare me
+  [  0] pushsymb 886 ............................ <#hideInfoStand>
+  [  3] pusharglistnoret 1 ...................... <#hideInfoStand>
+  [  5] extcall 521 ............................. executeMessage(#hideInfoStand)
+  [  8] pushsymb 568 ............................ <#room_interface>
+  [ 11] pusharglist 1 ........................... <#room_interface>
+  [ 13] extcall 51 .............................. <getObject(#room_interface)>
+  [ 15] setlocal 0 .............................. tRoomInt = getObject(#room_interface)
+  [ 17] getlocal 0 .............................. <tRoomInt>
+  [ 19] pushzero ................................ <0>
+  [ 20] nteq .................................... <tRoomInt <> 0>
+  [ 21] jmpifz [ 65] ............................ if tRoomInt <> 0 then
+  [ 24] getprop 879 ............................. <pFrameworkId>
+  [ 27] pusharglist 1 ........................... <pFrameworkId>
+  [ 29] extcall 51 .............................. <getObject(pFrameworkId)>
+  [ 31] pushzero ................................ <0>
+  [ 32] eq ...................................... <getObject(pFrameworkId) = 0>
+  [ 33] jmpifz [ 41] ............................ if getObject(pFrameworkId) = 0 then
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 1 ...................... <0>
+  [ 39] extcall 24 .............................. return 0
+  [ 41] getprop 879 ............................. <pFrameworkId>
+  [ 44] pusharglist 1 ........................... <pFrameworkId>
+  [ 46] extcall 51 .............................. <getObject(pFrameworkId)>
+  [ 48] pusharglist 1 ........................... <getObject(pFrameworkId)>
+  [ 50] objcall 317 ............................. <getObject(pFrameworkId).getSpectatorModeFlag()>
+  [ 53] pushzero ................................ <0>
+  [ 54] eq ...................................... <getObject(pFrameworkId).getSpectatorModeFlag() = 0>
+  [ 55] jmpifz [ 65] ............................ if getObject(pFrameworkId).getSpectatorModeFlag() = 0 then
+  [ 58] getlocal 0 .............................. <tRoomInt>
+  [ 60] pusharglistnoret 1 ...................... <tRoomInt>
+  [ 62] objcall 887 ............................. tRoomInt.hideRoomBar()
+  [ 65] pushsymb 889 ............................ <#info>
+  [ 68] pusharglist 1 ........................... <#info>
+  [ 70] extcall 888 ............................. <getConnection(#info)>
+  [ 73] pushcons 2 .............................. <"G_OBJS">
+  [ 75] pusharglistnoret 2 ...................... <getConnection(#info), "G_OBJS">
+  [ 77] objcall 890 ............................. getConnection(#info).send("G_OBJS")
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] pusharglistnoret 1 ...................... <1>
+  [ 84] extcall 24 .............................. return 1
+  [ 86] ret ..................................... exit
+  [ 87] ret
+end
+
+on handleSpectatorModeOff me
+  [  0] getprop 879 ............................. <pFrameworkId>
+  [  3] pusharglist 1 ........................... <pFrameworkId>
+  [  5] extcall 51 .............................. <getObject(pFrameworkId)>
+  [  7] pushzero ................................ <0>
+  [  8] eq ...................................... <getObject(pFrameworkId) = 0>
+  [  9] jmpifz [ 17] ............................ if getObject(pFrameworkId) = 0 then
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 1 ...................... <0>
+  [ 15] extcall 24 .............................. return 0
+  [ 17] getprop 879 ............................. <pFrameworkId>
+  [ 20] pusharglist 1 ........................... <pFrameworkId>
+  [ 22] extcall 51 .............................. <getObject(pFrameworkId)>
+  [ 24] pusharglistnoret 1 ...................... <getObject(pFrameworkId)>
+  [ 26] objcall 891 ............................. getObject(pFrameworkId).enterLounge()
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] pusharglistnoret 1 ...................... <1>
+  [ 33] extcall 24 .............................. return 1
+  [ 35] ret ..................................... exit
+  [ 36] ret
+end
+
+on handleUserCreated me, tName, tUserStrId
+  [  0] pushsymb 568 ............................ <#room_interface>
+  [  3] pusharglist 1 ........................... <#room_interface>
+  [  5] extcall 51 .............................. <getObject(#room_interface)>
+  [  7] setlocal 0 .............................. tRoomInt = getObject(#room_interface)
+  [  9] getlocal 0 .............................. <tRoomInt>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomInt = 0>
+  [ 13] jmpifz [ 21] ............................ if tRoomInt = 0 then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 24 .............................. return 0
+  [ 21] getparam 1 .............................. <tName>
+  [ 23] pushsymb 52 ............................. <#session>
+  [ 25] pusharglist 1 ........................... <#session>
+  [ 27] extcall 51 .............................. <getObject(#session)>
+  [ 29] pushsymb 53 ............................. <#userName>
+  [ 31] pusharglist 2 ........................... <getObject(#session), #userName>
+  [ 33] objcall 54 .............................. <getObject(#session).GET(#userName)>
+  [ 35] eq ...................................... <tName = getObject(#session).GET(#userName)>
+  [ 36] jmpifz [ 48] ............................ if tName = getObject(#session).GET(#userName) then
+  [ 39] getlocal 0 .............................. <tRoomInt>
+  [ 41] getparam 2 .............................. <tUserStrId>
+  [ 43] pusharglistnoret 2 ...................... <tRoomInt, tUserStrId>
+  [ 45] objcall 892 ............................. tRoomInt.showArrowHiliter(tUserStrId)
+  [ 48] pushint8 1 .............................. <1>
+  [ 50] pusharglistnoret 1 ...................... <1>
+  [ 52] extcall 24 .............................. return 1
+  [ 54] ret ..................................... exit
+  [ 55] ret
+end
+
+on hideArrowHiliter me
+  [  0] pushsymb 568 ............................ <#room_interface>
+  [  3] pusharglist 1 ........................... <#room_interface>
+  [  5] extcall 51 .............................. <getObject(#room_interface)>
+  [  7] setlocal 0 .............................. tRoomInt = getObject(#room_interface)
+  [  9] getlocal 0 .............................. <tRoomInt>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomInt = 0>
+  [ 13] jmpifz [ 21] ............................ if tRoomInt = 0 then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 24 .............................. return 0
+  [ 21] getlocal 0 .............................. <tRoomInt>
+  [ 23] pusharglist 1 ........................... <tRoomInt>
+  [ 25] objcall 878 ............................. <tRoomInt.hideArrowHiliter()>
+  [ 28] pusharglistnoret 1 ...................... <tRoomInt.hideArrowHiliter()>
+  [ 30] extcall 24 .............................. return tRoomInt.hideArrowHiliter()
+  [ 32] ret ..................................... exit
+  [ 33] ret
+end

@@ -1,0 +1,624 @@
+on construct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 0 ........................... <[:]>
+  [  4] pushproplist ............................ <[:]>
+  [  5] setobjprop 685 .......................... me.pItemList = [:]
+  [  8] getparam 0 .............................. <me>
+  [ 10] getchainedprop 685 ...................... <me.pItemList>
+  [ 13] pusharglistnoret 1 ...................... <me.pItemList>
+  [ 15] objcall 686 ............................. me.pItemList.sort()
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 26 .............................. return 1
+  [ 24] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 0 ........................... <[:]>
+  [  4] pushproplist ............................ <[:]>
+  [  5] setobjprop 685 .......................... me.pItemList = [:]
+  [  8] pushint8 1 .............................. <1>
+  [ 10] pusharglistnoret 1 ...................... <1>
+  [ 12] extcall 26 .............................. return 1
+  [ 14] ret
+end
+
+on create me, tVariable, tValue
+  [  0] getparam 1 .............................. <tVariable>
+  [  2] pusharglist 1 ........................... <tVariable>
+  [  4] extcall 39 .............................. <stringp(tVariable)>
+  [  6] not ..................................... <not stringp(tVariable)>
+  [  7] getparam 1 .............................. <tVariable>
+  [  9] pusharglist 1 ........................... <tVariable>
+  [ 11] extcall 48 .............................. <symbolp(tVariable)>
+  [ 13] not ..................................... <not symbolp(tVariable)>
+  [ 14] and ..................................... <not stringp(tVariable) and not symbolp(tVariable)>
+  [ 15] jmpifz [ 37] ............................ if not stringp(tVariable) and not symbolp(tVariable) then
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushcons 0 .............................. <"String or symbol expected:">
+  [ 22] getparam 1 .............................. <tVariable>
+  [ 24] joinpadstr .............................. <"String or symbol expected:" && tVariable>
+  [ 25] pushsymb 95 ............................. <#create>
+  [ 27] pushsymb 41 ............................. <#major>
+  [ 29] pusharglist 4 ........................... <me, "String or symbol expected:" && tVariable, #create, #major>
+  [ 31] extcall 40 .............................. <error(me, "String or symbol expected:" && tVariable, #create, #major)>
+  [ 33] pusharglistnoret 1 ...................... <error(me, "String or symbol expected:" && tVariable, #create, #major)>
+  [ 35] extcall 26 .............................. return error(me, "String or symbol expected:" && tVariable, #create, #major)
+  [ 37] getparam 0 .............................. <me>
+  [ 39] getobjprop 685 .......................... <me.pItemList>
+  [ 42] getparam 1 .............................. <tVariable>
+  [ 44] getparam 2 .............................. <tValue>
+  [ 46] pusharglistnoret 3 ...................... <me.pItemList, tVariable, tValue>
+  [ 48] extcall 141 ............................. setaProp(me.pItemList, tVariable, tValue)
+  [ 50] pushint8 1 .............................. <1>
+  [ 52] pusharglistnoret 1 ...................... <1>
+  [ 54] extcall 26 .............................. return 1
+  [ 56] ret
+end
+
+on set me, tVariable, tValue
+  [  0] getparam 1 .............................. <tVariable>
+  [  2] pusharglist 1 ........................... <tVariable>
+  [  4] extcall 39 .............................. <stringp(tVariable)>
+  [  6] not ..................................... <not stringp(tVariable)>
+  [  7] getparam 1 .............................. <tVariable>
+  [  9] pusharglist 1 ........................... <tVariable>
+  [ 11] extcall 48 .............................. <symbolp(tVariable)>
+  [ 13] not ..................................... <not symbolp(tVariable)>
+  [ 14] and ..................................... <not stringp(tVariable) and not symbolp(tVariable)>
+  [ 15] jmpifz [ 37] ............................ if not stringp(tVariable) and not symbolp(tVariable) then
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushcons 0 .............................. <"String or symbol expected:">
+  [ 22] getparam 1 .............................. <tVariable>
+  [ 24] joinpadstr .............................. <"String or symbol expected:" && tVariable>
+  [ 25] pushsymb 62 ............................. <#set>
+  [ 27] pushsymb 41 ............................. <#major>
+  [ 29] pusharglist 4 ........................... <me, "String or symbol expected:" && tVariable, #set, #major>
+  [ 31] extcall 40 .............................. <error(me, "String or symbol expected:" && tVariable, #set, #major)>
+  [ 33] pusharglistnoret 1 ...................... <error(me, "String or symbol expected:" && tVariable, #set, #major)>
+  [ 35] extcall 26 .............................. return error(me, "String or symbol expected:" && tVariable, #set, #major)
+  [ 37] getparam 0 .............................. <me>
+  [ 39] getobjprop 685 .......................... <me.pItemList>
+  [ 42] getparam 1 .............................. <tVariable>
+  [ 44] getparam 2 .............................. <tValue>
+  [ 46] pusharglistnoret 3 ...................... <me.pItemList, tVariable, tValue>
+  [ 48] extcall 141 ............................. setaProp(me.pItemList, tVariable, tValue)
+  [ 50] pushint8 1 .............................. <1>
+  [ 52] pusharglistnoret 1 ...................... <1>
+  [ 54] extcall 26 .............................. return 1
+  [ 56] ret
+end
+
+on GET me, tVariable, tDefault
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 685 ...................... <me.pItemList>
+  [  5] getparam 1 .............................. <tVariable>
+  [  7] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [  9] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 11] setlocal 0 .............................. tValue = me.pItemList.getaProp(tVariable)
+  [ 13] getlocal 0 .............................. <tValue>
+  [ 15] pusharglist 1 ........................... <tValue>
+  [ 17] extcall 21 .............................. <voidp(tValue)>
+  [ 19] jmpifz [ 81] ............................ if voidp(tValue) then
+  [ 22] pushcons 1 .............................. <"Variable not found:">
+  [ 24] pushcons 2 .............................. <QUOTE>
+  [ 26] joinpadstr .............................. <"Variable not found:" && QUOTE>
+  [ 27] getparam 1 .............................. <tVariable>
+  [ 29] joinstr ................................. <"Variable not found:" && QUOTE & tVariable>
+  [ 30] pushcons 2 .............................. <QUOTE>
+  [ 32] joinstr ................................. <"Variable not found:" && QUOTE & tVariable & QUOTE>
+  [ 33] setlocal 1 .............................. tError = "Variable not found:" && QUOTE & tVariable & QUOTE
+  [ 35] getparam 2 .............................. <tDefault>
+  [ 37] pusharglist 1 ........................... <tDefault>
+  [ 39] extcall 21 .............................. <voidp(tDefault)>
+  [ 41] not ..................................... <not voidp(tDefault)>
+  [ 42] jmpifz [ 65] ............................ if not voidp(tDefault) then / else
+  [ 45] getparam 2 .............................. <tDefault>
+  [ 47] setlocal 0 .............................. tValue = tDefault
+  [ 49] getlocal 1 .............................. <tError>
+  [ 51] pushcons 3 .............................. <RETURN>
+  [ 53] joinstr ................................. <tError & RETURN>
+  [ 54] pushcons 4 .............................. <"Using given default:">
+  [ 56] joinstr ................................. <tError & RETURN & "Using given default:">
+  [ 57] getparam 2 .............................. <tDefault>
+  [ 59] joinpadstr .............................. <tError & RETURN & "Using given default:" && tDefault>
+  [ 60] setlocal 1 .............................. tError = tError & RETURN & "Using given default:" && tDefault
+  [ 62] jmp [ 68]
+  [ 65] pushzero ................................ <0>
+  [ 66] setlocal 0 .............................. tValue = 0
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getlocal 1 .............................. <tError>
+  [ 72] pushsymb 104 ............................ <#GET>
+  [ 74] pushsymb 718 ............................ <#minor>
+  [ 77] pusharglistnoret 4 ...................... <me, tError, #GET, #minor>
+  [ 79] extcall 40 .............................. error(me, tError, #GET, #minor)
+  [ 81] getlocal 0 .............................. <tValue>
+  [ 83] pusharglistnoret 1 ...................... <tValue>
+  [ 85] extcall 26 .............................. return tValue
+  [ 87] ret
+end
+
+on getInt me, tVariable, tDefault
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 685 ...................... <me.pItemList>
+  [  5] getparam 1 .............................. <tVariable>
+  [  7] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [  9] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 11] pusharglist 1 ........................... <me.pItemList.getaProp(tVariable)>
+  [ 13] extcall 768 ............................. <integer(me.pItemList.getaProp(tVariable))>
+  [ 16] setlocal 0 .............................. tValue = integer(me.pItemList.getaProp(tVariable))
+  [ 18] getlocal 0 .............................. <tValue>
+  [ 20] pusharglist 1 ........................... <tValue>
+  [ 22] extcall 752 ............................. <integerp(tValue)>
+  [ 25] not ..................................... <not integerp(tValue)>
+  [ 26] jmpifz [ 83] ............................ if not integerp(tValue) then
+  [ 29] pushcons 1 .............................. <"Variable not found:">
+  [ 31] pushcons 2 .............................. <QUOTE>
+  [ 33] joinpadstr .............................. <"Variable not found:" && QUOTE>
+  [ 34] getparam 1 .............................. <tVariable>
+  [ 36] joinstr ................................. <"Variable not found:" && QUOTE & tVariable>
+  [ 37] pushcons 2 .............................. <QUOTE>
+  [ 39] joinstr ................................. <"Variable not found:" && QUOTE & tVariable & QUOTE>
+  [ 40] setlocal 1 .............................. tError = "Variable not found:" && QUOTE & tVariable & QUOTE
+  [ 42] getparam 2 .............................. <tDefault>
+  [ 44] pusharglist 1 ........................... <tDefault>
+  [ 46] extcall 21 .............................. <voidp(tDefault)>
+  [ 48] not ..................................... <not voidp(tDefault)>
+  [ 49] jmpifz [ 69] ............................ if not voidp(tDefault) then
+  [ 52] getparam 2 .............................. <tDefault>
+  [ 54] setlocal 0 .............................. tValue = tDefault
+  [ 56] getlocal 1 .............................. <tError>
+  [ 58] pushcons 3 .............................. <RETURN>
+  [ 60] joinstr ................................. <tError & RETURN>
+  [ 61] pushcons 4 .............................. <"Using given default:">
+  [ 63] joinstr ................................. <tError & RETURN & "Using given default:">
+  [ 64] getparam 2 .............................. <tDefault>
+  [ 66] joinpadstr .............................. <tError & RETURN & "Using given default:" && tDefault>
+  [ 67] setlocal 1 .............................. tError = tError & RETURN & "Using given default:" && tDefault
+  [ 69] getparam 0 .............................. <me>
+  [ 71] getlocal 1 .............................. <tError>
+  [ 73] pushsymb 408 ............................ <#getInt>
+  [ 76] pushsymb 718 ............................ <#minor>
+  [ 79] pusharglistnoret 4 ...................... <me, tError, #getInt, #minor>
+  [ 81] extcall 40 .............................. error(me, tError, #getInt, #minor)
+  [ 83] getlocal 0 .............................. <tValue>
+  [ 85] pusharglistnoret 1 ...................... <tValue>
+  [ 87] extcall 26 .............................. return tValue
+  [ 89] ret
+end
+
+on getString me, tVariable, tDefault
+  [  0] pushcons 5 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tValue = EMPTY
+  [  4] getparam 0 .............................. <me>
+  [  6] getchainedprop 685 ...................... <me.pItemList>
+  [  9] getparam 1 .............................. <tVariable>
+  [ 11] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [ 13] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 33 .............................. <VOID>
+  [ 19] eq ...................................... <me.pItemList.getaProp(tVariable) = VOID>
+  [ 20] jmpifz [ 87] ............................ if me.pItemList.getaProp(tVariable) = VOID then / else
+  [ 23] pushcons 1 .............................. <"Variable not found:">
+  [ 25] pushcons 2 .............................. <QUOTE>
+  [ 27] joinpadstr .............................. <"Variable not found:" && QUOTE>
+  [ 28] getparam 1 .............................. <tVariable>
+  [ 30] joinstr ................................. <"Variable not found:" && QUOTE & tVariable>
+  [ 31] pushcons 2 .............................. <QUOTE>
+  [ 33] joinstr ................................. <"Variable not found:" && QUOTE & tVariable & QUOTE>
+  [ 34] setlocal 1 .............................. tError = "Variable not found:" && QUOTE & tVariable & QUOTE
+  [ 36] getparam 2 .............................. <tDefault>
+  [ 38] pusharglist 1 ........................... <tDefault>
+  [ 40] extcall 21 .............................. <voidp(tDefault)>
+  [ 42] not ..................................... <not voidp(tDefault)>
+  [ 43] getparam 2 .............................. <tDefault>
+  [ 45] pusharglist 1 ........................... <tDefault>
+  [ 47] extcall 39 .............................. <stringp(tDefault)>
+  [ 49] and ..................................... <not voidp(tDefault) and stringp(tDefault)>
+  [ 50] jmpifz [ 70] ............................ if not voidp(tDefault) and stringp(tDefault) then
+  [ 53] getparam 2 .............................. <tDefault>
+  [ 55] setlocal 0 .............................. tValue = tDefault
+  [ 57] getlocal 1 .............................. <tError>
+  [ 59] pushcons 3 .............................. <RETURN>
+  [ 61] joinstr ................................. <tError & RETURN>
+  [ 62] pushcons 4 .............................. <"Using given default:">
+  [ 64] joinstr ................................. <tError & RETURN & "Using given default:">
+  [ 65] getparam 2 .............................. <tDefault>
+  [ 67] joinpadstr .............................. <tError & RETURN & "Using given default:" && tDefault>
+  [ 68] setlocal 1 .............................. tError = tError & RETURN & "Using given default:" && tDefault
+  [ 70] getparam 0 .............................. <me>
+  [ 72] getlocal 1 .............................. <tError>
+  [ 74] pushsymb 409 ............................ <#getString>
+  [ 77] pushsymb 718 ............................ <#minor>
+  [ 80] pusharglistnoret 4 ...................... <me, tError, #getString, #minor>
+  [ 82] extcall 40 .............................. error(me, tError, #getString, #minor)
+  [ 84] jmp [105]
+  [ 87] getparam 0 .............................. <me>
+  [ 89] getchainedprop 685 ...................... <me.pItemList>
+  [ 92] getparam 1 .............................. <tVariable>
+  [ 94] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [ 96] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 98] pusharglist 1 ........................... <me.pItemList.getaProp(tVariable)>
+  [100] extcall 639 ............................. <string(me.pItemList.getaProp(tVariable))>
+  [103] setlocal 0 .............................. tValue = string(me.pItemList.getaProp(tVariable))
+  [105] getlocal 0 .............................. <tValue>
+  [107] pusharglistnoret 1 ...................... <tValue>
+  [109] extcall 26 .............................. return tValue
+  [111] ret
+end
+
+on getSymbol me, tVariable, tDefault
+  [  0] pushcons 5 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tValue = EMPTY
+  [  4] getparam 0 .............................. <me>
+  [  6] getchainedprop 685 ...................... <me.pItemList>
+  [  9] getparam 1 .............................. <tVariable>
+  [ 11] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [ 13] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 33 .............................. <VOID>
+  [ 19] eq ...................................... <me.pItemList.getaProp(tVariable) = VOID>
+  [ 20] jmpifz [ 87] ............................ if me.pItemList.getaProp(tVariable) = VOID then / else
+  [ 23] pushcons 1 .............................. <"Variable not found:">
+  [ 25] pushcons 2 .............................. <QUOTE>
+  [ 27] joinpadstr .............................. <"Variable not found:" && QUOTE>
+  [ 28] getparam 1 .............................. <tVariable>
+  [ 30] joinstr ................................. <"Variable not found:" && QUOTE & tVariable>
+  [ 31] pushcons 2 .............................. <QUOTE>
+  [ 33] joinstr ................................. <"Variable not found:" && QUOTE & tVariable & QUOTE>
+  [ 34] setlocal 1 .............................. tError = "Variable not found:" && QUOTE & tVariable & QUOTE
+  [ 36] getparam 2 .............................. <tDefault>
+  [ 38] pusharglist 1 ........................... <tDefault>
+  [ 40] extcall 21 .............................. <voidp(tDefault)>
+  [ 42] not ..................................... <not voidp(tDefault)>
+  [ 43] getparam 2 .............................. <tDefault>
+  [ 45] pusharglist 1 ........................... <tDefault>
+  [ 47] extcall 39 .............................. <stringp(tDefault)>
+  [ 49] and ..................................... <not voidp(tDefault) and stringp(tDefault)>
+  [ 50] jmpifz [ 70] ............................ if not voidp(tDefault) and stringp(tDefault) then
+  [ 53] getparam 2 .............................. <tDefault>
+  [ 55] setlocal 0 .............................. tValue = tDefault
+  [ 57] getlocal 1 .............................. <tError>
+  [ 59] pushcons 3 .............................. <RETURN>
+  [ 61] joinstr ................................. <tError & RETURN>
+  [ 62] pushcons 4 .............................. <"Using given default:">
+  [ 64] joinstr ................................. <tError & RETURN & "Using given default:">
+  [ 65] getparam 2 .............................. <tDefault>
+  [ 67] joinpadstr .............................. <tError & RETURN & "Using given default:" && tDefault>
+  [ 68] setlocal 1 .............................. tError = tError & RETURN & "Using given default:" && tDefault
+  [ 70] getparam 0 .............................. <me>
+  [ 72] getlocal 1 .............................. <tError>
+  [ 74] pushsymb 409 ............................ <#getString>
+  [ 77] pushsymb 718 ............................ <#minor>
+  [ 80] pusharglistnoret 4 ...................... <me, tError, #getString, #minor>
+  [ 82] extcall 40 .............................. error(me, tError, #getString, #minor)
+  [ 84] jmp [105]
+  [ 87] getparam 0 .............................. <me>
+  [ 89] getchainedprop 685 ...................... <me.pItemList>
+  [ 92] getparam 1 .............................. <tVariable>
+  [ 94] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [ 96] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 98] pusharglist 1 ........................... <me.pItemList.getaProp(tVariable)>
+  [100] extcall 616 ............................. <symbol(me.pItemList.getaProp(tVariable))>
+  [103] setlocal 0 .............................. tValue = symbol(me.pItemList.getaProp(tVariable))
+  [105] getlocal 0 .............................. <tValue>
+  [107] pusharglistnoret 1 ...................... <tValue>
+  [109] extcall 26 .............................. return tValue
+  [111] ret
+end
+
+on GetValue me, tVariable, tDefault
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 685 ...................... <me.pItemList>
+  [  5] getparam 1 .............................. <tVariable>
+  [  7] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [  9] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 11] pusharglist 1 ........................... <me.pItemList.getaProp(tVariable)>
+  [ 13] extcall 127 ............................. <value(me.pItemList.getaProp(tVariable))>
+  [ 15] setlocal 0 .............................. tValue = value(me.pItemList.getaProp(tVariable))
+  [ 17] getlocal 0 .............................. <tValue>
+  [ 19] pusharglist 1 ........................... <tValue>
+  [ 21] extcall 21 .............................. <voidp(tValue)>
+  [ 23] jmpifz [ 80] ............................ if voidp(tValue) then
+  [ 26] pushcons 1 .............................. <"Variable not found:">
+  [ 28] pushcons 2 .............................. <QUOTE>
+  [ 30] joinpadstr .............................. <"Variable not found:" && QUOTE>
+  [ 31] getparam 1 .............................. <tVariable>
+  [ 33] joinstr ................................. <"Variable not found:" && QUOTE & tVariable>
+  [ 34] pushcons 2 .............................. <QUOTE>
+  [ 36] joinstr ................................. <"Variable not found:" && QUOTE & tVariable & QUOTE>
+  [ 37] setlocal 1 .............................. tError = "Variable not found:" && QUOTE & tVariable & QUOTE
+  [ 39] getparam 2 .............................. <tDefault>
+  [ 41] pusharglist 1 ........................... <tDefault>
+  [ 43] extcall 21 .............................. <voidp(tDefault)>
+  [ 45] not ..................................... <not voidp(tDefault)>
+  [ 46] jmpifz [ 66] ............................ if not voidp(tDefault) then
+  [ 49] getparam 2 .............................. <tDefault>
+  [ 51] setlocal 0 .............................. tValue = tDefault
+  [ 53] getlocal 1 .............................. <tError>
+  [ 55] pushcons 3 .............................. <RETURN>
+  [ 57] joinstr ................................. <tError & RETURN>
+  [ 58] pushcons 4 .............................. <"Using given default:">
+  [ 60] joinstr ................................. <tError & RETURN & "Using given default:">
+  [ 61] getparam 2 .............................. <tDefault>
+  [ 63] joinpadstr .............................. <tError & RETURN & "Using given default:" && tDefault>
+  [ 64] setlocal 1 .............................. tError = tError & RETURN & "Using given default:" && tDefault
+  [ 66] getparam 0 .............................. <me>
+  [ 68] getlocal 1 .............................. <tError>
+  [ 70] pushsymb 411 ............................ <#GetValue>
+  [ 73] pushsymb 718 ............................ <#minor>
+  [ 76] pusharglistnoret 4 ...................... <me, tError, #GetValue, #minor>
+  [ 78] extcall 40 .............................. error(me, tError, #GetValue, #minor)
+  [ 80] getlocal 0 .............................. <tValue>
+  [ 82] pusharglist 1 ........................... <tValue>
+  [ 84] extcall 499 ............................. <ilk(tValue)>
+  [ 87] pushsymb 535 ............................ <#list>
+  [ 90] eq ...................................... <ilk(tValue) = #list>
+  [ 91] getlocal 0 .............................. <tValue>
+  [ 93] pusharglist 1 ........................... <tValue>
+  [ 95] extcall 499 ............................. <ilk(tValue)>
+  [ 98] pushsymb 500 ............................ <#propList>
+  [101] eq ...................................... <ilk(tValue) = #propList>
+  [102] or ...................................... <(ilk(tValue) = #list) or (ilk(tValue) = #propList)>
+  [103] jmpifz [120] ............................ if (ilk(tValue) = #list) or (ilk(tValue) = #propList) then / else
+  [106] getlocal 0 .............................. <tValue>
+  [108] pusharglist 1 ........................... <tValue>
+  [110] objcall 598 ............................. <tValue.duplicate()>
+  [113] pusharglistnoret 1 ...................... <tValue.duplicate()>
+  [115] extcall 26 .............................. return tValue.duplicate()
+  [117] jmp [137]
+  [120] getparam 0 .............................. <me>
+  [122] pushcons 6 .............................. <"Using getValue to get something other than list or proplist:">
+  [124] getparam 1 .............................. <tVariable>
+  [126] joinpadstr .............................. <"Using getValue to get something other than list or proplist:" && tVariable>
+  [127] pushsymb 411 ............................ <#GetValue>
+  [130] pushsymb 718 ............................ <#minor>
+  [133] pusharglistnoret 4 ...................... <me, "Using getValue to get something other than list or proplist:" && tVariable, #GetValue, #minor>
+  [135] extcall 40 .............................. error(me, "Using getValue to get something other than list or proplist:" && tVariable, #GetValue, #minor)
+  [137] getlocal 0 .............................. <tValue>
+  [139] pusharglistnoret 1 ...................... <tValue>
+  [141] extcall 26 .............................. return tValue
+  [143] ret
+end
+
+on Remove me, tVariable
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 685 ...................... <me.pItemList>
+  [  5] getparam 1 .............................. <tVariable>
+  [  7] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [  9] objcall 706 ............................. <me.pItemList.deleteProp(tVariable)>
+  [ 12] pusharglistnoret 1 ...................... <me.pItemList.deleteProp(tVariable)>
+  [ 14] extcall 26 .............................. return me.pItemList.deleteProp(tVariable)
+  [ 16] ret
+end
+
+on exists me, tVariable
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 685 ...................... <me.pItemList>
+  [  5] getparam 1 .............................. <tVariable>
+  [  7] pusharglist 2 ........................... <me.pItemList, tVariable>
+  [  9] objcall 32 .............................. <me.pItemList.getaProp(tVariable)>
+  [ 11] pusharglist 1 ........................... <me.pItemList.getaProp(tVariable)>
+  [ 13] extcall 21 .............................. <voidp(me.pItemList.getaProp(tVariable))>
+  [ 15] not ..................................... <not voidp(me.pItemList.getaProp(tVariable))>
+  [ 16] pusharglistnoret 1 ...................... <not voidp(me.pItemList.getaProp(tVariable))>
+  [ 18] extcall 26 .............................. return not voidp(me.pItemList.getaProp(tVariable))
+  [ 20] ret
+end
+
+on dump me, tField, tDelimiter, tOverride
+  [  0] getparam 1 .............................. <tField>
+  [  2] pushzero ................................ <0>
+  [  3] getfield ................................ <field(tField)>
+  [  4] setlocal 0 .............................. tStr = field(tField)
+  [  6] getmovieprop 311 ........................ <the itemDelimiter>
+  [  9] setlocal 1 .............................. tDelim = the itemDelimiter
+  [ 11] getparam 2 .............................. <tDelimiter>
+  [ 13] pusharglist 1 ........................... <tDelimiter>
+  [ 15] extcall 21 .............................. <voidp(tDelimiter)>
+  [ 17] jmpifz [ 24] ............................ if voidp(tDelimiter) then
+  [ 20] pushcons 3 .............................. <RETURN>
+  [ 22] setparam 2 .............................. tDelimiter = RETURN
+  [ 24] getparam 2 .............................. <tDelimiter>
+  [ 26] setmovieprop 311 ........................ the itemDelimiter = tDelimiter
+  [ 29] getparam 3 .............................. <tOverride>
+  [ 31] pusharglist 1 ........................... <tOverride>
+  [ 33] extcall 21 .............................. <voidp(tOverride)>
+  [ 35] jmpifz [ 42] ............................ if voidp(tOverride) then
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] setparam 3 .............................. tOverride = 1
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] setlocal 2
+  [ 46] getlocal 2
+  [ 48] getlocal 0 .............................. <tStr>
+  [ 50] pushsymb 312 ............................ <#item>
+  [ 53] pusharglist 2 ........................... <tStr, #item>
+  [ 55] objcall 23 .............................. <tStr.item.count>
+  [ 57] lteq
+  [ 58] jmpifz [446] ............................ repeat with i = 1 to tStr.item.count
+  [ 61] getlocal 0 .............................. <tStr>
+  [ 63] pushsymb 312 ............................ <#item>
+  [ 66] getlocal 2 .............................. <i>
+  [ 68] pusharglist 3 ........................... <tStr, #item, i>
+  [ 70] objcall 315 ............................. <tStr.item[i]>
+  [ 73] setlocal 3 .............................. tPair = tStr.item[i]
+  [ 75] getlocal 3 .............................. <tPair>
+  [ 77] pushsymb 314 ............................ <#word>
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] pusharglist 3 ........................... <tPair, #word, 1>
+  [ 84] objcall 313 ............................. <tPair.word[1]>
+  [ 87] pushsymb 316 ............................ <#char>
+  [ 90] pushint8 1 .............................. <1>
+  [ 92] pusharglist 3 ........................... <tPair.word[1], #char, 1>
+  [ 94] objcall 315 ............................. <tPair.word[1].char[1]>
+  [ 97] pushcons 7 .............................. <"#">
+  [ 99] nteq .................................... <tPair.word[1].char[1] <> "#">
+  [100] getlocal 3 .............................. <tPair>
+  [102] pushcons 5 .............................. <EMPTY>
+  [104] nteq .................................... <tPair <> EMPTY>
+  [105] and ..................................... <(tPair.word[1].char[1] <> "#") and (tPair <> EMPTY)>
+  [106] jmpifz [436] ............................ if (tPair.word[1].char[1] <> "#") and (tPair <> EMPTY) then
+  [109] pushcons 8 .............................. <"=">
+  [111] setmovieprop 311 ........................ the itemDelimiter = "="
+  [114] getlocal 3 .............................. <tPair>
+  [116] pushsymb 312 ............................ <#item>
+  [119] pushint8 1 .............................. <1>
+  [121] pusharglist 3 ........................... <tPair, #item, 1>
+  [123] objcall 313 ............................. <tPair.item[1]>
+  [126] pushsymb 314 ............................ <#word>
+  [129] pushint8 1 .............................. <1>
+  [131] getlocal 3 .............................. <tPair>
+  [133] pushsymb 312 ............................ <#item>
+  [136] pushint8 1 .............................. <1>
+  [138] pusharglist 3 ........................... <tPair, #item, 1>
+  [140] objcall 313 ............................. <tPair.item[1]>
+  [143] pushsymb 314 ............................ <#word>
+  [146] pusharglist 2 ........................... <tPair.item[1], #word>
+  [148] objcall 23 .............................. <tPair.item[1].word.count>
+  [150] pusharglist 4 ........................... <tPair.item[1], #word, 1, tPair.item[1].word.count>
+  [152] objcall 315 ............................. <tPair.item[1].word[1..tPair.item[1].word.count]>
+  [155] setlocal 4 .............................. tProp = tPair.item[1].word[1..tPair.item[1].word.count]
+  [157] getlocal 3 .............................. <tPair>
+  [159] pushsymb 312 ............................ <#item>
+  [162] pushint8 2 .............................. <2>
+  [164] getlocal 3 .............................. <tPair>
+  [166] pushsymb 312 ............................ <#item>
+  [169] pusharglist 2 ........................... <tPair, #item>
+  [171] objcall 23 .............................. <tPair.item.count>
+  [173] pusharglist 4 ........................... <tPair, #item, 2, tPair.item.count>
+  [175] objcall 315 ............................. <tPair.item[2..tPair.item.count]>
+  [178] setlocal 5 .............................. tValue = tPair.item[2..tPair.item.count]
+  [180] getlocal 5 .............................. <tValue>
+  [182] pushsymb 314 ............................ <#word>
+  [185] pushint8 1 .............................. <1>
+  [187] getlocal 5 .............................. <tValue>
+  [189] pushsymb 314 ............................ <#word>
+  [192] pusharglist 2 ........................... <tValue, #word>
+  [194] objcall 23 .............................. <tValue.word.count>
+  [196] pusharglist 4 ........................... <tValue, #word, 1, tValue.word.count>
+  [198] objcall 315 ............................. <tValue.word[1..tValue.word.count]>
+  [201] setlocal 5 .............................. tValue = tValue.word[1..tValue.word.count]
+  [203] getlocal 5 .............................. <tValue>
+  [205] pusharglist 0 ........................... <>
+  [207] extcall 1039 ............................ <SPACE>
+  [210] containsstr ............................. <tValue contains SPACE>
+  [211] not ..................................... <not (tValue contains SPACE)>
+  [212] jmpifz [314] ............................ if not (tValue contains SPACE) then / else
+  [215] getlocal 5 .............................. <tValue>
+  [217] pushsymb 316 ............................ <#char>
+  [220] pushint8 1 .............................. <1>
+  [222] pusharglist 3 ........................... <tValue, #char, 1>
+  [224] objcall 315 ............................. <tValue.char[1]>
+  [227] pushcons 7 .............................. <"#">
+  [229] eq ...................................... <tValue.char[1] = "#">
+  [230] jmpifz [259] ............................ if tValue.char[1] = "#" then / else
+  [233] getlocal 5 .............................. <tValue>
+  [235] pushint8 2 .............................. <2>
+  [237] getlocal 5 .............................. <tValue>
+  [239] pusharglist 1 ........................... <tValue>
+  [241] extcall 318 ............................. <length(tValue)>
+  [244] pusharglist 3 ........................... <tValue, 2, length(tValue)>
+  [246] extcall 750 ............................. <chars(tValue, 2, length(tValue))>
+  [249] pusharglist 1 ........................... <chars(tValue, 2, length(tValue))>
+  [251] extcall 616 ............................. <symbol(chars(tValue, 2, length(tValue)))>
+  [254] setlocal 5 .............................. tValue = symbol(chars(tValue, 2, length(tValue)))
+  [256] jmp [311]
+  [259] getlocal 5 .............................. <tValue>
+  [261] pusharglist 1 ........................... <tValue>
+  [263] extcall 768 ............................. <integer(tValue)>
+  [266] pusharglist 1 ........................... <integer(tValue)>
+  [268] extcall 752 ............................. <integerp(integer(tValue))>
+  [271] jmpifz [311] ............................ if integerp(integer(tValue)) then
+  [274] getlocal 5 .............................. <tValue>
+  [276] pusharglist 1 ........................... <tValue>
+  [278] extcall 768 ............................. <integer(tValue)>
+  [281] pusharglist 1 ........................... <integer(tValue)>
+  [283] extcall 639 ............................. <string(integer(tValue))>
+  [286] pusharglist 1 ........................... <string(integer(tValue))>
+  [288] extcall 318 ............................. <length(string(integer(tValue)))>
+  [291] getlocal 5 .............................. <tValue>
+  [293] pusharglist 1 ........................... <tValue>
+  [295] extcall 318 ............................. <length(tValue)>
+  [298] eq ...................................... <length(string(integer(tValue))) = length(tValue)>
+  [299] jmpifz [311] ............................ if length(string(integer(tValue))) = length(tValue) then
+  [302] getlocal 5 .............................. <tValue>
+  [304] pusharglist 1 ........................... <tValue>
+  [306] extcall 768 ............................. <integer(tValue)>
+  [309] setlocal 5 .............................. tValue = integer(tValue)
+  [311] jmp [338]
+  [314] getlocal 5 .............................. <tValue>
+  [316] pusharglist 1 ........................... <tValue>
+  [318] extcall 1099 ............................ <float(tValue)>
+  [321] pusharglist 1 ........................... <float(tValue)>
+  [323] extcall 1270 ............................ <floatp(float(tValue))>
+  [326] jmpifz [338] ............................ if floatp(float(tValue)) then
+  [329] getlocal 5 .............................. <tValue>
+  [331] pusharglist 1 ........................... <tValue>
+  [333] extcall 1099 ............................ <float(tValue)>
+  [336] setlocal 5 .............................. tValue = float(tValue)
+  [338] getlocal 5 .............................. <tValue>
+  [340] pusharglist 1 ........................... <tValue>
+  [342] extcall 39 .............................. <stringp(tValue)>
+  [344] jmpifz [392] ............................ if stringp(tValue) then
+  [347] pushint8 1 .............................. <1>
+  [349] setlocal 6
+  [351] getlocal 6
+  [353] getlocal 5 .............................. <tValue>
+  [355] pusharglist 1 ........................... <tValue>
+  [357] extcall 318 ............................. <length(tValue)>
+  [360] lteq
+  [361] jmpifz [392] ............................ repeat with j = 1 to length(tValue)
+  [364] getlocal 5 .............................. <tValue>
+  [366] pushsymb 316 ............................ <#char>
+  [369] getlocal 6 .............................. <j>
+  [371] pusharglist 3 ........................... <tValue, #char, j>
+  [373] objcall 315 ............................. <tValue.char[j]>
+  [376] pusharglist 1 ........................... <tValue.char[j]>
+  [378] extcall 1074 ............................ <charToNum(tValue.char[j])>
+  [381] pop 1 ................................... case charToNum(tValue.char[j]) of / end case
+  [383] pushint8 1
+  [385] getlocal 6
+  [387] add
+  [388] setlocal 6
+  [390] endrepeat [351]
+  [392] getparam 0 .............................. <me>
+  [394] getchainedprop 685 ...................... <me.pItemList>
+  [397] getlocal 4 .............................. <tProp>
+  [399] pusharglist 2 ........................... <me.pItemList, tProp>
+  [401] objcall 741 ............................. <me.pItemList.findPos(tProp)>
+  [404] setlocal 7 .............................. tPos = me.pItemList.findPos(tProp)
+  [406] getparam 3 .............................. <tOverride>
+  [408] getlocal 7 .............................. <tPos>
+  [410] pusharglist 1 ........................... <tPos>
+  [412] extcall 21 .............................. <voidp(tPos)>
+  [414] or ...................................... <tOverride or voidp(tPos)>
+  [415] jmpifz [431] ............................ if tOverride or voidp(tPos) then
+  [418] getparam 0 .............................. <me>
+  [420] getobjprop 685 .......................... <me.pItemList>
+  [423] getlocal 4 .............................. <tProp>
+  [425] getlocal 5 .............................. <tValue>
+  [427] pusharglistnoret 3 ...................... <me.pItemList, tProp, tValue>
+  [429] extcall 141 ............................. setaProp(me.pItemList, tProp, tValue)
+  [431] getparam 2 .............................. <tDelimiter>
+  [433] setmovieprop 311 ........................ the itemDelimiter = tDelimiter
+  [436] pushint8 1
+  [438] getlocal 2
+  [440] add
+  [441] setlocal 2
+  [443] endrepeat [ 46]
+  [446] getlocal 1 .............................. <tDelim>
+  [448] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [451] pushint8 1 .............................. <1>
+  [453] pusharglistnoret 1 ...................... <1>
+  [455] extcall 26 .............................. return 1
+  [457] ret
+end
+
+on clear me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 0 ........................... <[:]>
+  [  4] pushproplist ............................ <[:]>
+  [  5] setobjprop 685 .......................... me.pItemList = [:]
+  [  8] ret
+end

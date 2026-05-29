@@ -1,0 +1,467 @@
+property pData, pBackground, pSelectedBg, pIcon, pwidth, pheight, pTextRendererId, pText, pimage
+
+on construct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 55 .............................. <VOID>
+  [  4] setprop 492 ............................. pData = VOID
+  [  7] pusharglist 0 ........................... <>
+  [  9] extcall 55 .............................. <VOID>
+  [ 11] setprop 766 ............................. pBackground = VOID
+  [ 14] pusharglist 0 ........................... <>
+  [ 16] extcall 55 .............................. <VOID>
+  [ 18] setprop 767 ............................. pSelectedBg = VOID
+  [ 21] pusharglist 0 ........................... <>
+  [ 23] extcall 55 .............................. <VOID>
+  [ 25] setprop 768 ............................. pIcon = VOID
+  [ 28] pusharglist 0 ........................... <>
+  [ 30] extcall 30 .............................. <getUniqueID()>
+  [ 32] setprop 769 ............................. pTextRendererId = getUniqueID()
+  [ 35] pusharglist 0 ........................... <>
+  [ 37] extcall 55 .............................. <VOID>
+  [ 39] setprop 16 .............................. pimage = VOID
+  [ 41] pushcons 0 .............................. <EMPTY>
+  [ 43] setprop 770 ............................. pText = EMPTY
+  [ 46] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 55 .............................. <VOID>
+  [  4] setprop 492 ............................. pData = VOID
+  [  7] ret
+end
+
+on define me, tNodeObj, tProps
+  [  0] getparam 1 .............................. <tNodeObj>
+  [  2] pusharglist 1 ........................... <tNodeObj>
+  [  4] extcall 57 .............................. <objectp(tNodeObj)>
+  [  6] not ..................................... <not objectp(tNodeObj)>
+  [  7] jmpifz [ 15] ............................ if not objectp(tNodeObj) then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 37 .............................. return 0
+  [ 15] getparam 2 .............................. <tProps>
+  [ 17] pusharglist 1 ........................... <tProps>
+  [ 19] extcall 43 .............................. <ilk(tProps)>
+  [ 21] pushsymb 45 ............................. <#propList>
+  [ 23] nteq .................................... <ilk(tProps) <> #propList>
+  [ 24] jmpifz [ 32] ............................ if ilk(tProps) <> #propList then
+  [ 27] pushzero ................................ <0>
+  [ 28] pusharglistnoret 1 ...................... <0>
+  [ 30] extcall 37 .............................. return 0
+  [ 32] getparam 1 .............................. <tNodeObj>
+  [ 34] setprop 492 ............................. pData = tNodeObj
+  [ 37] getparam 1 .............................. <tNodeObj>
+  [ 39] pushsymb 394 ............................ <#icon>
+  [ 42] pusharglist 2 ........................... <tNodeObj, #icon>
+  [ 44] objcall 746 ............................. <tNodeObj.getData(#icon)>
+  [ 47] pushzero ................................ <0>
+  [ 48] gt ...................................... <tNodeObj.getData(#icon) > 0>
+  [ 49] pushcons 1 .............................. <"treeview.node.icon.">
+  [ 51] getparam 1 .............................. <tNodeObj>
+  [ 53] pushsymb 394 ............................ <#icon>
+  [ 56] pusharglist 2 ........................... <tNodeObj, #icon>
+  [ 58] objcall 746 ............................. <tNodeObj.getData(#icon)>
+  [ 61] joinstr ................................. <"treeview.node.icon." & tNodeObj.getData(#icon)>
+  [ 62] pusharglist 1 ........................... <"treeview.node.icon." & tNodeObj.getData(#icon)>
+  [ 64] extcall 241 ............................. <variableExists("treeview.node.icon." & tNodeObj.getData(#icon))>
+  [ 66] and ..................................... <(tNodeObj.getData(#icon) > 0) and variableExists("treeview.node.icon." & tNodeObj.getData(#icon))>
+  [ 67] jmpifz [ 97] ............................ if (tNodeObj.getData(#icon) > 0) and variableExists("treeview.node.icon." & tNodeObj.getData(#icon)) then / else
+  [ 70] pushcons 1 .............................. <"treeview.node.icon.">
+  [ 72] getparam 1 .............................. <tNodeObj>
+  [ 74] pushsymb 394 ............................ <#icon>
+  [ 77] pusharglist 2 ........................... <tNodeObj, #icon>
+  [ 79] objcall 746 ............................. <tNodeObj.getData(#icon)>
+  [ 82] joinstr ................................. <"treeview.node.icon." & tNodeObj.getData(#icon)>
+  [ 83] pusharglist 1 ........................... <"treeview.node.icon." & tNodeObj.getData(#icon)>
+  [ 85] extcall 22 .............................. <getVariable("treeview.node.icon." & tNodeObj.getData(#icon))>
+  [ 87] pusharglist 1 ........................... <getVariable("treeview.node.icon." & tNodeObj.getData(#icon))>
+  [ 89] extcall 21 .............................. <getMember(getVariable("treeview.node.icon." & tNodeObj.getData(#icon)))>
+  [ 91] setprop 768 ............................. pIcon = getMember(getVariable("treeview.node.icon." & tNodeObj.getData(#icon)))
+  [ 94] jmp [104]
+  [ 97] pusharglist 0 ........................... <>
+  [ 99] extcall 55 .............................. <VOID>
+  [101] setprop 768 ............................. pIcon = VOID
+  [104] pushcons 2 .............................. <"treeview.node.bg.">
+  [106] getparam 1 .............................. <tNodeObj>
+  [108] pushsymb 71 ............................. <#color>
+  [110] pusharglist 2 ........................... <tNodeObj, #color>
+  [112] objcall 746 ............................. <tNodeObj.getData(#color)>
+  [115] joinstr ................................. <"treeview.node.bg." & tNodeObj.getData(#color)>
+  [116] pusharglist 1 ........................... <"treeview.node.bg." & tNodeObj.getData(#color)>
+  [118] extcall 22 .............................. <getVariable("treeview.node.bg." & tNodeObj.getData(#color))>
+  [120] setlocal 0 .............................. tBgMemberName = getVariable("treeview.node.bg." & tNodeObj.getData(#color))
+  [122] pushcons 3 .............................. <"treeview.node.bg.selected.">
+  [124] getparam 1 .............................. <tNodeObj>
+  [126] pushsymb 71 ............................. <#color>
+  [128] pusharglist 2 ........................... <tNodeObj, #color>
+  [130] objcall 746 ............................. <tNodeObj.getData(#color)>
+  [133] joinstr ................................. <"treeview.node.bg.selected." & tNodeObj.getData(#color)>
+  [134] pusharglist 1 ........................... <"treeview.node.bg.selected." & tNodeObj.getData(#color)>
+  [136] extcall 22 .............................. <getVariable("treeview.node.bg.selected." & tNodeObj.getData(#color))>
+  [138] setlocal 1 .............................. tSelMemberName = getVariable("treeview.node.bg.selected." & tNodeObj.getData(#color))
+  [140] getlocal 0 .............................. <tBgMemberName>
+  [142] pusharglist 1 ........................... <tBgMemberName>
+  [144] extcall 284 ............................. <stringp(tBgMemberName)>
+  [147] not ..................................... <not stringp(tBgMemberName)>
+  [148] jmpifz [159] ............................ if not stringp(tBgMemberName) then
+  [151] pushcons 4 .............................. <"treeview.node.bg.0">
+  [153] pusharglist 1 ........................... <"treeview.node.bg.0">
+  [155] extcall 22 .............................. <getVariable("treeview.node.bg.0")>
+  [157] setlocal 0 .............................. tBgMemberName = getVariable("treeview.node.bg.0")
+  [159] getlocal 1 .............................. <tSelMemberName>
+  [161] pusharglist 1 ........................... <tSelMemberName>
+  [163] extcall 284 ............................. <stringp(tSelMemberName)>
+  [166] not ..................................... <not stringp(tSelMemberName)>
+  [167] jmpifz [178] ............................ if not stringp(tSelMemberName) then
+  [170] pushcons 5 .............................. <"treeview.node.bg.selected.0">
+  [172] pusharglist 1 ........................... <"treeview.node.bg.selected.0">
+  [174] extcall 22 .............................. <getVariable("treeview.node.bg.selected.0")>
+  [176] setlocal 1 .............................. tSelMemberName = getVariable("treeview.node.bg.selected.0")
+  [178] getlocal 0 .............................. <tBgMemberName>
+  [180] pusharglist 1 ........................... <tBgMemberName>
+  [182] extcall 21 .............................. <getMember(tBgMemberName)>
+  [184] setprop 766 ............................. pBackground = getMember(tBgMemberName)
+  [187] getlocal 1 .............................. <tSelMemberName>
+  [189] pusharglist 1 ........................... <tSelMemberName>
+  [191] extcall 21 .............................. <getMember(tSelMemberName)>
+  [193] setprop 767 ............................. pSelectedBg = getMember(tSelMemberName)
+  [196] getprop 766 ............................. <pBackground>
+  [199] pusharglist 1 ........................... <pBackground>
+  [201] extcall 43 .............................. <ilk(pBackground)>
+  [203] pushsymb 255 ............................ <#member>
+  [205] nteq .................................... <ilk(pBackground) <> #member>
+  [206] jmpifz [225] ............................ if ilk(pBackground) <> #member then
+  [209] getparam 0 .............................. <me>
+  [211] pushcons 6 .............................. <"Unable to create renderer, invalid background image.">
+  [213] pushsymb 237 ............................ <#define>
+  [215] pushsymb 47 ............................. <#major>
+  [217] pusharglist 4 ........................... <me, "Unable to create renderer, invalid background image.", #define, #major>
+  [219] extcall 46 .............................. <error(me, "Unable to create renderer, invalid background image.", #define, #major)>
+  [221] pusharglistnoret 1 ...................... <error(me, "Unable to create renderer, invalid background image.", #define, #major)>
+  [223] extcall 37 .............................. return error(me, "Unable to create renderer, invalid background image.", #define, #major)
+  [225] getprop 767 ............................. <pSelectedBg>
+  [228] pusharglist 1 ........................... <pSelectedBg>
+  [230] extcall 43 .............................. <ilk(pSelectedBg)>
+  [232] pushsymb 255 ............................ <#member>
+  [234] nteq .................................... <ilk(pSelectedBg) <> #member>
+  [235] jmpifz [254] ............................ if ilk(pSelectedBg) <> #member then
+  [238] getparam 0 .............................. <me>
+  [240] pushcons 7 .............................. <"Unable to create renderer, invalid selected image.">
+  [242] pushsymb 237 ............................ <#define>
+  [244] pushsymb 47 ............................. <#major>
+  [246] pusharglist 4 ........................... <me, "Unable to create renderer, invalid selected image.", #define, #major>
+  [248] extcall 46 .............................. <error(me, "Unable to create renderer, invalid selected image.", #define, #major)>
+  [250] pusharglistnoret 1 ...................... <error(me, "Unable to create renderer, invalid selected image.", #define, #major)>
+  [252] extcall 37 .............................. return error(me, "Unable to create renderer, invalid selected image.", #define, #major)
+  [254] getparam 2 .............................. <tProps>
+  [256] pushsymb 33 ............................. <#width>
+  [258] pusharglist 2 ........................... <tProps, #width>
+  [260] objcall 41 .............................. <tProps[#width]>
+  [262] setprop 40 .............................. pwidth = tProps[#width]
+  [264] getprop 766 ............................. <pBackground>
+  [267] getchainedprop 17 ....................... <pBackground.image>
+  [269] getobjprop 34 ........................... <pBackground.image.height>
+  [271] setprop 696 ............................. pheight = pBackground.image.height
+  [274] getprop 769 ............................. <pTextRendererId>
+  [277] pusharglist 1 ........................... <pTextRendererId>
+  [279] extcall 771 ............................. <writerExists(pTextRendererId)>
+  [282] not ..................................... <not writerExists(pTextRendererId)>
+  [283] jmpifz [301] ............................ if not writerExists(pTextRendererId) then
+  [286] getprop 769 ............................. <pTextRendererId>
+  [289] pushcons 8 .............................. <"struct.font.bold">
+  [291] pusharglist 1 ........................... <"struct.font.bold">
+  [293] extcall 529 ............................. <getStructVariable("struct.font.bold")>
+  [296] pusharglistnoret 2 ...................... <pTextRendererId, getStructVariable("struct.font.bold")>
+  [298] extcall 772 ............................. createWriter(pTextRendererId, getStructVariable("struct.font.bold"))
+  [301] getparam 1 .............................. <tNodeObj>
+  [303] pushsymb 334 ............................ <#nodename>
+  [306] pusharglist 2 ........................... <tNodeObj, #nodename>
+  [308] objcall 746 ............................. <tNodeObj.getData(#nodename)>
+  [311] pusharglist 1 ........................... <tNodeObj.getData(#nodename)>
+  [313] extcall 209 ............................. <textExists(tNodeObj.getData(#nodename))>
+  [315] jmpifz [338] ............................ if textExists(tNodeObj.getData(#nodename)) then / else
+  [318] getparam 1 .............................. <tNodeObj>
+  [320] pushsymb 334 ............................ <#nodename>
+  [323] pusharglist 2 ........................... <tNodeObj, #nodename>
+  [325] objcall 746 ............................. <tNodeObj.getData(#nodename)>
+  [328] pusharglist 1 ........................... <tNodeObj.getData(#nodename)>
+  [330] extcall 158 ............................. <getText(tNodeObj.getData(#nodename))>
+  [332] setprop 770 ............................. pText = getText(tNodeObj.getData(#nodename))
+  [335] jmp [351]
+  [338] getparam 1 .............................. <tNodeObj>
+  [340] pushsymb 334 ............................ <#nodename>
+  [343] pusharglist 2 ........................... <tNodeObj, #nodename>
+  [345] objcall 746 ............................. <tNodeObj.getData(#nodename)>
+  [348] setprop 770 ............................. pText = tNodeObj.getData(#nodename)
+  [351] ret
+end
+
+on setState me, tstate
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 735 ............................. me.render()
+  [  7] ret
+end
+
+on select me, tSelected
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 735 ............................. me.render()
+  [  7] ret
+end
+
+on getImage me
+  [  0] getprop 16 .............................. <pimage>
+  [  2] pusharglist 1 ........................... <pimage>
+  [  4] extcall 78 .............................. <voidp(pimage)>
+  [  6] jmpifz [ 16] ............................ if voidp(pimage) then
+  [  9] getparam 0 .............................. <me>
+  [ 11] pusharglistnoret 1 ...................... <me>
+  [ 13] objcall 735 ............................. me.render()
+  [ 16] getprop 16 .............................. <pimage>
+  [ 18] pusharglistnoret 1 ...................... <pimage>
+  [ 20] extcall 37 .............................. return pimage
+  [ 22] ret
+end
+
+on render me
+  [  0] getprop 40 .............................. <pwidth>
+  [  2] getprop 696 ............................. <pheight>
+  [  5] pushint8 32 ............................. <32>
+  [  7] pusharglist 3 ........................... <pwidth, pheight, 32>
+  [  9] extcall 17 .............................. <image(pwidth, pheight, 32)>
+  [ 11] setprop 16 .............................. pimage = image(pwidth, pheight, 32)
+  [ 13] getprop 492 ............................. <pData>
+  [ 16] pushsymb 729 ............................ <#level>
+  [ 19] pusharglist 2 ........................... <pData, #level>
+  [ 21] objcall 746 ............................. <pData.getData(#level)>
+  [ 24] pusharglist 1 ........................... <pData.getData(#level)>
+  [ 26] extcall 382 ............................. <integer(pData.getData(#level))>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] sub ..................................... <integer(pData.getData(#level)) - 1>
+  [ 32] setlocal 0 .............................. tLevel = integer(pData.getData(#level)) - 1
+  [ 34] pushcons 9 .............................. <"treeview.node.start.offset">
+  [ 36] pusharglist 1 ........................... <"treeview.node.start.offset">
+  [ 38] extcall 25 .............................. <getIntVariable("treeview.node.start.offset")>
+  [ 40] pushcons 10 ............................. <"treeview.node.item.offset">
+  [ 42] pusharglist 1 ........................... <"treeview.node.item.offset">
+  [ 44] extcall 25 .............................. <getIntVariable("treeview.node.item.offset")>
+  [ 46] getlocal 0 .............................. <tLevel>
+  [ 48] pushzero ................................ <0>
+  [ 49] pusharglist 2 ........................... <[tLevel, 0]>
+  [ 51] pushlist ................................ <[tLevel, 0]>
+  [ 52] pusharglist 1 ........................... <[tLevel, 0]>
+  [ 54] extcall 748 ............................. <max([tLevel, 0])>
+  [ 57] mul ..................................... <getIntVariable("treeview.node.item.offset") * max([tLevel, 0])>
+  [ 58] add ..................................... <getIntVariable("treeview.node.start.offset") + (getIntVariable("treeview.node.item.offset") * max([tLevel, 0]))>
+  [ 59] setlocal 1 .............................. tOffsetX = getIntVariable("treeview.node.start.offset") + (getIntVariable("treeview.node.item.offset") * max([tLevel, 0]))
+  [ 61] getprop 492 ............................. <pData>
+  [ 64] pusharglist 1 ........................... <pData>
+  [ 66] objcall 758 ............................. <pData.getSelected()>
+  [ 69] jmpifz [104] ............................ if pData.getSelected() then / else
+  [ 72] getprop 16 .............................. <pimage>
+  [ 74] getprop 767 ............................. <pSelectedBg>
+  [ 77] getobjprop 17 ........................... <pSelectedBg.image>
+  [ 79] getprop 16 .............................. <pimage>
+  [ 81] getobjprop 69 ........................... <pimage.rect>
+  [ 83] getprop 767 ............................. <pSelectedBg>
+  [ 86] getchainedprop 17 ....................... <pSelectedBg.image>
+  [ 88] getobjprop 69 ........................... <pSelectedBg.image.rect>
+  [ 90] pushsymb 76 ............................. <#useFastQuads>
+  [ 92] pushint8 1 .............................. <1>
+  [ 94] pusharglist 2 ........................... <[#useFastQuads: 1]>
+  [ 96] pushproplist ............................ <[#useFastQuads: 1]>
+  [ 97] pusharglistnoret 5 ...................... <pimage, pSelectedBg.image, pimage.rect, pSelectedBg.image.rect, [#useFastQuads: 1]>
+  [ 99] objcall 77 .............................. pimage.copyPixels(pSelectedBg.image, pimage.rect, pSelectedBg.image.rect, [#useFastQuads: 1])
+  [101] jmp [133]
+  [104] getprop 16 .............................. <pimage>
+  [106] getprop 766 ............................. <pBackground>
+  [109] getobjprop 17 ........................... <pBackground.image>
+  [111] getprop 16 .............................. <pimage>
+  [113] getobjprop 69 ........................... <pimage.rect>
+  [115] getprop 766 ............................. <pBackground>
+  [118] getchainedprop 17 ....................... <pBackground.image>
+  [120] getobjprop 69 ........................... <pBackground.image.rect>
+  [122] pushsymb 76 ............................. <#useFastQuads>
+  [124] pushint8 1 .............................. <1>
+  [126] pusharglist 2 ........................... <[#useFastQuads: 1]>
+  [128] pushproplist ............................ <[#useFastQuads: 1]>
+  [129] pusharglistnoret 5 ...................... <pimage, pBackground.image, pimage.rect, pBackground.image.rect, [#useFastQuads: 1]>
+  [131] objcall 77 .............................. pimage.copyPixels(pBackground.image, pimage.rect, pBackground.image.rect, [#useFastQuads: 1])
+  [133] getprop 768 ............................. <pIcon>
+  [136] pusharglist 1 ........................... <pIcon>
+  [138] extcall 78 .............................. <voidp(pIcon)>
+  [140] not ..................................... <not voidp(pIcon)>
+  [141] jmpifz [259] ............................ if not voidp(pIcon) then
+  [144] getparam 0 .............................. <me>
+  [146] getprop 16 .............................. <pimage>
+  [148] getobjprop 34 ........................... <pimage.height>
+  [150] getprop 768 ............................. <pIcon>
+  [153] getchainedprop 17 ....................... <pIcon.image>
+  [155] getobjprop 34 ........................... <pIcon.image.height>
+  [157] pusharglist 3 ........................... <me, pimage.height, pIcon.image.height>
+  [159] objcall 765 ............................. <me.getCenteredOfs(pimage.height, pIcon.image.height)>
+  [162] setlocal 2 .............................. tOffsetY = me.getCenteredOfs(pimage.height, pIcon.image.height)
+  [164] getparam 0 .............................. <me>
+  [166] pushcons 11 ............................. <"treeview.node.icon.maxwidth">
+  [168] pusharglist 1 ........................... <"treeview.node.icon.maxwidth">
+  [170] extcall 25 .............................. <getIntVariable("treeview.node.icon.maxwidth")>
+  [172] getprop 768 ............................. <pIcon>
+  [175] getchainedprop 17 ....................... <pIcon.image>
+  [177] getobjprop 34 ........................... <pIcon.image.height>
+  [179] pusharglist 3 ........................... <me, getIntVariable("treeview.node.icon.maxwidth"), pIcon.image.height>
+  [181] objcall 765 ............................. <me.getCenteredOfs(getIntVariable("treeview.node.icon.maxwidth"), pIcon.image.height)>
+  [184] setlocal 3 .............................. tCenterX = me.getCenteredOfs(getIntVariable("treeview.node.icon.maxwidth"), pIcon.image.height)
+  [186] getprop 16 .............................. <pimage>
+  [188] getprop 768 ............................. <pIcon>
+  [191] getobjprop 17 ........................... <pIcon.image>
+  [193] getprop 768 ............................. <pIcon>
+  [196] getchainedprop 17 ....................... <pIcon.image>
+  [198] getobjprop 69 ........................... <pIcon.image.rect>
+  [200] getlocal 1 .............................. <tOffsetX>
+  [202] getlocal 3 .............................. <tCenterX>
+  [204] add ..................................... <tOffsetX + tCenterX>
+  [205] getlocal 2 .............................. <tOffsetY>
+  [207] getlocal 1 .............................. <tOffsetX>
+  [209] getlocal 3 .............................. <tCenterX>
+  [211] add ..................................... <tOffsetX + tCenterX>
+  [212] getlocal 2 .............................. <tOffsetY>
+  [214] pusharglist 4 ........................... <tOffsetX + tCenterX, tOffsetY, tOffsetX + tCenterX, tOffsetY>
+  [216] extcall 69 .............................. <rect(tOffsetX + tCenterX, tOffsetY, tOffsetX + tCenterX, tOffsetY)>
+  [218] add ..................................... <pIcon.image.rect + rect(tOffsetX + tCenterX, tOffsetY, tOffsetX + tCenterX, tOffsetY)>
+  [219] getprop 768 ............................. <pIcon>
+  [222] getchainedprop 17 ....................... <pIcon.image>
+  [224] getobjprop 69 ........................... <pIcon.image.rect>
+  [226] pushsymb 76 ............................. <#useFastQuads>
+  [228] pushint8 1 .............................. <1>
+  [230] pushsymb 84 ............................. <#ink>
+  [232] pushint8 36 ............................. <36>
+  [234] pusharglist 4 ........................... <[#useFastQuads: 1, #ink: 36]>
+  [236] pushproplist ............................ <[#useFastQuads: 1, #ink: 36]>
+  [237] pusharglistnoret 5 ...................... <pimage, pIcon.image, pIcon.image.rect + rect(tOffsetX + tCenterX, tOffsetY, tOffsetX + tCenterX, tOffsetY), pIcon.image.rect, [#useFastQuads: 1, #ink: 36]>
+  [239] objcall 77 .............................. pimage.copyPixels(pIcon.image, pIcon.image.rect + rect(tOffsetX + tCenterX, tOffsetY, tOffsetX + tCenterX, tOffsetY), pIcon.image.rect, [#useFastQuads: 1, #ink: 36])
+  [241] getlocal 1 .............................. <tOffsetX>
+  [243] pushcons 11 ............................. <"treeview.node.icon.maxwidth">
+  [245] pusharglist 1 ........................... <"treeview.node.icon.maxwidth">
+  [247] extcall 25 .............................. <getIntVariable("treeview.node.icon.maxwidth")>
+  [249] add ..................................... <tOffsetX + getIntVariable("treeview.node.icon.maxwidth")>
+  [250] pushcons 10 ............................. <"treeview.node.item.offset">
+  [252] pusharglist 1 ........................... <"treeview.node.item.offset">
+  [254] extcall 25 .............................. <getIntVariable("treeview.node.item.offset")>
+  [256] add ..................................... <tOffsetX + getIntVariable("treeview.node.icon.maxwidth") + getIntVariable("treeview.node.item.offset")>
+  [257] setlocal 1 .............................. tOffsetX = tOffsetX + getIntVariable("treeview.node.icon.maxwidth") + getIntVariable("treeview.node.item.offset")
+  [259] getprop 769 ............................. <pTextRendererId>
+  [262] pusharglist 1 ........................... <pTextRendererId>
+  [264] extcall 776 ............................. <getWriter(pTextRendererId)>
+  [267] getprop 770 ............................. <pText>
+  [270] pusharglist 2 ........................... <getWriter(pTextRendererId), pText>
+  [272] objcall 735 ............................. <getWriter(pTextRendererId).render(pText)>
+  [275] setlocal 4 .............................. tTextImage = getWriter(pTextRendererId).render(pText)
+  [277] getlocal 4 .............................. <tTextImage>
+  [279] pushint8 1 .............................. <1>
+  [281] setobjprop 777 .......................... tTextImage.useAlpha = 1
+  [284] getparam 0 .............................. <me>
+  [286] getprop 16 .............................. <pimage>
+  [288] getobjprop 34 ........................... <pimage.height>
+  [290] getlocal 4 .............................. <tTextImage>
+  [292] getobjprop 34 ........................... <tTextImage.height>
+  [294] sub ..................................... <pimage.height - tTextImage.height>
+  [295] pusharglist 2 ........................... <me, pimage.height - tTextImage.height>
+  [297] objcall 765 ............................. <me.getCenteredOfs(pimage.height - tTextImage.height)>
+  [300] setlocal 2 .............................. tOffsetY = me.getCenteredOfs(pimage.height - tTextImage.height)
+  [302] getprop 16 .............................. <pimage>
+  [304] getlocal 4 .............................. <tTextImage>
+  [306] getlocal 4 .............................. <tTextImage>
+  [308] getobjprop 69 ........................... <tTextImage.rect>
+  [310] getlocal 1 .............................. <tOffsetX>
+  [312] getlocal 2 .............................. <tOffsetY>
+  [314] getlocal 1 .............................. <tOffsetX>
+  [316] getlocal 2 .............................. <tOffsetY>
+  [318] pusharglist 4 ........................... <tOffsetX, tOffsetY, tOffsetX, tOffsetY>
+  [320] extcall 69 .............................. <rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY)>
+  [322] add ..................................... <tTextImage.rect + rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY)>
+  [323] getlocal 4 .............................. <tTextImage>
+  [325] getobjprop 69 ........................... <tTextImage.rect>
+  [327] pushsymb 76 ............................. <#useFastQuads>
+  [329] pushint8 1 .............................. <1>
+  [331] pushsymb 84 ............................. <#ink>
+  [333] pushint8 36 ............................. <36>
+  [335] pusharglist 4 ........................... <[#useFastQuads: 1, #ink: 36]>
+  [337] pushproplist ............................ <[#useFastQuads: 1, #ink: 36]>
+  [338] pusharglistnoret 5 ...................... <pimage, tTextImage, tTextImage.rect + rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY), tTextImage.rect, [#useFastQuads: 1, #ink: 36]>
+  [340] objcall 77 .............................. pimage.copyPixels(tTextImage, tTextImage.rect + rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY), tTextImage.rect, [#useFastQuads: 1, #ink: 36])
+  [342] getprop 492 ............................. <pData>
+  [345] pusharglist 1 ........................... <pData>
+  [347] objcall 108 ............................. <pData.getState()>
+  [349] pushsymb 756 ............................ <#closed>
+  [352] eq ...................................... <pData.getState() = #closed>
+  [353] jmpifz [371] ............................ if pData.getState() = #closed then / else
+  [356] pushcons 12 ............................. <"treeview.node.stateindicator.closed">
+  [358] pusharglist 1 ........................... <"treeview.node.stateindicator.closed">
+  [360] extcall 22 .............................. <getVariable("treeview.node.stateindicator.closed")>
+  [362] pusharglist 1 ........................... <getVariable("treeview.node.stateindicator.closed")>
+  [364] extcall 21 .............................. <getMember(getVariable("treeview.node.stateindicator.closed"))>
+  [366] setlocal 5 .............................. tStateIndicator = getMember(getVariable("treeview.node.stateindicator.closed"))
+  [368] jmp [383]
+  [371] pushcons 13 ............................. <"treeview.node.stateindicator.open">
+  [373] pusharglist 1 ........................... <"treeview.node.stateindicator.open">
+  [375] extcall 22 .............................. <getVariable("treeview.node.stateindicator.open")>
+  [377] pusharglist 1 ........................... <getVariable("treeview.node.stateindicator.open")>
+  [379] extcall 21 .............................. <getMember(getVariable("treeview.node.stateindicator.open"))>
+  [381] setlocal 5 .............................. tStateIndicator = getMember(getVariable("treeview.node.stateindicator.open"))
+  [383] getprop 492 ............................. <pData>
+  [386] pusharglist 1 ........................... <pData>
+  [388] objcall 757 ............................. <pData.hasChildren()>
+  [391] jmpifz [468] ............................ if pData.hasChildren() then
+  [394] getprop 16 .............................. <pimage>
+  [396] getobjprop 33 ........................... <pimage.width>
+  [398] pushcons 14 ............................. <"treeview.node.stateindicator.offset.right">
+  [400] pusharglist 1 ........................... <"treeview.node.stateindicator.offset.right">
+  [402] extcall 25 .............................. <getIntVariable("treeview.node.stateindicator.offset.right")>
+  [404] sub ..................................... <pimage.width - getIntVariable("treeview.node.stateindicator.offset.right")>
+  [405] setlocal 1 .............................. tOffsetX = pimage.width - getIntVariable("treeview.node.stateindicator.offset.right")
+  [407] getparam 0 .............................. <me>
+  [409] getprop 16 .............................. <pimage>
+  [411] getobjprop 34 ........................... <pimage.height>
+  [413] getlocal 5 .............................. <tStateIndicator>
+  [415] getchainedprop 17 ....................... <tStateIndicator.image>
+  [417] getobjprop 34 ........................... <tStateIndicator.image.height>
+  [419] pusharglist 3 ........................... <me, pimage.height, tStateIndicator.image.height>
+  [421] objcall 765 ............................. <me.getCenteredOfs(pimage.height, tStateIndicator.image.height)>
+  [424] setlocal 2 .............................. tOffsetY = me.getCenteredOfs(pimage.height, tStateIndicator.image.height)
+  [426] getprop 16 .............................. <pimage>
+  [428] getlocal 5 .............................. <tStateIndicator>
+  [430] getobjprop 17 ........................... <tStateIndicator.image>
+  [432] getlocal 5 .............................. <tStateIndicator>
+  [434] getobjprop 69 ........................... <tStateIndicator.rect>
+  [436] getlocal 1 .............................. <tOffsetX>
+  [438] getlocal 2 .............................. <tOffsetY>
+  [440] getlocal 1 .............................. <tOffsetX>
+  [442] getlocal 2 .............................. <tOffsetY>
+  [444] pusharglist 4 ........................... <tOffsetX, tOffsetY, tOffsetX, tOffsetY>
+  [446] extcall 69 .............................. <rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY)>
+  [448] add ..................................... <tStateIndicator.rect + rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY)>
+  [449] getlocal 5 .............................. <tStateIndicator>
+  [451] getobjprop 69 ........................... <tStateIndicator.rect>
+  [453] pushsymb 76 ............................. <#useFastQuads>
+  [455] pushint8 1 .............................. <1>
+  [457] pushsymb 84 ............................. <#ink>
+  [459] pushint8 36 ............................. <36>
+  [461] pusharglist 4 ........................... <[#useFastQuads: 1, #ink: 36]>
+  [463] pushproplist ............................ <[#useFastQuads: 1, #ink: 36]>
+  [464] pusharglistnoret 5 ...................... <pimage, tStateIndicator.image, tStateIndicator.rect + rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY), tStateIndicator.rect, [#useFastQuads: 1, #ink: 36]>
+  [466] objcall 77 .............................. pimage.copyPixels(tStateIndicator.image, tStateIndicator.rect + rect(tOffsetX, tOffsetY, tOffsetX, tOffsetY), tStateIndicator.rect, [#useFastQuads: 1, #ink: 36])
+  [468] ret
+end
+
+on getCenteredOfs me, tDest, tSource
+  [  0] getparam 1 .............................. <tDest>
+  [  2] getparam 2 .............................. <tSource>
+  [  4] sub ..................................... <tDest - tSource>
+  [  5] pushint8 2 .............................. <2>
+  [  7] div ..................................... <(tDest - tSource) / 2>
+  [  8] pusharglistnoret 1 ...................... <(tDest - tSource) / 2>
+  [ 10] extcall 37 .............................. return (tDest - tSource) / 2
+  [ 12] ret
+end

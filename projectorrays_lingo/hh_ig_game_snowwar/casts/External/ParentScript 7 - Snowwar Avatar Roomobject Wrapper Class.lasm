@@ -1,0 +1,509 @@
+property pRoomIndex
+
+on construct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 24 .............................. return 1
+  [  6] ret ..................................... exit
+  [  7] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 18 .............................. me.removeRoomObject()
+  [  6] pusharglist 0 ........................... <>
+  [  8] extcall 39 .............................. <VOID>
+  [ 10] setlocal 0 .............................. pRoomComponentObj = VOID
+  [ 12] pushsymb 52 ............................. <#session>
+  [ 14] pusharglist 1 ........................... <#session>
+  [ 16] extcall 51 .............................. <getObject(#session)>
+  [ 18] pushcons 0 .............................. <"user_index">
+  [ 20] pusharglist 2 ........................... <getObject(#session), "user_index">
+  [ 22] objcall 318 ............................. <getObject(#session).exists("user_index")>
+  [ 25] not ..................................... <not getObject(#session).exists("user_index")>
+  [ 26] jmpifz [ 35] ............................ if not getObject(#session).exists("user_index") then
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] pusharglistnoret 1 ...................... <1>
+  [ 33] extcall 24 .............................. return 1
+  [ 35] getprop 425 ............................. <pRoomIndex>
+  [ 38] pushsymb 52 ............................. <#session>
+  [ 40] pusharglist 1 ........................... <#session>
+  [ 42] extcall 51 .............................. <getObject(#session)>
+  [ 44] pushcons 0 .............................. <"user_index">
+  [ 46] pusharglist 2 ........................... <getObject(#session), "user_index">
+  [ 48] objcall 54 .............................. <getObject(#session).GET("user_index")>
+  [ 50] eq ...................................... <pRoomIndex = getObject(#session).GET("user_index")>
+  [ 51] jmpifz [110] ............................ if pRoomIndex = getObject(#session).GET("user_index") then
+  [ 54] pushsymb 52 ............................. <#session>
+  [ 56] pusharglist 1 ........................... <#session>
+  [ 58] extcall 51 .............................. <getObject(#session)>
+  [ 60] pushcons 0 .............................. <"user_index">
+  [ 62] pusharglist 2 ........................... <getObject(#session), "user_index">
+  [ 64] objcall 318 ............................. <getObject(#session).exists("user_index")>
+  [ 67] jmpifz [ 82] ............................ if getObject(#session).exists("user_index") then
+  [ 70] pushsymb 52 ............................. <#session>
+  [ 72] pusharglist 1 ........................... <#session>
+  [ 74] extcall 51 .............................. <getObject(#session)>
+  [ 76] pushcons 0 .............................. <"user_index">
+  [ 78] pusharglistnoret 2 ...................... <getObject(#session), "user_index">
+  [ 80] objcall 184 ............................. getObject(#session).Remove("user_index")
+  [ 82] pushsymb 52 ............................. <#session>
+  [ 84] pusharglist 1 ........................... <#session>
+  [ 86] extcall 51 .............................. <getObject(#session)>
+  [ 88] pushcons 1 .............................. <"user_game_index">
+  [ 90] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 92] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 95] jmpifz [110] ............................ if getObject(#session).exists("user_game_index") then
+  [ 98] pushsymb 52 ............................. <#session>
+  [100] pusharglist 1 ........................... <#session>
+  [102] extcall 51 .............................. <getObject(#session)>
+  [104] pushcons 1 .............................. <"user_game_index">
+  [106] pusharglistnoret 2 ...................... <getObject(#session), "user_game_index">
+  [108] objcall 184 ............................. getObject(#session).Remove("user_game_index")
+  [110] pushint8 1 .............................. <1>
+  [112] pusharglistnoret 1 ...................... <1>
+  [114] extcall 24 .............................. return 1
+  [116] ret ..................................... exit
+  [117] ret
+end
+
+on define me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 427 ............................ <#room_index>
+  [  5] pusharglist 2 ........................... <tdata, #room_index>
+  [  7] objcall 29 .............................. <tdata[#room_index]>
+  [  9] pushzero ................................ <0>
+  [ 10] lt ...................................... <tdata[#room_index] < 0>
+  [ 11] jmpifz [ 31] ............................ if tdata[#room_index] < 0 then
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushcons 2 .............................. <"Invalid room index for avatar:">
+  [ 18] getparam 1 .............................. <tdata>
+  [ 20] joinpadstr .............................. <"Invalid room index for avatar:" && tdata>
+  [ 21] pushsymb 2 .............................. <#define>
+  [ 23] pusharglist 3 ........................... <me, "Invalid room index for avatar:" && tdata, #define>
+  [ 25] extcall 122 ............................. <error(me, "Invalid room index for avatar:" && tdata, #define)>
+  [ 27] pusharglistnoret 1 ...................... <error(me, "Invalid room index for avatar:" && tdata, #define)>
+  [ 29] extcall 24 .............................. return error(me, "Invalid room index for avatar:" && tdata, #define)
+  [ 31] getparam 1 .............................. <tdata>
+  [ 33] pushsymb 427 ............................ <#room_index>
+  [ 36] pusharglist 2 ........................... <tdata, #room_index>
+  [ 38] objcall 29 .............................. <tdata[#room_index]>
+  [ 40] pusharglist 1 ........................... <tdata[#room_index]>
+  [ 42] extcall 179 ............................. <string(tdata[#room_index])>
+  [ 44] setprop 425 ............................. pRoomIndex = string(tdata[#room_index])
+  [ 47] getparam 1 .............................. <tdata>
+  [ 49] pushsymb 50 ............................. <#name>
+  [ 51] pusharglist 2 ........................... <tdata, #name>
+  [ 53] objcall 29 .............................. <tdata[#name]>
+  [ 55] pushsymb 52 ............................. <#session>
+  [ 57] pusharglist 1 ........................... <#session>
+  [ 59] extcall 51 .............................. <getObject(#session)>
+  [ 61] pushsymb 53 ............................. <#userName>
+  [ 63] pusharglist 2 ........................... <getObject(#session), #userName>
+  [ 65] objcall 54 .............................. <getObject(#session).GET(#userName)>
+  [ 67] eq ...................................... <tdata[#name] = getObject(#session).GET(#userName)>
+  [ 68] jmpifz [109] ............................ if tdata[#name] = getObject(#session).GET(#userName) then
+  [ 71] pushsymb 52 ............................. <#session>
+  [ 73] pusharglist 1 ........................... <#session>
+  [ 75] extcall 51 .............................. <getObject(#session)>
+  [ 77] pushcons 0 .............................. <"user_index">
+  [ 79] getprop 425 ............................. <pRoomIndex>
+  [ 82] pusharglistnoret 3 ...................... <getObject(#session), "user_index", pRoomIndex>
+  [ 84] objcall 428 ............................. getObject(#session).set("user_index", pRoomIndex)
+  [ 87] pushsymb 52 ............................. <#session>
+  [ 89] pusharglist 1 ........................... <#session>
+  [ 91] extcall 51 .............................. <getObject(#session)>
+  [ 93] pushcons 1 .............................. <"user_game_index">
+  [ 95] getparam 1 .............................. <tdata>
+  [ 97] pushsymb 429 ............................ <#id>
+  [100] pusharglist 2 ........................... <tdata, #id>
+  [102] objcall 29 .............................. <tdata[#id]>
+  [104] pusharglistnoret 3 ...................... <getObject(#session), "user_game_index", tdata[#id]>
+  [106] objcall 428 ............................. getObject(#session).set("user_game_index", tdata[#id])
+  [109] getparam 0 .............................. <me>
+  [111] getparam 1 .............................. <tdata>
+  [113] pusharglist 2 ........................... <me, tdata>
+  [115] objcall 17 .............................. <me.createRoomObject(tdata)>
+  [117] pusharglistnoret 1 ...................... <me.createRoomObject(tdata)>
+  [119] extcall 24 .............................. return me.createRoomObject(tdata)
+  [121] ret ..................................... exit
+  [122] ret
+end
+
+on gameObjectMoveDone me, tX, tY, tH, tDirHead, tDirBody, tAction
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 199 ............................. <me.getRoomObject()>
+  [  6] setlocal 0 .............................. tUserObject = me.getRoomObject()
+  [  8] getlocal 0 .............................. <tUserObject>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tUserObject = 0>
+  [ 12] jmpifz [ 20] ............................ if tUserObject = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getlocal 0 .............................. <tUserObject>
+  [ 22] getparam 1 .............................. <tX>
+  [ 24] getparam 2 .............................. <tY>
+  [ 26] getparam 3 .............................. <tH>
+  [ 28] getparam 4 .............................. <tDirHead>
+  [ 30] getparam 5 .............................. <tDirBody>
+  [ 32] getparam 6 .............................. <tAction>
+  [ 34] pusharglist 7 ........................... <tUserObject, tX, tY, tH, tDirHead, tDirBody, tAction>
+  [ 36] objcall 132 ............................. <tUserObject.gameObjectMoveDone(tX, tY, tH, tDirHead, tDirBody, tAction)>
+  [ 38] pusharglistnoret 1 ...................... <tUserObject.gameObjectMoveDone(tX, tY, tH, tDirHead, tDirBody, tAction)>
+  [ 40] extcall 24 .............................. return tUserObject.gameObjectMoveDone(tX, tY, tH, tDirHead, tDirBody, tAction)
+  [ 42] ret ..................................... exit
+  [ 43] ret
+end
+
+on gameObjectAction me, tAction, tdata
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 199 ............................. <me.getRoomObject()>
+  [  6] setlocal 0 .............................. tUserObject = me.getRoomObject()
+  [  8] getlocal 0 .............................. <tUserObject>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tUserObject = 0>
+  [ 12] jmpifz [ 20] ............................ if tUserObject = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getlocal 0 .............................. <tUserObject>
+  [ 22] getparam 1 .............................. <tAction>
+  [ 24] getparam 2 .............................. <tdata>
+  [ 26] pusharglist 3 ........................... <tUserObject, tAction, tdata>
+  [ 28] objcall 218 ............................. <tUserObject.gameObjectAction(tAction, tdata)>
+  [ 30] pusharglistnoret 1 ...................... <tUserObject.gameObjectAction(tAction, tdata)>
+  [ 32] extcall 24 .............................. return tUserObject.gameObjectAction(tAction, tdata)
+  [ 34] ret ..................................... exit
+  [ 35] ret
+end
+
+on gameObjectRefreshLocation me, tX, tY, tH, tDirHead, tDirBody
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 199 ............................. <me.getRoomObject()>
+  [  6] setlocal 0 .............................. tUserObject = me.getRoomObject()
+  [  8] getlocal 0 .............................. <tUserObject>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tUserObject = 0>
+  [ 12] jmpifz [ 20] ............................ if tUserObject = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getlocal 0 .............................. <tUserObject>
+  [ 22] getparam 1 .............................. <tX>
+  [ 24] getparam 2 .............................. <tY>
+  [ 26] getparam 3 .............................. <tH>
+  [ 28] getparam 4 .............................. <tDirHead>
+  [ 30] getparam 5 .............................. <tDirBody>
+  [ 32] pusharglist 6 ........................... <tUserObject, tX, tY, tH, tDirHead, tDirBody>
+  [ 34] objcall 287 ............................. <tUserObject.resetValues(tX, tY, tH, tDirHead, tDirBody)>
+  [ 37] pusharglistnoret 1 ...................... <tUserObject.resetValues(tX, tY, tH, tDirHead, tDirBody)>
+  [ 39] extcall 24 .............................. return tUserObject.resetValues(tX, tY, tH, tDirHead, tDirBody)
+  [ 41] ret ..................................... exit
+  [ 42] ret
+end
+
+on gameObjectNewMoveTarget me, tX, tY, tH, tDirHead, tDirBody, tAction
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 199 ............................. <me.getRoomObject()>
+  [  6] setlocal 0 .............................. tUserObject = me.getRoomObject()
+  [  8] getlocal 0 .............................. <tUserObject>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tUserObject = 0>
+  [ 12] jmpifz [ 20] ............................ if tUserObject = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getlocal 0 .............................. <tUserObject>
+  [ 22] getparam 1 .............................. <tX>
+  [ 24] getparam 2 .............................. <tY>
+  [ 26] getparam 3 .............................. <tH>
+  [ 28] getparam 4 .............................. <tDirHead>
+  [ 30] getparam 5 .............................. <tDirBody>
+  [ 32] getparam 6 .............................. <tAction>
+  [ 34] pusharglist 7 ........................... <tUserObject, tX, tY, tH, tDirHead, tDirBody, tAction>
+  [ 36] objcall 130 ............................. <tUserObject.gameObjectNewMoveTarget(tX, tY, tH, tDirHead, tDirBody, tAction)>
+  [ 38] pusharglistnoret 1 ...................... <tUserObject.gameObjectNewMoveTarget(tX, tY, tH, tDirHead, tDirBody, tAction)>
+  [ 40] extcall 24 .............................. return tUserObject.gameObjectNewMoveTarget(tX, tY, tH, tDirHead, tDirBody, tAction)
+  [ 42] ret ..................................... exit
+  [ 43] ret
+end
+
+on getPicture me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 199 ............................. <me.getRoomObject()>
+  [  6] setlocal 0 .............................. tUserObject = me.getRoomObject()
+  [  8] getlocal 0 .............................. <tUserObject>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tUserObject = 0>
+  [ 12] jmpifz [ 20] ............................ if tUserObject = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getlocal 0 .............................. <tUserObject>
+  [ 22] pusharglist 1 ........................... <tUserObject>
+  [ 24] objcall 222 ............................. <tUserObject.getPicture()>
+  [ 26] pusharglistnoret 1 ...................... <tUserObject.getPicture()>
+  [ 28] extcall 24 .............................. return tUserObject.getPicture()
+  [ 30] ret ..................................... exit
+  [ 31] ret
+end
+
+on getRoomObject me
+  [  0] pushsymb 431 ............................ <#room_component>
+  [  3] pusharglist 1 ........................... <#room_component>
+  [  5] extcall 51 .............................. <getObject(#room_component)>
+  [  7] setlocal 0 .............................. tRoomComponentObj = getObject(#room_component)
+  [  9] getlocal 0 .............................. <tRoomComponentObj>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomComponentObj = 0>
+  [ 13] jmpifz [ 30] ............................ if tRoomComponentObj = 0 then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 3 .............................. <"Room component unavailable!">
+  [ 20] pushsymb 199 ............................ <#getRoomObject>
+  [ 22] pusharglist 3 ........................... <me, "Room component unavailable!", #getRoomObject>
+  [ 24] extcall 122 ............................. <error(me, "Room component unavailable!", #getRoomObject)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Room component unavailable!", #getRoomObject)>
+  [ 28] extcall 24 .............................. return error(me, "Room component unavailable!", #getRoomObject)
+  [ 30] getlocal 0 .............................. <tRoomComponentObj>
+  [ 32] getprop 425 ............................. <pRoomIndex>
+  [ 35] pusharglist 2 ........................... <tRoomComponentObj, pRoomIndex>
+  [ 37] objcall 432 ............................. <tRoomComponentObj.getUserObject(pRoomIndex)>
+  [ 40] pusharglistnoret 1 ...................... <tRoomComponentObj.getUserObject(pRoomIndex)>
+  [ 42] extcall 24 .............................. return tRoomComponentObj.getUserObject(pRoomIndex)
+  [ 44] ret ..................................... exit
+  [ 45] ret
+end
+
+on createRoomObject me, tdata
+  [  0] pushsymb 431 ............................ <#room_component>
+  [  3] pusharglist 1 ........................... <#room_component>
+  [  5] extcall 51 .............................. <getObject(#room_component)>
+  [  7] setlocal 0 .............................. tRoomComponentObj = getObject(#room_component)
+  [  9] getlocal 0 .............................. <tRoomComponentObj>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomComponentObj = 0>
+  [ 13] jmpifz [ 30] ............................ if tRoomComponentObj = 0 then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 3 .............................. <"Room component unavailable!">
+  [ 20] pushsymb 17 ............................. <#createRoomObject>
+  [ 22] pusharglist 3 ........................... <me, "Room component unavailable!", #createRoomObject>
+  [ 24] extcall 122 ............................. <error(me, "Room component unavailable!", #createRoomObject)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Room component unavailable!", #createRoomObject)>
+  [ 28] extcall 24 .............................. return error(me, "Room component unavailable!", #createRoomObject)
+  [ 30] pushcons 4 .............................. <"Figure_System">
+  [ 32] pusharglist 1 ........................... <"Figure_System">
+  [ 34] extcall 51 .............................. <getObject("Figure_System")>
+  [ 36] setlocal 1 .............................. tFigureSystemObj = getObject("Figure_System")
+  [ 38] getlocal 1 .............................. <tFigureSystemObj>
+  [ 40] pushzero ................................ <0>
+  [ 41] eq ...................................... <tFigureSystemObj = 0>
+  [ 42] jmpifz [ 59] ............................ if tFigureSystemObj = 0 then
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pushcons 5 .............................. <"Figure system unavailable!">
+  [ 49] pushsymb 17 ............................. <#createRoomObject>
+  [ 51] pusharglist 3 ........................... <me, "Figure system unavailable!", #createRoomObject>
+  [ 53] extcall 122 ............................. <error(me, "Figure system unavailable!", #createRoomObject)>
+  [ 55] pusharglistnoret 1 ...................... <error(me, "Figure system unavailable!", #createRoomObject)>
+  [ 57] extcall 24 .............................. return error(me, "Figure system unavailable!", #createRoomObject)
+  [ 59] getparam 1 .............................. <tdata>
+  [ 61] pusharglist 1 ........................... <tdata>
+  [ 63] objcall 36 .............................. <tdata.duplicate()>
+  [ 65] setlocal 2 .............................. tAvatarStruct = tdata.duplicate()
+  [ 67] getlocal 2 .............................. <tAvatarStruct>
+  [ 69] pushsymb 429 ............................ <#id>
+  [ 72] getprop 425 ............................. <pRoomIndex>
+  [ 75] pusharglistnoret 3 ...................... <tAvatarStruct, #id, pRoomIndex>
+  [ 77] objcall 214 ............................. tAvatarStruct[#id] = pRoomIndex
+  [ 79] getlocal 2 .............................. <tAvatarStruct>
+  [ 81] pushsymb 185 ............................ <#direction>
+  [ 83] getparam 1 .............................. <tdata>
+  [ 85] pushsymb 434 ............................ <#dirBody>
+  [ 88] pusharglist 2 ........................... <tdata, #dirBody>
+  [ 90] objcall 29 .............................. <tdata[#dirBody]>
+  [ 92] getparam 1 .............................. <tdata>
+  [ 94] pushsymb 434 ............................ <#dirBody>
+  [ 97] pusharglist 2 ........................... <tdata, #dirBody>
+  [ 99] objcall 29 .............................. <tdata[#dirBody]>
+  [101] pusharglist 2 ........................... <[tdata[#dirBody], tdata[#dirBody]]>
+  [103] pushlist ................................ <[tdata[#dirBody], tdata[#dirBody]]>
+  [104] pusharglistnoret 3 ...................... <tAvatarStruct, #direction, [tdata[#dirBody], tdata[#dirBody]]>
+  [106] objcall 435 ............................. tAvatarStruct.setaProp(#direction, [tdata[#dirBody], tdata[#dirBody]])
+  [109] pushcons 6 .............................. <"snowwar.object_avatar.roomobject.class">
+  [111] setlocal 3 .............................. tClassID = "snowwar.object_avatar.roomobject.class"
+  [113] getlocal 3 .............................. <tClassID>
+  [115] pusharglist 1 ........................... <tClassID>
+  [117] extcall 265 ............................. <getVariable(tClassID)>
+  [120] setlocal 4 .............................. tPlayerClass = getVariable(tClassID)
+  [122] getlocal 0 .............................. <tRoomComponentObj>
+  [124] pusharglist 1 ........................... <tRoomComponentObj>
+  [126] objcall 436 ............................. <tRoomComponentObj.getClassContainer()>
+  [129] setlocal 5 .............................. tClassContainer = tRoomComponentObj.getClassContainer()
+  [131] getlocal 5 .............................. <tClassContainer>
+  [133] pushzero ................................ <0>
+  [134] eq ...................................... <tClassContainer = 0>
+  [135] jmpifz [152] ............................ if tClassContainer = 0 then
+  [138] getparam 0 .............................. <me>
+  [140] pushcons 7 .............................. <"Avatar manager failed to initialize">
+  [142] pushsymb 17 ............................. <#createRoomObject>
+  [144] pusharglist 3 ........................... <me, "Avatar manager failed to initialize", #createRoomObject>
+  [146] extcall 122 ............................. <error(me, "Avatar manager failed to initialize", #createRoomObject)>
+  [148] pusharglistnoret 1 ...................... <error(me, "Avatar manager failed to initialize", #createRoomObject)>
+  [150] extcall 24 .............................. return error(me, "Avatar manager failed to initialize", #createRoomObject)
+  [152] getlocal 5 .............................. <tClassContainer>
+  [154] getlocal 3 .............................. <tClassID>
+  [156] getlocal 4 .............................. <tPlayerClass>
+  [158] pusharglistnoret 3 ...................... <tClassContainer, tClassID, tPlayerClass>
+  [160] objcall 428 ............................. tClassContainer.set(tClassID, tPlayerClass)
+  [163] getlocal 2 .............................. <tAvatarStruct>
+  [165] pushsymb 437 ............................ <#class>
+  [168] getlocal 3 .............................. <tClassID>
+  [170] pusharglistnoret 3 ...................... <tAvatarStruct, #class, tClassID>
+  [172] objcall 435 ............................. tAvatarStruct.setaProp(#class, tClassID)
+  [175] getlocal 2 .............................. <tAvatarStruct>
+  [177] pushsymb 82 ............................. <#x>
+  [179] getparam 1 .............................. <tdata>
+  [181] pushsymb 40 ............................. <#next_tile_x>
+  [183] pusharglist 2 ........................... <tdata, #next_tile_x>
+  [185] objcall 29 .............................. <tdata[#next_tile_x]>
+  [187] pusharglistnoret 3 ...................... <tAvatarStruct, #x, tdata[#next_tile_x]>
+  [189] objcall 435 ............................. tAvatarStruct.setaProp(#x, tdata[#next_tile_x])
+  [192] getlocal 2 .............................. <tAvatarStruct>
+  [194] pushsymb 83 ............................. <#y>
+  [196] getparam 1 .............................. <tdata>
+  [198] pushsymb 42 ............................. <#next_tile_y>
+  [200] pusharglist 2 ........................... <tdata, #next_tile_y>
+  [202] objcall 29 .............................. <tdata[#next_tile_y]>
+  [204] pusharglistnoret 3 ...................... <tAvatarStruct, #y, tdata[#next_tile_y]>
+  [206] objcall 435 ............................. tAvatarStruct.setaProp(#y, tdata[#next_tile_y])
+  [209] getparam 1 .............................. <tdata>
+  [211] pushsymb 438 ............................ <#next_tile_z>
+  [214] pusharglist 2 ........................... <tdata, #next_tile_z>
+  [216] objcall 29 .............................. <tdata[#next_tile_z]>
+  [218] pusharglist 0 ........................... <>
+  [220] extcall 39 .............................. <VOID>
+  [222] eq ...................................... <tdata[#next_tile_z] = VOID>
+  [223] jmpifz [240] ............................ if tdata[#next_tile_z] = VOID then / else
+  [226] getlocal 2 .............................. <tAvatarStruct>
+  [228] pushsymb 439 ............................ <#h>
+  [231] pushzero ................................ <0>
+  [232] pusharglistnoret 3 ...................... <tAvatarStruct, #h, 0>
+  [234] objcall 435 ............................. tAvatarStruct.setaProp(#h, 0)
+  [237] jmp [259]
+  [240] getlocal 2 .............................. <tAvatarStruct>
+  [242] pushsymb 439 ............................ <#h>
+  [245] getparam 1 .............................. <tdata>
+  [247] pushsymb 438 ............................ <#next_tile_z>
+  [250] pusharglist 2 ........................... <tdata, #next_tile_z>
+  [252] objcall 29 .............................. <tdata[#next_tile_z]>
+  [254] pusharglistnoret 3 ...................... <tAvatarStruct, #h, tdata[#next_tile_z]>
+  [256] objcall 435 ............................. tAvatarStruct.setaProp(#h, tdata[#next_tile_z])
+  [259] getparam 1 .............................. <tdata>
+  [261] pushsymb 440 ............................ <#figure>
+  [264] pusharglist 2 ........................... <tdata, #figure>
+  [266] objcall 29 .............................. <tdata[#figure]>
+  [268] pushcons 8 .............................. <EMPTY>
+  [270] eq ...................................... <tdata[#figure] = EMPTY>
+  [271] jmpifz [288] ............................ if tdata[#figure] = EMPTY then
+  [274] getparam 0 .............................. <me>
+  [276] pushcons 9 .............................. <"Figure not found in human data, server probably didn't send it in GAMERESET (249)">
+  [278] pushsymb 17 ............................. <#createRoomObject>
+  [280] pusharglist 3 ........................... <me, "Figure not found in human data, server probably didn't send it in GAMERESET (249)", #createRoomObject>
+  [282] extcall 122 ............................. <error(me, "Figure not found in human data, server probably didn't send it in GAMERESET (249)", #createRoomObject)>
+  [284] pusharglistnoret 1 ...................... <error(me, "Figure not found in human data, server probably didn't send it in GAMERESET (249)", #createRoomObject)>
+  [286] extcall 24 .............................. return error(me, "Figure not found in human data, server probably didn't send it in GAMERESET (249)", #createRoomObject)
+  [288] getlocal 2 .............................. <tAvatarStruct>
+  [290] pushsymb 441 ............................ <#custom>
+  [293] getparam 1 .............................. <tdata>
+  [295] pushsymb 442 ............................ <#mission>
+  [298] pusharglist 2 ........................... <tdata, #mission>
+  [300] objcall 29 .............................. <tdata[#mission]>
+  [302] pusharglistnoret 3 ...................... <tAvatarStruct, #custom, tdata[#mission]>
+  [304] objcall 435 ............................. tAvatarStruct.setaProp(#custom, tdata[#mission])
+  [307] getlocal 1 .............................. <tFigureSystemObj>
+  [309] getparam 1 .............................. <tdata>
+  [311] pushsymb 440 ............................ <#figure>
+  [314] pusharglist 2 ........................... <tdata, #figure>
+  [316] objcall 29 .............................. <tdata[#figure]>
+  [318] getparam 1 .............................. <tdata>
+  [320] pushsymb 443 ............................ <#sex>
+  [323] pusharglist 2 ........................... <tdata, #sex>
+  [325] objcall 29 .............................. <tdata[#sex]>
+  [327] pushcons 10 ............................. <"user">
+  [329] pusharglist 4 ........................... <tFigureSystemObj, tdata[#figure], tdata[#sex], "user">
+  [331] objcall 444 ............................. <tFigureSystemObj.parseFigure(tdata[#figure], tdata[#sex], "user")>
+  [334] setlocal 6 .............................. tFigure = tFigureSystemObj.parseFigure(tdata[#figure], tdata[#sex], "user")
+  [336] getlocal 2 .............................. <tAvatarStruct>
+  [338] pushsymb 440 ............................ <#figure>
+  [341] getlocal 6 .............................. <tFigure>
+  [343] pusharglistnoret 3 ...................... <tAvatarStruct, #figure, tFigure>
+  [345] objcall 435 ............................. tAvatarStruct.setaProp(#figure, tFigure)
+  [348] getlocal 0 .............................. <tRoomComponentObj>
+  [350] getlocal 2 .............................. <tAvatarStruct>
+  [352] pusharglist 2 ........................... <tRoomComponentObj, tAvatarStruct>
+  [354] objcall 445 ............................. <tRoomComponentObj.createUserObject(tAvatarStruct)>
+  [357] not ..................................... <not tRoomComponentObj.createUserObject(tAvatarStruct)>
+  [358] jmpifz [378] ............................ if not tRoomComponentObj.createUserObject(tAvatarStruct) then / else
+  [361] getparam 0 .............................. <me>
+  [363] pushcons 11 ............................. <"Room couldn't create avatar!">
+  [365] pushsymb 17 ............................. <#createRoomObject>
+  [367] pusharglist 3 ........................... <me, "Room couldn't create avatar!", #createRoomObject>
+  [369] extcall 122 ............................. <error(me, "Room couldn't create avatar!", #createRoomObject)>
+  [371] pusharglistnoret 1 ...................... <error(me, "Room couldn't create avatar!", #createRoomObject)>
+  [373] extcall 24 .............................. return error(me, "Room couldn't create avatar!", #createRoomObject)
+  [375] jmp [384]
+  [378] pushint8 1 .............................. <1>
+  [380] pusharglistnoret 1 ...................... <1>
+  [382] extcall 24 .............................. return 1
+  [384] ret ..................................... exit
+  [385] ret
+end
+
+on removeRoomObject me
+  [  0] pushsymb 431 ............................ <#room_component>
+  [  3] pusharglist 1 ........................... <#room_component>
+  [  5] extcall 51 .............................. <getObject(#room_component)>
+  [  7] setlocal 0 .............................. tRoomComponentObj = getObject(#room_component)
+  [  9] getlocal 0 .............................. <tRoomComponentObj>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomComponentObj = 0>
+  [ 13] jmpifz [ 30] ............................ if tRoomComponentObj = 0 then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 3 .............................. <"Room component unavailable!">
+  [ 20] pushsymb 18 ............................. <#removeRoomObject>
+  [ 22] pusharglist 3 ........................... <me, "Room component unavailable!", #removeRoomObject>
+  [ 24] extcall 122 ............................. <error(me, "Room component unavailable!", #removeRoomObject)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Room component unavailable!", #removeRoomObject)>
+  [ 28] extcall 24 .............................. return error(me, "Room component unavailable!", #removeRoomObject)
+  [ 30] getprop 425 ............................. <pRoomIndex>
+  [ 33] pusharglist 0 ........................... <>
+  [ 35] extcall 39 .............................. <VOID>
+  [ 37] eq ...................................... <pRoomIndex = VOID>
+  [ 38] jmpifz [ 46] ............................ if pRoomIndex = VOID then
+  [ 41] pushzero ................................ <0>
+  [ 42] pusharglistnoret 1 ...................... <0>
+  [ 44] extcall 24 .............................. return 0
+  [ 46] getlocal 0 .............................. <tRoomComponentObj>
+  [ 48] getprop 425 ............................. <pRoomIndex>
+  [ 51] pusharglist 2 ........................... <tRoomComponentObj, pRoomIndex>
+  [ 53] objcall 451 ............................. <tRoomComponentObj.userObjectExists(pRoomIndex)>
+  [ 56] not ..................................... <not tRoomComponentObj.userObjectExists(pRoomIndex)>
+  [ 57] jmpifz [ 66] ............................ if not tRoomComponentObj.userObjectExists(pRoomIndex) then
+  [ 60] pushint8 1 .............................. <1>
+  [ 62] pusharglistnoret 1 ...................... <1>
+  [ 64] extcall 24 .............................. return 1
+  [ 66] getlocal 0 .............................. <tRoomComponentObj>
+  [ 68] getprop 425 ............................. <pRoomIndex>
+  [ 71] pusharglist 2 ........................... <tRoomComponentObj, pRoomIndex>
+  [ 73] objcall 452 ............................. <tRoomComponentObj.removeUserObject(pRoomIndex)>
+  [ 76] pusharglistnoret 1 ...................... <tRoomComponentObj.removeUserObject(pRoomIndex)>
+  [ 78] extcall 24 .............................. return tRoomComponentObj.removeUserObject(pRoomIndex)
+  [ 80] ret ..................................... exit
+  [ 81] ret
+end

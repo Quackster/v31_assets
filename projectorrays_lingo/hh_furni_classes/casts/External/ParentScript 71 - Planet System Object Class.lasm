@@ -1,0 +1,289 @@
+property pRadius, pArcSpeed, pArcOffset, pFrameList, pAnimation, pInk, pBlend, pheight, pZshift, pChildren, pPosition, pAnimOffset, pGeometry, pLocalSprite
+
+on construct me
+  [  0] pushsymb 70 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 69 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 71 .............................. <getThread(#room).getInterface()>
+  [ 10] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [ 12] objcall 72 .............................. <getThread(#room).getInterface().getGeometry()>
+  [ 14] setprop 237 ............................. pGeometry = getThread(#room).getInterface().getGeometry()
+  [ 16] pusharglist 0 ........................... <>
+  [ 18] extcall 67 .............................. <VOID>
+  [ 20] setprop 880 ............................. pLocalSprite = VOID
+  [ 23] pusharglist 0 ........................... <[]>
+  [ 25] pushlist ................................ <[]>
+  [ 26] setprop 881 ............................. pChildren = []
+  [ 29] pushfloat32 0.0 ......................... <0.0>
+  [ 34] setprop 882 ............................. pPosition = 0.0
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] setprop 883 ............................. pAnimOffset = 1
+  [ 42] pusharglist 0 ........................... <[]>
+  [ 44] pushlist ................................ <[]>
+  [ 45] setprop 884 ............................. pFrameList = []
+  [ 48] pusharglist 0 ........................... <[]>
+  [ 50] pushlist ................................ <[]>
+  [ 51] setprop 885 ............................. pAnimation = []
+  [ 54] getparam 0 .............................. <me>
+  [ 56] pusharglist 1 ........................... <me>
+  [ 58] objcall 21 .............................. <me.getID()>
+  [ 60] pusharglist 1 ........................... <me.getID()>
+  [ 62] extcall 193 ............................. <reserveSprite(me.getID())>
+  [ 64] pusharglist 1 ........................... <reserveSprite(me.getID())>
+  [ 66] extcall 126 ............................. <sprite(reserveSprite(me.getID()))>
+  [ 68] setprop 880 ............................. pLocalSprite = sprite(reserveSprite(me.getID()))
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] pusharglistnoret 1 ...................... <1>
+  [ 75] extcall 12 .............................. return 1
+  [ 77] ret
+end
+
+on deconstruct me
+  [  0] getprop 880 ............................. <pLocalSprite>
+  [  3] pusharglist 1 ........................... <pLocalSprite>
+  [  5] extcall 179 ............................. <ilk(pLocalSprite)>
+  [  7] pushsymb 126 ............................ <#sprite>
+  [  9] eq ...................................... <ilk(pLocalSprite) = #sprite>
+  [ 10] jmpifz [ 22] ............................ if ilk(pLocalSprite) = #sprite then
+  [ 13] getprop 880 ............................. <pLocalSprite>
+  [ 16] getobjprop 88 ........................... <pLocalSprite.spriteNum>
+  [ 18] pusharglistnoret 1 ...................... <pLocalSprite.spriteNum>
+  [ 20] extcall 87 .............................. releaseSprite(pLocalSprite.spriteNum)
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] pusharglistnoret 1 ...................... <1>
+  [ 26] extcall 12 .............................. return 1
+  [ 28] ret
+end
+
+on getWorldPosition me
+  [  0] getprop 886 ............................. <pRadius>
+  [  3] getprop 882 ............................. <pPosition>
+  [  6] getprop 887 ............................. <pArcOffset>
+  [  9] add ..................................... <pPosition + pArcOffset>
+  [ 10] pusharglist 1 ........................... <pPosition + pArcOffset>
+  [ 12] extcall 731 ............................. <cos(pPosition + pArcOffset)>
+  [ 15] mul ..................................... <pRadius * cos(pPosition + pArcOffset)>
+  [ 16] getprop 886 ............................. <pRadius>
+  [ 19] getprop 882 ............................. <pPosition>
+  [ 22] getprop 887 ............................. <pArcOffset>
+  [ 25] add ..................................... <pPosition + pArcOffset>
+  [ 26] pusharglist 1 ........................... <pPosition + pArcOffset>
+  [ 28] extcall 675 ............................. <sin(pPosition + pArcOffset)>
+  [ 31] mul ..................................... <pRadius * sin(pPosition + pArcOffset)>
+  [ 32] getprop 888 ............................. <pheight>
+  [ 35] pusharglist 3 ........................... <[pRadius * cos(pPosition + pArcOffset), pRadius * sin(pPosition + pArcOffset), pheight]>
+  [ 37] pushlist ................................ <[pRadius * cos(pPosition + pArcOffset), pRadius * sin(pPosition + pArcOffset), pheight]>
+  [ 38] pusharglistnoret 1 ...................... <[pRadius * cos(pPosition + pArcOffset), pRadius * sin(pPosition + pArcOffset), pheight]>
+  [ 40] extcall 12 .............................. return [pRadius * cos(pPosition + pArcOffset), pRadius * sin(pPosition + pArcOffset), pheight]
+  [ 42] ret
+end
+
+on updateObject me
+  [  0] getprop 882 ............................. <pPosition>
+  [  3] getprop 889 ............................. <pArcSpeed>
+  [  6] pushcons 0 .............................. <"system.tempo">
+  [  8] pushint8 30 ............................. <30>
+  [ 10] pusharglist 2 ........................... <"system.tempo", 30>
+  [ 12] extcall 292 ............................. <getIntVariable("system.tempo", 30)>
+  [ 15] pusharglist 1 ........................... <getIntVariable("system.tempo", 30)>
+  [ 17] extcall 163 ............................. <float(getIntVariable("system.tempo", 30))>
+  [ 19] div ..................................... <pArcSpeed / float(getIntVariable("system.tempo", 30))>
+  [ 20] pusharglist 1 ........................... <pArcSpeed / float(getIntVariable("system.tempo", 30))>
+  [ 22] extcall 163 ............................. <float(pArcSpeed / float(getIntVariable("system.tempo", 30)))>
+  [ 24] add ..................................... <pPosition + float(pArcSpeed / float(getIntVariable("system.tempo", 30)))>
+  [ 25] setprop 882 ............................. pPosition = pPosition + float(pArcSpeed / float(getIntVariable("system.tempo", 30)))
+  [ 28] ret
+end
+
+on addChild me, tObject
+  [  0] getprop 881 ............................. <pChildren>
+  [  3] getparam 1 .............................. <tObject>
+  [  5] pusharglistnoret 2 ...................... <pChildren, tObject>
+  [  7] objcall 175 ............................. pChildren.add(tObject)
+  [  9] ret
+end
+
+on getChildren me
+  [  0] getprop 881 ............................. <pChildren>
+  [  3] pusharglistnoret 1 ...................... <pChildren>
+  [  5] extcall 12 .............................. return pChildren
+  [  7] ret
+end
+
+on updateSprite me
+  [  0] getprop 883 ............................. <pAnimOffset>
+  [  3] pushint8 1 .............................. <1>
+  [  5] add ..................................... <pAnimOffset + 1>
+  [  6] setprop 883 ............................. pAnimOffset = pAnimOffset + 1
+  [  9] getprop 883 ............................. <pAnimOffset>
+  [ 12] getprop 884 ............................. <pFrameList>
+  [ 15] getobjprop 86 ........................... <pFrameList.count>
+  [ 17] gt ...................................... <pAnimOffset > pFrameList.count>
+  [ 18] jmpifz [ 26] ............................ if pAnimOffset > pFrameList.count then
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] setprop 883 ............................. pAnimOffset = 1
+  [ 26] getprop 880 ............................. <pLocalSprite>
+  [ 29] getprop 885 ............................. <pAnimation>
+  [ 32] getprop 884 ............................. <pFrameList>
+  [ 35] getprop 883 ............................. <pAnimOffset>
+  [ 38] pusharglist 2 ........................... <pFrameList, pAnimOffset>
+  [ 40] objcall 5 ............................... <pFrameList[pAnimOffset]>
+  [ 42] pusharglist 2 ........................... <pAnimation, pFrameList[pAnimOffset]>
+  [ 44] objcall 5 ............................... <pAnimation[pFrameList[pAnimOffset]]>
+  [ 46] setobjprop 127 .......................... pLocalSprite.member = pAnimation[pFrameList[pAnimOffset]]
+  [ 48] getprop 880 ............................. <pLocalSprite>
+  [ 51] getprop 890 ............................. <pInk>
+  [ 54] setobjprop 166 .......................... pLocalSprite.ink = pInk
+  [ 56] getprop 880 ............................. <pLocalSprite>
+  [ 59] pushint8 1 .............................. <1>
+  [ 61] setobjprop 167 .......................... pLocalSprite.visible = 1
+  [ 63] getprop 880 ............................. <pLocalSprite>
+  [ 66] getprop 880 ............................. <pLocalSprite>
+  [ 69] getchainedprop 127 ...................... <pLocalSprite.member>
+  [ 71] getobjprop 171 .......................... <pLocalSprite.member.width>
+  [ 73] setobjprop 171 .......................... pLocalSprite.width = pLocalSprite.member.width
+  [ 75] getprop 880 ............................. <pLocalSprite>
+  [ 78] getprop 880 ............................. <pLocalSprite>
+  [ 81] getchainedprop 127 ...................... <pLocalSprite.member>
+  [ 83] getobjprop 172 .......................... <pLocalSprite.member.height>
+  [ 85] setobjprop 172 .......................... pLocalSprite.height = pLocalSprite.member.height
+  [ 87] getprop 812 ............................. <pBlend>
+  [ 90] pushint8 100 ............................ <100>
+  [ 92] nteq .................................... <pBlend <> 100>
+  [ 93] jmpifz [104] ............................ if pBlend <> 100 then
+  [ 96] getprop 880 ............................. <pLocalSprite>
+  [ 99] getprop 812 ............................. <pBlend>
+  [102] setobjprop 168 .......................... pLocalSprite.blend = pBlend
+  [104] ret
+end
+
+on getSprite me
+  [  0] getprop 880 ............................. <pLocalSprite>
+  [  3] pusharglistnoret 1 ...................... <pLocalSprite>
+  [  5] extcall 12 .............................. return pLocalSprite
+  [  7] ret
+end
+
+on getZShift me
+  [  0] getprop 891 ............................. <pZshift>
+  [  3] pusharglistnoret 1 ...................... <pZshift>
+  [  5] extcall 12 .............................. return pZshift
+  [  7] ret
+end
+
+on setProps me, tProps
+  [  0] getparam 1 .............................. <tProps>
+  [  2] pushsymb 836 ............................ <#radius>
+  [  5] pusharglist 2 ........................... <tProps, #radius>
+  [  7] objcall 5 ............................... <tProps[#radius]>
+  [  9] pusharglist 1 ........................... <tProps[#radius]>
+  [ 11] extcall 163 ............................. <float(tProps[#radius])>
+  [ 13] setprop 886 ............................. pRadius = float(tProps[#radius])
+  [ 16] getparam 1 .............................. <tProps>
+  [ 18] pushsymb 837 ............................ <#arcspeed>
+  [ 21] pusharglist 2 ........................... <tProps, #arcspeed>
+  [ 23] objcall 5 ............................... <tProps[#arcspeed]>
+  [ 25] pusharglist 0 ........................... <>
+  [ 27] extcall 892 ............................. <PI>
+  [ 30] mul ..................................... <tProps[#arcspeed] * PI>
+  [ 31] pushfloat32 2.0 ......................... <2.0>
+  [ 36] mul ..................................... <tProps[#arcspeed] * PI * 2.0>
+  [ 37] pushfloat32 360.0 ....................... <360.0>
+  [ 42] div ..................................... <tProps[#arcspeed] * PI * 2.0 / 360.0>
+  [ 43] pusharglist 1 ........................... <tProps[#arcspeed] * PI * 2.0 / 360.0>
+  [ 45] extcall 163 ............................. <float(tProps[#arcspeed] * PI * 2.0 / 360.0)>
+  [ 47] setprop 889 ............................. pArcSpeed = float(tProps[#arcspeed] * PI * 2.0 / 360.0)
+  [ 50] getparam 1 .............................. <tProps>
+  [ 52] pushsymb 838 ............................ <#arcoffset>
+  [ 55] pusharglist 2 ........................... <tProps, #arcoffset>
+  [ 57] objcall 5 ............................... <tProps[#arcoffset]>
+  [ 59] pusharglist 0 ........................... <>
+  [ 61] extcall 892 ............................. <PI>
+  [ 64] mul ..................................... <tProps[#arcoffset] * PI>
+  [ 65] pushfloat32 2.0 ......................... <2.0>
+  [ 70] mul ..................................... <tProps[#arcoffset] * PI * 2.0>
+  [ 71] pushfloat32 360.0 ....................... <360.0>
+  [ 76] div ..................................... <tProps[#arcoffset] * PI * 2.0 / 360.0>
+  [ 77] pusharglist 1 ........................... <tProps[#arcoffset] * PI * 2.0 / 360.0>
+  [ 79] extcall 163 ............................. <float(tProps[#arcoffset] * PI * 2.0 / 360.0)>
+  [ 81] setprop 887 ............................. pArcOffset = float(tProps[#arcoffset] * PI * 2.0 / 360.0)
+  [ 84] getparam 1 .............................. <tProps>
+  [ 86] pushsymb 841 ............................ <#frameList>
+  [ 89] pusharglist 2 ........................... <tProps, #frameList>
+  [ 91] objcall 5 ............................... <tProps[#frameList]>
+  [ 93] pusharglist 1 ........................... <tProps[#frameList]>
+  [ 95] extcall 177 ............................. <value(tProps[#frameList])>
+  [ 97] setprop 884 ............................. pFrameList = value(tProps[#frameList])
+  [100] getparam 1 .............................. <tProps>
+  [102] pushsymb 166 ............................ <#ink>
+  [104] pusharglist 2 ........................... <tProps, #ink>
+  [106] objcall 5 ............................... <tProps[#ink]>
+  [108] pusharglist 1 ........................... <tProps[#ink]>
+  [110] extcall 136 ............................. <integer(tProps[#ink])>
+  [112] setprop 890 ............................. pInk = integer(tProps[#ink])
+  [115] pushint8 100 ............................ <100>
+  [117] getparam 1 .............................. <tProps>
+  [119] pushsymb 168 ............................ <#blend>
+  [121] pusharglist 2 ........................... <tProps, #blend>
+  [123] objcall 5 ............................... <tProps[#blend]>
+  [125] pusharglist 1 ........................... <tProps[#blend]>
+  [127] extcall 136 ............................. <integer(tProps[#blend])>
+  [129] sub ..................................... <100 - integer(tProps[#blend])>
+  [130] setprop 812 ............................. pBlend = 100 - integer(tProps[#blend])
+  [133] getparam 1 .............................. <tProps>
+  [135] pushsymb 185 ............................ <#zshift>
+  [137] pusharglist 2 ........................... <tProps, #zshift>
+  [139] objcall 5 ............................... <tProps[#zshift]>
+  [141] pusharglist 1 ........................... <tProps[#zshift]>
+  [143] extcall 136 ............................. <integer(tProps[#zshift])>
+  [145] setprop 891 ............................. pZshift = integer(tProps[#zshift])
+  [148] getparam 1 .............................. <tProps>
+  [150] pushsymb 172 ............................ <#height>
+  [152] pusharglist 2 ........................... <tProps, #height>
+  [154] objcall 5 ............................... <tProps[#height]>
+  [156] pusharglist 1 ........................... <tProps[#height]>
+  [158] extcall 136 ............................. <integer(tProps[#height])>
+  [160] setprop 888 ............................. pheight = integer(tProps[#height])
+  [163] getparam 1 .............................. <tProps>
+  [165] pushsymb 839 ............................ <#sprites>
+  [168] pusharglist 2 ........................... <tProps, #sprites>
+  [170] objcall 5 ............................... <tProps[#sprites]>
+  [172] pusharglist 1 ........................... <tProps[#sprites]>
+  [174] extcall 177 ............................. <value(tProps[#sprites])>
+  [176] setlocal 0 .............................. tAnimation = value(tProps[#sprites])
+  [178] getlocal 0 .............................. <tAnimation>
+  [180] peek 0
+  [182] pusharglist 1
+  [184] extcall 86
+  [186] pushint8 1
+  [188] peek 0
+  [190] peek 2
+  [192] lteq
+  [193] jmpifz [242] ............................ repeat with tMemberName in tAnimation
+  [196] peek 2
+  [198] peek 1
+  [200] pusharglist 2
+  [202] extcall 5
+  [204] setlocal 1
+  [206] getprop 237 ............................. <pGeometry>
+  [208] getobjprop 68 ........................... <pGeometry.pXFactor>
+  [210] pushint8 64 ............................. <64>
+  [212] lt ...................................... <pGeometry.pXFactor < 64>
+  [213] jmpifz [223] ............................ if pGeometry.pXFactor < 64 then
+  [216] pushcons 1 .............................. <"s_">
+  [218] getlocal 1 .............................. <tMemberName>
+  [220] joinstr ................................. <"s_" & tMemberName>
+  [221] setlocal 1 .............................. tMemberName = "s_" & tMemberName
+  [223] getprop 885 ............................. <pAnimation>
+  [226] getlocal 1 .............................. <tMemberName>
+  [228] pusharglist 1 ........................... <tMemberName>
+  [230] extcall 268 ............................. <getMember(tMemberName)>
+  [233] pusharglistnoret 2 ...................... <pAnimation, getMember(tMemberName)>
+  [235] objcall 175 ............................. pAnimation.add(getMember(tMemberName))
+  [237] pushint8 1
+  [239] add
+  [240] endrepeat [188]
+  [242] pop 3
+  [244] ret
+end

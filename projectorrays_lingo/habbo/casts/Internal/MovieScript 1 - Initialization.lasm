@@ -1,0 +1,179 @@
+global _player
+
+on prepareMovie
+  [  0] getmovieprop 2 .......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 3 ............................... return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 2 .......................... the traceScript = 0
+  [ 13] pushcons 0 .............................. <EMPTY>
+  [ 15] setmovieprop 129 ........................ the traceLogFile = EMPTY
+  [ 17] gettoplevelprop 4 ....................... <_movie>
+  [ 19] pushzero ................................ <0>
+  [ 20] setobjprop 2 ............................ _movie.traceScript = 0
+  [ 22] gettoplevelprop 5 ....................... <_player>
+  [ 24] pushzero ................................ <0>
+  [ 25] setobjprop 2 ............................ _player.traceScript = 0
+  [ 27] gettoplevelprop 5 ....................... <_player>
+  [ 29] pushsymb 130 ............................ <#windowList>
+  [ 31] pusharglist 2 ........................... <_player, #windowList>
+  [ 33] objcall 11 .............................. <_player.windowList.count>
+  [ 35] pushzero ................................ <0>
+  [ 36] gt ...................................... <_player.windowList.count > 0>
+  [ 37] jmpifz [ 48] ............................ if _player.windowList.count > 0 then
+  [ 40] pusharglist 0 ........................... <>
+  [ 42] localcall 1 ............................. <stopMovie()>
+  [ 44] pusharglistnoret 1 ...................... <stopMovie()>
+  [ 46] extcall 3 ............................... return stopMovie()
+  [ 48] getmovieprop 6 .......................... <the runMode>
+  [ 50] pushcons 1 .............................. <"Author">
+  [ 52] containsstr ............................. <the runMode contains "Author">
+  [ 53] not ..................................... <not (the runMode contains "Author")>
+  [ 54] jmpifz [264] ............................ if not (the runMode contains "Author") then
+  [ 57] pushcons 0 .............................. <EMPTY>
+  [ 59] setlocal 0 .............................. tProcessLogURL = EMPTY
+  [ 61] pushcons 0 .............................. <EMPTY>
+  [ 63] setlocal 1 .............................. tAccountID = EMPTY
+  [ 65] getmovieprop 7 .......................... <the itemDelimiter>
+  [ 67] setlocal 2 .............................. tDelim = the itemDelimiter
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] setlocal 3
+  [ 73] getlocal 3
+  [ 75] pushint8 9 .............................. <9>
+  [ 77] lteq
+  [ 78] jmpifz [235] ............................ repeat with i = 1 to 9
+  [ 81] pushcons 2 .............................. <"sw">
+  [ 83] getlocal 3 .............................. <i>
+  [ 85] joinstr ................................. <"sw" & i>
+  [ 86] pusharglist 1 ........................... <"sw" & i>
+  [ 88] extcall 8 ............................... <externalParamValue("sw" & i)>
+  [ 90] setlocal 4 .............................. tParamBundle = externalParamValue("sw" & i)
+  [ 92] getlocal 4 .............................. <tParamBundle>
+  [ 94] pusharglist 1 ........................... <tParamBundle>
+  [ 96] extcall 9 ............................... <voidp(tParamBundle)>
+  [ 98] not ..................................... <not voidp(tParamBundle)>
+  [ 99] jmpifz [226] ............................ if not voidp(tParamBundle) then
+  [102] pushcons 3 .............................. <";">
+  [104] setmovieprop 7 .......................... the itemDelimiter = ";"
+  [106] pushint8 1 .............................. <1>
+  [108] setlocal 5
+  [110] getlocal 5
+  [112] getlocal 4 .............................. <tParamBundle>
+  [114] pushsymb 10 ............................. <#item>
+  [116] pusharglist 2 ........................... <tParamBundle, #item>
+  [118] objcall 11 .............................. <tParamBundle.item.count>
+  [120] lteq
+  [121] jmpifz [226] ............................ repeat with j = 1 to tParamBundle.item.count
+  [124] getlocal 4 .............................. <tParamBundle>
+  [126] pushsymb 10 ............................. <#item>
+  [128] getlocal 5 .............................. <j>
+  [130] pusharglist 3 ........................... <tParamBundle, #item, j>
+  [132] objcall 12 .............................. <tParamBundle.item[j]>
+  [134] setlocal 6 .............................. tParam = tParamBundle.item[j]
+  [136] pushcons 4 .............................. <"=">
+  [138] setmovieprop 7 .......................... the itemDelimiter = "="
+  [140] getlocal 6 .............................. <tParam>
+  [142] pushsymb 10 ............................. <#item>
+  [144] pusharglist 2 ........................... <tParam, #item>
+  [146] objcall 11 .............................. <tParam.item.count>
+  [148] pushint8 1 .............................. <1>
+  [150] gt ...................................... <tParam.item.count > 1>
+  [151] jmpifz [213] ............................ if tParam.item.count > 1 then
+  [154] getlocal 6 .............................. <tParam>
+  [156] pushsymb 10 ............................. <#item>
+  [158] pushint8 1 .............................. <1>
+  [160] pusharglist 3 ........................... <tParam, #item, 1>
+  [162] objcall 12 .............................. <tParam.item[1]>
+  [164] setlocal 7 .............................. tKey = tParam.item[1]
+  [166] getlocal 6 .............................. <tParam>
+  [168] pushsymb 10 ............................. <#item>
+  [170] pushint8 2 .............................. <2>
+  [172] getlocal 6 .............................. <tParam>
+  [174] pushsymb 10 ............................. <#item>
+  [176] pusharglist 2 ........................... <tParam, #item>
+  [178] objcall 11 .............................. <tParam.item.count>
+  [180] pusharglist 4 ........................... <tParam, #item, 2, tParam.item.count>
+  [182] objcall 12 .............................. <tParam.item[2..tParam.item.count]>
+  [184] setlocal 8 .............................. tValue = tParam.item[2..tParam.item.count]
+  [186] getlocal 7 .............................. <tKey>
+  [188] pushcons 5 .............................. <"processlog.url">
+  [190] eq ...................................... <tKey = "processlog.url">
+  [191] jmpifz [201] ............................ if tKey = "processlog.url" then / else
+  [194] getlocal 8 .............................. <tValue>
+  [196] setlocal 0 .............................. tProcessLogURL = tValue
+  [198] jmp [213]
+  [201] getlocal 7 .............................. <tKey>
+  [203] pushcons 6 .............................. <"account_id">
+  [205] eq ...................................... <tKey = "account_id">
+  [206] jmpifz [213] ............................ if tKey = "account_id" then
+  [209] getlocal 8 .............................. <tValue>
+  [211] setlocal 1 .............................. tAccountID = tValue
+  [213] pushcons 3 .............................. <";">
+  [215] setmovieprop 7 .......................... the itemDelimiter = ";"
+  [217] pushint8 1
+  [219] getlocal 5
+  [221] add
+  [222] setlocal 5
+  [224] endrepeat [110]
+  [226] pushint8 1
+  [228] getlocal 3
+  [230] add
+  [231] setlocal 3
+  [233] endrepeat [ 73]
+  [235] getlocal 2 .............................. <tDelim>
+  [237] setmovieprop 7 .......................... the itemDelimiter = tDelim
+  [239] getlocal 0 .............................. <tProcessLogURL>
+  [241] pushcons 0 .............................. <EMPTY>
+  [243] nteq .................................... <tProcessLogURL <> EMPTY>
+  [244] jmpifz [264] ............................ if tProcessLogURL <> EMPTY then
+  [247] getlocal 0 .............................. <tProcessLogURL>
+  [249] pushcons 7 .............................. <"step">
+  [251] pushint8 8 .............................. <8>
+  [253] pushcons 6 .............................. <"account_id">
+  [255] getlocal 1 .............................. <tAccountID>
+  [257] pusharglist 4 ........................... <["step": 8, "account_id": tAccountID]>
+  [259] pushproplist ............................ <["step": 8, "account_id": tAccountID]>
+  [260] pusharglistnoret 2 ...................... <tProcessLogURL, ["step": 8, "account_id": tAccountID]>
+  [262] extcall 13 .............................. postNetText(tProcessLogURL, ["step": 8, "account_id": tAccountID])
+  [264] getmovieprop 14 ......................... <the activeWindow>
+  [266] getobjprop 15 ........................... <(the activeWindow).name>
+  [268] pushcons 8 .............................. <"stage">
+  [270] nteq .................................... <(the activeWindow).name <> "stage">
+  [271] jmpifz [282] ............................ if (the activeWindow).name <> "stage" then
+  [274] pusharglist 0 ........................... <>
+  [276] localcall 1 ............................. <stopMovie()>
+  [278] pusharglistnoret 1 ...................... <stopMovie()>
+  [280] extcall 3 ............................... return stopMovie()
+  [282] pushint8 2 .............................. <2>
+  [284] pusharglist 1 ........................... <2>
+  [286] extcall 16 .............................. <castLib(2)>
+  [288] pushint8 1 .............................. <1>
+  [290] setobjprop 17 ........................... castLib(2).preloadMode = 1
+  [292] pushint8 2 .............................. <2>
+  [294] pusharglist 1 ........................... <2>
+  [296] extcall 16 .............................. <castLib(2)>
+  [298] getobjprop 19 ........................... <castLib(2).fileName>
+  [300] pusharglistnoret 1 ...................... <castLib(2).fileName>
+  [302] extcall 18 .............................. preloadNetThing(castLib(2).fileName)
+  [304] getmovieprop 21 ......................... <the stage>
+  [306] pusharglistnoret 1 ...................... <the stage>
+  [308] extcall 20 .............................. moveToFront(the stage)
+  [310] pushint8 1 .............................. <1>
+  [312] pushint8 8 .............................. <8>
+  [314] set 7 ................................... set the exitLock to 1
+  [316] pushint8 15 ............................. <15>
+  [318] pusharglistnoret 1 ...................... <15>
+  [320] extcall 22 .............................. puppetTempo(15)
+  [322] ret
+end
+
+on stopMovie
+  [  0] pusharglistnoret 0 ...................... <>
+  [  2] extcall 32 .............................. stopClient()
+  [  4] pushint8 1 .............................. <1>
+  [  6] pusharglistnoret 1 ...................... <1>
+  [  8] extcall 33 .............................. go(1)
+  [ 10] ret
+end

@@ -1,0 +1,111 @@
+property pID, pLastStartTime, pAccumulatedTime
+
+on new me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 33 .............................. <VOID>
+  [  4] setprop 508 ............................. pID = VOID
+  [  7] pusharglist 0 ........................... <>
+  [  9] extcall 33 .............................. <VOID>
+  [ 11] setprop 2206 ............................ pLastStartTime = VOID
+  [ 14] pushzero ................................ <0>
+  [ 15] setprop 2207 ............................ pAccumulatedTime = 0
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pusharglistnoret 1 ...................... <me>
+  [ 22] extcall 26 .............................. return me
+  [ 24] ret
+end
+
+on setID me, tName
+  [  0] getparam 1 .............................. <tName>
+  [  2] setprop 508 ............................. pID = tName
+  [  5] ret
+end
+
+on start me
+  [  0] getmovieprop 720 ........................ <the milliSeconds>
+  [  3] setlocal 0 .............................. tTime = the milliSeconds
+  [  5] getlocal 0 .............................. <tTime>
+  [  7] setprop 2206 ............................ pLastStartTime = tTime
+  [ 10] ret
+end
+
+on finish me
+  [  0] getprop 2206 ............................ <pLastStartTime>
+  [  3] pusharglist 1 ........................... <pLastStartTime>
+  [  5] extcall 21 .............................. <voidp(pLastStartTime)>
+  [  7] jmpifz [ 32] ............................ if voidp(pLastStartTime) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 0 .............................. <"Cannot finish task ">
+  [ 14] getprop 508 ............................. <pID>
+  [ 17] joinstr ................................. <"Cannot finish task " & pID>
+  [ 18] pushcons 1 .............................. <" because it has not been started yet!">
+  [ 20] joinstr ................................. <"Cannot finish task " & pID & " because it has not been started yet!">
+  [ 21] pushsymb 2193 ........................... <#finish>
+  [ 24] pusharglist 3 ........................... <me, "Cannot finish task " & pID & " because it has not been started yet!", #finish>
+  [ 26] extcall 40 .............................. <error(me, "Cannot finish task " & pID & " because it has not been started yet!", #finish)>
+  [ 28] pusharglistnoret 1 ...................... <error(me, "Cannot finish task " & pID & " because it has not been started yet!", #finish)>
+  [ 30] extcall 26 .............................. return error(me, "Cannot finish task " & pID & " because it has not been started yet!", #finish)
+  [ 32] getmovieprop 720 ........................ <the milliSeconds>
+  [ 35] setlocal 0 .............................. tTime = the milliSeconds
+  [ 37] getprop 2207 ............................ <pAccumulatedTime>
+  [ 40] getlocal 0 .............................. <tTime>
+  [ 42] getprop 2206 ............................ <pLastStartTime>
+  [ 45] sub ..................................... <tTime - pLastStartTime>
+  [ 46] add ..................................... <pAccumulatedTime + (tTime - pLastStartTime)>
+  [ 47] setprop 2207 ............................ pAccumulatedTime = pAccumulatedTime + (tTime - pLastStartTime)
+  [ 50] pusharglist 0 ........................... <>
+  [ 52] extcall 33 .............................. <VOID>
+  [ 54] setprop 2206 ............................ pLastStartTime = VOID
+  [ 57] ret
+end
+
+on getTime me
+  [  0] getprop 2207 ............................ <pAccumulatedTime>
+  [  3] pusharglistnoret 1 ...................... <pAccumulatedTime>
+  [  5] extcall 26 .............................. return pAccumulatedTime
+  [  7] ret
+end
+
+on print me, tText
+  [  0] getparam 1 .............................. <tText>
+  [  2] pusharglist 1 ........................... <tText>
+  [  4] extcall 21 .............................. <voidp(tText)>
+  [  6] jmpifz [ 38] ............................ if voidp(tText) then / else
+  [  9] getprop 2207 ............................ <pAccumulatedTime>
+  [ 12] pushcons 2 .............................. <"ms">
+  [ 14] joinpadstr .............................. <pAccumulatedTime && "ms">
+  [ 15] pushcons 3 .............................. <":">
+  [ 17] joinpadstr .............................. <pAccumulatedTime && "ms" && ":">
+  [ 18] getprop 508 ............................. <pID>
+  [ 21] joinpadstr .............................. <pAccumulatedTime && "ms" && ":" && pID>
+  [ 22] pusharglistnoret 1 ...................... <pAccumulatedTime && "ms" && ":" && pID>
+  [ 24] extcall 690 ............................. put pAccumulatedTime && "ms" && ":" && pID
+  [ 27] pusharglist 0 ........................... <>
+  [ 29] extcall 33 .............................. <VOID>
+  [ 31] pusharglistnoret 1 ...................... <VOID>
+  [ 33] extcall 26 .............................. return VOID
+  [ 35] jmp [ 64]
+  [ 38] getprop 2207 ............................ <pAccumulatedTime>
+  [ 41] pushcons 2 .............................. <"ms">
+  [ 43] joinpadstr .............................. <pAccumulatedTime && "ms">
+  [ 44] pushcons 3 .............................. <":">
+  [ 46] joinpadstr .............................. <pAccumulatedTime && "ms" && ":">
+  [ 47] getprop 508 ............................. <pID>
+  [ 50] joinpadstr .............................. <pAccumulatedTime && "ms" && ":" && pID>
+  [ 51] pushcons 4 .............................. <RETURN>
+  [ 53] joinstr ................................. <pAccumulatedTime && "ms" && ":" && pID & RETURN>
+  [ 54] pushint8 1 .............................. <1>
+  [ 56] put 36 .................................. put pAccumulatedTime && "ms" && ":" && pID & RETURN after tText
+  [ 58] getparam 1 .............................. <tText>
+  [ 60] pusharglistnoret 1 ...................... <tText>
+  [ 62] extcall 26 .............................. return tText
+  [ 64] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

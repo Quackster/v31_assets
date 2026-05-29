@@ -1,0 +1,853 @@
+property pSpriteOwnerId, pSprite, pSpriteSd, pConstants, pVelocityTable
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 39 .............................. <VOID>
+  [  4] setprop 776 ............................. pVelocityTable = VOID
+  [  7] pusharglist 0 ........................... <>
+  [  9] extcall 39 .............................. <VOID>
+  [ 11] setprop 775 ............................. pConstants = VOID
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglistnoret 1 ...................... <me>
+  [ 18] objcall 198 ............................. me.resetTargets()
+  [ 20] getparam 0 .............................. <me>
+  [ 22] pusharglistnoret 1 ...................... <me>
+  [ 24] objcall 773 ............................. me.removeSprites()
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] pusharglistnoret 1 ...................... <1>
+  [ 31] extcall 24 .............................. return 1
+  [ 33] ret ..................................... exit
+  [ 34] ret
+end
+
+on define me, tdata
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 774 ............................. me.SetConstants()
+  [  7] pushsymb 314 ............................ <#snowwar_gamesystem>
+  [ 10] pusharglist 1 ........................... <#snowwar_gamesystem>
+  [ 12] extcall 51 .............................. <getObject(#snowwar_gamesystem)>
+  [ 14] setlocal 0 .............................. tGameSystem = getObject(#snowwar_gamesystem)
+  [ 16] getlocal 0 .............................. <tGameSystem>
+  [ 18] pusharglist 1 ........................... <tGameSystem>
+  [ 20] objcall 777 ............................. <tGameSystem.GetVelocityTable()>
+  [ 23] setprop 776 ............................. pVelocityTable = tGameSystem.GetVelocityTable()
+  [ 26] getlocal 0 .............................. <tGameSystem>
+  [ 28] pusharglist 1 ........................... <tGameSystem>
+  [ 30] objcall 414 ............................. <tGameSystem.getID()>
+  [ 33] pushcons 0 .............................. <"_snowball_">
+  [ 35] joinstr ................................. <tGameSystem.getID() & "_snowball_">
+  [ 36] getparam 0 .............................. <me>
+  [ 38] pusharglist 1 ........................... <me>
+  [ 40] objcall 414 ............................. <me.getID()>
+  [ 43] joinstr ................................. <tGameSystem.getID() & "_snowball_" & me.getID()>
+  [ 44] setprop 780 ............................. pSpriteOwnerId = tGameSystem.getID() & "_snowball_" & me.getID()
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushsymb 778 ............................ <#gameobject_collisionshape_type>
+  [ 52] pushcons 1 .............................. <"snowwar.object_snowball.collisionshape_type">
+  [ 54] pusharglist 1 ........................... <"snowwar.object_snowball.collisionshape_type">
+  [ 56] extcall 265 ............................. <getVariable("snowwar.object_snowball.collisionshape_type")>
+  [ 59] pusharglistnoret 3 ...................... <me, #gameobject_collisionshape_type, getVariable("snowwar.object_snowball.collisionshape_type")>
+  [ 61] objcall 37 .............................. me.setGameObjectProperty(#gameobject_collisionshape_type, getVariable("snowwar.object_snowball.collisionshape_type"))
+  [ 63] getparam 0 .............................. <me>
+  [ 65] pushsymb 779 ............................ <#gameobject_collisionshape_radius>
+  [ 68] pushcons 2 .............................. <"snowwar.object_snowball.collisionshape_radius">
+  [ 70] pusharglist 1 ........................... <"snowwar.object_snowball.collisionshape_radius">
+  [ 72] extcall 265 ............................. <getVariable("snowwar.object_snowball.collisionshape_radius")>
+  [ 75] pusharglistnoret 3 ...................... <me, #gameobject_collisionshape_radius, getVariable("snowwar.object_snowball.collisionshape_radius")>
+  [ 77] objcall 37 .............................. me.setGameObjectProperty(#gameobject_collisionshape_radius, getVariable("snowwar.object_snowball.collisionshape_radius"))
+  [ 79] getparam 0 .............................. <me>
+  [ 81] getparam 1 .............................. <tdata>
+  [ 83] pushsymb 82 ............................. <#x>
+  [ 85] pusharglist 2 ........................... <tdata, #x>
+  [ 87] objcall 29 .............................. <tdata[#x]>
+  [ 89] getparam 1 .............................. <tdata>
+  [ 91] pushsymb 83 ............................. <#y>
+  [ 93] pusharglist 2 ........................... <tdata, #y>
+  [ 95] objcall 29 .............................. <tdata[#y]>
+  [ 97] getparam 1 .............................. <tdata>
+  [ 99] pushsymb 131 ............................ <#z>
+  [101] pusharglist 2 ........................... <tdata, #z>
+  [103] objcall 29 .............................. <tdata[#z]>
+  [105] pusharglistnoret 4 ...................... <me, tdata[#x], tdata[#y], tdata[#z]>
+  [107] objcall 772 ............................. me.createSprites(tdata[#x], tdata[#y], tdata[#z])
+  [110] pushint8 1 .............................. <1>
+  [112] pusharglistnoret 1 ...................... <1>
+  [114] extcall 24 .............................. return 1
+  [116] ret ..................................... exit
+  [117] ret
+end
+
+on calculateFlightPath me, tdata, tTargetX, tTargetY
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 774 ............................. me.SetConstants()
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 1 ........................... <me>
+  [ 11] objcall 30 .............................. <me.getGameSystem()>
+  [ 13] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [ 15] getlocal 0 .............................. <tGameSystem>
+  [ 17] pusharglist 1 ........................... <tGameSystem>
+  [ 19] objcall 777 ............................. <tGameSystem.GetVelocityTable()>
+  [ 22] setprop 776 ............................. pVelocityTable = tGameSystem.GetVelocityTable()
+  [ 25] getparam 1 .............................. <tdata>
+  [ 27] getobjprop 82 ........................... <tdata.x>
+  [ 29] setlocal 1 .............................. tX = tdata.x
+  [ 31] getparam 1 .............................. <tdata>
+  [ 33] getobjprop 83 ........................... <tdata.y>
+  [ 35] setlocal 2 .............................. tY = tdata.y
+  [ 37] getparam 0 .............................. <me>
+  [ 39] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [ 41] pushsymb 79 ............................. <#trajectory>
+  [ 43] getparam 1 .............................. <tdata>
+  [ 45] pushsymb 79 ............................. <#trajectory>
+  [ 47] pusharglist 2 ........................... <tdata, #trajectory>
+  [ 49] objcall 29 .............................. <tdata[#trajectory]>
+  [ 51] pusharglistnoret 4 ...................... <me, #pGameObjectSyncValues, #trajectory, tdata[#trajectory]>
+  [ 53] objcall 86 .............................. me.pGameObjectSyncValues[#trajectory] = tdata[#trajectory]
+  [ 55] getparam 2 .............................. <tTargetX>
+  [ 57] getlocal 1 .............................. <tX>
+  [ 59] pushint16 200 ........................... <200>
+  [ 62] div ..................................... <tX / 200>
+  [ 63] sub ..................................... <tTargetX - (tX / 200)>
+  [ 64] setlocal 3 .............................. tDeltaX = tTargetX - (tX / 200)
+  [ 66] getparam 3 .............................. <tTargetY>
+  [ 68] getlocal 2 .............................. <tY>
+  [ 70] pushint16 200 ........................... <200>
+  [ 73] div ..................................... <tY / 200>
+  [ 74] sub ..................................... <tTargetY - (tY / 200)>
+  [ 75] setlocal 4 .............................. tDeltaY = tTargetY - (tY / 200)
+  [ 77] getparam 0 .............................. <me>
+  [ 79] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [ 81] pushsymb 511 ............................ <#movement_direction>
+  [ 84] getlocal 0 .............................. <tGameSystem>
+  [ 86] getlocal 3 .............................. <tDeltaX>
+  [ 88] getlocal 4 .............................. <tDeltaY>
+  [ 90] pusharglist 3 ........................... <tGameSystem, tDeltaX, tDeltaY>
+  [ 92] objcall 183 ............................. <tGameSystem.get360AngleFromComponents(tDeltaX, tDeltaY)>
+  [ 94] pusharglistnoret 4 ...................... <me, #pGameObjectSyncValues, #movement_direction, tGameSystem.get360AngleFromComponents(tDeltaX, tDeltaY)>
+  [ 96] objcall 86 .............................. me.pGameObjectSyncValues[#movement_direction] = tGameSystem.get360AngleFromComponents(tDeltaX, tDeltaY)
+  [ 98] getparam 1 .............................. <tdata>
+  [100] pushsymb 79 ............................. <#trajectory>
+  [102] pusharglist 2 ........................... <tdata, #trajectory>
+  [104] objcall 29 .............................. <tdata[#trajectory]>
+  [106] getprop 775 ............................. <pConstants>
+  [109] getobjprop 781 .......................... <pConstants.TRAJECTORY_QUICK_THROW>
+  [112] eq ...................................... <tdata[#trajectory] = pConstants.TRAJECTORY_QUICK_THROW>
+  [113] jmpifz [144] ............................ if tdata[#trajectory] = pConstants.TRAJECTORY_QUICK_THROW then / else
+  [116] getprop 775 ............................. <pConstants>
+  [119] getobjprop 782 .......................... <pConstants.QUICK_THROW_HEIGHT_LEVEL>
+  [122] setlocal 5 .............................. tZ = pConstants.QUICK_THROW_HEIGHT_LEVEL
+  [124] getparam 0 .............................. <me>
+  [126] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [128] pushsymb 512 ............................ <#time_to_live>
+  [131] getprop 775 ............................. <pConstants>
+  [134] getobjprop 783 .......................... <pConstants.QUICK_THROW_TIME_TO_LIVE>
+  [137] pusharglistnoret 4 ...................... <me, #pGameObjectSyncValues, #time_to_live, pConstants.QUICK_THROW_TIME_TO_LIVE>
+  [139] objcall 86 .............................. me.pGameObjectSyncValues[#time_to_live] = pConstants.QUICK_THROW_TIME_TO_LIVE
+  [141] jmp [295]
+  [144] getparam 1 .............................. <tdata>
+  [146] pushsymb 79 ............................. <#trajectory>
+  [148] pusharglist 2 ........................... <tdata, #trajectory>
+  [150] objcall 29 .............................. <tdata[#trajectory]>
+  [152] getprop 775 ............................. <pConstants>
+  [155] getobjprop 784 .......................... <pConstants.TRAJECTORY_SHORT_LOB>
+  [158] eq ...................................... <tdata[#trajectory] = pConstants.TRAJECTORY_SHORT_LOB>
+  [159] jmpifz [217] ............................ if tdata[#trajectory] = pConstants.TRAJECTORY_SHORT_LOB then / else
+  [162] getlocal 0 .............................. <tGameSystem>
+  [164] getlocal 3 .............................. <tDeltaX>
+  [166] getlocal 3 .............................. <tDeltaX>
+  [168] mul ..................................... <tDeltaX * tDeltaX>
+  [169] getlocal 4 .............................. <tDeltaY>
+  [171] getlocal 4 .............................. <tDeltaY>
+  [173] mul ..................................... <tDeltaY * tDeltaY>
+  [174] add ..................................... <(tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)>
+  [175] pusharglist 2 ........................... <tGameSystem, (tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)>
+  [177] objcall 785 ............................. <tGameSystem.sqrt((tDeltaX * tDeltaX) + (tDeltaY * tDeltaY))>
+  [180] pushint16 200 ........................... <200>
+  [183] mul ..................................... <tGameSystem.sqrt((tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)) * 200>
+  [184] setlocal 6 .............................. tDistanceToTarget = tGameSystem.sqrt((tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)) * 200
+  [186] getprop 775 ............................. <pConstants>
+  [189] getobjprop 786 .......................... <pConstants.SHORT_LOB_HEIGHT_LEVEL>
+  [192] setlocal 5 .............................. tZ = pConstants.SHORT_LOB_HEIGHT_LEVEL
+  [194] getparam 0 .............................. <me>
+  [196] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [198] pushsymb 512 ............................ <#time_to_live>
+  [201] getlocal 6 .............................. <tDistanceToTarget>
+  [203] getprop 775 ............................. <pConstants>
+  [206] getobjprop 787 .......................... <pConstants.SHORT_LOB_VELOCITY>
+  [209] div ..................................... <tDistanceToTarget / pConstants.SHORT_LOB_VELOCITY>
+  [210] pusharglistnoret 4 ...................... <me, #pGameObjectSyncValues, #time_to_live, tDistanceToTarget / pConstants.SHORT_LOB_VELOCITY>
+  [212] objcall 86 .............................. me.pGameObjectSyncValues[#time_to_live] = tDistanceToTarget / pConstants.SHORT_LOB_VELOCITY
+  [214] jmp [295]
+  [217] getparam 1 .............................. <tdata>
+  [219] pushsymb 79 ............................. <#trajectory>
+  [221] pusharglist 2 ........................... <tdata, #trajectory>
+  [223] objcall 29 .............................. <tdata[#trajectory]>
+  [225] getprop 775 ............................. <pConstants>
+  [228] getobjprop 788 .......................... <pConstants.TRAJECTORY_LONG_LOB>
+  [231] eq ...................................... <tdata[#trajectory] = pConstants.TRAJECTORY_LONG_LOB>
+  [232] jmpifz [290] ............................ if tdata[#trajectory] = pConstants.TRAJECTORY_LONG_LOB then / else
+  [235] getlocal 0 .............................. <tGameSystem>
+  [237] getlocal 3 .............................. <tDeltaX>
+  [239] getlocal 3 .............................. <tDeltaX>
+  [241] mul ..................................... <tDeltaX * tDeltaX>
+  [242] getlocal 4 .............................. <tDeltaY>
+  [244] getlocal 4 .............................. <tDeltaY>
+  [246] mul ..................................... <tDeltaY * tDeltaY>
+  [247] add ..................................... <(tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)>
+  [248] pusharglist 2 ........................... <tGameSystem, (tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)>
+  [250] objcall 785 ............................. <tGameSystem.sqrt((tDeltaX * tDeltaX) + (tDeltaY * tDeltaY))>
+  [253] pushint16 200 ........................... <200>
+  [256] mul ..................................... <tGameSystem.sqrt((tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)) * 200>
+  [257] setlocal 6 .............................. tDistanceToTarget = tGameSystem.sqrt((tDeltaX * tDeltaX) + (tDeltaY * tDeltaY)) * 200
+  [259] getprop 775 ............................. <pConstants>
+  [262] getobjprop 789 .......................... <pConstants.LONG_LOB_HEIGHT_LEVEL>
+  [265] setlocal 5 .............................. tZ = pConstants.LONG_LOB_HEIGHT_LEVEL
+  [267] getparam 0 .............................. <me>
+  [269] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [271] pushsymb 512 ............................ <#time_to_live>
+  [274] getlocal 6 .............................. <tDistanceToTarget>
+  [276] getprop 775 ............................. <pConstants>
+  [279] getobjprop 790 .......................... <pConstants.LONG_LOB_VELOCITY>
+  [282] div ..................................... <tDistanceToTarget / pConstants.LONG_LOB_VELOCITY>
+  [283] pusharglistnoret 4 ...................... <me, #pGameObjectSyncValues, #time_to_live, tDistanceToTarget / pConstants.LONG_LOB_VELOCITY>
+  [285] objcall 86 .............................. me.pGameObjectSyncValues[#time_to_live] = tDistanceToTarget / pConstants.LONG_LOB_VELOCITY
+  [287] jmp [295]
+  [290] pushzero ................................ <0>
+  [291] pusharglistnoret 1 ...................... <0>
+  [293] extcall 24 .............................. return 0
+  [295] getparam 0 .............................. <me>
+  [297] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [299] pushsymb 513 ............................ <#parabola_offset>
+  [302] getparam 0 .............................. <me>
+  [304] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [306] pushsymb 512 ............................ <#time_to_live>
+  [309] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #time_to_live>
+  [311] objcall 59 .............................. <me.pGameObjectSyncValues[#time_to_live]>
+  [313] pushint8 2 .............................. <2>
+  [315] div ..................................... <me.pGameObjectSyncValues[#time_to_live] / 2>
+  [316] pusharglistnoret 4 ...................... <me, #pGameObjectSyncValues, #parabola_offset, me.pGameObjectSyncValues[#time_to_live] / 2>
+  [318] objcall 86 .............................. me.pGameObjectSyncValues[#parabola_offset] = me.pGameObjectSyncValues[#time_to_live] / 2
+  [320] getparam 0 .............................. <me>
+  [322] getlocal 1 .............................. <tX>
+  [324] getlocal 2 .............................. <tY>
+  [326] getlocal 5 .............................. <tZ>
+  [328] pusharglistnoret 4 ...................... <me, tX, tY, tZ>
+  [330] objcall 772 ............................. me.createSprites(tX, tY, tZ)
+  [333] pushint8 1 .............................. <1>
+  [335] pusharglistnoret 1 ...................... <1>
+  [337] extcall 24 .............................. return 1
+  [339] ret ..................................... exit
+  [340] ret
+end
+
+on calculateFrameMovement me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 792 .......................... <me.pKilled>
+  [  5] jmpifz [ 16] ............................ if me.pKilled then
+  [  8] pusharglist 0 ........................... <>
+  [ 10] extcall 39 .............................. <VOID>
+  [ 12] pusharglistnoret 1 ...................... <VOID>
+  [ 14] extcall 24 .............................. return VOID
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <me>
+  [ 20] objcall 125 ............................. <me.getLocation()>
+  [ 22] setlocal 0 .............................. tLocation3D = me.getLocation()
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [ 28] pushsymb 512 ............................ <#time_to_live>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [ 35] pushsymb 512 ............................ <#time_to_live>
+  [ 38] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #time_to_live>
+  [ 40] objcall 59 .............................. <me.pGameObjectSyncValues[#time_to_live]>
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] sub ..................................... <me.pGameObjectSyncValues[#time_to_live] - 1>
+  [ 45] pusharglistnoret 4 ...................... <me, #pGameObjectSyncValues, #time_to_live, me.pGameObjectSyncValues[#time_to_live] - 1>
+  [ 47] objcall 86 .............................. me.pGameObjectSyncValues[#time_to_live] = me.pGameObjectSyncValues[#time_to_live] - 1
+  [ 49] getparam 0 .............................. <me>
+  [ 51] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [ 53] pushsymb 79 ............................. <#trajectory>
+  [ 55] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #trajectory>
+  [ 57] objcall 59 .............................. <me.pGameObjectSyncValues[#trajectory]>
+  [ 59] getprop 775 ............................. <pConstants>
+  [ 62] getobjprop 781 .......................... <pConstants.TRAJECTORY_QUICK_THROW>
+  [ 65] eq ...................................... <me.pGameObjectSyncValues[#trajectory] = pConstants.TRAJECTORY_QUICK_THROW>
+  [ 66] jmpifz [256] ............................ if me.pGameObjectSyncValues[#trajectory] = pConstants.TRAJECTORY_QUICK_THROW then / else
+  [ 69] getlocal 0 .............................. <tLocation3D>
+  [ 71] getobjprop 82 ........................... <tLocation3D.x>
+  [ 73] getprop 776 ............................. <pVelocityTable>
+  [ 76] getparam 0 .............................. <me>
+  [ 78] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [ 80] pushsymb 511 ............................ <#movement_direction>
+  [ 83] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #movement_direction>
+  [ 85] objcall 59 .............................. <me.pGameObjectSyncValues[#movement_direction]>
+  [ 87] pusharglist 2 ........................... <pVelocityTable, me.pGameObjectSyncValues[#movement_direction]>
+  [ 89] objcall 793 ............................. <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction])>
+  [ 92] getprop 775 ............................. <pConstants>
+  [ 95] getobjprop 794 .......................... <pConstants.QUICK_THROW_VELOCITY>
+  [ 98] mul ..................................... <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY>
+  [ 99] pushint16 255 ........................... <255>
+  [102] div ..................................... <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY / 255>
+  [103] add ..................................... <tLocation3D.x + (pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY / 255)>
+  [104] setlocal 1 .............................. tNewX = tLocation3D.x + (pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY / 255)
+  [106] getlocal 0 .............................. <tLocation3D>
+  [108] getobjprop 83 ........................... <tLocation3D.y>
+  [110] getprop 776 ............................. <pVelocityTable>
+  [113] getparam 0 .............................. <me>
+  [115] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [117] pushsymb 511 ............................ <#movement_direction>
+  [120] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #movement_direction>
+  [122] objcall 59 .............................. <me.pGameObjectSyncValues[#movement_direction]>
+  [124] pusharglist 2 ........................... <pVelocityTable, me.pGameObjectSyncValues[#movement_direction]>
+  [126] objcall 795 ............................. <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction])>
+  [129] getprop 775 ............................. <pConstants>
+  [132] getobjprop 794 .......................... <pConstants.QUICK_THROW_VELOCITY>
+  [135] mul ..................................... <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY>
+  [136] pushint16 255 ........................... <255>
+  [139] div ..................................... <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY / 255>
+  [140] add ..................................... <tLocation3D.y + (pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY / 255)>
+  [141] setlocal 2 .............................. tNewY = tLocation3D.y + (pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.QUICK_THROW_VELOCITY / 255)
+  [143] getparam 0 .............................. <me>
+  [145] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [147] pushsymb 512 ............................ <#time_to_live>
+  [150] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #time_to_live>
+  [152] objcall 59 .............................. <me.pGameObjectSyncValues[#time_to_live]>
+  [154] getprop 775 ............................. <pConstants>
+  [157] getobjprop 796 .......................... <pConstants.QUICK_THROW_DESCENT_POINT>
+  [160] gt ...................................... <me.pGameObjectSyncValues[#time_to_live] > pConstants.QUICK_THROW_DESCENT_POINT>
+  [161] jmpifz [187] ............................ if me.pGameObjectSyncValues[#time_to_live] > pConstants.QUICK_THROW_DESCENT_POINT then / else
+  [164] getprop 775 ............................. <pConstants>
+  [167] getobjprop 796 .......................... <pConstants.QUICK_THROW_DESCENT_POINT>
+  [170] getparam 0 .............................. <me>
+  [172] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [174] pushsymb 513 ............................ <#parabola_offset>
+  [177] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [179] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [181] sub ..................................... <pConstants.QUICK_THROW_DESCENT_POINT - me.pGameObjectSyncValues[#parabola_offset]>
+  [182] setlocal 3 .............................. tTemp = pConstants.QUICK_THROW_DESCENT_POINT - me.pGameObjectSyncValues[#parabola_offset]
+  [184] jmp [212]
+  [187] getparam 0 .............................. <me>
+  [189] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [191] pushsymb 512 ............................ <#time_to_live>
+  [194] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #time_to_live>
+  [196] objcall 59 .............................. <me.pGameObjectSyncValues[#time_to_live]>
+  [198] getparam 0 .............................. <me>
+  [200] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [202] pushsymb 513 ............................ <#parabola_offset>
+  [205] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [207] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [209] sub ..................................... <me.pGameObjectSyncValues[#time_to_live] - me.pGameObjectSyncValues[#parabola_offset]>
+  [210] setlocal 3 .............................. tTemp = me.pGameObjectSyncValues[#time_to_live] - me.pGameObjectSyncValues[#parabola_offset]
+  [212] getparam 0 .............................. <me>
+  [214] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [216] pushsymb 513 ............................ <#parabola_offset>
+  [219] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [221] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [223] getparam 0 .............................. <me>
+  [225] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [227] pushsymb 513 ............................ <#parabola_offset>
+  [230] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [232] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [234] mul ..................................... <me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]>
+  [235] getlocal 3 .............................. <tTemp>
+  [237] getlocal 3 .............................. <tTemp>
+  [239] mul ..................................... <tTemp * tTemp>
+  [240] pushint8 4 .............................. <4>
+  [242] mul ..................................... <tTemp * tTemp * 4>
+  [243] sub ..................................... <(me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 4)>
+  [244] getprop 775 ............................. <pConstants>
+  [247] getobjprop 782 .......................... <pConstants.QUICK_THROW_HEIGHT_LEVEL>
+  [250] add ..................................... <(me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 4) + pConstants.QUICK_THROW_HEIGHT_LEVEL>
+  [251] setlocal 4 .............................. tNewZ = (me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 4) + pConstants.QUICK_THROW_HEIGHT_LEVEL
+  [253] jmp [559]
+  [256] getparam 0 .............................. <me>
+  [258] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [260] pushsymb 79 ............................. <#trajectory>
+  [262] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #trajectory>
+  [264] objcall 59 .............................. <me.pGameObjectSyncValues[#trajectory]>
+  [266] getprop 775 ............................. <pConstants>
+  [269] getobjprop 784 .......................... <pConstants.TRAJECTORY_SHORT_LOB>
+  [272] eq ...................................... <me.pGameObjectSyncValues[#trajectory] = pConstants.TRAJECTORY_SHORT_LOB>
+  [273] jmpifz [419] ............................ if me.pGameObjectSyncValues[#trajectory] = pConstants.TRAJECTORY_SHORT_LOB then / else
+  [276] getlocal 0 .............................. <tLocation3D>
+  [278] getobjprop 82 ........................... <tLocation3D.x>
+  [280] getprop 776 ............................. <pVelocityTable>
+  [283] getparam 0 .............................. <me>
+  [285] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [287] pushsymb 511 ............................ <#movement_direction>
+  [290] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #movement_direction>
+  [292] objcall 59 .............................. <me.pGameObjectSyncValues[#movement_direction]>
+  [294] pusharglist 2 ........................... <pVelocityTable, me.pGameObjectSyncValues[#movement_direction]>
+  [296] objcall 793 ............................. <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction])>
+  [299] getprop 775 ............................. <pConstants>
+  [302] getobjprop 787 .......................... <pConstants.SHORT_LOB_VELOCITY>
+  [305] mul ..................................... <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY>
+  [306] pushint16 255 ........................... <255>
+  [309] div ..................................... <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY / 255>
+  [310] add ..................................... <tLocation3D.x + (pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY / 255)>
+  [311] setlocal 1 .............................. tNewX = tLocation3D.x + (pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY / 255)
+  [313] getlocal 0 .............................. <tLocation3D>
+  [315] getobjprop 83 ........................... <tLocation3D.y>
+  [317] getprop 776 ............................. <pVelocityTable>
+  [320] getparam 0 .............................. <me>
+  [322] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [324] pushsymb 511 ............................ <#movement_direction>
+  [327] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #movement_direction>
+  [329] objcall 59 .............................. <me.pGameObjectSyncValues[#movement_direction]>
+  [331] pusharglist 2 ........................... <pVelocityTable, me.pGameObjectSyncValues[#movement_direction]>
+  [333] objcall 795 ............................. <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction])>
+  [336] getprop 775 ............................. <pConstants>
+  [339] getobjprop 787 .......................... <pConstants.SHORT_LOB_VELOCITY>
+  [342] mul ..................................... <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY>
+  [343] pushint16 255 ........................... <255>
+  [346] div ..................................... <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY / 255>
+  [347] add ..................................... <tLocation3D.y + (pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY / 255)>
+  [348] setlocal 2 .............................. tNewY = tLocation3D.y + (pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.SHORT_LOB_VELOCITY / 255)
+  [350] getparam 0 .............................. <me>
+  [352] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [354] pushsymb 512 ............................ <#time_to_live>
+  [357] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #time_to_live>
+  [359] objcall 59 .............................. <me.pGameObjectSyncValues[#time_to_live]>
+  [361] getparam 0 .............................. <me>
+  [363] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [365] pushsymb 513 ............................ <#parabola_offset>
+  [368] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [370] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [372] sub ..................................... <me.pGameObjectSyncValues[#time_to_live] - me.pGameObjectSyncValues[#parabola_offset]>
+  [373] setlocal 3 .............................. tTemp = me.pGameObjectSyncValues[#time_to_live] - me.pGameObjectSyncValues[#parabola_offset]
+  [375] getparam 0 .............................. <me>
+  [377] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [379] pushsymb 513 ............................ <#parabola_offset>
+  [382] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [384] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [386] getparam 0 .............................. <me>
+  [388] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [390] pushsymb 513 ............................ <#parabola_offset>
+  [393] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [395] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [397] mul ..................................... <me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]>
+  [398] getlocal 3 .............................. <tTemp>
+  [400] getlocal 3 .............................. <tTemp>
+  [402] mul ..................................... <tTemp * tTemp>
+  [403] pushint8 10 ............................. <10>
+  [405] mul ..................................... <tTemp * tTemp * 10>
+  [406] sub ..................................... <(me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 10)>
+  [407] getprop 775 ............................. <pConstants>
+  [410] getobjprop 786 .......................... <pConstants.SHORT_LOB_HEIGHT_LEVEL>
+  [413] add ..................................... <(me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 10) + pConstants.SHORT_LOB_HEIGHT_LEVEL>
+  [414] setlocal 4 .............................. tNewZ = (me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 10) + pConstants.SHORT_LOB_HEIGHT_LEVEL
+  [416] jmp [559]
+  [419] getlocal 0 .............................. <tLocation3D>
+  [421] getobjprop 82 ........................... <tLocation3D.x>
+  [423] getprop 776 ............................. <pVelocityTable>
+  [426] getparam 0 .............................. <me>
+  [428] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [430] pushsymb 511 ............................ <#movement_direction>
+  [433] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #movement_direction>
+  [435] objcall 59 .............................. <me.pGameObjectSyncValues[#movement_direction]>
+  [437] pusharglist 2 ........................... <pVelocityTable, me.pGameObjectSyncValues[#movement_direction]>
+  [439] objcall 793 ............................. <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction])>
+  [442] getprop 775 ............................. <pConstants>
+  [445] getobjprop 790 .......................... <pConstants.LONG_LOB_VELOCITY>
+  [448] mul ..................................... <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY>
+  [449] pushint16 255 ........................... <255>
+  [452] div ..................................... <pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY / 255>
+  [453] add ..................................... <tLocation3D.x + (pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY / 255)>
+  [454] setlocal 1 .............................. tNewX = tLocation3D.x + (pVelocityTable.GetBaseVelX(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY / 255)
+  [456] getlocal 0 .............................. <tLocation3D>
+  [458] getobjprop 83 ........................... <tLocation3D.y>
+  [460] getprop 776 ............................. <pVelocityTable>
+  [463] getparam 0 .............................. <me>
+  [465] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [467] pushsymb 511 ............................ <#movement_direction>
+  [470] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #movement_direction>
+  [472] objcall 59 .............................. <me.pGameObjectSyncValues[#movement_direction]>
+  [474] pusharglist 2 ........................... <pVelocityTable, me.pGameObjectSyncValues[#movement_direction]>
+  [476] objcall 795 ............................. <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction])>
+  [479] getprop 775 ............................. <pConstants>
+  [482] getobjprop 790 .......................... <pConstants.LONG_LOB_VELOCITY>
+  [485] mul ..................................... <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY>
+  [486] pushint16 255 ........................... <255>
+  [489] div ..................................... <pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY / 255>
+  [490] add ..................................... <tLocation3D.y + (pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY / 255)>
+  [491] setlocal 2 .............................. tNewY = tLocation3D.y + (pVelocityTable.GetBaseVelY(me.pGameObjectSyncValues[#movement_direction]) * pConstants.LONG_LOB_VELOCITY / 255)
+  [493] getparam 0 .............................. <me>
+  [495] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [497] pushsymb 512 ............................ <#time_to_live>
+  [500] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #time_to_live>
+  [502] objcall 59 .............................. <me.pGameObjectSyncValues[#time_to_live]>
+  [504] getparam 0 .............................. <me>
+  [506] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [508] pushsymb 513 ............................ <#parabola_offset>
+  [511] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [513] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [515] sub ..................................... <me.pGameObjectSyncValues[#time_to_live] - me.pGameObjectSyncValues[#parabola_offset]>
+  [516] setlocal 3 .............................. tTemp = me.pGameObjectSyncValues[#time_to_live] - me.pGameObjectSyncValues[#parabola_offset]
+  [518] getparam 0 .............................. <me>
+  [520] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [522] pushsymb 513 ............................ <#parabola_offset>
+  [525] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [527] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [529] getparam 0 .............................. <me>
+  [531] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [533] pushsymb 513 ............................ <#parabola_offset>
+  [536] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #parabola_offset>
+  [538] objcall 59 .............................. <me.pGameObjectSyncValues[#parabola_offset]>
+  [540] mul ..................................... <me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]>
+  [541] getlocal 3 .............................. <tTemp>
+  [543] getlocal 3 .............................. <tTemp>
+  [545] mul ..................................... <tTemp * tTemp>
+  [546] pushint8 100 ............................ <100>
+  [548] mul ..................................... <tTemp * tTemp * 100>
+  [549] sub ..................................... <(me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 100)>
+  [550] getprop 775 ............................. <pConstants>
+  [553] getobjprop 789 .......................... <pConstants.LONG_LOB_HEIGHT_LEVEL>
+  [556] add ..................................... <(me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 100) + pConstants.LONG_LOB_HEIGHT_LEVEL>
+  [557] setlocal 4 .............................. tNewZ = (me.pGameObjectSyncValues[#parabola_offset] * me.pGameObjectSyncValues[#parabola_offset]) - (tTemp * tTemp * 100) + pConstants.LONG_LOB_HEIGHT_LEVEL
+  [559] getparam 0 .............................. <me>
+  [561] getlocal 1 .............................. <tNewX>
+  [563] getlocal 2 .............................. <tNewY>
+  [565] getlocal 4 .............................. <tNewZ>
+  [567] pusharglistnoret 4 ...................... <me, tNewX, tNewY, tNewZ>
+  [569] objcall 197 ............................. me.setLocation(tNewX, tNewY, tNewZ)
+  [571] getparam 0 .............................. <me>
+  [573] pushsymb 82 ............................. <#x>
+  [575] getlocal 1 .............................. <tNewX>
+  [577] pushsymb 83 ............................. <#y>
+  [579] getlocal 2 .............................. <tNewY>
+  [581] pushsymb 131 ............................ <#z>
+  [583] getlocal 4 .............................. <tNewZ>
+  [585] pusharglist 6 ........................... <[#x: tNewX, #y: tNewY, #z: tNewZ]>
+  [587] pushproplist ............................ <[#x: tNewX, #y: tNewY, #z: tNewZ]>
+  [588] pusharglistnoret 2 ...................... <me, [#x: tNewX, #y: tNewY, #z: tNewZ]>
+  [590] objcall 97 .............................. me.setGameObjectSyncProperty([#x: tNewX, #y: tNewY, #z: tNewZ])
+  [592] getparam 0 .............................. <me>
+  [594] getlocal 1 .............................. <tNewX>
+  [596] getlocal 2 .............................. <tNewY>
+  [598] getlocal 4 .............................. <tNewZ>
+  [600] pusharglistnoret 4 ...................... <me, tNewX, tNewY, tNewZ>
+  [602] objcall 771 ............................. me.moveSprites(tNewX, tNewY, tNewZ)
+  [605] getparam 0 .............................. <me>
+  [607] pusharglist 1 ........................... <me>
+  [609] objcall 770 ............................. <me.testCollisionWithGround()>
+  [612] setlocal 5 .............................. tCollisionWithGroundObject = me.testCollisionWithGround()
+  [614] getlocal 4 .............................. <tNewZ>
+  [616] pushint8 1 .............................. <1>
+  [618] lt ...................................... <tNewZ < 1>
+  [619] getlocal 5 .............................. <tCollisionWithGroundObject>
+  [621] or ...................................... <(tNewZ < 1) or tCollisionWithGroundObject>
+  [622] jmpifz [641] ............................ if (tNewZ < 1) or tCollisionWithGroundObject then
+  [625] pushcons 3 .............................. <"LS-miss">
+  [627] pusharglistnoret 1 ...................... <"LS-miss">
+  [629] extcall 88 .............................. playSound("LS-miss")
+  [631] getparam 0 .............................. <me>
+  [633] pusharglist 1 ........................... <me>
+  [635] objcall 184 ............................. <me.Remove()>
+  [637] pusharglistnoret 1 ...................... <me.Remove()>
+  [639] extcall 24 .............................. return me.Remove()
+  [641] pushint8 1 .............................. <1>
+  [643] pusharglistnoret 1 ...................... <1>
+  [645] extcall 24 .............................. return 1
+  [647] ret ..................................... exit
+  [648] ret
+end
+
+on testCollisionWithGround me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 125 ............................. <me.getLocation()>
+  [  6] setlocal 0 .............................. tLocation3D = me.getLocation()
+  [  8] getlocal 0 .............................. <tLocation3D>
+  [ 10] getobjprop 131 .......................... <tLocation3D.z>
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] lt ...................................... <tLocation3D.z < 1>
+  [ 15] jmpifz [ 24] ............................ if tLocation3D.z < 1 then
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 24 .............................. return 1
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pusharglist 1 ........................... <me>
+  [ 28] objcall 30 .............................. <me.getGameSystem()>
+  [ 30] getlocal 0 .............................. <tLocation3D>
+  [ 32] getobjprop 82 ........................... <tLocation3D.x>
+  [ 34] getlocal 0 .............................. <tLocation3D>
+  [ 36] getobjprop 83 ........................... <tLocation3D.y>
+  [ 38] getlocal 0 .............................. <tLocation3D>
+  [ 40] getobjprop 131 .......................... <tLocation3D.z>
+  [ 42] pusharglist 4 ........................... <me.getGameSystem(), tLocation3D.x, tLocation3D.y, tLocation3D.z>
+  [ 44] objcall 803 ............................. <me.getGameSystem().gettileatworldcoordinate(tLocation3D.x, tLocation3D.y, tLocation3D.z)>
+  [ 47] setlocal 1 .............................. tTile = me.getGameSystem().gettileatworldcoordinate(tLocation3D.x, tLocation3D.y, tLocation3D.z)
+  [ 49] getlocal 1 .............................. <tTile>
+  [ 51] pushzero ................................ <0>
+  [ 52] eq ...................................... <tTile = 0>
+  [ 53] jmpifz [ 61] ............................ if tTile = 0 then
+  [ 56] pushzero ................................ <0>
+  [ 57] pusharglistnoret 1 ...................... <0>
+  [ 59] extcall 24 .............................. return 0
+  [ 61] getlocal 1 .............................. <tTile>
+  [ 63] pusharglist 1 ........................... <tTile>
+  [ 65] objcall 804 ............................. <tTile.getOccupiedHeight()>
+  [ 68] getlocal 0 .............................. <tLocation3D>
+  [ 70] getobjprop 131 .......................... <tLocation3D.z>
+  [ 72] gt ...................................... <tTile.getOccupiedHeight() > tLocation3D.z>
+  [ 73] jmpifz [ 82] ............................ if tTile.getOccupiedHeight() > tLocation3D.z then
+  [ 76] pushint8 1 .............................. <1>
+  [ 78] pusharglistnoret 1 ...................... <1>
+  [ 80] extcall 24 .............................. return 1
+  [ 82] pushzero ................................ <0>
+  [ 83] pusharglistnoret 1 ...................... <0>
+  [ 85] extcall 24 .............................. return 0
+  [ 87] ret ..................................... exit
+  [ 88] ret
+end
+
+on moveSprites me, tNewX, tNewY, tNewZ
+  [  0] getprop 200 ............................. <pSprite>
+  [  2] pusharglist 1 ........................... <pSprite>
+  [  4] extcall 324 ............................. <ilk(pSprite)>
+  [  7] pushsymb 237 ............................ <#sprite>
+  [  9] nteq .................................... <ilk(pSprite) <> #sprite>
+  [ 10] jmpifz [ 18] ............................ if ilk(pSprite) <> #sprite then
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglistnoret 1 ...................... <0>
+  [ 16] extcall 24 .............................. return 0
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pusharglist 1 ........................... <me>
+  [ 22] objcall 30 .............................. <me.getGameSystem()>
+  [ 24] pusharglist 1 ........................... <me.getGameSystem()>
+  [ 26] objcall 31 .............................. <me.getGameSystem().getWorld()>
+  [ 28] setlocal 0 .............................. tWorld = me.getGameSystem().getWorld()
+  [ 30] getlocal 0 .............................. <tWorld>
+  [ 32] getparam 1 .............................. <tNewX>
+  [ 34] getparam 2 .............................. <tNewY>
+  [ 36] getparam 3 .............................. <tNewZ>
+  [ 38] pusharglist 4 ........................... <tWorld, tNewX, tNewY, tNewZ>
+  [ 40] objcall 202 ............................. <tWorld.convertWorldToScreenCoordinate(tNewX, tNewY, tNewZ)>
+  [ 42] setlocal 1 .............................. tloc = tWorld.convertWorldToScreenCoordinate(tNewX, tNewY, tNewZ)
+  [ 44] getprop 200 ............................. <pSprite>
+  [ 46] getlocal 1 .............................. <tloc>
+  [ 48] pushint8 1 .............................. <1>
+  [ 50] pusharglist 2 ........................... <tloc, 1>
+  [ 52] objcall 29 .............................. <tloc[1]>
+  [ 54] getlocal 1 .............................. <tloc>
+  [ 56] pushint8 2 .............................. <2>
+  [ 58] pusharglist 2 ........................... <tloc, 2>
+  [ 60] objcall 29 .............................. <tloc[2]>
+  [ 62] pusharglist 2 ........................... <tloc[1], tloc[2]>
+  [ 64] extcall 241 ............................. <point(tloc[1], tloc[2])>
+  [ 66] setobjprop 244 .......................... pSprite.loc = point(tloc[1], tloc[2])
+  [ 68] getprop 200 ............................. <pSprite>
+  [ 70] getlocal 1 .............................. <tloc>
+  [ 72] pushint8 3 .............................. <3>
+  [ 74] pusharglist 2 ........................... <tloc, 3>
+  [ 76] objcall 29 .............................. <tloc[3]>
+  [ 78] setobjprop 201 .......................... pSprite.locZ = tloc[3]
+  [ 80] getlocal 0 .............................. <tWorld>
+  [ 82] getparam 1 .............................. <tNewX>
+  [ 84] getparam 2 .............................. <tNewY>
+  [ 86] getparam 3 .............................. <tNewZ>
+  [ 88] pusharglist 4 ........................... <tWorld, tNewX, tNewY, tNewZ>
+  [ 90] objcall 803 ............................. <tWorld.gettileatworldcoordinate(tNewX, tNewY, tNewZ)>
+  [ 93] setlocal 2 .............................. tTile = tWorld.gettileatworldcoordinate(tNewX, tNewY, tNewZ)
+  [ 95] getlocal 2 .............................. <tTile>
+  [ 97] pushzero ................................ <0>
+  [ 98] eq ...................................... <tTile = 0>
+  [ 99] jmpifz [108] ............................ if tTile = 0 then / else
+  [102] pushzero ................................ <0>
+  [103] setlocal 3 .............................. tGroundZ = 0
+  [105] jmp [117]
+  [108] getlocal 2 .............................. <tTile>
+  [110] pusharglist 1 ........................... <tTile>
+  [112] objcall 804 ............................. <tTile.getOccupiedHeight()>
+  [115] setlocal 3 .............................. tGroundZ = tTile.getOccupiedHeight()
+  [117] getlocal 0 .............................. <tWorld>
+  [119] getparam 1 .............................. <tNewX>
+  [121] getparam 2 .............................. <tNewY>
+  [123] getlocal 3 .............................. <tGroundZ>
+  [125] pusharglist 4 ........................... <tWorld, tNewX, tNewY, tGroundZ>
+  [127] objcall 202 ............................. <tWorld.convertWorldToScreenCoordinate(tNewX, tNewY, tGroundZ)>
+  [129] setlocal 1 .............................. tloc = tWorld.convertWorldToScreenCoordinate(tNewX, tNewY, tGroundZ)
+  [131] getprop 806 ............................. <pSpriteSd>
+  [134] getlocal 1 .............................. <tloc>
+  [136] pushint8 1 .............................. <1>
+  [138] pusharglist 2 ........................... <tloc, 1>
+  [140] objcall 29 .............................. <tloc[1]>
+  [142] getlocal 1 .............................. <tloc>
+  [144] pushint8 2 .............................. <2>
+  [146] pusharglist 2 ........................... <tloc, 2>
+  [148] objcall 29 .............................. <tloc[2]>
+  [150] pusharglist 2 ........................... <tloc[1], tloc[2]>
+  [152] extcall 241 ............................. <point(tloc[1], tloc[2])>
+  [154] setobjprop 244 .......................... pSpriteSd.loc = point(tloc[1], tloc[2])
+  [156] getprop 806 ............................. <pSpriteSd>
+  [159] getlocal 1 .............................. <tloc>
+  [161] pushint8 3 .............................. <3>
+  [163] pusharglist 2 ........................... <tloc, 3>
+  [165] objcall 29 .............................. <tloc[3]>
+  [167] setobjprop 201 .......................... pSpriteSd.locZ = tloc[3]
+  [169] pushint8 1 .............................. <1>
+  [171] pusharglistnoret 1 ...................... <1>
+  [173] extcall 24 .............................. return 1
+  [175] ret ..................................... exit
+  [176] ret
+end
+
+on createSprites me, tX, tY, tZ
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 773 ............................. me.removeSprites()
+  [  7] getprop 780 ............................. <pSpriteOwnerId>
+  [ 10] pusharglist 1 ........................... <pSpriteOwnerId>
+  [ 12] extcall 234 ............................. <reserveSprite(pSpriteOwnerId)>
+  [ 14] pusharglist 1 ........................... <reserveSprite(pSpriteOwnerId)>
+  [ 16] extcall 237 ............................. <sprite(reserveSprite(pSpriteOwnerId))>
+  [ 18] setprop 200 ............................. pSprite = sprite(reserveSprite(pSpriteOwnerId))
+  [ 20] getprop 200 ............................. <pSprite>
+  [ 22] pushcons 4 .............................. <"snowball">
+  [ 24] pusharglist 1 ........................... <"snowball">
+  [ 26] extcall 246 ............................. <getmemnum("snowball")>
+  [ 28] pusharglist 1 ........................... <getmemnum("snowball")>
+  [ 30] extcall 238 ............................. <member(getmemnum("snowball"))>
+  [ 32] setobjprop 238 .......................... pSprite.member = member(getmemnum("snowball"))
+  [ 34] getprop 780 ............................. <pSpriteOwnerId>
+  [ 37] pusharglist 1 ........................... <pSpriteOwnerId>
+  [ 39] extcall 234 ............................. <reserveSprite(pSpriteOwnerId)>
+  [ 41] pusharglist 1 ........................... <reserveSprite(pSpriteOwnerId)>
+  [ 43] extcall 237 ............................. <sprite(reserveSprite(pSpriteOwnerId))>
+  [ 45] setprop 806 ............................. pSpriteSd = sprite(reserveSprite(pSpriteOwnerId))
+  [ 48] getprop 806 ............................. <pSpriteSd>
+  [ 51] pushcons 5 .............................. <"snowball_sd">
+  [ 53] pusharglist 1 ........................... <"snowball_sd">
+  [ 55] extcall 246 ............................. <getmemnum("snowball_sd")>
+  [ 57] pusharglist 1 ........................... <getmemnum("snowball_sd")>
+  [ 59] extcall 238 ............................. <member(getmemnum("snowball_sd"))>
+  [ 61] setobjprop 238 .......................... pSpriteSd.member = member(getmemnum("snowball_sd"))
+  [ 63] getparam 0 .............................. <me>
+  [ 65] getparam 1 .............................. <tX>
+  [ 67] getparam 2 .............................. <tY>
+  [ 69] getparam 3 .............................. <tZ>
+  [ 71] pusharglist 4 ........................... <me, tX, tY, tZ>
+  [ 73] objcall 771 ............................. <me.moveSprites(tX, tY, tZ)>
+  [ 76] pusharglistnoret 1 ...................... <me.moveSprites(tX, tY, tZ)>
+  [ 78] extcall 24 .............................. return me.moveSprites(tX, tY, tZ)
+  [ 80] ret ..................................... exit
+  [ 81] ret
+end
+
+on removeSprites me
+  [  0] getprop 200 ............................. <pSprite>
+  [  2] pusharglist 1 ........................... <pSprite>
+  [  4] extcall 324 ............................. <ilk(pSprite)>
+  [  7] pushsymb 237 ............................ <#sprite>
+  [  9] eq ...................................... <ilk(pSprite) = #sprite>
+  [ 10] jmpifz [ 23] ............................ if ilk(pSprite) = #sprite then
+  [ 13] getprop 200 ............................. <pSprite>
+  [ 15] getobjprop 808 .......................... <pSprite.spriteNum>
+  [ 18] pusharglistnoret 1 ...................... <pSprite.spriteNum>
+  [ 20] extcall 259 ............................. releaseSprite(pSprite.spriteNum)
+  [ 23] getprop 806 ............................. <pSpriteSd>
+  [ 26] pusharglist 1 ........................... <pSpriteSd>
+  [ 28] extcall 324 ............................. <ilk(pSpriteSd)>
+  [ 31] pushsymb 237 ............................ <#sprite>
+  [ 33] eq ...................................... <ilk(pSpriteSd) = #sprite>
+  [ 34] jmpifz [ 48] ............................ if ilk(pSpriteSd) = #sprite then
+  [ 37] getprop 806 ............................. <pSpriteSd>
+  [ 40] getobjprop 808 .......................... <pSpriteSd.spriteNum>
+  [ 43] pusharglistnoret 1 ...................... <pSpriteSd.spriteNum>
+  [ 45] extcall 259 ............................. releaseSprite(pSpriteSd.spriteNum)
+  [ 48] pusharglist 0 ........................... <>
+  [ 50] extcall 39 .............................. <VOID>
+  [ 52] setprop 200 ............................. pSprite = VOID
+  [ 54] pusharglist 0 ........................... <>
+  [ 56] extcall 39 .............................. <VOID>
+  [ 58] setprop 806 ............................. pSpriteSd = VOID
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] pusharglistnoret 1 ...................... <1>
+  [ 65] extcall 24 .............................. return 1
+  [ 67] ret ..................................... exit
+  [ 68] ret
+end
+
+on SetConstants me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 775 ............................. pConstants = [:]
+  [  6] getprop 775 ............................. <pConstants>
+  [  9] pushsymb 781 ............................ <#TRAJECTORY_QUICK_THROW>
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 3 ...................... <pConstants, #TRAJECTORY_QUICK_THROW, 0>
+  [ 15] objcall 214 ............................. pConstants[#TRAJECTORY_QUICK_THROW] = 0
+  [ 17] getprop 775 ............................. <pConstants>
+  [ 20] pushsymb 784 ............................ <#TRAJECTORY_SHORT_LOB>
+  [ 23] pushint8 1 .............................. <1>
+  [ 25] pusharglistnoret 3 ...................... <pConstants, #TRAJECTORY_SHORT_LOB, 1>
+  [ 27] objcall 214 ............................. pConstants[#TRAJECTORY_SHORT_LOB] = 1
+  [ 29] getprop 775 ............................. <pConstants>
+  [ 32] pushsymb 788 ............................ <#TRAJECTORY_LONG_LOB>
+  [ 35] pushint8 2 .............................. <2>
+  [ 37] pusharglistnoret 3 ...................... <pConstants, #TRAJECTORY_LONG_LOB, 2>
+  [ 39] objcall 214 ............................. pConstants[#TRAJECTORY_LONG_LOB] = 2
+  [ 41] getprop 775 ............................. <pConstants>
+  [ 44] pushsymb 796 ............................ <#QUICK_THROW_DESCENT_POINT>
+  [ 47] pushcons 6 .............................. <"QUICK_THROW_DESCENT_POINT">
+  [ 49] pusharglist 1 ........................... <"QUICK_THROW_DESCENT_POINT">
+  [ 51] extcall 23 .............................. <getIntVariable("QUICK_THROW_DESCENT_POINT")>
+  [ 53] pusharglistnoret 3 ...................... <pConstants, #QUICK_THROW_DESCENT_POINT, getIntVariable("QUICK_THROW_DESCENT_POINT")>
+  [ 55] objcall 214 ............................. pConstants[#QUICK_THROW_DESCENT_POINT] = getIntVariable("QUICK_THROW_DESCENT_POINT")
+  [ 57] getprop 775 ............................. <pConstants>
+  [ 60] pushsymb 783 ............................ <#QUICK_THROW_TIME_TO_LIVE>
+  [ 63] pushcons 7 .............................. <"QUICK_THROW_TIME_TO_LIVE">
+  [ 65] pusharglist 1 ........................... <"QUICK_THROW_TIME_TO_LIVE">
+  [ 67] extcall 23 .............................. <getIntVariable("QUICK_THROW_TIME_TO_LIVE")>
+  [ 69] pusharglistnoret 3 ...................... <pConstants, #QUICK_THROW_TIME_TO_LIVE, getIntVariable("QUICK_THROW_TIME_TO_LIVE")>
+  [ 71] objcall 214 ............................. pConstants[#QUICK_THROW_TIME_TO_LIVE] = getIntVariable("QUICK_THROW_TIME_TO_LIVE")
+  [ 73] getprop 775 ............................. <pConstants>
+  [ 76] pushsymb 794 ............................ <#QUICK_THROW_VELOCITY>
+  [ 79] pushcons 8 .............................. <"QUICK_THROW_VELOCITY">
+  [ 81] pusharglist 1 ........................... <"QUICK_THROW_VELOCITY">
+  [ 83] extcall 23 .............................. <getIntVariable("QUICK_THROW_VELOCITY")>
+  [ 85] pusharglistnoret 3 ...................... <pConstants, #QUICK_THROW_VELOCITY, getIntVariable("QUICK_THROW_VELOCITY")>
+  [ 87] objcall 214 ............................. pConstants[#QUICK_THROW_VELOCITY] = getIntVariable("QUICK_THROW_VELOCITY")
+  [ 89] getprop 775 ............................. <pConstants>
+  [ 92] pushsymb 787 ............................ <#SHORT_LOB_VELOCITY>
+  [ 95] pushcons 9 .............................. <"SHORT_LOB_VELOCITY">
+  [ 97] pusharglist 1 ........................... <"SHORT_LOB_VELOCITY">
+  [ 99] extcall 23 .............................. <getIntVariable("SHORT_LOB_VELOCITY")>
+  [101] pusharglistnoret 3 ...................... <pConstants, #SHORT_LOB_VELOCITY, getIntVariable("SHORT_LOB_VELOCITY")>
+  [103] objcall 214 ............................. pConstants[#SHORT_LOB_VELOCITY] = getIntVariable("SHORT_LOB_VELOCITY")
+  [105] getprop 775 ............................. <pConstants>
+  [108] pushsymb 790 ............................ <#LONG_LOB_VELOCITY>
+  [111] pushcons 10 ............................. <"LONG_LOB_VELOCITY">
+  [113] pusharglist 1 ........................... <"LONG_LOB_VELOCITY">
+  [115] extcall 23 .............................. <getIntVariable("LONG_LOB_VELOCITY")>
+  [117] pusharglistnoret 3 ...................... <pConstants, #LONG_LOB_VELOCITY, getIntVariable("LONG_LOB_VELOCITY")>
+  [119] objcall 214 ............................. pConstants[#LONG_LOB_VELOCITY] = getIntVariable("LONG_LOB_VELOCITY")
+  [121] getprop 775 ............................. <pConstants>
+  [124] pushsymb 782 ............................ <#QUICK_THROW_HEIGHT_LEVEL>
+  [127] pushcons 11 ............................. <"QUICK_THROW_HEIGHT_LEVEL">
+  [129] pusharglist 1 ........................... <"QUICK_THROW_HEIGHT_LEVEL">
+  [131] extcall 23 .............................. <getIntVariable("QUICK_THROW_HEIGHT_LEVEL")>
+  [133] pusharglistnoret 3 ...................... <pConstants, #QUICK_THROW_HEIGHT_LEVEL, getIntVariable("QUICK_THROW_HEIGHT_LEVEL")>
+  [135] objcall 214 ............................. pConstants[#QUICK_THROW_HEIGHT_LEVEL] = getIntVariable("QUICK_THROW_HEIGHT_LEVEL")
+  [137] getprop 775 ............................. <pConstants>
+  [140] pushsymb 786 ............................ <#SHORT_LOB_HEIGHT_LEVEL>
+  [143] pushcons 12 ............................. <"SHORT_LOB_HEIGHT_LEVEL">
+  [145] pusharglist 1 ........................... <"SHORT_LOB_HEIGHT_LEVEL">
+  [147] extcall 23 .............................. <getIntVariable("SHORT_LOB_HEIGHT_LEVEL")>
+  [149] pusharglistnoret 3 ...................... <pConstants, #SHORT_LOB_HEIGHT_LEVEL, getIntVariable("SHORT_LOB_HEIGHT_LEVEL")>
+  [151] objcall 214 ............................. pConstants[#SHORT_LOB_HEIGHT_LEVEL] = getIntVariable("SHORT_LOB_HEIGHT_LEVEL")
+  [153] getprop 775 ............................. <pConstants>
+  [156] pushsymb 789 ............................ <#LONG_LOB_HEIGHT_LEVEL>
+  [159] pushcons 13 ............................. <"LONG_LOB_HEIGHT_LEVEL">
+  [161] pusharglist 1 ........................... <"LONG_LOB_HEIGHT_LEVEL">
+  [163] extcall 23 .............................. <getIntVariable("LONG_LOB_HEIGHT_LEVEL")>
+  [165] pusharglistnoret 3 ...................... <pConstants, #LONG_LOB_HEIGHT_LEVEL, getIntVariable("LONG_LOB_HEIGHT_LEVEL")>
+  [167] objcall 214 ............................. pConstants[#LONG_LOB_HEIGHT_LEVEL] = getIntVariable("LONG_LOB_HEIGHT_LEVEL")
+  [169] pushint8 1 .............................. <1>
+  [171] pusharglistnoret 1 ...................... <1>
+  [173] extcall 24 .............................. return 1
+  [175] ret ..................................... exit
+  [176] ret
+end

@@ -1,0 +1,109 @@
+on deconstruct me
+  [  0] pushsymb 31 ............................. <#deconstruct>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <[me]>
+  [  6] pushlist ................................ <[me]>
+  [  7] pusharglistnoret 2 ...................... <#deconstruct, [me]>
+  [  9] extcall 334 ............................. callAncestor(#deconstruct, [me])
+  [ 12] pushsymb 70 ............................. <#room>
+  [ 14] pusharglist 1 ........................... <#room>
+  [ 16] extcall 89 .............................. <threadExists(#room)>
+  [ 18] jmpifz [ 46] ............................ if threadExists(#room) then
+  [ 21] pushsymb 70 ............................. <#room>
+  [ 23] pusharglist 1 ........................... <#room>
+  [ 25] extcall 69 .............................. <getThread(#room)>
+  [ 27] pusharglist 1 ........................... <getThread(#room)>
+  [ 29] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 31] setlocal 0 .............................. tRoomComponent = getThread(#room).getComponent()
+  [ 33] getlocal 0 .............................. <tRoomComponent>
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglist 1 ........................... <me>
+  [ 39] objcall 21 .............................. <me.getID()>
+  [ 41] pusharglistnoret 2 ...................... <tRoomComponent, me.getID()>
+  [ 43] objcall 816 ............................. tRoomComponent.removeWallMaskItem(me.getID())
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] pusharglistnoret 1 ...................... <1>
+  [ 50] extcall 12 .............................. return 1
+  [ 52] ret
+end
+
+on define me, tProps
+  [  0] pushsymb 25 ............................. <#define>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <[me]>
+  [  6] pushlist ................................ <[me]>
+  [  7] getparam 1 .............................. <tProps>
+  [  9] pusharglist 3 ........................... <#define, [me], tProps>
+  [ 11] extcall 334 ............................. <callAncestor(#define, [me], tProps)>
+  [ 14] setlocal 0 .............................. tReturnValue = callAncestor(#define, [me], tProps)
+  [ 16] getparam 0 .............................. <me>
+  [ 18] getobjprop 28 ........................... <me.pSprList>
+  [ 20] pusharglist 1 ........................... <me.pSprList>
+  [ 22] extcall 179 ............................. <ilk(me.pSprList)>
+  [ 24] pushsymb 279 ............................ <#list>
+  [ 27] eq ...................................... <ilk(me.pSprList) = #list>
+  [ 28] jmpifz [ 91] ............................ if ilk(me.pSprList) = #list then
+  [ 31] pushcons 0 .............................. <"visualizer.default.locz">
+  [ 33] pushzero ................................ <0>
+  [ 34] pusharglist 2 ........................... <"visualizer.default.locz", 0>
+  [ 36] extcall 292 ............................. <getIntVariable("visualizer.default.locz", 0)>
+  [ 39] setlocal 1 .............................. tDefaultLocZ = getIntVariable("visualizer.default.locz", 0)
+  [ 41] pushint8 1 .............................. <1>
+  [ 43] setlocal 2
+  [ 45] getlocal 2
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushsymb 28 ............................. <#pSprList>
+  [ 51] pusharglist 2 ........................... <me, #pSprList>
+  [ 53] objcall 86 .............................. <me.pSprList.count>
+  [ 55] lteq
+  [ 56] jmpifz [ 91] ............................ repeat with tSpriteNum = 1 to me.pSprList.count
+  [ 59] getparam 0 .............................. <me>
+  [ 61] pushsymb 28 ............................. <#pSprList>
+  [ 63] getlocal 2 .............................. <tSpriteNum>
+  [ 65] pusharglist 3 ........................... <me, #pSprList, tSpriteNum>
+  [ 67] objcall 29 .............................. <me.pSprList[tSpriteNum]>
+  [ 69] getlocal 1 .............................. <tDefaultLocZ>
+  [ 71] getlocal 2 .............................. <tSpriteNum>
+  [ 73] add ..................................... <tDefaultLocZ + tSpriteNum>
+  [ 74] pushint32 50000 ......................... <50000>
+  [ 79] sub ..................................... <tDefaultLocZ + tSpriteNum - 50000>
+  [ 80] setobjprop 234 .......................... me.pSprList[tSpriteNum].locZ = tDefaultLocZ + tSpriteNum - 50000
+  [ 82] pushint8 1
+  [ 84] getlocal 2
+  [ 86] add
+  [ 87] setlocal 2
+  [ 89] endrepeat [ 45]
+  [ 91] pushsymb 70 ............................. <#room>
+  [ 93] pusharglist 1 ........................... <#room>
+  [ 95] extcall 89 .............................. <threadExists(#room)>
+  [ 97] jmpifz [151] ............................ if threadExists(#room) then
+  [100] pushsymb 70 ............................. <#room>
+  [102] pusharglist 1 ........................... <#room>
+  [104] extcall 69 .............................. <getThread(#room)>
+  [106] pusharglist 1 ........................... <getThread(#room)>
+  [108] objcall 90 .............................. <getThread(#room).getComponent()>
+  [110] setlocal 3 .............................. tRoomComponent = getThread(#room).getComponent()
+  [112] getlocal 3 .............................. <tRoomComponent>
+  [114] getparam 0 .............................. <me>
+  [116] pusharglist 1 ........................... <me>
+  [118] objcall 21 .............................. <me.getID()>
+  [120] getparam 0 .............................. <me>
+  [122] pusharglist 1 ........................... <me>
+  [124] objcall 247 ............................. <me.getClass()>
+  [126] getparam 0 .............................. <me>
+  [128] pushsymb 28 ............................. <#pSprList>
+  [130] pushint8 1 .............................. <1>
+  [132] pusharglist 3 ........................... <me, #pSprList, 1>
+  [134] objcall 29 .............................. <me.pSprList[1]>
+  [136] getobjprop 27 ........................... <me.pSprList[1].loc>
+  [138] getparam 0 .............................. <me>
+  [140] getobjprop 56 ........................... <me.pDirection>
+  [142] getparam 0 .............................. <me>
+  [144] getobjprop 68 ........................... <me.pXFactor>
+  [146] pusharglistnoret 6 ...................... <tRoomComponent, me.getID(), me.getClass(), me.pSprList[1].loc, me.pDirection, me.pXFactor>
+  [148] objcall 818 ............................. tRoomComponent.insertWallMaskItem(me.getID(), me.getClass(), me.pSprList[1].loc, me.pDirection, me.pXFactor)
+  [151] getlocal 0 .............................. <tReturnValue>
+  [153] pusharglistnoret 1 ...................... <tReturnValue>
+  [155] extcall 12 .............................. return tReturnValue
+  [157] ret
+end

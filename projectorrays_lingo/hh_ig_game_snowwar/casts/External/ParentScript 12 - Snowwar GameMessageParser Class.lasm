@@ -1,0 +1,2484 @@
+on construct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 24 .............................. return 1
+  [  6] ret ..................................... exit
+  [  7] ret
+end
+
+on deconstruct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 24 .............................. return 1
+  [  6] ret ..................................... exit
+  [  7] ret
+end
+
+on Refresh me, tTopic, tdata
+  [  0] pushcons 0 .............................. <"handle_">
+  [  2] getparam 1 .............................. <tTopic>
+  [  4] joinstr ................................. <"handle_" & tTopic>
+  [  5] pusharglist 1 ........................... <"handle_" & tTopic>
+  [  7] extcall 608 ............................. <symbol("handle_" & tTopic)>
+  [ 10] getparam 0 .............................. <me>
+  [ 12] getparam 2 .............................. <tdata>
+  [ 14] pusharglistnoret 3 ...................... <symbol("handle_" & tTopic), me, tdata>
+  [ 16] extcall 344 ............................. call(symbol("handle_" & tTopic), me, tdata)
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] pusharglistnoret 1 ...................... <1>
+  [ 23] extcall 24 .............................. return 1
+  [ 25] ret ..................................... exit
+  [ 26] ret
+end
+
+on handle_msgstruct_objects me, tdata
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setlocal 0 .............................. tList = []
+  [  5] getparam 1 .............................. <tdata>
+  [  7] pushsymb 609 ............................ <#line>
+  [ 10] pusharglist 2 ........................... <tdata, #line>
+  [ 12] objcall 28 .............................. <tdata.line.count>
+  [ 14] setlocal 1 .............................. tCount = tdata.line.count
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] setlocal 2
+  [ 20] getlocal 2
+  [ 22] getlocal 1 .............................. <tCount>
+  [ 24] lteq
+  [ 25] jmpifz [430] ............................ repeat with i = 1 to tCount
+  [ 28] getparam 1 .............................. <tdata>
+  [ 30] pushsymb 609 ............................ <#line>
+  [ 33] getlocal 2 .............................. <i>
+  [ 35] pusharglist 3 ........................... <tdata, #line, i>
+  [ 37] objcall 59 .............................. <tdata.line[i]>
+  [ 39] setlocal 3 .............................. tLine = tdata.line[i]
+  [ 41] getlocal 3 .............................. <tLine>
+  [ 43] pusharglist 1 ........................... <tLine>
+  [ 45] extcall 610 ............................. <length(tLine)>
+  [ 48] pushint8 5 .............................. <5>
+  [ 50] gt ...................................... <length(tLine) > 5>
+  [ 51] jmpifz [420] ............................ if length(tLine) > 5 then
+  [ 54] pusharglist 0 ........................... <[:]>
+  [ 56] pushproplist ............................ <[:]>
+  [ 57] setlocal 4 .............................. tObj = [:]
+  [ 59] getlocal 4 .............................. <tObj>
+  [ 61] pushsymb 429 ............................ <#id>
+  [ 64] getlocal 3 .............................. <tLine>
+  [ 66] pushsymb 420 ............................ <#word>
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] pusharglist 3 ........................... <tLine, #word, 1>
+  [ 73] objcall 59 .............................. <tLine.word[1]>
+  [ 75] pusharglistnoret 3 ...................... <tObj, #id, tLine.word[1]>
+  [ 77] objcall 214 ............................. tObj[#id] = tLine.word[1]
+  [ 79] getlocal 4 .............................. <tObj>
+  [ 81] pushsymb 437 ............................ <#class>
+  [ 84] getlocal 3 .............................. <tLine>
+  [ 86] pushsymb 420 ............................ <#word>
+  [ 89] pushint8 2 .............................. <2>
+  [ 91] pusharglist 3 ........................... <tLine, #word, 2>
+  [ 93] objcall 59 .............................. <tLine.word[2]>
+  [ 95] pusharglistnoret 3 ...................... <tObj, #class, tLine.word[2]>
+  [ 97] objcall 214 ............................. tObj[#class] = tLine.word[2]
+  [ 99] getlocal 4 .............................. <tObj>
+  [101] pushsymb 82 ............................. <#x>
+  [103] getlocal 3 .............................. <tLine>
+  [105] pushsymb 420 ............................ <#word>
+  [108] pushint8 3 .............................. <3>
+  [110] pusharglist 3 ........................... <tLine, #word, 3>
+  [112] objcall 59 .............................. <tLine.word[3]>
+  [114] pusharglist 1 ........................... <tLine.word[3]>
+  [116] extcall 75 .............................. <integer(tLine.word[3])>
+  [118] pusharglistnoret 3 ...................... <tObj, #x, integer(tLine.word[3])>
+  [120] objcall 214 ............................. tObj[#x] = integer(tLine.word[3])
+  [122] getlocal 4 .............................. <tObj>
+  [124] pushsymb 83 ............................. <#y>
+  [126] getlocal 3 .............................. <tLine>
+  [128] pushsymb 420 ............................ <#word>
+  [131] pushint8 4 .............................. <4>
+  [133] pusharglist 3 ........................... <tLine, #word, 4>
+  [135] objcall 59 .............................. <tLine.word[4]>
+  [137] pusharglist 1 ........................... <tLine.word[4]>
+  [139] extcall 75 .............................. <integer(tLine.word[4])>
+  [141] pusharglistnoret 3 ...................... <tObj, #y, integer(tLine.word[4])>
+  [143] objcall 214 ............................. tObj[#y] = integer(tLine.word[4])
+  [145] getlocal 4 .............................. <tObj>
+  [147] pushsymb 439 ............................ <#h>
+  [150] getlocal 3 .............................. <tLine>
+  [152] pushsymb 420 ............................ <#word>
+  [155] pushint8 5 .............................. <5>
+  [157] pusharglist 3 ........................... <tLine, #word, 5>
+  [159] objcall 59 .............................. <tLine.word[5]>
+  [161] pusharglist 1 ........................... <tLine.word[5]>
+  [163] extcall 75 .............................. <integer(tLine.word[5])>
+  [165] pusharglistnoret 3 ...................... <tObj, #h, integer(tLine.word[5])>
+  [167] objcall 214 ............................. tObj[#h] = integer(tLine.word[5])
+  [169] getlocal 3 .............................. <tLine>
+  [171] pushsymb 420 ............................ <#word>
+  [174] pusharglist 2 ........................... <tLine, #word>
+  [176] objcall 28 .............................. <tLine.word.count>
+  [178] pushint8 6 .............................. <6>
+  [180] eq ...................................... <tLine.word.count = 6>
+  [181] jmpifz [234] ............................ if tLine.word.count = 6 then / else
+  [184] getlocal 3 .............................. <tLine>
+  [186] pushsymb 420 ............................ <#word>
+  [189] pushint8 6 .............................. <6>
+  [191] pusharglist 3 ........................... <tLine, #word, 6>
+  [193] objcall 59 .............................. <tLine.word[6]>
+  [195] pusharglist 1 ........................... <tLine.word[6]>
+  [197] extcall 75 .............................. <integer(tLine.word[6])>
+  [199] pushint8 8 .............................. <8>
+  [201] mod ..................................... <integer(tLine.word[6]) mod 8>
+  [202] setlocal 5 .............................. tdir = integer(tLine.word[6]) mod 8
+  [204] getlocal 4 .............................. <tObj>
+  [206] pushsymb 185 ............................ <#direction>
+  [208] getlocal 5 .............................. <tdir>
+  [210] getlocal 5 .............................. <tdir>
+  [212] getlocal 5 .............................. <tdir>
+  [214] pusharglist 3 ........................... <[tdir, tdir, tdir]>
+  [216] pushlist ................................ <[tdir, tdir, tdir]>
+  [217] pusharglistnoret 3 ...................... <tObj, #direction, [tdir, tdir, tdir]>
+  [219] objcall 214 ............................. tObj[#direction] = [tdir, tdir, tdir]
+  [221] getlocal 4 .............................. <tObj>
+  [223] pushsymb 611 ............................ <#dimensions>
+  [226] pushzero ................................ <0>
+  [227] pusharglistnoret 3 ...................... <tObj, #dimensions, 0>
+  [229] objcall 214 ............................. tObj[#dimensions] = 0
+  [231] jmp [341]
+  [234] getlocal 3 .............................. <tLine>
+  [236] pushsymb 420 ............................ <#word>
+  [239] pushint8 6 .............................. <6>
+  [241] pusharglist 3 ........................... <tLine, #word, 6>
+  [243] objcall 59 .............................. <tLine.word[6]>
+  [245] pusharglist 1 ........................... <tLine.word[6]>
+  [247] extcall 75 .............................. <integer(tLine.word[6])>
+  [249] setlocal 6 .............................. tWidth = integer(tLine.word[6])
+  [251] getlocal 3 .............................. <tLine>
+  [253] pushsymb 420 ............................ <#word>
+  [256] pushint8 7 .............................. <7>
+  [258] pusharglist 3 ........................... <tLine, #word, 7>
+  [260] objcall 59 .............................. <tLine.word[7]>
+  [262] pusharglist 1 ........................... <tLine.word[7]>
+  [264] extcall 75 .............................. <integer(tLine.word[7])>
+  [266] setlocal 7 .............................. tHeight = integer(tLine.word[7])
+  [268] getlocal 4 .............................. <tObj>
+  [270] pushsymb 611 ............................ <#dimensions>
+  [273] getlocal 6 .............................. <tWidth>
+  [275] getlocal 7 .............................. <tHeight>
+  [277] pusharglist 2 ........................... <[tWidth, tHeight]>
+  [279] pushlist ................................ <[tWidth, tHeight]>
+  [280] pusharglistnoret 3 ...................... <tObj, #dimensions, [tWidth, tHeight]>
+  [282] objcall 214 ............................. tObj[#dimensions] = [tWidth, tHeight]
+  [284] getlocal 4 .............................. <tObj>
+  [286] pushsymb 82 ............................. <#x>
+  [288] getlocal 4 .............................. <tObj>
+  [290] pushsymb 82 ............................. <#x>
+  [292] pusharglist 2 ........................... <tObj, #x>
+  [294] objcall 29 .............................. <tObj[#x]>
+  [296] getlocal 4 .............................. <tObj>
+  [298] pushsymb 243 ............................ <#width>
+  [300] pusharglist 2 ........................... <tObj, #width>
+  [302] objcall 29 .............................. <tObj[#width]>
+  [304] add ..................................... <tObj[#x] + tObj[#width]>
+  [305] pushint8 1 .............................. <1>
+  [307] sub ..................................... <tObj[#x] + tObj[#width] - 1>
+  [308] pusharglistnoret 3 ...................... <tObj, #x, tObj[#x] + tObj[#width] - 1>
+  [310] objcall 214 ............................. tObj[#x] = tObj[#x] + tObj[#width] - 1
+  [312] getlocal 4 .............................. <tObj>
+  [314] pushsymb 83 ............................. <#y>
+  [316] getlocal 4 .............................. <tObj>
+  [318] pushsymb 83 ............................. <#y>
+  [320] pusharglist 2 ........................... <tObj, #y>
+  [322] objcall 29 .............................. <tObj[#y]>
+  [324] getlocal 4 .............................. <tObj>
+  [326] pushsymb 383 ............................ <#height>
+  [329] pusharglist 2 ........................... <tObj, #height>
+  [331] objcall 29 .............................. <tObj[#height]>
+  [333] add ..................................... <tObj[#y] + tObj[#height]>
+  [334] pushint8 1 .............................. <1>
+  [336] sub ..................................... <tObj[#y] + tObj[#height] - 1>
+  [337] pusharglistnoret 3 ...................... <tObj, #y, tObj[#y] + tObj[#height] - 1>
+  [339] objcall 214 ............................. tObj[#y] = tObj[#y] + tObj[#height] - 1
+  [341] pushcons 1 .............................. <"snowwar.object_">
+  [343] getlocal 4 .............................. <tObj>
+  [345] pushsymb 437 ............................ <#class>
+  [348] pusharglist 2 ........................... <tObj, #class>
+  [350] objcall 29 .............................. <tObj[#class]>
+  [352] joinstr ................................. <"snowwar.object_" & tObj[#class]>
+  [353] pushcons 2 .............................. <".height">
+  [355] joinstr ................................. <"snowwar.object_" & tObj[#class] & ".height">
+  [356] setlocal 8 .............................. tVarKey = "snowwar.object_" & tObj[#class] & ".height"
+  [358] getlocal 8 .............................. <tVarKey>
+  [360] pusharglist 1 ........................... <tVarKey>
+  [362] extcall 612 ............................. <variableExists(tVarKey)>
+  [365] jmpifz [386] ............................ if variableExists(tVarKey) then / else
+  [368] getlocal 4 .............................. <tObj>
+  [370] pushsymb 383 ............................ <#height>
+  [373] getlocal 8 .............................. <tVarKey>
+  [375] pusharglist 1 ........................... <tVarKey>
+  [377] extcall 23 .............................. <getIntVariable(tVarKey)>
+  [379] pusharglistnoret 3 ...................... <tObj, #height, getIntVariable(tVarKey)>
+  [381] objcall 214 ............................. tObj[#height] = getIntVariable(tVarKey)
+  [383] jmp [396]
+  [386] getlocal 4 .............................. <tObj>
+  [388] pushsymb 383 ............................ <#height>
+  [391] pushzero ................................ <0>
+  [392] pusharglistnoret 3 ...................... <tObj, #height, 0>
+  [394] objcall 214 ............................. tObj[#height] = 0
+  [396] getlocal 4 .............................. <tObj>
+  [398] pushsymb 429 ............................ <#id>
+  [401] pusharglist 2 ........................... <tObj, #id>
+  [403] objcall 29 .............................. <tObj[#id]>
+  [405] pushcons 3 .............................. <EMPTY>
+  [407] nteq .................................... <tObj[#id] <> EMPTY>
+  [408] jmpifz [420] ............................ if tObj[#id] <> EMPTY then
+  [411] getlocal 0 .............................. <tList>
+  [413] getlocal 4 .............................. <tObj>
+  [415] pusharglistnoret 2 ...................... <tList, tObj>
+  [417] objcall 406 ............................. tList.add(tObj)
+  [420] pushint8 1
+  [422] getlocal 2
+  [424] add
+  [425] setlocal 2
+  [427] endrepeat [ 20]
+  [430] getparam 0 .............................. <me>
+  [432] pusharglist 1 ........................... <me>
+  [434] objcall 30 .............................. <me.getGameSystem()>
+  [436] pusharglist 1 ........................... <me.getGameSystem()>
+  [438] objcall 31 .............................. <me.getGameSystem().getWorld()>
+  [440] getlocal 0 .............................. <tList>
+  [442] pusharglist 2 ........................... <me.getGameSystem().getWorld(), tList>
+  [444] objcall 613 ............................. <me.getGameSystem().getWorld().storeObjects(tList)>
+  [447] pusharglistnoret 1 ...................... <me.getGameSystem().getWorld().storeObjects(tList)>
+  [449] extcall 24 .............................. return me.getGameSystem().getWorld().storeObjects(tList)
+  [451] ret ..................................... exit
+  [452] ret
+end
+
+on handle_msgstruct_instancelist me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 621 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pusharglist 0 ........................... <[:]>
+  [  9] pushproplist ............................ <[:]>
+  [ 10] setlocal 1 .............................. tResult = [:]
+  [ 12] getlocal 0 .............................. <tConn>
+  [ 14] pusharglist 1 ........................... <tConn>
+  [ 16] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 19] setlocal 2 .............................. tCreatedCount = tConn.GetIntFrom()
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] setlocal 3
+  [ 25] getlocal 3
+  [ 27] getlocal 2 .............................. <tCreatedCount>
+  [ 29] lteq
+  [ 30] jmpifz [ 75] ............................ repeat with i = 1 to tCreatedCount
+  [ 33] getparam 0 .............................. <me>
+  [ 35] getlocal 0 .............................. <tConn>
+  [ 37] pusharglist 2 ........................... <me, tConn>
+  [ 39] objcall 603 ............................. <me.parse_created_instance(tConn)>
+  [ 42] setlocal 4 .............................. tInstance = me.parse_created_instance(tConn)
+  [ 44] getlocal 1 .............................. <tResult>
+  [ 46] getlocal 4 .............................. <tInstance>
+  [ 48] pushsymb 429 ............................ <#id>
+  [ 51] pusharglist 2 ........................... <tInstance, #id>
+  [ 53] objcall 29 .............................. <tInstance[#id]>
+  [ 55] pusharglist 1 ........................... <tInstance[#id]>
+  [ 57] extcall 179 ............................. <string(tInstance[#id])>
+  [ 59] getlocal 4 .............................. <tInstance>
+  [ 61] pusharglistnoret 3 ...................... <tResult, string(tInstance[#id]), tInstance>
+  [ 63] objcall 311 ............................. tResult.addProp(string(tInstance[#id]), tInstance)
+  [ 66] pushint8 1
+  [ 68] getlocal 3
+  [ 70] add
+  [ 71] setlocal 3
+  [ 73] endrepeat [ 25]
+  [ 75] getlocal 0 .............................. <tConn>
+  [ 77] pusharglist 1 ........................... <tConn>
+  [ 79] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 82] setlocal 5 .............................. tStartedCount = tConn.GetIntFrom()
+  [ 84] pushint8 1 .............................. <1>
+  [ 86] setlocal 3
+  [ 88] getlocal 3
+  [ 90] getlocal 5 .............................. <tStartedCount>
+  [ 92] lteq
+  [ 93] jmpifz [138] ............................ repeat with i = 1 to tStartedCount
+  [ 96] getparam 0 .............................. <me>
+  [ 98] getlocal 0 .............................. <tConn>
+  [100] pusharglist 2 ........................... <me, tConn>
+  [102] objcall 604 ............................. <me.parse_started_instance(tConn)>
+  [105] setlocal 4 .............................. tInstance = me.parse_started_instance(tConn)
+  [107] getlocal 1 .............................. <tResult>
+  [109] getlocal 4 .............................. <tInstance>
+  [111] pushsymb 429 ............................ <#id>
+  [114] pusharglist 2 ........................... <tInstance, #id>
+  [116] objcall 29 .............................. <tInstance[#id]>
+  [118] pusharglist 1 ........................... <tInstance[#id]>
+  [120] extcall 179 ............................. <string(tInstance[#id])>
+  [122] getlocal 4 .............................. <tInstance>
+  [124] pusharglistnoret 3 ...................... <tResult, string(tInstance[#id]), tInstance>
+  [126] objcall 311 ............................. tResult.addProp(string(tInstance[#id]), tInstance)
+  [129] pushint8 1
+  [131] getlocal 3
+  [133] add
+  [134] setlocal 3
+  [136] endrepeat [ 88]
+  [138] getlocal 0 .............................. <tConn>
+  [140] pusharglist 1 ........................... <tConn>
+  [142] objcall 622 ............................. <tConn.GetIntFrom()>
+  [145] setlocal 6 .............................. tFinishedCount = tConn.GetIntFrom()
+  [147] pushint8 1 .............................. <1>
+  [149] setlocal 3
+  [151] getlocal 3
+  [153] getlocal 6 .............................. <tFinishedCount>
+  [155] lteq
+  [156] jmpifz [201] ............................ repeat with i = 1 to tFinishedCount
+  [159] getparam 0 .............................. <me>
+  [161] getlocal 0 .............................. <tConn>
+  [163] pusharglist 2 ........................... <me, tConn>
+  [165] objcall 605 ............................. <me.parse_finished_instance(tConn)>
+  [168] setlocal 4 .............................. tInstance = me.parse_finished_instance(tConn)
+  [170] getlocal 1 .............................. <tResult>
+  [172] getlocal 4 .............................. <tInstance>
+  [174] pushsymb 429 ............................ <#id>
+  [177] pusharglist 2 ........................... <tInstance, #id>
+  [179] objcall 29 .............................. <tInstance[#id]>
+  [181] pusharglist 1 ........................... <tInstance[#id]>
+  [183] extcall 179 ............................. <string(tInstance[#id])>
+  [185] getlocal 4 .............................. <tInstance>
+  [187] pusharglistnoret 3 ...................... <tResult, string(tInstance[#id]), tInstance>
+  [189] objcall 311 ............................. tResult.addProp(string(tInstance[#id]), tInstance)
+  [192] pushint8 1
+  [194] getlocal 3
+  [196] add
+  [197] setlocal 3
+  [199] endrepeat [151]
+  [201] getparam 0 .............................. <me>
+  [203] pusharglist 1 ........................... <me>
+  [205] objcall 30 .............................. <me.getGameSystem()>
+  [207] pushsymb 623 ............................ <#instancelist>
+  [210] getlocal 1 .............................. <tResult>
+  [212] pusharglist 3 ........................... <me.getGameSystem(), #instancelist, tResult>
+  [214] objcall 60 .............................. <me.getGameSystem().sendGameSystemEvent(#instancelist, tResult)>
+  [216] pusharglistnoret 1 ...................... <me.getGameSystem().sendGameSystemEvent(#instancelist, tResult)>
+  [218] extcall 24 .............................. return me.getGameSystem().sendGameSystemEvent(#instancelist, tResult)
+  [220] getlocal 1 .............................. <tResult>
+  [222] pusharglistnoret 1 ...................... <tResult>
+  [224] extcall 24 .............................. return tResult
+  [226] ret ..................................... exit
+  [227] ret
+end
+
+on handle_msgstruct_gameinstance me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 621 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] getlocal 0 .............................. <tConn>
+  [  9] pusharglist 1 ........................... <tConn>
+  [ 11] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 14] setlocal 1 .............................. tStateInt = tConn.GetIntFrom()
+  [ 16] pushsymb 631 ............................ <#created>
+  [ 19] pushsymb 632 ............................ <#started>
+  [ 22] pushsymb 633 ............................ <#finished>
+  [ 25] pusharglist 3 ........................... <[#created, #started, #finished]>
+  [ 27] pushlist ................................ <[#created, #started, #finished]>
+  [ 28] getlocal 1 .............................. <tStateInt>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] add ..................................... <tStateInt + 1>
+  [ 33] pusharglist 2 ........................... <[#created, #started, #finished], tStateInt + 1>
+  [ 35] objcall 29 .............................. <[#created, #started, #finished][tStateInt + 1]>
+  [ 37] setlocal 2 .............................. tstate = [#created, #started, #finished][tStateInt + 1]
+  [ 39] getlocal 2 .............................. <tstate>
+  [ 41] pushsymb 631 ............................ <#created>
+  [ 44] eq ...................................... <tstate = #created>
+  [ 45] jmpifz [209] ............................ if tstate = #created then / else
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getlocal 0 .............................. <tConn>
+  [ 52] pusharglist 2 ........................... <me, tConn>
+  [ 54] objcall 603 ............................. <me.parse_created_instance(tConn)>
+  [ 57] setlocal 3 .............................. tResult = me.parse_created_instance(tConn)
+  [ 59] getlocal 3 .............................. <tResult>
+  [ 61] pushsymb 634 ............................ <#numSpectators>
+  [ 64] getlocal 0 .............................. <tConn>
+  [ 66] pusharglist 1 ........................... <tConn>
+  [ 68] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 71] pusharglistnoret 3 ...................... <tResult, #numSpectators, tConn.GetIntFrom()>
+  [ 73] objcall 311 ............................. tResult.addProp(#numSpectators, tConn.GetIntFrom())
+  [ 76] getlocal 0 .............................. <tConn>
+  [ 78] pusharglist 1 ........................... <tConn>
+  [ 80] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 83] setlocal 4 .............................. tNumTeams = tConn.GetIntFrom()
+  [ 85] pusharglist 0 ........................... <[]>
+  [ 87] pushlist ................................ <[]>
+  [ 88] setlocal 5 .............................. tTeams = []
+  [ 90] pushint8 1 .............................. <1>
+  [ 92] setlocal 6
+  [ 94] getlocal 6
+  [ 96] getlocal 4 .............................. <tNumTeams>
+  [ 98] lteq
+  [ 99] jmpifz [182] ............................ repeat with i = 1 to tNumTeams
+  [102] pusharglist 0 ........................... <[]>
+  [104] pushlist ................................ <[]>
+  [105] setlocal 7 .............................. tList = []
+  [107] getlocal 0 .............................. <tConn>
+  [109] pusharglist 1 ........................... <tConn>
+  [111] objcall 622 ............................. <tConn.GetIntFrom()>
+  [114] setlocal 8 .............................. tNumPlayers = tConn.GetIntFrom()
+  [116] pushint8 1 .............................. <1>
+  [118] setlocal 9
+  [120] getlocal 9
+  [122] getlocal 8 .............................. <tNumPlayers>
+  [124] lteq
+  [125] jmpifz [153] ............................ repeat with j = 1 to tNumPlayers
+  [128] getlocal 7 .............................. <tList>
+  [130] getparam 0 .............................. <me>
+  [132] getlocal 0 .............................. <tConn>
+  [134] pusharglist 2 ........................... <me, tConn>
+  [136] objcall 606 ............................. <me.parse_team_player(tConn)>
+  [139] pusharglistnoret 2 ...................... <tList, me.parse_team_player(tConn)>
+  [141] objcall 406 ............................. tList.add(me.parse_team_player(tConn))
+  [144] pushint8 1
+  [146] getlocal 9
+  [148] add
+  [149] setlocal 9
+  [151] endrepeat [120]
+  [153] getlocal 5 .............................. <tTeams>
+  [155] pushsymb 635 ............................ <#players>
+  [158] getlocal 7 .............................. <tList>
+  [160] pushsymb 429 ............................ <#id>
+  [163] getlocal 6 .............................. <i>
+  [165] pusharglist 4 ........................... <[#players: tList, #id: i]>
+  [167] pushproplist ............................ <[#players: tList, #id: i]>
+  [168] pusharglistnoret 2 ...................... <tTeams, [#players: tList, #id: i]>
+  [170] objcall 406 ............................. tTeams.add([#players: tList, #id: i])
+  [173] pushint8 1
+  [175] getlocal 6
+  [177] add
+  [178] setlocal 6
+  [180] endrepeat [ 94]
+  [182] getlocal 3 .............................. <tResult>
+  [184] pushsymb 636 ............................ <#numTeams>
+  [187] getlocal 4 .............................. <tNumTeams>
+  [189] pusharglistnoret 3 ...................... <tResult, #numTeams, tNumTeams>
+  [191] objcall 311 ............................. tResult.addProp(#numTeams, tNumTeams)
+  [194] getlocal 3 .............................. <tResult>
+  [196] pushsymb 637 ............................ <#teams>
+  [199] getlocal 5 .............................. <tTeams>
+  [201] pusharglistnoret 3 ...................... <tResult, #teams, tTeams>
+  [203] objcall 311 ............................. tResult.addProp(#teams, tTeams)
+  [206] jmp [825]
+  [209] getlocal 2 .............................. <tstate>
+  [211] pushsymb 632 ............................ <#started>
+  [214] eq ...................................... <tstate = #started>
+  [215] jmpifz [365] ............................ if tstate = #started then / else
+  [218] getparam 0 .............................. <me>
+  [220] getlocal 0 .............................. <tConn>
+  [222] pusharglist 2 ........................... <me, tConn>
+  [224] objcall 604 ............................. <me.parse_started_instance(tConn)>
+  [227] setlocal 3 .............................. tResult = me.parse_started_instance(tConn)
+  [229] getlocal 0 .............................. <tConn>
+  [231] pusharglist 1 ........................... <tConn>
+  [233] objcall 622 ............................. <tConn.GetIntFrom()>
+  [236] setlocal 4 .............................. tNumTeams = tConn.GetIntFrom()
+  [238] pusharglist 0 ........................... <[]>
+  [240] pushlist ................................ <[]>
+  [241] setlocal 5 .............................. tTeams = []
+  [243] pushint8 1 .............................. <1>
+  [245] setlocal 6
+  [247] getlocal 6
+  [249] getlocal 4 .............................. <tNumTeams>
+  [251] lteq
+  [252] jmpifz [338] ............................ repeat with i = 1 to tNumTeams
+  [255] pusharglist 0 ........................... <[]>
+  [257] pushlist ................................ <[]>
+  [258] setlocal 7 .............................. tList = []
+  [260] getlocal 0 .............................. <tConn>
+  [262] pusharglist 1 ........................... <tConn>
+  [264] objcall 622 ............................. <tConn.GetIntFrom()>
+  [267] setlocal 8 .............................. tNumPlayers = tConn.GetIntFrom()
+  [269] pushint8 1 .............................. <1>
+  [271] setlocal 9
+  [273] getlocal 9
+  [275] getlocal 8 .............................. <tNumPlayers>
+  [277] lteq
+  [278] jmpifz [309] ............................ repeat with j = 1 to tNumPlayers
+  [281] getlocal 7 .............................. <tList>
+  [283] pushsymb 50 ............................. <#name>
+  [285] getlocal 0 .............................. <tConn>
+  [287] pusharglist 1 ........................... <tConn>
+  [289] objcall 638 ............................. <tConn.GetStrFrom()>
+  [292] pusharglist 2 ........................... <[#name: tConn.GetStrFrom()]>
+  [294] pushproplist ............................ <[#name: tConn.GetStrFrom()]>
+  [295] pusharglistnoret 2 ...................... <tList, [#name: tConn.GetStrFrom()]>
+  [297] objcall 406 ............................. tList.add([#name: tConn.GetStrFrom()])
+  [300] pushint8 1
+  [302] getlocal 9
+  [304] add
+  [305] setlocal 9
+  [307] endrepeat [273]
+  [309] getlocal 5 .............................. <tTeams>
+  [311] pushsymb 635 ............................ <#players>
+  [314] getlocal 7 .............................. <tList>
+  [316] pushsymb 429 ............................ <#id>
+  [319] getlocal 6 .............................. <i>
+  [321] pusharglist 4 ........................... <[#players: tList, #id: i]>
+  [323] pushproplist ............................ <[#players: tList, #id: i]>
+  [324] pusharglistnoret 2 ...................... <tTeams, [#players: tList, #id: i]>
+  [326] objcall 406 ............................. tTeams.add([#players: tList, #id: i])
+  [329] pushint8 1
+  [331] getlocal 6
+  [333] add
+  [334] setlocal 6
+  [336] endrepeat [247]
+  [338] getlocal 3 .............................. <tResult>
+  [340] pushsymb 636 ............................ <#numTeams>
+  [343] getlocal 4 .............................. <tNumTeams>
+  [345] pusharglistnoret 3 ...................... <tResult, #numTeams, tNumTeams>
+  [347] objcall 311 ............................. tResult.addProp(#numTeams, tNumTeams)
+  [350] getlocal 3 .............................. <tResult>
+  [352] pushsymb 637 ............................ <#teams>
+  [355] getlocal 5 .............................. <tTeams>
+  [357] pusharglistnoret 3 ...................... <tResult, #teams, tTeams>
+  [359] objcall 311 ............................. tResult.addProp(#teams, tTeams)
+  [362] jmp [825]
+  [365] getlocal 2 .............................. <tstate>
+  [367] pushsymb 633 ............................ <#finished>
+  [370] eq ...................................... <tstate = #finished>
+  [371] jmpifz [825] ............................ if tstate = #finished then
+  [374] getparam 0 .............................. <me>
+  [376] getlocal 0 .............................. <tConn>
+  [378] pusharglist 2 ........................... <me, tConn>
+  [380] objcall 605 ............................. <me.parse_finished_instance(tConn)>
+  [383] setlocal 3 .............................. tResult = me.parse_finished_instance(tConn)
+  [385] getlocal 0 .............................. <tConn>
+  [387] pusharglist 1 ........................... <tConn>
+  [389] objcall 622 ............................. <tConn.GetIntFrom()>
+  [392] setlocal 4 .............................. tNumTeams = tConn.GetIntFrom()
+  [394] pusharglist 0 ........................... <[]>
+  [396] pushlist ................................ <[]>
+  [397] setlocal 10 ............................. tTeamsUnsorted = []
+  [399] pushint8 1 .............................. <1>
+  [401] setlocal 6
+  [403] getlocal 6
+  [405] getlocal 4 .............................. <tNumTeams>
+  [407] lteq
+  [408] jmpifz [539] ............................ repeat with i = 1 to tNumTeams
+  [411] pushsymb 635 ............................ <#players>
+  [414] pusharglist 0 ........................... <[]>
+  [416] pushlist ................................ <[]>
+  [417] pusharglist 2 ........................... <[#players: []]>
+  [419] pushproplist ............................ <[#players: []]>
+  [420] setlocal 7 .............................. tList = [#players: []]
+  [422] getlocal 0 .............................. <tConn>
+  [424] pusharglist 1 ........................... <tConn>
+  [426] objcall 622 ............................. <tConn.GetIntFrom()>
+  [429] setlocal 8 .............................. tNumPlayers = tConn.GetIntFrom()
+  [431] pushint8 1 .............................. <1>
+  [433] setlocal 9
+  [435] getlocal 9
+  [437] getlocal 8 .............................. <tNumPlayers>
+  [439] lteq
+  [440] jmpifz [505] ............................ repeat with j = 1 to tNumPlayers
+  [443] pusharglist 0 ........................... <[:]>
+  [445] pushproplist ............................ <[:]>
+  [446] setlocal 11 ............................. tPlayer = [:]
+  [448] getlocal 11 ............................. <tPlayer>
+  [450] pushsymb 50 ............................. <#name>
+  [452] getlocal 0 .............................. <tConn>
+  [454] pusharglist 1 ........................... <tConn>
+  [456] objcall 638 ............................. <tConn.GetStrFrom()>
+  [459] pusharglistnoret 3 ...................... <tPlayer, #name, tConn.GetStrFrom()>
+  [461] objcall 311 ............................. tPlayer.addProp(#name, tConn.GetStrFrom())
+  [464] getlocal 11 ............................. <tPlayer>
+  [466] pushsymb 224 ............................ <#score>
+  [468] getlocal 0 .............................. <tConn>
+  [470] pusharglist 1 ........................... <tConn>
+  [472] objcall 622 ............................. <tConn.GetIntFrom()>
+  [475] pusharglistnoret 3 ...................... <tPlayer, #score, tConn.GetIntFrom()>
+  [477] objcall 311 ............................. tPlayer.addProp(#score, tConn.GetIntFrom())
+  [480] getlocal 7 .............................. <tList>
+  [482] pushsymb 635 ............................ <#players>
+  [485] pusharglist 2 ........................... <tList, #players>
+  [487] objcall 29 .............................. <tList[#players]>
+  [489] getlocal 11 ............................. <tPlayer>
+  [491] pusharglistnoret 2 ...................... <tList[#players], tPlayer>
+  [493] objcall 406 ............................. tList[#players].add(tPlayer)
+  [496] pushint8 1
+  [498] getlocal 9
+  [500] add
+  [501] setlocal 9
+  [503] endrepeat [435]
+  [505] getlocal 7 .............................. <tList>
+  [507] pushsymb 224 ............................ <#score>
+  [509] getlocal 0 .............................. <tConn>
+  [511] pusharglist 1 ........................... <tConn>
+  [513] objcall 622 ............................. <tConn.GetIntFrom()>
+  [516] pusharglistnoret 3 ...................... <tList, #score, tConn.GetIntFrom()>
+  [518] objcall 311 ............................. tList.addProp(#score, tConn.GetIntFrom())
+  [521] getlocal 10 ............................. <tTeamsUnsorted>
+  [523] getlocal 7 .............................. <tList>
+  [525] pusharglistnoret 2 ...................... <tTeamsUnsorted, tList>
+  [527] objcall 406 ............................. tTeamsUnsorted.add(tList)
+  [530] pushint8 1
+  [532] getlocal 6
+  [534] add
+  [535] setlocal 6
+  [537] endrepeat [403]
+  [539] getlocal 3 .............................. <tResult>
+  [541] pushsymb 636 ............................ <#numTeams>
+  [544] getlocal 4 .............................. <tNumTeams>
+  [546] pusharglistnoret 3 ...................... <tResult, #numTeams, tNumTeams>
+  [548] objcall 311 ............................. tResult.addProp(#numTeams, tNumTeams)
+  [551] pusharglist 0 ........................... <[]>
+  [553] pushlist ................................ <[]>
+  [554] setlocal 5 .............................. tTeams = []
+  [556] pushint8 1 .............................. <1>
+  [558] setlocal 12
+  [560] getlocal 12
+  [562] getlocal 4 .............................. <tNumTeams>
+  [564] lteq
+  [565] jmpifz [809] ............................ repeat with tTeamId = 1 to tNumTeams
+  [568] pushsymb 635 ............................ <#players>
+  [571] pusharglist 0 ........................... <[]>
+  [573] pushlist ................................ <[]>
+  [574] pushsymb 429 ............................ <#id>
+  [577] getlocal 12 ............................. <tTeamId>
+  [579] pushsymb 224 ............................ <#score>
+  [581] getlocal 10 ............................. <tTeamsUnsorted>
+  [583] getlocal 12 ............................. <tTeamId>
+  [585] pusharglist 2 ........................... <tTeamsUnsorted, tTeamId>
+  [587] objcall 29 .............................. <tTeamsUnsorted[tTeamId]>
+  [589] pushsymb 224 ............................ <#score>
+  [591] pusharglist 2 ........................... <tTeamsUnsorted[tTeamId], #score>
+  [593] objcall 29 .............................. <tTeamsUnsorted[tTeamId][#score]>
+  [595] pusharglist 6 ........................... <[#players: [], #id: tTeamId, #score: tTeamsUnsorted[tTeamId][#score]]>
+  [597] pushproplist ............................ <[#players: [], #id: tTeamId, #score: tTeamsUnsorted[tTeamId][#score]]>
+  [598] setlocal 7 .............................. tList = [#players: [], #id: tTeamId, #score: tTeamsUnsorted[tTeamId][#score]]
+  [600] getlocal 10 ............................. <tTeamsUnsorted>
+  [602] getlocal 12 ............................. <tTeamId>
+  [604] pusharglist 2 ........................... <tTeamsUnsorted, tTeamId>
+  [606] objcall 29 .............................. <tTeamsUnsorted[tTeamId]>
+  [608] pushsymb 635 ............................ <#players>
+  [611] pusharglist 2 ........................... <tTeamsUnsorted[tTeamId], #players>
+  [613] objcall 29 .............................. <tTeamsUnsorted[tTeamId][#players]>
+  [615] setlocal 13 ............................. tTeamPlayers = tTeamsUnsorted[tTeamId][#players]
+  [617] pushint8 1 .............................. <1>
+  [619] setlocal 9
+  [621] getlocal 9
+  [623] getlocal 13 ............................. <tTeamPlayers>
+  [625] getobjprop 28 ........................... <tTeamPlayers.count>
+  [627] lteq
+  [628] jmpifz [791] ............................ repeat with j = 1 to tTeamPlayers.count
+  [631] pusharglist 0 ........................... <[:]>
+  [633] pushproplist ............................ <[:]>
+  [634] setlocal 11 ............................. tPlayer = [:]
+  [636] getlocal 11 ............................. <tPlayer>
+  [638] pushsymb 50 ............................. <#name>
+  [640] getlocal 13 ............................. <tTeamPlayers>
+  [642] getlocal 9 .............................. <j>
+  [644] pusharglist 2 ........................... <tTeamPlayers, j>
+  [646] objcall 29 .............................. <tTeamPlayers[j]>
+  [648] pushsymb 50 ............................. <#name>
+  [650] pusharglist 2 ........................... <tTeamPlayers[j], #name>
+  [652] objcall 29 .............................. <tTeamPlayers[j][#name]>
+  [654] pusharglistnoret 3 ...................... <tPlayer, #name, tTeamPlayers[j][#name]>
+  [656] objcall 311 ............................. tPlayer.addProp(#name, tTeamPlayers[j][#name])
+  [659] getlocal 11 ............................. <tPlayer>
+  [661] pushsymb 224 ............................ <#score>
+  [663] getlocal 13 ............................. <tTeamPlayers>
+  [665] getlocal 9 .............................. <j>
+  [667] pusharglist 2 ........................... <tTeamPlayers, j>
+  [669] objcall 29 .............................. <tTeamPlayers[j]>
+  [671] pushsymb 224 ............................ <#score>
+  [673] pusharglist 2 ........................... <tTeamPlayers[j], #score>
+  [675] objcall 29 .............................. <tTeamPlayers[j][#score]>
+  [677] pusharglistnoret 3 ...................... <tPlayer, #score, tTeamPlayers[j][#score]>
+  [679] objcall 311 ............................. tPlayer.addProp(#score, tTeamPlayers[j][#score])
+  [682] pushint8 1 .............................. <1>
+  [684] setlocal 14 ............................. tPlayerPos = 1
+  [686] getlocal 7 .............................. <tList>
+  [688] pushsymb 635 ............................ <#players>
+  [691] pusharglist 2 ........................... <tList, #players>
+  [693] objcall 29 .............................. <tList[#players]>
+  [695] getobjprop 28 ........................... <tList[#players].count>
+  [697] pushzero ................................ <0>
+  [698] gt ...................................... <tList[#players].count > 0>
+  [699] jmpifz [764] ............................ if tList[#players].count > 0 then
+  [702] getlocal 7 .............................. <tList>
+  [704] pushsymb 635 ............................ <#players>
+  [707] pusharglist 2 ........................... <tList, #players>
+  [709] objcall 29 .............................. <tList[#players]>
+  [711] getlocal 14 ............................. <tPlayerPos>
+  [713] pusharglist 2 ........................... <tList[#players], tPlayerPos>
+  [715] objcall 29 .............................. <tList[#players][tPlayerPos]>
+  [717] pushsymb 224 ............................ <#score>
+  [719] pusharglist 2 ........................... <tList[#players][tPlayerPos], #score>
+  [721] objcall 29 .............................. <tList[#players][tPlayerPos][#score]>
+  [723] getlocal 11 ............................. <tPlayer>
+  [725] pushsymb 224 ............................ <#score>
+  [727] pusharglist 2 ........................... <tPlayer, #score>
+  [729] objcall 29 .............................. <tPlayer[#score]>
+  [731] gt ...................................... <tList[#players][tPlayerPos][#score] > tPlayer[#score]>
+  [732] jmpifz [764] ............................ repeat while tList[#players][tPlayerPos][#score] > tPlayer[#score]
+  [735] getlocal 14 ............................. <tPlayerPos>
+  [737] pushint8 1 .............................. <1>
+  [739] add ..................................... <tPlayerPos + 1>
+  [740] setlocal 14 ............................. tPlayerPos = tPlayerPos + 1
+  [742] getlocal 14 ............................. <tPlayerPos>
+  [744] getlocal 7 .............................. <tList>
+  [746] pushsymb 635 ............................ <#players>
+  [749] pusharglist 2 ........................... <tList, #players>
+  [751] objcall 29 .............................. <tList[#players]>
+  [753] getobjprop 28 ........................... <tList[#players].count>
+  [755] gt ...................................... <tPlayerPos > tList[#players].count>
+  [756] jmpifz [762] ............................ if tPlayerPos > tList[#players].count then
+  [759] jmp [762] ............................... next repeat
+  [762] endrepeat [702]
+  [764] getlocal 7 .............................. <tList>
+  [766] pushsymb 635 ............................ <#players>
+  [769] pusharglist 2 ........................... <tList, #players>
+  [771] objcall 29 .............................. <tList[#players]>
+  [773] getlocal 14 ............................. <tPlayerPos>
+  [775] getlocal 11 ............................. <tPlayer>
+  [777] pusharglistnoret 3 ...................... <tList[#players], tPlayerPos, tPlayer>
+  [779] objcall 407 ............................. tList[#players].addAt(tPlayerPos, tPlayer)
+  [782] pushint8 1
+  [784] getlocal 9
+  [786] add
+  [787] setlocal 9
+  [789] endrepeat [621]
+  [791] getlocal 5 .............................. <tTeams>
+  [793] getlocal 7 .............................. <tList>
+  [795] pusharglistnoret 2 ...................... <tTeams, tList>
+  [797] objcall 406 ............................. tTeams.add(tList)
+  [800] pushint8 1
+  [802] getlocal 12
+  [804] add
+  [805] setlocal 12
+  [807] endrepeat [560]
+  [809] pushint8 1 .............................. <1>
+  [811] setlocal 14 ............................. tPlayerPos = 1
+  [813] getlocal 3 .............................. <tResult>
+  [815] pushsymb 637 ............................ <#teams>
+  [818] getlocal 5 .............................. <tTeams>
+  [820] pusharglistnoret 3 ...................... <tResult, #teams, tTeams>
+  [822] objcall 311 ............................. tResult.addProp(#teams, tTeams)
+  [825] getlocal 3 .............................. <tResult>
+  [827] pushsymb 639 ............................ <#state>
+  [830] getlocal 2 .............................. <tstate>
+  [832] pusharglistnoret 3 ...................... <tResult, #state, tstate>
+  [834] objcall 311 ............................. tResult.addProp(#state, tstate)
+  [837] getparam 0 .............................. <me>
+  [839] pusharglist 1 ........................... <me>
+  [841] objcall 30 .............................. <me.getGameSystem()>
+  [843] pushsymb 640 ............................ <#gameinstance>
+  [846] getlocal 3 .............................. <tResult>
+  [848] pusharglist 3 ........................... <me.getGameSystem(), #gameinstance, tResult>
+  [850] objcall 60 .............................. <me.getGameSystem().sendGameSystemEvent(#gameinstance, tResult)>
+  [852] pusharglistnoret 1 ...................... <me.getGameSystem().sendGameSystemEvent(#gameinstance, tResult)>
+  [854] extcall 24 .............................. return me.getGameSystem().sendGameSystemEvent(#gameinstance, tResult)
+  [856] ret ..................................... exit
+  [857] ret
+end
+
+on handle_msgstruct_fullgamestatus me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tGameSystem>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tGameSystem = 0>
+  [ 12] jmpifz [ 20] ............................ if tGameSystem = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getparam 1 .............................. <tMsg>
+  [ 22] getobjprop 621 .......................... <tMsg.connection>
+  [ 25] setlocal 1 .............................. tConn = tMsg.connection
+  [ 27] pusharglist 0 ........................... <[:]>
+  [ 29] pushproplist ............................ <[:]>
+  [ 30] setlocal 2 .............................. tdata = [:]
+  [ 32] getlocal 1 .............................. <tConn>
+  [ 34] pusharglist 1 ........................... <tConn>
+  [ 36] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 39] setlocal 3 .............................. tStateInt = tConn.GetIntFrom()
+  [ 41] getlocal 1 .............................. <tConn>
+  [ 43] pusharglist 1 ........................... <tConn>
+  [ 45] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 48] setlocal 4 .............................. tTimeToNextState = tConn.GetIntFrom()
+  [ 50] getlocal 1 .............................. <tConn>
+  [ 52] pusharglist 1 ........................... <tConn>
+  [ 54] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 57] setlocal 5 .............................. tStateDuration = tConn.GetIntFrom()
+  [ 59] getlocal 1 .............................. <tConn>
+  [ 61] pusharglist 1 ........................... <tConn>
+  [ 63] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 66] setlocal 6 .............................. tNumObjects = tConn.GetIntFrom()
+  [ 68] pusharglist 0 ........................... <[]>
+  [ 70] pushlist ................................ <[]>
+  [ 71] setlocal 7 .............................. tObjectIdList = []
+  [ 73] pusharglist 0 ........................... <[]>
+  [ 75] pushlist ................................ <[]>
+  [ 76] setlocal 8 .............................. tGameObjects = []
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] setlocal 9
+  [ 82] getlocal 9
+  [ 84] getlocal 6 .............................. <tNumObjects>
+  [ 86] lteq
+  [ 87] jmpifz [149] ............................ repeat with i = 1 to tNumObjects
+  [ 90] getparam 0 .............................. <me>
+  [ 92] getlocal 1 .............................. <tConn>
+  [ 94] pusharglist 2 ........................... <me, tConn>
+  [ 96] objcall 596 ............................. <me.parse_snowwar_gameobject(tConn)>
+  [ 99] setlocal 10 ............................. tGameObject = me.parse_snowwar_gameobject(tConn)
+  [101] getlocal 10 ............................. <tGameObject>
+  [103] pusharglist 1 ........................... <tGameObject>
+  [105] extcall 560 ............................. <listp(tGameObject)>
+  [108] jmpifz [140] ............................ if listp(tGameObject) then
+  [111] getlocal 8 .............................. <tGameObjects>
+  [113] getlocal 10 ............................. <tGameObject>
+  [115] pusharglistnoret 2 ...................... <tGameObjects, tGameObject>
+  [117] objcall 406 ............................. tGameObjects.add(tGameObject)
+  [120] getlocal 7 .............................. <tObjectIdList>
+  [122] getlocal 10 ............................. <tGameObject>
+  [124] pushsymb 429 ............................ <#id>
+  [127] pusharglist 2 ........................... <tGameObject, #id>
+  [129] objcall 29 .............................. <tGameObject[#id]>
+  [131] pusharglist 1 ........................... <tGameObject[#id]>
+  [133] extcall 179 ............................. <string(tGameObject[#id])>
+  [135] pusharglistnoret 2 ...................... <tObjectIdList, string(tGameObject[#id])>
+  [137] objcall 406 ............................. tObjectIdList.add(string(tGameObject[#id]))
+  [140] pushint8 1
+  [142] getlocal 9
+  [144] add
+  [145] setlocal 9
+  [147] endrepeat [ 82]
+  [149] getlocal 2 .............................. <tdata>
+  [151] pushsymb 650 ............................ <#game_objects>
+  [154] getlocal 8 .............................. <tGameObjects>
+  [156] pusharglistnoret 3 ...................... <tdata, #game_objects, tGameObjects>
+  [158] objcall 311 ............................. tdata.addProp(#game_objects, tGameObjects)
+  [161] getlocal 0 .............................. <tGameSystem>
+  [163] pusharglist 1 ........................... <tGameSystem>
+  [165] objcall 651 ............................. <tGameSystem.getVarMgr()>
+  [168] pushsymb 652 ............................ <#tournament_flag>
+  [171] getlocal 1 .............................. <tConn>
+  [173] pusharglist 1 ........................... <tConn>
+  [175] objcall 653 ............................. <tConn.GetBoolFrom()>
+  [178] pusharglistnoret 3 ...................... <tGameSystem.getVarMgr(), #tournament_flag, tConn.GetBoolFrom()>
+  [180] objcall 428 ............................. tGameSystem.getVarMgr().set(#tournament_flag, tConn.GetBoolFrom())
+  [183] getlocal 0 .............................. <tGameSystem>
+  [185] pushsymb 457 ............................ <#set_number_of_teams>
+  [188] getlocal 1 .............................. <tConn>
+  [190] pusharglist 1 ........................... <tConn>
+  [192] objcall 622 ............................. <tConn.GetIntFrom()>
+  [195] pusharglistnoret 3 ...................... <tGameSystem, #set_number_of_teams, tConn.GetIntFrom()>
+  [197] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#set_number_of_teams, tConn.GetIntFrom())
+  [199] getlocal 0 .............................. <tGameSystem>
+  [201] pusharglistnoret 1 ...................... <tGameSystem>
+  [203] objcall 654 ............................. tGameSystem.clearTurnBuffer()
+  [206] getlocal 0 .............................. <tGameSystem>
+  [208] pushsymb 491 ............................ <#verify_game_object_id_list>
+  [211] getlocal 7 .............................. <tObjectIdList>
+  [213] pusharglistnoret 3 ...................... <tGameSystem, #verify_game_object_id_list, tObjectIdList>
+  [215] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#verify_game_object_id_list, tObjectIdList)
+  [217] pushint8 1 .............................. <1>
+  [219] setlocal 9
+  [221] getlocal 9
+  [223] getlocal 2 .............................. <tdata>
+  [225] pushsymb 650 ............................ <#game_objects>
+  [228] pusharglist 2 ........................... <tdata, #game_objects>
+  [230] extcall 29 .............................. <getAt(tdata, #game_objects)>
+  [232] pusharglist 1 ........................... <getAt(tdata, #game_objects)>
+  [234] extcall 28 .............................. <count(getAt(tdata, #game_objects))>
+  [236] lteq
+  [237] jmpifz [311] ............................ repeat with i = 1 to count(getAt(tdata, #game_objects))
+  [240] getlocal 2 .............................. <tdata>
+  [242] pushsymb 650 ............................ <#game_objects>
+  [245] pusharglist 2 ........................... <tdata, #game_objects>
+  [247] extcall 29 .............................. <getAt(tdata, #game_objects)>
+  [249] getlocal 9 .............................. <i>
+  [251] pusharglist 2 ........................... <getAt(tdata, #game_objects), i>
+  [253] extcall 29 .............................. <getAt(getAt(tdata, #game_objects), i)>
+  [255] setlocal 10 ............................. tGameObject = getAt(getAt(tdata, #game_objects), i)
+  [257] getlocal 0 .............................. <tGameSystem>
+  [259] getlocal 10 ............................. <tGameObject>
+  [261] pushsymb 429 ............................ <#id>
+  [264] pusharglist 2 ........................... <tGameObject, #id>
+  [266] objcall 29 .............................. <tGameObject[#id]>
+  [268] pusharglist 2 ........................... <tGameSystem, tGameObject[#id]>
+  [270] objcall 178 ............................. <tGameSystem.getGameObject(tGameObject[#id])>
+  [272] pushzero ................................ <0>
+  [273] eq ...................................... <tGameSystem.getGameObject(tGameObject[#id]) = 0>
+  [274] jmpifz [291] ............................ if tGameSystem.getGameObject(tGameObject[#id]) = 0 then
+  [277] getlocal 0 .............................. <tGameSystem>
+  [279] pushsymb 493 ............................ <#create_game_object>
+  [282] getlocal 10 ............................. <tGameObject>
+  [284] pusharglistnoret 3 ...................... <tGameSystem, #create_game_object, tGameObject>
+  [286] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#create_game_object, tGameObject)
+  [288] jmp [302] ............................... next repeat
+  [291] getlocal 0 .............................. <tGameSystem>
+  [293] pushsymb 490 ............................ <#update_game_object>
+  [296] getlocal 10 ............................. <tGameObject>
+  [298] pusharglistnoret 3 ...................... <tGameSystem, #update_game_object, tGameObject>
+  [300] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#update_game_object, tGameObject)
+  [302] pushint8 1
+  [304] getlocal 9
+  [306] add
+  [307] setlocal 9
+  [309] endrepeat [221]
+  [311] getlocal 0 .............................. <tGameSystem>
+  [313] pushsymb 93 ............................. <#update_game_visuals>
+  [315] pusharglistnoret 2 ...................... <tGameSystem, #update_game_visuals>
+  [317] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#update_game_visuals)
+  [319] getlocal 0 .............................. <tGameSystem>
+  [321] pusharglistnoret 1 ...................... <tGameSystem>
+  [323] objcall 655 ............................. tGameSystem.startTurnManager()
+  [326] getparam 0 .............................. <me>
+  [328] getlocal 1 .............................. <tConn>
+  [330] pusharglist 2 ........................... <me, tConn>
+  [332] objcall 595 ............................. <me.parse_gamestatus(tConn)>
+  [335] pusharglistnoret 1 ...................... <me.parse_gamestatus(tConn)>
+  [337] extcall 24 .............................. return me.parse_gamestatus(tConn)
+  [339] ret ..................................... exit
+  [340] ret
+end
+
+on handle_msgstruct_gamestart me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 621 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pusharglist 0 ........................... <[:]>
+  [  9] pushproplist ............................ <[:]>
+  [ 10] setlocal 1 .............................. tdata = [:]
+  [ 12] getlocal 1 .............................. <tdata>
+  [ 14] pushsymb 660 ............................ <#time_until_game_end>
+  [ 17] getlocal 0 .............................. <tConn>
+  [ 19] pusharglist 1 ........................... <tConn>
+  [ 21] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 24] pusharglistnoret 3 ...................... <tdata, #time_until_game_end, tConn.GetIntFrom()>
+  [ 26] objcall 311 ............................. tdata.addProp(#time_until_game_end, tConn.GetIntFrom())
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pusharglist 1 ........................... <me>
+  [ 33] objcall 30 .............................. <me.getGameSystem()>
+  [ 35] pushsymb 661 ............................ <#gamestart>
+  [ 38] getlocal 1 .............................. <tdata>
+  [ 40] pusharglist 3 ........................... <me.getGameSystem(), #gamestart, tdata>
+  [ 42] objcall 60 .............................. <me.getGameSystem().sendGameSystemEvent(#gamestart, tdata)>
+  [ 44] pusharglistnoret 1 ...................... <me.getGameSystem().sendGameSystemEvent(#gamestart, tdata)>
+  [ 46] extcall 24 .............................. return me.getGameSystem().sendGameSystemEvent(#gamestart, tdata)
+  [ 48] ret ..................................... exit
+  [ 49] ret
+end
+
+on handle_msgstruct_gameend me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 621 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pusharglist 0 ........................... <[:]>
+  [  9] pushproplist ............................ <[:]>
+  [ 10] setlocal 1 .............................. tdata = [:]
+  [ 12] getlocal 1 .............................. <tdata>
+  [ 14] pushsymb 662 ............................ <#time_until_game_reset>
+  [ 17] getlocal 0 .............................. <tConn>
+  [ 19] pusharglist 1 ........................... <tConn>
+  [ 21] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 24] pusharglistnoret 3 ...................... <tdata, #time_until_game_reset, tConn.GetIntFrom()>
+  [ 26] objcall 311 ............................. tdata.addProp(#time_until_game_reset, tConn.GetIntFrom())
+  [ 29] getlocal 0 .............................. <tConn>
+  [ 31] pusharglist 1 ........................... <tConn>
+  [ 33] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 36] setlocal 2 .............................. tNumTeams = tConn.GetIntFrom()
+  [ 38] pusharglist 0 ........................... <[]>
+  [ 40] pushlist ................................ <[]>
+  [ 41] setlocal 3 .............................. tTeamScores = []
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] setlocal 4
+  [ 47] getlocal 4
+  [ 49] getlocal 2 .............................. <tNumTeams>
+  [ 51] lteq
+  [ 52] jmpifz [192] ............................ repeat with tTeamNum = 1 to tNumTeams
+  [ 55] getlocal 0 .............................. <tConn>
+  [ 57] pusharglist 1 ........................... <tConn>
+  [ 59] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 62] setlocal 5 .............................. tNumPlayers = tConn.GetIntFrom()
+  [ 64] pusharglist 0 ........................... <[:]>
+  [ 66] pushproplist ............................ <[:]>
+  [ 67] setlocal 6 .............................. tPlayers = [:]
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] setlocal 7
+  [ 73] getlocal 7
+  [ 75] getlocal 5 .............................. <tNumPlayers>
+  [ 77] lteq
+  [ 78] jmpifz [142] ............................ repeat with tPlayer = 1 to tNumPlayers
+  [ 81] getlocal 0 .............................. <tConn>
+  [ 83] pusharglist 1 ........................... <tConn>
+  [ 85] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 88] setlocal 8 .............................. tPlayerId = tConn.GetIntFrom()
+  [ 90] getlocal 0 .............................. <tConn>
+  [ 92] pusharglist 1 ........................... <tConn>
+  [ 94] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 97] setlocal 9 .............................. tPlayerName = tConn.GetStrFrom()
+  [ 99] getlocal 0 .............................. <tConn>
+  [101] pusharglist 1 ........................... <tConn>
+  [103] objcall 622 ............................. <tConn.GetIntFrom()>
+  [106] setlocal 10 ............................. tPlayerScore = tConn.GetIntFrom()
+  [108] getlocal 6 .............................. <tPlayers>
+  [110] getlocal 9 .............................. <tPlayerName>
+  [112] pushsymb 429 ............................ <#id>
+  [115] getlocal 8 .............................. <tPlayerId>
+  [117] pushsymb 50 ............................. <#name>
+  [119] getlocal 9 .............................. <tPlayerName>
+  [121] pushsymb 224 ............................ <#score>
+  [123] getlocal 10 ............................. <tPlayerScore>
+  [125] pusharglist 6 ........................... <[#id: tPlayerId, #name: tPlayerName, #score: tPlayerScore]>
+  [127] pushproplist ............................ <[#id: tPlayerId, #name: tPlayerName, #score: tPlayerScore]>
+  [128] pusharglistnoret 3 ...................... <tPlayers, tPlayerName, [#id: tPlayerId, #name: tPlayerName, #score: tPlayerScore]>
+  [130] objcall 311 ............................. tPlayers.addProp(tPlayerName, [#id: tPlayerId, #name: tPlayerName, #score: tPlayerScore])
+  [133] pushint8 1
+  [135] getlocal 7
+  [137] add
+  [138] setlocal 7
+  [140] endrepeat [ 73]
+  [142] getlocal 5 .............................. <tNumPlayers>
+  [144] pushzero ................................ <0>
+  [145] gt ...................................... <tNumPlayers > 0>
+  [146] jmpifz [161] ............................ if tNumPlayers > 0 then / else
+  [149] getlocal 0 .............................. <tConn>
+  [151] pusharglist 1 ........................... <tConn>
+  [153] objcall 622 ............................. <tConn.GetIntFrom()>
+  [156] setlocal 11 ............................. tTeamScore = tConn.GetIntFrom()
+  [158] jmp [164]
+  [161] pushzero ................................ <0>
+  [162] setlocal 11 ............................. tTeamScore = 0
+  [164] getlocal 3 .............................. <tTeamScores>
+  [166] pushsymb 635 ............................ <#players>
+  [169] getlocal 6 .............................. <tPlayers>
+  [171] pushsymb 224 ............................ <#score>
+  [173] getlocal 11 ............................. <tTeamScore>
+  [175] pusharglist 4 ........................... <[#players: tPlayers, #score: tTeamScore]>
+  [177] pushproplist ............................ <[#players: tPlayers, #score: tTeamScore]>
+  [178] pusharglistnoret 2 ...................... <tTeamScores, [#players: tPlayers, #score: tTeamScore]>
+  [180] objcall 406 ............................. tTeamScores.add([#players: tPlayers, #score: tTeamScore])
+  [183] pushint8 1
+  [185] getlocal 4
+  [187] add
+  [188] setlocal 4
+  [190] endrepeat [ 47]
+  [192] getlocal 1 .............................. <tdata>
+  [194] pushsymb 663 ............................ <#gameend_scores>
+  [197] getlocal 3 .............................. <tTeamScores>
+  [199] pusharglistnoret 3 ...................... <tdata, #gameend_scores, tTeamScores>
+  [201] objcall 311 ............................. tdata.addProp(#gameend_scores, tTeamScores)
+  [204] getparam 0 .............................. <me>
+  [206] pusharglist 1 ........................... <me>
+  [208] objcall 30 .............................. <me.getGameSystem()>
+  [210] pushsymb 114 ............................ <#gameend>
+  [212] getlocal 1 .............................. <tdata>
+  [214] pusharglist 3 ........................... <me.getGameSystem(), #gameend, tdata>
+  [216] objcall 60 .............................. <me.getGameSystem().sendGameSystemEvent(#gameend, tdata)>
+  [218] pusharglistnoret 1 ...................... <me.getGameSystem().sendGameSystemEvent(#gameend, tdata)>
+  [220] extcall 24 .............................. return me.getGameSystem().sendGameSystemEvent(#gameend, tdata)
+  [222] ret ..................................... exit
+  [223] ret
+end
+
+on handle_msgstruct_gamereset me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 621 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pusharglist 0 ........................... <[:]>
+  [  9] pushproplist ............................ <[:]>
+  [ 10] setlocal 1 .............................. tdata = [:]
+  [ 12] getlocal 0 .............................. <tConn>
+  [ 14] pusharglist 1 ........................... <tConn>
+  [ 16] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 19] setlocal 2 .............................. tNumObjects = tConn.GetIntFrom()
+  [ 21] pusharglist 0 ........................... <[]>
+  [ 23] pushlist ................................ <[]>
+  [ 24] setlocal 3 .............................. tGameObjects = []
+  [ 26] pusharglist 0 ........................... <[]>
+  [ 28] pushlist ................................ <[]>
+  [ 29] setlocal 4 .............................. tObjectIdList = []
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] setlocal 5
+  [ 35] getlocal 5
+  [ 37] getlocal 2 .............................. <tNumObjects>
+  [ 39] lteq
+  [ 40] jmpifz [102] ............................ repeat with i = 1 to tNumObjects
+  [ 43] getparam 0 .............................. <me>
+  [ 45] getlocal 0 .............................. <tConn>
+  [ 47] pusharglist 2 ........................... <me, tConn>
+  [ 49] objcall 596 ............................. <me.parse_snowwar_gameobject(tConn)>
+  [ 52] setlocal 6 .............................. tGameObject = me.parse_snowwar_gameobject(tConn)
+  [ 54] getlocal 6 .............................. <tGameObject>
+  [ 56] pusharglist 1 ........................... <tGameObject>
+  [ 58] extcall 560 ............................. <listp(tGameObject)>
+  [ 61] jmpifz [ 93] ............................ if listp(tGameObject) then
+  [ 64] getlocal 3 .............................. <tGameObjects>
+  [ 66] getlocal 6 .............................. <tGameObject>
+  [ 68] pusharglistnoret 2 ...................... <tGameObjects, tGameObject>
+  [ 70] objcall 406 ............................. tGameObjects.add(tGameObject)
+  [ 73] getlocal 4 .............................. <tObjectIdList>
+  [ 75] getlocal 6 .............................. <tGameObject>
+  [ 77] pushsymb 429 ............................ <#id>
+  [ 80] pusharglist 2 ........................... <tGameObject, #id>
+  [ 82] objcall 29 .............................. <tGameObject[#id]>
+  [ 84] pusharglist 1 ........................... <tGameObject[#id]>
+  [ 86] extcall 179 ............................. <string(tGameObject[#id])>
+  [ 88] pusharglistnoret 2 ...................... <tObjectIdList, string(tGameObject[#id])>
+  [ 90] objcall 406 ............................. tObjectIdList.add(string(tGameObject[#id]))
+  [ 93] pushint8 1
+  [ 95] getlocal 5
+  [ 97] add
+  [ 98] setlocal 5
+  [100] endrepeat [ 35]
+  [102] getlocal 1 .............................. <tdata>
+  [104] pushsymb 650 ............................ <#game_objects>
+  [107] getlocal 3 .............................. <tGameObjects>
+  [109] pusharglistnoret 3 ...................... <tdata, #game_objects, tGameObjects>
+  [111] objcall 311 ............................. tdata.addProp(#game_objects, tGameObjects)
+  [114] getparam 0 .............................. <me>
+  [116] pusharglist 1 ........................... <me>
+  [118] objcall 30 .............................. <me.getGameSystem()>
+  [120] setlocal 7 .............................. tGameSystem = me.getGameSystem()
+  [122] getlocal 0 .............................. <tConn>
+  [124] pusharglist 1 ........................... <tConn>
+  [126] objcall 638 ............................. <tConn.GetStrFrom()>
+  [129] setlocal 8 .............................. tHeightMap = tConn.GetStrFrom()
+  [131] getlocal 8 .............................. <tHeightMap>
+  [133] pushsymb 609 ............................ <#line>
+  [136] pushint8 1 .............................. <1>
+  [138] pusharglist 3 ........................... <tHeightMap, #line, 1>
+  [140] objcall 401 ............................. <tHeightMap.line[1]>
+  [143] getobjprop 610 .......................... <tHeightMap.line[1].length>
+  [146] setlocal 9 .............................. tWorldWidth = tHeightMap.line[1].length
+  [148] getlocal 8 .............................. <tHeightMap>
+  [150] pushsymb 609 ............................ <#line>
+  [153] pusharglist 2 ........................... <tHeightMap, #line>
+  [155] objcall 28 .............................. <tHeightMap.line.count>
+  [157] setlocal 10 ............................. tWorldLength = tHeightMap.line.count
+  [159] getparam 0 .............................. <me>
+  [161] getlocal 8 .............................. <tHeightMap>
+  [163] getlocal 9 .............................. <tWorldWidth>
+  [165] getlocal 10 ............................. <tWorldLength>
+  [167] pusharglistnoret 4 ...................... <me, tHeightMap, tWorldWidth, tWorldLength>
+  [169] objcall 906 ............................. me.store_heightmap(tHeightMap, tWorldWidth, tWorldLength)
+  [172] getlocal 7 .............................. <tGameSystem>
+  [174] pusharglistnoret 1 ...................... <tGameSystem>
+  [176] objcall 654 ............................. tGameSystem.clearTurnBuffer()
+  [179] getlocal 7 .............................. <tGameSystem>
+  [181] pushsymb 491 ............................ <#verify_game_object_id_list>
+  [184] getlocal 4 .............................. <tObjectIdList>
+  [186] pusharglistnoret 3 ...................... <tGameSystem, #verify_game_object_id_list, tObjectIdList>
+  [188] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#verify_game_object_id_list, tObjectIdList)
+  [190] pushint8 1 .............................. <1>
+  [192] setlocal 5
+  [194] getlocal 5
+  [196] getlocal 1 .............................. <tdata>
+  [198] pushsymb 650 ............................ <#game_objects>
+  [201] pusharglist 2 ........................... <tdata, #game_objects>
+  [203] extcall 29 .............................. <getAt(tdata, #game_objects)>
+  [205] pusharglist 1 ........................... <getAt(tdata, #game_objects)>
+  [207] extcall 28 .............................. <count(getAt(tdata, #game_objects))>
+  [209] lteq
+  [210] jmpifz [284] ............................ repeat with i = 1 to count(getAt(tdata, #game_objects))
+  [213] getlocal 1 .............................. <tdata>
+  [215] pushsymb 650 ............................ <#game_objects>
+  [218] pusharglist 2 ........................... <tdata, #game_objects>
+  [220] extcall 29 .............................. <getAt(tdata, #game_objects)>
+  [222] getlocal 5 .............................. <i>
+  [224] pusharglist 2 ........................... <getAt(tdata, #game_objects), i>
+  [226] extcall 29 .............................. <getAt(getAt(tdata, #game_objects), i)>
+  [228] setlocal 6 .............................. tGameObject = getAt(getAt(tdata, #game_objects), i)
+  [230] getlocal 7 .............................. <tGameSystem>
+  [232] getlocal 6 .............................. <tGameObject>
+  [234] pushsymb 429 ............................ <#id>
+  [237] pusharglist 2 ........................... <tGameObject, #id>
+  [239] objcall 29 .............................. <tGameObject[#id]>
+  [241] pusharglist 2 ........................... <tGameSystem, tGameObject[#id]>
+  [243] objcall 178 ............................. <tGameSystem.getGameObject(tGameObject[#id])>
+  [245] pushzero ................................ <0>
+  [246] eq ...................................... <tGameSystem.getGameObject(tGameObject[#id]) = 0>
+  [247] jmpifz [264] ............................ if tGameSystem.getGameObject(tGameObject[#id]) = 0 then
+  [250] getlocal 7 .............................. <tGameSystem>
+  [252] pushsymb 493 ............................ <#create_game_object>
+  [255] getlocal 6 .............................. <tGameObject>
+  [257] pusharglistnoret 3 ...................... <tGameSystem, #create_game_object, tGameObject>
+  [259] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#create_game_object, tGameObject)
+  [261] jmp [275] ............................... next repeat
+  [264] getlocal 7 .............................. <tGameSystem>
+  [266] pushsymb 490 ............................ <#update_game_object>
+  [269] getlocal 6 .............................. <tGameObject>
+  [271] pusharglistnoret 3 ...................... <tGameSystem, #update_game_object, tGameObject>
+  [273] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#update_game_object, tGameObject)
+  [275] pushint8 1
+  [277] getlocal 5
+  [279] add
+  [280] setlocal 5
+  [282] endrepeat [194]
+  [284] getlocal 0 .............................. <tConn>
+  [286] pusharglist 1 ........................... <tConn>
+  [288] objcall 622 ............................. <tConn.GetIntFrom()>
+  [291] setlocal 11 ............................. tTeamNumber = tConn.GetIntFrom()
+  [293] getlocal 7 .............................. <tGameSystem>
+  [295] pushsymb 457 ............................ <#set_number_of_teams>
+  [298] getlocal 11 ............................. <tTeamNumber>
+  [300] pusharglistnoret 3 ...................... <tGameSystem, #set_number_of_teams, tTeamNumber>
+  [302] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#set_number_of_teams, tTeamNumber)
+  [304] getlocal 7 .............................. <tGameSystem>
+  [306] pushsymb 93 ............................. <#update_game_visuals>
+  [308] pusharglistnoret 2 ...................... <tGameSystem, #update_game_visuals>
+  [310] objcall 60 .............................. tGameSystem.sendGameSystemEvent(#update_game_visuals)
+  [312] getlocal 7 .............................. <tGameSystem>
+  [314] pushsymb 671 ............................ <#gamereset>
+  [317] getlocal 1 .............................. <tdata>
+  [319] pusharglist 3 ........................... <tGameSystem, #gamereset, tdata>
+  [321] objcall 60 .............................. <tGameSystem.sendGameSystemEvent(#gamereset, tdata)>
+  [323] pusharglistnoret 1 ...................... <tGameSystem.sendGameSystemEvent(#gamereset, tdata)>
+  [325] extcall 24 .............................. return tGameSystem.sendGameSystemEvent(#gamereset, tdata)
+  [327] ret ..................................... exit
+  [328] ret
+end
+
+on store_heightmap me, tdata, tWorldWidth, tWorldHeight
+  [  0] pushsymb 431 ............................ <#room_component>
+  [  3] pusharglist 1 ........................... <#room_component>
+  [  5] extcall 51 .............................. <getObject(#room_component)>
+  [  7] setlocal 0 .............................. tRoomComponent = getObject(#room_component)
+  [  9] getlocal 0 .............................. <tRoomComponent>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomComponent = 0>
+  [ 13] jmpifz [ 21] ............................ if tRoomComponent = 0 then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 24 .............................. return 0
+  [ 21] getlocal 0 .............................. <tRoomComponent>
+  [ 23] pusharglist 1 ........................... <tRoomComponent>
+  [ 25] objcall 543 ............................. <tRoomComponent.getInterface()>
+  [ 28] pusharglist 1 ........................... <tRoomComponent.getInterface()>
+  [ 30] objcall 145 ............................. <tRoomComponent.getInterface().getGeometry()>
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] pusharglistnoret 2 ...................... <tRoomComponent.getInterface().getGeometry(), tdata>
+  [ 36] objcall 910 ............................. tRoomComponent.getInterface().getGeometry().loadHeightMap(tdata)
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pusharglist 1 ........................... <me>
+  [ 43] objcall 30 .............................. <me.getGameSystem()>
+  [ 45] setlocal 1 .............................. tGameSystem = me.getGameSystem()
+  [ 47] getlocal 1 .............................. <tGameSystem>
+  [ 49] pushzero ................................ <0>
+  [ 50] eq ...................................... <tGameSystem = 0>
+  [ 51] jmpifz [ 59] ............................ if tGameSystem = 0 then
+  [ 54] pushzero ................................ <0>
+  [ 55] pusharglistnoret 1 ...................... <0>
+  [ 57] extcall 24 .............................. return 0
+  [ 59] getlocal 1 .............................. <tGameSystem>
+  [ 61] pusharglist 1 ........................... <tGameSystem>
+  [ 63] objcall 31 .............................. <tGameSystem.getWorld()>
+  [ 65] getparam 1 .............................. <tdata>
+  [ 67] getparam 2 .............................. <tWorldWidth>
+  [ 69] getparam 3 .............................. <tWorldHeight>
+  [ 71] pusharglist 4 ........................... <tGameSystem.getWorld(), tdata, tWorldWidth, tWorldHeight>
+  [ 73] objcall 911 ............................. <tGameSystem.getWorld().storeHeightmap(tdata, tWorldWidth, tWorldHeight)>
+  [ 76] pusharglistnoret 1 ...................... <tGameSystem.getWorld().storeHeightmap(tdata, tWorldWidth, tWorldHeight)>
+  [ 78] extcall 24 .............................. return tGameSystem.getWorld().storeHeightmap(tdata, tWorldWidth, tWorldHeight)
+  [ 80] ret
+end
+
+on handle_msgstruct_gameplayerinfo me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 621 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pusharglist 0 ........................... <[:]>
+  [  9] pushproplist ............................ <[:]>
+  [ 10] setlocal 1 .............................. tdata = [:]
+  [ 12] getlocal 0 .............................. <tConn>
+  [ 14] pusharglist 1 ........................... <tConn>
+  [ 16] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 19] setlocal 2 .............................. tNumPlayers = tConn.GetIntFrom()
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] setlocal 3
+  [ 25] getlocal 3
+  [ 27] getlocal 2 .............................. <tNumPlayers>
+  [ 29] lteq
+  [ 30] jmpifz [100] ............................ repeat with i = 1 to tNumPlayers
+  [ 33] getlocal 0 .............................. <tConn>
+  [ 35] pusharglist 1 ........................... <tConn>
+  [ 37] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 40] setlocal 4 .............................. tID = tConn.GetIntFrom()
+  [ 42] getlocal 0 .............................. <tConn>
+  [ 44] pusharglist 1 ........................... <tConn>
+  [ 46] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 49] setlocal 5 .............................. tValue = tConn.GetStrFrom()
+  [ 51] getlocal 0 .............................. <tConn>
+  [ 53] pusharglist 1 ........................... <tConn>
+  [ 55] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 58] setlocal 6 .............................. tSkill = tConn.GetStrFrom()
+  [ 60] getlocal 1 .............................. <tdata>
+  [ 62] getlocal 4 .............................. <tID>
+  [ 64] pusharglist 1 ........................... <tID>
+  [ 66] extcall 179 ............................. <string(tID)>
+  [ 68] pushsymb 429 ............................ <#id>
+  [ 71] getlocal 4 .............................. <tID>
+  [ 73] pushsymb 672 ............................ <#skillvalue>
+  [ 76] getlocal 5 .............................. <tValue>
+  [ 78] pushsymb 673 ............................ <#skilllevel>
+  [ 81] getlocal 6 .............................. <tSkill>
+  [ 83] pusharglist 6 ........................... <[#id: tID, #skillvalue: tValue, #skilllevel: tSkill]>
+  [ 85] pushproplist ............................ <[#id: tID, #skillvalue: tValue, #skilllevel: tSkill]>
+  [ 86] pusharglistnoret 3 ...................... <tdata, string(tID), [#id: tID, #skillvalue: tValue, #skilllevel: tSkill]>
+  [ 88] objcall 311 ............................. tdata.addProp(string(tID), [#id: tID, #skillvalue: tValue, #skilllevel: tSkill])
+  [ 91] pushint8 1
+  [ 93] getlocal 3
+  [ 95] add
+  [ 96] setlocal 3
+  [ 98] endrepeat [ 25]
+  [100] getparam 0 .............................. <me>
+  [102] pusharglist 1 ........................... <me>
+  [104] objcall 30 .............................. <me.getGameSystem()>
+  [106] pushsymb 674 ............................ <#gameplayerinfo>
+  [109] getlocal 1 .............................. <tdata>
+  [111] pusharglist 3 ........................... <me.getGameSystem(), #gameplayerinfo, tdata>
+  [113] objcall 60 .............................. <me.getGameSystem().sendGameSystemEvent(#gameplayerinfo, tdata)>
+  [115] pusharglistnoret 1 ...................... <me.getGameSystem().sendGameSystemEvent(#gameplayerinfo, tdata)>
+  [117] extcall 24 .............................. return me.getGameSystem().sendGameSystemEvent(#gameplayerinfo, tdata)
+  [119] ret ..................................... exit
+  [120] ret
+end
+
+on handle_msgstruct_gamestatus me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 621 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] getparam 0 .............................. <me>
+  [  9] getlocal 0 .............................. <tConn>
+  [ 11] pusharglist 2 ........................... <me, tConn>
+  [ 13] objcall 595 ............................. <me.parse_gamestatus(tConn)>
+  [ 16] pusharglistnoret 1 ...................... <me.parse_gamestatus(tConn)>
+  [ 18] extcall 24 .............................. return me.parse_gamestatus(tConn)
+  [ 20] ret ..................................... exit
+  [ 21] ret
+end
+
+on parse_gamestatus me, tConn
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tGameSystem>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tGameSystem = 0>
+  [ 12] jmpifz [ 20] ............................ if tGameSystem = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getparam 1 .............................. <tConn>
+  [ 22] pusharglist 1 ........................... <tConn>
+  [ 24] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 27] setlocal 1 .............................. tTurnNum = tConn.GetIntFrom()
+  [ 29] getparam 1 .............................. <tConn>
+  [ 31] pusharglist 1 ........................... <tConn>
+  [ 33] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 36] setlocal 2 .............................. tCheckSum = tConn.GetIntFrom()
+  [ 38] getparam 1 .............................. <tConn>
+  [ 40] pusharglist 1 ........................... <tConn>
+  [ 42] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 45] setlocal 3 .............................. tNumSubturns = tConn.GetIntFrom()
+  [ 47] getlocal 0 .............................. <tGameSystem>
+  [ 49] pusharglist 1 ........................... <tGameSystem>
+  [ 51] objcall 677 ............................. <tGameSystem.getNewTurnContainer()>
+  [ 54] setlocal 4 .............................. tTurn = tGameSystem.getNewTurnContainer()
+  [ 56] getlocal 4 .............................. <tTurn>
+  [ 58] pusharglist 1 ........................... <tTurn>
+  [ 60] extcall 120 ............................. <objectp(tTurn)>
+  [ 62] not ..................................... <not objectp(tTurn)>
+  [ 63] jmpifz [ 81] ............................ if not objectp(tTurn) then
+  [ 66] getparam 0 .............................. <me>
+  [ 68] pushcons 4 .............................. <"Cannot create turn container!">
+  [ 70] pushsymb 595 ............................ <#parse_gamestatus>
+  [ 73] pusharglist 3 ........................... <me, "Cannot create turn container!", #parse_gamestatus>
+  [ 75] extcall 122 ............................. <error(me, "Cannot create turn container!", #parse_gamestatus)>
+  [ 77] pusharglistnoret 1 ...................... <error(me, "Cannot create turn container!", #parse_gamestatus)>
+  [ 79] extcall 24 .............................. return error(me, "Cannot create turn container!", #parse_gamestatus)
+  [ 81] getlocal 4 .............................. <tTurn>
+  [ 83] getlocal 1 .............................. <tTurnNum>
+  [ 85] pusharglistnoret 2 ...................... <tTurn, tTurnNum>
+  [ 87] objcall 678 ............................. tTurn.setNumber(tTurnNum)
+  [ 90] getlocal 4 .............................. <tTurn>
+  [ 92] getlocal 2 .............................. <tCheckSum>
+  [ 94] pusharglistnoret 2 ...................... <tTurn, tCheckSum>
+  [ 96] objcall 679 ............................. tTurn.SetChecksum(tCheckSum)
+  [ 99] pusharglist 0 ........................... <[]>
+  [101] pushlist ................................ <[]>
+  [102] setlocal 5 .............................. tSubTurnIndex = []
+  [104] pushint8 1 .............................. <1>
+  [106] setlocal 6
+  [108] getlocal 6
+  [110] getlocal 3 .............................. <tNumSubturns>
+  [112] lteq
+  [113] jmpifz [230] ............................ repeat with tSubTurnNum = 1 to tNumSubturns
+  [116] getlocal 5 .............................. <tSubTurnIndex>
+  [118] getlocal 6 .............................. <tSubTurnNum>
+  [120] pusharglist 0 ........................... <[]>
+  [122] pushlist ................................ <[]>
+  [123] pusharglistnoret 3 ...................... <tSubTurnIndex, tSubTurnNum, []>
+  [125] objcall 214 ............................. tSubTurnIndex[tSubTurnNum] = []
+  [127] getparam 1 .............................. <tConn>
+  [129] pusharglist 1 ........................... <tConn>
+  [131] objcall 622 ............................. <tConn.GetIntFrom()>
+  [134] setlocal 7 .............................. tNumEvents = tConn.GetIntFrom()
+  [136] pushint8 1 .............................. <1>
+  [138] setlocal 8
+  [140] getlocal 8
+  [142] getlocal 7 .............................. <tNumEvents>
+  [144] lteq
+  [145] jmpifz [201] ............................ repeat with tEventNum = 1 to tNumEvents
+  [148] getparam 0 .............................. <me>
+  [150] getparam 1 .............................. <tConn>
+  [152] pusharglist 2 ........................... <me, tConn>
+  [154] objcall 602 ............................. <me.parse_event(tConn)>
+  [157] setlocal 9 .............................. tEvent = me.parse_event(tConn)
+  [159] getlocal 9 .............................. <tEvent>
+  [161] pushzero ................................ <0>
+  [162] eq ...................................... <tEvent = 0>
+  [163] jmpifz [181] ............................ if tEvent = 0 then
+  [166] getparam 0 .............................. <me>
+  [168] pushcons 5 .............................. <"SERVER ERROR: No event received when expected!">
+  [170] pushsymb 595 ............................ <#parse_gamestatus>
+  [173] pusharglist 3 ........................... <me, "SERVER ERROR: No event received when expected!", #parse_gamestatus>
+  [175] extcall 122 ............................. <error(me, "SERVER ERROR: No event received when expected!", #parse_gamestatus)>
+  [177] pusharglistnoret 1 ...................... <error(me, "SERVER ERROR: No event received when expected!", #parse_gamestatus)>
+  [179] extcall 24 .............................. return error(me, "SERVER ERROR: No event received when expected!", #parse_gamestatus)
+  [181] getlocal 4 .............................. <tTurn>
+  [183] getlocal 6 .............................. <tSubTurnNum>
+  [185] getlocal 9 .............................. <tEvent>
+  [187] pusharglistnoret 3 ...................... <tTurn, tSubTurnNum, tEvent>
+  [189] objcall 680 ............................. tTurn.AddElement(tSubTurnNum, tEvent)
+  [192] pushint8 1
+  [194] getlocal 8
+  [196] add
+  [197] setlocal 8
+  [199] endrepeat [140]
+  [201] getlocal 7 .............................. <tNumEvents>
+  [203] pushzero ................................ <0>
+  [204] eq ...................................... <tNumEvents = 0>
+  [205] jmpifz [221] ............................ if tNumEvents = 0 then
+  [208] getlocal 4 .............................. <tTurn>
+  [210] getlocal 6 .............................. <tSubTurnNum>
+  [212] pusharglist 0 ........................... <>
+  [214] extcall 39 .............................. <VOID>
+  [216] pusharglistnoret 3 ...................... <tTurn, tSubTurnNum, VOID>
+  [218] objcall 680 ............................. tTurn.AddElement(tSubTurnNum, VOID)
+  [221] pushint8 1
+  [223] getlocal 6
+  [225] add
+  [226] setlocal 6
+  [228] endrepeat [108]
+  [230] getlocal 0 .............................. <tGameSystem>
+  [232] pushsymb 681 ............................ <#gamestatus_turn>
+  [235] getlocal 4 .............................. <tTurn>
+  [237] pusharglist 3 ........................... <tGameSystem, #gamestatus_turn, tTurn>
+  [239] objcall 60 .............................. <tGameSystem.sendGameSystemEvent(#gamestatus_turn, tTurn)>
+  [241] pusharglistnoret 1 ...................... <tGameSystem.sendGameSystemEvent(#gamestatus_turn, tTurn)>
+  [243] extcall 24 .............................. return tGameSystem.sendGameSystemEvent(#gamestatus_turn, tTurn)
+  [245] ret ..................................... exit
+  [246] ret
+end
+
+on parse_snowwar_gameobject me, tConn
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tdata = [:]
+  [  5] getlocal 0 .............................. <tdata>
+  [  7] pushsymb 247 ............................ <#type>
+  [  9] getparam 1 .............................. <tConn>
+  [ 11] pusharglist 1 ........................... <tConn>
+  [ 13] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 16] pusharglistnoret 3 ...................... <tdata, #type, tConn.GetIntFrom()>
+  [ 18] objcall 311 ............................. tdata.addProp(#type, tConn.GetIntFrom())
+  [ 21] getparam 1 .............................. <tConn>
+  [ 23] pusharglist 1 ........................... <tConn>
+  [ 25] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 28] setlocal 1 .............................. tID = tConn.GetIntFrom()
+  [ 30] getlocal 0 .............................. <tdata>
+  [ 32] pushsymb 510 ............................ <#int_id>
+  [ 35] getlocal 1 .............................. <tID>
+  [ 37] pusharglistnoret 3 ...................... <tdata, #int_id, tID>
+  [ 39] objcall 311 ............................. tdata.addProp(#int_id, tID)
+  [ 42] getlocal 0 .............................. <tdata>
+  [ 44] pushsymb 429 ............................ <#id>
+  [ 47] getlocal 1 .............................. <tID>
+  [ 49] pusharglist 1 ........................... <tID>
+  [ 51] extcall 179 ............................. <string(tID)>
+  [ 53] pusharglistnoret 3 ...................... <tdata, #id, string(tID)>
+  [ 55] objcall 311 ............................. tdata.addProp(#id, string(tID))
+  [ 58] getlocal 0 .............................. <tdata>
+  [ 60] pushsymb 247 ............................ <#type>
+  [ 62] pusharglist 2 ........................... <tdata, #type>
+  [ 64] objcall 29 .............................. <tdata[#type]>
+  [ 66] pushzero ................................ <0>
+  [ 67] eq ...................................... <tdata[#type] = 0>
+  [ 68] jmpifz [114] ............................ if tdata[#type] = 0 then / else
+  [ 71] getparam 0 .............................. <me>
+  [ 73] getlocal 0 .............................. <tdata>
+  [ 75] pusharglist 1 ........................... <tdata>
+  [ 77] objcall 36 .............................. <tdata.duplicate()>
+  [ 79] getparam 1 .............................. <tConn>
+  [ 81] pusharglist 3 ........................... <me, tdata.duplicate(), tConn>
+  [ 83] objcall 598 ............................. <me.parse_snowwar_player_gameobjectvariables(tdata.duplicate(), tConn)>
+  [ 86] setlocal 2 .............................. tObjectData = me.parse_snowwar_player_gameobjectvariables(tdata.duplicate(), tConn)
+  [ 88] getlocal 0 .............................. <tdata>
+  [ 90] pushsymb 38 ............................. <#objectDataStruct>
+  [ 92] getlocal 2 .............................. <tObjectData>
+  [ 94] pusharglistnoret 3 ...................... <tdata, #objectDataStruct, tObjectData>
+  [ 96] objcall 311 ............................. tdata.addProp(#objectDataStruct, tObjectData)
+  [ 99] getlocal 0 .............................. <tdata>
+  [101] pushsymb 500 ............................ <#str_type>
+  [104] pushcons 6 .............................. <"player">
+  [106] pusharglistnoret 3 ...................... <tdata, #str_type, "player">
+  [108] objcall 311 ............................. tdata.addProp(#str_type, "player")
+  [111] jmp [535]
+  [114] getlocal 0 .............................. <tdata>
+  [116] pushsymb 247 ............................ <#type>
+  [118] pusharglist 2 ........................... <tdata, #type>
+  [120] objcall 29 .............................. <tdata[#type]>
+  [122] pushint8 1 .............................. <1>
+  [124] eq ...................................... <tdata[#type] = 1>
+  [125] jmpifz [171] ............................ if tdata[#type] = 1 then / else
+  [128] getparam 0 .............................. <me>
+  [130] getlocal 0 .............................. <tdata>
+  [132] pusharglist 1 ........................... <tdata>
+  [134] objcall 36 .............................. <tdata.duplicate()>
+  [136] getparam 1 .............................. <tConn>
+  [138] pusharglist 3 ........................... <me, tdata.duplicate(), tConn>
+  [140] objcall 597 ............................. <me.parse_snowwar_snowball_gameobjectvariables(tdata.duplicate(), tConn)>
+  [143] setlocal 2 .............................. tObjectData = me.parse_snowwar_snowball_gameobjectvariables(tdata.duplicate(), tConn)
+  [145] getlocal 0 .............................. <tdata>
+  [147] pushsymb 38 ............................. <#objectDataStruct>
+  [149] getlocal 2 .............................. <tObjectData>
+  [151] pusharglistnoret 3 ...................... <tdata, #objectDataStruct, tObjectData>
+  [153] objcall 311 ............................. tdata.addProp(#objectDataStruct, tObjectData)
+  [156] getlocal 0 .............................. <tdata>
+  [158] pushsymb 500 ............................ <#str_type>
+  [161] pushcons 7 .............................. <"snowball">
+  [163] pusharglistnoret 3 ...................... <tdata, #str_type, "snowball">
+  [165] objcall 311 ............................. tdata.addProp(#str_type, "snowball")
+  [168] jmp [535]
+  [171] getlocal 0 .............................. <tdata>
+  [173] pushsymb 247 ............................ <#type>
+  [175] pusharglist 2 ........................... <tdata, #type>
+  [177] objcall 29 .............................. <tdata[#type]>
+  [179] pushint8 2 .............................. <2>
+  [181] eq ...................................... <tdata[#type] = 2>
+  [182] jmpifz [193] ............................ if tdata[#type] = 2 then / else
+  [185] pushzero ................................ <0>
+  [186] pusharglistnoret 1 ...................... <0>
+  [188] extcall 24 .............................. return 0
+  [190] jmp [535]
+  [193] getlocal 0 .............................. <tdata>
+  [195] pushsymb 247 ............................ <#type>
+  [197] pusharglist 2 ........................... <tdata, #type>
+  [199] objcall 29 .............................. <tdata[#type]>
+  [201] pushint8 3 .............................. <3>
+  [203] eq ...................................... <tdata[#type] = 3>
+  [204] jmpifz [250] ............................ if tdata[#type] = 3 then / else
+  [207] getparam 0 .............................. <me>
+  [209] getlocal 0 .............................. <tdata>
+  [211] pusharglist 1 ........................... <tdata>
+  [213] objcall 36 .............................. <tdata.duplicate()>
+  [215] getparam 1 .............................. <tConn>
+  [217] pusharglist 3 ........................... <me, tdata.duplicate(), tConn>
+  [219] objcall 600 ............................. <me.parse_snowwar_large_snowball_gameobjectvariables(tdata.duplicate(), tConn)>
+  [222] setlocal 2 .............................. tObjectData = me.parse_snowwar_large_snowball_gameobjectvariables(tdata.duplicate(), tConn)
+  [224] getlocal 0 .............................. <tdata>
+  [226] pushsymb 38 ............................. <#objectDataStruct>
+  [228] getlocal 2 .............................. <tObjectData>
+  [230] pusharglistnoret 3 ...................... <tdata, #objectDataStruct, tObjectData>
+  [232] objcall 311 ............................. tdata.addProp(#objectDataStruct, tObjectData)
+  [235] getlocal 0 .............................. <tdata>
+  [237] pushsymb 500 ............................ <#str_type>
+  [240] pushcons 8 .............................. <"large_snowball">
+  [242] pusharglistnoret 3 ...................... <tdata, #str_type, "large_snowball">
+  [244] objcall 311 ............................. tdata.addProp(#str_type, "large_snowball")
+  [247] jmp [535]
+  [250] getlocal 0 .............................. <tdata>
+  [252] pushsymb 247 ............................ <#type>
+  [254] pusharglist 2 ........................... <tdata, #type>
+  [256] objcall 29 .............................. <tdata[#type]>
+  [258] pushint8 4 .............................. <4>
+  [260] eq ...................................... <tdata[#type] = 4>
+  [261] jmpifz [307] ............................ if tdata[#type] = 4 then / else
+  [264] getparam 0 .............................. <me>
+  [266] getlocal 0 .............................. <tdata>
+  [268] pusharglist 1 ........................... <tdata>
+  [270] objcall 36 .............................. <tdata.duplicate()>
+  [272] getparam 1 .............................. <tConn>
+  [274] pusharglist 3 ........................... <me, tdata.duplicate(), tConn>
+  [276] objcall 601 ............................. <me.parse_snowwar_snowball_machine_gameobjectvariables(tdata.duplicate(), tConn)>
+  [279] setlocal 2 .............................. tObjectData = me.parse_snowwar_snowball_machine_gameobjectvariables(tdata.duplicate(), tConn)
+  [281] getlocal 0 .............................. <tdata>
+  [283] pushsymb 38 ............................. <#objectDataStruct>
+  [285] getlocal 2 .............................. <tObjectData>
+  [287] pusharglistnoret 3 ...................... <tdata, #objectDataStruct, tObjectData>
+  [289] objcall 311 ............................. tdata.addProp(#objectDataStruct, tObjectData)
+  [292] getlocal 0 .............................. <tdata>
+  [294] pushsymb 500 ............................ <#str_type>
+  [297] pushcons 9 .............................. <"snowball_machine">
+  [299] pusharglistnoret 3 ...................... <tdata, #str_type, "snowball_machine">
+  [301] objcall 311 ............................. tdata.addProp(#str_type, "snowball_machine")
+  [304] jmp [535]
+  [307] getlocal 0 .............................. <tdata>
+  [309] pushsymb 247 ............................ <#type>
+  [311] pusharglist 2 ........................... <tdata, #type>
+  [313] objcall 29 .............................. <tdata[#type]>
+  [315] pushint8 5 .............................. <5>
+  [317] eq ...................................... <tdata[#type] = 5>
+  [318] jmpifz [515] ............................ if tdata[#type] = 5 then / else
+  [321] getparam 0 .............................. <me>
+  [323] getlocal 0 .............................. <tdata>
+  [325] pusharglist 1 ........................... <tdata>
+  [327] objcall 36 .............................. <tdata.duplicate()>
+  [329] getparam 1 .............................. <tConn>
+  [331] pusharglist 3 ........................... <me, tdata.duplicate(), tConn>
+  [333] objcall 599 ............................. <me.parse_snowwar_avatar_gameobjectvariables(tdata.duplicate(), tConn)>
+  [336] setlocal 2 .............................. tObjectData = me.parse_snowwar_avatar_gameobjectvariables(tdata.duplicate(), tConn)
+  [338] getlocal 0 .............................. <tdata>
+  [340] pushsymb 38 ............................. <#objectDataStruct>
+  [342] getlocal 2 .............................. <tObjectData>
+  [344] pusharglistnoret 3 ...................... <tdata, #objectDataStruct, tObjectData>
+  [346] objcall 311 ............................. tdata.addProp(#objectDataStruct, tObjectData)
+  [349] pushint8 1 .............................. <1>
+  [351] setlocal 3
+  [353] getlocal 3
+  [355] getlocal 2 .............................. <tObjectData>
+  [357] getobjprop 28 ........................... <tObjectData.count>
+  [359] lteq
+  [360] jmpifz [396] ............................ repeat with i = 1 to tObjectData.count
+  [363] getlocal 0 .............................. <tdata>
+  [365] getlocal 2 .............................. <tObjectData>
+  [367] getlocal 3 .............................. <i>
+  [369] pusharglist 2 ........................... <tObjectData, i>
+  [371] objcall 501 ............................. <tObjectData.getPropAt(i)>
+  [374] getlocal 2 .............................. <tObjectData>
+  [376] getlocal 3 .............................. <i>
+  [378] pusharglist 2 ........................... <tObjectData, i>
+  [380] objcall 29 .............................. <tObjectData[i]>
+  [382] pusharglistnoret 3 ...................... <tdata, tObjectData.getPropAt(i), tObjectData[i]>
+  [384] objcall 311 ............................. tdata.addProp(tObjectData.getPropAt(i), tObjectData[i])
+  [387] pushint8 1
+  [389] getlocal 3
+  [391] add
+  [392] setlocal 3
+  [394] endrepeat [353]
+  [396] getlocal 0 .............................. <tdata>
+  [398] pushsymb 309 ............................ <#human_id>
+  [401] getlocal 0 .............................. <tdata>
+  [403] pushsymb 429 ............................ <#id>
+  [406] pusharglist 2 ........................... <tdata, #id>
+  [408] objcall 29 .............................. <tdata[#id]>
+  [410] pusharglistnoret 3 ...................... <tdata, #human_id, tdata[#id]>
+  [412] objcall 311 ............................. tdata.addProp(#human_id, tdata[#id])
+  [415] getlocal 0 .............................. <tdata>
+  [417] pushsymb 434 ............................ <#dirBody>
+  [420] getlocal 0 .............................. <tdata>
+  [422] pushsymb 126 ............................ <#body_direction>
+  [424] pusharglist 2 ........................... <tdata, #body_direction>
+  [426] objcall 29 .............................. <tdata[#body_direction]>
+  [428] pusharglistnoret 3 ...................... <tdata, #dirBody, tdata[#body_direction]>
+  [430] objcall 311 ............................. tdata.addProp(#dirBody, tdata[#body_direction])
+  [433] getlocal 0 .............................. <tdata>
+  [435] pushsymb 50 ............................. <#name>
+  [437] getparam 1 .............................. <tConn>
+  [439] pusharglist 1 ........................... <tConn>
+  [441] objcall 638 ............................. <tConn.GetStrFrom()>
+  [444] pusharglistnoret 3 ...................... <tdata, #name, tConn.GetStrFrom()>
+  [446] objcall 311 ............................. tdata.addProp(#name, tConn.GetStrFrom())
+  [449] getlocal 0 .............................. <tdata>
+  [451] pushsymb 442 ............................ <#mission>
+  [454] getparam 1 .............................. <tConn>
+  [456] pusharglist 1 ........................... <tConn>
+  [458] objcall 638 ............................. <tConn.GetStrFrom()>
+  [461] pusharglistnoret 3 ...................... <tdata, #mission, tConn.GetStrFrom()>
+  [463] objcall 311 ............................. tdata.addProp(#mission, tConn.GetStrFrom())
+  [466] getlocal 0 .............................. <tdata>
+  [468] pushsymb 440 ............................ <#figure>
+  [471] getparam 1 .............................. <tConn>
+  [473] pusharglist 1 ........................... <tConn>
+  [475] objcall 638 ............................. <tConn.GetStrFrom()>
+  [478] pusharglistnoret 3 ...................... <tdata, #figure, tConn.GetStrFrom()>
+  [480] objcall 311 ............................. tdata.addProp(#figure, tConn.GetStrFrom())
+  [483] getlocal 0 .............................. <tdata>
+  [485] pushsymb 443 ............................ <#sex>
+  [488] getparam 1 .............................. <tConn>
+  [490] pusharglist 1 ........................... <tConn>
+  [492] objcall 638 ............................. <tConn.GetStrFrom()>
+  [495] pusharglistnoret 3 ...................... <tdata, #sex, tConn.GetStrFrom()>
+  [497] objcall 311 ............................. tdata.addProp(#sex, tConn.GetStrFrom())
+  [500] getlocal 0 .............................. <tdata>
+  [502] pushsymb 500 ............................ <#str_type>
+  [505] pushcons 10 ............................. <"avatar">
+  [507] pusharglistnoret 3 ...................... <tdata, #str_type, "avatar">
+  [509] objcall 311 ............................. tdata.addProp(#str_type, "avatar")
+  [512] jmp [535]
+  [515] getparam 0 .............................. <me>
+  [517] pushcons 11 ............................. <"Unsupported game object type:">
+  [519] getlocal 0 .............................. <tdata>
+  [521] pushsymb 247 ............................ <#type>
+  [523] pusharglist 2 ........................... <tdata, #type>
+  [525] objcall 29 .............................. <tdata[#type]>
+  [527] joinpadstr .............................. <"Unsupported game object type:" && tdata[#type]>
+  [528] pushsymb 596 ............................ <#parse_snowwar_gameobject>
+  [531] pusharglistnoret 3 ...................... <me, "Unsupported game object type:" && tdata[#type], #parse_snowwar_gameobject>
+  [533] extcall 122 ............................. error(me, "Unsupported game object type:" && tdata[#type], #parse_snowwar_gameobject)
+  [535] pushcons 12 ............................. <"collisionshape_type">
+  [537] pushcons 13 ............................. <"height">
+  [539] pushcons 14 ............................. <"collisionshape_radius">
+  [541] pusharglist 3 ........................... <["collisionshape_type", "height", "collisionshape_radius"]>
+  [543] pushlist ................................ <["collisionshape_type", "height", "collisionshape_radius"]>
+  [544] setlocal 4 .............................. tExtraProps = ["collisionshape_type", "height", "collisionshape_radius"]
+  [546] pushint8 1 .............................. <1>
+  [548] setlocal 3
+  [550] getlocal 3
+  [552] getlocal 4 .............................. <tExtraProps>
+  [554] pusharglist 1 ........................... <tExtraProps>
+  [556] extcall 28 .............................. <count(tExtraProps)>
+  [558] lteq
+  [559] jmpifz [647] ............................ repeat with i = 1 to count(tExtraProps)
+  [562] getlocal 4 .............................. <tExtraProps>
+  [564] getlocal 3 .............................. <i>
+  [566] pusharglist 2 ........................... <tExtraProps, i>
+  [568] extcall 29 .............................. <getAt(tExtraProps, i)>
+  [570] setlocal 5 .............................. tProp = getAt(tExtraProps, i)
+  [572] pushcons 1 .............................. <"snowwar.object_">
+  [574] getlocal 0 .............................. <tdata>
+  [576] pushsymb 500 ............................ <#str_type>
+  [579] pusharglist 2 ........................... <tdata, #str_type>
+  [581] objcall 29 .............................. <tdata[#str_type]>
+  [583] joinstr ................................. <"snowwar.object_" & tdata[#str_type]>
+  [584] pushcons 15 ............................. <".">
+  [586] joinstr ................................. <"snowwar.object_" & tdata[#str_type] & ".">
+  [587] getlocal 5 .............................. <tProp>
+  [589] joinstr ................................. <"snowwar.object_" & tdata[#str_type] & "." & tProp>
+  [590] pusharglist 1 ........................... <"snowwar.object_" & tdata[#str_type] & "." & tProp>
+  [592] extcall 612 ............................. <variableExists("snowwar.object_" & tdata[#str_type] & "." & tProp)>
+  [595] jmpifz [638] ............................ if variableExists("snowwar.object_" & tdata[#str_type] & "." & tProp) then
+  [598] getlocal 0 .............................. <tdata>
+  [600] pushcons 16 ............................. <"gameobject_">
+  [602] getlocal 5 .............................. <tProp>
+  [604] joinstr ................................. <"gameobject_" & tProp>
+  [605] pusharglist 1 ........................... <"gameobject_" & tProp>
+  [607] extcall 608 ............................. <symbol("gameobject_" & tProp)>
+  [610] pushcons 1 .............................. <"snowwar.object_">
+  [612] getlocal 0 .............................. <tdata>
+  [614] pushsymb 500 ............................ <#str_type>
+  [617] pusharglist 2 ........................... <tdata, #str_type>
+  [619] objcall 29 .............................. <tdata[#str_type]>
+  [621] joinstr ................................. <"snowwar.object_" & tdata[#str_type]>
+  [622] pushcons 15 ............................. <".">
+  [624] joinstr ................................. <"snowwar.object_" & tdata[#str_type] & ".">
+  [625] getlocal 5 .............................. <tProp>
+  [627] joinstr ................................. <"snowwar.object_" & tdata[#str_type] & "." & tProp>
+  [628] pusharglist 1 ........................... <"snowwar.object_" & tdata[#str_type] & "." & tProp>
+  [630] extcall 265 ............................. <getVariable("snowwar.object_" & tdata[#str_type] & "." & tProp)>
+  [633] pusharglistnoret 3 ...................... <tdata, symbol("gameobject_" & tProp), getVariable("snowwar.object_" & tdata[#str_type] & "." & tProp)>
+  [635] objcall 311 ............................. tdata.addProp(symbol("gameobject_" & tProp), getVariable("snowwar.object_" & tdata[#str_type] & "." & tProp))
+  [638] pushint8 1
+  [640] getlocal 3
+  [642] add
+  [643] setlocal 3
+  [645] endrepeat [550]
+  [647] getlocal 0 .............................. <tdata>
+  [649] pusharglistnoret 1 ...................... <tdata>
+  [651] extcall 24 .............................. return tdata
+  [653] ret ..................................... exit
+  [654] ret
+end
+
+on parse_snowwar_snowball_gameobjectvariables me, tdata, tConn
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 82 ............................. <#x>
+  [  4] getparam 2 .............................. <tConn>
+  [  6] pusharglist 1 ........................... <tConn>
+  [  8] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 11] pusharglistnoret 3 ...................... <tdata, #x, tConn.GetIntFrom()>
+  [ 13] objcall 311 ............................. tdata.addProp(#x, tConn.GetIntFrom())
+  [ 16] getparam 1 .............................. <tdata>
+  [ 18] pushsymb 83 ............................. <#y>
+  [ 20] getparam 2 .............................. <tConn>
+  [ 22] pusharglist 1 ........................... <tConn>
+  [ 24] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 27] pusharglistnoret 3 ...................... <tdata, #y, tConn.GetIntFrom()>
+  [ 29] objcall 311 ............................. tdata.addProp(#y, tConn.GetIntFrom())
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] pushsymb 131 ............................ <#z>
+  [ 36] getparam 2 .............................. <tConn>
+  [ 38] pusharglist 1 ........................... <tConn>
+  [ 40] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 43] pusharglistnoret 3 ...................... <tdata, #z, tConn.GetIntFrom()>
+  [ 45] objcall 311 ............................. tdata.addProp(#z, tConn.GetIntFrom())
+  [ 48] getparam 1 .............................. <tdata>
+  [ 50] pushsymb 511 ............................ <#movement_direction>
+  [ 53] getparam 2 .............................. <tConn>
+  [ 55] pusharglist 1 ........................... <tConn>
+  [ 57] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 60] pusharglistnoret 3 ...................... <tdata, #movement_direction, tConn.GetIntFrom()>
+  [ 62] objcall 311 ............................. tdata.addProp(#movement_direction, tConn.GetIntFrom())
+  [ 65] getparam 1 .............................. <tdata>
+  [ 67] pushsymb 79 ............................. <#trajectory>
+  [ 69] getparam 2 .............................. <tConn>
+  [ 71] pusharglist 1 ........................... <tConn>
+  [ 73] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 76] pusharglistnoret 3 ...................... <tdata, #trajectory, tConn.GetIntFrom()>
+  [ 78] objcall 311 ............................. tdata.addProp(#trajectory, tConn.GetIntFrom())
+  [ 81] getparam 1 .............................. <tdata>
+  [ 83] pushsymb 512 ............................ <#time_to_live>
+  [ 86] getparam 2 .............................. <tConn>
+  [ 88] pusharglist 1 ........................... <tConn>
+  [ 90] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 93] pusharglistnoret 3 ...................... <tdata, #time_to_live, tConn.GetIntFrom()>
+  [ 95] objcall 311 ............................. tdata.addProp(#time_to_live, tConn.GetIntFrom())
+  [ 98] getparam 1 .............................. <tdata>
+  [100] pushsymb 180 ............................ <#int_thrower_id>
+  [102] getparam 2 .............................. <tConn>
+  [104] pusharglist 1 ........................... <tConn>
+  [106] objcall 622 ............................. <tConn.GetIntFrom()>
+  [109] pusharglistnoret 3 ...................... <tdata, #int_thrower_id, tConn.GetIntFrom()>
+  [111] objcall 311 ............................. tdata.addProp(#int_thrower_id, tConn.GetIntFrom())
+  [114] getparam 1 .............................. <tdata>
+  [116] pushsymb 513 ............................ <#parabola_offset>
+  [119] getparam 2 .............................. <tConn>
+  [121] pusharglist 1 ........................... <tConn>
+  [123] objcall 622 ............................. <tConn.GetIntFrom()>
+  [126] pusharglistnoret 3 ...................... <tdata, #parabola_offset, tConn.GetIntFrom()>
+  [128] objcall 311 ............................. tdata.addProp(#parabola_offset, tConn.GetIntFrom())
+  [131] getparam 1 .............................. <tdata>
+  [133] pusharglistnoret 1 ...................... <tdata>
+  [135] extcall 24 .............................. return tdata
+  [137] ret ..................................... exit
+  [138] ret
+end
+
+on parse_snowwar_player_gameobjectvariables me, tdata, tConn
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 427 ............................ <#room_index>
+  [  5] getparam 2 .............................. <tConn>
+  [  7] pusharglist 1 ........................... <tConn>
+  [  9] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 12] pusharglistnoret 3 ...................... <tdata, #room_index, tConn.GetIntFrom()>
+  [ 14] objcall 311 ............................. tdata.addProp(#room_index, tConn.GetIntFrom())
+  [ 17] getparam 1 .............................. <tdata>
+  [ 19] pushsymb 309 ............................ <#human_id>
+  [ 22] getparam 2 .............................. <tConn>
+  [ 24] pusharglist 1 ........................... <tConn>
+  [ 26] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 29] pusharglistnoret 3 ...................... <tdata, #human_id, tConn.GetIntFrom()>
+  [ 31] objcall 311 ............................. tdata.addProp(#human_id, tConn.GetIntFrom())
+  [ 34] getparam 1 .............................. <tdata>
+  [ 36] pusharglistnoret 1 ...................... <tdata>
+  [ 38] extcall 24 .............................. return tdata
+  [ 40] ret ..................................... exit
+  [ 41] ret
+end
+
+on parse_snowwar_avatar_gameobjectvariables me, tdata, tConn
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 82 ............................. <#x>
+  [  4] getparam 2 .............................. <tConn>
+  [  6] pusharglist 1 ........................... <tConn>
+  [  8] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 11] pusharglistnoret 3 ...................... <tdata, #x, tConn.GetIntFrom()>
+  [ 13] objcall 311 ............................. tdata.addProp(#x, tConn.GetIntFrom())
+  [ 16] getparam 1 .............................. <tdata>
+  [ 18] pushsymb 83 ............................. <#y>
+  [ 20] getparam 2 .............................. <tConn>
+  [ 22] pusharglist 1 ........................... <tConn>
+  [ 24] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 27] pusharglistnoret 3 ...................... <tdata, #y, tConn.GetIntFrom()>
+  [ 29] objcall 311 ............................. tdata.addProp(#y, tConn.GetIntFrom())
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] pushsymb 126 ............................ <#body_direction>
+  [ 36] getparam 2 .............................. <tConn>
+  [ 38] pusharglist 1 ........................... <tConn>
+  [ 40] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 43] pusharglistnoret 3 ...................... <tdata, #body_direction, tConn.GetIntFrom()>
+  [ 45] objcall 311 ............................. tdata.addProp(#body_direction, tConn.GetIntFrom())
+  [ 48] getparam 1 .............................. <tdata>
+  [ 50] pushsymb 58 ............................. <#hit_points>
+  [ 52] getparam 2 .............................. <tConn>
+  [ 54] pusharglist 1 ........................... <tConn>
+  [ 56] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 59] pusharglistnoret 3 ...................... <tdata, #hit_points, tConn.GetIntFrom()>
+  [ 61] objcall 311 ............................. tdata.addProp(#hit_points, tConn.GetIntFrom())
+  [ 64] getparam 1 .............................. <tdata>
+  [ 66] pushsymb 62 ............................. <#snowball_count>
+  [ 68] getparam 2 .............................. <tConn>
+  [ 70] pusharglist 1 ........................... <tConn>
+  [ 72] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 75] pusharglistnoret 3 ...................... <tdata, #snowball_count, tConn.GetIntFrom()>
+  [ 77] objcall 311 ............................. tdata.addProp(#snowball_count, tConn.GetIntFrom())
+  [ 80] getparam 1 .............................. <tdata>
+  [ 82] pushsymb 692 ............................ <#is_bot>
+  [ 85] getparam 2 .............................. <tConn>
+  [ 87] pusharglist 1 ........................... <tConn>
+  [ 89] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 92] pusharglistnoret 3 ...................... <tdata, #is_bot, tConn.GetIntFrom()>
+  [ 94] objcall 311 ............................. tdata.addProp(#is_bot, tConn.GetIntFrom())
+  [ 97] getparam 1 .............................. <tdata>
+  [ 99] pushsymb 95 ............................. <#activity_timer>
+  [101] getparam 2 .............................. <tConn>
+  [103] pusharglist 1 ........................... <tConn>
+  [105] objcall 622 ............................. <tConn.GetIntFrom()>
+  [108] pusharglistnoret 3 ...................... <tdata, #activity_timer, tConn.GetIntFrom()>
+  [110] objcall 311 ............................. tdata.addProp(#activity_timer, tConn.GetIntFrom())
+  [113] getparam 1 .............................. <tdata>
+  [115] pushsymb 70 ............................. <#activity_state>
+  [117] getparam 2 .............................. <tConn>
+  [119] pusharglist 1 ........................... <tConn>
+  [121] objcall 622 ............................. <tConn.GetIntFrom()>
+  [124] pusharglistnoret 3 ...................... <tdata, #activity_state, tConn.GetIntFrom()>
+  [126] objcall 311 ............................. tdata.addProp(#activity_state, tConn.GetIntFrom())
+  [129] getparam 1 .............................. <tdata>
+  [131] pushsymb 40 ............................. <#next_tile_x>
+  [133] getparam 2 .............................. <tConn>
+  [135] pusharglist 1 ........................... <tConn>
+  [137] objcall 622 ............................. <tConn.GetIntFrom()>
+  [140] pusharglistnoret 3 ...................... <tdata, #next_tile_x, tConn.GetIntFrom()>
+  [142] objcall 311 ............................. tdata.addProp(#next_tile_x, tConn.GetIntFrom())
+  [145] getparam 1 .............................. <tdata>
+  [147] pushsymb 42 ............................. <#next_tile_y>
+  [149] getparam 2 .............................. <tConn>
+  [151] pusharglist 1 ........................... <tConn>
+  [153] objcall 622 ............................. <tConn.GetIntFrom()>
+  [156] pusharglistnoret 3 ...................... <tdata, #next_tile_y, tConn.GetIntFrom()>
+  [158] objcall 311 ............................. tdata.addProp(#next_tile_y, tConn.GetIntFrom())
+  [161] getparam 1 .............................. <tdata>
+  [163] pushsymb 44 ............................. <#move_target_x>
+  [165] getparam 2 .............................. <tConn>
+  [167] pusharglist 1 ........................... <tConn>
+  [169] objcall 622 ............................. <tConn.GetIntFrom()>
+  [172] pusharglistnoret 3 ...................... <tdata, #move_target_x, tConn.GetIntFrom()>
+  [174] objcall 311 ............................. tdata.addProp(#move_target_x, tConn.GetIntFrom())
+  [177] getparam 1 .............................. <tdata>
+  [179] pushsymb 45 ............................. <#move_target_y>
+  [181] getparam 2 .............................. <tConn>
+  [183] pusharglist 1 ........................... <tConn>
+  [185] objcall 622 ............................. <tConn.GetIntFrom()>
+  [188] pusharglistnoret 3 ...................... <tdata, #move_target_y, tConn.GetIntFrom()>
+  [190] objcall 311 ............................. tdata.addProp(#move_target_y, tConn.GetIntFrom())
+  [193] getparam 1 .............................. <tdata>
+  [195] pushsymb 224 ............................ <#score>
+  [197] getparam 2 .............................. <tConn>
+  [199] pusharglist 1 ........................... <tConn>
+  [201] objcall 622 ............................. <tConn.GetIntFrom()>
+  [204] pusharglistnoret 3 ...................... <tdata, #score, tConn.GetIntFrom()>
+  [206] objcall 311 ............................. tdata.addProp(#score, tConn.GetIntFrom())
+  [209] getparam 1 .............................. <tdata>
+  [211] pushsymb 112 ............................ <#player_id>
+  [213] getparam 2 .............................. <tConn>
+  [215] pusharglist 1 ........................... <tConn>
+  [217] objcall 622 ............................. <tConn.GetIntFrom()>
+  [220] pusharglistnoret 3 ...................... <tdata, #player_id, tConn.GetIntFrom()>
+  [222] objcall 311 ............................. tdata.addProp(#player_id, tConn.GetIntFrom())
+  [225] getparam 1 .............................. <tdata>
+  [227] pushsymb 226 ............................ <#team_id>
+  [229] getparam 2 .............................. <tConn>
+  [231] pusharglist 1 ........................... <tConn>
+  [233] objcall 622 ............................. <tConn.GetIntFrom()>
+  [236] pusharglistnoret 3 ...................... <tdata, #team_id, tConn.GetIntFrom()>
+  [238] objcall 311 ............................. tdata.addProp(#team_id, tConn.GetIntFrom())
+  [241] getparam 1 .............................. <tdata>
+  [243] pushsymb 427 ............................ <#room_index>
+  [246] getparam 2 .............................. <tConn>
+  [248] pusharglist 1 ........................... <tConn>
+  [250] objcall 622 ............................. <tConn.GetIntFrom()>
+  [253] pusharglistnoret 3 ...................... <tdata, #room_index, tConn.GetIntFrom()>
+  [255] objcall 311 ............................. tdata.addProp(#room_index, tConn.GetIntFrom())
+  [258] getparam 1 .............................. <tdata>
+  [260] pusharglistnoret 1 ...................... <tdata>
+  [262] extcall 24 .............................. return tdata
+  [264] ret ..................................... exit
+  [265] ret
+end
+
+on parse_snowwar_large_snowball_gameobjectvariables me, tdata, tConn
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 82 ............................. <#x>
+  [  4] getparam 2 .............................. <tConn>
+  [  6] pusharglist 1 ........................... <tConn>
+  [  8] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 11] pusharglistnoret 3 ...................... <tdata, #x, tConn.GetIntFrom()>
+  [ 13] objcall 311 ............................. tdata.addProp(#x, tConn.GetIntFrom())
+  [ 16] getparam 1 .............................. <tdata>
+  [ 18] pushsymb 83 ............................. <#y>
+  [ 20] getparam 2 .............................. <tConn>
+  [ 22] pusharglist 1 ........................... <tConn>
+  [ 24] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 27] pusharglistnoret 3 ...................... <tdata, #y, tConn.GetIntFrom()>
+  [ 29] objcall 311 ............................. tdata.addProp(#y, tConn.GetIntFrom())
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] pusharglistnoret 1 ...................... <tdata>
+  [ 36] extcall 24 .............................. return tdata
+  [ 38] ret ..................................... exit
+  [ 39] ret
+end
+
+on parse_snowwar_snowball_machine_gameobjectvariables me, tdata, tConn
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 82 ............................. <#x>
+  [  4] getparam 2 .............................. <tConn>
+  [  6] pusharglist 1 ........................... <tConn>
+  [  8] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 11] pusharglistnoret 3 ...................... <tdata, #x, tConn.GetIntFrom()>
+  [ 13] objcall 311 ............................. tdata.addProp(#x, tConn.GetIntFrom())
+  [ 16] getparam 1 .............................. <tdata>
+  [ 18] pushsymb 83 ............................. <#y>
+  [ 20] getparam 2 .............................. <tConn>
+  [ 22] pusharglist 1 ........................... <tConn>
+  [ 24] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 27] pusharglistnoret 3 ...................... <tdata, #y, tConn.GetIntFrom()>
+  [ 29] objcall 311 ............................. tdata.addProp(#y, tConn.GetIntFrom())
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] pushsymb 62 ............................. <#snowball_count>
+  [ 36] getparam 2 .............................. <tConn>
+  [ 38] pusharglist 1 ........................... <tConn>
+  [ 40] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 43] pusharglistnoret 3 ...................... <tdata, #snowball_count, tConn.GetIntFrom()>
+  [ 45] objcall 311 ............................. tdata.addProp(#snowball_count, tConn.GetIntFrom())
+  [ 48] getparam 1 .............................. <tdata>
+  [ 50] pusharglistnoret 1 ...................... <tdata>
+  [ 52] extcall 24 .............................. return tdata
+  [ 54] ret ..................................... exit
+  [ 55] ret
+end
+
+on parse_event me, tConn
+  [  0] getparam 1 .............................. <tConn>
+  [  2] pusharglist 1 ........................... <tConn>
+  [  4] objcall 622 ............................. <tConn.GetIntFrom()>
+  [  7] setlocal 0 .............................. tEventType = tConn.GetIntFrom()
+  [  9] getlocal 0 .............................. <tEventType>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tEventType = 0>
+  [ 13] jmpifz [ 41] ............................ if tEventType = 0 then / else
+  [ 16] getparam 0 .............................. <me>
+  [ 18] getparam 1 .............................. <tConn>
+  [ 20] pusharglist 2 ........................... <me, tConn>
+  [ 22] objcall 596 ............................. <me.parse_snowwar_gameobject(tConn)>
+  [ 25] setlocal 1 .............................. tEvent = me.parse_snowwar_gameobject(tConn)
+  [ 27] getlocal 1 .............................. <tEvent>
+  [ 29] pushsymb 693 ............................ <#event_type>
+  [ 32] pushzero ................................ <0>
+  [ 33] pusharglistnoret 3 ...................... <tEvent, #event_type, 0>
+  [ 35] objcall 311 ............................. tEvent.addProp(#event_type, 0)
+  [ 38] jmp [319]
+  [ 41] getlocal 0 .............................. <tEventType>
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] eq ...................................... <tEventType = 1>
+  [ 46] jmpifz [ 60] ............................ if tEventType = 1 then / else
+  [ 49] pushsymb 510 ............................ <#int_id>
+  [ 52] pusharglist 1 ........................... <[#int_id]>
+  [ 54] pushlist ................................ <[#int_id]>
+  [ 55] setlocal 2 .............................. tIntKeyList = [#int_id]
+  [ 57] jmp [319]
+  [ 60] getlocal 0 .............................. <tEventType>
+  [ 62] pushint8 2 .............................. <2>
+  [ 64] eq ...................................... <tEventType = 2>
+  [ 65] jmpifz [ 83] ............................ if tEventType = 2 then / else
+  [ 68] pushsymb 510 ............................ <#int_id>
+  [ 71] pushsymb 82 ............................. <#x>
+  [ 73] pushsymb 83 ............................. <#y>
+  [ 75] pusharglist 3 ........................... <[#int_id, #x, #y]>
+  [ 77] pushlist ................................ <[#int_id, #x, #y]>
+  [ 78] setlocal 2 .............................. tIntKeyList = [#int_id, #x, #y]
+  [ 80] jmp [319]
+  [ 83] getlocal 0 .............................. <tEventType>
+  [ 85] pushint8 3 .............................. <3>
+  [ 87] eq ...................................... <tEventType = 3>
+  [ 88] jmpifz [107] ............................ if tEventType = 3 then / else
+  [ 91] pushsymb 510 ............................ <#int_id>
+  [ 94] pushsymb 213 ............................ <#int_target_id>
+  [ 96] pushsymb 694 ............................ <#throw_height>
+  [ 99] pusharglist 3 ........................... <[#int_id, #int_target_id, #throw_height]>
+  [101] pushlist ................................ <[#int_id, #int_target_id, #throw_height]>
+  [102] setlocal 2 .............................. tIntKeyList = [#int_id, #int_target_id, #throw_height]
+  [104] jmp [319]
+  [107] getlocal 0 .............................. <tEventType>
+  [109] pushint8 4 .............................. <4>
+  [111] eq ...................................... <tEventType = 4>
+  [112] jmpifz [133] ............................ if tEventType = 4 then / else
+  [115] pushsymb 510 ............................ <#int_id>
+  [118] pushsymb 215 ............................ <#targetX>
+  [120] pushsymb 216 ............................ <#targetY>
+  [122] pushsymb 694 ............................ <#throw_height>
+  [125] pusharglist 4 ........................... <[#int_id, #targetX, #targetY, #throw_height]>
+  [127] pushlist ................................ <[#int_id, #targetX, #targetY, #throw_height]>
+  [128] setlocal 2 .............................. tIntKeyList = [#int_id, #targetX, #targetY, #throw_height]
+  [130] jmp [319]
+  [133] getlocal 0 .............................. <tEventType>
+  [135] pushint8 5 .............................. <5>
+  [137] eq ...................................... <tEventType = 5>
+  [138] jmpifz [157] ............................ if tEventType = 5 then / else
+  [141] pushsymb 180 ............................ <#int_thrower_id>
+  [143] pushsymb 510 ............................ <#int_id>
+  [146] pushsymb 310 ............................ <#hit_direction>
+  [149] pusharglist 3 ........................... <[#int_thrower_id, #int_id, #hit_direction]>
+  [151] pushlist ................................ <[#int_thrower_id, #int_id, #hit_direction]>
+  [152] setlocal 2 .............................. tIntKeyList = [#int_thrower_id, #int_id, #hit_direction]
+  [154] jmp [319]
+  [157] getlocal 0 .............................. <tEventType>
+  [159] pushint8 6 .............................. <6>
+  [161] eq ...................................... <tEventType = 6>
+  [162] jmpifz [177] ............................ if tEventType = 6 then / else
+  [165] pushsymb 82 ............................. <#x>
+  [167] pushsymb 83 ............................. <#y>
+  [169] pusharglist 2 ........................... <[#x, #y]>
+  [171] pushlist ................................ <[#x, #y]>
+  [172] setlocal 2 .............................. tIntKeyList = [#x, #y]
+  [174] jmp [319]
+  [177] getlocal 0 .............................. <tEventType>
+  [179] pushint8 7 .............................. <7>
+  [181] eq ...................................... <tEventType = 7>
+  [182] jmpifz [196] ............................ if tEventType = 7 then / else
+  [185] pushsymb 510 ............................ <#int_id>
+  [188] pusharglist 1 ........................... <[#int_id]>
+  [190] pushlist ................................ <[#int_id]>
+  [191] setlocal 2 .............................. tIntKeyList = [#int_id]
+  [193] jmp [319]
+  [196] getlocal 0 .............................. <tEventType>
+  [198] pushint8 8 .............................. <8>
+  [200] eq ...................................... <tEventType = 8>
+  [201] jmpifz [223] ............................ if tEventType = 8 then / else
+  [204] pushsymb 510 ............................ <#int_id>
+  [207] pushsymb 180 ............................ <#int_thrower_id>
+  [209] pushsymb 215 ............................ <#targetX>
+  [211] pushsymb 216 ............................ <#targetY>
+  [213] pushsymb 79 ............................. <#trajectory>
+  [215] pusharglist 5 ........................... <[#int_id, #int_thrower_id, #targetX, #targetY, #trajectory]>
+  [217] pushlist ................................ <[#int_id, #int_thrower_id, #targetX, #targetY, #trajectory]>
+  [218] setlocal 2 .............................. tIntKeyList = [#int_id, #int_thrower_id, #targetX, #targetY, #trajectory]
+  [220] jmp [319]
+  [223] getlocal 0 .............................. <tEventType>
+  [225] pushint8 9 .............................. <9>
+  [227] eq ...................................... <tEventType = 9>
+  [228] jmpifz [247] ............................ if tEventType = 9 then / else
+  [231] pushsymb 510 ............................ <#int_id>
+  [234] pushsymb 180 ............................ <#int_thrower_id>
+  [236] pushsymb 310 ............................ <#hit_direction>
+  [239] pusharglist 3 ........................... <[#int_id, #int_thrower_id, #hit_direction]>
+  [241] pushlist ................................ <[#int_id, #int_thrower_id, #hit_direction]>
+  [242] setlocal 2 .............................. tIntKeyList = [#int_id, #int_thrower_id, #hit_direction]
+  [244] jmp [319]
+  [247] getlocal 0 .............................. <tEventType>
+  [249] pushint8 10 ............................. <10>
+  [251] eq ...................................... <tEventType = 10>
+  [252] jmpifz [263] ............................ if tEventType = 10 then / else
+  [255] pusharglist 0 ........................... <[]>
+  [257] pushlist ................................ <[]>
+  [258] setlocal 2 .............................. tIntKeyList = []
+  [260] jmp [319]
+  [263] getlocal 0 .............................. <tEventType>
+  [265] pushint8 11 ............................. <11>
+  [267] eq ...................................... <tEventType = 11>
+  [268] jmpifz [282] ............................ if tEventType = 11 then / else
+  [271] pushsymb 536 ............................ <#int_machine_id>
+  [274] pusharglist 1 ........................... <[#int_machine_id]>
+  [276] pushlist ................................ <[#int_machine_id]>
+  [277] setlocal 2 .............................. tIntKeyList = [#int_machine_id]
+  [279] jmp [319]
+  [282] getlocal 0 .............................. <tEventType>
+  [284] pushint8 12 ............................. <12>
+  [286] eq ...................................... <tEventType = 12>
+  [287] jmpifz [304] ............................ if tEventType = 12 then / else
+  [290] pushsymb 539 ............................ <#int_player_id>
+  [293] pushsymb 536 ............................ <#int_machine_id>
+  [296] pusharglist 2 ........................... <[#int_player_id, #int_machine_id]>
+  [298] pushlist ................................ <[#int_player_id, #int_machine_id]>
+  [299] setlocal 2 .............................. tIntKeyList = [#int_player_id, #int_machine_id]
+  [301] jmp [319]
+  [304] getparam 0 .............................. <me>
+  [306] pushcons 17 ............................. <"Undefined event sent by server, parsing cannot continue!">
+  [308] pushsymb 695 ............................ <#handle_gamestatus>
+  [311] pusharglist 3 ........................... <me, "Undefined event sent by server, parsing cannot continue!", #handle_gamestatus>
+  [313] extcall 122 ............................. <error(me, "Undefined event sent by server, parsing cannot continue!", #handle_gamestatus)>
+  [315] pusharglistnoret 1 ...................... <error(me, "Undefined event sent by server, parsing cannot continue!", #handle_gamestatus)>
+  [317] extcall 24 .............................. return error(me, "Undefined event sent by server, parsing cannot continue!", #handle_gamestatus)
+  [319] getlocal 2 .............................. <tIntKeyList>
+  [321] pusharglist 1 ........................... <tIntKeyList>
+  [323] extcall 560 ............................. <listp(tIntKeyList)>
+  [326] jmpifz [427] ............................ if listp(tIntKeyList) then
+  [329] pushsymb 693 ............................ <#event_type>
+  [332] getlocal 0 .............................. <tEventType>
+  [334] pusharglist 2 ........................... <[#event_type: tEventType]>
+  [336] pushproplist ............................ <[#event_type: tEventType]>
+  [337] setlocal 1 .............................. tEvent = [#event_type: tEventType]
+  [339] pushint8 1 .............................. <1>
+  [341] setlocal 3
+  [343] getlocal 3
+  [345] getlocal 2 .............................. <tIntKeyList>
+  [347] pusharglist 1 ........................... <tIntKeyList>
+  [349] extcall 28 .............................. <count(tIntKeyList)>
+  [351] lteq
+  [352] jmpifz [390] ............................ repeat with i = 1 to count(tIntKeyList)
+  [355] getlocal 2 .............................. <tIntKeyList>
+  [357] getlocal 3 .............................. <i>
+  [359] pusharglist 2 ........................... <tIntKeyList, i>
+  [361] extcall 29 .............................. <getAt(tIntKeyList, i)>
+  [363] setlocal 4 .............................. tKey = getAt(tIntKeyList, i)
+  [365] getlocal 1 .............................. <tEvent>
+  [367] getlocal 4 .............................. <tKey>
+  [369] getparam 1 .............................. <tConn>
+  [371] pusharglist 1 ........................... <tConn>
+  [373] objcall 622 ............................. <tConn.GetIntFrom()>
+  [376] pusharglistnoret 3 ...................... <tEvent, tKey, tConn.GetIntFrom()>
+  [378] objcall 311 ............................. tEvent.addProp(tKey, tConn.GetIntFrom())
+  [381] pushint8 1
+  [383] getlocal 3
+  [385] add
+  [386] setlocal 3
+  [388] endrepeat [343]
+  [390] getlocal 1 .............................. <tEvent>
+  [392] pushsymb 510 ............................ <#int_id>
+  [395] pusharglist 2 ........................... <tEvent, #int_id>
+  [397] objcall 41 .............................. <tEvent.findPos(#int_id)>
+  [399] pushzero ................................ <0>
+  [400] gt ...................................... <tEvent.findPos(#int_id) > 0>
+  [401] jmpifz [427] ............................ if tEvent.findPos(#int_id) > 0 then
+  [404] getlocal 1 .............................. <tEvent>
+  [406] pushsymb 429 ............................ <#id>
+  [409] getlocal 1 .............................. <tEvent>
+  [411] pushsymb 510 ............................ <#int_id>
+  [414] pusharglist 2 ........................... <tEvent, #int_id>
+  [416] objcall 29 .............................. <tEvent[#int_id]>
+  [418] pusharglist 1 ........................... <tEvent[#int_id]>
+  [420] extcall 179 ............................. <string(tEvent[#int_id])>
+  [422] pusharglistnoret 3 ...................... <tEvent, #id, string(tEvent[#int_id])>
+  [424] objcall 311 ............................. tEvent.addProp(#id, string(tEvent[#int_id]))
+  [427] getlocal 1 .............................. <tEvent>
+  [429] pusharglistnoret 1 ...................... <tEvent>
+  [431] extcall 24 .............................. return tEvent
+  [433] ret ..................................... exit
+  [434] ret
+end
+
+on parse_created_instance me, tConn
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tResult = [:]
+  [  5] getlocal 0 .............................. <tResult>
+  [  7] pushsymb 429 ............................ <#id>
+  [ 10] getparam 1 .............................. <tConn>
+  [ 12] pusharglist 1 ........................... <tConn>
+  [ 14] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 17] pusharglistnoret 3 ...................... <tResult, #id, tConn.GetIntFrom()>
+  [ 19] objcall 311 ............................. tResult.addProp(#id, tConn.GetIntFrom())
+  [ 22] getlocal 0 .............................. <tResult>
+  [ 24] pushsymb 50 ............................. <#name>
+  [ 26] getparam 1 .............................. <tConn>
+  [ 28] pusharglist 1 ........................... <tConn>
+  [ 30] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 33] pusharglistnoret 3 ...................... <tResult, #name, tConn.GetStrFrom()>
+  [ 35] objcall 311 ............................. tResult.addProp(#name, tConn.GetStrFrom())
+  [ 38] getlocal 0 .............................. <tResult>
+  [ 40] pushsymb 698 ............................ <#host>
+  [ 43] getparam 0 .............................. <me>
+  [ 45] getparam 1 .............................. <tConn>
+  [ 47] pusharglist 2 ........................... <me, tConn>
+  [ 49] objcall 606 ............................. <me.parse_team_player(tConn)>
+  [ 52] pusharglistnoret 3 ...................... <tResult, #host, me.parse_team_player(tConn)>
+  [ 54] objcall 311 ............................. tResult.addProp(#host, me.parse_team_player(tConn))
+  [ 57] getlocal 0 .............................. <tResult>
+  [ 59] pushsymb 639 ............................ <#state>
+  [ 62] pushsymb 631 ............................ <#created>
+  [ 65] pusharglistnoret 3 ...................... <tResult, #state, #created>
+  [ 67] objcall 311 ............................. tResult.addProp(#state, #created)
+  [ 70] getlocal 0 .............................. <tResult>
+  [ 72] pushsymb 699 ............................ <#gameLength>
+  [ 75] getparam 1 .............................. <tConn>
+  [ 77] pusharglist 1 ........................... <tConn>
+  [ 79] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 82] pusharglistnoret 3 ...................... <tResult, #gameLength, tConn.GetIntFrom()>
+  [ 84] objcall 311 ............................. tResult.addProp(#gameLength, tConn.GetIntFrom())
+  [ 87] getlocal 0 .............................. <tResult>
+  [ 89] pushsymb 700 ............................ <#fieldType>
+  [ 92] getparam 1 .............................. <tConn>
+  [ 94] pusharglist 1 ........................... <tConn>
+  [ 96] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 99] pusharglistnoret 3 ...................... <tResult, #fieldType, tConn.GetIntFrom()>
+  [101] objcall 311 ............................. tResult.addProp(#fieldType, tConn.GetIntFrom())
+  [104] getlocal 0 .............................. <tResult>
+  [106] pusharglistnoret 1 ...................... <tResult>
+  [108] extcall 24 .............................. return tResult
+  [110] ret ..................................... exit
+  [111] ret
+end
+
+on parse_started_instance me, tConn
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tResult = [:]
+  [  5] getlocal 0 .............................. <tResult>
+  [  7] pushsymb 429 ............................ <#id>
+  [ 10] getparam 1 .............................. <tConn>
+  [ 12] pusharglist 1 ........................... <tConn>
+  [ 14] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 17] pusharglistnoret 3 ...................... <tResult, #id, tConn.GetIntFrom()>
+  [ 19] objcall 311 ............................. tResult.addProp(#id, tConn.GetIntFrom())
+  [ 22] getlocal 0 .............................. <tResult>
+  [ 24] pushsymb 50 ............................. <#name>
+  [ 26] getparam 1 .............................. <tConn>
+  [ 28] pusharglist 1 ........................... <tConn>
+  [ 30] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 33] pusharglistnoret 3 ...................... <tResult, #name, tConn.GetStrFrom()>
+  [ 35] objcall 311 ............................. tResult.addProp(#name, tConn.GetStrFrom())
+  [ 38] getlocal 0 .............................. <tResult>
+  [ 40] pushsymb 698 ............................ <#host>
+  [ 43] pushsymb 50 ............................. <#name>
+  [ 45] getparam 1 .............................. <tConn>
+  [ 47] pusharglist 1 ........................... <tConn>
+  [ 49] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 52] pusharglist 2 ........................... <[#name: tConn.GetStrFrom()]>
+  [ 54] pushproplist ............................ <[#name: tConn.GetStrFrom()]>
+  [ 55] pusharglistnoret 3 ...................... <tResult, #host, [#name: tConn.GetStrFrom()]>
+  [ 57] objcall 311 ............................. tResult.addProp(#host, [#name: tConn.GetStrFrom()])
+  [ 60] getlocal 0 .............................. <tResult>
+  [ 62] pushsymb 639 ............................ <#state>
+  [ 65] pushsymb 632 ............................ <#started>
+  [ 68] pusharglistnoret 3 ...................... <tResult, #state, #started>
+  [ 70] objcall 311 ............................. tResult.addProp(#state, #started)
+  [ 73] getlocal 0 .............................. <tResult>
+  [ 75] pushsymb 699 ............................ <#gameLength>
+  [ 78] getparam 1 .............................. <tConn>
+  [ 80] pusharglist 1 ........................... <tConn>
+  [ 82] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 85] pusharglistnoret 3 ...................... <tResult, #gameLength, tConn.GetIntFrom()>
+  [ 87] objcall 311 ............................. tResult.addProp(#gameLength, tConn.GetIntFrom())
+  [ 90] getlocal 0 .............................. <tResult>
+  [ 92] pushsymb 700 ............................ <#fieldType>
+  [ 95] getparam 1 .............................. <tConn>
+  [ 97] pusharglist 1 ........................... <tConn>
+  [ 99] objcall 622 ............................. <tConn.GetIntFrom()>
+  [102] pusharglistnoret 3 ...................... <tResult, #fieldType, tConn.GetIntFrom()>
+  [104] objcall 311 ............................. tResult.addProp(#fieldType, tConn.GetIntFrom())
+  [107] getlocal 0 .............................. <tResult>
+  [109] pusharglistnoret 1 ...................... <tResult>
+  [111] extcall 24 .............................. return tResult
+  [113] ret ..................................... exit
+  [114] ret
+end
+
+on parse_finished_instance me, tConn
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tResult = [:]
+  [  5] getlocal 0 .............................. <tResult>
+  [  7] pushsymb 429 ............................ <#id>
+  [ 10] getparam 1 .............................. <tConn>
+  [ 12] pusharglist 1 ........................... <tConn>
+  [ 14] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 17] pusharglistnoret 3 ...................... <tResult, #id, tConn.GetIntFrom()>
+  [ 19] objcall 311 ............................. tResult.addProp(#id, tConn.GetIntFrom())
+  [ 22] getlocal 0 .............................. <tResult>
+  [ 24] pushsymb 50 ............................. <#name>
+  [ 26] getparam 1 .............................. <tConn>
+  [ 28] pusharglist 1 ........................... <tConn>
+  [ 30] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 33] pusharglistnoret 3 ...................... <tResult, #name, tConn.GetStrFrom()>
+  [ 35] objcall 311 ............................. tResult.addProp(#name, tConn.GetStrFrom())
+  [ 38] getlocal 0 .............................. <tResult>
+  [ 40] pushsymb 698 ............................ <#host>
+  [ 43] pushsymb 50 ............................. <#name>
+  [ 45] getparam 1 .............................. <tConn>
+  [ 47] pusharglist 1 ........................... <tConn>
+  [ 49] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 52] pusharglist 2 ........................... <[#name: tConn.GetStrFrom()]>
+  [ 54] pushproplist ............................ <[#name: tConn.GetStrFrom()]>
+  [ 55] pusharglistnoret 3 ...................... <tResult, #host, [#name: tConn.GetStrFrom()]>
+  [ 57] objcall 311 ............................. tResult.addProp(#host, [#name: tConn.GetStrFrom()])
+  [ 60] getlocal 0 .............................. <tResult>
+  [ 62] pushsymb 639 ............................ <#state>
+  [ 65] pushsymb 633 ............................ <#finished>
+  [ 68] pusharglistnoret 3 ...................... <tResult, #state, #finished>
+  [ 70] objcall 311 ............................. tResult.addProp(#state, #finished)
+  [ 73] getlocal 0 .............................. <tResult>
+  [ 75] pushsymb 699 ............................ <#gameLength>
+  [ 78] getparam 1 .............................. <tConn>
+  [ 80] pusharglist 1 ........................... <tConn>
+  [ 82] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 85] pusharglistnoret 3 ...................... <tResult, #gameLength, tConn.GetIntFrom()>
+  [ 87] objcall 311 ............................. tResult.addProp(#gameLength, tConn.GetIntFrom())
+  [ 90] getlocal 0 .............................. <tResult>
+  [ 92] pushsymb 700 ............................ <#fieldType>
+  [ 95] getparam 1 .............................. <tConn>
+  [ 97] pusharglist 1 ........................... <tConn>
+  [ 99] objcall 622 ............................. <tConn.GetIntFrom()>
+  [102] pusharglistnoret 3 ...................... <tResult, #fieldType, tConn.GetIntFrom()>
+  [104] objcall 311 ............................. tResult.addProp(#fieldType, tConn.GetIntFrom())
+  [107] getlocal 0 .............................. <tResult>
+  [109] pusharglistnoret 1 ...................... <tResult>
+  [111] extcall 24 .............................. return tResult
+  [113] ret ..................................... exit
+  [114] ret
+end
+
+on parse_team_player me, tConn
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tResult = [:]
+  [  5] getlocal 0 .............................. <tResult>
+  [  7] pushsymb 429 ............................ <#id>
+  [ 10] getparam 1 .............................. <tConn>
+  [ 12] pusharglist 1 ........................... <tConn>
+  [ 14] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 17] pusharglistnoret 3 ...................... <tResult, #id, tConn.GetIntFrom()>
+  [ 19] objcall 311 ............................. tResult.addProp(#id, tConn.GetIntFrom())
+  [ 22] getlocal 0 .............................. <tResult>
+  [ 24] pushsymb 50 ............................. <#name>
+  [ 26] getparam 1 .............................. <tConn>
+  [ 28] pusharglist 1 ........................... <tConn>
+  [ 30] objcall 638 ............................. <tConn.GetStrFrom()>
+  [ 33] pusharglistnoret 3 ...................... <tResult, #name, tConn.GetStrFrom()>
+  [ 35] objcall 311 ............................. tResult.addProp(#name, tConn.GetStrFrom())
+  [ 38] getlocal 0 .............................. <tResult>
+  [ 40] pusharglistnoret 1 ...................... <tResult>
+  [ 42] extcall 24 .............................. return tResult
+  [ 44] ret ..................................... exit
+  [ 45] ret
+end
+
+on parse_gamestatus_player me, tConn
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tdata = [:]
+  [  5] getlocal 0 .............................. <tdata>
+  [  7] pushsymb 429 ............................ <#id>
+  [ 10] getparam 1 .............................. <tConn>
+  [ 12] pusharglist 1 ........................... <tConn>
+  [ 14] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 17] pusharglistnoret 3 ...................... <tdata, #id, tConn.GetIntFrom()>
+  [ 19] objcall 311 ............................. tdata.addProp(#id, tConn.GetIntFrom())
+  [ 22] getlocal 0 .............................. <tdata>
+  [ 24] pushsymb 701 ............................ <#locX>
+  [ 27] getparam 1 .............................. <tConn>
+  [ 29] pusharglist 1 ........................... <tConn>
+  [ 31] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 34] pusharglistnoret 3 ...................... <tdata, #locX, tConn.GetIntFrom()>
+  [ 36] objcall 311 ............................. tdata.addProp(#locX, tConn.GetIntFrom())
+  [ 39] getlocal 0 .............................. <tdata>
+  [ 41] pushsymb 702 ............................ <#locY>
+  [ 44] getparam 1 .............................. <tConn>
+  [ 46] pusharglist 1 ........................... <tConn>
+  [ 48] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 51] pusharglistnoret 3 ...................... <tdata, #locY, tConn.GetIntFrom()>
+  [ 53] objcall 311 ............................. tdata.addProp(#locY, tConn.GetIntFrom())
+  [ 56] getlocal 0 .............................. <tdata>
+  [ 58] pushsymb 434 ............................ <#dirBody>
+  [ 61] getparam 1 .............................. <tConn>
+  [ 63] pusharglist 1 ........................... <tConn>
+  [ 65] objcall 622 ............................. <tConn.GetIntFrom()>
+  [ 68] pusharglistnoret 3 ...................... <tdata, #dirBody, tConn.GetIntFrom()>
+  [ 70] objcall 311 ............................. tdata.addProp(#dirBody, tConn.GetIntFrom())
+  [ 73] getlocal 0 .............................. <tdata>
+  [ 75] pusharglistnoret 1 ...................... <tdata>
+  [ 77] extcall 24 .............................. return tdata
+  [ 79] ret ..................................... exit
+  [ 80] ret
+end

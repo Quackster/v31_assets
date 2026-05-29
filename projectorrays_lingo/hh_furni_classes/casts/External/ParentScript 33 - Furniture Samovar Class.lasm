@@ -1,0 +1,252 @@
+on prepare me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 12 .............................. return 1
+  [  6] ret
+end
+
+on select me
+  [  0] pushsymb 70 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 69 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 10] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 12] objcall 539 ............................. <getThread(#room).getComponent().getOwnUser()>
+  [ 15] setlocal 0 .............................. tUserObj = getThread(#room).getComponent().getOwnUser()
+  [ 17] getlocal 0 .............................. <tUserObj>
+  [ 19] pushzero ................................ <0>
+  [ 20] eq ...................................... <tUserObj = 0>
+  [ 21] jmpifz [ 30] ............................ if tUserObj = 0 then
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] pusharglistnoret 1 ...................... <1>
+  [ 28] extcall 12 .............................. return 1
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pushsymb 56 ............................. <#pDirection>
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] pusharglist 3 ........................... <me, #pDirection, 1>
+  [ 38] objcall 133 ............................. <me.pDirection[1]>
+  [ 40] peek 0 .................................. case me.pDirection[1] of
+  [ 42] pushint8 4 .............................. <4>
+  [ 44] eq
+  [ 45] jmpifz [134] ............................ (case) 4:
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getobjprop 62 ........................... <me.pLocX>
+  [ 52] getlocal 0 .............................. <tUserObj>
+  [ 54] getobjprop 62 ........................... <tUserObj.pLocX>
+  [ 56] eq ...................................... <me.pLocX = tUserObj.pLocX>
+  [ 57] getparam 0 .............................. <me>
+  [ 59] getobjprop 63 ........................... <me.pLocY>
+  [ 61] getlocal 0 .............................. <tUserObj>
+  [ 63] getobjprop 63 ........................... <tUserObj.pLocY>
+  [ 65] sub ..................................... <me.pLocY - tUserObj.pLocY>
+  [ 66] pushint8 1 .............................. <1>
+  [ 68] inv ..................................... <-1>
+  [ 69] eq ...................................... <(me.pLocY - tUserObj.pLocY) = -1>
+  [ 70] and ..................................... <(me.pLocX = tUserObj.pLocX) and ((me.pLocY - tUserObj.pLocY) = -1)>
+  [ 71] jmpifz [ 91] ............................ if (me.pLocX = tUserObj.pLocX) and ((me.pLocY - tUserObj.pLocY) = -1) then / else
+  [ 74] pusharglist 0 ........................... <>
+  [ 76] thebuiltin 17 ........................... <the doubleClick>
+  [ 78] jmpifz [ 88] ............................ if the doubleClick then
+  [ 81] getparam 0 .............................. <me>
+  [ 83] pusharglistnoret 1 ...................... <me>
+  [ 85] objcall 536 ............................. me.giveDrink()
+  [ 88] jmp [131]
+  [ 91] pushsymb 70 ............................. <#room>
+  [ 93] pusharglist 1 ........................... <#room>
+  [ 95] extcall 69 .............................. <getThread(#room)>
+  [ 97] pusharglist 1 ........................... <getThread(#room)>
+  [ 99] objcall 90 .............................. <getThread(#room).getComponent()>
+  [101] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [103] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [105] pushcons 0 .............................. <"MOVE">
+  [107] pushsymb 540 ............................ <#short>
+  [110] getparam 0 .............................. <me>
+  [112] getobjprop 62 ........................... <me.pLocX>
+  [114] pushsymb 540 ............................ <#short>
+  [117] getparam 0 .............................. <me>
+  [119] getobjprop 63 ........................... <me.pLocY>
+  [121] pushint8 1 .............................. <1>
+  [123] add ..................................... <me.pLocY + 1>
+  [124] pusharglist 4 ........................... <[#short: me.pLocX, #short: me.pLocY + 1]>
+  [126] pushproplist ............................ <[#short: me.pLocX, #short: me.pLocY + 1]>
+  [127] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "MOVE", [#short: me.pLocX, #short: me.pLocY + 1]>
+  [129] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("MOVE", [#short: me.pLocX, #short: me.pLocY + 1])
+  [131] jmp [410]
+  [134] peek 0
+  [136] pushzero ................................ <0>
+  [137] eq
+  [138] jmpifz [226] ............................ (case) 0:
+  [141] getparam 0 .............................. <me>
+  [143] getobjprop 62 ........................... <me.pLocX>
+  [145] getlocal 0 .............................. <tUserObj>
+  [147] getobjprop 62 ........................... <tUserObj.pLocX>
+  [149] eq ...................................... <me.pLocX = tUserObj.pLocX>
+  [150] getparam 0 .............................. <me>
+  [152] getobjprop 63 ........................... <me.pLocY>
+  [154] getlocal 0 .............................. <tUserObj>
+  [156] getobjprop 63 ........................... <tUserObj.pLocY>
+  [158] sub ..................................... <me.pLocY - tUserObj.pLocY>
+  [159] pushint8 1 .............................. <1>
+  [161] eq ...................................... <(me.pLocY - tUserObj.pLocY) = 1>
+  [162] and ..................................... <(me.pLocX = tUserObj.pLocX) and ((me.pLocY - tUserObj.pLocY) = 1)>
+  [163] jmpifz [183] ............................ if (me.pLocX = tUserObj.pLocX) and ((me.pLocY - tUserObj.pLocY) = 1) then / else
+  [166] pusharglist 0 ........................... <>
+  [168] thebuiltin 17 ........................... <the doubleClick>
+  [170] jmpifz [180] ............................ if the doubleClick then
+  [173] getparam 0 .............................. <me>
+  [175] pusharglistnoret 1 ...................... <me>
+  [177] objcall 536 ............................. me.giveDrink()
+  [180] jmp [223]
+  [183] pushsymb 70 ............................. <#room>
+  [185] pusharglist 1 ........................... <#room>
+  [187] extcall 69 .............................. <getThread(#room)>
+  [189] pusharglist 1 ........................... <getThread(#room)>
+  [191] objcall 90 .............................. <getThread(#room).getComponent()>
+  [193] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [195] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [197] pushcons 0 .............................. <"MOVE">
+  [199] pushsymb 540 ............................ <#short>
+  [202] getparam 0 .............................. <me>
+  [204] getobjprop 62 ........................... <me.pLocX>
+  [206] pushsymb 540 ............................ <#short>
+  [209] getparam 0 .............................. <me>
+  [211] getobjprop 63 ........................... <me.pLocY>
+  [213] pushint8 1 .............................. <1>
+  [215] sub ..................................... <me.pLocY - 1>
+  [216] pusharglist 4 ........................... <[#short: me.pLocX, #short: me.pLocY - 1]>
+  [218] pushproplist ............................ <[#short: me.pLocX, #short: me.pLocY - 1]>
+  [219] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "MOVE", [#short: me.pLocX, #short: me.pLocY - 1]>
+  [221] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("MOVE", [#short: me.pLocX, #short: me.pLocY - 1])
+  [223] jmp [410]
+  [226] peek 0
+  [228] pushint8 2 .............................. <2>
+  [230] eq
+  [231] jmpifz [320] ............................ (case) 2:
+  [234] getparam 0 .............................. <me>
+  [236] getobjprop 63 ........................... <me.pLocY>
+  [238] getlocal 0 .............................. <tUserObj>
+  [240] getobjprop 63 ........................... <tUserObj.pLocY>
+  [242] eq ...................................... <me.pLocY = tUserObj.pLocY>
+  [243] getparam 0 .............................. <me>
+  [245] getobjprop 62 ........................... <me.pLocX>
+  [247] getlocal 0 .............................. <tUserObj>
+  [249] getobjprop 62 ........................... <tUserObj.pLocX>
+  [251] sub ..................................... <me.pLocX - tUserObj.pLocX>
+  [252] pushint8 1 .............................. <1>
+  [254] inv ..................................... <-1>
+  [255] eq ...................................... <(me.pLocX - tUserObj.pLocX) = -1>
+  [256] and ..................................... <(me.pLocY = tUserObj.pLocY) and ((me.pLocX - tUserObj.pLocX) = -1)>
+  [257] jmpifz [277] ............................ if (me.pLocY = tUserObj.pLocY) and ((me.pLocX - tUserObj.pLocX) = -1) then / else
+  [260] pusharglist 0 ........................... <>
+  [262] thebuiltin 17 ........................... <the doubleClick>
+  [264] jmpifz [274] ............................ if the doubleClick then
+  [267] getparam 0 .............................. <me>
+  [269] pusharglistnoret 1 ...................... <me>
+  [271] objcall 536 ............................. me.giveDrink()
+  [274] jmp [317]
+  [277] pushsymb 70 ............................. <#room>
+  [279] pusharglist 1 ........................... <#room>
+  [281] extcall 69 .............................. <getThread(#room)>
+  [283] pusharglist 1 ........................... <getThread(#room)>
+  [285] objcall 90 .............................. <getThread(#room).getComponent()>
+  [287] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [289] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [291] pushcons 0 .............................. <"MOVE">
+  [293] pushsymb 540 ............................ <#short>
+  [296] getparam 0 .............................. <me>
+  [298] getobjprop 62 ........................... <me.pLocX>
+  [300] pushint8 1 .............................. <1>
+  [302] add ..................................... <me.pLocX + 1>
+  [303] pushsymb 540 ............................ <#short>
+  [306] getparam 0 .............................. <me>
+  [308] getobjprop 63 ........................... <me.pLocY>
+  [310] pusharglist 4 ........................... <[#short: me.pLocX + 1, #short: me.pLocY]>
+  [312] pushproplist ............................ <[#short: me.pLocX + 1, #short: me.pLocY]>
+  [313] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "MOVE", [#short: me.pLocX + 1, #short: me.pLocY]>
+  [315] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("MOVE", [#short: me.pLocX + 1, #short: me.pLocY])
+  [317] jmp [410]
+  [320] peek 0
+  [322] pushint8 6 .............................. <6>
+  [324] eq
+  [325] jmpifz [410] ............................ (case) 6:
+  [328] getparam 0 .............................. <me>
+  [330] getobjprop 63 ........................... <me.pLocY>
+  [332] getlocal 0 .............................. <tUserObj>
+  [334] getobjprop 63 ........................... <tUserObj.pLocY>
+  [336] eq ...................................... <me.pLocY = tUserObj.pLocY>
+  [337] getparam 0 .............................. <me>
+  [339] getobjprop 62 ........................... <me.pLocX>
+  [341] getlocal 0 .............................. <tUserObj>
+  [343] getobjprop 62 ........................... <tUserObj.pLocX>
+  [345] sub ..................................... <me.pLocX - tUserObj.pLocX>
+  [346] pushint8 1 .............................. <1>
+  [348] eq ...................................... <(me.pLocX - tUserObj.pLocX) = 1>
+  [349] and ..................................... <(me.pLocY = tUserObj.pLocY) and ((me.pLocX - tUserObj.pLocX) = 1)>
+  [350] jmpifz [370] ............................ if (me.pLocY = tUserObj.pLocY) and ((me.pLocX - tUserObj.pLocX) = 1) then / else
+  [353] pusharglist 0 ........................... <>
+  [355] thebuiltin 17 ........................... <the doubleClick>
+  [357] jmpifz [367] ............................ if the doubleClick then
+  [360] getparam 0 .............................. <me>
+  [362] pusharglistnoret 1 ...................... <me>
+  [364] objcall 536 ............................. me.giveDrink()
+  [367] jmp [410]
+  [370] pushsymb 70 ............................. <#room>
+  [372] pusharglist 1 ........................... <#room>
+  [374] extcall 69 .............................. <getThread(#room)>
+  [376] pusharglist 1 ........................... <getThread(#room)>
+  [378] objcall 90 .............................. <getThread(#room).getComponent()>
+  [380] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [382] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [384] pushcons 0 .............................. <"MOVE">
+  [386] pushsymb 540 ............................ <#short>
+  [389] getparam 0 .............................. <me>
+  [391] getobjprop 62 ........................... <me.pLocX>
+  [393] pushint8 1 .............................. <1>
+  [395] sub ..................................... <me.pLocX - 1>
+  [396] pushsymb 540 ............................ <#short>
+  [399] getparam 0 .............................. <me>
+  [401] getobjprop 63 ........................... <me.pLocY>
+  [403] pusharglist 4 ........................... <[#short: me.pLocX - 1, #short: me.pLocY]>
+  [405] pushproplist ............................ <[#short: me.pLocX - 1, #short: me.pLocY]>
+  [406] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "MOVE", [#short: me.pLocX - 1, #short: me.pLocY]>
+  [408] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("MOVE", [#short: me.pLocX - 1, #short: me.pLocY])
+  [410] pop 1 ................................... end case
+  [412] pushint8 1 .............................. <1>
+  [414] pusharglistnoret 1 ...................... <1>
+  [416] extcall 12 .............................. return 1
+  [418] ret
+end
+
+on giveDrink me
+  [  0] pushsymb 70 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 69 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 10] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 12] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 14] setlocal 0 .............................. tConnection = getThread(#room).getComponent().getRoomConnection()
+  [ 16] getlocal 0 .............................. <tConnection>
+  [ 18] pushzero ................................ <0>
+  [ 19] eq ...................................... <tConnection = 0>
+  [ 20] jmpifz [ 28] ............................ if tConnection = 0 then
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 12 .............................. return 0
+  [ 28] getlocal 0 .............................. <tConnection>
+  [ 30] pushcons 1 .............................. <"USEFURNITURE">
+  [ 32] pushsymb 136 ............................ <#integer>
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pusharglist 1 ........................... <me>
+  [ 38] objcall 21 .............................. <me.getID()>
+  [ 40] pusharglist 1 ........................... <me.getID()>
+  [ 42] extcall 136 ............................. <integer(me.getID())>
+  [ 44] pushsymb 136 ............................ <#integer>
+  [ 46] pushzero ................................ <0>
+  [ 47] pusharglist 4 ........................... <[#integer: integer(me.getID()), #integer: 0]>
+  [ 49] pushproplist ............................ <[#integer: integer(me.getID()), #integer: 0]>
+  [ 50] pusharglistnoret 3 ...................... <tConnection, "USEFURNITURE", [#integer: integer(me.getID()), #integer: 0]>
+  [ 52] objcall 137 ............................. tConnection.send("USEFURNITURE", [#integer: integer(me.getID()), #integer: 0])
+  [ 54] ret
+end

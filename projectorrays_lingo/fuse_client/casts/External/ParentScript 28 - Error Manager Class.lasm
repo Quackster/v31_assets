@@ -1,0 +1,1245 @@
+property pDebugLevel, pErrorCache, pCacheSize, pErrorDialogLevel, pErrorLevelList, pFatalReported, pFatalReportParamOrder, pClientErrorList, pServerErrorList
+
+on construct me
+  [  0] getmovieprop 96 ......................... <the runMode>
+  [  2] pushcons 0 .............................. <"Author">
+  [  4] containsstr ............................. <the runMode contains "Author">
+  [  5] not ..................................... <not (the runMode contains "Author")>
+  [  6] jmpifz [ 14] ............................ if not (the runMode contains "Author") then
+  [  9] getparam 0 .............................. <me>
+  [ 11] setmovieprop 726 ........................ the alertHook = me
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] setprop 732 ............................. pDebugLevel = 1
+  [ 19] pushcons 1 .............................. <EMPTY>
+  [ 21] setprop 733 ............................. pErrorCache = EMPTY
+  [ 24] pushint8 30 ............................. <30>
+  [ 26] setprop 734 ............................. pCacheSize = 30
+  [ 29] pushzero ................................ <0>
+  [ 30] setprop 735 ............................. pFatalReported = 0
+  [ 33] pusharglist 0 ........................... <[]>
+  [ 35] pushlist ................................ <[]>
+  [ 36] setprop 736 ............................. pClientErrorList = []
+  [ 39] pusharglist 0 ........................... <[]>
+  [ 41] pushlist ................................ <[]>
+  [ 42] setprop 737 ............................. pServerErrorList = []
+  [ 45] pushsymb 718 ............................ <#minor>
+  [ 48] pushsymb 41 ............................. <#major>
+  [ 50] pushsymb 739 ............................ <#critical>
+  [ 53] pusharglist 3 ........................... <[#minor, #major, #critical]>
+  [ 55] pushlist ................................ <[#minor, #major, #critical]>
+  [ 56] setprop 738 ............................. pErrorLevelList = [#minor, #major, #critical]
+  [ 59] pushcons 2 .............................. <"client.debug.level">
+  [ 61] pusharglist 1 ........................... <"client.debug.level">
+  [ 63] extcall 405 ............................. <variableExists("client.debug.level")>
+  [ 66] not ..................................... <not variableExists("client.debug.level")>
+  [ 67] jmpifz [ 88] ............................ if not variableExists("client.debug.level") then / else
+  [ 70] getprop 738 ............................. <pErrorLevelList>
+  [ 73] getprop 738 ............................. <pErrorLevelList>
+  [ 76] getobjprop 23 ........................... <pErrorLevelList.count>
+  [ 78] pusharglist 2 ........................... <pErrorLevelList, pErrorLevelList.count>
+  [ 80] objcall 56 .............................. <pErrorLevelList[pErrorLevelList.count]>
+  [ 82] setprop 740 ............................. pErrorDialogLevel = pErrorLevelList[pErrorLevelList.count]
+  [ 85] jmp [162]
+  [ 88] pushcons 2 .............................. <"client.debug.level">
+  [ 90] pusharglist 1 ........................... <"client.debug.level">
+  [ 92] extcall 399 ............................. <getVariable("client.debug.level")>
+  [ 95] setprop 740 ............................. pErrorDialogLevel = getVariable("client.debug.level")
+  [ 98] getprop 740 ............................. <pErrorDialogLevel>
+  [101] pusharglist 1 ........................... <pErrorDialogLevel>
+  [103] extcall 499 ............................. <ilk(pErrorDialogLevel)>
+  [106] pushsymb 616 ............................ <#symbol>
+  [109] nteq .................................... <ilk(pErrorDialogLevel) <> #symbol>
+  [110] jmpifz [131] ............................ if ilk(pErrorDialogLevel) <> #symbol then / else
+  [113] getprop 738 ............................. <pErrorLevelList>
+  [116] getprop 738 ............................. <pErrorLevelList>
+  [119] getobjprop 23 ........................... <pErrorLevelList.count>
+  [121] pusharglist 2 ........................... <pErrorLevelList, pErrorLevelList.count>
+  [123] objcall 56 .............................. <pErrorLevelList[pErrorLevelList.count]>
+  [125] setprop 740 ............................. pErrorDialogLevel = pErrorLevelList[pErrorLevelList.count]
+  [128] jmp [162]
+  [131] getprop 738 ............................. <pErrorLevelList>
+  [134] getprop 740 ............................. <pErrorDialogLevel>
+  [137] pusharglist 2 ........................... <pErrorLevelList, pErrorDialogLevel>
+  [139] objcall 741 ............................. <pErrorLevelList.findPos(pErrorDialogLevel)>
+  [142] pushzero ................................ <0>
+  [143] eq ...................................... <pErrorLevelList.findPos(pErrorDialogLevel) = 0>
+  [144] jmpifz [162] ............................ if pErrorLevelList.findPos(pErrorDialogLevel) = 0 then
+  [147] getprop 738 ............................. <pErrorLevelList>
+  [150] getprop 738 ............................. <pErrorLevelList>
+  [153] getobjprop 23 ........................... <pErrorLevelList.count>
+  [155] pusharglist 2 ........................... <pErrorLevelList, pErrorLevelList.count>
+  [157] objcall 56 .............................. <pErrorLevelList[pErrorLevelList.count]>
+  [159] setprop 740 ............................. pErrorDialogLevel = pErrorLevelList[pErrorLevelList.count]
+  [162] pushcons 3 .............................. <"error">
+  [164] pushcons 4 .............................. <"version">
+  [166] pushcons 5 .............................. <"build">
+  [168] pushcons 6 .............................. <"os">
+  [170] pushcons 7 .............................. <"host">
+  [172] pushcons 8 .............................. <"port">
+  [174] pushcons 9 .............................. <"client_version">
+  [176] pushcons 10 ............................. <"mus_errorcode">
+  [178] pushcons 11 ............................. <"error_id">
+  [180] pusharglist 9 ........................... <["error", "version", "build", "os", "host", "port", "client_version", "mus_errorcode", "error_id"]>
+  [182] pushlist ................................ <["error", "version", "build", "os", "host", "port", "client_version", "mus_errorcode", "error_id"]>
+  [183] setprop 742 ............................. pFatalReportParamOrder = ["error", "version", "build", "os", "host", "port", "client_version", "mus_errorcode", "error_id"]
+  [186] pushint8 1 .............................. <1>
+  [188] pusharglistnoret 1 ...................... <1>
+  [190] extcall 26 .............................. return 1
+  [192] ret
+end
+
+on deconstruct me
+  [  0] pushzero ................................ <0>
+  [  1] setmovieprop 726 ........................ the alertHook = 0
+  [  4] pushint8 1 .............................. <1>
+  [  6] pusharglistnoret 1 ...................... <1>
+  [  8] extcall 26 .............................. return 1
+  [ 10] ret
+end
+
+on error me, tObject, tMsg, tMethod, tErrorLevel
+  [  0] getparam 1 .............................. <tObject>
+  [  2] pusharglist 1 ........................... <tObject>
+  [  4] extcall 126 ............................. <objectp(tObject)>
+  [  6] jmpifz [ 71] ............................ if objectp(tObject) then / else
+  [  9] getparam 1 .............................. <tObject>
+  [ 11] pusharglist 1 ........................... <tObject>
+  [ 13] extcall 639 ............................. <string(tObject)>
+  [ 16] setparam 1 .............................. tObject = string(tObject)
+  [ 18] getparam 1 .............................. <tObject>
+  [ 20] pushsymb 314 ............................ <#word>
+  [ 23] pushint8 2 .............................. <2>
+  [ 25] getparam 1 .............................. <tObject>
+  [ 27] pushsymb 314 ............................ <#word>
+  [ 30] pusharglist 2 ........................... <tObject, #word>
+  [ 32] objcall 23 .............................. <tObject.word.count>
+  [ 34] pushint8 2 .............................. <2>
+  [ 36] sub ..................................... <tObject.word.count - 2>
+  [ 37] pusharglist 4 ........................... <tObject, #word, 2, tObject.word.count - 2>
+  [ 39] objcall 315 ............................. <tObject.word[2..tObject.word.count - 2]>
+  [ 42] setparam 1 .............................. tObject = tObject.word[2..tObject.word.count - 2]
+  [ 44] getparam 1 .............................. <tObject>
+  [ 46] pushsymb 316 ............................ <#char>
+  [ 49] pushint8 2 .............................. <2>
+  [ 51] getparam 1 .............................. <tObject>
+  [ 53] pusharglist 1 ........................... <tObject>
+  [ 55] extcall 318 ............................. <length(tObject)>
+  [ 58] pushint8 1 .............................. <1>
+  [ 60] sub ..................................... <length(tObject) - 1>
+  [ 61] pusharglist 4 ........................... <tObject, #char, 2, length(tObject) - 1>
+  [ 63] objcall 315 ............................. <tObject.char[2..length(tObject) - 1]>
+  [ 66] setparam 1 .............................. tObject = tObject.char[2..length(tObject) - 1]
+  [ 68] jmp [ 75]
+  [ 71] pushcons 12 ............................. <"Unknown">
+  [ 73] setparam 1 .............................. tObject = "Unknown"
+  [ 75] getparam 2 .............................. <tMsg>
+  [ 77] pusharglist 1 ........................... <tMsg>
+  [ 79] extcall 39 .............................. <stringp(tMsg)>
+  [ 81] not ..................................... <not stringp(tMsg)>
+  [ 82] jmpifz [ 89] ............................ if not stringp(tMsg) then
+  [ 85] pushcons 12 ............................. <"Unknown">
+  [ 87] setparam 2 .............................. tMsg = "Unknown"
+  [ 89] getparam 3 .............................. <tMethod>
+  [ 91] pusharglist 1 ........................... <tMethod>
+  [ 93] extcall 48 .............................. <symbolp(tMethod)>
+  [ 95] not ..................................... <not symbolp(tMethod)>
+  [ 96] jmpifz [103] ............................ if not symbolp(tMethod) then
+  [ 99] pushcons 12 ............................. <"Unknown">
+  [101] setparam 3 .............................. tMethod = "Unknown"
+  [103] pushcons 13 ............................. <RETURN>
+  [105] setlocal 0 .............................. tError = RETURN
+  [107] getlocal 0 .............................. <tError>
+  [109] pushcons 14 ............................. <TAB>
+  [111] joinstr ................................. <tError & TAB>
+  [112] pushcons 15 ............................. <"Time:   ">
+  [114] joinpadstr .............................. <tError & TAB && "Time:   ">
+  [115] pushint8 8 .............................. <8>
+  [117] get 0 ................................... <the long time>
+  [119] joinpadstr .............................. <tError & TAB && "Time:   " && the long time>
+  [120] pushcons 13 ............................. <RETURN>
+  [122] joinstr ................................. <tError & TAB && "Time:   " && the long time & RETURN>
+  [123] setlocal 0 .............................. tError = tError & TAB && "Time:   " && the long time & RETURN
+  [125] getlocal 0 .............................. <tError>
+  [127] pushcons 14 ............................. <TAB>
+  [129] joinstr ................................. <tError & TAB>
+  [130] pushcons 16 ............................. <"Method: ">
+  [132] joinpadstr .............................. <tError & TAB && "Method: ">
+  [133] getparam 3 .............................. <tMethod>
+  [135] joinpadstr .............................. <tError & TAB && "Method: " && tMethod>
+  [136] pushcons 13 ............................. <RETURN>
+  [138] joinstr ................................. <tError & TAB && "Method: " && tMethod & RETURN>
+  [139] setlocal 0 .............................. tError = tError & TAB && "Method: " && tMethod & RETURN
+  [141] getlocal 0 .............................. <tError>
+  [143] pushcons 14 ............................. <TAB>
+  [145] joinstr ................................. <tError & TAB>
+  [146] pushcons 17 ............................. <"Object: ">
+  [148] joinpadstr .............................. <tError & TAB && "Object: ">
+  [149] getparam 1 .............................. <tObject>
+  [151] joinpadstr .............................. <tError & TAB && "Object: " && tObject>
+  [152] pushcons 13 ............................. <RETURN>
+  [154] joinstr ................................. <tError & TAB && "Object: " && tObject & RETURN>
+  [155] setlocal 0 .............................. tError = tError & TAB && "Object: " && tObject & RETURN
+  [157] getlocal 0 .............................. <tError>
+  [159] pushcons 14 ............................. <TAB>
+  [161] joinstr ................................. <tError & TAB>
+  [162] pushcons 18 ............................. <"Message:">
+  [164] joinpadstr .............................. <tError & TAB && "Message:">
+  [165] getparam 2 .............................. <tMsg>
+  [167] pushsymb 644 ............................ <#line>
+  [170] pushint8 1 .............................. <1>
+  [172] pusharglist 3 ........................... <tMsg, #line, 1>
+  [174] objcall 315 ............................. <tMsg.line[1]>
+  [177] joinpadstr .............................. <tError & TAB && "Message:" && tMsg.line[1]>
+  [178] pushcons 13 ............................. <RETURN>
+  [180] joinstr ................................. <tError & TAB && "Message:" && tMsg.line[1] & RETURN>
+  [181] setlocal 0 .............................. tError = tError & TAB && "Message:" && tMsg.line[1] & RETURN
+  [183] pushint8 8 .............................. <8>
+  [185] get 0 ................................... <the long time>
+  [187] pushcons 19 ............................. <"-">
+  [189] joinstr ................................. <the long time & "-">
+  [190] getparam 3 .............................. <tMethod>
+  [192] joinstr ................................. <the long time & "-" & tMethod>
+  [193] pushcons 19 ............................. <"-">
+  [195] joinstr ................................. <the long time & "-" & tMethod & "-">
+  [196] getparam 1 .............................. <tObject>
+  [198] joinstr ................................. <the long time & "-" & tMethod & "-" & tObject>
+  [199] pushcons 19 ............................. <"-">
+  [201] joinstr ................................. <the long time & "-" & tMethod & "-" & tObject & "-">
+  [202] getparam 2 .............................. <tMsg>
+  [204] pushsymb 644 ............................ <#line>
+  [207] pushint8 1 .............................. <1>
+  [209] pusharglist 3 ........................... <tMsg, #line, 1>
+  [211] objcall 315 ............................. <tMsg.line[1]>
+  [214] joinstr ................................. <the long time & "-" & tMethod & "-" & tObject & "-" & tMsg.line[1]>
+  [215] setlocal 1 .............................. tErrorStr = the long time & "-" & tMethod & "-" & tObject & "-" & tMsg.line[1]
+  [217] getprop 736 ............................. <pClientErrorList>
+  [220] getlocal 1 .............................. <tErrorStr>
+  [222] pusharglistnoret 2 ...................... <pClientErrorList, tErrorStr>
+  [224] objcall 135 ............................. pClientErrorList.add(tErrorStr)
+  [226] getparam 2 .............................. <tMsg>
+  [228] pushsymb 644 ............................ <#line>
+  [231] pusharglist 2 ........................... <tMsg, #line>
+  [233] objcall 23 .............................. <tMsg.line.count>
+  [235] pushint8 1 .............................. <1>
+  [237] gt ...................................... <tMsg.line.count > 1>
+  [238] jmpifz [295] ............................ if tMsg.line.count > 1 then
+  [241] pushint8 2 .............................. <2>
+  [243] setlocal 2
+  [245] getlocal 2
+  [247] getparam 2 .............................. <tMsg>
+  [249] pushsymb 644 ............................ <#line>
+  [252] pusharglist 2 ........................... <tMsg, #line>
+  [254] objcall 23 .............................. <tMsg.line.count>
+  [256] lteq
+  [257] jmpifz [295] ............................ repeat with i = 2 to tMsg.line.count
+  [260] getlocal 0 .............................. <tError>
+  [262] pushcons 14 ............................. <TAB>
+  [264] joinstr ................................. <tError & TAB>
+  [265] pushcons 20 ............................. <"        ">
+  [267] joinpadstr .............................. <tError & TAB && "        ">
+  [268] getparam 2 .............................. <tMsg>
+  [270] pushsymb 644 ............................ <#line>
+  [273] getlocal 2 .............................. <i>
+  [275] pusharglist 3 ........................... <tMsg, #line, i>
+  [277] objcall 315 ............................. <tMsg.line[i]>
+  [280] joinpadstr .............................. <tError & TAB && "        " && tMsg.line[i]>
+  [281] pushcons 13 ............................. <RETURN>
+  [283] joinstr ................................. <tError & TAB && "        " && tMsg.line[i] & RETURN>
+  [284] setlocal 0 .............................. tError = tError & TAB && "        " && tMsg.line[i] & RETURN
+  [286] pushint8 1
+  [288] getlocal 2
+  [290] add
+  [291] setlocal 2
+  [293] endrepeat [245]
+  [295] getprop 733 ............................. <pErrorCache>
+  [298] getlocal 0 .............................. <tError>
+  [300] joinstr ................................. <pErrorCache & tError>
+  [301] setprop 733 ............................. pErrorCache = pErrorCache & tError
+  [304] getprop 733 ............................. <pErrorCache>
+  [307] pushsymb 644 ............................ <#line>
+  [310] pusharglist 2 ........................... <pErrorCache, #line>
+  [312] objcall 23 .............................. <pErrorCache.line.count>
+  [314] getprop 734 ............................. <pCacheSize>
+  [317] gt ...................................... <pErrorCache.line.count > pCacheSize>
+  [318] jmpifz [359] ............................ if pErrorCache.line.count > pCacheSize then
+  [321] getprop 733 ............................. <pErrorCache>
+  [324] pushsymb 644 ............................ <#line>
+  [327] getprop 733 ............................. <pErrorCache>
+  [330] pushsymb 644 ............................ <#line>
+  [333] pusharglist 2 ........................... <pErrorCache, #line>
+  [335] objcall 23 .............................. <pErrorCache.line.count>
+  [337] getprop 734 ............................. <pCacheSize>
+  [340] sub ..................................... <pErrorCache.line.count - pCacheSize>
+  [341] getprop 733 ............................. <pErrorCache>
+  [344] pushsymb 644 ............................ <#line>
+  [347] pusharglist 2 ........................... <pErrorCache, #line>
+  [349] objcall 23 .............................. <pErrorCache.line.count>
+  [351] pusharglist 4 ........................... <pErrorCache, #line, pErrorCache.line.count - pCacheSize, pErrorCache.line.count>
+  [353] objcall 315 ............................. <pErrorCache.line[pErrorCache.line.count - pCacheSize..pErrorCache.line.count]>
+  [356] setprop 733 ............................. pErrorCache = pErrorCache.line[pErrorCache.line.count - pCacheSize..pErrorCache.line.count]
+  [359] getprop 732 ............................. <pDebugLevel>
+  [362] peek 0 .................................. case pDebugLevel of
+  [364] pushint8 1 .............................. <1>
+  [366] eq
+  [367] jmpifz [383] ............................ (case) 1:
+  [370] pushcons 21 ............................. <"Error:">
+  [372] getlocal 0 .............................. <tError>
+  [374] joinstr ................................. <"Error:" & tError>
+  [375] pusharglistnoret 1 ...................... <"Error:" & tError>
+  [377] extcall 690 ............................. put "Error:" & tError
+  [380] jmp [438]
+  [383] peek 0
+  [385] pushint8 2 .............................. <2>
+  [387] eq
+  [388] jmpifz [404] ............................ (case) 2:
+  [391] pushcons 21 ............................. <"Error:">
+  [393] getlocal 0 .............................. <tError>
+  [395] joinstr ................................. <"Error:" & tError>
+  [396] pusharglistnoret 1 ...................... <"Error:" & tError>
+  [398] extcall 690 ............................. put "Error:" & tError
+  [401] jmp [438]
+  [404] peek 0
+  [406] pushint8 3 .............................. <3>
+  [408] eq
+  [409] jmpifz [428] ............................ (case) 3:
+  [412] pushsymb 743 ............................ <#debugdata>
+  [415] pushcons 22 ............................. <"Error: ">
+  [417] getlocal 0 .............................. <tError>
+  [419] joinstr ................................. <"Error: " & tError>
+  [420] pusharglistnoret 2 ...................... <#debugdata, "Error: " & tError>
+  [422] extcall 384 ............................. executeMessage(#debugdata, "Error: " & tError)
+  [425] jmp [438] ............................... (case) otherwise:
+  [428] pushcons 21 ............................. <"Error:">
+  [430] getlocal 0 .............................. <tError>
+  [432] joinstr ................................. <"Error:" & tError>
+  [433] pusharglistnoret 1 ...................... <"Error:" & tError>
+  [435] extcall 690 ............................. put "Error:" & tError
+  [438] pop 1 ................................... end case
+  [440] getparam 4 .............................. <tErrorLevel>
+  [442] pusharglist 1 ........................... <tErrorLevel>
+  [444] extcall 21 .............................. <voidp(tErrorLevel)>
+  [446] jmpifz [463] ............................ if voidp(tErrorLevel) then / else
+  [449] getprop 738 ............................. <pErrorLevelList>
+  [452] pushint8 1 .............................. <1>
+  [454] pusharglist 2 ........................... <pErrorLevelList, 1>
+  [456] objcall 56 .............................. <pErrorLevelList[1]>
+  [458] setparam 4 .............................. tErrorLevel = pErrorLevelList[1]
+  [460] jmp [488]
+  [463] getparam 4 .............................. <tErrorLevel>
+  [465] pusharglist 1 ........................... <tErrorLevel>
+  [467] extcall 499 ............................. <ilk(tErrorLevel)>
+  [470] pushsymb 616 ............................ <#symbol>
+  [473] nteq .................................... <ilk(tErrorLevel) <> #symbol>
+  [474] jmpifz [488] ............................ if ilk(tErrorLevel) <> #symbol then
+  [477] getprop 738 ............................. <pErrorLevelList>
+  [480] pushint8 1 .............................. <1>
+  [482] pusharglist 2 ........................... <pErrorLevelList, 1>
+  [484] objcall 56 .............................. <pErrorLevelList[1]>
+  [486] setparam 4 .............................. tErrorLevel = pErrorLevelList[1]
+  [488] getprop 738 ............................. <pErrorLevelList>
+  [491] getparam 4 .............................. <tErrorLevel>
+  [493] pusharglist 2 ........................... <pErrorLevelList, tErrorLevel>
+  [495] objcall 741 ............................. <pErrorLevelList.findPos(tErrorLevel)>
+  [498] getprop 738 ............................. <pErrorLevelList>
+  [501] getprop 740 ............................. <pErrorDialogLevel>
+  [504] pusharglist 2 ........................... <pErrorLevelList, pErrorDialogLevel>
+  [506] objcall 741 ............................. <pErrorLevelList.findPos(pErrorDialogLevel)>
+  [509] gteq .................................... <pErrorLevelList.findPos(tErrorLevel) >= pErrorLevelList.findPos(pErrorDialogLevel)>
+  [510] jmpifz [571] ............................ if pErrorLevelList.findPos(tErrorLevel) >= pErrorLevelList.findPos(pErrorDialogLevel) then
+  [513] pushcons 16 ............................. <"Method: ">
+  [515] getparam 3 .............................. <tMethod>
+  [517] joinpadstr .............................. <"Method: " && tMethod>
+  [518] pushcons 13 ............................. <RETURN>
+  [520] joinstr ................................. <"Method: " && tMethod & RETURN>
+  [521] setlocal 0 .............................. tError = "Method: " && tMethod & RETURN
+  [523] getlocal 0 .............................. <tError>
+  [525] pushcons 17 ............................. <"Object: ">
+  [527] joinstr ................................. <tError & "Object: ">
+  [528] getparam 1 .............................. <tObject>
+  [530] joinpadstr .............................. <tError & "Object: " && tObject>
+  [531] pushcons 13 ............................. <RETURN>
+  [533] joinstr ................................. <tError & "Object: " && tObject & RETURN>
+  [534] setlocal 0 .............................. tError = tError & "Object: " && tObject & RETURN
+  [536] getlocal 0 .............................. <tError>
+  [538] pushcons 18 ............................. <"Message:">
+  [540] joinstr ................................. <tError & "Message:">
+  [541] getparam 2 .............................. <tMsg>
+  [543] pushsymb 644 ............................ <#line>
+  [546] pushint8 1 .............................. <1>
+  [548] pusharglist 3 ........................... <tMsg, #line, 1>
+  [550] objcall 315 ............................. <tMsg.line[1]>
+  [553] joinpadstr .............................. <tError & "Message:" && tMsg.line[1]>
+  [554] pushcons 13 ............................. <RETURN>
+  [556] joinstr ................................. <tError & "Message:" && tMsg.line[1] & RETURN>
+  [557] setlocal 0 .............................. tError = tError & "Message:" && tMsg.line[1] & RETURN
+  [559] pushsymb 744 ............................ <#showErrorMessage>
+  [562] pushcons 23 ............................. <"client">
+  [564] getlocal 0 .............................. <tError>
+  [566] pusharglistnoret 3 ...................... <#showErrorMessage, "client", tError>
+  [568] extcall 384 ............................. executeMessage(#showErrorMessage, "client", tError)
+  [571] pushzero ................................ <0>
+  [572] pusharglistnoret 1 ...................... <0>
+  [574] extcall 26 .............................. return 0
+  [576] ret
+end
+
+on serverError me, tErrorList
+  [  0] getparam 1 .............................. <tErrorList>
+  [  2] pusharglist 1 ........................... <tErrorList>
+  [  4] extcall 499 ............................. <ilk(tErrorList)>
+  [  7] pushsymb 500 ............................ <#propList>
+  [ 10] eq ...................................... <ilk(tErrorList) = #propList>
+  [ 11] jmpifz [ 60] ............................ if ilk(tErrorList) = #propList then
+  [ 14] getparam 1 .............................. <tErrorList>
+  [ 16] pushsymb 747 ............................ <#errorId>
+  [ 19] pusharglist 2 ........................... <tErrorList, #errorId>
+  [ 21] objcall 56 .............................. <tErrorList[#errorId]>
+  [ 23] pushcons 19 ............................. <"-">
+  [ 25] joinstr ................................. <tErrorList[#errorId] & "-">
+  [ 26] getparam 1 .............................. <tErrorList>
+  [ 28] pushsymb 748 ............................ <#errorMsgId>
+  [ 31] pusharglist 2 ........................... <tErrorList, #errorMsgId>
+  [ 33] objcall 56 .............................. <tErrorList[#errorMsgId]>
+  [ 35] joinstr ................................. <tErrorList[#errorId] & "-" & tErrorList[#errorMsgId]>
+  [ 36] pushcons 19 ............................. <"-">
+  [ 38] joinstr ................................. <tErrorList[#errorId] & "-" & tErrorList[#errorMsgId] & "-">
+  [ 39] getparam 1 .............................. <tErrorList>
+  [ 41] pushsymb 749 ............................ <#time>
+  [ 44] pusharglist 2 ........................... <tErrorList, #time>
+  [ 46] objcall 56 .............................. <tErrorList[#time]>
+  [ 48] joinstr ................................. <tErrorList[#errorId] & "-" & tErrorList[#errorMsgId] & "-" & tErrorList[#time]>
+  [ 49] setlocal 0 .............................. tErrorStr = tErrorList[#errorId] & "-" & tErrorList[#errorMsgId] & "-" & tErrorList[#time]
+  [ 51] getprop 737 ............................. <pServerErrorList>
+  [ 54] getlocal 0 .............................. <tErrorStr>
+  [ 56] pusharglistnoret 2 ...................... <pServerErrorList, tErrorStr>
+  [ 58] objcall 135 ............................. pServerErrorList.add(tErrorStr)
+  [ 60] ret
+end
+
+on getClientErrors me
+  [  0] pushcons 1 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tErrorStr = EMPTY
+  [  4] getprop 736 ............................. <pClientErrorList>
+  [  7] peek 0
+  [  9] pusharglist 1
+  [ 11] extcall 23
+  [ 13] pushint8 1
+  [ 15] peek 0
+  [ 17] peek 2
+  [ 19] lteq
+  [ 20] jmpifz [ 48] ............................ repeat with tError in pClientErrorList
+  [ 23] peek 2
+  [ 25] peek 1
+  [ 27] pusharglist 2
+  [ 29] extcall 56
+  [ 31] setlocal 1
+  [ 33] getlocal 0 .............................. <tErrorStr>
+  [ 35] getlocal 1 .............................. <tError>
+  [ 37] joinstr ................................. <tErrorStr & tError>
+  [ 38] pushcons 24 ............................. <";">
+  [ 40] joinstr ................................. <tErrorStr & tError & ";">
+  [ 41] setlocal 0 .............................. tErrorStr = tErrorStr & tError & ";"
+  [ 43] pushint8 1
+  [ 45] add
+  [ 46] endrepeat [ 15]
+  [ 48] pop 3
+  [ 50] pushint16 128 ........................... <128>
+  [ 53] setlocal 2 .............................. tMaxLength = 128
+  [ 55] getlocal 0 .............................. <tErrorStr>
+  [ 57] getlocal 0 .............................. <tErrorStr>
+  [ 59] getobjprop 318 .......................... <tErrorStr.length>
+  [ 62] getlocal 2 .............................. <tMaxLength>
+  [ 64] sub ..................................... <tErrorStr.length - tMaxLength>
+  [ 65] getlocal 0 .............................. <tErrorStr>
+  [ 67] getobjprop 318 .......................... <tErrorStr.length>
+  [ 70] pusharglist 3 ........................... <tErrorStr, tErrorStr.length - tMaxLength, tErrorStr.length>
+  [ 72] extcall 750 ............................. <chars(tErrorStr, tErrorStr.length - tMaxLength, tErrorStr.length)>
+  [ 75] setlocal 0 .............................. tErrorStr = chars(tErrorStr, tErrorStr.length - tMaxLength, tErrorStr.length)
+  [ 77] getlocal 0 .............................. <tErrorStr>
+  [ 79] pusharglistnoret 1 ...................... <tErrorStr>
+  [ 81] extcall 26 .............................. return tErrorStr
+  [ 83] ret
+end
+
+on getServerErrors me
+  [  0] pushcons 1 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tErrorStr = EMPTY
+  [  4] getprop 737 ............................. <pServerErrorList>
+  [  7] peek 0
+  [  9] pusharglist 1
+  [ 11] extcall 23
+  [ 13] pushint8 1
+  [ 15] peek 0
+  [ 17] peek 2
+  [ 19] lteq
+  [ 20] jmpifz [ 48] ............................ repeat with tError in pServerErrorList
+  [ 23] peek 2
+  [ 25] peek 1
+  [ 27] pusharglist 2
+  [ 29] extcall 56
+  [ 31] setlocal 1
+  [ 33] getlocal 0 .............................. <tErrorStr>
+  [ 35] getlocal 1 .............................. <tError>
+  [ 37] joinstr ................................. <tErrorStr & tError>
+  [ 38] pushcons 24 ............................. <";">
+  [ 40] joinstr ................................. <tErrorStr & tError & ";">
+  [ 41] setlocal 0 .............................. tErrorStr = tErrorStr & tError & ";"
+  [ 43] pushint8 1
+  [ 45] add
+  [ 46] endrepeat [ 15]
+  [ 48] pop 3
+  [ 50] pushint16 128 ........................... <128>
+  [ 53] setlocal 2 .............................. tMaxLength = 128
+  [ 55] getlocal 0 .............................. <tErrorStr>
+  [ 57] getlocal 0 .............................. <tErrorStr>
+  [ 59] getobjprop 318 .......................... <tErrorStr.length>
+  [ 62] getlocal 2 .............................. <tMaxLength>
+  [ 64] sub ..................................... <tErrorStr.length - tMaxLength>
+  [ 65] getlocal 0 .............................. <tErrorStr>
+  [ 67] getobjprop 318 .......................... <tErrorStr.length>
+  [ 70] pusharglist 3 ........................... <tErrorStr, tErrorStr.length - tMaxLength, tErrorStr.length>
+  [ 72] extcall 750 ............................. <chars(tErrorStr, tErrorStr.length - tMaxLength, tErrorStr.length)>
+  [ 75] setlocal 0 .............................. tErrorStr = chars(tErrorStr, tErrorStr.length - tMaxLength, tErrorStr.length)
+  [ 77] getlocal 0 .............................. <tErrorStr>
+  [ 79] pusharglistnoret 1 ...................... <tErrorStr>
+  [ 81] extcall 26 .............................. return tErrorStr
+  [ 83] ret
+end
+
+on SystemAlert me, tObject, tMsg, tMethod
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tObject>
+  [  4] getparam 2 .............................. <tMsg>
+  [  6] getparam 3 .............................. <tMethod>
+  [  8] pusharglist 4 ........................... <me, tObject, tMsg, tMethod>
+  [ 10] objcall 40 .............................. <me.error(tObject, tMsg, tMethod)>
+  [ 12] pusharglistnoret 1 ...................... <me.error(tObject, tMsg, tMethod)>
+  [ 14] extcall 26 .............................. return me.error(tObject, tMsg, tMethod)
+  [ 16] ret
+end
+
+on setDebugLevel me, tDebugLevel
+  [  0] getparam 1 .............................. <tDebugLevel>
+  [  2] pusharglist 1 ........................... <tDebugLevel>
+  [  4] extcall 752 ............................. <integerp(tDebugLevel)>
+  [  7] not ..................................... <not integerp(tDebugLevel)>
+  [  8] jmpifz [ 16] ............................ if not integerp(tDebugLevel) then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 26 .............................. return 0
+  [ 16] getparam 1 .............................. <tDebugLevel>
+  [ 18] setprop 732 ............................. pDebugLevel = tDebugLevel
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] pusharglistnoret 1 ...................... <1>
+  [ 25] extcall 26 .............................. return 1
+  [ 27] ret
+end
+
+on print me
+  [  0] pushcons 25 ............................. <"Errors:">
+  [  2] pushcons 13 ............................. <RETURN>
+  [  4] joinstr ................................. <"Errors:" & RETURN>
+  [  5] getprop 733 ............................. <pErrorCache>
+  [  8] joinstr ................................. <"Errors:" & RETURN & pErrorCache>
+  [  9] pusharglistnoret 1 ...................... <"Errors:" & RETURN & pErrorCache>
+  [ 11] extcall 690 ............................. put "Errors:" & RETURN & pErrorCache
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglistnoret 1 ...................... <1>
+  [ 18] extcall 26 .............................. return 1
+  [ 20] ret
+end
+
+on fatalError me, tErrorData
+  [  0] getparam 1 .............................. <tErrorData>
+  [  2] pusharglist 1 ........................... <tErrorData>
+  [  4] extcall 499 ............................. <ilk(tErrorData)>
+  [  7] pushsymb 500 ............................ <#propList>
+  [ 10] nteq .................................... <ilk(tErrorData) <> #propList>
+  [ 11] jmpifz [ 19] ............................ if ilk(tErrorData) <> #propList then
+  [ 14] pusharglist 0 ........................... <[:]>
+  [ 16] pushproplist ............................ <[:]>
+  [ 17] setparam 1 .............................. tErrorData = [:]
+  [ 19] getparam 0 .............................. <me>
+  [ 21] getparam 1 .............................. <tErrorData>
+  [ 23] pusharglistnoret 2 ...................... <me, tErrorData>
+  [ 25] objcall 729 ............................. me.handleFatalError(tErrorData)
+  [ 28] ret
+end
+
+on alertHook me, tErr, tMsgA, tMsgB
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tErrorData = [:]
+  [  5] getlocal 0 .............................. <tErrorData>
+  [  7] pushcons 3 .............................. <"error">
+  [  9] pushcons 26 ............................. <"script_error">
+  [ 11] pusharglistnoret 3 ...................... <tErrorData, "error", "script_error">
+  [ 13] objcall 25 .............................. tErrorData["error"] = "script_error"
+  [ 15] getlocal 0 .............................. <tErrorData>
+  [ 17] pushcons 27 ............................. <"hookerror">
+  [ 19] getparam 1 .............................. <tErr>
+  [ 21] pusharglistnoret 3 ...................... <tErrorData, "hookerror", tErr>
+  [ 23] objcall 25 .............................. tErrorData["hookerror"] = tErr
+  [ 25] getlocal 0 .............................. <tErrorData>
+  [ 27] pushcons 28 ............................. <"hookmsga">
+  [ 29] getparam 2 .............................. <tMsgA>
+  [ 31] pusharglistnoret 3 ...................... <tErrorData, "hookmsga", tMsgA>
+  [ 33] objcall 25 .............................. tErrorData["hookmsga"] = tMsgA
+  [ 35] getlocal 0 .............................. <tErrorData>
+  [ 37] pushcons 29 ............................. <"hookmsgb">
+  [ 39] getparam 3 .............................. <tMsgB>
+  [ 41] pusharglistnoret 3 ...................... <tErrorData, "hookmsgb", tMsgB>
+  [ 43] objcall 25 .............................. tErrorData["hookmsgb"] = tMsgB
+  [ 45] getlocal 0 .............................. <tErrorData>
+  [ 47] pushcons 30 ............................. <"lastexecute">
+  [ 49] pusharglist 0 ........................... <>
+  [ 51] extcall 376 ............................. <getBrokerManager()>
+  [ 54] pusharglist 1 ........................... <getBrokerManager()>
+  [ 56] objcall 754 ............................. <getBrokerManager().getLastExecutedMessageId()>
+  [ 59] pusharglistnoret 3 ...................... <tErrorData, "lastexecute", getBrokerManager().getLastExecutedMessageId()>
+  [ 61] objcall 25 .............................. tErrorData["lastexecute"] = getBrokerManager().getLastExecutedMessageId()
+  [ 63] getlocal 0 .............................. <tErrorData>
+  [ 65] pushcons 31 ............................. <"lastclick">
+  [ 67] pusharglist 0 ........................... <>
+  [ 69] extcall 349 ............................. <getWindowManager()>
+  [ 72] pusharglist 1 ........................... <getWindowManager()>
+  [ 74] objcall 755 ............................. <getWindowManager().getLastEvent()>
+  [ 77] pusharglistnoret 3 ...................... <tErrorData, "lastclick", getWindowManager().getLastEvent()>
+  [ 79] objcall 25 .............................. tErrorData["lastclick"] = getWindowManager().getLastEvent()
+  [ 81] getlocal 0 .............................. <tErrorData>
+  [ 83] pushcons 32 ............................. <"lastclick_time">
+  [ 85] pusharglist 0 ........................... <>
+  [ 87] extcall 349 ............................. <getWindowManager()>
+  [ 90] pusharglist 1 ........................... <getWindowManager()>
+  [ 92] objcall 756 ............................. <getWindowManager().getLastEventTime()>
+  [ 95] pusharglistnoret 3 ...................... <tErrorData, "lastclick_time", getWindowManager().getLastEventTime()>
+  [ 97] objcall 25 .............................. tErrorData["lastclick_time"] = getWindowManager().getLastEventTime()
+  [ 99] getlocal 0 .............................. <tErrorData>
+  [101] pushcons 33 ............................. <"eventbrokerclick">
+  [103] pushsymb 61 ............................. <#session>
+  [105] pusharglist 1 ........................... <#session>
+  [107] extcall 60 .............................. <getObject(#session)>
+  [109] pushcons 34 ............................. <"client_lastclick">
+  [111] pusharglist 2 ........................... <getObject(#session), "client_lastclick">
+  [113] objcall 104 ............................. <getObject(#session).GET("client_lastclick")>
+  [115] pusharglistnoret 3 ...................... <tErrorData, "eventbrokerclick", getObject(#session).GET("client_lastclick")>
+  [117] objcall 25 .............................. tErrorData["eventbrokerclick"] = getObject(#session).GET("client_lastclick")
+  [119] getlocal 0 .............................. <tErrorData>
+  [121] pushcons 35 ............................. <"eventbrokerclick_time">
+  [123] pushsymb 61 ............................. <#session>
+  [125] pusharglist 1 ........................... <#session>
+  [127] extcall 60 .............................. <getObject(#session)>
+  [129] pushcons 36 ............................. <"client_lastclick_time">
+  [131] pusharglist 2 ........................... <getObject(#session), "client_lastclick_time">
+  [133] objcall 104 ............................. <getObject(#session).GET("client_lastclick_time")>
+  [135] pusharglistnoret 3 ...................... <tErrorData, "eventbrokerclick_time", getObject(#session).GET("client_lastclick_time")>
+  [137] objcall 25 .............................. tErrorData["eventbrokerclick_time"] = getObject(#session).GET("client_lastclick_time")
+  [139] pusharglist 0 ........................... <>
+  [141] extcall 238 ............................. <getConnectionManager()>
+  [143] pusharglist 1 ........................... <getConnectionManager()>
+  [145] objcall 757 ............................. <getConnectionManager().getLastMessageData()>
+  [148] setlocal 1 .............................. tLastMessageData = getConnectionManager().getLastMessageData()
+  [150] getlocal 1 .............................. <tLastMessageData>
+  [152] pusharglist 1 ........................... <tLastMessageData>
+  [154] extcall 55 .............................. <listp(tLastMessageData)>
+  [156] jmpifz [222] ............................ if listp(tLastMessageData) then
+  [159] getlocal 0 .............................. <tErrorData>
+  [161] pushcons 37 ............................. <"lastmessage">
+  [163] getlocal 1 .............................. <tLastMessageData>
+  [165] pushsymb 35 ............................. <#id>
+  [167] pusharglist 2 ........................... <tLastMessageData, #id>
+  [169] objcall 56 .............................. <tLastMessageData[#id]>
+  [171] pushcons 38 ............................. <"p">
+  [173] joinstr ................................. <tLastMessageData[#id] & "p">
+  [174] getlocal 1 .............................. <tLastMessageData>
+  [176] pushsymb 758 ............................ <#isParsed>
+  [179] pusharglist 2 ........................... <tLastMessageData, #isParsed>
+  [181] objcall 56 .............................. <tLastMessageData[#isParsed]>
+  [183] joinstr ................................. <tLastMessageData[#id] & "p" & tLastMessageData[#isParsed]>
+  [184] pusharglistnoret 3 ...................... <tErrorData, "lastmessage", tLastMessageData[#id] & "p" & tLastMessageData[#isParsed]>
+  [186] objcall 25 .............................. tErrorData["lastmessage"] = tLastMessageData[#id] & "p" & tLastMessageData[#isParsed]
+  [188] getlocal 1 .............................. <tLastMessageData>
+  [190] pushsymb 759 ............................ <#message>
+  [193] pusharglist 2 ........................... <tLastMessageData, #message>
+  [195] objcall 56 .............................. <tLastMessageData[#message]>
+  [197] pushcons 39 ............................. <"-p">
+  [199] joinstr ................................. <tLastMessageData[#message] & "-p">
+  [200] getlocal 1 .............................. <tLastMessageData>
+  [202] pushsymb 758 ............................ <#isParsed>
+  [205] pusharglist 2 ........................... <tLastMessageData, #isParsed>
+  [207] objcall 56 .............................. <tLastMessageData[#isParsed]>
+  [209] joinstr ................................. <tLastMessageData[#message] & "-p" & tLastMessageData[#isParsed]>
+  [210] setlocal 2 .............................. tLastMessageDataStr = tLastMessageData[#message] & "-p" & tLastMessageData[#isParsed]
+  [212] getlocal 0 .............................. <tErrorData>
+  [214] pushcons 40 ............................. <"server_errors">
+  [216] getlocal 2 .............................. <tLastMessageDataStr>
+  [218] pusharglistnoret 3 ...................... <tErrorData, "server_errors", tLastMessageDataStr>
+  [220] objcall 25 .............................. tErrorData["server_errors"] = tLastMessageDataStr
+  [222] pushsymb 61 ............................. <#session>
+  [224] pusharglist 1 ........................... <#session>
+  [226] extcall 60 .............................. <getObject(#session)>
+  [228] setlocal 3 .............................. tSessionObj = getObject(#session)
+  [230] getlocal 3 .............................. <tSessionObj>
+  [232] pusharglist 1 ........................... <tSessionObj>
+  [234] extcall 126 ............................. <objectp(tSessionObj)>
+  [236] jmpifz [304] ............................ if objectp(tSessionObj) then / else
+  [239] getlocal 3 .............................. <tSessionObj>
+  [241] pushcons 41 ............................. <"lastroom">
+  [243] pusharglist 2 ........................... <tSessionObj, "lastroom">
+  [245] objcall 104 ............................. <tSessionObj.GET("lastroom")>
+  [247] setlocal 4 .............................. tLastRoom = tSessionObj.GET("lastroom")
+  [249] getlocal 4 .............................. <tLastRoom>
+  [251] pusharglist 1 ........................... <tLastRoom>
+  [253] extcall 39 .............................. <stringp(tLastRoom)>
+  [255] jmpifz [271] ............................ if stringp(tLastRoom) then / else
+  [258] getlocal 0 .............................. <tErrorData>
+  [260] pushcons 41 ............................. <"lastroom">
+  [262] getlocal 4 .............................. <tLastRoom>
+  [264] pusharglistnoret 3 ...................... <tErrorData, "lastroom", tLastRoom>
+  [266] objcall 25 .............................. tErrorData["lastroom"] = tLastRoom
+  [268] jmp [301]
+  [271] getlocal 4 .............................. <tLastRoom>
+  [273] pusharglist 1 ........................... <tLastRoom>
+  [275] extcall 55 .............................. <listp(tLastRoom)>
+  [277] jmpifz [301] ............................ if listp(tLastRoom) then
+  [280] getlocal 0 .............................. <tErrorData>
+  [282] pushcons 41 ............................. <"lastroom">
+  [284] getlocal 4 .............................. <tLastRoom>
+  [286] pushsymb 35 ............................. <#id>
+  [288] pusharglist 2 ........................... <tLastRoom, #id>
+  [290] objcall 56 .............................. <tLastRoom[#id]>
+  [292] pusharglist 1 ........................... <tLastRoom[#id]>
+  [294] extcall 639 ............................. <string(tLastRoom[#id])>
+  [297] pusharglistnoret 3 ...................... <tErrorData, "lastroom", string(tLastRoom[#id])>
+  [299] objcall 25 .............................. tErrorData["lastroom"] = string(tLastRoom[#id])
+  [301] jmp [314]
+  [304] getlocal 0 .............................. <tErrorData>
+  [306] pushcons 41 ............................. <"lastroom">
+  [308] pushcons 42 ............................. <"No_SESSION_object">
+  [310] pusharglistnoret 3 ...................... <tErrorData, "lastroom", "No_SESSION_object">
+  [312] objcall 25 .............................. tErrorData["lastroom"] = "No_SESSION_object"
+  [314] getparam 0 .............................. <me>
+  [316] getlocal 0 .............................. <tErrorData>
+  [318] pusharglist 1 ........................... <tErrorData>
+  [320] objcall 598 ............................. <tErrorData.duplicate()>
+  [323] pusharglistnoret 2 ...................... <me, tErrorData.duplicate()>
+  [325] objcall 729 ............................. me.handleFatalError(tErrorData.duplicate())
+  [328] pushint8 1 .............................. <1>
+  [330] pusharglistnoret 1 ...................... <1>
+  [332] extcall 26 .............................. return 1
+  [334] ret
+end
+
+on zeroPadToString tNumber, tCount
+  [  0] pushcons 1 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tOut = EMPTY
+  [  4] getparam 0 .............................. <tNumber>
+  [  6] pusharglist 1 ........................... <tNumber>
+  [  8] extcall 639 ............................. <string(tNumber)>
+  [ 11] getobjprop 318 .......................... <string(tNumber).length>
+  [ 14] getparam 1 .............................. <tCount>
+  [ 16] lt ...................................... <string(tNumber).length < tCount>
+  [ 17] jmpifz [ 59] ............................ if string(tNumber).length < tCount then
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] setlocal 1
+  [ 24] getlocal 1
+  [ 26] getparam 1 .............................. <tCount>
+  [ 28] getparam 0 .............................. <tNumber>
+  [ 30] pusharglist 1 ........................... <tNumber>
+  [ 32] extcall 639 ............................. <string(tNumber)>
+  [ 35] getobjprop 318 .......................... <string(tNumber).length>
+  [ 38] sub ..................................... <tCount - string(tNumber).length>
+  [ 39] lteq
+  [ 40] jmpifz [ 59] ............................ repeat with i = 1 to tCount - string(tNumber).length
+  [ 43] getlocal 0 .............................. <tOut>
+  [ 45] pushcons 43 ............................. <"0">
+  [ 47] joinstr ................................. <tOut & "0">
+  [ 48] setlocal 0 .............................. tOut = tOut & "0"
+  [ 50] pushint8 1
+  [ 52] getlocal 1
+  [ 54] add
+  [ 55] setlocal 1
+  [ 57] endrepeat [ 24]
+  [ 59] getlocal 0 .............................. <tOut>
+  [ 61] getparam 0 .............................. <tNumber>
+  [ 63] pusharglist 1 ........................... <tNumber>
+  [ 65] extcall 639 ............................. <string(tNumber)>
+  [ 68] joinstr ................................. <tOut & string(tNumber)>
+  [ 69] setlocal 0 .............................. tOut = tOut & string(tNumber)
+  [ 71] getlocal 0 .............................. <tOut>
+  [ 73] pusharglistnoret 1 ...................... <tOut>
+  [ 75] extcall 26 .............................. return tOut
+  [ 77] ret
+end
+
+on makeErrorId me
+  [  0] pushcons 44 ............................. <"account_id">
+  [  2] pusharglist 1 ........................... <"account_id">
+  [  4] extcall 399 ............................. <getVariable("account_id")>
+  [  7] pusharglist 1 ........................... <getVariable("account_id")>
+  [  9] extcall 768 ............................. <integer(getVariable("account_id"))>
+  [ 12] pushint16 10000 ......................... <10000>
+  [ 15] mod ..................................... <integer(getVariable("account_id")) mod 10000>
+  [ 16] setlocal 0 .............................. tSrc = integer(getVariable("account_id")) mod 10000
+  [ 18] pushint16 10000 ......................... <10000>
+  [ 21] pusharglist 1 ........................... <10000>
+  [ 23] extcall 703 ............................. <random(10000)>
+  [ 26] pushint16 10000 ......................... <10000>
+  [ 29] mod ..................................... <random(10000) mod 10000>
+  [ 30] setlocal 1 .............................. tSrc2 = random(10000) mod 10000
+  [ 32] getlocal 0 .............................. <tSrc>
+  [ 34] pushint8 4 .............................. <4>
+  [ 36] pusharglist 2 ........................... <tSrc, 4>
+  [ 38] localcall 11 ............................ <zeroPadToString(tSrc, 4)>
+  [ 40] getlocal 1 .............................. <tSrc2>
+  [ 42] pushint8 4 .............................. <4>
+  [ 44] pusharglist 2 ........................... <tSrc2, 4>
+  [ 46] localcall 11 ............................ <zeroPadToString(tSrc2, 4)>
+  [ 48] joinstr ................................. <zeroPadToString(tSrc, 4) & zeroPadToString(tSrc2, 4)>
+  [ 49] setlocal 2 .............................. tDst = zeroPadToString(tSrc, 4) & zeroPadToString(tSrc2, 4)
+  [ 51] getlocal 2 .............................. <tDst>
+  [ 53] pusharglistnoret 1 ...................... <tDst>
+  [ 55] extcall 26 .............................. return tDst
+  [ 57] ret
+end
+
+on handleFatalError me, tErrorData
+  [  0] pushcons 1 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tErrorUrl = EMPTY
+  [  4] pushcons 1 .............................. <EMPTY>
+  [  6] setlocal 1 .............................. tParams = EMPTY
+  [  8] getparam 1 .............................. <tErrorData>
+  [ 10] pusharglist 1 ........................... <tErrorData>
+  [ 12] extcall 499 ............................. <ilk(tErrorData)>
+  [ 15] pushsymb 500 ............................ <#propList>
+  [ 18] nteq .................................... <ilk(tErrorData) <> #propList>
+  [ 19] jmpifz [ 40] ............................ if ilk(tErrorData) <> #propList then
+  [ 22] getparam 0 .............................. <me>
+  [ 24] pushcons 45 ............................. <"Invalid error data">
+  [ 26] pushsymb 729 ............................ <#handleFatalError>
+  [ 29] pushsymb 41 ............................. <#major>
+  [ 31] pusharglistnoret 4 ...................... <me, "Invalid error data", #handleFatalError, #major>
+  [ 33] localcall 2 ............................. error(me, "Invalid error data", #handleFatalError, #major)
+  [ 35] pusharglist 0 ........................... <[:]>
+  [ 37] pushproplist ............................ <[:]>
+  [ 38] setparam 1 .............................. tErrorData = [:]
+  [ 40] getparam 1 .............................. <tErrorData>
+  [ 42] pushcons 3 .............................. <"error">
+  [ 44] pusharglist 2 ........................... <tErrorData, "error">
+  [ 46] objcall 56 .............................. <tErrorData["error"]>
+  [ 48] setlocal 2 .............................. tErrorType = tErrorData["error"]
+  [ 50] pushcons 46 ............................. <"client.fatal.error.url">
+  [ 52] pusharglist 1 ........................... <"client.fatal.error.url">
+  [ 54] extcall 405 ............................. <variableExists("client.fatal.error.url")>
+  [ 57] jmpifz [ 69] ............................ if variableExists("client.fatal.error.url") then
+  [ 60] pushcons 46 ............................. <"client.fatal.error.url">
+  [ 62] pusharglist 1 ........................... <"client.fatal.error.url">
+  [ 64] extcall 399 ............................. <getVariable("client.fatal.error.url")>
+  [ 67] setlocal 0 .............................. tErrorUrl = getVariable("client.fatal.error.url")
+  [ 69] pushcons 47 ............................. <"connection.info.id">
+  [ 71] pushsymb 772 ............................ <#Info>
+  [ 74] pusharglist 2 ........................... <"connection.info.id", #Info>
+  [ 76] extcall 399 ............................. <getVariable("connection.info.id", #Info)>
+  [ 79] pusharglist 1 ........................... <getVariable("connection.info.id", #Info)>
+  [ 81] extcall 241 ............................. <getConnection(getVariable("connection.info.id", #Info))>
+  [ 83] setlocal 3 .............................. tConnection = getConnection(getVariable("connection.info.id", #Info))
+  [ 85] getlocal 3 .............................. <tConnection>
+  [ 87] pusharglist 0 ........................... <>
+  [ 89] extcall 33 .............................. <VOID>
+  [ 91] nteq .................................... <tConnection <> VOID>
+  [ 92] jmpifz [146] ............................ if tConnection <> VOID then
+  [ 95] getparam 1 .............................. <tErrorData>
+  [ 97] pushcons 7 .............................. <"host">
+  [ 99] getlocal 3 .............................. <tConnection>
+  [101] pushsymb 773 ............................ <#host>
+  [104] pusharglist 2 ........................... <tConnection, #host>
+  [106] objcall 487 ............................. <tConnection.getProperty(#host)>
+  [109] pusharglistnoret 3 ...................... <tErrorData, "host", tConnection.getProperty(#host)>
+  [111] objcall 25 .............................. tErrorData["host"] = tConnection.getProperty(#host)
+  [113] getparam 1 .............................. <tErrorData>
+  [115] pushcons 8 .............................. <"port">
+  [117] getlocal 3 .............................. <tConnection>
+  [119] pushsymb 774 ............................ <#port>
+  [122] pusharglist 2 ........................... <tConnection, #port>
+  [124] objcall 487 ............................. <tConnection.getProperty(#port)>
+  [127] pusharglistnoret 3 ...................... <tErrorData, "port", tConnection.getProperty(#port)>
+  [129] objcall 25 .............................. tErrorData["port"] = tConnection.getProperty(#port)
+  [131] getparam 1 .............................. <tErrorData>
+  [133] pushcons 10 ............................. <"mus_errorcode">
+  [135] getlocal 3 .............................. <tConnection>
+  [137] pusharglist 1 ........................... <tConnection>
+  [139] objcall 775 ............................. <tConnection.GetLastError()>
+  [142] pusharglistnoret 3 ...................... <tErrorData, "mus_errorcode", tConnection.GetLastError()>
+  [144] objcall 25 .............................. tErrorData["mus_errorcode"] = tConnection.GetLastError()
+  [146] getparam 1 .............................. <tErrorData>
+  [148] pushcons 9 .............................. <"client_version">
+  [150] pusharglist 0 ........................... <>
+  [152] extcall 101 ............................. <getMoviePath()>
+  [154] pusharglistnoret 3 ...................... <tErrorData, "client_version", getMoviePath()>
+  [156] objcall 25 .............................. tErrorData["client_version"] = getMoviePath()
+  [158] getparam 1 .............................. <tErrorData>
+  [160] pushcons 48 ............................. <"client_process_list">
+  [162] pusharglist 0 ........................... <>
+  [164] extcall 446 ............................. <getProcessTrackingList()>
+  [167] pusharglist 1 ........................... <getProcessTrackingList()>
+  [169] extcall 639 ............................. <string(getProcessTrackingList())>
+  [172] pusharglistnoret 3 ...................... <tErrorData, "client_process_list", string(getProcessTrackingList())>
+  [174] objcall 25 .............................. tErrorData["client_process_list"] = string(getProcessTrackingList())
+  [176] getparam 1 .............................. <tErrorData>
+  [178] pushcons 49 ............................. <"client_errors">
+  [180] pusharglist 0 ........................... <>
+  [182] localcall 4 ............................. <getClientErrors()>
+  [184] pushcons 50 ............................. <"T=">
+  [186] joinstr ................................. <getClientErrors() & "T=">
+  [187] pushint8 8 .............................. <8>
+  [189] get 0 ................................... <the long time>
+  [191] joinstr ................................. <getClientErrors() & "T=" & the long time>
+  [192] pusharglistnoret 3 ...................... <tErrorData, "client_errors", getClientErrors() & "T=" & the long time>
+  [194] objcall 25 .............................. tErrorData["client_errors"] = getClientErrors() & "T=" & the long time
+  [196] getparam 1 .............................. <tErrorData>
+  [198] pushcons 40 ............................. <"server_errors">
+  [200] pusharglist 0 ........................... <>
+  [202] localcall 5 ............................. <getServerErrors()>
+  [204] pushcons 19 ............................. <"-">
+  [206] joinstr ................................. <getServerErrors() & "-">
+  [207] getparam 1 .............................. <tErrorData>
+  [209] pushcons 40 ............................. <"server_errors">
+  [211] pusharglist 2 ........................... <tErrorData, "server_errors">
+  [213] objcall 56 .............................. <tErrorData["server_errors"]>
+  [215] joinstr ................................. <getServerErrors() & "-" & tErrorData["server_errors"]>
+  [216] pusharglistnoret 3 ...................... <tErrorData, "server_errors", getServerErrors() & "-" & tErrorData["server_errors"]>
+  [218] objcall 25 .............................. tErrorData["server_errors"] = getServerErrors() & "-" & tErrorData["server_errors"]
+  [220] getglobal 776 ........................... <gLogVarUrl>
+  [223] pusharglist 1 ........................... <gLogVarUrl>
+  [225] extcall 39 .............................. <stringp(gLogVarUrl)>
+  [227] jmpifz [244] ............................ if stringp(gLogVarUrl) then
+  [230] getparam 1 .............................. <tErrorData>
+  [232] pushcons 40 ............................. <"server_errors">
+  [234] getglobal 776 ........................... <gLogVarUrl>
+  [237] pushcons 51 ............................. <"x">
+  [239] joinstr ................................. <gLogVarUrl & "x">
+  [240] pusharglistnoret 3 ...................... <tErrorData, "server_errors", gLogVarUrl & "x">
+  [242] objcall 25 .............................. tErrorData["server_errors"] = gLogVarUrl & "x"
+  [244] getlocal 0 .............................. <tErrorUrl>
+  [246] pushcons 52 ............................. <"?">
+  [248] containsstr ............................. <tErrorUrl contains "?">
+  [249] jmpifz [259] ............................ if tErrorUrl contains "?" then / else
+  [252] pushcons 53 ............................. <"&">
+  [254] setlocal 1 .............................. tParams = "&"
+  [256] jmp [263]
+  [259] pushcons 52 ............................. <"?">
+  [261] setlocal 1 .............................. tParams = "?"
+  [263] getmovieprop 777 ........................ <the environment>
+  [266] setlocal 4 .............................. tEnv = the environment
+  [268] getparam 1 .............................. <tErrorData>
+  [270] pushcons 4 .............................. <"version">
+  [272] getlocal 4 .............................. <tEnv>
+  [274] pushsymb 778 ............................ <#productVersion>
+  [277] pusharglist 2 ........................... <tEnv, #productVersion>
+  [279] objcall 56 .............................. <tEnv[#productVersion]>
+  [281] pusharglistnoret 3 ...................... <tErrorData, "version", tEnv[#productVersion]>
+  [283] objcall 25 .............................. tErrorData["version"] = tEnv[#productVersion]
+  [285] getparam 1 .............................. <tErrorData>
+  [287] pushcons 5 .............................. <"build">
+  [289] getlocal 4 .............................. <tEnv>
+  [291] pushsymb 779 ............................ <#productBuildVersion>
+  [294] pusharglist 2 ........................... <tEnv, #productBuildVersion>
+  [296] objcall 56 .............................. <tEnv[#productBuildVersion]>
+  [298] pusharglistnoret 3 ...................... <tErrorData, "build", tEnv[#productBuildVersion]>
+  [300] objcall 25 .............................. tErrorData["build"] = tEnv[#productBuildVersion]
+  [302] getparam 1 .............................. <tErrorData>
+  [304] pushcons 6 .............................. <"os">
+  [306] getlocal 4 .............................. <tEnv>
+  [308] pushsymb 780 ............................ <#osVersion>
+  [311] pusharglist 2 ........................... <tEnv, #osVersion>
+  [313] objcall 56 .............................. <tEnv[#osVersion]>
+  [315] pusharglistnoret 3 ...................... <tErrorData, "os", tEnv[#osVersion]>
+  [317] objcall 25 .............................. tErrorData["os"] = tEnv[#osVersion]
+  [319] pusharglist 0 ........................... <>
+  [321] extcall 200 ............................. <getCastLoadManager()>
+  [323] pushzero ................................ <0>
+  [324] nteq .................................... <getCastLoadManager() <> 0>
+  [325] jmpifz [345] ............................ if getCastLoadManager() <> 0 then
+  [328] getparam 1 .............................. <tErrorData>
+  [330] pushcons 54 ............................. <"neterr_cast">
+  [332] pusharglist 0 ........................... <>
+  [334] extcall 200 ............................. <getCastLoadManager()>
+  [336] pusharglist 1 ........................... <getCastLoadManager()>
+  [338] objcall 775 ............................. <getCastLoadManager().GetLastError()>
+  [341] pusharglistnoret 3 ...................... <tErrorData, "neterr_cast", getCastLoadManager().GetLastError()>
+  [343] objcall 25 .............................. tErrorData["neterr_cast"] = getCastLoadManager().GetLastError()
+  [345] pusharglist 0 ........................... <>
+  [347] extcall 222 ............................. <getDownloadManager()>
+  [349] pushzero ................................ <0>
+  [350] nteq .................................... <getDownloadManager() <> 0>
+  [351] jmpifz [371] ............................ if getDownloadManager() <> 0 then
+  [354] getparam 1 .............................. <tErrorData>
+  [356] pushcons 55 ............................. <"neterr_res">
+  [358] pusharglist 0 ........................... <>
+  [360] extcall 222 ............................. <getDownloadManager()>
+  [362] pusharglist 1 ........................... <getDownloadManager()>
+  [364] objcall 775 ............................. <getDownloadManager().GetLastError()>
+  [367] pusharglistnoret 3 ...................... <tErrorData, "neterr_res", getDownloadManager().GetLastError()>
+  [369] objcall 25 .............................. tErrorData["neterr_res"] = getDownloadManager().GetLastError()
+  [371] getparam 1 .............................. <tErrorData>
+  [373] pushcons 56 ............................. <"client_uptime">
+  [375] pusharglist 0 ........................... <>
+  [377] extcall 453 ............................. <getClientUpTime()>
+  [380] pusharglistnoret 3 ...................... <tErrorData, "client_uptime", getClientUpTime()>
+  [382] objcall 25 .............................. tErrorData["client_uptime"] = getClientUpTime()
+  [384] getparam 1 .............................. <tErrorData>
+  [386] pushcons 11 ............................. <"error_id">
+  [388] pusharglist 0 ........................... <>
+  [390] localcall 12 ............................ <makeErrorId()>
+  [392] pusharglistnoret 3 ...................... <tErrorData, "error_id", makeErrorId()>
+  [394] objcall 25 .............................. tErrorData["error_id"] = makeErrorId()
+  [396] pushcons 44 ............................. <"account_id">
+  [398] pusharglist 1 ........................... <"account_id">
+  [400] extcall 405 ............................. <variableExists("account_id")>
+  [403] jmpifz [426] ............................ if variableExists("account_id") then / else
+  [406] pushcons 44 ............................. <"account_id">
+  [408] pusharglist 1 ........................... <"account_id">
+  [410] extcall 399 ............................. <getVariable("account_id")>
+  [413] setlocal 5 .............................. tAccountID = getVariable("account_id")
+  [415] getlocal 5 .............................. <tAccountID>
+  [417] pushint16 9999 .......................... <9999>
+  [420] mod ..................................... <tAccountID mod 9999>
+  [421] setlocal 6 .............................. tAccoutnID = tAccountID mod 9999
+  [423] jmp [429]
+  [426] pushzero ................................ <0>
+  [427] setlocal 5 .............................. tAccountID = 0
+  [429] pusharglist 0 ........................... <[:]>
+  [431] pushproplist ............................ <[:]>
+  [432] setlocal 7 .............................. tNuErrorData = [:]
+  [434] pushint8 1 .............................. <1>
+  [436] setlocal 8
+  [438] getlocal 8
+  [440] getprop 742 ............................. <pFatalReportParamOrder>
+  [443] getobjprop 23 ........................... <pFatalReportParamOrder.count>
+  [445] lteq
+  [446] jmpifz [505] ............................ repeat with i = 1 to pFatalReportParamOrder.count
+  [449] getprop 742 ............................. <pFatalReportParamOrder>
+  [452] getlocal 8 .............................. <i>
+  [454] pusharglist 2 ........................... <pFatalReportParamOrder, i>
+  [456] objcall 56 .............................. <pFatalReportParamOrder[i]>
+  [458] setlocal 9 .............................. tKey = pFatalReportParamOrder[i]
+  [460] getparam 1 .............................. <tErrorData>
+  [462] getlocal 9 .............................. <tKey>
+  [464] pusharglist 2 ........................... <tErrorData, tKey>
+  [466] objcall 32 .............................. <tErrorData.getaProp(tKey)>
+  [468] setlocal 10 ............................. tValue = tErrorData.getaProp(tKey)
+  [470] getparam 1 .............................. <tErrorData>
+  [472] getlocal 9 .............................. <tKey>
+  [474] pusharglist 2 ........................... <tErrorData, tKey>
+  [476] objcall 32 .............................. <tErrorData.getaProp(tKey)>
+  [478] pusharglist 0 ........................... <>
+  [480] extcall 33 .............................. <VOID>
+  [482] nteq .................................... <tErrorData.getaProp(tKey) <> VOID>
+  [483] jmpifz [496] ............................ if tErrorData.getaProp(tKey) <> VOID then
+  [486] getlocal 7 .............................. <tNuErrorData>
+  [488] getlocal 9 .............................. <tKey>
+  [490] getlocal 10 ............................. <tValue>
+  [492] pusharglistnoret 3 ...................... <tNuErrorData, tKey, tValue>
+  [494] objcall 141 ............................. tNuErrorData.setaProp(tKey, tValue)
+  [496] pushint8 1
+  [498] getlocal 8
+  [500] add
+  [501] setlocal 8
+  [503] endrepeat [438]
+  [505] pushint8 1 .............................. <1>
+  [507] setlocal 11
+  [509] getlocal 11
+  [511] getparam 1 .............................. <tErrorData>
+  [513] getobjprop 23 ........................... <tErrorData.count>
+  [515] lteq
+  [516] jmpifz [570] ............................ repeat with k = 1 to tErrorData.count
+  [519] getparam 1 .............................. <tErrorData>
+  [521] getlocal 11 ............................. <k>
+  [523] pusharglist 2 ........................... <tErrorData, k>
+  [525] objcall 24 .............................. <tErrorData.getPropAt(k)>
+  [527] setlocal 9 .............................. tKey = tErrorData.getPropAt(k)
+  [529] getlocal 7 .............................. <tNuErrorData>
+  [531] getlocal 9 .............................. <tKey>
+  [533] pusharglist 2 ........................... <tNuErrorData, tKey>
+  [535] objcall 32 .............................. <tNuErrorData.getaProp(tKey)>
+  [537] pusharglist 0 ........................... <>
+  [539] extcall 33 .............................. <VOID>
+  [541] eq ...................................... <tNuErrorData.getaProp(tKey) = VOID>
+  [542] jmpifz [561] ............................ if tNuErrorData.getaProp(tKey) = VOID then
+  [545] getlocal 7 .............................. <tNuErrorData>
+  [547] getlocal 9 .............................. <tKey>
+  [549] getparam 1 .............................. <tErrorData>
+  [551] getlocal 9 .............................. <tKey>
+  [553] pusharglist 2 ........................... <tErrorData, tKey>
+  [555] objcall 32 .............................. <tErrorData.getaProp(tKey)>
+  [557] pusharglistnoret 3 ...................... <tNuErrorData, tKey, tErrorData.getaProp(tKey)>
+  [559] objcall 141 ............................. tNuErrorData.setaProp(tKey, tErrorData.getaProp(tKey))
+  [561] pushint8 1
+  [563] getlocal 11
+  [565] add
+  [566] setlocal 11
+  [568] endrepeat [509]
+  [570] getlocal 7 .............................. <tNuErrorData>
+  [572] setparam 1 .............................. tErrorData = tNuErrorData
+  [574] pushint8 1 .............................. <1>
+  [576] setlocal 12
+  [578] getlocal 12
+  [580] getparam 1 .............................. <tErrorData>
+  [582] getobjprop 23 ........................... <tErrorData.count>
+  [584] lteq
+  [585] jmpifz [685] ............................ repeat with tItemNo = 1 to tErrorData.count
+  [588] getparam 1 .............................. <tErrorData>
+  [590] getlocal 12 ............................. <tItemNo>
+  [592] pusharglist 2 ........................... <tErrorData, tItemNo>
+  [594] objcall 24 .............................. <tErrorData.getPropAt(tItemNo)>
+  [596] pusharglist 1 ........................... <tErrorData.getPropAt(tItemNo)>
+  [598] extcall 639 ............................. <string(tErrorData.getPropAt(tItemNo))>
+  [601] setlocal 9 .............................. tKey = string(tErrorData.getPropAt(tItemNo))
+  [603] getlocal 9 .............................. <tKey>
+  [605] pusharglist 1 ........................... <tKey>
+  [607] extcall 305 ............................. <urlEncode(tKey)>
+  [610] setlocal 9 .............................. tKey = urlEncode(tKey)
+  [612] getparam 1 .............................. <tErrorData>
+  [614] getlocal 9 .............................. <tKey>
+  [616] pusharglist 2 ........................... <tErrorData, tKey>
+  [618] objcall 56 .............................. <tErrorData[tKey]>
+  [620] pusharglist 1 ........................... <tErrorData[tKey]>
+  [622] extcall 639 ............................. <string(tErrorData[tKey])>
+  [625] setlocal 10 ............................. tValue = string(tErrorData[tKey])
+  [627] getlocal 10 ............................. <tValue>
+  [629] pusharglist 1 ........................... <tValue>
+  [631] extcall 305 ............................. <urlEncode(tValue)>
+  [634] setlocal 10 ............................. tValue = urlEncode(tValue)
+  [636] getlocal 12 ............................. <tItemNo>
+  [638] pushint8 1 .............................. <1>
+  [640] eq ...................................... <tItemNo = 1>
+  [641] jmpifz [660] ............................ if tItemNo = 1 then
+  [644] getlocal 1 .............................. <tParams>
+  [646] getlocal 9 .............................. <tKey>
+  [648] joinstr ................................. <tParams & tKey>
+  [649] pushcons 57 ............................. <"=">
+  [651] joinstr ................................. <tParams & tKey & "=">
+  [652] getlocal 10 ............................. <tValue>
+  [654] joinstr ................................. <tParams & tKey & "=" & tValue>
+  [655] setlocal 1 .............................. tParams = tParams & tKey & "=" & tValue
+  [657] jmp [676] ............................... next repeat
+  [660] getlocal 1 .............................. <tParams>
+  [662] pushcons 53 ............................. <"&">
+  [664] joinstr ................................. <tParams & "&">
+  [665] getlocal 9 .............................. <tKey>
+  [667] joinstr ................................. <tParams & "&" & tKey>
+  [668] pushcons 57 ............................. <"=">
+  [670] joinstr ................................. <tParams & "&" & tKey & "=">
+  [671] getlocal 10 ............................. <tValue>
+  [673] joinstr ................................. <tParams & "&" & tKey & "=" & tValue>
+  [674] setlocal 1 .............................. tParams = tParams & "&" & tKey & "=" & tValue
+  [676] pushint8 1
+  [678] getlocal 12
+  [680] add
+  [681] setlocal 12
+  [683] endrepeat [578]
+  [685] pusharglist 0 ........................... <>
+  [687] extcall 781 ............................. <date()>
+  [690] pusharglist 0 ........................... <>
+  [692] extcall 749 ............................. <time()>
+  [695] joinpadstr .............................. <date() && time()>
+  [696] pushcons 13 ............................. <RETURN>
+  [698] joinstr ................................. <date() && time() & RETURN>
+  [699] getlocal 1 .............................. <tParams>
+  [701] pushcons 53 ............................. <"&">
+  [703] pushcons 13 ............................. <RETURN>
+  [705] pusharglist 3 ........................... <tParams, "&", RETURN>
+  [707] extcall 304 ............................. <replaceChunks(tParams, "&", RETURN)>
+  [710] joinstr ................................. <date() && time() & RETURN & replaceChunks(tParams, "&", RETURN)>
+  [711] setlocal 13 ............................. tPrefTxt = date() && time() & RETURN & replaceChunks(tParams, "&", RETURN)
+  [713] pushcons 58 ............................. <"ClientFatalParams">
+  [715] getlocal 13 ............................. <tPrefTxt>
+  [717] pusharglistnoret 2 ...................... <"ClientFatalParams", tPrefTxt>
+  [719] extcall 782 ............................. setPref("ClientFatalParams", tPrefTxt)
+  [722] getparam 0 .............................. <me>
+  [724] pusharglistnoret 1 ...................... <me>
+  [726] objcall 730 ............................. me.showErrorDialog()
+  [729] pusharglistnoret 0 ...................... <>
+  [731] extcall 124 ............................. pauseUpdate()
+  [733] getlocal 0 .............................. <tErrorUrl>
+  [735] pushcons 1 .............................. <EMPTY>
+  [737] nteq .................................... <tErrorUrl <> EMPTY>
+  [738] getprop 735 ............................. <pFatalReported>
+  [741] not ..................................... <not pFatalReported>
+  [742] and ..................................... <(tErrorUrl <> EMPTY) and not pFatalReported>
+  [743] jmpifz [762] ............................ if (tErrorUrl <> EMPTY) and not pFatalReported then
+  [746] getlocal 0 .............................. <tErrorUrl>
+  [748] getlocal 1 .............................. <tParams>
+  [750] joinstr ................................. <tErrorUrl & tParams>
+  [751] pushcons 59 ............................. <"self">
+  [753] pusharglistnoret 2 ...................... <tErrorUrl & tParams, "self">
+  [755] extcall 66 .............................. openNetPage(tErrorUrl & tParams, "self")
+  [757] pushint8 1 .............................. <1>
+  [759] setprop 735 ............................. pFatalReported = 1
+  [762] pushint8 1 .............................. <1>
+  [764] pusharglistnoret 1 ...................... <1>
+  [766] extcall 26 .............................. return 1
+  [768] ret
+end
+
+on showErrorDialog me
+  [  0] pushsymb 40 ............................. <#error>
+  [  2] pushcons 60 ............................. <"error.window">
+  [  4] pushzero ................................ <0>
+  [  5] pushzero ................................ <0>
+  [  6] pushsymb 794 ............................ <#modal>
+  [  9] pusharglist 5 ........................... <#error, "error.window", 0, 0, #modal>
+  [ 11] extcall 350 ............................. <createWindow(#error, "error.window", 0, 0, #modal)>
+  [ 14] pushzero ................................ <0>
+  [ 15] nteq .................................... <createWindow(#error, "error.window", 0, 0, #modal) <> 0>
+  [ 16] jmpifz [ 68] ............................ if createWindow(#error, "error.window", 0, 0, #modal) <> 0 then / else
+  [ 19] pushsymb 40 ............................. <#error>
+  [ 21] pusharglist 1 ........................... <#error>
+  [ 23] extcall 352 ............................. <getWindow(#error)>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pusharglist 1 ........................... <me>
+  [ 30] objcall 2 ............................... <me.getID()>
+  [ 32] pusharglistnoret 2 ...................... <getWindow(#error), me.getID()>
+  [ 34] objcall 358 ............................. getWindow(#error).registerClient(me.getID())
+  [ 37] pushsymb 40 ............................. <#error>
+  [ 39] pusharglist 1 ........................... <#error>
+  [ 41] extcall 352 ............................. <getWindow(#error)>
+  [ 44] pushsymb 731 ............................ <#eventProcError>
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pusharglist 1 ........................... <me>
+  [ 51] objcall 2 ............................... <me.getID()>
+  [ 53] pushsymb 14 ............................. <#mouseUp>
+  [ 55] pusharglistnoret 4 ...................... <getWindow(#error), #eventProcError, me.getID(), #mouseUp>
+  [ 57] objcall 0 ............................... getWindow(#error).registerProcedure(#eventProcError, me.getID(), #mouseUp)
+  [ 59] pushint8 1 .............................. <1>
+  [ 61] pusharglistnoret 1 ...................... <1>
+  [ 63] extcall 26 .............................. return 1
+  [ 65] jmp [ 73]
+  [ 68] pushzero ................................ <0>
+  [ 69] pusharglistnoret 1 ...................... <0>
+  [ 71] extcall 26 .............................. return 0
+  [ 73] ret
+end
+
+on eventProcError me, tEvent, tSprID, tParam
+  [  0] getparam 1 .............................. <tEvent>
+  [  2] pushsymb 14 ............................. <#mouseUp>
+  [  4] eq ...................................... <tEvent = #mouseUp>
+  [  5] getparam 2 .............................. <tSprID>
+  [  7] pushcons 61 ............................. <"error_close">
+  [  9] eq ...................................... <tSprID = "error_close">
+  [ 10] and ..................................... <(tEvent = #mouseUp) and (tSprID = "error_close")>
+  [ 11] jmpifz [ 21] ............................ if (tEvent = #mouseUp) and (tSprID = "error_close") then
+  [ 14] pushsymb 40 ............................. <#error>
+  [ 16] pusharglistnoret 1 ...................... <#error>
+  [ 18] extcall 351 ............................. removeWindow(#error)
+  [ 21] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

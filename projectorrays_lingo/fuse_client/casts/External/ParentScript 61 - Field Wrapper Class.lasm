@@ -1,0 +1,398 @@
+property pMember, pDontProfile
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 90 .............................. <getResourceManager()>
+  [  4] getprop 1747 ............................ <pMember>
+  [  7] getobjprop 722 .......................... <pMember.name>
+  [ 10] pusharglist 2 ........................... <getResourceManager(), pMember.name>
+  [ 12] objcall 185 ............................. <getResourceManager().removeMember(pMember.name)>
+  [ 14] pusharglistnoret 1 ...................... <getResourceManager().removeMember(pMember.name)>
+  [ 16] extcall 26 .............................. return getResourceManager().removeMember(pMember.name)
+  [ 18] ret
+end
+
+on setProfiling
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] pusharglist 1 ........................... <pDontProfile>
+  [  5] extcall 21 .............................. <voidp(pDontProfile)>
+  [  7] jmpifz [ 43] ............................ if voidp(pDontProfile) then
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] setprop 701 ............................. pDontProfile = 1
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 107 ............................. <getObjectManager()>
+  [ 19] pushsymb 407 ............................ <#variable_manager>
+  [ 22] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [ 24] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 26] jmpifz [ 43] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 29] pushcons 0 .............................. <"profile.fields.enabled">
+  [ 31] pusharglist 1 ........................... <"profile.fields.enabled">
+  [ 33] extcall 405 ............................. <variableExists("profile.fields.enabled")>
+  [ 36] jmpifz [ 43] ............................ if variableExists("profile.fields.enabled") then
+  [ 39] pushzero ................................ <0>
+  [ 40] setprop 701 ............................. pDontProfile = 0
+  [ 43] ret
+end
+
+on prepare me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 1480 ............................ me.setProfiling()
+  [  7] getprop 701 ............................. <pDontProfile>
+  [ 10] not ..................................... <not pDontProfile>
+  [ 11] jmpifz [ 20] ............................ if not pDontProfile then
+  [ 14] pushcons 1 .............................. <"Field Wrapper::prepare">
+  [ 16] pusharglistnoret 1 ...................... <"Field Wrapper::prepare">
+  [ 18] extcall 69 .............................. startProfilingTask("Field Wrapper::prepare")
+  [ 20] pusharglist 0 ........................... <>
+  [ 22] extcall 90 .............................. <getResourceManager()>
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pushsymb 1696 ........................... <#pProps>
+  [ 29] pushsymb 43 ............................. <#member>
+  [ 31] pusharglist 3 ........................... <me, #pProps, #member>
+  [ 33] objcall 315 ............................. <me.pProps[#member]>
+  [ 36] getmovieprop 720 ........................ <the milliSeconds>
+  [ 39] joinstr ................................. <me.pProps[#member] & the milliSeconds>
+  [ 40] pushint8 99 ............................. <99>
+  [ 42] pusharglist 1 ........................... <99>
+  [ 44] extcall 703 ............................. <random(99)>
+  [ 47] pusharglist 1 ........................... <random(99)>
+  [ 49] extcall 1008 ............................ <numToChar(random(99))>
+  [ 52] joinstr ................................. <me.pProps[#member] & the milliSeconds & numToChar(random(99))>
+  [ 53] pushsymb 905 ............................ <#field>
+  [ 56] pusharglist 3 ........................... <getResourceManager(), me.pProps[#member] & the milliSeconds & numToChar(random(99)), #field>
+  [ 58] objcall 184 ............................. <getResourceManager().createMember(me.pProps[#member] & the milliSeconds & numToChar(random(99)), #field)>
+  [ 60] pusharglist 1 ........................... <getResourceManager().createMember(me.pProps[#member] & the milliSeconds & numToChar(random(99)), #field)>
+  [ 62] extcall 43 .............................. <member(getResourceManager().createMember(me.pProps[#member] & the milliSeconds & numToChar(random(99)), #field))>
+  [ 64] setprop 1747 ............................ pMember = member(getResourceManager().createMember(me.pProps[#member] & the milliSeconds & numToChar(random(99)), #field))
+  [ 67] getprop 1747 ............................ <pMember>
+  [ 70] getparam 0 .............................. <me>
+  [ 72] pushsymb 1696 ........................... <#pProps>
+  [ 75] pushsymb 638 ............................ <#wordWrap>
+  [ 78] pusharglist 3 ........................... <me, #pProps, #wordWrap>
+  [ 80] objcall 315 ............................. <me.pProps[#wordWrap]>
+  [ 83] setobjprop 638 .......................... pMember.wordWrap = me.pProps[#wordWrap]
+  [ 86] getprop 1747 ............................ <pMember>
+  [ 89] getparam 0 .............................. <me>
+  [ 91] pushsymb 1696 ........................... <#pProps>
+  [ 94] pushsymb 1748 ........................... <#autoTab>
+  [ 97] pusharglist 3 ........................... <me, #pProps, #autoTab>
+  [ 99] objcall 315 ............................. <me.pProps[#autoTab]>
+  [102] setobjprop 1748 ......................... pMember.autoTab = me.pProps[#autoTab]
+  [105] getprop 1747 ............................ <pMember>
+  [108] getparam 0 .............................. <me>
+  [110] pushsymb 1696 ........................... <#pProps>
+  [113] pushsymb 517 ............................ <#alignment>
+  [116] pusharglist 3 ........................... <me, #pProps, #alignment>
+  [118] objcall 315 ............................. <me.pProps[#alignment]>
+  [121] setobjprop 517 .......................... pMember.alignment = me.pProps[#alignment]
+  [124] getprop 1747 ............................ <pMember>
+  [127] getparam 0 .............................. <me>
+  [129] pushsymb 1696 ........................... <#pProps>
+  [132] pushsymb 640 ............................ <#font>
+  [135] pusharglist 3 ........................... <me, #pProps, #font>
+  [137] objcall 315 ............................. <me.pProps[#font]>
+  [140] setobjprop 640 .......................... pMember.font = me.pProps[#font]
+  [143] getprop 1747 ............................ <pMember>
+  [146] getparam 0 .............................. <me>
+  [148] pushsymb 1696 ........................... <#pProps>
+  [151] pushsymb 642 ............................ <#fontSize>
+  [154] pusharglist 3 ........................... <me, #pProps, #fontSize>
+  [156] objcall 315 ............................. <me.pProps[#fontSize]>
+  [159] setobjprop 642 .......................... pMember.fontSize = me.pProps[#fontSize]
+  [162] getprop 1747 ............................ <pMember>
+  [165] getparam 0 .............................. <me>
+  [167] pushsymb 1696 ........................... <#pProps>
+  [170] pushsymb 1000 ........................... <#boxType>
+  [173] pusharglist 3 ........................... <me, #pProps, #boxType>
+  [175] objcall 315 ............................. <me.pProps[#boxType]>
+  [178] setobjprop 1000 ......................... pMember.boxType = me.pProps[#boxType]
+  [181] getprop 1747 ............................ <pMember>
+  [184] getparam 0 .............................. <me>
+  [186] pushsymb 1696 ........................... <#pProps>
+  [189] pushsymb 641 ............................ <#fontStyle>
+  [192] pusharglist 3 ........................... <me, #pProps, #fontStyle>
+  [194] objcall 315 ............................. <me.pProps[#fontStyle]>
+  [197] setobjprop 641 .......................... pMember.fontStyle = me.pProps[#fontStyle]
+  [200] getprop 1747 ............................ <pMember>
+  [203] pushint8 1 .............................. <1>
+  [205] setobjprop 1749 ......................... pMember.editable = 1
+  [208] getparam 0 .............................. <me>
+  [210] pushsymb 1696 ........................... <#pProps>
+  [213] pushsymb 1282 ........................... <#border>
+  [216] pusharglist 3 ........................... <me, #pProps, #border>
+  [218] objcall 315 ............................. <me.pProps[#border]>
+  [221] pusharglist 1 ........................... <me.pProps[#border]>
+  [223] extcall 21 .............................. <voidp(me.pProps[#border])>
+  [225] jmpifz [242] ............................ if voidp(me.pProps[#border]) then
+  [228] getparam 0 .............................. <me>
+  [230] pushsymb 1696 ........................... <#pProps>
+  [233] pushsymb 1282 ........................... <#border>
+  [236] pushzero ................................ <0>
+  [237] pusharglistnoret 4 ...................... <me, #pProps, #border, 0>
+  [239] objcall 1044 ............................ me.pProps[#border] = 0
+  [242] getprop 1747 ............................ <pMember>
+  [245] getparam 0 .............................. <me>
+  [247] pushsymb 1696 ........................... <#pProps>
+  [250] pushsymb 1486 ........................... <#txtColor>
+  [253] pusharglist 3 ........................... <me, #pProps, #txtColor>
+  [255] objcall 315 ............................. <me.pProps[#txtColor]>
+  [258] setobjprop 643 .......................... pMember.color = me.pProps[#txtColor]
+  [261] getprop 1747 ............................ <pMember>
+  [264] getparam 0 .............................. <me>
+  [266] pushsymb 1696 ........................... <#pProps>
+  [269] pushsymb 1487 ........................... <#txtBgColor>
+  [272] pusharglist 3 ........................... <me, #pProps, #txtBgColor>
+  [274] objcall 315 ............................. <me.pProps[#txtBgColor]>
+  [277] setobjprop 1488 ......................... pMember.bgColor = me.pProps[#txtBgColor]
+  [280] getprop 1747 ............................ <pMember>
+  [283] getparam 0 .............................. <me>
+  [285] pushsymb 1696 ........................... <#pProps>
+  [288] pushsymb 1282 ........................... <#border>
+  [291] pusharglist 3 ........................... <me, #pProps, #border>
+  [293] objcall 315 ............................. <me.pProps[#border]>
+  [296] setobjprop 1282 ......................... pMember.border = me.pProps[#border]
+  [299] getparam 0 .............................. <me>
+  [301] pushsymb 1696 ........................... <#pProps>
+  [304] pushsymb 1750 ........................... <#boxDropShadow>
+  [307] pusharglist 3 ........................... <me, #pProps, #boxDropShadow>
+  [309] objcall 315 ............................. <me.pProps[#boxDropShadow]>
+  [312] pusharglist 1 ........................... <me.pProps[#boxDropShadow]>
+  [314] extcall 752 ............................. <integerp(me.pProps[#boxDropShadow])>
+  [317] jmpifz [339] ............................ if integerp(me.pProps[#boxDropShadow]) then
+  [320] getprop 1747 ............................ <pMember>
+  [323] getparam 0 .............................. <me>
+  [325] pushsymb 1696 ........................... <#pProps>
+  [328] pushsymb 1750 ........................... <#boxDropShadow>
+  [331] pusharglist 3 ........................... <me, #pProps, #boxDropShadow>
+  [333] objcall 315 ............................. <me.pProps[#boxDropShadow]>
+  [336] setobjprop 1750 ......................... pMember.boxDropShadow = me.pProps[#boxDropShadow]
+  [339] getparam 0 .............................. <me>
+  [341] pushsymb 1696 ........................... <#pProps>
+  [344] pushsymb 561 ............................ <#key>
+  [347] pusharglist 3 ........................... <me, #pProps, #key>
+  [349] objcall 315 ............................. <me.pProps[#key]>
+  [352] pushcons 2 .............................. <EMPTY>
+  [354] eq ...................................... <me.pProps[#key] = EMPTY>
+  [355] jmpifz [369] ............................ if me.pProps[#key] = EMPTY then / else
+  [358] getprop 1747 ............................ <pMember>
+  [361] pushcons 2 .............................. <EMPTY>
+  [363] setobjprop 560 .......................... pMember.text = EMPTY
+  [366] jmp [463]
+  [369] getparam 0 .............................. <me>
+  [371] pushsymb 1696 ........................... <#pProps>
+  [374] pushsymb 561 ............................ <#key>
+  [377] pusharglist 3 ........................... <me, #pProps, #key>
+  [379] objcall 315 ............................. <me.pProps[#key]>
+  [382] pusharglist 1 ........................... <me.pProps[#key]>
+  [384] extcall 285 ............................. <textExists(me.pProps[#key])>
+  [387] jmpifz [416] ............................ if textExists(me.pProps[#key]) then / else
+  [390] getprop 1747 ............................ <pMember>
+  [393] getparam 0 .............................. <me>
+  [395] pushsymb 1696 ........................... <#pProps>
+  [398] pushsymb 561 ............................ <#key>
+  [401] pusharglist 3 ........................... <me, #pProps, #key>
+  [403] objcall 315 ............................. <me.pProps[#key]>
+  [406] pusharglist 1 ........................... <me.pProps[#key]>
+  [408] localcall 3 ............................. <getText(me.pProps[#key])>
+  [410] setobjprop 560 .......................... pMember.text = getText(me.pProps[#key])
+  [413] jmp [463]
+  [416] getparam 0 .............................. <me>
+  [418] pushcons 3 .............................. <"Text not found:">
+  [420] getparam 0 .............................. <me>
+  [422] pushsymb 1696 ........................... <#pProps>
+  [425] pushsymb 561 ............................ <#key>
+  [428] pusharglist 3 ........................... <me, #pProps, #key>
+  [430] objcall 315 ............................. <me.pProps[#key]>
+  [433] joinpadstr .............................. <"Text not found:" && me.pProps[#key]>
+  [434] pushsymb 479 ............................ <#define>
+  [437] pushsymb 718 ............................ <#minor>
+  [440] pusharglistnoret 4 ...................... <me, "Text not found:" && me.pProps[#key], #define, #minor>
+  [442] extcall 40 .............................. error(me, "Text not found:" && me.pProps[#key], #define, #minor)
+  [444] getprop 1747 ............................ <pMember>
+  [447] getparam 0 .............................. <me>
+  [449] pushsymb 1696 ........................... <#pProps>
+  [452] pushsymb 561 ............................ <#key>
+  [455] pusharglist 3 ........................... <me, #pProps, #key>
+  [457] objcall 315 ............................. <me.pProps[#key]>
+  [460] setobjprop 560 .......................... pMember.text = me.pProps[#key]
+  [463] getparam 0 .............................. <me>
+  [465] getchainedprop 36 ....................... <me.pSprite>
+  [467] getprop 1747 ............................ <pMember>
+  [470] setobjprop 43 ........................... me.pSprite.member = pMember
+  [472] getprop 1747 ............................ <pMember>
+  [475] pushzero ................................ <0>
+  [476] pushzero ................................ <0>
+  [477] getparam 0 .............................. <me>
+  [479] getobjprop 543 .......................... <me.pwidth>
+  [482] getparam 0 .............................. <me>
+  [484] getobjprop 549 .......................... <me.pheight>
+  [487] pusharglist 4 ........................... <0, 0, me.pwidth, me.pheight>
+  [489] extcall 601 ............................. <rect(0, 0, me.pwidth, me.pheight)>
+  [492] setobjprop 601 .......................... pMember.rect = rect(0, 0, me.pwidth, me.pheight)
+  [495] getprop 701 ............................. <pDontProfile>
+  [498] not ..................................... <not pDontProfile>
+  [499] jmpifz [508] ............................ if not pDontProfile then
+  [502] pushcons 1 .............................. <"Field Wrapper::prepare">
+  [504] pusharglistnoret 1 ...................... <"Field Wrapper::prepare">
+  [506] extcall 72 .............................. finishProfilingTask("Field Wrapper::prepare")
+  [508] pushint8 1 .............................. <1>
+  [510] pusharglistnoret 1 ...................... <1>
+  [512] extcall 26 .............................. return 1
+  [514] ret
+end
+
+on getText me
+  [  0] getprop 1747 ............................ <pMember>
+  [  3] getobjprop 560 .......................... <pMember.text>
+  [  6] pusharglistnoret 1 ...................... <pMember.text>
+  [  8] extcall 26 .............................. return pMember.text
+  [ 10] ret
+end
+
+on setText me, tText
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] not ..................................... <not pDontProfile>
+  [  4] jmpifz [ 13] ............................ if not pDontProfile then
+  [  7] pushcons 4 .............................. <"Field Wrapper::setText">
+  [  9] pusharglistnoret 1 ...................... <"Field Wrapper::setText">
+  [ 11] extcall 69 .............................. startProfilingTask("Field Wrapper::setText")
+  [ 13] getparam 1 .............................. <tText>
+  [ 15] pusharglist 1 ........................... <tText>
+  [ 17] extcall 39 .............................. <stringp(tText)>
+  [ 19] not ..................................... <not stringp(tText)>
+  [ 20] jmpifz [ 32] ............................ if not stringp(tText) then
+  [ 23] getparam 1 .............................. <tText>
+  [ 25] pusharglist 1 ........................... <tText>
+  [ 27] extcall 639 ............................. <string(tText)>
+  [ 30] setparam 1 .............................. tText = string(tText)
+  [ 32] getprop 1747 ............................ <pMember>
+  [ 35] getparam 1 .............................. <tText>
+  [ 37] setobjprop 560 .......................... pMember.text = tText
+  [ 40] getprop 701 ............................. <pDontProfile>
+  [ 43] not ..................................... <not pDontProfile>
+  [ 44] jmpifz [ 53] ............................ if not pDontProfile then
+  [ 47] pushcons 4 .............................. <"Field Wrapper::setText">
+  [ 49] pusharglistnoret 1 ...................... <"Field Wrapper::setText">
+  [ 51] extcall 72 .............................. finishProfilingTask("Field Wrapper::setText")
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] pusharglistnoret 1 ...................... <1>
+  [ 57] extcall 26 .............................. return 1
+  [ 59] ret
+end
+
+on setEdit me, tBool
+  [  0] getparam 1 .............................. <tBool>
+  [  2] pushint8 1 .............................. <1>
+  [  4] nteq .................................... <tBool <> 1>
+  [  5] getparam 1 .............................. <tBool>
+  [  7] pushzero ................................ <0>
+  [  8] nteq .................................... <tBool <> 0>
+  [  9] and ..................................... <(tBool <> 1) and (tBool <> 0)>
+  [ 10] jmpifz [ 18] ............................ if (tBool <> 1) and (tBool <> 0) then
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglistnoret 1 ...................... <0>
+  [ 16] extcall 26 .............................. return 0
+  [ 18] getprop 1747 ............................ <pMember>
+  [ 21] getparam 1 .............................. <tBool>
+  [ 23] setobjprop 1749 ......................... pMember.editable = tBool
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getchainedprop 36 ....................... <me.pSprite>
+  [ 30] getparam 1 .............................. <tBool>
+  [ 32] setobjprop 1749 ......................... me.pSprite.editable = tBool
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] pusharglistnoret 1 ...................... <1>
+  [ 39] extcall 26 .............................. return 1
+  [ 41] ret
+end
+
+on setFocus me, tBool
+  [  0] getparam 1 .............................. <tBool>
+  [  2] peek 0 .................................. case tBool of
+  [  4] pushint8 1 .............................. <1>
+  [  6] eq
+  [  7] jmpifz [ 21] ............................ (case) 1:
+  [ 10] getparam 0 .............................. <me>
+  [ 12] getchainedprop 36 ....................... <me.pSprite>
+  [ 14] getobjprop 38 ........................... <me.pSprite.spriteNum>
+  [ 16] setmovieprop 67 ......................... the keyboardFocusSprite = me.pSprite.spriteNum
+  [ 18] jmp [ 41]
+  [ 21] peek 0
+  [ 23] pushzero ................................ <0>
+  [ 24] eq
+  [ 25] jmpifz [ 34] ............................ (case) 0:
+  [ 28] pushzero ................................ <0>
+  [ 29] setmovieprop 67 ......................... the keyboardFocusSprite = 0
+  [ 31] jmp [ 41] ............................... (case) otherwise:
+  [ 34] pop 1
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 1 ...................... <0>
+  [ 39] extcall 26 .............................. return 0
+  [ 41] pop 1 ................................... end case
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] pusharglistnoret 1 ...................... <1>
+  [ 47] extcall 26 .............................. return 1
+  [ 49] ret
+end
+
+on render me
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 0 .............................. <me>
+  [  4] getchainedprop 36 ....................... <me.pSprite>
+  [  6] getobjprop 44 ........................... <me.pSprite.width>
+  [  8] setobjprop 543 .......................... me.pwidth = me.pSprite.width
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getparam 0 .............................. <me>
+  [ 15] getchainedprop 36 ....................... <me.pSprite>
+  [ 17] getobjprop 45 ........................... <me.pSprite.height>
+  [ 19] setobjprop 549 .......................... me.pheight = me.pSprite.height
+  [ 22] getparam 0 .............................. <me>
+  [ 24] getchainedprop 1747 ..................... <me.pMember>
+  [ 27] pushzero ................................ <0>
+  [ 28] pushzero ................................ <0>
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getobjprop 543 .......................... <me.pwidth>
+  [ 34] getparam 0 .............................. <me>
+  [ 36] getobjprop 549 .......................... <me.pheight>
+  [ 39] pusharglist 4 ........................... <0, 0, me.pwidth, me.pheight>
+  [ 41] extcall 601 ............................. <rect(0, 0, me.pwidth, me.pheight)>
+  [ 44] setobjprop 601 .......................... me.pMember.rect = rect(0, 0, me.pwidth, me.pheight)
+  [ 47] ret
+end
+
+on draw me, tRGB
+  [  0] getparam 1 .............................. <tRGB>
+  [  2] pushsymb 643 ............................ <#color>
+  [  5] pusharglist 2 ........................... <tRGB, #color>
+  [  7] extcall 499 ............................. <ilk(tRGB, #color)>
+  [ 10] not ..................................... <not ilk(tRGB, #color)>
+  [ 11] jmpifz [ 26] ............................ if not ilk(tRGB, #color) then
+  [ 14] pushint16 255 ........................... <255>
+  [ 17] pushzero ................................ <0>
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglist 3 ........................... <255, 0, 0>
+  [ 21] extcall 622 ............................. <rgb(255, 0, 0)>
+  [ 24] setparam 1 .............................. tRGB = rgb(255, 0, 0)
+  [ 26] getmovieprop 1124 ....................... <the stage>
+  [ 29] getchainedprop 546 ...................... <(the stage).image>
+  [ 32] getparam 0 .............................. <me>
+  [ 34] getchainedprop 36 ....................... <me.pSprite>
+  [ 36] getobjprop 601 .......................... <me.pSprite.rect>
+  [ 39] pushsymb 1702 ........................... <#shapeType>
+  [ 42] pushsymb 601 ............................ <#rect>
+  [ 45] pushsymb 643 ............................ <#color>
+  [ 48] getparam 1 .............................. <tRGB>
+  [ 50] pusharglist 4 ........................... <[#shapeType: #rect, #color: tRGB]>
+  [ 52] pushproplist ............................ <[#shapeType: #rect, #color: tRGB]>
+  [ 53] pusharglistnoret 3 ...................... <(the stage).image, me.pSprite.rect, [#shapeType: #rect, #color: tRGB]>
+  [ 55] objcall 1638 ............................ (the stage).image.draw(me.pSprite.rect, [#shapeType: #rect, #color: tRGB])
+  [ 58] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

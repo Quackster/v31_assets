@@ -1,0 +1,26 @@
+on construct me
+  [  0] pushsymb 0 .............................. <#construct>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <[me]>
+  [  6] pushlist ................................ <[me]>
+  [  7] pusharglistnoret 2 ...................... <#construct, [me]>
+  [  9] extcall 429 ............................. callAncestor(#construct, [me])
+  [ 12] ret
+end
+
+on eventHandler me, tEvent, tSpriteID, tParam
+  [  0] getparam 2 .............................. <tSpriteID>
+  [  2] pushcons 0 .............................. <"bubble_close">
+  [  4] eq ...................................... <tSpriteID = "bubble_close">
+  [  5] jmpifz [ 27] ............................ if tSpriteID = "bubble_close" then
+  [  8] pushcons 1 .............................. <"new_user_help">
+  [ 10] pusharglist 1 ........................... <"new_user_help">
+  [ 12] extcall 51 .............................. <getThread("new_user_help")>
+  [ 14] pusharglist 1 ........................... <getThread("new_user_help")>
+  [ 16] objcall 224 ............................. <getThread("new_user_help").getInterface()>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getobjprop 458 .......................... <me.pBubbleId>
+  [ 23] pusharglistnoret 2 ...................... <getThread("new_user_help").getInterface(), me.pBubbleId>
+  [ 25] objcall 8 ............................... getThread("new_user_help").getInterface().removeHelpBubble(me.pBubbleId)
+  [ 27] ret
+end

@@ -1,0 +1,118 @@
+on constructDownloadManager
+  [  0] pushsymb 229 ............................ <#download_manager>
+  [  2] pushcons 0 .............................. <"download.manager.class">
+  [  4] pusharglist 1 ........................... <"download.manager.class">
+  [  6] extcall 175 ............................. <getClassVariable("download.manager.class")>
+  [  8] pusharglist 2 ........................... <#download_manager, getClassVariable("download.manager.class")>
+  [ 10] extcall 113 ............................. <createManager(#download_manager, getClassVariable("download.manager.class"))>
+  [ 12] pusharglistnoret 1 ...................... <createManager(#download_manager, getClassVariable("download.manager.class"))>
+  [ 14] extcall 26 .............................. return createManager(#download_manager, getClassVariable("download.manager.class"))
+  [ 16] ret
+end
+
+on deconstructDownloadManager
+  [  0] pushsymb 229 ............................ <#download_manager>
+  [  2] pusharglist 1 ........................... <#download_manager>
+  [  4] extcall 114 ............................. <removeManager(#download_manager)>
+  [  6] pusharglistnoret 1 ...................... <removeManager(#download_manager)>
+  [  8] extcall 26 .............................. return removeManager(#download_manager)
+  [ 10] ret
+end
+
+on getDownloadManager
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] setlocal 0 .............................. tMgr = getObjectManager()
+  [  6] getlocal 0 .............................. <tMgr>
+  [  8] pushsymb 229 ............................ <#download_manager>
+  [ 10] pusharglist 2 ........................... <tMgr, #download_manager>
+  [ 12] objcall 116 ............................. <tMgr.managerExists(#download_manager)>
+  [ 14] not ..................................... <not tMgr.managerExists(#download_manager)>
+  [ 15] jmpifz [ 26] ............................ if not tMgr.managerExists(#download_manager) then
+  [ 18] pusharglist 0 ........................... <>
+  [ 20] localcall 0 ............................. <constructDownloadManager()>
+  [ 22] pusharglistnoret 1 ...................... <constructDownloadManager()>
+  [ 24] extcall 26 .............................. return constructDownloadManager()
+  [ 26] getlocal 0 .............................. <tMgr>
+  [ 28] pushsymb 229 ............................ <#download_manager>
+  [ 30] pusharglist 2 ........................... <tMgr, #download_manager>
+  [ 32] objcall 115 ............................. <tMgr.getManager(#download_manager)>
+  [ 34] pusharglistnoret 1 ...................... <tMgr.getManager(#download_manager)>
+  [ 36] extcall 26 .............................. return tMgr.getManager(#download_manager)
+  [ 38] ret
+end
+
+on queueDownload tURL, tMemName, tFileType, tForceFlag, tDownloadType, tRedirectType, tTarget
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getDownloadManager()>
+  [  4] getparam 0 .............................. <tURL>
+  [  6] getparam 1 .............................. <tMemName>
+  [  8] getparam 2 .............................. <tFileType>
+  [ 10] getparam 3 .............................. <tForceFlag>
+  [ 12] getparam 4 .............................. <tDownloadType>
+  [ 14] getparam 5 .............................. <tRedirectType>
+  [ 16] getparam 6 .............................. <tTarget>
+  [ 18] pusharglist 8 ........................... <getDownloadManager(), tURL, tMemName, tFileType, tForceFlag, tDownloadType, tRedirectType, tTarget>
+  [ 20] objcall 230 ............................. <getDownloadManager().queue(tURL, tMemName, tFileType, tForceFlag, tDownloadType, tRedirectType, tTarget)>
+  [ 22] pusharglistnoret 1 ...................... <getDownloadManager().queue(tURL, tMemName, tFileType, tForceFlag, tDownloadType, tRedirectType, tTarget)>
+  [ 24] extcall 26 .............................. return getDownloadManager().queue(tURL, tMemName, tFileType, tForceFlag, tDownloadType, tRedirectType, tTarget)
+  [ 26] ret
+end
+
+on abortDownLoad tMemNameOrNum
+  [  0] ret
+end
+
+on registerDownloadCallback tMemNameOrNum, tMethod, tClientID, tArgument
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getDownloadManager()>
+  [  4] getparam 0 .............................. <tMemNameOrNum>
+  [  6] getparam 1 .............................. <tMethod>
+  [  8] getparam 2 .............................. <tClientID>
+  [ 10] getparam 3 .............................. <tArgument>
+  [ 12] pusharglist 5 ........................... <getDownloadManager(), tMemNameOrNum, tMethod, tClientID, tArgument>
+  [ 14] objcall 213 ............................. <getDownloadManager().registerCallback(tMemNameOrNum, tMethod, tClientID, tArgument)>
+  [ 16] pusharglistnoret 1 ...................... <getDownloadManager().registerCallback(tMemNameOrNum, tMethod, tClientID, tArgument)>
+  [ 18] extcall 26 .............................. return getDownloadManager().registerCallback(tMemNameOrNum, tMethod, tClientID, tArgument)
+  [ 20] ret
+end
+
+on getDownLoadPercent tID
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getDownloadManager()>
+  [  4] getparam 0 .............................. <tID>
+  [  6] pusharglist 2 ........................... <getDownloadManager(), tID>
+  [  8] objcall 218 ............................. <getDownloadManager().getLoadPercent(tID)>
+  [ 10] pusharglistnoret 1 ...................... <getDownloadManager().getLoadPercent(tID)>
+  [ 12] extcall 26 .............................. return getDownloadManager().getLoadPercent(tID)
+  [ 14] ret
+end
+
+on downloadExists tID
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getDownloadManager()>
+  [  4] getparam 0 .............................. <tID>
+  [  6] pusharglist 2 ........................... <getDownloadManager(), tID>
+  [  8] objcall 102 ............................. <getDownloadManager().exists(tID)>
+  [ 10] pusharglistnoret 1 ...................... <getDownloadManager().exists(tID)>
+  [ 12] extcall 26 .............................. return getDownloadManager().exists(tID)
+  [ 14] ret
+end
+
+on printDownloads
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getDownloadManager()>
+  [  4] pusharglist 1 ........................... <getDownloadManager()>
+  [  6] objcall 139 ............................. <getDownloadManager().print()>
+  [  8] pusharglistnoret 1 ...................... <getDownloadManager().print()>
+  [ 10] extcall 26 .............................. return getDownloadManager().print()
+  [ 12] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

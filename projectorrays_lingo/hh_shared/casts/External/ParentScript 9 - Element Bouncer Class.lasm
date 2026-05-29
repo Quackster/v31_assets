@@ -1,0 +1,372 @@
+property pWindowID, pElemIdList, pBounceOn, pOrigXList, pOrigYList, pOffset, pSpeed, pTimeOutID
+
+on construct me
+  [  0] pushcons 0 .............................. <"bouncer_timeout_">
+  [  2] pusharglist 0 ........................... <>
+  [  4] extcall 301 ............................. <getUniqueID()>
+  [  7] joinstr ................................. <"bouncer_timeout_" & getUniqueID()>
+  [  8] setprop 284 ............................. pTimeOutID = "bouncer_timeout_" & getUniqueID()
+  [ 11] pusharglist 0 ........................... <[:]>
+  [ 13] pushproplist ............................ <[:]>
+  [ 14] setprop 302 ............................. pOrigXList = [:]
+  [ 17] pusharglist 0 ........................... <[:]>
+  [ 19] pushproplist ............................ <[:]>
+  [ 20] setprop 303 ............................. pOrigYList = [:]
+  [ 23] pushint8 1 .............................. <1>
+  [ 25] pusharglistnoret 1 ...................... <1>
+  [ 27] extcall 7 ............................... return 1
+  [ 29] ret
+end
+
+on deconstruct me
+  [  0] getprop 284 ............................. <pTimeOutID>
+  [  3] pusharglist 1 ........................... <pTimeOutID>
+  [  5] extcall 291 ............................. <timeoutExists(pTimeOutID)>
+  [  8] jmpifz [ 19] ............................ if timeoutExists(pTimeOutID) then
+  [ 11] getprop 284 ............................. <pTimeOutID>
+  [ 14] pusharglistnoret 1 ...................... <pTimeOutID>
+  [ 16] extcall 292 ............................. removeTimeout(pTimeOutID)
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] pusharglistnoret 1 ...................... <1>
+  [ 23] extcall 7 ............................... return 1
+  [ 25] ret
+end
+
+on registerElement me, tWindowID, tElemIdList
+  [  0] getparam 2 .............................. <tElemIdList>
+  [  2] pusharglist 1 ........................... <tElemIdList>
+  [  4] extcall 132 ............................. <listp(tElemIdList)>
+  [  6] not ..................................... <not listp(tElemIdList)>
+  [  7] jmpifz [ 17] ............................ if not listp(tElemIdList) then
+  [ 10] getparam 2 .............................. <tElemIdList>
+  [ 12] pusharglist 1 ........................... <[tElemIdList]>
+  [ 14] pushlist ................................ <[tElemIdList]>
+  [ 15] setparam 2 .............................. tElemIdList = [tElemIdList]
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getparam 1 .............................. <tWindowID>
+  [ 21] getparam 2 .............................. <tElemIdList>
+  [ 23] pusharglist 3 ........................... <me, tWindowID, tElemIdList>
+  [ 25] objcall 296 ............................. <me.checkWindowAndElemExistence(tWindowID, tElemIdList)>
+  [ 28] not ..................................... <not me.checkWindowAndElemExistence(tWindowID, tElemIdList)>
+  [ 29] jmpifz [ 37] ............................ if not me.checkWindowAndElemExistence(tWindowID, tElemIdList) then
+  [ 32] pushzero ................................ <0>
+  [ 33] pusharglistnoret 1 ...................... <0>
+  [ 35] extcall 7 ............................... return 0
+  [ 37] getparam 1 .............................. <tWindowID>
+  [ 39] setprop 285 ............................. pWindowID = tWindowID
+  [ 42] getparam 2 .............................. <tElemIdList>
+  [ 44] setprop 304 ............................. pElemIdList = tElemIdList
+  [ 47] getparam 1 .............................. <tWindowID>
+  [ 49] pusharglist 1 ........................... <tWindowID>
+  [ 51] extcall 141 ............................. <getWindow(tWindowID)>
+  [ 53] setlocal 0 .............................. tWindowObj = getWindow(tWindowID)
+  [ 55] getparam 2 .............................. <tElemIdList>
+  [ 57] peek 0
+  [ 59] pusharglist 1
+  [ 61] extcall 143
+  [ 63] pushint8 1
+  [ 65] peek 0
+  [ 67] peek 2
+  [ 69] lteq
+  [ 70] jmpifz [136] ............................ repeat with tElemID in tElemIdList
+  [ 73] peek 2
+  [ 75] peek 1
+  [ 77] pusharglist 2
+  [ 79] extcall 30
+  [ 81] setlocal 1
+  [ 83] getlocal 0 .............................. <tWindowObj>
+  [ 85] getlocal 1 .............................. <tElemID>
+  [ 87] pusharglist 2 ........................... <tWindowObj, tElemID>
+  [ 89] objcall 148 ............................. <tWindowObj.getElement(tElemID)>
+  [ 91] setlocal 2 .............................. tElem = tWindowObj.getElement(tElemID)
+  [ 93] getprop 302 ............................. <pOrigXList>
+  [ 96] getlocal 1 .............................. <tElemID>
+  [ 98] getlocal 2 .............................. <tElem>
+  [100] pushsymb 305 ............................ <#locX>
+  [103] pusharglist 2 ........................... <tElem, #locX>
+  [105] objcall 306 ............................. <tElem.getProperty(#locX)>
+  [108] pusharglistnoret 3 ...................... <pOrigXList, tElemID, tElem.getProperty(#locX)>
+  [110] objcall 53 .............................. pOrigXList.setaProp(tElemID, tElem.getProperty(#locX))
+  [112] getprop 303 ............................. <pOrigYList>
+  [115] getlocal 1 .............................. <tElemID>
+  [117] getlocal 2 .............................. <tElem>
+  [119] pushsymb 307 ............................ <#locY>
+  [122] pusharglist 2 ........................... <tElem, #locY>
+  [124] objcall 306 ............................. <tElem.getProperty(#locY)>
+  [127] pusharglistnoret 3 ...................... <pOrigYList, tElemID, tElem.getProperty(#locY)>
+  [129] objcall 53 .............................. pOrigYList.setaProp(tElemID, tElem.getProperty(#locY))
+  [131] pushint8 1
+  [133] add
+  [134] endrepeat [ 65]
+  [136] pop 3
+  [138] pushint8 1 .............................. <1>
+  [140] pusharglistnoret 1 ...................... <1>
+  [142] extcall 7 ............................... return 1
+  [144] ret
+end
+
+on checkWindowAndElemExistence me, tWindowID, tElemIdList
+  [  0] getparam 1 .............................. <tWindowID>
+  [  2] pusharglist 1 ........................... <tWindowID>
+  [  4] extcall 137 ............................. <voidp(tWindowID)>
+  [  6] getparam 2 .............................. <tElemIdList>
+  [  8] pusharglist 1 ........................... <tElemIdList>
+  [ 10] extcall 137 ............................. <voidp(tElemIdList)>
+  [ 12] and ..................................... <voidp(tWindowID) and voidp(tElemIdList)>
+  [ 13] jmpifz [ 26] ............................ if voidp(tWindowID) and voidp(tElemIdList) then
+  [ 16] getprop 285 ............................. <pWindowID>
+  [ 19] setparam 1 .............................. tWindowID = pWindowID
+  [ 21] getprop 304 ............................. <pElemIdList>
+  [ 24] setparam 2 .............................. tElemIdList = pElemIdList
+  [ 26] getparam 1 .............................. <tWindowID>
+  [ 28] pusharglist 1 ........................... <tWindowID>
+  [ 30] extcall 110 ............................. <windowExists(tWindowID)>
+  [ 32] not ..................................... <not windowExists(tWindowID)>
+  [ 33] jmpifz [ 41] ............................ if not windowExists(tWindowID) then
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 1 ...................... <0>
+  [ 39] extcall 7 ............................... return 0
+  [ 41] getparam 1 .............................. <tWindowID>
+  [ 43] pusharglist 1 ........................... <tWindowID>
+  [ 45] extcall 141 ............................. <getWindow(tWindowID)>
+  [ 47] setlocal 0 .............................. tWndObj = getWindow(tWindowID)
+  [ 49] getparam 2 .............................. <tElemIdList>
+  [ 51] peek 0
+  [ 53] pusharglist 1
+  [ 55] extcall 143
+  [ 57] pushint8 1
+  [ 59] peek 0
+  [ 61] peek 2
+  [ 63] lteq
+  [ 64] jmpifz [ 99] ............................ repeat with tElemID in tElemIdList
+  [ 67] peek 2
+  [ 69] peek 1
+  [ 71] pusharglist 2
+  [ 73] extcall 30
+  [ 75] setlocal 1
+  [ 77] getlocal 0 .............................. <tWndObj>
+  [ 79] getlocal 1 .............................. <tElemID>
+  [ 81] pusharglist 2 ........................... <tWndObj, tElemID>
+  [ 83] objcall 154 ............................. <tWndObj.elementExists(tElemID)>
+  [ 85] not ..................................... <not tWndObj.elementExists(tElemID)>
+  [ 86] jmpifz [ 94] ............................ if not tWndObj.elementExists(tElemID) then
+  [ 89] pushzero ................................ <0>
+  [ 90] pusharglistnoret 1 ...................... <0>
+  [ 92] extcall 7 ............................... return 0
+  [ 94] pushint8 1
+  [ 96] add
+  [ 97] endrepeat [ 59]
+  [ 99] pop 3
+  [101] pushint8 1 .............................. <1>
+  [103] pusharglistnoret 1 ...................... <1>
+  [105] extcall 7 ............................... return 1
+  [107] ret
+end
+
+on getState me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 311 .......................... <me.pBounceOn>
+  [  5] getprop 284 ............................. <pTimeOutID>
+  [  8] pusharglist 1 ........................... <pTimeOutID>
+  [ 10] extcall 291 ............................. <timeoutExists(pTimeOutID)>
+  [ 13] or ...................................... <me.pBounceOn or timeoutExists(pTimeOutID)>
+  [ 14] pusharglistnoret 1 ...................... <me.pBounceOn or timeoutExists(pTimeOutID)>
+  [ 16] extcall 7 ............................... return me.pBounceOn or timeoutExists(pTimeOutID)
+  [ 18] ret
+end
+
+on setBounce me, tBounceOn
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 296 ............................. <me.checkWindowAndElemExistence()>
+  [  7] not ..................................... <not me.checkWindowAndElemExistence()>
+  [  8] jmpifz [ 20] ............................ if not me.checkWindowAndElemExistence() then
+  [ 11] pushzero ................................ <0>
+  [ 12] setprop 311 ............................. pBounceOn = 0
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 7 ............................... return 0
+  [ 20] getparam 1 .............................. <tBounceOn>
+  [ 22] jmpifz [ 50] ............................ if tBounceOn then / else
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] setprop 311 ............................. pBounceOn = 1
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pusharglistnoret 1 ...................... <me>
+  [ 34] objcall 299 ............................. me.resetBounce()
+  [ 37] getparam 0 .............................. <me>
+  [ 39] pusharglist 1 ........................... <me>
+  [ 41] objcall 56 .............................. <me.getID()>
+  [ 43] pusharglistnoret 1 ...................... <me.getID()>
+  [ 45] extcall 131 ............................. receiveUpdate(me.getID())
+  [ 47] jmp [ 90]
+  [ 50] getprop 284 ............................. <pTimeOutID>
+  [ 53] pusharglist 1 ........................... <pTimeOutID>
+  [ 55] extcall 291 ............................. <timeoutExists(pTimeOutID)>
+  [ 58] jmpifz [ 69] ............................ if timeoutExists(pTimeOutID) then
+  [ 61] getprop 284 ............................. <pTimeOutID>
+  [ 64] pusharglistnoret 1 ...................... <pTimeOutID>
+  [ 66] extcall 292 ............................. removeTimeout(pTimeOutID)
+  [ 69] pushzero ................................ <0>
+  [ 70] setprop 311 ............................. pBounceOn = 0
+  [ 73] getparam 0 .............................. <me>
+  [ 75] pusharglistnoret 1 ...................... <me>
+  [ 77] objcall 300 ............................. me.resetPosition()
+  [ 80] getparam 0 .............................. <me>
+  [ 82] pusharglist 1 ........................... <me>
+  [ 84] objcall 56 .............................. <me.getID()>
+  [ 86] pusharglistnoret 1 ...................... <me.getID()>
+  [ 88] extcall 109 ............................. removeUpdate(me.getID())
+  [ 90] pushint8 1 .............................. <1>
+  [ 92] pusharglistnoret 1 ...................... <1>
+  [ 94] extcall 7 ............................... return 1
+  [ 96] ret
+end
+
+on resetBounce me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 311 ............................. pBounceOn = 1
+  [  5] pushzero ................................ <0>
+  [  6] setprop 313 ............................. pOffset = 0
+  [  9] pushint8 6 .............................. <6>
+  [ 11] setprop 314 ............................. pSpeed = 6
+  [ 14] ret
+end
+
+on resetPosition me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 296 ............................. <me.checkWindowAndElemExistence()>
+  [  7] not ..................................... <not me.checkWindowAndElemExistence()>
+  [  8] jmpifz [ 16] ............................ if not me.checkWindowAndElemExistence() then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 7 ............................... return 0
+  [ 16] getprop 285 ............................. <pWindowID>
+  [ 19] pusharglist 1 ........................... <pWindowID>
+  [ 21] extcall 141 ............................. <getWindow(pWindowID)>
+  [ 23] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [ 25] getprop 304 ............................. <pElemIdList>
+  [ 28] peek 0
+  [ 30] pusharglist 1
+  [ 32] extcall 143
+  [ 34] pushint8 1
+  [ 36] peek 0
+  [ 38] peek 2
+  [ 40] lteq
+  [ 41] jmpifz [ 98] ............................ repeat with tElemID in pElemIdList
+  [ 44] peek 2
+  [ 46] peek 1
+  [ 48] pusharglist 2
+  [ 50] extcall 30
+  [ 52] setlocal 1
+  [ 54] getprop 302 ............................. <pOrigXList>
+  [ 57] getlocal 1 .............................. <tElemID>
+  [ 59] pusharglist 2 ........................... <pOrigXList, tElemID>
+  [ 61] objcall 30 .............................. <pOrigXList[tElemID]>
+  [ 63] setlocal 2 .............................. tOrigX = pOrigXList[tElemID]
+  [ 65] getprop 303 ............................. <pOrigYList>
+  [ 68] getlocal 1 .............................. <tElemID>
+  [ 70] pusharglist 2 ........................... <pOrigYList, tElemID>
+  [ 72] objcall 30 .............................. <pOrigYList[tElemID]>
+  [ 74] setlocal 3 .............................. tOrigY = pOrigYList[tElemID]
+  [ 76] getlocal 0 .............................. <tWndObj>
+  [ 78] getlocal 1 .............................. <tElemID>
+  [ 80] pusharglist 2 ........................... <tWndObj, tElemID>
+  [ 82] objcall 148 ............................. <tWndObj.getElement(tElemID)>
+  [ 84] getlocal 2 .............................. <tOrigX>
+  [ 86] getlocal 3 .............................. <tOrigY>
+  [ 88] pusharglistnoret 3 ...................... <tWndObj.getElement(tElemID), tOrigX, tOrigY>
+  [ 90] objcall 315 ............................. tWndObj.getElement(tElemID).moveTo(tOrigX, tOrigY)
+  [ 93] pushint8 1
+  [ 95] add
+  [ 96] endrepeat [ 36]
+  [ 98] pop 3
+  [100] ret
+end
+
+on update me
+  [  0] getprop 311 ............................. <pBounceOn>
+  [  3] not ..................................... <not pBounceOn>
+  [  4] jmpifz [ 12] ............................ if not pBounceOn then
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 7 ............................... return 0
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pusharglist 1 ........................... <me>
+  [ 16] objcall 296 ............................. <me.checkWindowAndElemExistence()>
+  [ 19] not ..................................... <not me.checkWindowAndElemExistence()>
+  [ 20] jmpifz [ 28] ............................ if not me.checkWindowAndElemExistence() then
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 7 ............................... return 0
+  [ 28] getprop 314 ............................. <pSpeed>
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] sub ..................................... <pSpeed - 1>
+  [ 34] setprop 314 ............................. pSpeed = pSpeed - 1
+  [ 37] getprop 313 ............................. <pOffset>
+  [ 40] getprop 314 ............................. <pSpeed>
+  [ 43] add ..................................... <pOffset + pSpeed>
+  [ 44] setprop 313 ............................. pOffset = pOffset + pSpeed
+  [ 47] getprop 313 ............................. <pOffset>
+  [ 50] pushzero ................................ <0>
+  [ 51] lteq .................................... <pOffset <= 0>
+  [ 52] jmpifz [ 90] ............................ if pOffset <= 0 then
+  [ 55] pushzero ................................ <0>
+  [ 56] setprop 313 ............................. pOffset = 0
+  [ 59] getprop 314 ............................. <pSpeed>
+  [ 62] pusharglist 1 ........................... <pSpeed>
+  [ 64] extcall 318 ............................. <abs(pSpeed)>
+  [ 67] setprop 314 ............................. pSpeed = abs(pSpeed)
+  [ 70] getprop 314 ............................. <pSpeed>
+  [ 73] pusharglist 1 ........................... <pSpeed>
+  [ 75] extcall 162 ............................. <integer(pSpeed)>
+  [ 77] pushzero ................................ <0>
+  [ 78] eq ...................................... <integer(pSpeed) = 0>
+  [ 79] jmpifz [ 90] ............................ if integer(pSpeed) = 0 then
+  [ 82] getparam 0 .............................. <me>
+  [ 84] pushzero ................................ <0>
+  [ 85] pusharglistnoret 2 ...................... <me, 0>
+  [ 87] objcall 298 ............................. me.setBounce(0)
+  [ 90] getprop 304 ............................. <pElemIdList>
+  [ 93] peek 0
+  [ 95] pusharglist 1
+  [ 97] extcall 143
+  [ 99] pushint8 1
+  [101] peek 0
+  [103] peek 2
+  [105] lteq
+  [106] jmpifz [168] ............................ repeat with tElemID in pElemIdList
+  [109] peek 2
+  [111] peek 1
+  [113] pusharglist 2
+  [115] extcall 30
+  [117] setlocal 0
+  [119] getprop 285 ............................. <pWindowID>
+  [122] pusharglist 1 ........................... <pWindowID>
+  [124] extcall 141 ............................. <getWindow(pWindowID)>
+  [126] getlocal 0 .............................. <tElemID>
+  [128] pusharglist 2 ........................... <getWindow(pWindowID), tElemID>
+  [130] objcall 148 ............................. <getWindow(pWindowID).getElement(tElemID)>
+  [132] setlocal 1 .............................. tElem = getWindow(pWindowID).getElement(tElemID)
+  [134] getlocal 1 .............................. <tElem>
+  [136] getprop 302 ............................. <pOrigXList>
+  [139] getlocal 0 .............................. <tElemID>
+  [141] pusharglist 2 ........................... <pOrigXList, tElemID>
+  [143] objcall 30 .............................. <pOrigXList[tElemID]>
+  [145] getprop 303 ............................. <pOrigYList>
+  [148] getlocal 0 .............................. <tElemID>
+  [150] pusharglist 2 ........................... <pOrigYList, tElemID>
+  [152] objcall 30 .............................. <pOrigYList[tElemID]>
+  [154] getprop 313 ............................. <pOffset>
+  [157] sub ..................................... <pOrigYList[tElemID] - pOffset>
+  [158] pusharglistnoret 3 ...................... <tElem, pOrigXList[tElemID], pOrigYList[tElemID] - pOffset>
+  [160] objcall 315 ............................. tElem.moveTo(pOrigXList[tElemID], pOrigYList[tElemID] - pOffset)
+  [163] pushint8 1
+  [165] add
+  [166] endrepeat [101]
+  [168] pop 3
+  [170] pushint8 1 .............................. <1>
+  [172] pusharglistnoret 1 ...................... <1>
+  [174] extcall 7 ............................... return 1
+  [176] ret
+end

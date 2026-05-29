@@ -1,0 +1,142 @@
+property pTokenList
+
+on prepare me
+  [  0] pushcons 0 .............................. <"obj_">
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 6 ............................ <me.pClass>
+  [  6] joinstr ................................. <"obj_" & me.pClass>
+  [  7] pushcons 1 .............................. <"lemonade">
+  [  9] pusharglist 2 ........................... <"obj_" & me.pClass, "lemonade">
+  [ 11] extcall 5 ............................... <getVariable("obj_" & me.pClass, "lemonade")>
+  [ 13] pusharglist 1 ........................... <getVariable("obj_" & me.pClass, "lemonade")>
+  [ 15] extcall 4 ............................... <value(getVariable("obj_" & me.pClass, "lemonade"))>
+  [ 17] setprop 3 ............................... pTokenList = value(getVariable("obj_" & me.pClass, "lemonade"))
+  [ 19] getprop 3 ............................... <pTokenList>
+  [ 21] pusharglist 1 ........................... <pTokenList>
+  [ 23] extcall 7 ............................... <listp(pTokenList)>
+  [ 25] not ..................................... <not listp(pTokenList)>
+  [ 26] jmpifz [ 36] ............................ if not listp(pTokenList) then
+  [ 29] pushint8 7 .............................. <7>
+  [ 31] pusharglist 1 ........................... <[7]>
+  [ 33] pushlist ................................ <[7]>
+  [ 34] setprop 3 ............................... pTokenList = [7]
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] pusharglistnoret 1 ...................... <1>
+  [ 40] extcall 8 ............................... return 1
+  [ 42] ret
+end
+
+on select me
+  [  0] pushsymb 11 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 10 .............................. <threadExists(#room)>
+  [  6] not ..................................... <not threadExists(#room)>
+  [  7] jmpifz [ 24] ............................ if not threadExists(#room) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 2 .............................. <"Room thread not found!!!">
+  [ 14] pushsymb 1 .............................. <#select>
+  [ 16] pusharglist 3 ........................... <me, "Room thread not found!!!", #select>
+  [ 18] extcall 12 .............................. <error(me, "Room thread not found!!!", #select)>
+  [ 20] pusharglistnoret 1 ...................... <error(me, "Room thread not found!!!", #select)>
+  [ 22] extcall 8 ............................... return error(me, "Room thread not found!!!", #select)
+  [ 24] pushsymb 11 ............................. <#room>
+  [ 26] pusharglist 1 ........................... <#room>
+  [ 28] extcall 13 .............................. <getThread(#room)>
+  [ 30] pusharglist 1 ........................... <getThread(#room)>
+  [ 32] objcall 14 .............................. <getThread(#room).getComponent()>
+  [ 34] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 36] objcall 15 .............................. <getThread(#room).getComponent().getOwnUser()>
+  [ 38] setlocal 0 .............................. tUserObj = getThread(#room).getComponent().getOwnUser()
+  [ 40] getlocal 0 .............................. <tUserObj>
+  [ 42] not ..................................... <not tUserObj>
+  [ 43] jmpifz [ 73] ............................ if not tUserObj then
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pushcons 3 .............................. <"User object not found:">
+  [ 50] pushsymb 17 ............................. <#session>
+  [ 52] pusharglist 1 ........................... <#session>
+  [ 54] extcall 16 .............................. <getObject(#session)>
+  [ 56] pushcons 4 .............................. <"user_name">
+  [ 58] pusharglist 2 ........................... <getObject(#session), "user_name">
+  [ 60] objcall 18 .............................. <getObject(#session).GET("user_name")>
+  [ 62] joinpadstr .............................. <"User object not found:" && getObject(#session).GET("user_name")>
+  [ 63] pushsymb 1 .............................. <#select>
+  [ 65] pusharglist 3 ........................... <me, "User object not found:" && getObject(#session).GET("user_name"), #select>
+  [ 67] extcall 12 .............................. <error(me, "User object not found:" && getObject(#session).GET("user_name"), #select)>
+  [ 69] pusharglistnoret 1 ...................... <error(me, "User object not found:" && getObject(#session).GET("user_name"), #select)>
+  [ 71] extcall 8 ............................... return error(me, "User object not found:" && getObject(#session).GET("user_name"), #select)
+  [ 73] getparam 0 .............................. <me>
+  [ 75] getobjprop 20 ........................... <me.pLocX>
+  [ 77] getlocal 0 .............................. <tUserObj>
+  [ 79] getobjprop 20 ........................... <tUserObj.pLocX>
+  [ 81] sub ..................................... <me.pLocX - tUserObj.pLocX>
+  [ 82] pusharglist 1 ........................... <me.pLocX - tUserObj.pLocX>
+  [ 84] extcall 19 .............................. <abs(me.pLocX - tUserObj.pLocX)>
+  [ 86] pushint8 2 .............................. <2>
+  [ 88] lt ...................................... <abs(me.pLocX - tUserObj.pLocX) < 2>
+  [ 89] getparam 0 .............................. <me>
+  [ 91] getobjprop 21 ........................... <me.pLocY>
+  [ 93] getlocal 0 .............................. <tUserObj>
+  [ 95] getobjprop 21 ........................... <tUserObj.pLocY>
+  [ 97] sub ..................................... <me.pLocY - tUserObj.pLocY>
+  [ 98] pusharglist 1 ........................... <me.pLocY - tUserObj.pLocY>
+  [100] extcall 19 .............................. <abs(me.pLocY - tUserObj.pLocY)>
+  [102] pushint8 2 .............................. <2>
+  [104] lt ...................................... <abs(me.pLocY - tUserObj.pLocY) < 2>
+  [105] and ..................................... <(abs(me.pLocX - tUserObj.pLocX) < 2) and (abs(me.pLocY - tUserObj.pLocY) < 2)>
+  [106] jmpifz [115] ............................ if (abs(me.pLocX - tUserObj.pLocX) < 2) and (abs(me.pLocY - tUserObj.pLocY) < 2) then
+  [109] getparam 0 .............................. <me>
+  [111] pusharglistnoret 1 ...................... <me>
+  [113] objcall 2 ............................... me.giveDrink()
+  [115] pushint8 1 .............................. <1>
+  [117] pusharglistnoret 1 ...................... <1>
+  [119] extcall 8 ............................... return 1
+  [121] ret
+end
+
+on giveDrink me
+  [  0] pushsymb 11 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 13 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 14 .............................. <getThread(#room).getComponent()>
+  [ 10] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 12] objcall 55 .............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 14] pushcons 5 .............................. <"LOOKTO">
+  [ 16] pushsymb 67 ............................. <#integer>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getobjprop 20 ........................... <me.pLocX>
+  [ 22] pusharglist 1 ........................... <me.pLocX>
+  [ 24] extcall 67 .............................. <integer(me.pLocX)>
+  [ 26] pushsymb 67 ............................. <#integer>
+  [ 28] getparam 0 .............................. <me>
+  [ 30] getobjprop 21 ........................... <me.pLocY>
+  [ 32] pusharglist 1 ........................... <me.pLocY>
+  [ 34] extcall 67 .............................. <integer(me.pLocY)>
+  [ 36] pusharglist 4 ........................... <[#integer: integer(me.pLocX), #integer: integer(me.pLocY)]>
+  [ 38] pushproplist ............................ <[#integer: integer(me.pLocX), #integer: integer(me.pLocY)]>
+  [ 39] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "LOOKTO", [#integer: integer(me.pLocX), #integer: integer(me.pLocY)]>
+  [ 41] objcall 57 .............................. getThread(#room).getComponent().getRoomConnection().send("LOOKTO", [#integer: integer(me.pLocX), #integer: integer(me.pLocY)])
+  [ 43] pushsymb 11 ............................. <#room>
+  [ 45] pusharglist 1 ........................... <#room>
+  [ 47] extcall 13 .............................. <getThread(#room)>
+  [ 49] pusharglist 1 ........................... <getThread(#room)>
+  [ 51] objcall 14 .............................. <getThread(#room).getComponent()>
+  [ 53] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 55] objcall 55 .............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 57] pushcons 6 .............................. <"CARRYOBJECT">
+  [ 59] pushsymb 67 ............................. <#integer>
+  [ 61] getprop 3 ............................... <pTokenList>
+  [ 63] getprop 3 ............................... <pTokenList>
+  [ 65] getobjprop 49 ........................... <pTokenList.count>
+  [ 67] pusharglist 1 ........................... <pTokenList.count>
+  [ 69] extcall 44 .............................. <random(pTokenList.count)>
+  [ 71] pusharglist 2 ........................... <pTokenList, random(pTokenList.count)>
+  [ 73] objcall 51 .............................. <pTokenList[random(pTokenList.count)]>
+  [ 75] pusharglist 1 ........................... <pTokenList[random(pTokenList.count)]>
+  [ 77] extcall 67 .............................. <integer(pTokenList[random(pTokenList.count)])>
+  [ 79] pusharglist 2 ........................... <[#integer: integer(pTokenList[random(pTokenList.count)])]>
+  [ 81] pushproplist ............................ <[#integer: integer(pTokenList[random(pTokenList.count)])]>
+  [ 82] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "CARRYOBJECT", [#integer: integer(pTokenList[random(pTokenList.count)])]>
+  [ 84] objcall 57 .............................. getThread(#room).getComponent().getRoomConnection().send("CARRYOBJECT", [#integer: integer(pTokenList[random(pTokenList.count)])])
+  [ 86] ret
+end

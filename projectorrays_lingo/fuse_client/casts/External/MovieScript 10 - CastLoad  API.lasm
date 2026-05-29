@@ -1,0 +1,135 @@
+on constructCastLoader
+  [  0] pushsymb 207 ............................ <#castload_manager>
+  [  2] pushcons 0 .............................. <"castlib.manager.class">
+  [  4] pusharglist 1 ........................... <"castlib.manager.class">
+  [  6] extcall 175 ............................. <getClassVariable("castlib.manager.class")>
+  [  8] pusharglist 2 ........................... <#castload_manager, getClassVariable("castlib.manager.class")>
+  [ 10] extcall 113 ............................. <createManager(#castload_manager, getClassVariable("castlib.manager.class"))>
+  [ 12] pusharglistnoret 1 ...................... <createManager(#castload_manager, getClassVariable("castlib.manager.class"))>
+  [ 14] extcall 26 .............................. return createManager(#castload_manager, getClassVariable("castlib.manager.class"))
+  [ 16] ret
+end
+
+on deconstructCastLoader
+  [  0] pushsymb 207 ............................ <#castload_manager>
+  [  2] pusharglist 1 ........................... <#castload_manager>
+  [  4] extcall 114 ............................. <removeManager(#castload_manager)>
+  [  6] pusharglistnoret 1 ...................... <removeManager(#castload_manager)>
+  [  8] extcall 26 .............................. return removeManager(#castload_manager)
+  [ 10] ret
+end
+
+on getCastLoadManager
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] setlocal 0 .............................. tMgr = getObjectManager()
+  [  6] getlocal 0 .............................. <tMgr>
+  [  8] pushsymb 207 ............................ <#castload_manager>
+  [ 10] pusharglist 2 ........................... <tMgr, #castload_manager>
+  [ 12] objcall 116 ............................. <tMgr.managerExists(#castload_manager)>
+  [ 14] not ..................................... <not tMgr.managerExists(#castload_manager)>
+  [ 15] jmpifz [ 26] ............................ if not tMgr.managerExists(#castload_manager) then
+  [ 18] pusharglist 0 ........................... <>
+  [ 20] localcall 0 ............................. <constructCastLoader()>
+  [ 22] pusharglistnoret 1 ...................... <constructCastLoader()>
+  [ 24] extcall 26 .............................. return constructCastLoader()
+  [ 26] getlocal 0 .............................. <tMgr>
+  [ 28] pushsymb 207 ............................ <#castload_manager>
+  [ 30] pusharglist 2 ........................... <tMgr, #castload_manager>
+  [ 32] objcall 115 ............................. <tMgr.getManager(#castload_manager)>
+  [ 34] pusharglistnoret 1 ...................... <tMgr.getManager(#castload_manager)>
+  [ 36] extcall 26 .............................. return tMgr.getManager(#castload_manager)
+  [ 38] ret
+end
+
+on startCastLoad tCastlibs, tPermanentOrNot, tAddFlag, tDoIndexing, tDoTracking
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getCastLoadManager()>
+  [  4] getparam 0 .............................. <tCastlibs>
+  [  6] getparam 1 .............................. <tPermanentOrNot>
+  [  8] getparam 2 .............................. <tAddFlag>
+  [ 10] getparam 3 .............................. <tDoIndexing>
+  [ 12] getparam 4 .............................. <tDoTracking>
+  [ 14] pusharglist 6 ........................... <getCastLoadManager(), tCastlibs, tPermanentOrNot, tAddFlag, tDoIndexing, tDoTracking>
+  [ 16] objcall 201 ............................. <getCastLoadManager().startCastLoad(tCastlibs, tPermanentOrNot, tAddFlag, tDoIndexing, tDoTracking)>
+  [ 18] pusharglistnoret 1 ...................... <getCastLoadManager().startCastLoad(tCastlibs, tPermanentOrNot, tAddFlag, tDoIndexing, tDoTracking)>
+  [ 20] extcall 26 .............................. return getCastLoadManager().startCastLoad(tCastlibs, tPermanentOrNot, tAddFlag, tDoIndexing, tDoTracking)
+  [ 22] ret
+end
+
+on registerCastloadCallback tID, tMethod, tClientObj, tArgument
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getCastLoadManager()>
+  [  4] getparam 0 .............................. <tID>
+  [  6] getparam 1 .............................. <tMethod>
+  [  8] getparam 2 .............................. <tClientObj>
+  [ 10] getparam 3 .............................. <tArgument>
+  [ 12] pusharglist 5 ........................... <getCastLoadManager(), tID, tMethod, tClientObj, tArgument>
+  [ 14] objcall 213 ............................. <getCastLoadManager().registerCallback(tID, tMethod, tClientObj, tArgument)>
+  [ 16] pusharglistnoret 1 ...................... <getCastLoadManager().registerCallback(tID, tMethod, tClientObj, tArgument)>
+  [ 18] extcall 26 .............................. return getCastLoadManager().registerCallback(tID, tMethod, tClientObj, tArgument)
+  [ 20] ret
+end
+
+on resetCastLibs tClean, tForced
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getCastLoadManager()>
+  [  4] getparam 0 .............................. <tClean>
+  [  6] getparam 1 .............................. <tForced>
+  [  8] pusharglist 3 ........................... <getCastLoadManager(), tClean, tForced>
+  [ 10] objcall 89 .............................. <getCastLoadManager().resetCastLibs(tClean, tForced)>
+  [ 12] pusharglistnoret 1 ...................... <getCastLoadManager().resetCastLibs(tClean, tForced)>
+  [ 14] extcall 26 .............................. return getCastLoadManager().resetCastLibs(tClean, tForced)
+  [ 16] ret
+end
+
+on getCastLoadPercent tID
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getCastLoadManager()>
+  [  4] getparam 0 .............................. <tID>
+  [  6] pusharglist 2 ........................... <getCastLoadManager(), tID>
+  [  8] objcall 218 ............................. <getCastLoadManager().getLoadPercent(tID)>
+  [ 10] pusharglistnoret 1 ...................... <getCastLoadManager().getLoadPercent(tID)>
+  [ 12] extcall 26 .............................. return getCastLoadManager().getLoadPercent(tID)
+  [ 14] ret
+end
+
+on FindCastNumber tCastName
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getCastLoadManager()>
+  [  4] getparam 0 .............................. <tCastName>
+  [  6] pusharglist 2 ........................... <getCastLoadManager(), tCastName>
+  [  8] objcall 204 ............................. <getCastLoadManager().FindCastNumber(tCastName)>
+  [ 10] pusharglistnoret 1 ...................... <getCastLoadManager().FindCastNumber(tCastName)>
+  [ 12] extcall 26 .............................. return getCastLoadManager().FindCastNumber(tCastName)
+  [ 14] ret
+end
+
+on castExists tCastName
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getCastLoadManager()>
+  [  4] getparam 0 .............................. <tCastName>
+  [  6] pusharglist 2 ........................... <getCastLoadManager(), tCastName>
+  [  8] objcall 102 ............................. <getCastLoadManager().exists(tCastName)>
+  [ 10] pusharglistnoret 1 ...................... <getCastLoadManager().exists(tCastName)>
+  [ 12] extcall 26 .............................. return getCastLoadManager().exists(tCastName)
+  [ 14] ret
+end
+
+on printCasts
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getCastLoadManager()>
+  [  4] pusharglist 1 ........................... <getCastLoadManager()>
+  [  6] objcall 139 ............................. <getCastLoadManager().print()>
+  [  8] pusharglistnoret 1 ...................... <getCastLoadManager().print()>
+  [ 10] extcall 26 .............................. return getCastLoadManager().print()
+  [ 12] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

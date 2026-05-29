@@ -1,0 +1,1641 @@
+property pMUXtra, pServer, pPort, pDestination, pData, pMaxBytes, pCRLF, pNetDone, pNetResult, pNetError, pNetRequest, pUserAgent, pHttpVersion, pResponseCbHandler, pResponseCbObj, pCookies, pType, pStatus, pMemName, pMemNum, pCallBack, pRedirectNetID, pRedirectUrl, pRedirectType, pTarget
+
+on define me, tMemName, tdata
+  [  0] pushsymb 1310 ........................... <#initializing>
+  [  3] setprop 1309 ............................ pStatus = #initializing
+  [  6] getparam 1 .............................. <tMemName>
+  [  8] setprop 900 ............................. pMemName = tMemName
+  [ 11] getparam 2 .............................. <tdata>
+  [ 13] pushsymb 874 ............................ <#memNum>
+  [ 16] pusharglist 2 ........................... <tdata, #memNum>
+  [ 18] objcall 56 .............................. <tdata[#memNum]>
+  [ 20] setprop 1311 ............................ pMemNum = tdata[#memNum]
+  [ 23] getparam 2 .............................. <tdata>
+  [ 25] pushsymb 501 ............................ <#type>
+  [ 28] pusharglist 2 ........................... <tdata, #type>
+  [ 30] objcall 56 .............................. <tdata[#type]>
+  [ 32] setprop 1312 ............................ pType = tdata[#type]
+  [ 35] getparam 2 .............................. <tdata>
+  [ 37] pushsymb 875 ............................ <#callback>
+  [ 40] pusharglist 2 ........................... <tdata, #callback>
+  [ 42] objcall 56 .............................. <tdata[#callback]>
+  [ 44] setprop 1313 ............................ pCallBack = tdata[#callback]
+  [ 47] getparam 2 .............................. <tdata>
+  [ 49] pushsymb 878 ............................ <#target>
+  [ 52] pusharglist 2 ........................... <tdata, #target>
+  [ 54] objcall 56 .............................. <tdata[#target]>
+  [ 56] setprop 2068 ............................ pTarget = tdata[#target]
+  [ 59] getparam 2 .............................. <tdata>
+  [ 61] pushsymb 877 ............................ <#redirectType>
+  [ 64] pusharglist 2 ........................... <tdata, #redirectType>
+  [ 66] objcall 56 .............................. <tdata[#redirectType]>
+  [ 68] pusharglist 1 ........................... <tdata[#redirectType]>
+  [ 70] extcall 21 .............................. <voidp(tdata[#redirectType])>
+  [ 72] jmpifz [ 84] ............................ if voidp(tdata[#redirectType]) then / else
+  [ 75] pushsymb 2070 ........................... <#follow>
+  [ 78] setprop 2069 ............................ pRedirectType = #follow
+  [ 81] jmp [ 96]
+  [ 84] getparam 2 .............................. <tdata>
+  [ 86] pushsymb 877 ............................ <#redirectType>
+  [ 89] pusharglist 2 ........................... <tdata, #redirectType>
+  [ 91] objcall 56 .............................. <tdata[#redirectType]>
+  [ 93] setprop 2069 ............................ pRedirectType = tdata[#redirectType]
+  [ 96] getparam 0 .............................. <me>
+  [ 98] getparam 2 .............................. <tdata>
+  [100] pushsymb 873 ............................ <#url>
+  [103] pusharglist 2 ........................... <tdata, #url>
+  [105] objcall 56 .............................. <tdata[#url]>
+  [107] pusharglist 2 ........................... <me, tdata[#url]>
+  [109] objcall 2054 ............................ <me.separateURL(tdata[#url])>
+  [112] setlocal 0 .............................. tSeparatedURL = me.separateURL(tdata[#url])
+  [114] getlocal 0 .............................. <tSeparatedURL>
+  [116] pushsymb 2072 ........................... <#server>
+  [119] pusharglist 2 ........................... <tSeparatedURL, #server>
+  [121] objcall 56 .............................. <tSeparatedURL[#server]>
+  [123] setprop 2071 ............................ pServer = tSeparatedURL[#server]
+  [126] getlocal 0 .............................. <tSeparatedURL>
+  [128] pushsymb 2074 ........................... <#destination>
+  [131] pusharglist 2 ........................... <tSeparatedURL, #destination>
+  [133] objcall 56 .............................. <tSeparatedURL[#destination]>
+  [135] setprop 2073 ............................ pDestination = tSeparatedURL[#destination]
+  [138] getlocal 0 .............................. <tSeparatedURL>
+  [140] pushsymb 774 ............................ <#port>
+  [143] pusharglist 2 ........................... <tSeparatedURL, #port>
+  [145] objcall 56 .............................. <tSeparatedURL[#port]>
+  [147] setprop 1401 ............................ pPort = tSeparatedURL[#port]
+  [150] getprop 2073 ............................ <pDestination>
+  [153] pusharglist 1 ........................... <pDestination>
+  [155] extcall 21 .............................. <voidp(pDestination)>
+  [157] jmpifz [165] ............................ if voidp(pDestination) then
+  [160] pushcons 0 .............................. <"/">
+  [162] setprop 2073 ............................ pDestination = "/"
+  [165] getprop 2073 ............................ <pDestination>
+  [168] pushcons 0 .............................. <"/">
+  [170] contains0str ............................ <pDestination starts "/">
+  [171] not ..................................... <not (pDestination starts "/")>
+  [172] jmpifz [182] ............................ if not (pDestination starts "/") then
+  [175] pushcons 0 .............................. <"/">
+  [177] pushvarref 2073 ......................... <pDestination>
+  [180] put 51 .................................. put "/" before pDestination
+  [182] getprop 1401 ............................ <pPort>
+  [185] pusharglist 1 ........................... <pPort>
+  [187] extcall 21 .............................. <voidp(pPort)>
+  [189] jmpifz [197] ............................ if voidp(pPort) then
+  [192] pushint8 80 ............................. <80>
+  [194] setprop 1401 ............................ pPort = 80
+  [197] pushint8 13 ............................. <13>
+  [199] pusharglist 1 ........................... <13>
+  [201] extcall 1008 ............................ <numToChar(13)>
+  [204] pushint8 10 ............................. <10>
+  [206] pusharglist 1 ........................... <10>
+  [208] extcall 1008 ............................ <numToChar(10)>
+  [211] joinstr ................................. <numToChar(13) & numToChar(10)>
+  [212] setprop 2075 ............................ pCRLF = numToChar(13) & numToChar(10)
+  [215] pushcons 1 .............................. <"0.1">
+  [217] setlocal 1 .............................. pVERSION = "0.1"
+  [219] pushcons 2 .............................. <"HTTP-CLASS/">
+  [221] getlocal 1 .............................. <pVERSION>
+  [223] joinstr ................................. <"HTTP-CLASS/" & pVERSION>
+  [224] setprop 2076 ............................ pUserAgent = "HTTP-CLASS/" & pVERSION
+  [227] pushcons 3 .............................. <"1.1">
+  [229] setprop 2077 ............................ pHttpVersion = "1.1"
+  [232] pushint8 16 ............................. <16>
+  [234] pushint16 1024 .......................... <1024>
+  [237] mul ..................................... <16 * 1024>
+  [238] setprop 2078 ............................ pMaxBytes = 16 * 1024
+  [241] pusharglist 0 ........................... <[:]>
+  [243] pushproplist ............................ <[:]>
+  [244] setprop 2079 ............................ pData = [:]
+  [247] pushzero ................................ <0>
+  [248] setprop 2080 ............................ pNetDone = 0
+  [251] getprop 2081 ............................ <pCookies>
+  [254] pusharglist 0 ........................... <>
+  [256] extcall 33 .............................. <VOID>
+  [258] eq ...................................... <pCookies = VOID>
+  [259] jmpifz [268] ............................ if pCookies = VOID then
+  [262] pusharglist 0 ........................... <[:]>
+  [264] pushproplist ............................ <[:]>
+  [265] setprop 2081 ............................ pCookies = [:]
+  [268] pusharglist 0 ........................... <>
+  [270] extcall 33 .............................. <VOID>
+  [272] setprop 2082 ............................ pRedirectNetID = VOID
+  [275] getparam 0 .............................. <me>
+  [277] pusharglist 1 ........................... <me>
+  [279] objcall 2055 ............................ <me.sendRequest()>
+  [282] pusharglistnoret 1 ...................... <me.sendRequest()>
+  [284] extcall 26 .............................. return me.sendRequest()
+  [286] ret
+end
+
+on separateURL me, tURL
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tUrlParts = [:]
+  [  5] getparam 1 .............................. <tURL>
+  [  7] pushcons 4 .............................. <"http://">
+  [  9] pushcons 5 .............................. <EMPTY>
+  [ 11] pusharglist 3 ........................... <tURL, "http://", EMPTY>
+  [ 13] extcall 304 ............................. <replaceChunks(tURL, "http://", EMPTY)>
+  [ 16] setparam 1 .............................. tURL = replaceChunks(tURL, "http://", EMPTY)
+  [ 18] pushcons 0 .............................. <"/">
+  [ 20] getparam 1 .............................. <tURL>
+  [ 22] pusharglist 2 ........................... <"/", tURL>
+  [ 24] extcall 317 ............................. <offset("/", tURL)>
+  [ 27] setlocal 1 .............................. tDestinationOffset = offset("/", tURL)
+  [ 29] getparam 1 .............................. <tURL>
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] getlocal 1 .............................. <tDestinationOffset>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] sub ..................................... <tDestinationOffset - 1>
+  [ 38] pusharglist 3 ........................... <tURL, 1, tDestinationOffset - 1>
+  [ 40] extcall 750 ............................. <chars(tURL, 1, tDestinationOffset - 1)>
+  [ 43] setlocal 2 .............................. tServerURL = chars(tURL, 1, tDestinationOffset - 1)
+  [ 45] getparam 1 .............................. <tURL>
+  [ 47] getlocal 1 .............................. <tDestinationOffset>
+  [ 49] getparam 1 .............................. <tURL>
+  [ 51] getobjprop 318 .......................... <tURL.length>
+  [ 54] pusharglist 3 ........................... <tURL, tDestinationOffset, tURL.length>
+  [ 56] extcall 750 ............................. <chars(tURL, tDestinationOffset, tURL.length)>
+  [ 59] setlocal 3 .............................. tDestination = chars(tURL, tDestinationOffset, tURL.length)
+  [ 61] pushint8 80 ............................. <80>
+  [ 63] setlocal 4 .............................. tPort = 80
+  [ 65] getlocal 2 .............................. <tServerURL>
+  [ 67] setlocal 5 .............................. tServer = tServerURL
+  [ 69] getlocal 2 .............................. <tServerURL>
+  [ 71] pushcons 6 .............................. <":">
+  [ 73] containsstr ............................. <tServerURL contains ":">
+  [ 74] jmpifz [128] ............................ if tServerURL contains ":" then
+  [ 77] pushcons 6 .............................. <":">
+  [ 79] getlocal 2 .............................. <tServerURL>
+  [ 81] pusharglist 2 ........................... <":", tServerURL>
+  [ 83] extcall 317 ............................. <offset(":", tServerURL)>
+  [ 86] setlocal 6 .............................. tPortOffset = offset(":", tServerURL)
+  [ 88] getlocal 2 .............................. <tServerURL>
+  [ 90] pushint8 1 .............................. <1>
+  [ 92] getlocal 6 .............................. <tPortOffset>
+  [ 94] pushint8 1 .............................. <1>
+  [ 96] sub ..................................... <tPortOffset - 1>
+  [ 97] pusharglist 3 ........................... <tServerURL, 1, tPortOffset - 1>
+  [ 99] extcall 750 ............................. <chars(tServerURL, 1, tPortOffset - 1)>
+  [102] setlocal 5 .............................. tServer = chars(tServerURL, 1, tPortOffset - 1)
+  [104] getlocal 2 .............................. <tServerURL>
+  [106] getlocal 6 .............................. <tPortOffset>
+  [108] pushint8 1 .............................. <1>
+  [110] add ..................................... <tPortOffset + 1>
+  [111] getlocal 2 .............................. <tServerURL>
+  [113] getobjprop 318 .......................... <tServerURL.length>
+  [116] pusharglist 3 ........................... <tServerURL, tPortOffset + 1, tServerURL.length>
+  [118] extcall 750 ............................. <chars(tServerURL, tPortOffset + 1, tServerURL.length)>
+  [121] pusharglist 1 ........................... <chars(tServerURL, tPortOffset + 1, tServerURL.length)>
+  [123] extcall 768 ............................. <integer(chars(tServerURL, tPortOffset + 1, tServerURL.length))>
+  [126] setlocal 4 .............................. tPort = integer(chars(tServerURL, tPortOffset + 1, tServerURL.length))
+  [128] pushsymb 2072 ........................... <#server>
+  [131] getlocal 5 .............................. <tServer>
+  [133] pushsymb 2074 ........................... <#destination>
+  [136] getlocal 3 .............................. <tDestination>
+  [138] pushsymb 774 ............................ <#port>
+  [141] getlocal 4 .............................. <tPort>
+  [143] pusharglist 6 ........................... <[#server: tServer, #destination: tDestination, #port: tPort]>
+  [145] pushproplist ............................ <[#server: tServer, #destination: tDestination, #port: tPort]>
+  [146] pusharglistnoret 1 ...................... <[#server: tServer, #destination: tDestination, #port: tPort]>
+  [148] extcall 26 .............................. return [#server: tServer, #destination: tDestination, #port: tPort]
+  [150] ret
+end
+
+on addCallBack me, tMemName, tCallback
+  [  0] getparam 1 .............................. <tMemName>
+  [  2] getprop 900 ............................. <pMemName>
+  [  5] eq ...................................... <tMemName = pMemName>
+  [  6] jmpifz [ 23] ............................ if tMemName = pMemName then / else
+  [  9] getparam 2 .............................. <tCallback>
+  [ 11] setprop 1313 ............................ pCallBack = tCallback
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglistnoret 1 ...................... <1>
+  [ 18] extcall 26 .............................. return 1
+  [ 20] jmp [ 28]
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 26 .............................. return 0
+  [ 28] ret
+end
+
+on getProperty me, tProp
+  [  0] getparam 1 .............................. <tProp>
+  [  2] peek 0 .................................. case tProp of
+  [  4] pushsymb 883 ............................ <#status>
+  [  7] eq
+  [  8] jmpifz [ 23] ............................ (case) #status:
+  [ 11] pop 1
+  [ 13] getprop 1309 ............................ <pStatus>
+  [ 16] pusharglistnoret 1 ...................... <pStatus>
+  [ 18] extcall 26 .............................. return pStatus
+  [ 20] jmp [116]
+  [ 23] peek 0
+  [ 25] pushsymb 873 ............................ <#url>
+  [ 28] eq
+  [ 29] jmpifz [ 48] ............................ (case) #url:
+  [ 32] pop 1
+  [ 34] getprop 2071 ............................ <pServer>
+  [ 37] getprop 2073 ............................ <pDestination>
+  [ 40] joinstr ................................. <pServer & pDestination>
+  [ 41] pusharglistnoret 1 ...................... <pServer & pDestination>
+  [ 43] extcall 26 .............................. return pServer & pDestination
+  [ 45] jmp [116]
+  [ 48] peek 0
+  [ 50] pushsymb 501 ............................ <#type>
+  [ 53] eq
+  [ 54] jmpifz [ 69] ............................ (case) #type:
+  [ 57] pop 1
+  [ 59] getprop 1312 ............................ <pType>
+  [ 62] pusharglistnoret 1 ...................... <pType>
+  [ 64] extcall 26 .............................. return pType
+  [ 66] jmp [116]
+  [ 69] peek 0
+  [ 71] pushsymb 891 ............................ <#Percent>
+  [ 74] eq
+  [ 75] jmpifz [109] ............................ (case) #Percent:
+  [ 78] getprop 2080 ............................ <pNetDone>
+  [ 81] jmpifz [ 95] ............................ if pNetDone then / else
+  [ 84] pop 1
+  [ 86] pushint8 100 ............................ <100>
+  [ 88] pusharglistnoret 1 ...................... <100>
+  [ 90] extcall 26 .............................. return 100
+  [ 92] jmp [106]
+  [ 95] pop 1
+  [ 97] pushfloat32 0.0 ......................... <0.0>
+  [102] pusharglistnoret 1 ...................... <0.0>
+  [104] extcall 26 .............................. return 0.0
+  [106] jmp [116] ............................... (case) otherwise:
+  [109] pop 1
+  [111] pushzero ................................ <0>
+  [112] pusharglistnoret 1 ...................... <0>
+  [114] extcall 26 .............................. return 0
+  [116] pop 1 ................................... end case
+  [118] ret
+end
+
+on update me
+  [  0] getprop 2080 ............................ <pNetDone>
+  [  3] jmpifz [ 50] ............................ if pNetDone then
+  [  6] getprop 1309 ............................ <pStatus>
+  [  9] pushsymb 40 ............................. <#error>
+  [ 11] eq ...................................... <pStatus = #error>
+  [ 12] getprop 1309 ............................ <pStatus>
+  [ 15] pushsymb 937 ............................ <#LOADING>
+  [ 18] eq ...................................... <pStatus = #LOADING>
+  [ 19] or ...................................... <(pStatus = #error) or (pStatus = #LOADING)>
+  [ 20] jmpifz [ 50] ............................ if (pStatus = #error) or (pStatus = #LOADING) then
+  [ 23] pushsymb 884 ............................ <#complete>
+  [ 26] setprop 1309 ............................ pStatus = #complete
+  [ 29] pusharglist 0 ........................... <>
+  [ 31] extcall 222 ............................. <getDownloadManager()>
+  [ 33] getprop 900 ............................. <pMemName>
+  [ 36] getprop 1313 ............................ <pCallBack>
+  [ 39] pusharglistnoret 3 ...................... <getDownloadManager(), pMemName, pCallBack>
+  [ 41] objcall 860 ............................. getDownloadManager().removeActiveTask(pMemName, pCallBack)
+  [ 44] pushint8 1 .............................. <1>
+  [ 46] pusharglistnoret 1 ...................... <1>
+  [ 48] extcall 26 .............................. return 1
+  [ 50] getprop 2082 ............................ <pRedirectNetID>
+  [ 53] pusharglist 1 ........................... <pRedirectNetID>
+  [ 55] extcall 21 .............................. <voidp(pRedirectNetID)>
+  [ 57] not ..................................... <not voidp(pRedirectNetID)>
+  [ 58] jmpifz [131] ............................ if not voidp(pRedirectNetID) then
+  [ 61] getprop 2082 ............................ <pRedirectNetID>
+  [ 64] pusharglist 1 ........................... <pRedirectNetID>
+  [ 66] extcall 1322 ............................ <netDone(pRedirectNetID)>
+  [ 69] jmpifz [131] ............................ if netDone(pRedirectNetID) then
+  [ 72] getprop 900 ............................. <pMemName>
+  [ 75] pusharglist 1 ........................... <pMemName>
+  [ 77] extcall 190 ............................. <memberExists(pMemName)>
+  [ 79] not ..................................... <not memberExists(pMemName)>
+  [ 80] jmpifz [ 93] ............................ if not memberExists(pMemName) then
+  [ 83] getprop 900 ............................. <pMemName>
+  [ 86] pushsymb 831 ............................ <#bitmap>
+  [ 89] pusharglistnoret 2 ...................... <pMemName, #bitmap>
+  [ 91] extcall 184 ............................. createMember(pMemName, #bitmap)
+  [ 93] getprop 900 ............................. <pMemName>
+  [ 96] pusharglist 1 ........................... <pMemName>
+  [ 98] extcall 43 .............................. <member(pMemName)>
+  [100] getprop 2091 ............................ <pRedirectUrl>
+  [103] pushsymb 1331 ........................... <#dither>
+  [106] pushzero ................................ <0>
+  [107] pushsymb 1332 ........................... <#trimWhiteSpace>
+  [110] pushzero ................................ <0>
+  [111] pusharglist 4 ........................... <[#dither: 0, #trimWhiteSpace: 0]>
+  [113] pushproplist ............................ <[#dither: 0, #trimWhiteSpace: 0]>
+  [114] pusharglistnoret 3 ...................... <member(pMemName), pRedirectUrl, [#dither: 0, #trimWhiteSpace: 0]>
+  [116] extcall 1330 ............................ importFileInto(member(pMemName), pRedirectUrl, [#dither: 0, #trimWhiteSpace: 0])
+  [119] pushint8 1 .............................. <1>
+  [121] setprop 2080 ............................ pNetDone = 1
+  [124] pusharglist 0 ........................... <>
+  [126] extcall 33 .............................. <VOID>
+  [128] setprop 2082 ............................ pRedirectNetID = VOID
+  [131] pushzero ................................ <0>
+  [132] pusharglistnoret 1 ...................... <0>
+  [134] extcall 26 .............................. return 0
+  [136] ret
+end
+
+on sendRequest me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 33 .............................. <VOID>
+  [  4] setprop 2092 ............................ pNetResult = VOID
+  [  7] pushzero ................................ <0>
+  [  8] setprop 2080 ............................ pNetDone = 0
+  [ 11] pushzero ................................ <0>
+  [ 12] setprop 2093 ............................ pNetError = 0
+  [ 15] pushsymb 937 ............................ <#LOADING>
+  [ 18] setprop 1309 ............................ pStatus = #LOADING
+  [ 21] pushcons 7 .............................. <"multiuser">
+  [ 23] pusharglist 1 ........................... <"multiuser">
+  [ 25] extcall 1408 ............................ <xtra("multiuser")>
+  [ 28] pusharglist 1 ........................... <xtra("multiuser")>
+  [ 30] objcall 129 ............................. <xtra("multiuser").new()>
+  [ 32] setprop 2094 ............................ pMUXtra = xtra("multiuser").new()
+  [ 35] getprop 2094 ............................ <pMUXtra>
+  [ 38] pushint8 16 ............................. <16>
+  [ 40] pushint16 1024 .......................... <1024>
+  [ 43] mul ..................................... <16 * 1024>
+  [ 44] pushint8 2 .............................. <2>
+  [ 46] mul ..................................... <16 * 1024 * 2>
+  [ 47] getprop 2078 ............................ <pMaxBytes>
+  [ 50] pushint8 100 ............................ <100>
+  [ 52] pusharglistnoret 4 ...................... <pMUXtra, 16 * 1024 * 2, pMaxBytes, 100>
+  [ 54] objcall 1409 ............................ pMUXtra.setNetBufferLimits(16 * 1024 * 2, pMaxBytes, 100)
+  [ 57] getprop 2094 ............................ <pMUXtra>
+  [ 60] pushsymb 2059 ........................... <#messageHandler>
+  [ 63] getparam 0 .............................. <me>
+  [ 65] pusharglist 3 ........................... <pMUXtra, #messageHandler, me>
+  [ 67] objcall 1410 ............................ <pMUXtra.setNetMessageHandler(#messageHandler, me)>
+  [ 70] setlocal 0 .............................. tErrCode = pMUXtra.setNetMessageHandler(#messageHandler, me)
+  [ 72] getlocal 0 .............................. <tErrCode>
+  [ 74] pushzero ................................ <0>
+  [ 75] nteq .................................... <tErrCode <> 0>
+  [ 76] jmpifz [ 92] ............................ if tErrCode <> 0 then
+  [ 79] getparam 0 .............................. <me>
+  [ 81] pushcons 8 .............................. <"Error with setNetMessageHandler">
+  [ 83] pushsymb 2055 ........................... <#sendRequest>
+  [ 86] pushsymb 41 ............................. <#major>
+  [ 88] pusharglistnoret 4 ...................... <me, "Error with setNetMessageHandler", #sendRequest, #major>
+  [ 90] extcall 40 .............................. error(me, "Error with setNetMessageHandler", #sendRequest, #major)
+  [ 92] getprop 2094 ............................ <pMUXtra>
+  [ 95] pushcons 9 .............................. <"*">
+  [ 97] pushcons 9 .............................. <"*">
+  [ 99] getprop 2071 ............................ <pServer>
+  [102] getprop 1401 ............................ <pPort>
+  [105] pushcons 10 ............................. <"HTTP_CLASS">
+  [107] pushint8 1 .............................. <1>
+  [109] pusharglist 7 ........................... <pMUXtra, "*", "*", pServer, pPort, "HTTP_CLASS", 1>
+  [111] objcall 1411 ............................ <pMUXtra.connectToNetServer("*", "*", pServer, pPort, "HTTP_CLASS", 1)>
+  [114] setlocal 0 .............................. tErrCode = pMUXtra.connectToNetServer("*", "*", pServer, pPort, "HTTP_CLASS", 1)
+  [116] getlocal 0 .............................. <tErrCode>
+  [118] pushzero ................................ <0>
+  [119] nteq .................................... <tErrCode <> 0>
+  [120] jmpifz [151] ............................ if tErrCode <> 0 then
+  [123] getparam 0 .............................. <me>
+  [125] pushcons 11 ............................. <"Error sending ConnectToNetServer to server">
+  [127] pushsymb 2055 ........................... <#sendRequest>
+  [130] pushsymb 41 ............................. <#major>
+  [132] pusharglistnoret 4 ...................... <me, "Error sending ConnectToNetServer to server", #sendRequest, #major>
+  [134] extcall 40 .............................. error(me, "Error sending ConnectToNetServer to server", #sendRequest, #major)
+  [136] pushsymb 40 ............................. <#error>
+  [138] setprop 1309 ............................ pStatus = #error
+  [141] pushint8 1 .............................. <1>
+  [143] setprop 2080 ............................ pNetDone = 1
+  [146] pushzero ................................ <0>
+  [147] pusharglistnoret 1 ...................... <0>
+  [149] extcall 26 .............................. return 0
+  [151] ret
+end
+
+on getStoredCookies me, tDomain
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] getparam 1 .............................. <tDomain>
+  [ 25] pusharglist 1 ........................... <tDomain>
+  [ 27] extcall 21 .............................. <voidp(tDomain)>
+  [ 29] jmpifz [ 37] ............................ if voidp(tDomain) then
+  [ 32] getprop 2071 ............................ <pServer>
+  [ 35] setparam 1 .............................. tDomain = pServer
+  [ 37] getmovieprop 311 ........................ <the itemDelimiter>
+  [ 40] setlocal 0 .............................. tDelim = the itemDelimiter
+  [ 42] pushcons 12 ............................. <".">
+  [ 44] setmovieprop 311 ........................ the itemDelimiter = "."
+  [ 47] getparam 1 .............................. <tDomain>
+  [ 49] pushsymb 312 ............................ <#item>
+  [ 52] pusharglist 2 ........................... <tDomain, #item>
+  [ 54] objcall 23 .............................. <tDomain.item.count>
+  [ 56] pushint8 2 .............................. <2>
+  [ 58] lt ...................................... <tDomain.item.count < 2>
+  [ 59] jmpifz [ 74] ............................ if tDomain.item.count < 2 then
+  [ 62] getlocal 0 .............................. <tDelim>
+  [ 64] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [ 67] pusharglist 0 ........................... <[]>
+  [ 69] pushlist ................................ <[]>
+  [ 70] pusharglistnoret 1 ...................... <[]>
+  [ 72] extcall 26 .............................. return []
+  [ 74] getparam 1 .............................. <tDomain>
+  [ 76] pushsymb 312 ............................ <#item>
+  [ 79] pusharglist 2 ........................... <tDomain, #item>
+  [ 81] objcall 23 .............................. <tDomain.item.count>
+  [ 83] setlocal 1 .............................. tDomainItemCount = tDomain.item.count
+  [ 85] getparam 1 .............................. <tDomain>
+  [ 87] pushsymb 312 ............................ <#item>
+  [ 90] getlocal 1 .............................. <tDomainItemCount>
+  [ 92] pushint8 1 .............................. <1>
+  [ 94] sub ..................................... <tDomainItemCount - 1>
+  [ 95] pusharglist 3 ........................... <tDomain, #item, tDomainItemCount - 1>
+  [ 97] objcall 315 ............................. <tDomain.item[tDomainItemCount - 1]>
+  [100] getparam 1 .............................. <tDomain>
+  [102] pushsymb 312 ............................ <#item>
+  [105] getlocal 1 .............................. <tDomainItemCount>
+  [107] pusharglist 3 ........................... <tDomain, #item, tDomainItemCount>
+  [109] objcall 315 ............................. <tDomain.item[tDomainItemCount]>
+  [112] joinstr ................................. <tDomain.item[tDomainItemCount - 1] & tDomain.item[tDomainItemCount]>
+  [113] setparam 1 .............................. tDomain = tDomain.item[tDomainItemCount - 1] & tDomain.item[tDomainItemCount]
+  [115] getlocal 0 .............................. <tDelim>
+  [117] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [120] pushcons 13 ............................. <"httpcookie.pref.name">
+  [122] pusharglist 1 ........................... <"httpcookie.pref.name">
+  [124] extcall 399 ............................. <getVariable("httpcookie.pref.name")>
+  [127] setlocal 2 .............................. tCookiePrefLoc = getVariable("httpcookie.pref.name")
+  [129] getlocal 2 .............................. <tCookiePrefLoc>
+  [131] pusharglist 1 ........................... <tCookiePrefLoc>
+  [133] extcall 1252 ............................ <getPref(tCookiePrefLoc)>
+  [136] pushsymb 500 ............................ <#propList>
+  [139] pusharglist 2 ........................... <getPref(tCookiePrefLoc), #propList>
+  [141] extcall 454 ............................. <getValueByType(getPref(tCookiePrefLoc), #propList)>
+  [144] setlocal 3 .............................. tAllCookies = getValueByType(getPref(tCookiePrefLoc), #propList)
+  [146] getlocal 3 .............................. <tAllCookies>
+  [148] pusharglist 1 ........................... <tAllCookies>
+  [150] extcall 499 ............................. <ilk(tAllCookies)>
+  [153] pushsymb 500 ............................ <#propList>
+  [156] nteq .................................... <ilk(tAllCookies) <> #propList>
+  [157] jmpifz [165] ............................ if ilk(tAllCookies) <> #propList then
+  [160] pusharglist 0 ........................... <[:]>
+  [162] pushproplist ............................ <[:]>
+  [163] setlocal 3 .............................. tAllCookies = [:]
+  [165] getlocal 3 .............................. <tAllCookies>
+  [167] getparam 1 .............................. <tDomain>
+  [169] pusharglist 2 ........................... <tAllCookies, tDomain>
+  [171] objcall 56 .............................. <tAllCookies[tDomain]>
+  [173] setlocal 4 .............................. tThisDomainCookies = tAllCookies[tDomain]
+  [175] getlocal 4 .............................. <tThisDomainCookies>
+  [177] pusharglist 1 ........................... <tThisDomainCookies>
+  [179] extcall 499 ............................. <ilk(tThisDomainCookies)>
+  [182] pushsymb 500 ............................ <#propList>
+  [185] nteq .................................... <ilk(tThisDomainCookies) <> #propList>
+  [186] jmpifz [194] ............................ if ilk(tThisDomainCookies) <> #propList then
+  [189] pusharglist 0 ........................... <[:]>
+  [191] pushproplist ............................ <[:]>
+  [192] setlocal 4 .............................. tThisDomainCookies = [:]
+  [194] pusharglist 0 ........................... <[]>
+  [196] pushlist ................................ <[]>
+  [197] setlocal 5 .............................. tFlatCookieList = []
+  [199] getlocal 4 .............................. <tThisDomainCookies>
+  [201] peek 0
+  [203] pusharglist 1
+  [205] extcall 23
+  [207] pushint8 1
+  [209] peek 0
+  [211] peek 2
+  [213] lteq
+  [214] jmpifz [240] ............................ repeat with tUniqueCookie in tThisDomainCookies
+  [217] peek 2
+  [219] peek 1
+  [221] pusharglist 2
+  [223] extcall 56
+  [225] setlocal 6
+  [227] getlocal 5 .............................. <tFlatCookieList>
+  [229] getlocal 6 .............................. <tUniqueCookie>
+  [231] pusharglistnoret 2 ...................... <tFlatCookieList, tUniqueCookie>
+  [233] objcall 135 ............................. tFlatCookieList.add(tUniqueCookie)
+  [235] pushint8 1
+  [237] add
+  [238] endrepeat [209]
+  [240] pop 3
+  [242] getlocal 5 .............................. <tFlatCookieList>
+  [244] pusharglistnoret 1 ...................... <tFlatCookieList>
+  [246] extcall 26 .............................. return tFlatCookieList
+  [248] ret
+end
+
+on setStoredCookies me, tDomain, tNewCookies
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] getparam 1 .............................. <tDomain>
+  [ 25] pusharglist 1 ........................... <tDomain>
+  [ 27] extcall 21 .............................. <voidp(tDomain)>
+  [ 29] getparam 2 .............................. <tNewCookies>
+  [ 31] pusharglist 1 ........................... <tNewCookies>
+  [ 33] extcall 21 .............................. <voidp(tNewCookies)>
+  [ 35] or ...................................... <voidp(tDomain) or voidp(tNewCookies)>
+  [ 36] jmpifz [ 44] ............................ if voidp(tDomain) or voidp(tNewCookies) then
+  [ 39] pushzero ................................ <0>
+  [ 40] pusharglistnoret 1 ...................... <0>
+  [ 42] extcall 26 .............................. return 0
+  [ 44] getmovieprop 311 ........................ <the itemDelimiter>
+  [ 47] setlocal 0 .............................. tDelim = the itemDelimiter
+  [ 49] pushcons 12 ............................. <".">
+  [ 51] setmovieprop 311 ........................ the itemDelimiter = "."
+  [ 54] getparam 1 .............................. <tDomain>
+  [ 56] pushsymb 312 ............................ <#item>
+  [ 59] pusharglist 2 ........................... <tDomain, #item>
+  [ 61] objcall 23 .............................. <tDomain.item.count>
+  [ 63] pushint8 2 .............................. <2>
+  [ 65] lt ...................................... <tDomain.item.count < 2>
+  [ 66] jmpifz [ 79] ............................ if tDomain.item.count < 2 then
+  [ 69] getlocal 0 .............................. <tDelim>
+  [ 71] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [ 74] pushzero ................................ <0>
+  [ 75] pusharglistnoret 1 ...................... <0>
+  [ 77] extcall 26 .............................. return 0
+  [ 79] getparam 1 .............................. <tDomain>
+  [ 81] pushsymb 312 ............................ <#item>
+  [ 84] pusharglist 2 ........................... <tDomain, #item>
+  [ 86] objcall 23 .............................. <tDomain.item.count>
+  [ 88] setlocal 1 .............................. tDomainItemCount = tDomain.item.count
+  [ 90] getparam 1 .............................. <tDomain>
+  [ 92] pushsymb 312 ............................ <#item>
+  [ 95] getlocal 1 .............................. <tDomainItemCount>
+  [ 97] pushint8 1 .............................. <1>
+  [ 99] sub ..................................... <tDomainItemCount - 1>
+  [100] pusharglist 3 ........................... <tDomain, #item, tDomainItemCount - 1>
+  [102] objcall 315 ............................. <tDomain.item[tDomainItemCount - 1]>
+  [105] getparam 1 .............................. <tDomain>
+  [107] pushsymb 312 ............................ <#item>
+  [110] getlocal 1 .............................. <tDomainItemCount>
+  [112] pusharglist 3 ........................... <tDomain, #item, tDomainItemCount>
+  [114] objcall 315 ............................. <tDomain.item[tDomainItemCount]>
+  [117] joinstr ................................. <tDomain.item[tDomainItemCount - 1] & tDomain.item[tDomainItemCount]>
+  [118] setparam 1 .............................. tDomain = tDomain.item[tDomainItemCount - 1] & tDomain.item[tDomainItemCount]
+  [120] getlocal 0 .............................. <tDelim>
+  [122] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [125] pushcons 13 ............................. <"httpcookie.pref.name">
+  [127] pusharglist 1 ........................... <"httpcookie.pref.name">
+  [129] extcall 399 ............................. <getVariable("httpcookie.pref.name")>
+  [132] setlocal 2 .............................. tCookiePrefLoc = getVariable("httpcookie.pref.name")
+  [134] getlocal 2 .............................. <tCookiePrefLoc>
+  [136] pusharglist 1 ........................... <tCookiePrefLoc>
+  [138] extcall 1252 ............................ <getPref(tCookiePrefLoc)>
+  [141] pushsymb 500 ............................ <#propList>
+  [144] pusharglist 2 ........................... <getPref(tCookiePrefLoc), #propList>
+  [146] extcall 454 ............................. <getValueByType(getPref(tCookiePrefLoc), #propList)>
+  [149] setlocal 3 .............................. tAllCookies = getValueByType(getPref(tCookiePrefLoc), #propList)
+  [151] getlocal 3 .............................. <tAllCookies>
+  [153] pusharglist 1 ........................... <tAllCookies>
+  [155] extcall 499 ............................. <ilk(tAllCookies)>
+  [158] pushsymb 500 ............................ <#propList>
+  [161] nteq .................................... <ilk(tAllCookies) <> #propList>
+  [162] jmpifz [170] ............................ if ilk(tAllCookies) <> #propList then
+  [165] pusharglist 0 ........................... <[:]>
+  [167] pushproplist ............................ <[:]>
+  [168] setlocal 3 .............................. tAllCookies = [:]
+  [170] getlocal 3 .............................. <tAllCookies>
+  [172] getparam 1 .............................. <tDomain>
+  [174] pusharglist 2 ........................... <tAllCookies, tDomain>
+  [176] objcall 56 .............................. <tAllCookies[tDomain]>
+  [178] setlocal 4 .............................. tThisDomainCookies = tAllCookies[tDomain]
+  [180] getlocal 4 .............................. <tThisDomainCookies>
+  [182] pusharglist 1 ........................... <tThisDomainCookies>
+  [184] extcall 499 ............................. <ilk(tThisDomainCookies)>
+  [187] pushsymb 500 ............................ <#propList>
+  [190] nteq .................................... <ilk(tThisDomainCookies) <> #propList>
+  [191] jmpifz [199] ............................ if ilk(tThisDomainCookies) <> #propList then
+  [194] pusharglist 0 ........................... <[:]>
+  [196] pushproplist ............................ <[:]>
+  [197] setlocal 4 .............................. tThisDomainCookies = [:]
+  [199] getparam 2 .............................. <tNewCookies>
+  [201] peek 0
+  [203] pusharglist 1
+  [205] extcall 23
+  [207] pushint8 1
+  [209] peek 0
+  [211] peek 2
+  [213] lteq
+  [214] jmpifz [252] ............................ repeat with tNewCookie in tNewCookies
+  [217] peek 2
+  [219] peek 1
+  [221] pusharglist 2
+  [223] extcall 56
+  [225] setlocal 5
+  [227] getlocal 5 .............................. <tNewCookie>
+  [229] pushint8 1 .............................. <1>
+  [231] pusharglist 2 ........................... <tNewCookie, 1>
+  [233] objcall 56 .............................. <tNewCookie[1]>
+  [235] setlocal 6 .............................. tNewCookieID = tNewCookie[1]
+  [237] getlocal 4 .............................. <tThisDomainCookies>
+  [239] getlocal 6 .............................. <tNewCookieID>
+  [241] getlocal 5 .............................. <tNewCookie>
+  [243] pusharglistnoret 3 ...................... <tThisDomainCookies, tNewCookieID, tNewCookie>
+  [245] objcall 25 .............................. tThisDomainCookies[tNewCookieID] = tNewCookie
+  [247] pushint8 1
+  [249] add
+  [250] endrepeat [209]
+  [252] pop 3
+  [254] getlocal 3 .............................. <tAllCookies>
+  [256] getparam 1 .............................. <tDomain>
+  [258] getlocal 4 .............................. <tThisDomainCookies>
+  [260] pusharglistnoret 3 ...................... <tAllCookies, tDomain, tThisDomainCookies>
+  [262] objcall 25 .............................. tAllCookies[tDomain] = tThisDomainCookies
+  [264] getlocal 2 .............................. <tCookiePrefLoc>
+  [266] getlocal 3 .............................. <tAllCookies>
+  [268] pushcons 5 .............................. <EMPTY>
+  [270] joinstr ................................. <tAllCookies & EMPTY>
+  [271] pusharglistnoret 2 ...................... <tCookiePrefLoc, tAllCookies & EMPTY>
+  [273] extcall 782 ............................. setPref(tCookiePrefLoc, tAllCookies & EMPTY)
+  [276] ret
+end
+
+on createNetRequest me
+  [  0] pushcons 5 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tCmd = EMPTY
+  [  4] pusharglist 0 ........................... <[]>
+  [  6] pushlist ................................ <[]>
+  [  7] setlocal 1 .............................. tHeaders = []
+  [  9] pushcons 5 .............................. <EMPTY>
+  [ 11] setlocal 2 .............................. tBody = EMPTY
+  [ 13] pushcons 6 .............................. <":">
+  [ 15] getprop 1401 ............................ <pPort>
+  [ 18] joinstr ................................. <":" & pPort>
+  [ 19] setlocal 3 .............................. tPort = ":" & pPort
+  [ 21] getlocal 3 .............................. <tPort>
+  [ 23] pushcons 14 ............................. <":80">
+  [ 25] eq ...................................... <tPort = ":80">
+  [ 26] jmpifz [ 33] ............................ if tPort = ":80" then
+  [ 29] pushcons 5 .............................. <EMPTY>
+  [ 31] setlocal 3 .............................. tPort = EMPTY
+  [ 33] getlocal 1 .............................. <tHeaders>
+  [ 35] pushcons 15 ............................. <"Host: ">
+  [ 37] getprop 2071 ............................ <pServer>
+  [ 40] joinstr ................................. <"Host: " & pServer>
+  [ 41] getlocal 3 .............................. <tPort>
+  [ 43] joinstr ................................. <"Host: " & pServer & tPort>
+  [ 44] pusharglistnoret 2 ...................... <tHeaders, "Host: " & pServer & tPort>
+  [ 46] objcall 135 ............................. tHeaders.add("Host: " & pServer & tPort)
+  [ 48] getlocal 1 .............................. <tHeaders>
+  [ 50] pushcons 16 ............................. <"User-Agent:">
+  [ 52] getprop 2076 ............................ <pUserAgent>
+  [ 55] joinpadstr .............................. <"User-Agent:" && pUserAgent>
+  [ 56] pusharglistnoret 2 ...................... <tHeaders, "User-Agent:" && pUserAgent>
+  [ 58] objcall 135 ............................. tHeaders.add("User-Agent:" && pUserAgent)
+  [ 60] getlocal 1 .............................. <tHeaders>
+  [ 62] pushcons 17 ............................. <"Accept: text/*">
+  [ 64] pusharglistnoret 2 ...................... <tHeaders, "Accept: text/*">
+  [ 66] objcall 135 ............................. tHeaders.add("Accept: text/*")
+  [ 68] getlocal 1 .............................. <tHeaders>
+  [ 70] pushcons 18 ............................. <"Accept-Charset: ISO-8859-1">
+  [ 72] pusharglistnoret 2 ...................... <tHeaders, "Accept-Charset: ISO-8859-1">
+  [ 74] objcall 135 ............................. tHeaders.add("Accept-Charset: ISO-8859-1")
+  [ 76] getparam 0 .............................. <me>
+  [ 78] getprop 2071 ............................ <pServer>
+  [ 81] pusharglist 2 ........................... <me, pServer>
+  [ 83] objcall 2056 ............................ <me.getStoredCookies(pServer)>
+  [ 86] setprop 2081 ............................ pCookies = me.getStoredCookies(pServer)
+  [ 89] pushcons 5 .............................. <EMPTY>
+  [ 91] setlocal 4 .............................. tCookieString = EMPTY
+  [ 93] getprop 2081 ............................ <pCookies>
+  [ 96] peek 0
+  [ 98] pusharglist 1
+  [100] extcall 23
+  [102] pushint8 1
+  [104] peek 0
+  [106] peek 2
+  [108] lteq
+  [109] jmpifz [180] ............................ repeat with tCookie in pCookies
+  [112] peek 2
+  [114] peek 1
+  [116] pusharglist 2
+  [118] extcall 56
+  [120] setlocal 5
+  [122] getprop 2073 ............................ <pDestination>
+  [125] getlocal 5 .............................. <tCookie>
+  [127] pushcons 19 ............................. <"path">
+  [129] pusharglist 2 ........................... <tCookie, "path">
+  [131] objcall 56 .............................. <tCookie["path"]>
+  [133] contains0str ............................ <pDestination starts tCookie["path"]>
+  [134] jmpifz [175] ............................ if pDestination starts tCookie["path"] then
+  [137] getlocal 4 .............................. <tCookieString>
+  [139] pushcons 5 .............................. <EMPTY>
+  [141] nteq .................................... <tCookieString <> EMPTY>
+  [142] jmpifz [151] ............................ if tCookieString <> EMPTY then
+  [145] pushcons 20 ............................. <"; ">
+  [147] pushint8 4 .............................. <4>
+  [149] put 37 .................................. put "; " after tCookieString
+  [151] getlocal 5 .............................. <tCookie>
+  [153] pushcons 21 ............................. <"name">
+  [155] pusharglist 2 ........................... <tCookie, "name">
+  [157] objcall 56 .............................. <tCookie["name"]>
+  [159] pushcons 22 ............................. <"=">
+  [161] joinstr ................................. <tCookie["name"] & "=">
+  [162] getlocal 5 .............................. <tCookie>
+  [164] pushcons 23 ............................. <"value">
+  [166] pusharglist 2 ........................... <tCookie, "value">
+  [168] objcall 56 .............................. <tCookie["value"]>
+  [170] joinstr ................................. <tCookie["name"] & "=" & tCookie["value"]>
+  [171] pushint8 4 .............................. <4>
+  [173] put 37 .................................. put tCookie["name"] & "=" & tCookie["value"] after tCookieString
+  [175] pushint8 1
+  [177] add
+  [178] endrepeat [104]
+  [180] pop 3
+  [182] getlocal 4 .............................. <tCookieString>
+  [184] pushcons 5 .............................. <EMPTY>
+  [186] nteq .................................... <tCookieString <> EMPTY>
+  [187] jmpifz [201] ............................ if tCookieString <> EMPTY then
+  [190] getlocal 1 .............................. <tHeaders>
+  [192] pushcons 24 ............................. <"Cookie:">
+  [194] getlocal 4 .............................. <tCookieString>
+  [196] joinpadstr .............................. <"Cookie:" && tCookieString>
+  [197] pusharglistnoret 2 ...................... <tHeaders, "Cookie:" && tCookieString>
+  [199] objcall 135 ............................. tHeaders.add("Cookie:" && tCookieString)
+  [201] getprop 2073 ............................ <pDestination>
+  [204] setlocal 6 .............................. tDestination = pDestination
+  [206] getprop 2079 ............................ <pData>
+  [209] pusharglist 1 ........................... <pData>
+  [211] extcall 23 .............................. <count(pData)>
+  [213] jmpifz [233] ............................ if count(pData) then
+  [216] pushcons 25 ............................. <"?">
+  [218] getparam 0 .............................. <me>
+  [220] getprop 2079 ............................ <pData>
+  [223] pusharglist 2 ........................... <me, pData>
+  [225] objcall 2066 ............................ <me.getDataString(pData)>
+  [228] joinstr ................................. <"?" & me.getDataString(pData)>
+  [229] pushint8 6 .............................. <6>
+  [231] put 37 .................................. put "?" & me.getDataString(pData) after tDestination
+  [233] pushcons 26 ............................. <"GET">
+  [235] setlocal 7 .............................. tMethod = "GET"
+  [237] getlocal 7 .............................. <tMethod>
+  [239] getlocal 6 .............................. <tDestination>
+  [241] joinpadstr .............................. <tMethod && tDestination>
+  [242] pushcons 27 ............................. <"HTTP/">
+  [244] joinpadstr .............................. <tMethod && tDestination && "HTTP/">
+  [245] getprop 2077 ............................ <pHttpVersion>
+  [248] joinstr ................................. <tMethod && tDestination && "HTTP/" & pHttpVersion>
+  [249] setlocal 0 .............................. tCmd = tMethod && tDestination && "HTTP/" & pHttpVersion
+  [251] pushcons 28 ............................. <"cmd">
+  [253] getlocal 0 .............................. <tCmd>
+  [255] pushcons 29 ............................. <"headers">
+  [257] getlocal 1 .............................. <tHeaders>
+  [259] pushcons 30 ............................. <"body">
+  [261] getlocal 2 .............................. <tBody>
+  [263] pusharglist 6 ........................... <["cmd": tCmd, "headers": tHeaders, "body": tBody]>
+  [265] pushproplist ............................ <["cmd": tCmd, "headers": tHeaders, "body": tBody]>
+  [266] pusharglistnoret 1 ...................... <["cmd": tCmd, "headers": tHeaders, "body": tBody]>
+  [268] extcall 26 .............................. return ["cmd": tCmd, "headers": tHeaders, "body": tBody]
+  [270] ret
+end
+
+on messageHandler me
+  [  0] getprop 2094 ............................ <pMUXtra>
+  [  3] pusharglist 1 ........................... <pMUXtra>
+  [  5] objcall 1460 ............................ <pMUXtra.getNetMessage()>
+  [  8] setlocal 0 .............................. tMsg = pMUXtra.getNetMessage()
+  [ 10] getlocal 0 .............................. <tMsg>
+  [ 12] getobjprop 1461 ......................... <tMsg.errorCode>
+  [ 15] setprop 2093 ............................ pNetError = tMsg.errorCode
+  [ 18] getlocal 0 .............................. <tMsg>
+  [ 20] getobjprop 1462 ......................... <tMsg.senderID>
+  [ 23] setlocal 1 .............................. tSenderId = tMsg.senderID
+  [ 25] getlocal 0 .............................. <tMsg>
+  [ 27] getobjprop 1463 ......................... <tMsg.subject>
+  [ 30] setlocal 2 .............................. tSubject = tMsg.subject
+  [ 32] getlocal 0 .............................. <tMsg>
+  [ 34] getobjprop 532 .......................... <tMsg.content>
+  [ 37] setlocal 3 .............................. tContent = tMsg.content
+  [ 39] getprop 2093 ............................ <pNetError>
+  [ 42] pushzero ................................ <0>
+  [ 43] eq ...................................... <pNetError = 0>
+  [ 44] not ..................................... <not (pNetError = 0)>
+  [ 45] jmpifz [106] ............................ if not (pNetError = 0) then
+  [ 48] getlocal 1 .............................. <tSenderId>
+  [ 50] pushcons 31 ............................. <"System">
+  [ 52] eq ...................................... <tSenderId = "System">
+  [ 53] getlocal 2 .............................. <tSubject>
+  [ 55] pushcons 32 ............................. <"ConnectionProblem">
+  [ 57] eq ...................................... <tSubject = "ConnectionProblem">
+  [ 58] and ..................................... <(tSenderId = "System") and (tSubject = "ConnectionProblem")>
+  [ 59] jmpifz [ 70] ............................ if (tSenderId = "System") and (tSubject = "ConnectionProblem") then / else
+  [ 62] pusharglistnoret 0 ...................... <>
+  [ 64] extcall 1323 ............................ nothing()
+  [ 67] jmp [100]
+  [ 70] getprop 2094 ............................ <pMUXtra>
+  [ 73] getprop 2093 ............................ <pNetError>
+  [ 76] pusharglist 2 ........................... <pMUXtra, pNetError>
+  [ 78] objcall 2106 ............................ <pMUXtra.getNetErrorString(pNetError)>
+  [ 81] setlocal 4 .............................. tErrStr = pMUXtra.getNetErrorString(pNetError)
+  [ 83] pushint8 1 .............................. <1>
+  [ 85] setprop 2080 ............................ pNetDone = 1
+  [ 88] pushsymb 40 ............................. <#error>
+  [ 90] setprop 1309 ............................ pStatus = #error
+  [ 93] getparam 0 .............................. <me>
+  [ 95] pusharglistnoret 1 ...................... <me>
+  [ 97] objcall 2062 ............................ me.clearMU()
+  [100] pushint8 1 .............................. <1>
+  [102] pusharglistnoret 1 ...................... <1>
+  [104] extcall 26 .............................. return 1
+  [106] getlocal 1 .............................. <tSenderId>
+  [108] pushcons 31 ............................. <"System">
+  [110] eq ...................................... <tSenderId = "System">
+  [111] getlocal 2 .............................. <tSubject>
+  [113] pushcons 33 ............................. <"ConnectToNetServer">
+  [115] eq ...................................... <tSubject = "ConnectToNetServer">
+  [116] and ..................................... <(tSenderId = "System") and (tSubject = "ConnectToNetServer")>
+  [117] jmpifz [132] ............................ if (tSenderId = "System") and (tSubject = "ConnectToNetServer") then / else
+  [120] getparam 0 .............................. <me>
+  [122] getlocal 0 .............................. <tMsg>
+  [124] pusharglistnoret 2 ...................... <me, tMsg>
+  [126] objcall 2060 ............................ me.handleHelloResponse(tMsg)
+  [129] jmp [143]
+  [132] getparam 0 .............................. <me>
+  [134] getlocal 0 .............................. <tMsg>
+  [136] getlocal 3 .............................. <tContent>
+  [138] pusharglistnoret 3 ...................... <me, tMsg, tContent>
+  [140] objcall 2061 ............................ me.handleContentResponse(tMsg, tContent)
+  [143] ret
+end
+
+on handleHelloResponse me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 2058 ............................ <me.createNetRequest()>
+  [  7] setprop 2109 ............................ pNetRequest = me.createNetRequest()
+  [ 10] getprop 2109 ............................ <pNetRequest>
+  [ 13] pushcons 28 ............................. <"cmd">
+  [ 15] pusharglist 2 ........................... <pNetRequest, "cmd">
+  [ 17] objcall 56 .............................. <pNetRequest["cmd"]>
+  [ 19] getprop 2075 ............................ <pCRLF>
+  [ 22] joinstr ................................. <pNetRequest["cmd"] & pCRLF>
+  [ 23] setlocal 0 .............................. tHttpStr = pNetRequest["cmd"] & pCRLF
+  [ 25] getprop 2109 ............................ <pNetRequest>
+  [ 28] pushcons 29 ............................. <"headers">
+  [ 30] pusharglist 2 ........................... <pNetRequest, "headers">
+  [ 32] objcall 56 .............................. <pNetRequest["headers"]>
+  [ 34] peek 0
+  [ 36] pusharglist 1
+  [ 38] extcall 23
+  [ 40] pushint8 1
+  [ 42] peek 0
+  [ 44] peek 2
+  [ 46] lteq
+  [ 47] jmpifz [ 74] ............................ repeat with tHeader in pNetRequest["headers"]
+  [ 50] peek 2
+  [ 52] peek 1
+  [ 54] pusharglist 2
+  [ 56] extcall 56
+  [ 58] setlocal 1
+  [ 60] getlocal 1 .............................. <tHeader>
+  [ 62] getprop 2075 ............................ <pCRLF>
+  [ 65] joinstr ................................. <tHeader & pCRLF>
+  [ 66] pushzero ................................ <0>
+  [ 67] put 37 .................................. put tHeader & pCRLF after tHttpStr
+  [ 69] pushint8 1
+  [ 71] add
+  [ 72] endrepeat [ 42]
+  [ 74] pop 3
+  [ 76] getprop 2075 ............................ <pCRLF>
+  [ 79] pushzero ................................ <0>
+  [ 80] put 37 .................................. put pCRLF after tHttpStr
+  [ 82] getprop 2109 ............................ <pNetRequest>
+  [ 85] pushcons 30 ............................. <"body">
+  [ 87] pusharglist 2 ........................... <pNetRequest, "body">
+  [ 89] objcall 56 .............................. <pNetRequest["body"]>
+  [ 91] pushzero ................................ <0>
+  [ 92] put 37 .................................. put pNetRequest["body"] after tHttpStr
+  [ 94] getprop 2094 ............................ <pMUXtra>
+  [ 97] pushcons 34 ............................. <"system">
+  [ 99] pushcons 5 .............................. <EMPTY>
+  [101] getlocal 0 .............................. <tHttpStr>
+  [103] pusharglistnoret 4 ...................... <pMUXtra, "system", EMPTY, tHttpStr>
+  [105] objcall 1415 ............................ pMUXtra.sendNetMessage("system", EMPTY, tHttpStr)
+  [108] ret
+end
+
+on handleContentResponse me, tMsg, tContent
+  [  0] pushzero ................................ <0>
+  [  1] setlocal 0 .............................. tFinished = 0
+  [  3] getparam 2 .............................. <tContent>
+  [  5] pushcons 27 ............................. <"HTTP/">
+  [  7] contains0str ............................ <tContent starts "HTTP/">
+  [  8] jmpifz [235] ............................ if tContent starts "HTTP/" then / else
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getparam 2 .............................. <tContent>
+  [ 15] pusharglist 2 ........................... <me, tContent>
+  [ 17] objcall 2063 ............................ <me.parseResponse(tContent)>
+  [ 20] setprop 2092 ............................ pNetResult = me.parseResponse(tContent)
+  [ 23] getprop 2092 ............................ <pNetResult>
+  [ 26] pushcons 30 ............................. <"body">
+  [ 28] pusharglist 2 ........................... <pNetResult, "body">
+  [ 30] objcall 56 .............................. <pNetResult["body"]>
+  [ 32] setlocal 1 .............................. tBody = pNetResult["body"]
+  [ 34] getprop 2092 ............................ <pNetResult>
+  [ 37] pushcons 29 ............................. <"headers">
+  [ 39] pusharglist 2 ........................... <pNetResult, "headers">
+  [ 41] objcall 56 .............................. <pNetResult["headers"]>
+  [ 43] pushcons 35 ............................. <"Transfer-Encoding">
+  [ 45] pusharglist 2 ........................... <pNetResult["headers"], "Transfer-Encoding">
+  [ 47] objcall 56 .............................. <pNetResult["headers"]["Transfer-Encoding"]>
+  [ 49] pushcons 36 ............................. <"chunked">
+  [ 51] nteq .................................... <pNetResult["headers"]["Transfer-Encoding"] <> "chunked">
+  [ 52] setlocal 2 .............................. tNotChunkedResult = pNetResult["headers"]["Transfer-Encoding"] <> "chunked"
+  [ 54] getlocal 1 .............................. <tBody>
+  [ 56] pushsymb 316 ............................ <#char>
+  [ 59] getlocal 1 .............................. <tBody>
+  [ 61] getobjprop 318 .......................... <tBody.length>
+  [ 64] pushint8 4 .............................. <4>
+  [ 66] sub ..................................... <tBody.length - 4>
+  [ 67] getlocal 1 .............................. <tBody>
+  [ 69] getobjprop 318 .......................... <tBody.length>
+  [ 72] pusharglist 4 ........................... <tBody, #char, tBody.length - 4, tBody.length>
+  [ 74] objcall 315 ............................. <tBody.char[tBody.length - 4..tBody.length]>
+  [ 77] pushcons 37 ............................. <"0">
+  [ 79] getprop 2075 ............................ <pCRLF>
+  [ 82] joinstr ................................. <"0" & pCRLF>
+  [ 83] getprop 2075 ............................ <pCRLF>
+  [ 86] joinstr ................................. <"0" & pCRLF & pCRLF>
+  [ 87] eq ...................................... <tBody.char[tBody.length - 4..tBody.length] = ("0" & pCRLF & pCRLF)>
+  [ 88] setlocal 3 .............................. tEndOfResult = tBody.char[tBody.length - 4..tBody.length] = ("0" & pCRLF & pCRLF)
+  [ 90] getlocal 2 .............................. <tNotChunkedResult>
+  [ 92] getlocal 3 .............................. <tEndOfResult>
+  [ 94] or ...................................... <tNotChunkedResult or tEndOfResult>
+  [ 95] jmpifz [102] ............................ if tNotChunkedResult or tEndOfResult then
+  [ 98] pushint8 1 .............................. <1>
+  [100] setlocal 0 .............................. tFinished = 1
+  [102] getprop 2092 ............................ <pNetResult>
+  [105] pushcons 30 ............................. <"body">
+  [107] getlocal 1 .............................. <tBody>
+  [109] pusharglistnoret 3 ...................... <pNetResult, "body", tBody>
+  [111] objcall 25 .............................. pNetResult["body"] = tBody
+  [113] getprop 2092 ............................ <pNetResult>
+  [116] getchainedprop 1948 ..................... <pNetResult.headers>
+  [119] pushcons 38 ............................. <"Set-Cookie">
+  [121] pusharglist 2 ........................... <pNetResult.headers, "Set-Cookie">
+  [123] objcall 741 ............................. <pNetResult.headers.findPos("Set-Cookie")>
+  [126] setlocal 4 .............................. tPos = pNetResult.headers.findPos("Set-Cookie")
+  [128] getlocal 4 .............................. <tPos>
+  [130] pusharglist 1 ........................... <tPos>
+  [132] extcall 21 .............................. <voidp(tPos)>
+  [134] not ..................................... <not voidp(tPos)>
+  [135] jmpifz [232] ............................ if not voidp(tPos) then
+  [138] pushint8 1 .............................. <1>
+  [140] jmpifz [219] ............................ repeat while 1
+  [143] getprop 2081 ............................ <pCookies>
+  [146] getparam 0 .............................. <me>
+  [148] getprop 2092 ............................ <pNetResult>
+  [151] pushsymb 1948 ........................... <#headers>
+  [154] getlocal 4 .............................. <tPos>
+  [156] pusharglist 3 ........................... <pNetResult, #headers, tPos>
+  [158] objcall 315 ............................. <pNetResult.headers[tPos]>
+  [161] pusharglist 2 ........................... <me, pNetResult.headers[tPos]>
+  [163] objcall 2065 ............................ <me.parseCookieString(pNetResult.headers[tPos])>
+  [166] pusharglistnoret 2 ...................... <pCookies, me.parseCookieString(pNetResult.headers[tPos])>
+  [168] objcall 135 ............................. pCookies.add(me.parseCookieString(pNetResult.headers[tPos]))
+  [170] getlocal 4 .............................. <tPos>
+  [172] pushint8 1 .............................. <1>
+  [174] add ..................................... <tPos + 1>
+  [175] setlocal 4 .............................. tPos = tPos + 1
+  [177] getlocal 4 .............................. <tPos>
+  [179] getprop 2092 ............................ <pNetResult>
+  [182] pushsymb 1948 ........................... <#headers>
+  [185] pusharglist 2 ........................... <pNetResult, #headers>
+  [187] objcall 23 .............................. <pNetResult.headers.count>
+  [189] gt ...................................... <tPos > pNetResult.headers.count>
+  [190] jmpifz [196] ............................ if tPos > pNetResult.headers.count then
+  [193] jmp [219] ............................... exit repeat
+  [196] getprop 2092 ............................ <pNetResult>
+  [199] getchainedprop 1948 ..................... <pNetResult.headers>
+  [202] getlocal 4 .............................. <tPos>
+  [204] pusharglist 2 ........................... <pNetResult.headers, tPos>
+  [206] objcall 24 .............................. <pNetResult.headers.getPropAt(tPos)>
+  [208] pushcons 38 ............................. <"Set-Cookie">
+  [210] nteq .................................... <pNetResult.headers.getPropAt(tPos) <> "Set-Cookie">
+  [211] jmpifz [217] ............................ if pNetResult.headers.getPropAt(tPos) <> "Set-Cookie" then
+  [214] jmp [219] ............................... exit repeat
+  [217] endrepeat [138]
+  [219] getparam 0 .............................. <me>
+  [221] getprop 2071 ............................ <pServer>
+  [224] getprop 2081 ............................ <pCookies>
+  [227] pusharglistnoret 3 ...................... <me, pServer, pCookies>
+  [229] objcall 2057 ............................ me.setStoredCookies(pServer, pCookies)
+  [232] jmp [319]
+  [235] getparam 2 .............................. <tContent>
+  [237] pushsymb 316 ............................ <#char>
+  [240] getparam 2 .............................. <tContent>
+  [242] getobjprop 318 .......................... <tContent.length>
+  [245] pushint8 4 .............................. <4>
+  [247] sub ..................................... <tContent.length - 4>
+  [248] getparam 2 .............................. <tContent>
+  [250] getobjprop 318 .......................... <tContent.length>
+  [253] pusharglist 4 ........................... <tContent, #char, tContent.length - 4, tContent.length>
+  [255] objcall 315 ............................. <tContent.char[tContent.length - 4..tContent.length]>
+  [258] pushcons 37 ............................. <"0">
+  [260] getprop 2075 ............................ <pCRLF>
+  [263] joinstr ................................. <"0" & pCRLF>
+  [264] getprop 2075 ............................ <pCRLF>
+  [267] joinstr ................................. <"0" & pCRLF & pCRLF>
+  [268] eq ...................................... <tContent.char[tContent.length - 4..tContent.length] = ("0" & pCRLF & pCRLF)>
+  [269] jmpifz [298] ............................ if tContent.char[tContent.length - 4..tContent.length] = ("0" & pCRLF & pCRLF) then
+  [272] getparam 2 .............................. <tContent>
+  [274] pushsymb 316 ............................ <#char>
+  [277] pushint8 1 .............................. <1>
+  [279] getparam 2 .............................. <tContent>
+  [281] getobjprop 318 .......................... <tContent.length>
+  [284] pushint8 7 .............................. <7>
+  [286] sub ..................................... <tContent.length - 7>
+  [287] pusharglist 4 ........................... <tContent, #char, 1, tContent.length - 7>
+  [289] objcall 315 ............................. <tContent.char[1..tContent.length - 7]>
+  [292] setparam 2 .............................. tContent = tContent.char[1..tContent.length - 7]
+  [294] pushint8 1 .............................. <1>
+  [296] setlocal 0 .............................. tFinished = 1
+  [298] getprop 2092 ............................ <pNetResult>
+  [301] pushcons 30 ............................. <"body">
+  [303] getprop 2092 ............................ <pNetResult>
+  [306] pushcons 30 ............................. <"body">
+  [308] pusharglist 2 ........................... <pNetResult, "body">
+  [310] objcall 56 .............................. <pNetResult["body"]>
+  [312] getparam 2 .............................. <tContent>
+  [314] joinstr ................................. <pNetResult["body"] & tContent>
+  [315] pusharglistnoret 3 ...................... <pNetResult, "body", pNetResult["body"] & tContent>
+  [317] objcall 25 .............................. pNetResult["body"] = pNetResult["body"] & tContent
+  [319] getlocal 0 .............................. <tFinished>
+  [321] jmpifz [760] ............................ if tFinished then
+  [324] getprop 2092 ............................ <pNetResult>
+  [327] pushcons 29 ............................. <"headers">
+  [329] pusharglist 2 ........................... <pNetResult, "headers">
+  [331] objcall 56 .............................. <pNetResult["headers"]>
+  [333] pushcons 35 ............................. <"Transfer-Encoding">
+  [335] pusharglist 2 ........................... <pNetResult["headers"], "Transfer-Encoding">
+  [337] objcall 56 .............................. <pNetResult["headers"]["Transfer-Encoding"]>
+  [339] pushcons 36 ............................. <"chunked">
+  [341] eq ...................................... <pNetResult["headers"]["Transfer-Encoding"] = "chunked">
+  [342] jmpifz [370] ............................ if pNetResult["headers"]["Transfer-Encoding"] = "chunked" then
+  [345] getprop 2092 ............................ <pNetResult>
+  [348] pushcons 30 ............................. <"body">
+  [350] getparam 0 .............................. <me>
+  [352] getprop 2092 ............................ <pNetResult>
+  [355] pushcons 30 ............................. <"body">
+  [357] pusharglist 2 ........................... <pNetResult, "body">
+  [359] objcall 56 .............................. <pNetResult["body"]>
+  [361] pusharglist 2 ........................... <me, pNetResult["body"]>
+  [363] objcall 2064 ............................ <me.parseRawBody(pNetResult["body"])>
+  [366] pusharglistnoret 3 ...................... <pNetResult, "body", me.parseRawBody(pNetResult["body"])>
+  [368] objcall 25 .............................. pNetResult["body"] = me.parseRawBody(pNetResult["body"])
+  [370] getprop 2092 ............................ <pNetResult>
+  [373] pushcons 29 ............................. <"headers">
+  [375] pusharglist 2 ........................... <pNetResult, "headers">
+  [377] objcall 56 .............................. <pNetResult["headers"]>
+  [379] pushcons 39 ............................. <"Location">
+  [381] pusharglist 2 ........................... <pNetResult["headers"], "Location">
+  [383] objcall 56 .............................. <pNetResult["headers"]["Location"]>
+  [385] setlocal 5 .............................. tRedirectUrl = pNetResult["headers"]["Location"]
+  [387] getlocal 5 .............................. <tRedirectUrl>
+  [389] pusharglist 1 ........................... <tRedirectUrl>
+  [391] extcall 21 .............................. <voidp(tRedirectUrl)>
+  [393] jmpifz [461] ............................ if voidp(tRedirectUrl) then / else
+  [396] getprop 900 ............................. <pMemName>
+  [399] pusharglist 1 ........................... <pMemName>
+  [401] extcall 43 .............................. <member(pMemName)>
+  [403] setlocal 6 .............................. tmember = member(pMemName)
+  [405] getlocal 6 .............................. <tmember>
+  [407] getobjprop 501 .......................... <tmember.type>
+  [410] pushsymb 560 ............................ <#text>
+  [413] nteq .................................... <tmember.type <> #text>
+  [414] jmpifz [434] ............................ if tmember.type <> #text then / else
+  [417] getparam 0 .............................. <me>
+  [419] pushcons 40 ............................. <"Incompatible download type. Maybe not redirected.">
+  [421] pushsymb 2061 ........................... <#handleContentResponse>
+  [424] pushsymb 718 ............................ <#minor>
+  [427] pusharglistnoret 4 ...................... <me, "Incompatible download type. Maybe not redirected.", #handleContentResponse, #minor>
+  [429] extcall 40 .............................. error(me, "Incompatible download type. Maybe not redirected.", #handleContentResponse, #minor)
+  [431] jmp [458]
+  [434] getprop 900 ............................. <pMemName>
+  [437] pusharglist 1 ........................... <pMemName>
+  [439] extcall 43 .............................. <member(pMemName)>
+  [441] getprop 2092 ............................ <pNetResult>
+  [444] pushcons 30 ............................. <"body">
+  [446] pusharglist 2 ........................... <pNetResult, "body">
+  [448] objcall 56 .............................. <pNetResult["body"]>
+  [450] setobjprop 560 .......................... member(pMemName).text = pNetResult["body"]
+  [453] pushint8 1 .............................. <1>
+  [455] setprop 2080 ............................ pNetDone = 1
+  [458] jmp [760]
+  [461] getlocal 5 .............................. <tRedirectUrl>
+  [463] setlocal 7 .............................. tCompleteUrl = tRedirectUrl
+  [465] getlocal 5 .............................. <tRedirectUrl>
+  [467] pushcons 4 .............................. <"http://">
+  [469] containsstr ............................. <tRedirectUrl contains "http://">
+  [470] not ..................................... <not (tRedirectUrl contains "http://")>
+  [471] jmpifz [500] ............................ if not (tRedirectUrl contains "http://") then
+  [474] getlocal 5 .............................. <tRedirectUrl>
+  [476] pushcons 0 .............................. <"/">
+  [478] contains0str ............................ <tRedirectUrl starts "/">
+  [479] not ..................................... <not (tRedirectUrl starts "/")>
+  [480] jmpifz [489] ............................ if not (tRedirectUrl starts "/") then
+  [483] pushcons 0 .............................. <"/">
+  [485] pushint8 5 .............................. <5>
+  [487] put 53 .................................. put "/" before tRedirectUrl
+  [489] pushcons 4 .............................. <"http://">
+  [491] getprop 2071 ............................ <pServer>
+  [494] joinstr ................................. <"http://" & pServer>
+  [495] getlocal 5 .............................. <tRedirectUrl>
+  [497] joinstr ................................. <"http://" & pServer & tRedirectUrl>
+  [498] setlocal 7 .............................. tCompleteUrl = "http://" & pServer & tRedirectUrl
+  [500] getprop 2069 ............................ <pRedirectType>
+  [503] pushsymb 2070 ........................... <#follow>
+  [506] eq ...................................... <pRedirectType = #follow>
+  [507] jmpifz [725] ............................ if pRedirectType = #follow then / else
+  [510] pusharglist 0 ........................... <>
+  [512] extcall 101 ............................. <getMoviePath()>
+  [514] pusharglist 1 ........................... <getMoviePath()>
+  [516] extcall 443 ............................. <getDomainPart(getMoviePath())>
+  [519] setlocal 8 .............................. tOwnDomain = getDomainPart(getMoviePath())
+  [521] getlocal 7 .............................. <tCompleteUrl>
+  [523] pusharglist 1 ........................... <tCompleteUrl>
+  [525] extcall 443 ............................. <getDomainPart(tCompleteUrl)>
+  [528] setlocal 9 .............................. tDownloadDomain = getDomainPart(tCompleteUrl)
+  [530] getlocal 8 .............................. <tOwnDomain>
+  [532] getlocal 9 .............................. <tDownloadDomain>
+  [534] nteq .................................... <tOwnDomain <> tDownloadDomain>
+  [535] getlocal 7 .............................. <tCompleteUrl>
+  [537] pushcons 4 .............................. <"http://">
+  [539] containsstr ............................. <tCompleteUrl contains "http://">
+  [540] getlocal 7 .............................. <tCompleteUrl>
+  [542] pushcons 41 ............................. <"https://">
+  [544] containsstr ............................. <tCompleteUrl contains "https://">
+  [545] or ...................................... <(tCompleteUrl contains "http://") or (tCompleteUrl contains "https://")>
+  [546] and ..................................... <(tOwnDomain <> tDownloadDomain) and ((tCompleteUrl contains "http://") or (tCompleteUrl contains "https://"))>
+  [547] getlocal 7 .............................. <tCompleteUrl>
+  [549] pushcons 42 ............................. <"://localhost">
+  [551] containsstr ............................. <tCompleteUrl contains "://localhost">
+  [552] not ..................................... <not (tCompleteUrl contains "://localhost")>
+  [553] and ..................................... <(tOwnDomain <> tDownloadDomain) and ((tCompleteUrl contains "http://") or (tCompleteUrl contains "https://")) and not (tCompleteUrl contains "://localhost")>
+  [554] jmpifz [648] ............................ if (tOwnDomain <> tDownloadDomain) and ((tCompleteUrl contains "http://") or (tCompleteUrl contains "https://")) and not (tCompleteUrl contains "://localhost") then
+  [557] pushzero ................................ <0>
+  [558] setlocal 10 ............................. tAllowCrossDomain = 0
+  [560] pushcons 43 ............................. <"client.allow.cross.domain">
+  [562] pusharglist 1 ........................... <"client.allow.cross.domain">
+  [564] extcall 405 ............................. <variableExists("client.allow.cross.domain")>
+  [567] jmpifz [579] ............................ if variableExists("client.allow.cross.domain") then
+  [570] pushcons 43 ............................. <"client.allow.cross.domain">
+  [572] pusharglist 1 ........................... <"client.allow.cross.domain">
+  [574] extcall 404 ............................. <getVariableValue("client.allow.cross.domain")>
+  [577] setlocal 10 ............................. tAllowCrossDomain = getVariableValue("client.allow.cross.domain")
+  [579] pushint8 1 .............................. <1>
+  [581] setlocal 11 ............................. tNotifyCrossDomain = 1
+  [583] pushcons 44 ............................. <"client.notify.cross.domain">
+  [585] pusharglist 1 ........................... <"client.notify.cross.domain">
+  [587] extcall 405 ............................. <variableExists("client.notify.cross.domain")>
+  [590] jmpifz [602] ............................ if variableExists("client.notify.cross.domain") then
+  [593] pushcons 44 ............................. <"client.notify.cross.domain">
+  [595] pusharglist 1 ........................... <"client.notify.cross.domain">
+  [597] extcall 404 ............................. <getVariableValue("client.notify.cross.domain")>
+  [600] setlocal 11 ............................. tNotifyCrossDomain = getVariableValue("client.notify.cross.domain")
+  [602] getlocal 11 ............................. <tNotifyCrossDomain>
+  [604] jmpifz [616] ............................ if tNotifyCrossDomain then
+  [607] pushcons 45 ............................. <"crossDomainDownload">
+  [609] getlocal 7 .............................. <tCompleteUrl>
+  [611] pusharglistnoret 2 ...................... <"crossDomainDownload", tCompleteUrl>
+  [613] extcall 384 ............................. executeMessage("crossDomainDownload", tCompleteUrl)
+  [616] getlocal 10 ............................. <tAllowCrossDomain>
+  [618] not ..................................... <not tAllowCrossDomain>
+  [619] jmpifz [648] ............................ if not tAllowCrossDomain then
+  [622] pushint8 1 .............................. <1>
+  [624] setprop 2080 ............................ pNetDone = 1
+  [627] getparam 0 .............................. <me>
+  [629] pushcons 46 ............................. <"Cross domain download not allowed:">
+  [631] getlocal 7 .............................. <tCompleteUrl>
+  [633] joinpadstr .............................. <"Cross domain download not allowed:" && tCompleteUrl>
+  [634] pushsymb 2061 ........................... <#handleContentResponse>
+  [637] pushsymb 718 ............................ <#minor>
+  [640] pusharglist 4 ........................... <me, "Cross domain download not allowed:" && tCompleteUrl, #handleContentResponse, #minor>
+  [642] extcall 40 .............................. <error(me, "Cross domain download not allowed:" && tCompleteUrl, #handleContentResponse, #minor)>
+  [644] pusharglistnoret 1 ...................... <error(me, "Cross domain download not allowed:" && tCompleteUrl, #handleContentResponse, #minor)>
+  [646] extcall 26 .............................. return error(me, "Cross domain download not allowed:" && tCompleteUrl, #handleContentResponse, #minor)
+  [648] getprop 1312 ............................ <pType>
+  [651] pushsymb 831 ............................ <#bitmap>
+  [654] eq ...................................... <pType = #bitmap>
+  [655] jmpifz [676] ............................ if pType = #bitmap then / else
+  [658] getlocal 7 .............................. <tCompleteUrl>
+  [660] setprop 2091 ............................ pRedirectUrl = tCompleteUrl
+  [663] getlocal 7 .............................. <tCompleteUrl>
+  [665] pusharglist 1 ........................... <tCompleteUrl>
+  [667] extcall 1316 ............................ <preloadNetThing(tCompleteUrl)>
+  [670] setprop 2082 ............................ pRedirectNetID = preloadNetThing(tCompleteUrl)
+  [673] jmp [722]
+  [676] getprop 1312 ............................ <pType>
+  [679] pushsymb 560 ............................ <#text>
+  [682] eq ...................................... <pType = #text>
+  [683] jmpifz [722] ............................ if pType = #text then
+  [686] getparam 0 .............................. <me>
+  [688] getprop 900 ............................. <pMemName>
+  [691] pushsymb 873 ............................ <#url>
+  [694] getlocal 7 .............................. <tCompleteUrl>
+  [696] pushsymb 874 ............................ <#memNum>
+  [699] getprop 1311 ............................ <pMemNum>
+  [702] pushsymb 501 ............................ <#type>
+  [705] getprop 1312 ............................ <pType>
+  [708] pushsymb 875 ............................ <#callback>
+  [711] getprop 1313 ............................ <pCallBack>
+  [714] pusharglist 8 ........................... <[#url: tCompleteUrl, #memNum: pMemNum, #type: pType, #callback: pCallBack]>
+  [716] pushproplist ............................ <[#url: tCompleteUrl, #memNum: pMemNum, #type: pType, #callback: pCallBack]>
+  [717] pusharglistnoret 3 ...................... <me, pMemName, [#url: tCompleteUrl, #memNum: pMemNum, #type: pType, #callback: pCallBack]>
+  [719] objcall 479 ............................. me.define(pMemName, [#url: tCompleteUrl, #memNum: pMemNum, #type: pType, #callback: pCallBack])
+  [722] jmp [760]
+  [725] getprop 2068 ............................ <pTarget>
+  [728] pusharglist 1 ........................... <pTarget>
+  [730] extcall 21 .............................. <voidp(pTarget)>
+  [732] jmpifz [746] ............................ if voidp(pTarget) then / else
+  [735] getlocal 7 .............................. <tCompleteUrl>
+  [737] pushcons 47 ............................. <"_new">
+  [739] pusharglistnoret 2 ...................... <tCompleteUrl, "_new">
+  [741] extcall 66 .............................. openNetPage(tCompleteUrl, "_new")
+  [743] jmp [755]
+  [746] getlocal 7 .............................. <tCompleteUrl>
+  [748] getprop 2068 ............................ <pTarget>
+  [751] pusharglistnoret 2 ...................... <tCompleteUrl, pTarget>
+  [753] extcall 66 .............................. openNetPage(tCompleteUrl, pTarget)
+  [755] pushint8 1 .............................. <1>
+  [757] setprop 2080 ............................ pNetDone = 1
+  [760] ret
+end
+
+on clearMU me
+  [  0] getprop 2094 ............................ <pMUXtra>
+  [  3] pusharglist 1 ........................... <pMUXtra>
+  [  5] extcall 126 ............................. <objectp(pMUXtra)>
+  [  7] jmpifz [ 38] ............................ if objectp(pMUXtra) then
+  [ 10] getprop 2094 ............................ <pMUXtra>
+  [ 13] pushzero ................................ <0>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 3 ........................... <pMUXtra, 0, me>
+  [ 18] objcall 1410 ............................ <pMUXtra.setNetMessageHandler(0, me)>
+  [ 21] setlocal 0 .............................. tErrCode = pMUXtra.setNetMessageHandler(0, me)
+  [ 23] getprop 2094 ............................ <pMUXtra>
+  [ 26] pushzero ................................ <0>
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushcons 33 ............................. <"ConnectToNetServer">
+  [ 31] pusharglist 4 ........................... <pMUXtra, 0, me, "ConnectToNetServer">
+  [ 33] objcall 1410 ............................ <pMUXtra.setNetMessageHandler(0, me, "ConnectToNetServer")>
+  [ 36] setlocal 0 .............................. tErrCode = pMUXtra.setNetMessageHandler(0, me, "ConnectToNetServer")
+  [ 38] pusharglist 0 ........................... <>
+  [ 40] extcall 33 .............................. <VOID>
+  [ 42] setprop 2094 ............................ pMUXtra = VOID
+  [ 45] ret
+end
+
+on parseResponse me, tResponse
+  [  0] getparam 1 .............................. <tResponse>
+  [  2] getprop 2075 ............................ <pCRLF>
+  [  5] getprop 2075 ............................ <pCRLF>
+  [  8] joinstr ................................. <pCRLF & pCRLF>
+  [  9] pushint8 2 .............................. <2>
+  [ 11] pusharglist 3 ........................... <tResponse, pCRLF & pCRLF, 2>
+  [ 13] extcall 301 ............................. <explode(tResponse, pCRLF & pCRLF, 2)>
+  [ 16] setlocal 0 .............................. tTemp = explode(tResponse, pCRLF & pCRLF, 2)
+  [ 18] getlocal 0 .............................. <tTemp>
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] pusharglist 2 ........................... <tTemp, 1>
+  [ 24] objcall 56 .............................. <tTemp[1]>
+  [ 26] setlocal 1 .............................. tResponseHeaders = tTemp[1]
+  [ 28] getlocal 0 .............................. <tTemp>
+  [ 30] pushint8 2 .............................. <2>
+  [ 32] pusharglist 2 ........................... <tTemp, 2>
+  [ 34] objcall 56 .............................. <tTemp[2]>
+  [ 36] setlocal 2 .............................. tResponseBody = tTemp[2]
+  [ 38] getlocal 1 .............................. <tResponseHeaders>
+  [ 40] getprop 2075 ............................ <pCRLF>
+  [ 43] pusharglist 2 ........................... <tResponseHeaders, pCRLF>
+  [ 45] extcall 301 ............................. <explode(tResponseHeaders, pCRLF)>
+  [ 48] setlocal 3 .............................. tResponseHeaderLines = explode(tResponseHeaders, pCRLF)
+  [ 50] getlocal 3 .............................. <tResponseHeaderLines>
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] pusharglist 2 ........................... <tResponseHeaderLines, 1>
+  [ 56] objcall 56 .............................. <tResponseHeaderLines[1]>
+  [ 58] setlocal 4 .............................. tHttpResponseLine = tResponseHeaderLines[1]
+  [ 60] getlocal 4 .............................. <tHttpResponseLine>
+  [ 62] setlocal 5 .............................. tResponseCode = tHttpResponseLine
+  [ 64] getlocal 5 .............................. <tResponseCode>
+  [ 66] pushsymb 314 ............................ <#word>
+  [ 69] pushint8 2 .............................. <2>
+  [ 71] pusharglist 3 ........................... <tResponseCode, #word, 2>
+  [ 73] objcall 315 ............................. <tResponseCode.word[2]>
+  [ 76] pusharglist 1 ........................... <tResponseCode.word[2]>
+  [ 78] extcall 768 ............................. <integer(tResponseCode.word[2])>
+  [ 81] setlocal 6 .............................. tResponseCodeNum = integer(tResponseCode.word[2])
+  [ 83] pusharglist 0 ........................... <[:]>
+  [ 85] pushproplist ............................ <[:]>
+  [ 86] setlocal 7 .............................. tResponseHeaderArray = [:]
+  [ 88] pushint8 2 .............................. <2>
+  [ 90] setlocal 8
+  [ 92] getlocal 8
+  [ 94] getlocal 3 .............................. <tResponseHeaderLines>
+  [ 96] getobjprop 23 ........................... <tResponseHeaderLines.count>
+  [ 98] lteq
+  [ 99] jmpifz [165] ............................ repeat with i = 2 to tResponseHeaderLines.count
+  [102] getlocal 3 .............................. <tResponseHeaderLines>
+  [104] getlocal 8 .............................. <i>
+  [106] pusharglist 2 ........................... <tResponseHeaderLines, i>
+  [108] objcall 56 .............................. <tResponseHeaderLines[i]>
+  [110] setlocal 9 .............................. tHeaderLine = tResponseHeaderLines[i]
+  [112] getlocal 9 .............................. <tHeaderLine>
+  [114] pushcons 48 ............................. <": ">
+  [116] pushint8 2 .............................. <2>
+  [118] pusharglist 3 ........................... <tHeaderLine, ": ", 2>
+  [120] extcall 301 ............................. <explode(tHeaderLine, ": ", 2)>
+  [123] setlocal 0 .............................. tTemp = explode(tHeaderLine, ": ", 2)
+  [125] getlocal 0 .............................. <tTemp>
+  [127] pushint8 1 .............................. <1>
+  [129] pusharglist 2 ........................... <tTemp, 1>
+  [131] objcall 56 .............................. <tTemp[1]>
+  [133] setlocal 10 ............................. tHeader = tTemp[1]
+  [135] getlocal 0 .............................. <tTemp>
+  [137] pushint8 2 .............................. <2>
+  [139] pusharglist 2 ........................... <tTemp, 2>
+  [141] objcall 56 .............................. <tTemp[2]>
+  [143] setlocal 11 ............................. tValue = tTemp[2]
+  [145] getlocal 7 .............................. <tResponseHeaderArray>
+  [147] getlocal 10 ............................. <tHeader>
+  [149] getlocal 11 ............................. <tValue>
+  [151] pusharglistnoret 3 ...................... <tResponseHeaderArray, tHeader, tValue>
+  [153] objcall 619 ............................. tResponseHeaderArray.addProp(tHeader, tValue)
+  [156] pushint8 1
+  [158] getlocal 8
+  [160] add
+  [161] setlocal 8
+  [163] endrepeat [ 92]
+  [165] getlocal 7 .............................. <tResponseHeaderArray>
+  [167] pusharglistnoret 1 ...................... <tResponseHeaderArray>
+  [169] objcall 686 ............................. tResponseHeaderArray.sort()
+  [172] pusharglist 0 ........................... <[:]>
+  [174] pushproplist ............................ <[:]>
+  [175] setlocal 12 ............................. tReturnArr = [:]
+  [177] getlocal 12 ............................. <tReturnArr>
+  [179] pushcons 49 ............................. <"status_code">
+  [181] getlocal 5 .............................. <tResponseCode>
+  [183] pusharglistnoret 3 ...................... <tReturnArr, "status_code", tResponseCode>
+  [185] objcall 25 .............................. tReturnArr["status_code"] = tResponseCode
+  [187] getlocal 12 ............................. <tReturnArr>
+  [189] pushcons 50 ............................. <"status_num">
+  [191] getlocal 6 .............................. <tResponseCodeNum>
+  [193] pusharglistnoret 3 ...................... <tReturnArr, "status_num", tResponseCodeNum>
+  [195] objcall 25 .............................. tReturnArr["status_num"] = tResponseCodeNum
+  [197] getlocal 12 ............................. <tReturnArr>
+  [199] pushcons 29 ............................. <"headers">
+  [201] getlocal 7 .............................. <tResponseHeaderArray>
+  [203] pusharglistnoret 3 ...................... <tReturnArr, "headers", tResponseHeaderArray>
+  [205] objcall 25 .............................. tReturnArr["headers"] = tResponseHeaderArray
+  [207] getlocal 12 ............................. <tReturnArr>
+  [209] pushcons 30 ............................. <"body">
+  [211] getlocal 2 .............................. <tResponseBody>
+  [213] pusharglistnoret 3 ...................... <tReturnArr, "body", tResponseBody>
+  [215] objcall 25 .............................. tReturnArr["body"] = tResponseBody
+  [217] getlocal 12 ............................. <tReturnArr>
+  [219] pusharglistnoret 1 ...................... <tReturnArr>
+  [221] extcall 26 .............................. return tReturnArr
+  [223] ret
+end
+
+on parseRawBody me, tRawbody
+  [  0] pushcons 5 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tBody = EMPTY
+  [  4] pushint8 1 .............................. <1>
+  [  6] jmpifz [104] ............................ repeat while 1
+  [  9] getparam 1 .............................. <tRawbody>
+  [ 11] getprop 2075 ............................ <pCRLF>
+  [ 14] pushint8 2 .............................. <2>
+  [ 16] pusharglist 3 ........................... <tRawbody, pCRLF, 2>
+  [ 18] extcall 301 ............................. <explode(tRawbody, pCRLF, 2)>
+  [ 21] setlocal 1 .............................. tTemp = explode(tRawbody, pCRLF, 2)
+  [ 23] getlocal 1 .............................. <tTemp>
+  [ 25] getobjprop 23 ........................... <tTemp.count>
+  [ 27] pushint8 2 .............................. <2>
+  [ 29] lt ...................................... <tTemp.count < 2>
+  [ 30] jmpifz [ 41] ............................ if tTemp.count < 2 then
+  [ 33] getparam 1 .............................. <tRawbody>
+  [ 35] pushzero ................................ <0>
+  [ 36] put 37 .................................. put tRawbody after tBody
+  [ 38] jmp [104] ............................... exit repeat
+  [ 41] getparam 0 .............................. <me>
+  [ 43] getlocal 1 .............................. <tTemp>
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] pusharglist 2 ........................... <tTemp, 1>
+  [ 49] objcall 56 .............................. <tTemp[1]>
+  [ 51] pusharglist 2 ........................... <me, tTemp[1]>
+  [ 53] objcall 2067 ............................ <me.hex2dec(tTemp[1])>
+  [ 56] setlocal 2 .............................. tLen = me.hex2dec(tTemp[1])
+  [ 58] getlocal 1 .............................. <tTemp>
+  [ 60] pushint8 2 .............................. <2>
+  [ 62] pusharglist 2 ........................... <tTemp, 2>
+  [ 64] objcall 56 .............................. <tTemp[2]>
+  [ 66] setparam 1 .............................. tRawbody = tTemp[2]
+  [ 68] getparam 1 .............................. <tRawbody>
+  [ 70] pushsymb 316 ............................ <#char>
+  [ 73] pushint8 1 .............................. <1>
+  [ 75] getlocal 2 .............................. <tLen>
+  [ 77] pusharglist 4 ........................... <tRawbody, #char, 1, tLen>
+  [ 79] objcall 315 ............................. <tRawbody.char[1..tLen]>
+  [ 82] pushzero ................................ <0>
+  [ 83] put 37 .................................. put tRawbody.char[1..tLen] after tBody
+  [ 85] pushint8 1 .............................. <1>
+  [ 87] getlocal 2 .............................. <tLen>
+  [ 89] pushint8 2 .............................. <2>
+  [ 91] add ..................................... <tLen + 2>
+  [ 92] pushzero ................................ <0>
+  [ 93] pushzero ................................ <0>
+  [ 94] pushzero ................................ <0>
+  [ 95] pushzero ................................ <0>
+  [ 96] pushzero ................................ <0>
+  [ 97] pushzero ................................ <0>
+  [ 98] pushint8 1 .............................. <1>
+  [100] deletechunk 4 ........................... delete char 1 to (tLen + 2) of tRawbody
+  [102] endrepeat [  4]
+  [104] getlocal 0 .............................. <tBody>
+  [106] pusharglistnoret 1 ...................... <tBody>
+  [108] extcall 26 .............................. return tBody
+  [110] ret
+end
+
+on parseCookieString me, tStr
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tCookie = [:]
+  [  5] getparam 1 .............................. <tStr>
+  [  7] pushcons 20 ............................. <"; ">
+  [  9] pusharglist 2 ........................... <tStr, "; ">
+  [ 11] extcall 301 ............................. <explode(tStr, "; ")>
+  [ 14] setlocal 1 .............................. tParts = explode(tStr, "; ")
+  [ 16] getlocal 1 .............................. <tParts>
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglist 2 ........................... <tParts, 1>
+  [ 22] objcall 56 .............................. <tParts[1]>
+  [ 24] pushcons 22 ............................. <"=">
+  [ 26] pusharglist 2 ........................... <tParts[1], "=">
+  [ 28] extcall 301 ............................. <explode(tParts[1], "=")>
+  [ 31] setlocal 2 .............................. tTemp = explode(tParts[1], "=")
+  [ 33] getlocal 0 .............................. <tCookie>
+  [ 35] pushcons 21 ............................. <"name">
+  [ 37] getlocal 2 .............................. <tTemp>
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] pusharglist 2 ........................... <tTemp, 1>
+  [ 43] objcall 56 .............................. <tTemp[1]>
+  [ 45] pusharglistnoret 3 ...................... <tCookie, "name", tTemp[1]>
+  [ 47] objcall 25 .............................. tCookie["name"] = tTemp[1]
+  [ 49] getlocal 0 .............................. <tCookie>
+  [ 51] pushcons 23 ............................. <"value">
+  [ 53] getlocal 2 .............................. <tTemp>
+  [ 55] pushint8 2 .............................. <2>
+  [ 57] pusharglist 2 ........................... <tTemp, 2>
+  [ 59] objcall 56 .............................. <tTemp[2]>
+  [ 61] pusharglistnoret 3 ...................... <tCookie, "value", tTemp[2]>
+  [ 63] objcall 25 .............................. tCookie["value"] = tTemp[2]
+  [ 65] pushint8 2 .............................. <2>
+  [ 67] setlocal 3
+  [ 69] getlocal 3
+  [ 71] getlocal 1 .............................. <tParts>
+  [ 73] getobjprop 23 ........................... <tParts.count>
+  [ 75] lteq
+  [ 76] jmpifz [135] ............................ repeat with i = 2 to tParts.count
+  [ 79] getlocal 1 .............................. <tParts>
+  [ 81] getlocal 3 .............................. <i>
+  [ 83] pusharglist 2 ........................... <tParts, i>
+  [ 85] objcall 56 .............................. <tParts[i]>
+  [ 87] pushcons 22 ............................. <"=">
+  [ 89] pusharglist 2 ........................... <tParts[i], "=">
+  [ 91] extcall 301 ............................. <explode(tParts[i], "=")>
+  [ 94] setlocal 2 .............................. tTemp = explode(tParts[i], "=")
+  [ 96] getlocal 2 .............................. <tTemp>
+  [ 98] pushint8 1 .............................. <1>
+  [100] pusharglist 2 ........................... <tTemp, 1>
+  [102] objcall 56 .............................. <tTemp[1]>
+  [104] pushcons 19 ............................. <"path">
+  [106] eq ...................................... <tTemp[1] = "path">
+  [107] jmpifz [126] ............................ if tTemp[1] = "path" then
+  [110] getlocal 0 .............................. <tCookie>
+  [112] pushcons 19 ............................. <"path">
+  [114] getlocal 2 .............................. <tTemp>
+  [116] pushint8 2 .............................. <2>
+  [118] pusharglist 2 ........................... <tTemp, 2>
+  [120] objcall 56 .............................. <tTemp[2]>
+  [122] pusharglistnoret 3 ...................... <tCookie, "path", tTemp[2]>
+  [124] objcall 25 .............................. tCookie["path"] = tTemp[2]
+  [126] pushint8 1
+  [128] getlocal 3
+  [130] add
+  [131] setlocal 3
+  [133] endrepeat [ 69]
+  [135] getlocal 0 .............................. <tCookie>
+  [137] pushcons 19 ............................. <"path">
+  [139] pusharglist 2 ........................... <tCookie, "path">
+  [141] objcall 56 .............................. <tCookie["path"]>
+  [143] pusharglist 1 ........................... <tCookie["path"]>
+  [145] extcall 21 .............................. <voidp(tCookie["path"])>
+  [147] jmpifz [160] ............................ if voidp(tCookie["path"]) then
+  [150] getlocal 0 .............................. <tCookie>
+  [152] pushcons 19 ............................. <"path">
+  [154] pushcons 0 .............................. <"/">
+  [156] pusharglistnoret 3 ...................... <tCookie, "path", "/">
+  [158] objcall 25 .............................. tCookie["path"] = "/"
+  [160] getlocal 0 .............................. <tCookie>
+  [162] pusharglistnoret 1 ...................... <tCookie>
+  [164] extcall 26 .............................. return tCookie
+  [166] ret
+end
+
+on getDataString me, tdata
+  [  0] pushcons 5 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tDataStr = EMPTY
+  [  4] pushint8 1 .............................. <1>
+  [  6] setlocal 1
+  [  8] getlocal 1
+  [ 10] getparam 1 .............................. <tdata>
+  [ 12] getobjprop 23 ........................... <tdata.count>
+  [ 14] lteq
+  [ 15] jmpifz [ 75] ............................ repeat with i = 1 to tdata.count
+  [ 18] getparam 1 .............................. <tdata>
+  [ 20] getlocal 1 .............................. <i>
+  [ 22] pusharglist 2 ........................... <tdata, i>
+  [ 24] objcall 24 .............................. <tdata.getPropAt(i)>
+  [ 26] pusharglist 1 ........................... <tdata.getPropAt(i)>
+  [ 28] extcall 305 ............................. <urlEncode(tdata.getPropAt(i))>
+  [ 31] pushcons 22 ............................. <"=">
+  [ 33] joinstr ................................. <urlEncode(tdata.getPropAt(i)) & "=">
+  [ 34] getparam 1 .............................. <tdata>
+  [ 36] getlocal 1 .............................. <i>
+  [ 38] pusharglist 2 ........................... <tdata, i>
+  [ 40] objcall 56 .............................. <tdata[i]>
+  [ 42] pusharglist 1 ........................... <tdata[i]>
+  [ 44] extcall 305 ............................. <urlEncode(tdata[i])>
+  [ 47] joinstr ................................. <urlEncode(tdata.getPropAt(i)) & "=" & urlEncode(tdata[i])>
+  [ 48] pushzero ................................ <0>
+  [ 49] put 37 .................................. put urlEncode(tdata.getPropAt(i)) & "=" & urlEncode(tdata[i]) after tDataStr
+  [ 51] getlocal 1 .............................. <i>
+  [ 53] getparam 1 .............................. <tdata>
+  [ 55] getobjprop 23 ........................... <tdata.count>
+  [ 57] lt ...................................... <i < tdata.count>
+  [ 58] jmpifz [ 66] ............................ if i < tdata.count then
+  [ 61] pushcons 51 ............................. <"&">
+  [ 63] pushzero ................................ <0>
+  [ 64] put 37 .................................. put "&" after tDataStr
+  [ 66] pushint8 1
+  [ 68] getlocal 1
+  [ 70] add
+  [ 71] setlocal 1
+  [ 73] endrepeat [  8]
+  [ 75] getlocal 0 .............................. <tDataStr>
+  [ 77] pusharglistnoret 1 ...................... <tDataStr>
+  [ 79] extcall 26 .............................. return tDataStr
+  [ 81] ret
+end
+
+on hex2dec me, tHex
+  [  0] getparam 1 .............................. <tHex>
+  [  2] pusharglist 1 ........................... <tHex>
+  [  4] extcall 622 ............................. <rgb(tHex)>
+  [  7] setlocal 0 .............................. tCol = rgb(tHex)
+  [  9] getlocal 0 .............................. <tCol>
+  [ 11] getobjprop 1586 ......................... <tCol.red>
+  [ 14] pushint32 65536 ......................... <65536>
+  [ 19] mul ..................................... <tCol.red * 65536>
+  [ 20] getlocal 0 .............................. <tCol>
+  [ 22] getobjprop 1587 ......................... <tCol.green>
+  [ 25] pushint16 256 ........................... <256>
+  [ 28] mul ..................................... <tCol.green * 256>
+  [ 29] add ..................................... <(tCol.red * 65536) + (tCol.green * 256)>
+  [ 30] getlocal 0 .............................. <tCol>
+  [ 32] getobjprop 1588 ......................... <tCol.blue>
+  [ 35] add ..................................... <(tCol.red * 65536) + (tCol.green * 256) + tCol.blue>
+  [ 36] pusharglistnoret 1 ...................... <(tCol.red * 65536) + (tCol.green * 256) + tCol.blue>
+  [ 38] extcall 26 .............................. return (tCol.red * 65536) + (tCol.green * 256) + tCol.blue
+  [ 40] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

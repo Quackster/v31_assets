@@ -1,0 +1,1146 @@
+property pObjectList, pUpdateList, pPrepareList, pManagerList, pInstanceList, pEraseLock, pTimeout, pUpdatePause, pBaseClsMem, pDontProfile
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 692 ............................. pObjectList = [:]
+  [  6] pusharglist 0 ........................... <[]>
+  [  8] pushlist ................................ <[]>
+  [  9] setprop 693 ............................. pUpdateList = []
+  [ 12] pusharglist 0 ........................... <[]>
+  [ 14] pushlist ................................ <[]>
+  [ 15] setprop 694 ............................. pPrepareList = []
+  [ 18] pusharglist 0 ........................... <[]>
+  [ 20] pushlist ................................ <[]>
+  [ 21] setprop 695 ............................. pManagerList = []
+  [ 24] pusharglist 0 ........................... <[]>
+  [ 26] pushlist ................................ <[]>
+  [ 27] setprop 696 ............................. pInstanceList = []
+  [ 30] pushzero ................................ <0>
+  [ 31] setprop 697 ............................. pEraseLock = 0
+  [ 34] pusharglist 0 ........................... <>
+  [ 36] extcall 33 .............................. <VOID>
+  [ 38] setprop 698 ............................. pTimeout = VOID
+  [ 41] pushzero ................................ <0>
+  [ 42] setprop 699 ............................. pUpdatePause = 0
+  [ 45] pushcons 0 .............................. <"Object Base Class">
+  [ 47] pusharglist 1 ........................... <"Object Base Class">
+  [ 49] extcall 84 .............................. <script("Object Base Class")>
+  [ 51] setprop 700 ............................. pBaseClsMem = script("Object Base Class")
+  [ 54] pushint8 1 .............................. <1>
+  [ 56] setprop 701 ............................. pDontProfile = 1
+  [ 59] getprop 692 ............................. <pObjectList>
+  [ 62] pusharglistnoret 1 ...................... <pObjectList>
+  [ 64] objcall 686 ............................. pObjectList.sort()
+  [ 67] getprop 693 ............................. <pUpdateList>
+  [ 70] pusharglistnoret 1 ...................... <pUpdateList>
+  [ 72] objcall 686 ............................. pUpdateList.sort()
+  [ 75] pushint8 1 .............................. <1>
+  [ 77] pusharglistnoret 1 ...................... <1>
+  [ 79] extcall 26 .............................. return 1
+  [ 81] ret
+end
+
+on deconstruct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 697 ............................. pEraseLock = 1
+  [  5] getprop 698 ............................. <pTimeout>
+  [  8] pusharglist 1 ........................... <pTimeout>
+  [ 10] extcall 126 ............................. <objectp(pTimeout)>
+  [ 12] jmpifz [ 30] ............................ if objectp(pTimeout) then
+  [ 15] getprop 698 ............................. <pTimeout>
+  [ 18] pusharglistnoret 1 ...................... <pTimeout>
+  [ 20] objcall 702 ............................. pTimeout.forget()
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] extcall 33 .............................. <VOID>
+  [ 27] setprop 698 ............................. pTimeout = VOID
+  [ 30] getprop 696 ............................. <pInstanceList>
+  [ 33] getobjprop 23 ........................... <pInstanceList.count>
+  [ 35] setlocal 0
+  [ 37] getlocal 0
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] gteq
+  [ 42] jmpifz [ 69] ............................ repeat with i = pInstanceList.count down to 1
+  [ 45] getparam 0 .............................. <me>
+  [ 47] getprop 696 ............................. <pInstanceList>
+  [ 50] getlocal 0 .............................. <i>
+  [ 52] pusharglist 2 ........................... <pInstanceList, i>
+  [ 54] objcall 56 .............................. <pInstanceList[i]>
+  [ 56] pusharglistnoret 2 ...................... <me, pInstanceList[i]>
+  [ 58] objcall 138 ............................. me.Remove(pInstanceList[i])
+  [ 60] pushint8 -1
+  [ 62] getlocal 0
+  [ 64] add
+  [ 65] setlocal 0
+  [ 67] endrepeat [ 37]
+  [ 69] getprop 695 ............................. <pManagerList>
+  [ 72] getobjprop 23 ........................... <pManagerList.count>
+  [ 74] setlocal 0
+  [ 76] getlocal 0
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] gteq
+  [ 81] jmpifz [108] ............................ repeat with i = pManagerList.count down to 1
+  [ 84] getparam 0 .............................. <me>
+  [ 86] getprop 695 ............................. <pManagerList>
+  [ 89] getlocal 0 .............................. <i>
+  [ 91] pusharglist 2 ........................... <pManagerList, i>
+  [ 93] objcall 56 .............................. <pManagerList[i]>
+  [ 95] pusharglistnoret 2 ...................... <me, pManagerList[i]>
+  [ 97] objcall 138 ............................. me.Remove(pManagerList[i])
+  [ 99] pushint8 -1
+  [101] getlocal 0
+  [103] add
+  [104] setlocal 0
+  [106] endrepeat [ 76]
+  [108] pusharglist 0 ........................... <[:]>
+  [110] pushproplist ............................ <[:]>
+  [111] setprop 692 ............................. pObjectList = [:]
+  [114] pusharglist 0 ........................... <[]>
+  [116] pushlist ................................ <[]>
+  [117] setprop 693 ............................. pUpdateList = []
+  [120] pusharglist 0 ........................... <[]>
+  [122] pushlist ................................ <[]>
+  [123] setprop 694 ............................. pPrepareList = []
+  [126] pushint8 1 .............................. <1>
+  [128] pusharglistnoret 1 ...................... <1>
+  [130] extcall 26 .............................. return 1
+  [132] ret
+end
+
+on create me, tID, tClassList
+  [  0] getparam 1 .............................. <tID>
+  [  2] pusharglist 1 ........................... <tID>
+  [  4] extcall 48 .............................. <symbolp(tID)>
+  [  6] not ..................................... <not symbolp(tID)>
+  [  7] getparam 1 .............................. <tID>
+  [  9] pusharglist 1 ........................... <tID>
+  [ 11] extcall 39 .............................. <stringp(tID)>
+  [ 13] not ..................................... <not stringp(tID)>
+  [ 14] and ..................................... <not symbolp(tID) and not stringp(tID)>
+  [ 15] jmpifz [ 37] ............................ if not symbolp(tID) and not stringp(tID) then
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushcons 1 .............................. <"Symbol or string expected:">
+  [ 22] getparam 1 .............................. <tID>
+  [ 24] joinpadstr .............................. <"Symbol or string expected:" && tID>
+  [ 25] pushsymb 95 ............................. <#create>
+  [ 27] pushsymb 41 ............................. <#major>
+  [ 29] pusharglist 4 ........................... <me, "Symbol or string expected:" && tID, #create, #major>
+  [ 31] extcall 40 .............................. <error(me, "Symbol or string expected:" && tID, #create, #major)>
+  [ 33] pusharglistnoret 1 ...................... <error(me, "Symbol or string expected:" && tID, #create, #major)>
+  [ 35] extcall 26 .............................. return error(me, "Symbol or string expected:" && tID, #create, #major)
+  [ 37] getprop 692 ............................. <pObjectList>
+  [ 40] getparam 1 .............................. <tID>
+  [ 42] pusharglist 2 ........................... <pObjectList, tID>
+  [ 44] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 46] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 48] extcall 126 ............................. <objectp(pObjectList.getaProp(tID))>
+  [ 50] jmpifz [ 72] ............................ if objectp(pObjectList.getaProp(tID)) then
+  [ 53] getparam 0 .............................. <me>
+  [ 55] pushcons 2 .............................. <"Object already exists:">
+  [ 57] getparam 1 .............................. <tID>
+  [ 59] joinpadstr .............................. <"Object already exists:" && tID>
+  [ 60] pushsymb 95 ............................. <#create>
+  [ 62] pushsymb 41 ............................. <#major>
+  [ 64] pusharglist 4 ........................... <me, "Object already exists:" && tID, #create, #major>
+  [ 66] extcall 40 .............................. <error(me, "Object already exists:" && tID, #create, #major)>
+  [ 68] pusharglistnoret 1 ...................... <error(me, "Object already exists:" && tID, #create, #major)>
+  [ 70] extcall 26 .............................. return error(me, "Object already exists:" && tID, #create, #major)
+  [ 72] getparam 1 .............................. <tID>
+  [ 74] pushsymb 703 ............................ <#random>
+  [ 77] eq ...................................... <tID = #random>
+  [ 78] jmpifz [ 88] ............................ if tID = #random then
+  [ 81] pusharglist 0 ........................... <>
+  [ 83] extcall 440 ............................. <getUniqueID()>
+  [ 86] setparam 1 .............................. tID = getUniqueID()
+  [ 88] getparam 2 .............................. <tClassList>
+  [ 90] pusharglist 1 ........................... <tClassList>
+  [ 92] extcall 21 .............................. <voidp(tClassList)>
+  [ 94] jmpifz [113] ............................ if voidp(tClassList) then
+  [ 97] getparam 0 .............................. <me>
+  [ 99] pushcons 3 .............................. <"Class member name expected!">
+  [101] pushsymb 95 ............................. <#create>
+  [103] pushsymb 41 ............................. <#major>
+  [105] pusharglist 4 ........................... <me, "Class member name expected!", #create, #major>
+  [107] extcall 40 .............................. <error(me, "Class member name expected!", #create, #major)>
+  [109] pusharglistnoret 1 ...................... <error(me, "Class member name expected!", #create, #major)>
+  [111] extcall 26 .............................. return error(me, "Class member name expected!", #create, #major)
+  [113] getparam 2 .............................. <tClassList>
+  [115] pusharglist 1 ........................... <tClassList>
+  [117] extcall 55 .............................. <listp(tClassList)>
+  [119] not ..................................... <not listp(tClassList)>
+  [120] jmpifz [130] ............................ if not listp(tClassList) then
+  [123] getparam 2 .............................. <tClassList>
+  [125] pusharglist 1 ........................... <[tClassList]>
+  [127] pushlist ................................ <[tClassList]>
+  [128] setparam 2 .............................. tClassList = [tClassList]
+  [130] getparam 2 .............................. <tClassList>
+  [132] pusharglist 1 ........................... <tClassList>
+  [134] objcall 598 ............................. <tClassList.duplicate()>
+  [137] setparam 2 .............................. tClassList = tClassList.duplicate()
+  [139] pusharglist 0 ........................... <>
+  [141] extcall 33 .............................. <VOID>
+  [143] setlocal 0 .............................. tObject = VOID
+  [145] pusharglist 0 ........................... <>
+  [147] extcall 33 .............................. <VOID>
+  [149] setlocal 1 .............................. tTemp = VOID
+  [151] getprop 700 ............................. <pBaseClsMem>
+  [154] pusharglist 1 ........................... <pBaseClsMem>
+  [156] objcall 129 ............................. <pBaseClsMem.new()>
+  [158] setlocal 2 .............................. tBase = pBaseClsMem.new()
+  [160] getlocal 2 .............................. <tBase>
+  [162] pusharglistnoret 1 ...................... <tBase>
+  [164] objcall 130 ............................. tBase.construct()
+  [166] getparam 1 .............................. <tID>
+  [168] pushsymb 704 ............................ <#temp>
+  [171] nteq .................................... <tID <> #temp>
+  [172] jmpifz [192] ............................ if tID <> #temp then
+  [175] getlocal 2 .............................. <tBase>
+  [177] getparam 1 .............................. <tID>
+  [179] setobjprop 35 ........................... tBase.id = tID
+  [181] getprop 692 ............................. <pObjectList>
+  [184] getparam 1 .............................. <tID>
+  [186] getlocal 2 .............................. <tBase>
+  [188] pusharglistnoret 3 ...................... <pObjectList, tID, tBase>
+  [190] objcall 25 .............................. pObjectList[tID] = tBase
+  [192] getparam 2 .............................. <tClassList>
+  [194] pushint8 1 .............................. <1>
+  [196] getlocal 2 .............................. <tBase>
+  [198] pusharglistnoret 3 ...................... <tClassList, 1, tBase>
+  [200] objcall 573 ............................. tClassList.addAt(1, tBase)
+  [203] getparam 2 .............................. <tClassList>
+  [205] peek 0
+  [207] pusharglist 1
+  [209] extcall 23
+  [211] pushint8 1
+  [213] peek 0
+  [215] peek 2
+  [217] lteq
+  [218] jmpifz [445] ............................ repeat with tClass in tClassList
+  [221] peek 2
+  [223] peek 1
+  [225] pusharglist 2
+  [227] extcall 56
+  [229] setlocal 3
+  [231] getlocal 3 .............................. <tClass>
+  [233] pusharglist 1 ........................... <tClass>
+  [235] extcall 126 ............................. <objectp(tClass)>
+  [237] jmpifz [250] ............................ if objectp(tClass) then / else
+  [240] getlocal 3 .............................. <tClass>
+  [242] setlocal 0 .............................. tObject = tClass
+  [244] pushzero ................................ <0>
+  [245] setlocal 4 .............................. tInitFlag = 0
+  [247] jmp [360]
+  [250] getparam 0 .............................. <me>
+  [252] pushsymb 192 ............................ <#resource_manager>
+  [254] pusharglist 2 ........................... <me, #resource_manager>
+  [256] objcall 116 ............................. <me.managerExists(#resource_manager)>
+  [258] jmpifz [280] ............................ if me.managerExists(#resource_manager) then / else
+  [261] getparam 0 .............................. <me>
+  [263] pushsymb 192 ............................ <#resource_manager>
+  [265] pusharglist 2 ........................... <me, #resource_manager>
+  [267] objcall 115 ............................. <me.getManager(#resource_manager)>
+  [269] getlocal 3 .............................. <tClass>
+  [271] pusharglist 2 ........................... <me.getManager(#resource_manager), tClass>
+  [273] objcall 54 .............................. <me.getManager(#resource_manager).getmemnum(tClass)>
+  [275] setlocal 5 .............................. tMemNum = me.getManager(#resource_manager).getmemnum(tClass)
+  [277] jmp [291]
+  [280] getlocal 3 .............................. <tClass>
+  [282] pusharglist 1 ........................... <tClass>
+  [284] extcall 43 .............................. <member(tClass)>
+  [286] getobjprop 705 .......................... <member(tClass).number>
+  [289] setlocal 5 .............................. tMemNum = member(tClass).number
+  [291] getlocal 5 .............................. <tMemNum>
+  [293] pushint8 1 .............................. <1>
+  [295] lt ...................................... <tMemNum < 1>
+  [296] jmpifz [337] ............................ if tMemNum < 1 then
+  [299] getparam 1 .............................. <tID>
+  [301] pushsymb 704 ............................ <#temp>
+  [304] nteq .................................... <tID <> #temp>
+  [305] jmpifz [318] ............................ if tID <> #temp then
+  [308] getprop 692 ............................. <pObjectList>
+  [311] getparam 1 .............................. <tID>
+  [313] pusharglistnoret 2 ...................... <pObjectList, tID>
+  [315] objcall 706 ............................. pObjectList.deleteProp(tID)
+  [318] getparam 0 .............................. <me>
+  [320] pushcons 4 .............................. <"Script not found:">
+  [322] getlocal 5 .............................. <tMemNum>
+  [324] joinpadstr .............................. <"Script not found:" && tMemNum>
+  [325] pushsymb 95 ............................. <#create>
+  [327] pushsymb 41 ............................. <#major>
+  [329] pusharglist 4 ........................... <me, "Script not found:" && tMemNum, #create, #major>
+  [331] extcall 40 .............................. <error(me, "Script not found:" && tMemNum, #create, #major)>
+  [333] pusharglistnoret 1 ...................... <error(me, "Script not found:" && tMemNum, #create, #major)>
+  [335] extcall 26 .............................. return error(me, "Script not found:" && tMemNum, #create, #major)
+  [337] getlocal 5 .............................. <tMemNum>
+  [339] pusharglist 1 ........................... <tMemNum>
+  [341] extcall 84 .............................. <script(tMemNum)>
+  [343] pusharglist 1 ........................... <script(tMemNum)>
+  [345] objcall 129 ............................. <script(tMemNum).new()>
+  [347] setlocal 0 .............................. tObject = script(tMemNum).new()
+  [349] getlocal 0 .............................. <tObject>
+  [351] pushsymb 130 ............................ <#construct>
+  [353] pusharglist 2 ........................... <tObject, #construct>
+  [355] objcall 707 ............................. <tObject.handler(#construct)>
+  [358] setlocal 4 .............................. tInitFlag = tObject.handler(#construct)
+  [360] getlocal 0 .............................. <tObject>
+  [362] pushsymb 708 ............................ <#instance>
+  [365] pusharglist 2 ........................... <tObject, #instance>
+  [367] extcall 499 ............................. <ilk(tObject, #instance)>
+  [370] jmpifz [388] ............................ if ilk(tObject, #instance) then
+  [373] getlocal 0 .............................. <tObject>
+  [375] pushsymb 709 ............................ <#ancestor>
+  [378] getlocal 1 .............................. <tTemp>
+  [380] pusharglistnoret 3 ...................... <tObject, #ancestor, tTemp>
+  [382] objcall 25 .............................. tObject[#ancestor] = tTemp
+  [384] getlocal 0 .............................. <tObject>
+  [386] setlocal 1 .............................. tTemp = tObject
+  [388] getparam 1 .............................. <tID>
+  [390] pushsymb 704 ............................ <#temp>
+  [393] nteq .................................... <tID <> #temp>
+  [394] getparam 2 .............................. <tClassList>
+  [396] pusharglist 1 ........................... <tClassList>
+  [398] objcall 710 ............................. <tClassList.getLast()>
+  [401] getlocal 3 .............................. <tClass>
+  [403] eq ...................................... <tClassList.getLast() = tClass>
+  [404] and ..................................... <(tID <> #temp) and (tClassList.getLast() = tClass)>
+  [405] jmpifz [429] ............................ if (tID <> #temp) and (tClassList.getLast() = tClass) then
+  [408] getprop 692 ............................. <pObjectList>
+  [411] getparam 1 .............................. <tID>
+  [413] getlocal 0 .............................. <tObject>
+  [415] pusharglistnoret 3 ...................... <pObjectList, tID, tObject>
+  [417] objcall 25 .............................. pObjectList[tID] = tObject
+  [419] getprop 696 ............................. <pInstanceList>
+  [422] getparam 1 .............................. <tID>
+  [424] pusharglistnoret 2 ...................... <pInstanceList, tID>
+  [426] objcall 711 ............................. pInstanceList.append(tID)
+  [429] getlocal 4 .............................. <tInitFlag>
+  [431] jmpifz [440] ............................ if tInitFlag then
+  [434] getlocal 0 .............................. <tObject>
+  [436] pusharglistnoret 1 ...................... <tObject>
+  [438] objcall 130 ............................. tObject.construct()
+  [440] pushint8 1
+  [442] add
+  [443] endrepeat [213]
+  [445] pop 3
+  [447] getlocal 0 .............................. <tObject>
+  [449] pusharglistnoret 1 ...................... <tObject>
+  [451] extcall 26 .............................. return tObject
+  [453] ret
+end
+
+on GET me, tID
+  [  0] getprop 692 ............................. <pObjectList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pObjectList, tID>
+  [  7] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [  9] setlocal 0 .............................. tObj = pObjectList.getaProp(tID)
+  [ 11] getlocal 0 .............................. <tObj>
+  [ 13] pusharglist 1 ........................... <tObj>
+  [ 15] extcall 21 .............................. <voidp(tObj)>
+  [ 17] jmpifz [ 28] ............................ if voidp(tObj) then / else
+  [ 20] pushzero ................................ <0>
+  [ 21] pusharglistnoret 1 ...................... <0>
+  [ 23] extcall 26 .............................. return 0
+  [ 25] jmp [ 34]
+  [ 28] getlocal 0 .............................. <tObj>
+  [ 30] pusharglistnoret 1 ...................... <tObj>
+  [ 32] extcall 26 .............................. return tObj
+  [ 34] ret
+end
+
+on Remove me, tID
+  [  0] getprop 692 ............................. <pObjectList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pObjectList, tID>
+  [  7] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [  9] setlocal 0 .............................. tObj = pObjectList.getaProp(tID)
+  [ 11] getlocal 0 .............................. <tObj>
+  [ 13] pusharglist 1 ........................... <tObj>
+  [ 15] extcall 21 .............................. <voidp(tObj)>
+  [ 17] jmpifz [ 25] ............................ if voidp(tObj) then
+  [ 20] pushzero ................................ <0>
+  [ 21] pusharglistnoret 1 ...................... <0>
+  [ 23] extcall 26 .............................. return 0
+  [ 25] getlocal 0 .............................. <tObj>
+  [ 27] pushsymb 708 ............................ <#instance>
+  [ 30] pusharglist 2 ........................... <tObj, #instance>
+  [ 32] extcall 499 ............................. <ilk(tObj, #instance)>
+  [ 35] jmpifz [114] ............................ if ilk(tObj, #instance) then
+  [ 38] getlocal 0 .............................. <tObj>
+  [ 40] getobjprop 715 .......................... <tObj.valid>
+  [ 43] not ..................................... <not tObj.valid>
+  [ 44] jmpifz [ 52] ............................ if not tObj.valid then
+  [ 47] pushzero ................................ <0>
+  [ 48] pusharglistnoret 1 ...................... <0>
+  [ 50] extcall 26 .............................. return 0
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] setlocal 1
+  [ 56] getlocal 1
+  [ 58] getlocal 0 .............................. <tObj>
+  [ 60] pushsymb 716 ............................ <#delays>
+  [ 63] pusharglist 2 ........................... <tObj, #delays>
+  [ 65] objcall 23 .............................. <tObj.delays.count>
+  [ 67] lteq
+  [ 68] jmpifz [102] ............................ repeat with i = 1 to tObj.delays.count
+  [ 71] getlocal 0 .............................. <tObj>
+  [ 73] getchainedprop 716 ...................... <tObj.delays>
+  [ 76] getlocal 1 .............................. <i>
+  [ 78] pusharglist 2 ........................... <tObj.delays, i>
+  [ 80] objcall 24 .............................. <tObj.delays.getPropAt(i)>
+  [ 82] setlocal 2 .............................. tDelayID = tObj.delays.getPropAt(i)
+  [ 84] getlocal 0 .............................. <tObj>
+  [ 86] getlocal 2 .............................. <tDelayID>
+  [ 88] pusharglistnoret 2 ...................... <tObj, tDelayID>
+  [ 90] objcall 594 ............................. tObj.Cancel(tDelayID)
+  [ 93] pushint8 1
+  [ 95] getlocal 1
+  [ 97] add
+  [ 98] setlocal 1
+  [100] endrepeat [ 56]
+  [102] getlocal 0 .............................. <tObj>
+  [104] pusharglistnoret 1 ...................... <tObj>
+  [106] objcall 132 ............................. tObj.deconstruct()
+  [108] getlocal 0 .............................. <tObj>
+  [110] pushzero ................................ <0>
+  [111] setobjprop 715 .......................... tObj.valid = 0
+  [114] getprop 693 ............................. <pUpdateList>
+  [117] getlocal 0 .............................. <tObj>
+  [119] pusharglistnoret 2 ...................... <pUpdateList, tObj>
+  [121] objcall 574 ............................. pUpdateList.deleteOne(tObj)
+  [124] getprop 694 ............................. <pPrepareList>
+  [127] getlocal 0 .............................. <tObj>
+  [129] pusharglistnoret 2 ...................... <pPrepareList, tObj>
+  [131] objcall 574 ............................. pPrepareList.deleteOne(tObj)
+  [134] pusharglist 0 ........................... <>
+  [136] extcall 33 .............................. <VOID>
+  [138] setlocal 0 .............................. tObj = VOID
+  [140] getprop 697 ............................. <pEraseLock>
+  [143] not ..................................... <not pEraseLock>
+  [144] jmpifz [177] ............................ if not pEraseLock then
+  [147] getprop 692 ............................. <pObjectList>
+  [150] getparam 1 .............................. <tID>
+  [152] pusharglistnoret 2 ...................... <pObjectList, tID>
+  [154] objcall 706 ............................. pObjectList.deleteProp(tID)
+  [157] getprop 696 ............................. <pInstanceList>
+  [160] getparam 1 .............................. <tID>
+  [162] pusharglistnoret 2 ...................... <pInstanceList, tID>
+  [164] objcall 574 ............................. pInstanceList.deleteOne(tID)
+  [167] getprop 695 ............................. <pManagerList>
+  [170] getparam 1 .............................. <tID>
+  [172] pusharglistnoret 2 ...................... <pManagerList, tID>
+  [174] objcall 574 ............................. pManagerList.deleteOne(tID)
+  [177] pushint8 1 .............................. <1>
+  [179] pusharglistnoret 1 ...................... <1>
+  [181] extcall 26 .............................. return 1
+  [183] ret
+end
+
+on exists me, tID
+  [  0] getparam 1 .............................. <tID>
+  [  2] pusharglist 1 ........................... <tID>
+  [  4] extcall 21 .............................. <voidp(tID)>
+  [  6] jmpifz [ 14] ............................ if voidp(tID) then
+  [  9] pushzero ................................ <0>
+  [ 10] pusharglistnoret 1 ...................... <0>
+  [ 12] extcall 26 .............................. return 0
+  [ 14] getprop 692 ............................. <pObjectList>
+  [ 17] getparam 1 .............................. <tID>
+  [ 19] pusharglist 2 ........................... <pObjectList, tID>
+  [ 21] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 23] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 25] extcall 126 ............................. <objectp(pObjectList.getaProp(tID))>
+  [ 27] pusharglistnoret 1 ...................... <objectp(pObjectList.getaProp(tID))>
+  [ 29] extcall 26 .............................. return objectp(pObjectList.getaProp(tID))
+  [ 31] ret
+end
+
+on print me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getprop 692 ............................. <pObjectList>
+  [  9] getobjprop 23 ........................... <pObjectList.count>
+  [ 11] lteq
+  [ 12] jmpifz [ 71] ............................ repeat with i = 1 to pObjectList.count
+  [ 15] getprop 692 ............................. <pObjectList>
+  [ 18] getlocal 0 .............................. <i>
+  [ 20] pusharglist 2 ........................... <pObjectList, i>
+  [ 22] objcall 24 .............................. <pObjectList.getPropAt(i)>
+  [ 24] setlocal 1 .............................. tProp = pObjectList.getPropAt(i)
+  [ 26] getlocal 1 .............................. <tProp>
+  [ 28] pusharglist 1 ........................... <tProp>
+  [ 30] extcall 48 .............................. <symbolp(tProp)>
+  [ 32] jmpifz [ 42] ............................ if symbolp(tProp) then
+  [ 35] pushcons 5 .............................. <"#">
+  [ 37] getlocal 1 .............................. <tProp>
+  [ 39] joinstr ................................. <"#" & tProp>
+  [ 40] setlocal 1 .............................. tProp = "#" & tProp
+  [ 42] getlocal 1 .............................. <tProp>
+  [ 44] pushcons 6 .............................. <":">
+  [ 46] joinpadstr .............................. <tProp && ":">
+  [ 47] getprop 692 ............................. <pObjectList>
+  [ 50] getlocal 0 .............................. <i>
+  [ 52] pusharglist 2 ........................... <pObjectList, i>
+  [ 54] objcall 56 .............................. <pObjectList[i]>
+  [ 56] joinpadstr .............................. <tProp && ":" && pObjectList[i]>
+  [ 57] pusharglistnoret 1 ...................... <tProp && ":" && pObjectList[i]>
+  [ 59] extcall 690 ............................. put tProp && ":" && pObjectList[i]
+  [ 62] pushint8 1
+  [ 64] getlocal 0
+  [ 66] add
+  [ 67] setlocal 0
+  [ 69] endrepeat [  4]
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] pusharglistnoret 1 ...................... <1>
+  [ 75] extcall 26 .............................. return 1
+  [ 77] ret
+end
+
+on registerObject me, tID, tObject
+  [  0] getparam 2 .............................. <tObject>
+  [  2] pusharglist 1 ........................... <tObject>
+  [  4] extcall 126 ............................. <objectp(tObject)>
+  [  6] not ..................................... <not objectp(tObject)>
+  [  7] jmpifz [ 30] ............................ if not objectp(tObject) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 7 .............................. <"Invalid object:">
+  [ 14] getparam 2 .............................. <tObject>
+  [ 16] joinpadstr .............................. <"Invalid object:" && tObject>
+  [ 17] pushsymb 387 ............................ <#register>
+  [ 20] pushsymb 41 ............................. <#major>
+  [ 22] pusharglist 4 ........................... <me, "Invalid object:" && tObject, #register, #major>
+  [ 24] extcall 40 .............................. <error(me, "Invalid object:" && tObject, #register, #major)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Invalid object:" && tObject, #register, #major)>
+  [ 28] extcall 26 .............................. return error(me, "Invalid object:" && tObject, #register, #major)
+  [ 30] getprop 692 ............................. <pObjectList>
+  [ 33] getparam 1 .............................. <tID>
+  [ 35] pusharglist 2 ........................... <pObjectList, tID>
+  [ 37] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 39] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 41] extcall 21 .............................. <voidp(pObjectList.getaProp(tID))>
+  [ 43] not ..................................... <not voidp(pObjectList.getaProp(tID))>
+  [ 44] jmpifz [ 68] ............................ if not voidp(pObjectList.getaProp(tID)) then
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushcons 2 .............................. <"Object already exists:">
+  [ 51] getparam 1 .............................. <tID>
+  [ 53] joinpadstr .............................. <"Object already exists:" && tID>
+  [ 54] pushsymb 387 ............................ <#register>
+  [ 57] pushsymb 718 ............................ <#minor>
+  [ 60] pusharglist 4 ........................... <me, "Object already exists:" && tID, #register, #minor>
+  [ 62] extcall 40 .............................. <error(me, "Object already exists:" && tID, #register, #minor)>
+  [ 64] pusharglistnoret 1 ...................... <error(me, "Object already exists:" && tID, #register, #minor)>
+  [ 66] extcall 26 .............................. return error(me, "Object already exists:" && tID, #register, #minor)
+  [ 68] getprop 692 ............................. <pObjectList>
+  [ 71] getparam 1 .............................. <tID>
+  [ 73] getparam 2 .............................. <tObject>
+  [ 75] pusharglistnoret 3 ...................... <pObjectList, tID, tObject>
+  [ 77] extcall 141 ............................. setaProp(pObjectList, tID, tObject)
+  [ 79] getprop 696 ............................. <pInstanceList>
+  [ 82] getparam 1 .............................. <tID>
+  [ 84] pusharglistnoret 2 ...................... <pInstanceList, tID>
+  [ 86] objcall 711 ............................. pInstanceList.append(tID)
+  [ 89] pushint8 1 .............................. <1>
+  [ 91] pusharglistnoret 1 ...................... <1>
+  [ 93] extcall 26 .............................. return 1
+  [ 95] ret
+end
+
+on unregisterObject me, tID
+  [  0] getprop 692 ............................. <pObjectList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pObjectList, tID>
+  [  7] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [  9] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 11] extcall 21 .............................. <voidp(pObjectList.getaProp(tID))>
+  [ 13] jmpifz [ 37] ............................ if voidp(pObjectList.getaProp(tID)) then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 8 .............................. <"Referred object not found:">
+  [ 20] getparam 1 .............................. <tID>
+  [ 22] joinpadstr .............................. <"Referred object not found:" && tID>
+  [ 23] pushsymb 388 ............................ <#unregister>
+  [ 26] pushsymb 718 ............................ <#minor>
+  [ 29] pusharglist 4 ........................... <me, "Referred object not found:" && tID, #unregister, #minor>
+  [ 31] extcall 40 .............................. <error(me, "Referred object not found:" && tID, #unregister, #minor)>
+  [ 33] pusharglistnoret 1 ...................... <error(me, "Referred object not found:" && tID, #unregister, #minor)>
+  [ 35] extcall 26 .............................. return error(me, "Referred object not found:" && tID, #unregister, #minor)
+  [ 37] getprop 692 ............................. <pObjectList>
+  [ 40] getparam 1 .............................. <tID>
+  [ 42] pusharglist 2 ........................... <pObjectList, tID>
+  [ 44] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 46] setlocal 0 .............................. tObj = pObjectList.getaProp(tID)
+  [ 48] getprop 692 ............................. <pObjectList>
+  [ 51] getparam 1 .............................. <tID>
+  [ 53] pusharglistnoret 2 ...................... <pObjectList, tID>
+  [ 55] objcall 706 ............................. pObjectList.deleteProp(tID)
+  [ 58] getprop 693 ............................. <pUpdateList>
+  [ 61] getlocal 0 .............................. <tObj>
+  [ 63] pusharglistnoret 2 ...................... <pUpdateList, tObj>
+  [ 65] objcall 574 ............................. pUpdateList.deleteOne(tObj)
+  [ 68] getprop 694 ............................. <pPrepareList>
+  [ 71] getlocal 0 .............................. <tObj>
+  [ 73] pusharglistnoret 2 ...................... <pPrepareList, tObj>
+  [ 75] objcall 574 ............................. pPrepareList.deleteOne(tObj)
+  [ 78] getprop 696 ............................. <pInstanceList>
+  [ 81] getparam 1 .............................. <tID>
+  [ 83] pusharglistnoret 2 ...................... <pInstanceList, tID>
+  [ 85] objcall 574 ............................. pInstanceList.deleteOne(tID)
+  [ 88] pusharglist 0 ........................... <>
+  [ 90] extcall 33 .............................. <VOID>
+  [ 92] setlocal 0 .............................. tObj = VOID
+  [ 94] pushint8 1 .............................. <1>
+  [ 96] pusharglistnoret 1 ...................... <1>
+  [ 98] extcall 26 .............................. return 1
+  [100] ret
+end
+
+on registerManager me, tID
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tID>
+  [  4] pusharglist 2 ........................... <me, tID>
+  [  6] objcall 102 ............................. <me.exists(tID)>
+  [  8] not ..................................... <not me.exists(tID)>
+  [  9] jmpifz [ 31] ............................ if not me.exists(tID) then
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushcons 8 .............................. <"Referred object not found:">
+  [ 16] getparam 1 .............................. <tID>
+  [ 18] joinpadstr .............................. <"Referred object not found:" && tID>
+  [ 19] pushsymb 118 ............................ <#registerManager>
+  [ 21] pushsymb 41 ............................. <#major>
+  [ 23] pusharglist 4 ........................... <me, "Referred object not found:" && tID, #registerManager, #major>
+  [ 25] extcall 40 .............................. <error(me, "Referred object not found:" && tID, #registerManager, #major)>
+  [ 27] pusharglistnoret 1 ...................... <error(me, "Referred object not found:" && tID, #registerManager, #major)>
+  [ 29] extcall 26 .............................. return error(me, "Referred object not found:" && tID, #registerManager, #major)
+  [ 31] getprop 695 ............................. <pManagerList>
+  [ 34] getparam 1 .............................. <tID>
+  [ 36] pusharglist 2 ........................... <pManagerList, tID>
+  [ 38] objcall 689 ............................. <pManagerList.getOne(tID)>
+  [ 41] pushzero ................................ <0>
+  [ 42] nteq .................................... <pManagerList.getOne(tID) <> 0>
+  [ 43] jmpifz [ 66] ............................ if pManagerList.getOne(tID) <> 0 then
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pushcons 9 .............................. <"Manager already registered:">
+  [ 50] getparam 1 .............................. <tID>
+  [ 52] joinpadstr .............................. <"Manager already registered:" && tID>
+  [ 53] pushsymb 118 ............................ <#registerManager>
+  [ 55] pushsymb 718 ............................ <#minor>
+  [ 58] pusharglist 4 ........................... <me, "Manager already registered:" && tID, #registerManager, #minor>
+  [ 60] extcall 40 .............................. <error(me, "Manager already registered:" && tID, #registerManager, #minor)>
+  [ 62] pusharglistnoret 1 ...................... <error(me, "Manager already registered:" && tID, #registerManager, #minor)>
+  [ 64] extcall 26 .............................. return error(me, "Manager already registered:" && tID, #registerManager, #minor)
+  [ 66] getprop 696 ............................. <pInstanceList>
+  [ 69] getparam 1 .............................. <tID>
+  [ 71] pusharglistnoret 2 ...................... <pInstanceList, tID>
+  [ 73] objcall 574 ............................. pInstanceList.deleteOne(tID)
+  [ 76] getprop 695 ............................. <pManagerList>
+  [ 79] getparam 1 .............................. <tID>
+  [ 81] pusharglistnoret 2 ...................... <pManagerList, tID>
+  [ 83] objcall 711 ............................. pManagerList.append(tID)
+  [ 86] pushint8 1 .............................. <1>
+  [ 88] pusharglistnoret 1 ...................... <1>
+  [ 90] extcall 26 .............................. return 1
+  [ 92] ret
+end
+
+on unregisterManager me, tID
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tID>
+  [  4] pusharglist 2 ........................... <me, tID>
+  [  6] objcall 102 ............................. <me.exists(tID)>
+  [  8] not ..................................... <not me.exists(tID)>
+  [  9] jmpifz [ 32] ............................ if not me.exists(tID) then
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushcons 8 .............................. <"Referred object not found:">
+  [ 16] getparam 1 .............................. <tID>
+  [ 18] joinpadstr .............................. <"Referred object not found:" && tID>
+  [ 19] pushsymb 119 ............................ <#unregisterManager>
+  [ 21] pushsymb 718 ............................ <#minor>
+  [ 24] pusharglist 4 ........................... <me, "Referred object not found:" && tID, #unregisterManager, #minor>
+  [ 26] extcall 40 .............................. <error(me, "Referred object not found:" && tID, #unregisterManager, #minor)>
+  [ 28] pusharglistnoret 1 ...................... <error(me, "Referred object not found:" && tID, #unregisterManager, #minor)>
+  [ 30] extcall 26 .............................. return error(me, "Referred object not found:" && tID, #unregisterManager, #minor)
+  [ 32] getprop 696 ............................. <pInstanceList>
+  [ 35] getparam 1 .............................. <tID>
+  [ 37] pusharglist 2 ........................... <pInstanceList, tID>
+  [ 39] objcall 689 ............................. <pInstanceList.getOne(tID)>
+  [ 42] pushzero ................................ <0>
+  [ 43] nteq .................................... <pInstanceList.getOne(tID) <> 0>
+  [ 44] jmpifz [ 67] ............................ if pInstanceList.getOne(tID) <> 0 then
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushcons 10 ............................. <"Manager already unregistered:">
+  [ 51] getparam 1 .............................. <tID>
+  [ 53] joinpadstr .............................. <"Manager already unregistered:" && tID>
+  [ 54] pushsymb 119 ............................ <#unregisterManager>
+  [ 56] pushsymb 718 ............................ <#minor>
+  [ 59] pusharglist 4 ........................... <me, "Manager already unregistered:" && tID, #unregisterManager, #minor>
+  [ 61] extcall 40 .............................. <error(me, "Manager already unregistered:" && tID, #unregisterManager, #minor)>
+  [ 63] pusharglistnoret 1 ...................... <error(me, "Manager already unregistered:" && tID, #unregisterManager, #minor)>
+  [ 65] extcall 26 .............................. return error(me, "Manager already unregistered:" && tID, #unregisterManager, #minor)
+  [ 67] getprop 695 ............................. <pManagerList>
+  [ 70] getparam 1 .............................. <tID>
+  [ 72] pusharglistnoret 2 ...................... <pManagerList, tID>
+  [ 74] objcall 574 ............................. pManagerList.deleteOne(tID)
+  [ 77] getprop 696 ............................. <pInstanceList>
+  [ 80] getparam 1 .............................. <tID>
+  [ 82] pusharglistnoret 2 ...................... <pInstanceList, tID>
+  [ 84] objcall 711 ............................. pInstanceList.append(tID)
+  [ 87] pushint8 1 .............................. <1>
+  [ 89] pusharglistnoret 1 ...................... <1>
+  [ 91] extcall 26 .............................. return 1
+  [ 93] ret
+end
+
+on getManager me, tID
+  [  0] getprop 695 ............................. <pManagerList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pManagerList, tID>
+  [  7] objcall 689 ............................. <pManagerList.getOne(tID)>
+  [ 10] not ..................................... <not pManagerList.getOne(tID)>
+  [ 11] jmpifz [ 33] ............................ if not pManagerList.getOne(tID) then
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushcons 11 ............................. <"Manager not found:">
+  [ 18] getparam 1 .............................. <tID>
+  [ 20] joinpadstr .............................. <"Manager not found:" && tID>
+  [ 21] pushsymb 115 ............................ <#getManager>
+  [ 23] pushsymb 41 ............................. <#major>
+  [ 25] pusharglist 4 ........................... <me, "Manager not found:" && tID, #getManager, #major>
+  [ 27] extcall 40 .............................. <error(me, "Manager not found:" && tID, #getManager, #major)>
+  [ 29] pusharglistnoret 1 ...................... <error(me, "Manager not found:" && tID, #getManager, #major)>
+  [ 31] extcall 26 .............................. return error(me, "Manager not found:" && tID, #getManager, #major)
+  [ 33] getprop 692 ............................. <pObjectList>
+  [ 36] getparam 1 .............................. <tID>
+  [ 38] pusharglist 2 ........................... <pObjectList, tID>
+  [ 40] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 42] pusharglistnoret 1 ...................... <pObjectList.getaProp(tID)>
+  [ 44] extcall 26 .............................. return pObjectList.getaProp(tID)
+  [ 46] ret
+end
+
+on managerExists me, tID
+  [  0] getprop 695 ............................. <pManagerList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pManagerList, tID>
+  [  7] objcall 689 ............................. <pManagerList.getOne(tID)>
+  [ 10] pushzero ................................ <0>
+  [ 11] nteq .................................... <pManagerList.getOne(tID) <> 0>
+  [ 12] pusharglistnoret 1 ...................... <pManagerList.getOne(tID) <> 0>
+  [ 14] extcall 26 .............................. return pManagerList.getOne(tID) <> 0
+  [ 16] ret
+end
+
+on receivePrepare me, tID
+  [  0] getprop 692 ............................. <pObjectList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pObjectList, tID>
+  [  7] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [  9] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 11] extcall 21 .............................. <voidp(pObjectList.getaProp(tID))>
+  [ 13] jmpifz [ 21] ............................ if voidp(pObjectList.getaProp(tID)) then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 26 .............................. return 0
+  [ 21] getprop 694 ............................. <pPrepareList>
+  [ 24] getprop 692 ............................. <pObjectList>
+  [ 27] getparam 1 .............................. <tID>
+  [ 29] pusharglist 2 ........................... <pObjectList, tID>
+  [ 31] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 33] pusharglist 2 ........................... <pPrepareList, pObjectList.getaProp(tID)>
+  [ 35] objcall 563 ............................. <pPrepareList.getPos(pObjectList.getaProp(tID))>
+  [ 38] pushzero ................................ <0>
+  [ 39] gt ...................................... <pPrepareList.getPos(pObjectList.getaProp(tID)) > 0>
+  [ 40] jmpifz [ 48] ............................ if pPrepareList.getPos(pObjectList.getaProp(tID)) > 0 then
+  [ 43] pushzero ................................ <0>
+  [ 44] pusharglistnoret 1 ...................... <0>
+  [ 46] extcall 26 .............................. return 0
+  [ 48] getprop 694 ............................. <pPrepareList>
+  [ 51] getprop 692 ............................. <pObjectList>
+  [ 54] getparam 1 .............................. <tID>
+  [ 56] pusharglist 2 ........................... <pObjectList, tID>
+  [ 58] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 60] pusharglistnoret 2 ...................... <pPrepareList, pObjectList.getaProp(tID)>
+  [ 62] objcall 135 ............................. pPrepareList.add(pObjectList.getaProp(tID))
+  [ 64] getprop 699 ............................. <pUpdatePause>
+  [ 67] not ..................................... <not pUpdatePause>
+  [ 68] jmpifz [112] ............................ if not pUpdatePause then
+  [ 71] getprop 698 ............................. <pTimeout>
+  [ 74] pusharglist 1 ........................... <pTimeout>
+  [ 76] extcall 21 .............................. <voidp(pTimeout)>
+  [ 78] jmpifz [112] ............................ if voidp(pTimeout) then
+  [ 81] pushcons 12 ............................. <"objectmanager">
+  [ 83] getmovieprop 720 ........................ <the milliSeconds>
+  [ 86] joinstr ................................. <"objectmanager" & the milliSeconds>
+  [ 87] pusharglist 1 ........................... <"objectmanager" & the milliSeconds>
+  [ 89] extcall 719 ............................. <timeout("objectmanager" & the milliSeconds)>
+  [ 92] pushint8 60 ............................. <60>
+  [ 94] pushint16 1000 .......................... <1000>
+  [ 97] mul ..................................... <60 * 1000>
+  [ 98] pushint8 60 ............................. <60>
+  [100] mul ..................................... <60 * 1000 * 60>
+  [101] pushsymb 34 ............................. <#null>
+  [103] getparam 0 .............................. <me>
+  [105] pusharglist 4 ........................... <timeout("objectmanager" & the milliSeconds), 60 * 1000 * 60, #null, me>
+  [107] objcall 129 ............................. <timeout("objectmanager" & the milliSeconds).new(60 * 1000 * 60, #null, me)>
+  [109] setprop 698 ............................. pTimeout = timeout("objectmanager" & the milliSeconds).new(60 * 1000 * 60, #null, me)
+  [112] pushint8 1 .............................. <1>
+  [114] pusharglistnoret 1 ...................... <1>
+  [116] extcall 26 .............................. return 1
+  [118] ret
+end
+
+on removePrepare me, tID
+  [  0] getprop 692 ............................. <pObjectList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pObjectList, tID>
+  [  7] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [  9] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 11] extcall 21 .............................. <voidp(pObjectList.getaProp(tID))>
+  [ 13] jmpifz [ 21] ............................ if voidp(pObjectList.getaProp(tID)) then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 26 .............................. return 0
+  [ 21] getprop 694 ............................. <pPrepareList>
+  [ 24] getprop 692 ............................. <pObjectList>
+  [ 27] getparam 1 .............................. <tID>
+  [ 29] pusharglist 2 ........................... <pObjectList, tID>
+  [ 31] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 33] pusharglist 2 ........................... <pPrepareList, pObjectList.getaProp(tID)>
+  [ 35] objcall 689 ............................. <pPrepareList.getOne(pObjectList.getaProp(tID))>
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] lt ...................................... <pPrepareList.getOne(pObjectList.getaProp(tID)) < 1>
+  [ 41] jmpifz [ 49] ............................ if pPrepareList.getOne(pObjectList.getaProp(tID)) < 1 then
+  [ 44] pushzero ................................ <0>
+  [ 45] pusharglistnoret 1 ...................... <0>
+  [ 47] extcall 26 .............................. return 0
+  [ 49] getprop 694 ............................. <pPrepareList>
+  [ 52] getprop 692 ............................. <pObjectList>
+  [ 55] getparam 1 .............................. <tID>
+  [ 57] pusharglist 2 ........................... <pObjectList, tID>
+  [ 59] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 61] pusharglistnoret 2 ...................... <pPrepareList, pObjectList.getaProp(tID)>
+  [ 63] objcall 574 ............................. pPrepareList.deleteOne(pObjectList.getaProp(tID))
+  [ 66] getprop 694 ............................. <pPrepareList>
+  [ 69] getobjprop 23 ........................... <pPrepareList.count>
+  [ 71] pushzero ................................ <0>
+  [ 72] eq ...................................... <pPrepareList.count = 0>
+  [ 73] getprop 693 ............................. <pUpdateList>
+  [ 76] getobjprop 23 ........................... <pUpdateList.count>
+  [ 78] pushzero ................................ <0>
+  [ 79] eq ...................................... <pUpdateList.count = 0>
+  [ 80] and ..................................... <(pPrepareList.count = 0) and (pUpdateList.count = 0)>
+  [ 81] jmpifz [109] ............................ if (pPrepareList.count = 0) and (pUpdateList.count = 0) then
+  [ 84] getprop 698 ............................. <pTimeout>
+  [ 87] pusharglist 1 ........................... <pTimeout>
+  [ 89] extcall 126 ............................. <objectp(pTimeout)>
+  [ 91] jmpifz [109] ............................ if objectp(pTimeout) then
+  [ 94] getprop 698 ............................. <pTimeout>
+  [ 97] pusharglistnoret 1 ...................... <pTimeout>
+  [ 99] objcall 702 ............................. pTimeout.forget()
+  [102] pusharglist 0 ........................... <>
+  [104] extcall 33 .............................. <VOID>
+  [106] setprop 698 ............................. pTimeout = VOID
+  [109] pushint8 1 .............................. <1>
+  [111] pusharglistnoret 1 ...................... <1>
+  [113] extcall 26 .............................. return 1
+  [115] ret
+end
+
+on receiveUpdate me, tID
+  [  0] getprop 692 ............................. <pObjectList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pObjectList, tID>
+  [  7] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [  9] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 11] extcall 21 .............................. <voidp(pObjectList.getaProp(tID))>
+  [ 13] jmpifz [ 21] ............................ if voidp(pObjectList.getaProp(tID)) then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 26 .............................. return 0
+  [ 21] getprop 693 ............................. <pUpdateList>
+  [ 24] getprop 692 ............................. <pObjectList>
+  [ 27] getparam 1 .............................. <tID>
+  [ 29] pusharglist 2 ........................... <pObjectList, tID>
+  [ 31] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 33] pusharglist 2 ........................... <pUpdateList, pObjectList.getaProp(tID)>
+  [ 35] objcall 563 ............................. <pUpdateList.getPos(pObjectList.getaProp(tID))>
+  [ 38] pushzero ................................ <0>
+  [ 39] gt ...................................... <pUpdateList.getPos(pObjectList.getaProp(tID)) > 0>
+  [ 40] jmpifz [ 48] ............................ if pUpdateList.getPos(pObjectList.getaProp(tID)) > 0 then
+  [ 43] pushzero ................................ <0>
+  [ 44] pusharglistnoret 1 ...................... <0>
+  [ 46] extcall 26 .............................. return 0
+  [ 48] getprop 693 ............................. <pUpdateList>
+  [ 51] getprop 692 ............................. <pObjectList>
+  [ 54] getparam 1 .............................. <tID>
+  [ 56] pusharglist 2 ........................... <pObjectList, tID>
+  [ 58] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 60] pusharglistnoret 2 ...................... <pUpdateList, pObjectList.getaProp(tID)>
+  [ 62] objcall 135 ............................. pUpdateList.add(pObjectList.getaProp(tID))
+  [ 64] getprop 699 ............................. <pUpdatePause>
+  [ 67] not ..................................... <not pUpdatePause>
+  [ 68] jmpifz [112] ............................ if not pUpdatePause then
+  [ 71] getprop 698 ............................. <pTimeout>
+  [ 74] pusharglist 1 ........................... <pTimeout>
+  [ 76] extcall 21 .............................. <voidp(pTimeout)>
+  [ 78] jmpifz [112] ............................ if voidp(pTimeout) then
+  [ 81] pushcons 12 ............................. <"objectmanager">
+  [ 83] getmovieprop 720 ........................ <the milliSeconds>
+  [ 86] joinstr ................................. <"objectmanager" & the milliSeconds>
+  [ 87] pusharglist 1 ........................... <"objectmanager" & the milliSeconds>
+  [ 89] extcall 719 ............................. <timeout("objectmanager" & the milliSeconds)>
+  [ 92] pushint8 60 ............................. <60>
+  [ 94] pushint16 1000 .......................... <1000>
+  [ 97] mul ..................................... <60 * 1000>
+  [ 98] pushint8 60 ............................. <60>
+  [100] mul ..................................... <60 * 1000 * 60>
+  [101] pushsymb 34 ............................. <#null>
+  [103] getparam 0 .............................. <me>
+  [105] pusharglist 4 ........................... <timeout("objectmanager" & the milliSeconds), 60 * 1000 * 60, #null, me>
+  [107] objcall 129 ............................. <timeout("objectmanager" & the milliSeconds).new(60 * 1000 * 60, #null, me)>
+  [109] setprop 698 ............................. pTimeout = timeout("objectmanager" & the milliSeconds).new(60 * 1000 * 60, #null, me)
+  [112] pushint8 1 .............................. <1>
+  [114] pusharglistnoret 1 ...................... <1>
+  [116] extcall 26 .............................. return 1
+  [118] ret
+end
+
+on removeUpdate me, tID
+  [  0] getprop 692 ............................. <pObjectList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pObjectList, tID>
+  [  7] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [  9] pusharglist 1 ........................... <pObjectList.getaProp(tID)>
+  [ 11] extcall 21 .............................. <voidp(pObjectList.getaProp(tID))>
+  [ 13] jmpifz [ 21] ............................ if voidp(pObjectList.getaProp(tID)) then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 26 .............................. return 0
+  [ 21] getprop 693 ............................. <pUpdateList>
+  [ 24] getprop 692 ............................. <pObjectList>
+  [ 27] getparam 1 .............................. <tID>
+  [ 29] pusharglist 2 ........................... <pObjectList, tID>
+  [ 31] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 33] pusharglist 2 ........................... <pUpdateList, pObjectList.getaProp(tID)>
+  [ 35] objcall 689 ............................. <pUpdateList.getOne(pObjectList.getaProp(tID))>
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] lt ...................................... <pUpdateList.getOne(pObjectList.getaProp(tID)) < 1>
+  [ 41] jmpifz [ 49] ............................ if pUpdateList.getOne(pObjectList.getaProp(tID)) < 1 then
+  [ 44] pushzero ................................ <0>
+  [ 45] pusharglistnoret 1 ...................... <0>
+  [ 47] extcall 26 .............................. return 0
+  [ 49] getprop 693 ............................. <pUpdateList>
+  [ 52] getprop 692 ............................. <pObjectList>
+  [ 55] getparam 1 .............................. <tID>
+  [ 57] pusharglist 2 ........................... <pObjectList, tID>
+  [ 59] objcall 32 .............................. <pObjectList.getaProp(tID)>
+  [ 61] pusharglistnoret 2 ...................... <pUpdateList, pObjectList.getaProp(tID)>
+  [ 63] objcall 574 ............................. pUpdateList.deleteOne(pObjectList.getaProp(tID))
+  [ 66] getprop 694 ............................. <pPrepareList>
+  [ 69] getobjprop 23 ........................... <pPrepareList.count>
+  [ 71] pushzero ................................ <0>
+  [ 72] eq ...................................... <pPrepareList.count = 0>
+  [ 73] getprop 693 ............................. <pUpdateList>
+  [ 76] getobjprop 23 ........................... <pUpdateList.count>
+  [ 78] pushzero ................................ <0>
+  [ 79] eq ...................................... <pUpdateList.count = 0>
+  [ 80] and ..................................... <(pPrepareList.count = 0) and (pUpdateList.count = 0)>
+  [ 81] jmpifz [109] ............................ if (pPrepareList.count = 0) and (pUpdateList.count = 0) then
+  [ 84] getprop 698 ............................. <pTimeout>
+  [ 87] pusharglist 1 ........................... <pTimeout>
+  [ 89] extcall 126 ............................. <objectp(pTimeout)>
+  [ 91] jmpifz [109] ............................ if objectp(pTimeout) then
+  [ 94] getprop 698 ............................. <pTimeout>
+  [ 97] pusharglistnoret 1 ...................... <pTimeout>
+  [ 99] objcall 702 ............................. pTimeout.forget()
+  [102] pusharglist 0 ........................... <>
+  [104] extcall 33 .............................. <VOID>
+  [106] setprop 698 ............................. pTimeout = VOID
+  [109] pushint8 1 .............................. <1>
+  [111] pusharglistnoret 1 ...................... <1>
+  [113] extcall 26 .............................. return 1
+  [115] ret
+end
+
+on pauseUpdate me
+  [  0] getprop 698 ............................. <pTimeout>
+  [  3] pusharglist 1 ........................... <pTimeout>
+  [  5] extcall 126 ............................. <objectp(pTimeout)>
+  [  7] jmpifz [ 25] ............................ if objectp(pTimeout) then
+  [ 10] getprop 698 ............................. <pTimeout>
+  [ 13] pusharglistnoret 1 ...................... <pTimeout>
+  [ 15] objcall 702 ............................. pTimeout.forget()
+  [ 18] pusharglist 0 ........................... <>
+  [ 20] extcall 33 .............................. <VOID>
+  [ 22] setprop 698 ............................. pTimeout = VOID
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] setprop 699 ............................. pUpdatePause = 1
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglistnoret 1 ...................... <1>
+  [ 34] extcall 26 .............................. return 1
+  [ 36] ret
+end
+
+on resumeUpdate me
+  [  0] getprop 693 ............................. <pUpdateList>
+  [  3] getobjprop 23 ........................... <pUpdateList.count>
+  [  5] pushzero ................................ <0>
+  [  6] gt ...................................... <pUpdateList.count > 0>
+  [  7] getprop 698 ............................. <pTimeout>
+  [ 10] pusharglist 1 ........................... <pTimeout>
+  [ 12] extcall 21 .............................. <voidp(pTimeout)>
+  [ 14] and ..................................... <(pUpdateList.count > 0) and voidp(pTimeout)>
+  [ 15] jmpifz [ 49] ............................ if (pUpdateList.count > 0) and voidp(pTimeout) then
+  [ 18] pushcons 12 ............................. <"objectmanager">
+  [ 20] getmovieprop 720 ........................ <the milliSeconds>
+  [ 23] joinstr ................................. <"objectmanager" & the milliSeconds>
+  [ 24] pusharglist 1 ........................... <"objectmanager" & the milliSeconds>
+  [ 26] extcall 719 ............................. <timeout("objectmanager" & the milliSeconds)>
+  [ 29] pushint8 60 ............................. <60>
+  [ 31] pushint16 1000 .......................... <1000>
+  [ 34] mul ..................................... <60 * 1000>
+  [ 35] pushint8 60 ............................. <60>
+  [ 37] mul ..................................... <60 * 1000 * 60>
+  [ 38] pushsymb 34 ............................. <#null>
+  [ 40] getparam 0 .............................. <me>
+  [ 42] pusharglist 4 ........................... <timeout("objectmanager" & the milliSeconds), 60 * 1000 * 60, #null, me>
+  [ 44] objcall 129 ............................. <timeout("objectmanager" & the milliSeconds).new(60 * 1000 * 60, #null, me)>
+  [ 46] setprop 698 ............................. pTimeout = timeout("objectmanager" & the milliSeconds).new(60 * 1000 * 60, #null, me)
+  [ 49] pushzero ................................ <0>
+  [ 50] setprop 699 ............................. pUpdatePause = 0
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] pusharglistnoret 1 ...................... <1>
+  [ 57] extcall 26 .............................. return 1
+  [ 59] ret
+end
+
+on prepareFrame me
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] pusharglist 0 ........................... <>
+  [  5] extcall 107 ............................. <getObjectManager()>
+  [  7] pushsymb 407 ............................ <#variable_manager>
+  [ 10] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [ 12] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 14] and ..................................... <pDontProfile and getObjectManager().managerExists(#variable_manager)>
+  [ 15] jmpifz [ 32] ............................ if pDontProfile and getObjectManager().managerExists(#variable_manager) then
+  [ 18] pushcons 13 ............................. <"profile.core.enabled">
+  [ 20] pusharglist 1 ........................... <"profile.core.enabled">
+  [ 22] extcall 405 ............................. <variableExists("profile.core.enabled")>
+  [ 25] jmpifz [ 32] ............................ if variableExists("profile.core.enabled") then
+  [ 28] pushzero ................................ <0>
+  [ 29] setprop 701 ............................. pDontProfile = 0
+  [ 32] getprop 701 ............................. <pDontProfile>
+  [ 35] not ..................................... <not pDontProfile>
+  [ 36] jmpifz [ 45] ............................ if not pDontProfile then
+  [ 39] pushcons 14 ............................. <"Object Manager::prepareFrame">
+  [ 41] pusharglistnoret 1 ...................... <"Object Manager::prepareFrame">
+  [ 43] extcall 69 .............................. startProfilingTask("Object Manager::prepareFrame")
+  [ 45] pushzero ................................ <0>
+  [ 46] setmovieprop 78 ......................... the traceScript = 0
+  [ 48] getmovieprop 721 ........................ <the activeWindow>
+  [ 51] getobjprop 722 .......................... <(the activeWindow).name>
+  [ 54] pushcons 15 ............................. <"stage">
+  [ 56] nteq .................................... <(the activeWindow).name <> "stage">
+  [ 57] jmpifz [ 68] ............................ if (the activeWindow).name <> "stage" then
+  [ 60] pusharglist 0 ........................... <>
+  [ 62] extcall 83 .............................. <stopMovie()>
+  [ 64] pusharglistnoret 1 ...................... <stopMovie()>
+  [ 66] extcall 26 .............................. return stopMovie()
+  [ 68] getprop 701 ............................. <pDontProfile>
+  [ 71] jmpifz [ 97] ............................ if pDontProfile then / else
+  [ 74] pushsymb 480 ............................ <#prepare>
+  [ 77] getprop 694 ............................. <pPrepareList>
+  [ 80] pusharglistnoret 2 ...................... <#prepare, pPrepareList>
+  [ 82] extcall 71 .............................. call(#prepare, pPrepareList)
+  [ 84] pushsymb 723 ............................ <#update>
+  [ 87] getprop 693 ............................. <pUpdateList>
+  [ 90] pusharglistnoret 2 ...................... <#update, pUpdateList>
+  [ 92] extcall 71 .............................. call(#update, pUpdateList)
+  [ 94] jmp [239]
+  [ 97] pushint8 1 .............................. <1>
+  [ 99] setlocal 0
+  [101] getlocal 0
+  [103] getprop 694 ............................. <pPrepareList>
+  [106] getobjprop 23 ........................... <pPrepareList.count>
+  [108] lteq
+  [109] jmpifz [168] ............................ repeat with i = 1 to pPrepareList.count
+  [112] getprop 694 ............................. <pPrepareList>
+  [115] getlocal 0 .............................. <i>
+  [117] pusharglist 2 ........................... <pPrepareList, i>
+  [119] objcall 56 .............................. <pPrepareList[i]>
+  [121] setlocal 1 .............................. tTask = pPrepareList[i]
+  [123] pushcons 16 ............................. <"Prepare ">
+  [125] getlocal 1 .............................. <tTask>
+  [127] pusharglist 1 ........................... <tTask>
+  [129] extcall 639 ............................. <string(tTask)>
+  [132] joinstr ................................. <"Prepare " & string(tTask)>
+  [133] setlocal 2 .............................. tTaskName = "Prepare " & string(tTask)
+  [135] getlocal 2 .............................. <tTaskName>
+  [137] pusharglistnoret 1 ...................... <tTaskName>
+  [139] extcall 69 .............................. startProfilingTask(tTaskName)
+  [141] pushsymb 480 ............................ <#prepare>
+  [144] getlocal 1 .............................. <tTask>
+  [146] pusharglist 1 ........................... <[tTask]>
+  [148] pushlist ................................ <[tTask]>
+  [149] pusharglistnoret 2 ...................... <#prepare, [tTask]>
+  [151] extcall 71 .............................. call(#prepare, [tTask])
+  [153] getlocal 2 .............................. <tTaskName>
+  [155] pusharglistnoret 1 ...................... <tTaskName>
+  [157] extcall 72 .............................. finishProfilingTask(tTaskName)
+  [159] pushint8 1
+  [161] getlocal 0
+  [163] add
+  [164] setlocal 0
+  [166] endrepeat [101]
+  [168] pushint8 1 .............................. <1>
+  [170] setlocal 0
+  [172] getlocal 0
+  [174] getprop 693 ............................. <pUpdateList>
+  [177] getobjprop 23 ........................... <pUpdateList.count>
+  [179] lteq
+  [180] jmpifz [239] ............................ repeat with i = 1 to pUpdateList.count
+  [183] getprop 693 ............................. <pUpdateList>
+  [186] getlocal 0 .............................. <i>
+  [188] pusharglist 2 ........................... <pUpdateList, i>
+  [190] objcall 56 .............................. <pUpdateList[i]>
+  [192] setlocal 1 .............................. tTask = pUpdateList[i]
+  [194] pushcons 17 ............................. <"Update ">
+  [196] getlocal 1 .............................. <tTask>
+  [198] pusharglist 1 ........................... <tTask>
+  [200] extcall 639 ............................. <string(tTask)>
+  [203] joinstr ................................. <"Update " & string(tTask)>
+  [204] setlocal 2 .............................. tTaskName = "Update " & string(tTask)
+  [206] getlocal 2 .............................. <tTaskName>
+  [208] pusharglistnoret 1 ...................... <tTaskName>
+  [210] extcall 69 .............................. startProfilingTask(tTaskName)
+  [212] pushsymb 723 ............................ <#update>
+  [215] getlocal 1 .............................. <tTask>
+  [217] pusharglist 1 ........................... <[tTask]>
+  [219] pushlist ................................ <[tTask]>
+  [220] pusharglistnoret 2 ...................... <#update, [tTask]>
+  [222] extcall 71 .............................. call(#update, [tTask])
+  [224] getlocal 2 .............................. <tTaskName>
+  [226] pusharglistnoret 1 ...................... <tTaskName>
+  [228] extcall 72 .............................. finishProfilingTask(tTaskName)
+  [230] pushint8 1
+  [232] getlocal 0
+  [234] add
+  [235] setlocal 0
+  [237] endrepeat [172]
+  [239] getprop 701 ............................. <pDontProfile>
+  [242] not ..................................... <not pDontProfile>
+  [243] jmpifz [252] ............................ if not pDontProfile then
+  [246] pushcons 14 ............................. <"Object Manager::prepareFrame">
+  [248] pusharglistnoret 1 ...................... <"Object Manager::prepareFrame">
+  [250] extcall 72 .............................. finishProfilingTask("Object Manager::prepareFrame")
+  [252] ret
+end
+
+on null me
+  [  0] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

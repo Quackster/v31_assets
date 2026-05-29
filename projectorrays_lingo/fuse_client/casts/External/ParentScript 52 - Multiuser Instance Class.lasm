@@ -1,0 +1,844 @@
+property pHost, pPort, pXtra, pMsgStruct, pConnectionOk, pConnectionSecured, pConnectionShouldBeKilled, pLastContent, pContentChunk, pCommandsPntr, pListenersPntr, pBinDataCallback, pLogMode, pLogfield, pUnicodeDirector
+
+on construct me
+  [  0] gettoplevelprop 81 ...................... <_player>
+  [  2] getobjprop 778 .......................... <_player.productVersion>
+  [  5] pushint8 1 .............................. <1>
+  [  7] pushint8 2 .............................. <2>
+  [  9] pusharglist 3 ........................... <_player.productVersion, 1, 2>
+  [ 11] extcall 750 ............................. <chars(_player.productVersion, 1, 2)>
+  [ 14] pusharglist 1 ........................... <chars(_player.productVersion, 1, 2)>
+  [ 16] extcall 127 ............................. <value(chars(_player.productVersion, 1, 2))>
+  [ 18] pushint8 11 ............................. <11>
+  [ 20] gteq .................................... <value(chars(_player.productVersion, 1, 2)) >= 11>
+  [ 21] jmpifz [ 32] ............................ if value(chars(_player.productVersion, 1, 2)) >= 11 then / else
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] setprop 1068 ............................ pUnicodeDirector = 1
+  [ 29] jmp [ 36]
+  [ 32] pushzero ................................ <0>
+  [ 33] setprop 1068 ............................ pUnicodeDirector = 0
+  [ 36] pushzero ................................ <0>
+  [ 37] setlocal 0 .............................. pDecoder = 0
+  [ 39] pushsymb 886 ............................ <#client>
+  [ 42] pushcons 0 .............................. <EMPTY>
+  [ 44] pushsymb 885 ............................ <#method>
+  [ 47] pusharglist 0 ........................... <>
+  [ 49] extcall 33 .............................. <VOID>
+  [ 51] pusharglist 4 ........................... <[#client: EMPTY, #method: VOID]>
+  [ 53] pushproplist ............................ <[#client: EMPTY, #method: VOID]>
+  [ 54] setprop 1477 ............................ pBinDataCallback = [#client: EMPTY, #method: VOID]
+  [ 57] pushzero ................................ <0>
+  [ 58] setprop 1393 ............................ pConnectionShouldBeKilled = 0
+  [ 61] pushcons 1 .............................. <"struct.pointer">
+  [ 63] pusharglist 1 ........................... <"struct.pointer">
+  [ 65] extcall 403 ............................. <getStructVariable("struct.pointer")>
+  [ 68] setprop 1394 ............................ pCommandsPntr = getStructVariable("struct.pointer")
+  [ 71] pushcons 1 .............................. <"struct.pointer">
+  [ 73] pusharglist 1 ........................... <"struct.pointer">
+  [ 75] extcall 403 ............................. <getStructVariable("struct.pointer")>
+  [ 78] setprop 1395 ............................ pListenersPntr = getStructVariable("struct.pointer")
+  [ 81] getparam 0 .............................. <me>
+  [ 83] pushcons 2 .............................. <"connection.log.level">
+  [ 85] pushzero ................................ <0>
+  [ 86] pusharglist 2 ........................... <"connection.log.level", 0>
+  [ 88] extcall 400 ............................. <getIntVariable("connection.log.level", 0)>
+  [ 91] pusharglistnoret 2 ...................... <me, getIntVariable("connection.log.level", 0)>
+  [ 93] objcall 1362 ............................ me.setLogMode(getIntVariable("connection.log.level", 0))
+  [ 96] pushcons 3 .............................. <"struct.message">
+  [ 98] pusharglist 1 ........................... <"struct.message">
+  [100] extcall 403 ............................. <getStructVariable("struct.message")>
+  [103] setprop 1384 ............................ pMsgStruct = getStructVariable("struct.message")
+  [106] pushint8 1 .............................. <1>
+  [108] pusharglistnoret 1 ...................... <1>
+  [110] extcall 26 .............................. return 1
+  [112] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] pusharglist 2 ........................... <me, 1>
+  [  6] objcall 1353 ............................ <me.disconnect(1)>
+  [  9] pusharglistnoret 1 ...................... <me.disconnect(1)>
+  [ 11] extcall 26 .............................. return me.disconnect(1)
+  [ 13] ret
+end
+
+on connect me, tHost, tPort
+  [  0] getparam 1 .............................. <tHost>
+  [  2] setprop 1400 ............................ pHost = tHost
+  [  5] getparam 2 .............................. <tPort>
+  [  7] setprop 1401 ............................ pPort = tPort
+  [ 10] pushcons 4 .............................. <"Multiuser">
+  [ 12] pusharglist 1 ........................... <"Multiuser">
+  [ 14] extcall 1408 ............................ <xtra("Multiuser")>
+  [ 17] pusharglist 1 ........................... <xtra("Multiuser")>
+  [ 19] extcall 129 ............................. <new(xtra("Multiuser"))>
+  [ 21] setprop 1407 ............................ pXtra = new(xtra("Multiuser"))
+  [ 24] getprop 1407 ............................ <pXtra>
+  [ 27] pushint8 16 ............................. <16>
+  [ 29] pushint16 1024 .......................... <1024>
+  [ 32] mul ..................................... <16 * 1024>
+  [ 33] pushint8 100 ............................ <100>
+  [ 35] pushint16 1024 .......................... <1024>
+  [ 38] mul ..................................... <100 * 1024>
+  [ 39] pushint8 100 ............................ <100>
+  [ 41] pusharglistnoret 4 ...................... <pXtra, 16 * 1024, 100 * 1024, 100>
+  [ 43] objcall 1409 ............................ pXtra.setNetBufferLimits(16 * 1024, 100 * 1024, 100)
+  [ 46] getprop 1407 ............................ <pXtra>
+  [ 49] pushsymb 1378 ........................... <#xtraMsgHandler>
+  [ 52] getparam 0 .............................. <me>
+  [ 54] pusharglist 3 ........................... <pXtra, #xtraMsgHandler, me>
+  [ 56] objcall 1410 ............................ <pXtra.setNetMessageHandler(#xtraMsgHandler, me)>
+  [ 59] setlocal 0 .............................. tErrCode = pXtra.setNetMessageHandler(#xtraMsgHandler, me)
+  [ 61] getlocal 0 .............................. <tErrCode>
+  [ 63] pushzero ................................ <0>
+  [ 64] eq ...................................... <tErrCode = 0>
+  [ 65] jmpifz [ 92] ............................ if tErrCode = 0 then / else
+  [ 68] getprop 1407 ............................ <pXtra>
+  [ 71] pushcons 5 .............................. <"*">
+  [ 73] pushcons 5 .............................. <"*">
+  [ 75] getprop 1400 ............................ <pHost>
+  [ 78] getprop 1401 ............................ <pPort>
+  [ 81] pushcons 5 .............................. <"*">
+  [ 83] pushzero ................................ <0>
+  [ 84] pusharglistnoret 7 ...................... <pXtra, "*", "*", pHost, pPort, "*", 0>
+  [ 86] objcall 1411 ............................ pXtra.connectToNetServer("*", "*", pHost, pPort, "*", 0)
+  [ 89] jmp [112]
+  [ 92] getparam 0 .............................. <me>
+  [ 94] pushcons 6 .............................. <"Creation of callback failed:">
+  [ 96] getlocal 0 .............................. <tErrCode>
+  [ 98] joinpadstr .............................. <"Creation of callback failed:" && tErrCode>
+  [ 99] pushsymb 1003 ........................... <#connect>
+  [102] pushsymb 41 ............................. <#major>
+  [104] pusharglist 4 ........................... <me, "Creation of callback failed:" && tErrCode, #connect, #major>
+  [106] extcall 40 .............................. <error(me, "Creation of callback failed:" && tErrCode, #connect, #major)>
+  [108] pusharglistnoret 1 ...................... <error(me, "Creation of callback failed:" && tErrCode, #connect, #major)>
+  [110] extcall 26 .............................. return error(me, "Creation of callback failed:" && tErrCode, #connect, #major)
+  [112] pushint8 1 .............................. <1>
+  [114] pusharglistnoret 1 ...................... <1>
+  [116] extcall 26 .............................. return 1
+  [118] ret
+end
+
+on disconnect me, tControlled
+  [  0] getparam 1 .............................. <tControlled>
+  [  2] pushint8 1 .............................. <1>
+  [  4] nteq .................................... <tControlled <> 1>
+  [  5] jmpifz [ 20] ............................ if tControlled <> 1 then / else
+  [  8] getparam 0 .............................. <me>
+  [ 10] pushcons 7 .............................. <"DISCONNECT">
+  [ 12] pusharglistnoret 2 ...................... <me, "DISCONNECT">
+  [ 14] objcall 1380 ............................ me.forwardMsg("DISCONNECT")
+  [ 17] jmp [ 20]
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] setprop 1393 ............................ pConnectionShouldBeKilled = 1
+  [ 25] getprop 1407 ............................ <pXtra>
+  [ 28] pusharglist 1 ........................... <pXtra>
+  [ 30] extcall 126 ............................. <objectp(pXtra)>
+  [ 32] jmpifz [ 67] ............................ if objectp(pXtra) then
+  [ 35] getprop 1407 ............................ <pXtra>
+  [ 38] pushzero ................................ <0>
+  [ 39] pushzero ................................ <0>
+  [ 40] pushzero ................................ <0>
+  [ 41] pusharglist 1 ........................... <0>
+  [ 43] extcall 1008 ............................ <numToChar(0)>
+  [ 46] pusharglistnoret 4 ...................... <pXtra, 0, 0, numToChar(0)>
+  [ 48] objcall 1415 ............................ pXtra.sendNetMessage(0, 0, numToChar(0))
+  [ 51] getprop 1407 ............................ <pXtra>
+  [ 54] pusharglist 0 ........................... <>
+  [ 56] extcall 33 .............................. <VOID>
+  [ 58] pusharglist 0 ........................... <>
+  [ 60] extcall 33 .............................. <VOID>
+  [ 62] pusharglistnoret 3 ...................... <pXtra, VOID, VOID>
+  [ 64] objcall 1410 ............................ pXtra.setNetMessageHandler(VOID, VOID)
+  [ 67] pusharglist 0 ........................... <>
+  [ 69] extcall 33 .............................. <VOID>
+  [ 71] setprop 1407 ............................ pXtra = VOID
+  [ 74] getparam 1 .............................. <tControlled>
+  [ 76] not ..................................... <not tControlled>
+  [ 77] jmpifz [101] ............................ if not tControlled then
+  [ 80] getparam 0 .............................. <me>
+  [ 82] pushcons 8 .............................. <"Connection disconnected:">
+  [ 84] getparam 0 .............................. <me>
+  [ 86] pusharglist 1 ........................... <me>
+  [ 88] objcall 2 ............................... <me.getID()>
+  [ 90] joinpadstr .............................. <"Connection disconnected:" && me.getID()>
+  [ 91] pushsymb 1353 ........................... <#disconnect>
+  [ 94] pushsymb 718 ............................ <#minor>
+  [ 97] pusharglistnoret 4 ...................... <me, "Connection disconnected:" && me.getID(), #disconnect, #minor>
+  [ 99] extcall 40 .............................. error(me, "Connection disconnected:" && me.getID(), #disconnect, #minor)
+  [101] pushint8 1 .............................. <1>
+  [103] pusharglistnoret 1 ...................... <1>
+  [105] extcall 26 .............................. return 1
+  [107] ret
+end
+
+on connectionReady me
+  [  0] getprop 1417 ............................ <pConnectionOk>
+  [  3] pusharglistnoret 1 ...................... <pConnectionOk>
+  [  5] extcall 26 .............................. return pConnectionOk
+  [  7] ret
+end
+
+on send me, tMsg
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] getprop 1417 ............................ <pConnectionOk>
+  [ 26] getprop 1407 ............................ <pXtra>
+  [ 29] pusharglist 1 ........................... <pXtra>
+  [ 31] extcall 126 ............................. <objectp(pXtra)>
+  [ 33] and ..................................... <pConnectionOk and objectp(pXtra)>
+  [ 34] jmpifz [171] ............................ if pConnectionOk and objectp(pXtra) then / else
+  [ 37] getprop 1412 ............................ <pLogMode>
+  [ 40] pushzero ................................ <0>
+  [ 41] gt ...................................... <pLogMode > 0>
+  [ 42] jmpifz [ 57] ............................ if pLogMode > 0 then
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pushcons 9 .............................. <"<--">
+  [ 49] getparam 1 .............................. <tMsg>
+  [ 51] joinpadstr .............................. <"<--" && tMsg>
+  [ 52] pusharglistnoret 2 ...................... <me, "<--" && tMsg>
+  [ 54] objcall 1381 ............................ me.log("<--" && tMsg)
+  [ 57] getparam 1 .............................. <tMsg>
+  [ 59] getobjprop 318 .......................... <tMsg.length>
+  [ 62] pusharglist 1 ........................... <tMsg.length>
+  [ 64] extcall 639 ............................. <string(tMsg.length)>
+  [ 67] setlocal 0 .............................. tLength = string(tMsg.length)
+  [ 69] getlocal 0 .............................. <tLength>
+  [ 71] getobjprop 318 .......................... <tLength.length>
+  [ 74] pushint8 4 .............................. <4>
+  [ 76] lt ...................................... <tLength.length < 4>
+  [ 77] jmpifz [ 92] ............................ repeat while tLength.length < 4
+  [ 80] getlocal 0 .............................. <tLength>
+  [ 82] pusharglist 0 ........................... <>
+  [ 84] extcall 1039 ............................ <SPACE>
+  [ 87] joinstr ................................. <tLength & SPACE>
+  [ 88] setlocal 0 .............................. tLength = tLength & SPACE
+  [ 90] endrepeat [ 69]
+  [ 92] getparam 1 .............................. <tMsg>
+  [ 94] pushsymb 314 ............................ <#word>
+  [ 97] pushint8 1 .............................. <1>
+  [ 99] pusharglist 3 ........................... <tMsg, #word, 1>
+  [101] objcall 315 ............................. <tMsg.word[1]>
+  [104] setlocal 1 .............................. tPartOne = tMsg.word[1]
+  [106] getparam 1 .............................. <tMsg>
+  [108] pushsymb 314 ............................ <#word>
+  [111] pushint8 2 .............................. <2>
+  [113] getparam 1 .............................. <tMsg>
+  [115] pushsymb 314 ............................ <#word>
+  [118] pusharglist 2 ........................... <tMsg, #word>
+  [120] objcall 23 .............................. <tMsg.word.count>
+  [122] pusharglist 4 ........................... <tMsg, #word, 2, tMsg.word.count>
+  [124] objcall 315 ............................. <tMsg.word[2..tMsg.word.count]>
+  [127] setlocal 2 .............................. tPartTwo = tMsg.word[2..tMsg.word.count]
+  [129] getprop 1068 ............................ <pUnicodeDirector>
+  [132] not ..................................... <not pUnicodeDirector>
+  [133] jmpifz [154] ............................ if not pUnicodeDirector then
+  [136] getlocal 1 .............................. <tPartOne>
+  [138] pusharglist 1 ........................... <tPartOne>
+  [140] extcall 308 ............................. <encodeUTF8(tPartOne)>
+  [143] setlocal 1 .............................. tPartOne = encodeUTF8(tPartOne)
+  [145] getlocal 2 .............................. <tPartTwo>
+  [147] pusharglist 1 ........................... <tPartTwo>
+  [149] extcall 308 ............................. <encodeUTF8(tPartTwo)>
+  [152] setlocal 2 .............................. tPartTwo = encodeUTF8(tPartTwo)
+  [154] getprop 1407 ............................ <pXtra>
+  [157] pushcons 5 .............................. <"*">
+  [159] getlocal 1 .............................. <tPartOne>
+  [161] getlocal 2 .............................. <tPartTwo>
+  [163] pusharglistnoret 4 ...................... <pXtra, "*", tPartOne, tPartTwo>
+  [165] objcall 1415 ............................ pXtra.sendNetMessage("*", tPartOne, tPartTwo)
+  [168] jmp [195]
+  [171] getparam 0 .............................. <me>
+  [173] pushcons 10 ............................. <"Connection not ready:">
+  [175] getparam 0 .............................. <me>
+  [177] pusharglist 1 ........................... <me>
+  [179] objcall 2 ............................... <me.getID()>
+  [181] joinpadstr .............................. <"Connection not ready:" && me.getID()>
+  [182] pushsymb 1206 ........................... <#send>
+  [185] pushsymb 41 ............................. <#major>
+  [187] pusharglist 4 ........................... <me, "Connection not ready:" && me.getID(), #send, #major>
+  [189] extcall 40 .............................. <error(me, "Connection not ready:" && me.getID(), #send, #major)>
+  [191] pusharglistnoret 1 ...................... <error(me, "Connection not ready:" && me.getID(), #send, #major)>
+  [193] extcall 26 .............................. return error(me, "Connection not ready:" && me.getID(), #send, #major)
+  [195] pushint8 1 .............................. <1>
+  [197] pusharglistnoret 1 ...................... <1>
+  [199] extcall 26 .............................. return 1
+  [201] ret
+end
+
+on sendBinary me, tObject
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] getprop 1417 ............................ <pConnectionOk>
+  [ 26] getprop 1407 ............................ <pXtra>
+  [ 29] pusharglist 1 ........................... <pXtra>
+  [ 31] extcall 126 ............................. <objectp(pXtra)>
+  [ 33] and ..................................... <pConnectionOk and objectp(pXtra)>
+  [ 34] jmpifz [ 55] ............................ if pConnectionOk and objectp(pXtra) then
+  [ 37] getprop 1407 ............................ <pXtra>
+  [ 40] pushcons 5 .............................. <"*">
+  [ 42] pushcons 11 ............................. <"BINDATA">
+  [ 44] getparam 1 .............................. <tObject>
+  [ 46] pusharglist 4 ........................... <pXtra, "*", "BINDATA", tObject>
+  [ 48] objcall 1415 ............................ <pXtra.sendNetMessage("*", "BINDATA", tObject)>
+  [ 51] pusharglistnoret 1 ...................... <pXtra.sendNetMessage("*", "BINDATA", tObject)>
+  [ 53] extcall 26 .............................. return pXtra.sendNetMessage("*", "BINDATA", tObject)
+  [ 55] ret
+end
+
+on registerBinaryDataHandler me, tObjID, tMethod
+  [  0] getprop 1477 ............................ <pBinDataCallback>
+  [  3] getparam 1 .............................. <tObjID>
+  [  5] setobjprop 886 .......................... pBinDataCallback.client = tObjID
+  [  8] getprop 1477 ............................ <pBinDataCallback>
+  [ 11] getparam 2 .............................. <tMethod>
+  [ 13] setobjprop 885 .......................... pBinDataCallback.method = tMethod
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] pusharglistnoret 1 ...................... <1>
+  [ 20] extcall 26 .............................. return 1
+  [ 22] ret
+end
+
+on getWaitingMessagesCount me
+  [  0] getprop 1407 ............................ <pXtra>
+  [  3] pusharglist 1 ........................... <pXtra>
+  [  5] objcall 1442 ............................ <pXtra.getNumberWaitingNetMessages()>
+  [  8] pusharglistnoret 1 ...................... <pXtra.getNumberWaitingNetMessages()>
+  [ 10] extcall 26 .............................. return pXtra.getNumberWaitingNetMessages()
+  [ 12] ret
+end
+
+on processWaitingMessages me, tCount
+  [  0] getparam 1 .............................. <tCount>
+  [  2] pusharglist 1 ........................... <tCount>
+  [  4] extcall 21 .............................. <voidp(tCount)>
+  [  6] jmpifz [ 13] ............................ if voidp(tCount) then
+  [  9] pushint8 1 .............................. <1>
+  [ 11] setparam 1 .............................. tCount = 1
+  [ 13] getprop 1407 ............................ <pXtra>
+  [ 16] getparam 1 .............................. <tCount>
+  [ 18] pusharglist 2 ........................... <pXtra, tCount>
+  [ 20] objcall 1443 ............................ <pXtra.checkNetMessages(tCount)>
+  [ 23] pusharglistnoret 1 ...................... <pXtra.checkNetMessages(tCount)>
+  [ 25] extcall 26 .............................. return pXtra.checkNetMessages(tCount)
+  [ 27] ret
+end
+
+on getProperty me, tProp
+  [  0] getparam 1 .............................. <tProp>
+  [  2] peek 0 .................................. case tProp of
+  [  4] pushsymb 773 ............................ <#host>
+  [  7] eq
+  [  8] jmpifz [ 23] ............................ (case) #host:
+  [ 11] pop 1
+  [ 13] getprop 1400 ............................ <pHost>
+  [ 16] pusharglistnoret 1 ...................... <pHost>
+  [ 18] extcall 26 .............................. return pHost
+  [ 20] jmp [104]
+  [ 23] peek 0
+  [ 25] pushsymb 774 ............................ <#port>
+  [ 28] eq
+  [ 29] jmpifz [ 44] ............................ (case) #port:
+  [ 32] pop 1
+  [ 34] getprop 1401 ............................ <pPort>
+  [ 37] pusharglistnoret 1 ...................... <pPort>
+  [ 39] extcall 26 .............................. return pPort
+  [ 41] jmp [104]
+  [ 44] peek 0
+  [ 46] pushsymb 1001 ........................... <#listener>
+  [ 49] eq
+  [ 50] jmpifz [ 65] ............................ (case) #listener:
+  [ 53] pop 1
+  [ 55] getprop 1395 ............................ <pListenersPntr>
+  [ 58] pusharglistnoret 1 ...................... <pListenersPntr>
+  [ 60] extcall 26 .............................. return pListenersPntr
+  [ 62] jmp [104]
+  [ 65] peek 0
+  [ 67] pushsymb 1002 ........................... <#commands>
+  [ 70] eq
+  [ 71] jmpifz [ 86] ............................ (case) #commands:
+  [ 74] pop 1
+  [ 76] getprop 1394 ............................ <pCommandsPntr>
+  [ 79] pusharglistnoret 1 ...................... <pCommandsPntr>
+  [ 81] extcall 26 .............................. return pCommandsPntr
+  [ 83] jmp [104]
+  [ 86] peek 0
+  [ 88] pushsymb 759 ............................ <#message>
+  [ 91] eq
+  [ 92] jmpifz [104] ............................ (case) #message:
+  [ 95] pop 1
+  [ 97] getprop 1384 ............................ <pMsgStruct>
+  [100] pusharglistnoret 1 ...................... <pMsgStruct>
+  [102] extcall 26 .............................. return pMsgStruct
+  [104] pop 1 ................................... end case
+  [106] pushzero ................................ <0>
+  [107] pusharglistnoret 1 ...................... <0>
+  [109] extcall 26 .............................. return 0
+  [111] ret
+end
+
+on setProperty me, tProp, tValue
+  [  0] getparam 1 .............................. <tProp>
+  [  2] peek 0 .................................. case tProp of
+  [  4] pushsymb 1001 ........................... <#listener>
+  [  7] eq
+  [  8] jmpifz [ 49] ............................ (case) #listener:
+  [ 11] getparam 2 .............................. <tValue>
+  [ 13] getobjprop 499 .......................... <tValue.ilk>
+  [ 16] pushsymb 1217 ........................... <#struct>
+  [ 19] eq ...................................... <tValue.ilk = #struct>
+  [ 20] jmpifz [ 39] ............................ if tValue.ilk = #struct then / else
+  [ 23] getparam 2 .............................. <tValue>
+  [ 25] setprop 1395 ............................ pListenersPntr = tValue
+  [ 28] pop 1
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglistnoret 1 ...................... <1>
+  [ 34] extcall 26 .............................. return 1
+  [ 36] jmp [ 46]
+  [ 39] pop 1
+  [ 41] pushzero ................................ <0>
+  [ 42] pusharglistnoret 1 ...................... <0>
+  [ 44] extcall 26 .............................. return 0
+  [ 46] jmp [103]
+  [ 49] peek 0
+  [ 51] pushsymb 1002 ........................... <#commands>
+  [ 54] eq
+  [ 55] jmpifz [ 96] ............................ (case) #commands:
+  [ 58] getparam 2 .............................. <tValue>
+  [ 60] getobjprop 499 .......................... <tValue.ilk>
+  [ 63] pushsymb 1217 ........................... <#struct>
+  [ 66] eq ...................................... <tValue.ilk = #struct>
+  [ 67] jmpifz [ 86] ............................ if tValue.ilk = #struct then / else
+  [ 70] getparam 2 .............................. <tValue>
+  [ 72] setprop 1394 ............................ pCommandsPntr = tValue
+  [ 75] pop 1
+  [ 77] pushint8 1 .............................. <1>
+  [ 79] pusharglistnoret 1 ...................... <1>
+  [ 81] extcall 26 .............................. return 1
+  [ 83] jmp [ 93]
+  [ 86] pop 1
+  [ 88] pushzero ................................ <0>
+  [ 89] pusharglistnoret 1 ...................... <0>
+  [ 91] extcall 26 .............................. return 0
+  [ 93] jmp [103] ............................... (case) otherwise:
+  [ 96] pop 1
+  [ 98] pushzero ................................ <0>
+  [ 99] pusharglistnoret 1 ...................... <0>
+  [101] extcall 26 .............................. return 0
+  [103] pop 1 ................................... end case
+  [105] pushzero ................................ <0>
+  [106] pusharglistnoret 1 ...................... <0>
+  [108] extcall 26 .............................. return 0
+  [110] ret
+end
+
+on setLogMode me, tMode
+  [  0] getparam 1 .............................. <tMode>
+  [  2] getobjprop 499 .......................... <tMode.ilk>
+  [  5] pushsymb 768 ............................ <#integer>
+  [  8] nteq .................................... <tMode.ilk <> #integer>
+  [  9] jmpifz [ 33] ............................ if tMode.ilk <> #integer then
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushcons 12 ............................. <"Invalid argument:">
+  [ 16] getparam 1 .............................. <tMode>
+  [ 18] joinpadstr .............................. <"Invalid argument:" && tMode>
+  [ 19] pushsymb 1362 ........................... <#setLogMode>
+  [ 22] pushsymb 718 ............................ <#minor>
+  [ 25] pusharglist 4 ........................... <me, "Invalid argument:" && tMode, #setLogMode, #minor>
+  [ 27] extcall 40 .............................. <error(me, "Invalid argument:" && tMode, #setLogMode, #minor)>
+  [ 29] pusharglistnoret 1 ...................... <error(me, "Invalid argument:" && tMode, #setLogMode, #minor)>
+  [ 31] extcall 26 .............................. return error(me, "Invalid argument:" && tMode, #setLogMode, #minor)
+  [ 33] getparam 1 .............................. <tMode>
+  [ 35] setprop 1412 ............................ pLogMode = tMode
+  [ 38] getprop 1412 ............................ <pLogMode>
+  [ 41] pushint8 2 .............................. <2>
+  [ 43] eq ...................................... <pLogMode = 2>
+  [ 44] jmpifz [ 84] ............................ if pLogMode = 2 then
+  [ 47] pushcons 13 ............................. <"connectionLog.text">
+  [ 49] pusharglist 1 ........................... <"connectionLog.text">
+  [ 51] extcall 190 ............................. <memberExists("connectionLog.text")>
+  [ 53] jmpifz [ 72] ............................ if memberExists("connectionLog.text") then / else
+  [ 56] pushcons 13 ............................. <"connectionLog.text">
+  [ 58] pusharglist 1 ........................... <"connectionLog.text">
+  [ 60] extcall 54 .............................. <getmemnum("connectionLog.text")>
+  [ 62] pusharglist 1 ........................... <getmemnum("connectionLog.text")>
+  [ 64] extcall 43 .............................. <member(getmemnum("connectionLog.text"))>
+  [ 66] setprop 1421 ............................ pLogfield = member(getmemnum("connectionLog.text"))
+  [ 69] jmp [ 84]
+  [ 72] pusharglist 0 ........................... <>
+  [ 74] extcall 33 .............................. <VOID>
+  [ 76] setprop 1421 ............................ pLogfield = VOID
+  [ 79] pushint8 1 .............................. <1>
+  [ 81] setprop 1412 ............................ pLogMode = 1
+  [ 84] pushint8 1 .............................. <1>
+  [ 86] pusharglistnoret 1 ...................... <1>
+  [ 88] extcall 26 .............................. return 1
+  [ 90] ret
+end
+
+on xtraMsgHandler me
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] getprop 1393 ............................ <pConnectionShouldBeKilled>
+  [ 26] pushzero ................................ <0>
+  [ 27] nteq .................................... <pConnectionShouldBeKilled <> 0>
+  [ 28] jmpifz [ 36] ............................ if pConnectionShouldBeKilled <> 0 then
+  [ 31] pushzero ................................ <0>
+  [ 32] pusharglistnoret 1 ...................... <0>
+  [ 34] extcall 26 .............................. return 0
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] setprop 1417 ............................ pConnectionOk = 1
+  [ 41] getprop 1407 ............................ <pXtra>
+  [ 44] pusharglist 1 ........................... <pXtra>
+  [ 46] objcall 1460 ............................ <pXtra.getNetMessage()>
+  [ 49] setlocal 0 .............................. tNewMsg = pXtra.getNetMessage()
+  [ 51] getlocal 0 .............................. <tNewMsg>
+  [ 53] pusharglist 0 ........................... <>
+  [ 55] extcall 33 .............................. <VOID>
+  [ 57] eq ...................................... <tNewMsg = VOID>
+  [ 58] jmpifz [ 85] ............................ if tNewMsg = VOID then
+  [ 61] getparam 0 .............................. <me>
+  [ 63] pusharglistnoret 1 ...................... <me>
+  [ 65] objcall 1353 ............................ me.disconnect()
+  [ 68] getparam 0 .............................. <me>
+  [ 70] pushcons 14 ............................. <"getNetMessage() returned VOID.">
+  [ 72] pushsymb 1378 ........................... <#xtraMsgHandler>
+  [ 75] pushsymb 41 ............................. <#major>
+  [ 77] pusharglist 4 ........................... <me, "getNetMessage() returned VOID.", #xtraMsgHandler, #major>
+  [ 79] extcall 40 .............................. <error(me, "getNetMessage() returned VOID.", #xtraMsgHandler, #major)>
+  [ 81] pusharglistnoret 1 ...................... <error(me, "getNetMessage() returned VOID.", #xtraMsgHandler, #major)>
+  [ 83] extcall 26 .............................. return error(me, "getNetMessage() returned VOID.", #xtraMsgHandler, #major)
+  [ 85] getlocal 0 .............................. <tNewMsg>
+  [ 87] pushsymb 1461 ........................... <#errorCode>
+  [ 90] pusharglist 2 ........................... <tNewMsg, #errorCode>
+  [ 92] objcall 32 .............................. <tNewMsg.getaProp(#errorCode)>
+  [ 94] setlocal 1 .............................. tErrCode = tNewMsg.getaProp(#errorCode)
+  [ 96] getlocal 0 .............................. <tNewMsg>
+  [ 98] pushsymb 532 ............................ <#content>
+  [101] pusharglist 2 ........................... <tNewMsg, #content>
+  [103] objcall 32 .............................. <tNewMsg.getaProp(#content)>
+  [105] setlocal 2 .............................. tContent = tNewMsg.getaProp(#content)
+  [107] getlocal 0 .............................. <tNewMsg>
+  [109] pushsymb 1463 ........................... <#subject>
+  [112] pusharglist 2 ........................... <tNewMsg, #subject>
+  [114] objcall 32 .............................. <tNewMsg.getaProp(#subject)>
+  [116] setlocal 3 .............................. tSubject = tNewMsg.getaProp(#subject)
+  [118] getlocal 1 .............................. <tErrCode>
+  [120] pushzero ................................ <0>
+  [121] nteq .................................... <tErrCode <> 0>
+  [122] jmpifz [137] ............................ if tErrCode <> 0 then
+  [125] getparam 0 .............................. <me>
+  [127] pusharglistnoret 1 ...................... <me>
+  [129] objcall 1353 ............................ me.disconnect()
+  [132] pushzero ................................ <0>
+  [133] pusharglistnoret 1 ...................... <0>
+  [135] extcall 26 .............................. return 0
+  [137] getprop 1412 ............................ <pLogMode>
+  [140] pushzero ................................ <0>
+  [141] gt ...................................... <pLogMode > 0>
+  [142] jmpifz [166] ............................ if pLogMode > 0 then
+  [145] getparam 0 .............................. <me>
+  [147] pushcons 15 ............................. <"-->">
+  [149] getlocal 0 .............................. <tNewMsg>
+  [151] getobjprop 1463 ......................... <tNewMsg.subject>
+  [154] joinpadstr .............................. <"-->" && tNewMsg.subject>
+  [155] pushcons 16 ............................. <RETURN>
+  [157] joinstr ................................. <"-->" && tNewMsg.subject & RETURN>
+  [158] getlocal 2 .............................. <tContent>
+  [160] joinpadstr .............................. <"-->" && tNewMsg.subject & RETURN && tContent>
+  [161] pusharglistnoret 2 ...................... <me, "-->" && tNewMsg.subject & RETURN && tContent>
+  [163] objcall 1381 ............................ me.log("-->" && tNewMsg.subject & RETURN && tContent)
+  [166] getlocal 2 .............................. <tContent>
+  [168] getobjprop 499 .......................... <tContent.ilk>
+  [171] peek 0 .................................. case tContent.ilk of
+  [173] pushsymb 639 ............................ <#string>
+  [176] eq
+  [177] jmpifz [201] ............................ (case) #string:
+  [180] getparam 0 .............................. <me>
+  [182] getlocal 0 .............................. <tNewMsg>
+  [184] getobjprop 1463 ......................... <tNewMsg.subject>
+  [187] pushcons 16 ............................. <RETURN>
+  [189] joinstr ................................. <tNewMsg.subject & RETURN>
+  [190] getlocal 2 .............................. <tContent>
+  [192] joinstr ................................. <tNewMsg.subject & RETURN & tContent>
+  [193] pusharglistnoret 2 ...................... <me, tNewMsg.subject & RETURN & tContent>
+  [195] objcall 1380 ............................ me.forwardMsg(tNewMsg.subject & RETURN & tContent)
+  [198] jmp [320]
+  [201] peek 0
+  [203] pushsymb 33 ............................. <#void>
+  [205] eq
+  [206] jmpifz [233] ............................ (case) #void:
+  [209] getlocal 3 .............................. <tSubject>
+  [211] pushcons 17 ............................. <"ConnectToNetServer">
+  [213] nteq .................................... <tSubject <> "ConnectToNetServer">
+  [214] jmpifz [230] ............................ if tSubject <> "ConnectToNetServer" then
+  [217] getparam 0 .............................. <me>
+  [219] pushcons 18 ............................. <"Message content is VOID!!!">
+  [221] pushsymb 1378 ........................... <#xtraMsgHandler>
+  [224] pushsymb 41 ............................. <#major>
+  [226] pusharglistnoret 4 ...................... <me, "Message content is VOID!!!", #xtraMsgHandler, #major>
+  [228] extcall 40 .............................. error(me, "Message content is VOID!!!", #xtraMsgHandler, #major)
+  [230] jmp [320] ............................... (case) otherwise:
+  [233] getprop 1477 ............................ <pBinDataCallback>
+  [236] getobjprop 885 .......................... <pBinDataCallback.method>
+  [239] pusharglist 1 ........................... <pBinDataCallback.method>
+  [241] extcall 21 .............................. <voidp(pBinDataCallback.method)>
+  [243] jmpifz [265] ............................ if voidp(pBinDataCallback.method) then
+  [246] pop 1
+  [248] getparam 0 .............................. <me>
+  [250] pushcons 19 ............................. <"No callback registered!">
+  [252] pushsymb 1378 ........................... <#xtraMsgHandler>
+  [255] pushsymb 41 ............................. <#major>
+  [257] pusharglist 4 ........................... <me, "No callback registered!", #xtraMsgHandler, #major>
+  [259] extcall 40 .............................. <error(me, "No callback registered!", #xtraMsgHandler, #major)>
+  [261] pusharglistnoret 1 ...................... <error(me, "No callback registered!", #xtraMsgHandler, #major)>
+  [263] extcall 26 .............................. return error(me, "No callback registered!", #xtraMsgHandler, #major)
+  [265] getprop 1477 ............................ <pBinDataCallback>
+  [268] getobjprop 886 .......................... <pBinDataCallback.client>
+  [271] pusharglist 1 ........................... <pBinDataCallback.client>
+  [273] extcall 70 .............................. <objectExists(pBinDataCallback.client)>
+  [275] not ..................................... <not objectExists(pBinDataCallback.client)>
+  [276] jmpifz [298] ............................ if not objectExists(pBinDataCallback.client) then
+  [279] pop 1
+  [281] getparam 0 .............................. <me>
+  [283] pushcons 20 ............................. <"Callback client not found!">
+  [285] pushsymb 1378 ........................... <#xtraMsgHandler>
+  [288] pushsymb 41 ............................. <#major>
+  [290] pusharglist 4 ........................... <me, "Callback client not found!", #xtraMsgHandler, #major>
+  [292] extcall 40 .............................. <error(me, "Callback client not found!", #xtraMsgHandler, #major)>
+  [294] pusharglistnoret 1 ...................... <error(me, "Callback client not found!", #xtraMsgHandler, #major)>
+  [296] extcall 26 .............................. return error(me, "Callback client not found!", #xtraMsgHandler, #major)
+  [298] getprop 1477 ............................ <pBinDataCallback>
+  [301] getobjprop 885 .......................... <pBinDataCallback.method>
+  [304] getprop 1477 ............................ <pBinDataCallback>
+  [307] getobjprop 886 .......................... <pBinDataCallback.client>
+  [310] pusharglist 1 ........................... <pBinDataCallback.client>
+  [312] extcall 60 .............................. <getObject(pBinDataCallback.client)>
+  [314] getlocal 2 .............................. <tContent>
+  [316] pusharglistnoret 3 ...................... <pBinDataCallback.method, getObject(pBinDataCallback.client), tContent>
+  [318] extcall 71 .............................. call(pBinDataCallback.method, getObject(pBinDataCallback.client), tContent)
+  [320] pop 1 ................................... end case
+  [322] ret
+end
+
+on forwardMsg me, tMessage
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] getprop 1393 ............................ <pConnectionShouldBeKilled>
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] eq ...................................... <pConnectionShouldBeKilled = 1>
+  [ 29] jmpifz [ 37] ............................ if pConnectionShouldBeKilled = 1 then
+  [ 32] pushzero ................................ <0>
+  [ 33] pusharglistnoret 1 ...................... <0>
+  [ 35] extcall 26 .............................. return 0
+  [ 37] pusharglist 0 ........................... <>
+  [ 39] extcall 295 ............................. <getStringServices()>
+  [ 42] getparam 1 .............................. <tMessage>
+  [ 44] pusharglist 2 ........................... <getStringServices(), tMessage>
+  [ 46] objcall 298 ............................. <getStringServices().convertSpecialChars(tMessage)>
+  [ 49] setparam 1 .............................. tMessage = getStringServices().convertSpecialChars(tMessage)
+  [ 51] getparam 1 .............................. <tMessage>
+  [ 53] pushsymb 314 ............................ <#word>
+  [ 56] pushint8 1 .............................. <1>
+  [ 58] pusharglist 3 ........................... <tMessage, #word, 1>
+  [ 60] objcall 315 ............................. <tMessage.word[1]>
+  [ 63] setlocal 0 .............................. tSubject = tMessage.word[1]
+  [ 65] getprop 1395 ............................ <pListenersPntr>
+  [ 68] pushsymb 127 ............................ <#value>
+  [ 70] pusharglist 2 ........................... <pListenersPntr, #value>
+  [ 72] objcall 32 .............................. <pListenersPntr.getaProp(#value)>
+  [ 74] getlocal 0 .............................. <tSubject>
+  [ 76] pusharglist 2 ........................... <pListenersPntr.getaProp(#value), tSubject>
+  [ 78] objcall 32 .............................. <pListenersPntr.getaProp(#value).getaProp(tSubject)>
+  [ 80] setlocal 1 .............................. tCallbackList = pListenersPntr.getaProp(#value).getaProp(tSubject)
+  [ 82] getprop 1384 ............................ <pMsgStruct>
+  [ 85] getobjprop 499 .......................... <pMsgStruct.ilk>
+  [ 88] pushsymb 1217 ........................... <#struct>
+  [ 91] nteq .................................... <pMsgStruct.ilk <> #struct>
+  [ 92] jmpifz [130] ............................ if pMsgStruct.ilk <> #struct then
+  [ 95] pushcons 3 .............................. <"struct.message">
+  [ 97] pusharglist 1 ........................... <"struct.message">
+  [ 99] extcall 403 ............................. <getStructVariable("struct.message")>
+  [102] setprop 1384 ............................ pMsgStruct = getStructVariable("struct.message")
+  [105] getprop 1384 ............................ <pMsgStruct>
+  [108] pushsymb 1385 ........................... <#connection>
+  [111] getparam 0 .............................. <me>
+  [113] pusharglistnoret 3 ...................... <pMsgStruct, #connection, me>
+  [115] objcall 141 ............................. pMsgStruct.setaProp(#connection, me)
+  [117] getparam 0 .............................. <me>
+  [119] pushcons 21 ............................. <"Multiuser instance had problems...">
+  [121] pushsymb 1380 ........................... <#forwardMsg>
+  [124] pushsymb 41 ............................. <#major>
+  [126] pusharglistnoret 4 ...................... <me, "Multiuser instance had problems...", #forwardMsg, #major>
+  [128] extcall 40 .............................. error(me, "Multiuser instance had problems...", #forwardMsg, #major)
+  [130] getlocal 1 .............................. <tCallbackList>
+  [132] pusharglist 1 ........................... <tCallbackList>
+  [134] extcall 55 .............................. <listp(tCallbackList)>
+  [136] jmpifz [320] ............................ if listp(tCallbackList) then / else
+  [139] pusharglist 0 ........................... <>
+  [141] extcall 107 ............................. <getObjectManager()>
+  [143] setlocal 2 .............................. tObjMngr = getObjectManager()
+  [145] pushint8 1 .............................. <1>
+  [147] setlocal 3
+  [149] getlocal 3
+  [151] getlocal 1 .............................. <tCallbackList>
+  [153] pusharglist 1 ........................... <tCallbackList>
+  [155] extcall 23 .............................. <count(tCallbackList)>
+  [157] lteq
+  [158] jmpifz [317] ............................ repeat with i = 1 to count(tCallbackList)
+  [161] getlocal 1 .............................. <tCallbackList>
+  [163] getlocal 3 .............................. <i>
+  [165] pusharglist 2 ........................... <tCallbackList, i>
+  [167] objcall 56 .............................. <tCallbackList[i]>
+  [169] setlocal 4 .............................. tCallback = tCallbackList[i]
+  [171] getlocal 2 .............................. <tObjMngr>
+  [173] getlocal 4 .............................. <tCallback>
+  [175] pushint8 1 .............................. <1>
+  [177] pusharglist 2 ........................... <tCallback, 1>
+  [179] objcall 56 .............................. <tCallback[1]>
+  [181] pusharglist 2 ........................... <tObjMngr, tCallback[1]>
+  [183] objcall 104 ............................. <tObjMngr.GET(tCallback[1])>
+  [185] setlocal 5 .............................. tObject = tObjMngr.GET(tCallback[1])
+  [187] getlocal 5 .............................. <tObject>
+  [189] pushzero ................................ <0>
+  [190] nteq .................................... <tObject <> 0>
+  [191] jmpifz [269] ............................ if tObject <> 0 then
+  [194] getprop 1384 ............................ <pMsgStruct>
+  [197] pushsymb 759 ............................ <#message>
+  [200] getparam 1 .............................. <tMessage>
+  [202] pusharglistnoret 3 ...................... <pMsgStruct, #message, tMessage>
+  [204] objcall 141 ............................. pMsgStruct.setaProp(#message, tMessage)
+  [206] getprop 1384 ............................ <pMsgStruct>
+  [209] pushsymb 1463 ........................... <#subject>
+  [212] getlocal 0 .............................. <tSubject>
+  [214] pusharglistnoret 3 ...................... <pMsgStruct, #subject, tSubject>
+  [216] objcall 141 ............................. pMsgStruct.setaProp(#subject, tSubject)
+  [218] getprop 1384 ............................ <pMsgStruct>
+  [221] pushsymb 532 ............................ <#content>
+  [224] getparam 1 .............................. <tMessage>
+  [226] pushsymb 314 ............................ <#word>
+  [229] pushint8 2 .............................. <2>
+  [231] getparam 1 .............................. <tMessage>
+  [233] pushsymb 314 ............................ <#word>
+  [236] pusharglist 2 ........................... <tMessage, #word>
+  [238] objcall 23 .............................. <tMessage.word.count>
+  [240] pusharglist 4 ........................... <tMessage, #word, 2, tMessage.word.count>
+  [242] objcall 315 ............................. <tMessage.word[2..tMessage.word.count]>
+  [245] pusharglistnoret 3 ...................... <pMsgStruct, #content, tMessage.word[2..tMessage.word.count]>
+  [247] objcall 141 ............................. pMsgStruct.setaProp(#content, tMessage.word[2..tMessage.word.count])
+  [249] getlocal 4 .............................. <tCallback>
+  [251] pushint8 2 .............................. <2>
+  [253] pusharglist 2 ........................... <tCallback, 2>
+  [255] objcall 56 .............................. <tCallback[2]>
+  [257] getlocal 5 .............................. <tObject>
+  [259] getprop 1384 ............................ <pMsgStruct>
+  [262] pusharglistnoret 3 ...................... <tCallback[2], tObject, pMsgStruct>
+  [264] extcall 71 .............................. call(tCallback[2], tObject, pMsgStruct)
+  [266] jmp [308] ............................... next repeat
+  [269] getparam 0 .............................. <me>
+  [271] pushcons 22 ............................. <"Listening obj not found, removed:">
+  [273] getlocal 4 .............................. <tCallback>
+  [275] pushint8 1 .............................. <1>
+  [277] pusharglist 2 ........................... <tCallback, 1>
+  [279] objcall 56 .............................. <tCallback[1]>
+  [281] joinpadstr .............................. <"Listening obj not found, removed:" && tCallback[1]>
+  [282] pushsymb 1380 ........................... <#forwardMsg>
+  [285] pushsymb 718 ............................ <#minor>
+  [288] pusharglistnoret 4 ...................... <me, "Listening obj not found, removed:" && tCallback[1], #forwardMsg, #minor>
+  [290] extcall 40 .............................. error(me, "Listening obj not found, removed:" && tCallback[1], #forwardMsg, #minor)
+  [292] getlocal 1 .............................. <tCallbackList>
+  [294] pushint8 1 .............................. <1>
+  [296] pusharglistnoret 2 ...................... <tCallbackList, 1>
+  [298] objcall 572 ............................. tCallbackList.deleteAt(1)
+  [301] getlocal 3 .............................. <i>
+  [303] pushint8 1 .............................. <1>
+  [305] sub ..................................... <i - 1>
+  [306] setlocal 3 .............................. i = i - 1
+  [308] pushint8 1
+  [310] getlocal 3
+  [312] add
+  [313] setlocal 3
+  [315] endrepeat [149]
+  [317] jmp [347]
+  [320] getparam 0 .............................. <me>
+  [322] pushcons 23 ............................. <"Listener not found:">
+  [324] getlocal 0 .............................. <tSubject>
+  [326] joinpadstr .............................. <"Listener not found:" && tSubject>
+  [327] pushcons 24 ............................. <"/">
+  [329] joinpadstr .............................. <"Listener not found:" && tSubject && "/">
+  [330] getparam 0 .............................. <me>
+  [332] pusharglist 1 ........................... <me>
+  [334] objcall 2 ............................... <me.getID()>
+  [336] joinpadstr .............................. <"Listener not found:" && tSubject && "/" && me.getID()>
+  [337] pushsymb 1380 ........................... <#forwardMsg>
+  [340] pushsymb 718 ............................ <#minor>
+  [343] pusharglistnoret 4 ...................... <me, "Listener not found:" && tSubject && "/" && me.getID(), #forwardMsg, #minor>
+  [345] extcall 40 .............................. error(me, "Listener not found:" && tSubject && "/" && me.getID(), #forwardMsg, #minor)
+  [347] ret
+end
+
+on log me, tMsg
+  [  0] getmovieprop 96 ......................... <the runMode>
+  [  2] pushcons 25 ............................. <"Author">
+  [  4] containsstr ............................. <the runMode contains "Author">
+  [  5] not ..................................... <not (the runMode contains "Author")>
+  [  6] jmpifz [ 15] ............................ if not (the runMode contains "Author") then
+  [  9] pushint8 1 .............................. <1>
+  [ 11] pusharglistnoret 1 ...................... <1>
+  [ 13] extcall 26 .............................. return 1
+  [ 15] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

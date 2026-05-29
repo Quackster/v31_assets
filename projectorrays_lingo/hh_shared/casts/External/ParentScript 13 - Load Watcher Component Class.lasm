@@ -1,0 +1,69 @@
+property pGotProductData, pGotFurniData
+
+on construct me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 987 ............................. pGotProductData = 0
+  [  4] pushzero ................................ <0>
+  [  5] setprop 988 ............................. pGotFurniData = 0
+  [  8] pushsymb 985 ............................ <#productDataReceived>
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pusharglist 1 ........................... <me>
+  [ 15] objcall 56 .............................. <me.getID()>
+  [ 17] pushsymb 990 ............................ <#productData>
+  [ 20] pusharglistnoret 3 ...................... <#productDataReceived, me.getID(), #productData>
+  [ 22] extcall 104 ............................. registerMessage(#productDataReceived, me.getID(), #productData)
+  [ 24] pushsymb 986 ............................ <#furnidataReceived>
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pusharglist 1 ........................... <me>
+  [ 31] objcall 56 .............................. <me.getID()>
+  [ 33] pushsymb 991 ............................ <#furniData>
+  [ 36] pusharglistnoret 3 ...................... <#furnidataReceived, me.getID(), #furniData>
+  [ 38] extcall 104 ............................. registerMessage(#furnidataReceived, me.getID(), #furniData)
+  [ 40] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 985 ............................ <#productDataReceived>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 56 .............................. <me.getID()>
+  [  9] pusharglistnoret 2 ...................... <#productDataReceived, me.getID()>
+  [ 11] extcall 116 ............................. unregisterMessage(#productDataReceived, me.getID())
+  [ 13] pushsymb 986 ............................ <#furnidataReceived>
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <me>
+  [ 20] objcall 56 .............................. <me.getID()>
+  [ 22] pusharglistnoret 2 ...................... <#furnidataReceived, me.getID()>
+  [ 24] extcall 116 ............................. unregisterMessage(#furnidataReceived, me.getID())
+  [ 26] ret
+end
+
+on productData me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 987 ............................. pGotProductData = 1
+  [  5] getprop 988 ............................. <pGotFurniData>
+  [  8] jmpifz [ 27] ............................ if pGotFurniData then
+  [ 11] pushcons 0 .............................. <"clientHeavyInitFinished">
+  [ 13] pusharglist 0 ........................... <>
+  [ 15] extcall 993 ............................. <getClientUpTime()>
+  [ 18] pusharglist 1 ........................... <getClientUpTime()>
+  [ 20] extcall 33 .............................. <string(getClientUpTime())>
+  [ 22] pusharglistnoret 2 ...................... <"clientHeavyInitFinished", string(getClientUpTime())>
+  [ 24] extcall 624 ............................. callJavaScriptFunction("clientHeavyInitFinished", string(getClientUpTime()))
+  [ 27] ret
+end
+
+on furniData me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 988 ............................. pGotFurniData = 1
+  [  5] getprop 987 ............................. <pGotProductData>
+  [  8] jmpifz [ 27] ............................ if pGotProductData then
+  [ 11] pushcons 0 .............................. <"clientHeavyInitFinished">
+  [ 13] pusharglist 0 ........................... <>
+  [ 15] extcall 993 ............................. <getClientUpTime()>
+  [ 18] pusharglist 1 ........................... <getClientUpTime()>
+  [ 20] extcall 33 .............................. <string(getClientUpTime())>
+  [ 22] pusharglistnoret 2 ...................... <"clientHeavyInitFinished", string(getClientUpTime())>
+  [ 24] extcall 624 ............................. callJavaScriptFunction("clientHeavyInitFinished", string(getClientUpTime()))
+  [ 27] ret
+end

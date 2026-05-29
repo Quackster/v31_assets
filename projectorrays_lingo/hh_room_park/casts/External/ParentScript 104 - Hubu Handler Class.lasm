@@ -1,0 +1,246 @@
+on construct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] pusharglist 2 ........................... <me, 1>
+  [  6] objcall 5 ............................... <me.regMsgList(1)>
+  [  8] pusharglistnoret 1 ...................... <me.regMsgList(1)>
+  [ 10] extcall 6 ............................... return me.regMsgList(1)
+  [ 12] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] pusharglist 2 ........................... <me, 0>
+  [  5] objcall 5 ............................... <me.regMsgList(0)>
+  [  7] pusharglistnoret 1 ...................... <me.regMsgList(0)>
+  [  9] extcall 6 ............................... return me.regMsgList(0)
+  [ 11] ret
+end
+
+on handle_cannot_enter_bus me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] pushsymb 8 .............................. <#connection>
+  [  4] pusharglist 2 ........................... <tMsg, #connection>
+  [  6] objcall 9 ............................... <tMsg.getaProp(#connection)>
+  [  8] setlocal 0 .............................. tConn = tMsg.getaProp(#connection)
+  [ 10] getlocal 0 .............................. <tConn>
+  [ 12] not ..................................... <not tConn>
+  [ 13] jmpifz [ 21] ............................ if not tConn then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 6 ............................... return 0
+  [ 21] getlocal 0 .............................. <tConn>
+  [ 23] pusharglist 1 ........................... <tConn>
+  [ 25] objcall 10 .............................. <tConn.GetStrFrom()>
+  [ 27] setlocal 1 .............................. tReason = tConn.GetStrFrom()
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pusharglist 1 ........................... <me>
+  [ 33] objcall 11 .............................. <me.getInterface()>
+  [ 35] getlocal 1 .............................. <tReason>
+  [ 37] pusharglistnoret 2 ...................... <me.getInterface(), tReason>
+  [ 39] objcall 12 .............................. me.getInterface().showBusClosed(tReason)
+  [ 41] ret
+end
+
+on handle_vote_question me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] pushsymb 8 .............................. <#connection>
+  [  4] pusharglist 2 ........................... <tMsg, #connection>
+  [  6] objcall 9 ............................... <tMsg.getaProp(#connection)>
+  [  8] setlocal 0 .............................. tConn = tMsg.getaProp(#connection)
+  [ 10] getlocal 0 .............................. <tConn>
+  [ 12] not ..................................... <not tConn>
+  [ 13] jmpifz [ 21] ............................ if not tConn then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 6 ............................... return 0
+  [ 21] getlocal 0 .............................. <tConn>
+  [ 23] pusharglist 1 ........................... <tConn>
+  [ 25] objcall 10 .............................. <tConn.GetStrFrom()>
+  [ 27] setlocal 1 .............................. tQuestion = tConn.GetStrFrom()
+  [ 29] pusharglist 0 ........................... <[]>
+  [ 31] pushlist ................................ <[]>
+  [ 32] setlocal 2 .............................. tChoices = []
+  [ 34] getlocal 0 .............................. <tConn>
+  [ 36] pusharglist 1 ........................... <tConn>
+  [ 38] objcall 16 .............................. <tConn.GetIntFrom()>
+  [ 40] setlocal 3 .............................. tChoiceCount = tConn.GetIntFrom()
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] setlocal 4
+  [ 46] getlocal 4
+  [ 48] getlocal 3 .............................. <tChoiceCount>
+  [ 50] lteq
+  [ 51] jmpifz [ 87] ............................ repeat with i = 1 to tChoiceCount
+  [ 54] getlocal 0 .............................. <tConn>
+  [ 56] pusharglist 1 ........................... <tConn>
+  [ 58] objcall 16 .............................. <tConn.GetIntFrom()>
+  [ 60] setlocal 5 .............................. tChoiceIndex = tConn.GetIntFrom()
+  [ 62] getlocal 0 .............................. <tConn>
+  [ 64] pusharglist 1 ........................... <tConn>
+  [ 66] objcall 10 .............................. <tConn.GetStrFrom()>
+  [ 68] setlocal 6 .............................. tChoice = tConn.GetStrFrom()
+  [ 70] getlocal 2 .............................. <tChoices>
+  [ 72] getlocal 6 .............................. <tChoice>
+  [ 74] pusharglistnoret 2 ...................... <tChoices, tChoice>
+  [ 76] objcall 19 .............................. tChoices.add(tChoice)
+  [ 78] pushint8 1
+  [ 80] getlocal 4
+  [ 82] add
+  [ 83] setlocal 4
+  [ 85] endrepeat [ 46]
+  [ 87] getparam 0 .............................. <me>
+  [ 89] pusharglist 1 ........................... <me>
+  [ 91] objcall 11 .............................. <me.getInterface()>
+  [ 93] getlocal 1 .............................. <tQuestion>
+  [ 95] getlocal 2 .............................. <tChoices>
+  [ 97] pusharglistnoret 3 ...................... <me.getInterface(), tQuestion, tChoices>
+  [ 99] objcall 20 .............................. me.getInterface().showVoteQuestion(tQuestion, tChoices)
+  [101] ret
+end
+
+on handle_vote_results me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] pushsymb 8 .............................. <#connection>
+  [  4] pusharglist 2 ........................... <tMsg, #connection>
+  [  6] objcall 9 ............................... <tMsg.getaProp(#connection)>
+  [  8] setlocal 0 .............................. tConn = tMsg.getaProp(#connection)
+  [ 10] getlocal 0 .............................. <tConn>
+  [ 12] not ..................................... <not tConn>
+  [ 13] jmpifz [ 21] ............................ if not tConn then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 6 ............................... return 0
+  [ 21] getlocal 0 .............................. <tConn>
+  [ 23] pusharglist 1 ........................... <tConn>
+  [ 25] objcall 10 .............................. <tConn.GetStrFrom()>
+  [ 27] setlocal 1 .............................. tQuestion = tConn.GetStrFrom()
+  [ 29] getlocal 0 .............................. <tConn>
+  [ 31] pusharglist 1 ........................... <tConn>
+  [ 33] objcall 16 .............................. <tConn.GetIntFrom()>
+  [ 35] setlocal 2 .............................. tChoiceCount = tConn.GetIntFrom()
+  [ 37] pusharglist 0 ........................... <[]>
+  [ 39] pushlist ................................ <[]>
+  [ 40] setlocal 3 .............................. tChoiceVotes = []
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] setlocal 4
+  [ 46] getlocal 4
+  [ 48] getlocal 2 .............................. <tChoiceCount>
+  [ 50] lteq
+  [ 51] jmpifz [ 95] ............................ repeat with i = 1 to tChoiceCount
+  [ 54] getlocal 0 .............................. <tConn>
+  [ 56] pusharglist 1 ........................... <tConn>
+  [ 58] objcall 16 .............................. <tConn.GetIntFrom()>
+  [ 60] setlocal 5 .............................. tChoiceIndex = tConn.GetIntFrom()
+  [ 62] getlocal 0 .............................. <tConn>
+  [ 64] pusharglist 1 ........................... <tConn>
+  [ 66] objcall 10 .............................. <tConn.GetStrFrom()>
+  [ 68] setlocal 6 .............................. tChoice = tConn.GetStrFrom()
+  [ 70] getlocal 0 .............................. <tConn>
+  [ 72] pusharglist 1 ........................... <tConn>
+  [ 74] objcall 16 .............................. <tConn.GetIntFrom()>
+  [ 76] setlocal 7 .............................. tVotes = tConn.GetIntFrom()
+  [ 78] getlocal 3 .............................. <tChoiceVotes>
+  [ 80] getlocal 7 .............................. <tVotes>
+  [ 82] pusharglistnoret 2 ...................... <tChoiceVotes, tVotes>
+  [ 84] objcall 19 .............................. tChoiceVotes.add(tVotes)
+  [ 86] pushint8 1
+  [ 88] getlocal 4
+  [ 90] add
+  [ 91] setlocal 4
+  [ 93] endrepeat [ 46]
+  [ 95] getlocal 0 .............................. <tConn>
+  [ 97] pusharglist 1 ........................... <tConn>
+  [ 99] objcall 16 .............................. <tConn.GetIntFrom()>
+  [101] setlocal 8 .............................. tTotalVotes = tConn.GetIntFrom()
+  [103] getparam 0 .............................. <me>
+  [105] pusharglist 1 ........................... <me>
+  [107] objcall 11 .............................. <me.getInterface()>
+  [109] getlocal 8 .............................. <tTotalVotes>
+  [111] getlocal 3 .............................. <tChoiceVotes>
+  [113] pusharglistnoret 3 ...................... <me.getInterface(), tTotalVotes, tChoiceVotes>
+  [115] objcall 34 .............................. me.getInterface().showVoteResults(tTotalVotes, tChoiceVotes)
+  [117] ret
+end
+
+on regMsgList me, tBool
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tMsgs = [:]
+  [  5] getlocal 0 .............................. <tMsgs>
+  [  7] pushint8 79 ............................. <79>
+  [  9] pushsymb 3 .............................. <#handle_vote_question>
+  [ 11] pusharglistnoret 3 ...................... <tMsgs, 79, #handle_vote_question>
+  [ 13] objcall 39 .............................. tMsgs.setaProp(79, #handle_vote_question)
+  [ 15] getlocal 0 .............................. <tMsgs>
+  [ 17] pushint8 80 ............................. <80>
+  [ 19] pushsymb 4 .............................. <#handle_vote_results>
+  [ 21] pusharglistnoret 3 ...................... <tMsgs, 80, #handle_vote_results>
+  [ 23] objcall 39 .............................. tMsgs.setaProp(80, #handle_vote_results)
+  [ 25] getlocal 0 .............................. <tMsgs>
+  [ 27] pushint8 81 ............................. <81>
+  [ 29] pushsymb 2 .............................. <#handle_cannot_enter_bus>
+  [ 31] pusharglistnoret 3 ...................... <tMsgs, 81, #handle_cannot_enter_bus>
+  [ 33] objcall 39 .............................. tMsgs.setaProp(81, #handle_cannot_enter_bus)
+  [ 35] pusharglist 0 ........................... <[:]>
+  [ 37] pushproplist ............................ <[:]>
+  [ 38] setlocal 1 .............................. tCmds = [:]
+  [ 40] getlocal 1 .............................. <tCmds>
+  [ 42] pushcons 0 .............................. <"CHANGEWORLD">
+  [ 44] pushint8 111 ............................ <111>
+  [ 46] pusharglistnoret 3 ...................... <tCmds, "CHANGEWORLD", 111>
+  [ 48] objcall 39 .............................. tCmds.setaProp("CHANGEWORLD", 111)
+  [ 50] getlocal 1 .............................. <tCmds>
+  [ 52] pushcons 1 .............................. <"VOTE">
+  [ 54] pushint8 112 ............................ <112>
+  [ 56] pusharglistnoret 3 ...................... <tCmds, "VOTE", 112>
+  [ 58] objcall 39 .............................. tCmds.setaProp("VOTE", 112)
+  [ 60] getlocal 1 .............................. <tCmds>
+  [ 62] pushcons 2 .............................. <"TRYBUS">
+  [ 64] pushint8 113 ............................ <113>
+  [ 66] pusharglistnoret 3 ...................... <tCmds, "TRYBUS", 113>
+  [ 68] objcall 39 .............................. tCmds.setaProp("TRYBUS", 113)
+  [ 70] getparam 1 .............................. <tBool>
+  [ 72] jmpifz [114] ............................ if tBool then / else
+  [ 75] pushcons 3 .............................. <"connection.room.id">
+  [ 77] pusharglist 1 ........................... <"connection.room.id">
+  [ 79] extcall 41 .............................. <getVariable("connection.room.id")>
+  [ 81] getparam 0 .............................. <me>
+  [ 83] pusharglist 1 ........................... <me>
+  [ 85] objcall 42 .............................. <me.getID()>
+  [ 87] getlocal 0 .............................. <tMsgs>
+  [ 89] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tMsgs>
+  [ 91] extcall 40 .............................. registerListener(getVariable("connection.room.id"), me.getID(), tMsgs)
+  [ 93] pushcons 3 .............................. <"connection.room.id">
+  [ 95] pusharglist 1 ........................... <"connection.room.id">
+  [ 97] extcall 41 .............................. <getVariable("connection.room.id")>
+  [ 99] getparam 0 .............................. <me>
+  [101] pusharglist 1 ........................... <me>
+  [103] objcall 42 .............................. <me.getID()>
+  [105] getlocal 1 .............................. <tCmds>
+  [107] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tCmds>
+  [109] extcall 43 .............................. registerCommands(getVariable("connection.room.id"), me.getID(), tCmds)
+  [111] jmp [150]
+  [114] pushcons 3 .............................. <"connection.room.id">
+  [116] pusharglist 1 ........................... <"connection.room.id">
+  [118] extcall 41 .............................. <getVariable("connection.room.id")>
+  [120] getparam 0 .............................. <me>
+  [122] pusharglist 1 ........................... <me>
+  [124] objcall 42 .............................. <me.getID()>
+  [126] getlocal 0 .............................. <tMsgs>
+  [128] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tMsgs>
+  [130] extcall 44 .............................. unregisterListener(getVariable("connection.room.id"), me.getID(), tMsgs)
+  [132] pushcons 3 .............................. <"connection.room.id">
+  [134] pusharglist 1 ........................... <"connection.room.id">
+  [136] extcall 41 .............................. <getVariable("connection.room.id")>
+  [138] getparam 0 .............................. <me>
+  [140] pusharglist 1 ........................... <me>
+  [142] objcall 42 .............................. <me.getID()>
+  [144] getlocal 1 .............................. <tCmds>
+  [146] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tCmds>
+  [148] extcall 45 .............................. unregisterCommands(getVariable("connection.room.id"), me.getID(), tCmds)
+  [150] pushint8 1 .............................. <1>
+  [152] pusharglistnoret 1 ...................... <1>
+  [154] extcall 6 ............................... return 1
+  [156] ret
+end

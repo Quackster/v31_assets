@@ -1,0 +1,785 @@
+property pUserId, pGameId, pGameType, pOwnGame, pSprite, pSize, pLastLoc, pLastDir, pSelfCheckCounter, pAnimCounter, pMemberName, pAnimFrame
+
+on construct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 47 .............................. <VOID>
+  [  4] setprop 604 ............................. pLastLoc = VOID
+  [  7] pusharglist 0 ........................... <>
+  [  9] extcall 47 .............................. <VOID>
+  [ 11] setprop 605 ............................. pLastDir = VOID
+  [ 14] pushcons 0 .............................. <EMPTY>
+  [ 16] setprop 606 ............................. pUserId = EMPTY
+  [ 19] pushzero ................................ <0>
+  [ 20] setprop 1272 ............................ pOwnGame = 0
+  [ 23] pushint8 1 .............................. <1>
+  [ 25] pusharglistnoret 1 ...................... <1>
+  [ 27] extcall 38 .............................. return 1
+  [ 29] ret
+end
+
+on deconstruct me
+  [  0] getprop 607 ............................. <pSprite>
+  [  3] getobjprop 182 .......................... <pSprite.ilk>
+  [  5] pushsymb 402 ............................ <#sprite>
+  [  8] eq ...................................... <pSprite.ilk = #sprite>
+  [  9] jmpifz [ 23] ............................ if pSprite.ilk = #sprite then
+  [ 12] getprop 607 ............................. <pSprite>
+  [ 15] getobjprop 533 .......................... <pSprite.spriteNum>
+  [ 18] pusharglistnoret 1 ...................... <pSprite.spriteNum>
+  [ 20] extcall 535 ............................. releaseSprite(pSprite.spriteNum)
+  [ 23] pushint8 1 .............................. <1>
+  [ 25] pusharglistnoret 1 ...................... <1>
+  [ 27] extcall 38 .............................. return 1
+  [ 29] ret
+end
+
+on show_ig_icon me, tParams
+  [  0] pushsymb 608 ............................ <#room>
+  [  3] pusharglist 1 ........................... <#room>
+  [  5] extcall 265 ............................. <getThread(#room)>
+  [  8] pusharglist 1 ........................... <getThread(#room)>
+  [ 10] objcall 204 ............................. <getThread(#room).getInterface()>
+  [ 12] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [ 14] objcall 609 ............................. <getThread(#room).getInterface().getGeometry()>
+  [ 17] getobjprop 610 .......................... <getThread(#room).getInterface().getGeometry().pXFactor>
+  [ 20] setlocal 0 .............................. tXFactor = getThread(#room).getInterface().getGeometry().pXFactor
+  [ 22] getlocal 0 .............................. <tXFactor>
+  [ 24] pusharglist 1 ........................... <tXFactor>
+  [ 26] extcall 114 ............................. <integer(tXFactor)>
+  [ 28] pushint8 32 ............................. <32>
+  [ 30] gt ...................................... <integer(tXFactor) > 32>
+  [ 31] jmpifz [ 42] ............................ if integer(tXFactor) > 32 then / else
+  [ 34] pushcons 1 .............................. <"h">
+  [ 36] setprop 611 ............................. pSize = "h"
+  [ 39] jmp [ 47]
+  [ 42] pushcons 2 .............................. <"sh">
+  [ 44] setprop 611 ............................. pSize = "sh"
+  [ 47] getparam 1 .............................. <tParams>
+  [ 49] pushcons 3 .............................. <"gametype">
+  [ 51] pusharglist 2 ........................... <tParams, "gametype">
+  [ 53] objcall 256 ............................. <tParams.getaProp("gametype")>
+  [ 56] setprop 612 ............................. pGameType = tParams.getaProp("gametype")
+  [ 59] getparam 1 .............................. <tParams>
+  [ 61] pushcons 4 .............................. <"gameid">
+  [ 63] pusharglist 2 ........................... <tParams, "gameid">
+  [ 65] objcall 256 ............................. <tParams.getaProp("gameid")>
+  [ 68] setprop 613 ............................. pGameId = tParams.getaProp("gameid")
+  [ 71] getparam 1 .............................. <tParams>
+  [ 73] pushcons 5 .............................. <"userid">
+  [ 75] pusharglist 2 ........................... <tParams, "userid">
+  [ 77] objcall 256 ............................. <tParams.getaProp("userid")>
+  [ 80] setprop 606 ............................. pUserId = tParams.getaProp("userid")
+  [ 83] getparam 0 .............................. <me>
+  [ 85] pusharglistnoret 1 ...................... <me>
+  [ 87] objcall 1273 ............................ me.checkMemberName()
+  [ 90] getprop 607 ............................. <pSprite>
+  [ 93] getobjprop 182 .......................... <pSprite.ilk>
+  [ 95] pushsymb 402 ............................ <#sprite>
+  [ 98] eq ...................................... <pSprite.ilk = #sprite>
+  [ 99] not ..................................... <not (pSprite.ilk = #sprite)>
+  [100] jmpifz [301] ............................ if not (pSprite.ilk = #sprite) then
+  [103] getprop 615 ............................. <pMemberName>
+  [106] pushcons 6 .............................. <"0">
+  [108] joinstr ................................. <pMemberName & "0">
+  [109] pusharglist 1 ........................... <pMemberName & "0">
+  [111] extcall 526 ............................. <getmemnum(pMemberName & "0")>
+  [114] setlocal 1 .............................. tMemNum = getmemnum(pMemberName & "0")
+  [116] getlocal 1 .............................. <tMemNum>
+  [118] pushzero ................................ <0>
+  [119] lteq .................................... <tMemNum <= 0>
+  [120] jmpifz [128] ............................ if tMemNum <= 0 then
+  [123] pushzero ................................ <0>
+  [124] pusharglistnoret 1 ...................... <0>
+  [126] extcall 38 .............................. return 0
+  [128] pushcons 7 .............................. <"IGBubble_">
+  [130] getprop 606 ............................. <pUserId>
+  [133] joinstr ................................. <"IGBubble_" & pUserId>
+  [134] pusharglist 1 ........................... <"IGBubble_" & pUserId>
+  [136] extcall 524 ............................. <reserveSprite("IGBubble_" & pUserId)>
+  [139] setlocal 2 .............................. tSpriteNum = reserveSprite("IGBubble_" & pUserId)
+  [141] getlocal 2 .............................. <tSpriteNum>
+  [143] pushint8 1 .............................. <1>
+  [145] lt ...................................... <tSpriteNum < 1>
+  [146] jmpifz [154] ............................ if tSpriteNum < 1 then
+  [149] pushzero ................................ <0>
+  [150] pusharglistnoret 1 ...................... <0>
+  [152] extcall 38 .............................. return 0
+  [154] getlocal 2 .............................. <tSpriteNum>
+  [156] pusharglist 1 ........................... <tSpriteNum>
+  [158] extcall 402 ............................. <sprite(tSpriteNum)>
+  [161] setprop 607 ............................. pSprite = sprite(tSpriteNum)
+  [164] getprop 607 ............................. <pSprite>
+  [167] getlocal 1 .............................. <tMemNum>
+  [169] pusharglist 1 ........................... <tMemNum>
+  [171] extcall 525 ............................. <member(tMemNum)>
+  [174] setobjprop 525 .......................... pSprite.member = member(tMemNum)
+  [177] getprop 607 ............................. <pSprite>
+  [180] pushint8 80 ............................. <80>
+  [182] setobjprop 527 .......................... pSprite.blend = 80
+  [185] getprop 607 ............................. <pSprite>
+  [188] pushint8 8 .............................. <8>
+  [190] setobjprop 616 .......................... pSprite.ink = 8
+  [193] getprop 607 ............................. <pSprite>
+  [196] getparam 1 .............................. <tParams>
+  [198] pushcons 8 .............................. <"locz">
+  [200] pusharglist 2 ........................... <tParams, "locz">
+  [202] objcall 256 ............................. <tParams.getaProp("locz")>
+  [205] setobjprop 531 .......................... pSprite.locZ = tParams.getaProp("locz")
+  [208] pushcons 9 .............................. <"ig_interface">
+  [210] setlocal 3 .............................. tTargetID = "ig_interface"
+  [212] getprop 607 ............................. <pSprite>
+  [215] getobjprop 533 .......................... <pSprite.spriteNum>
+  [218] getprop 613 ............................. <pGameId>
+  [221] pushcons 10 ............................. <"_">
+  [223] joinstr ................................. <pGameId & "_">
+  [224] getprop 612 ............................. <pGameType>
+  [227] joinstr ................................. <pGameId & "_" & pGameType>
+  [228] pusharglistnoret 2 ...................... <pSprite.spriteNum, pGameId & "_" & pGameType>
+  [230] extcall 532 ............................. setEventBroker(pSprite.spriteNum, pGameId & "_" & pGameType)
+  [233] getprop 607 ............................. <pSprite>
+  [236] pushsymb 24 ............................. <#eventProcMouseDownIcon>
+  [238] getlocal 3 .............................. <tTargetID>
+  [240] pushsymb 90 ............................. <#mouseDown>
+  [242] pusharglistnoret 4 ...................... <pSprite, #eventProcMouseDownIcon, tTargetID, #mouseDown>
+  [244] objcall 91 .............................. pSprite.registerProcedure(#eventProcMouseDownIcon, tTargetID, #mouseDown)
+  [246] getprop 607 ............................. <pSprite>
+  [249] pushsymb 25 ............................. <#eventProcRollOverIcon>
+  [251] getlocal 3 .............................. <tTargetID>
+  [253] pushsymb 92 ............................. <#mouseEnter>
+  [255] pusharglistnoret 4 ...................... <pSprite, #eventProcRollOverIcon, tTargetID, #mouseEnter>
+  [257] objcall 91 .............................. pSprite.registerProcedure(#eventProcRollOverIcon, tTargetID, #mouseEnter)
+  [259] getprop 607 ............................. <pSprite>
+  [262] pushsymb 25 ............................. <#eventProcRollOverIcon>
+  [264] getlocal 3 .............................. <tTargetID>
+  [266] pushsymb 93 ............................. <#mouseLeave>
+  [268] pusharglistnoret 4 ...................... <pSprite, #eventProcRollOverIcon, tTargetID, #mouseLeave>
+  [270] objcall 91 .............................. pSprite.registerProcedure(#eventProcRollOverIcon, tTargetID, #mouseLeave)
+  [272] getprop 607 ............................. <pSprite>
+  [275] pushint8 1 .............................. <1>
+  [277] setobjprop 84 ........................... pSprite.visible = 1
+  [279] pushzero ................................ <0>
+  [280] setprop 619 ............................. pAnimCounter = 0
+  [283] pusharglist 0 ........................... <>
+  [285] extcall 47 .............................. <VOID>
+  [287] setprop 604 ............................. pLastLoc = VOID
+  [290] pusharglist 0 ........................... <>
+  [292] extcall 47 .............................. <VOID>
+  [294] setprop 605 ............................. pLastDir = VOID
+  [297] pushzero ................................ <0>
+  [298] setprop 620 ............................. pAnimFrame = 0
+  [301] getparam 0 .............................. <me>
+  [303] pusharglistnoret 1 ...................... <me>
+  [305] objcall 418 ............................. me.update()
+  [308] pushint8 1 .............................. <1>
+  [310] pusharglistnoret 1 ...................... <1>
+  [312] extcall 38 .............................. return 1
+  [314] ret
+end
+
+on hide me
+  [  0] getprop 607 ............................. <pSprite>
+  [  3] pusharglist 1 ........................... <pSprite>
+  [  5] extcall 182 ............................. <ilk(pSprite)>
+  [  7] pushsymb 402 ............................ <#sprite>
+  [ 10] eq ...................................... <ilk(pSprite) = #sprite>
+  [ 11] jmpifz [ 33] ............................ if ilk(pSprite) = #sprite then
+  [ 14] getprop 607 ............................. <pSprite>
+  [ 17] pushint16 1000 .......................... <1000>
+  [ 20] inv ..................................... <-1000>
+  [ 21] pushint16 1000 .......................... <1000>
+  [ 24] inv ..................................... <-1000>
+  [ 25] pusharglist 2 ........................... <-1000, -1000>
+  [ 27] extcall 617 ............................. <point(-1000, -1000)>
+  [ 30] setobjprop 618 .......................... pSprite.loc = point(-1000, -1000)
+  [ 33] pushint8 1 .............................. <1>
+  [ 35] pusharglistnoret 1 ...................... <1>
+  [ 37] extcall 38 .............................. return 1
+  [ 39] ret
+end
+
+on Refresh me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 38 .............................. return 1
+  [  6] ret
+end
+
+on update me
+  [  0] getprop 619 ............................. <pAnimCounter>
+  [  3] pushint8 1 .............................. <1>
+  [  5] add ..................................... <pAnimCounter + 1>
+  [  6] setprop 619 ............................. pAnimCounter = pAnimCounter + 1
+  [  9] getprop 619 ............................. <pAnimCounter>
+  [ 12] pushint8 2 .............................. <2>
+  [ 14] gt ...................................... <pAnimCounter > 2>
+  [ 15] jmpifz [129] ............................ if pAnimCounter > 2 then
+  [ 18] pushzero ................................ <0>
+  [ 19] setprop 619 ............................. pAnimCounter = 0
+  [ 22] getprop 1274 ............................ <pSelfCheckCounter>
+  [ 25] pushint8 10 ............................. <10>
+  [ 27] lt ...................................... <pSelfCheckCounter < 10>
+  [ 28] jmpifz [ 43] ............................ if pSelfCheckCounter < 10 then / else
+  [ 31] getprop 1274 ............................ <pSelfCheckCounter>
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] add ..................................... <pSelfCheckCounter + 1>
+  [ 37] setprop 1274 ............................ pSelfCheckCounter = pSelfCheckCounter + 1
+  [ 40] jmp [ 54]
+  [ 43] pushzero ................................ <0>
+  [ 44] setprop 1274 ............................ pSelfCheckCounter = 0
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pusharglistnoret 1 ...................... <me>
+  [ 51] objcall 1273 ............................ me.checkMemberName()
+  [ 54] getprop 620 ............................. <pAnimFrame>
+  [ 57] pushint8 1 .............................. <1>
+  [ 59] add ..................................... <pAnimFrame + 1>
+  [ 60] setprop 620 ............................. pAnimFrame = pAnimFrame + 1
+  [ 63] getprop 620 ............................. <pAnimFrame>
+  [ 66] pushint8 3 .............................. <3>
+  [ 68] gt ...................................... <pAnimFrame > 3>
+  [ 69] jmpifz [ 76] ............................ if pAnimFrame > 3 then
+  [ 72] pushzero ................................ <0>
+  [ 73] setprop 620 ............................. pAnimFrame = 0
+  [ 76] getprop 615 ............................. <pMemberName>
+  [ 79] getprop 620 ............................. <pAnimFrame>
+  [ 82] joinstr ................................. <pMemberName & pAnimFrame>
+  [ 83] pusharglist 1 ........................... <pMemberName & pAnimFrame>
+  [ 85] extcall 526 ............................. <getmemnum(pMemberName & pAnimFrame)>
+  [ 88] setlocal 0 .............................. tMemNum = getmemnum(pMemberName & pAnimFrame)
+  [ 90] getlocal 0 .............................. <tMemNum>
+  [ 92] pushzero ................................ <0>
+  [ 93] lteq .................................... <tMemNum <= 0>
+  [ 94] jmpifz [102] ............................ if tMemNum <= 0 then
+  [ 97] pushzero ................................ <0>
+  [ 98] pusharglistnoret 1 ...................... <0>
+  [100] extcall 38 .............................. return 0
+  [102] getprop 607 ............................. <pSprite>
+  [105] pusharglist 1 ........................... <pSprite>
+  [107] extcall 182 ............................. <ilk(pSprite)>
+  [109] pushsymb 402 ............................ <#sprite>
+  [112] eq ...................................... <ilk(pSprite) = #sprite>
+  [113] jmpifz [129] ............................ if ilk(pSprite) = #sprite then
+  [116] getprop 607 ............................. <pSprite>
+  [119] getlocal 0 .............................. <tMemNum>
+  [121] pusharglist 1 ........................... <tMemNum>
+  [123] extcall 525 ............................. <member(tMemNum)>
+  [126] setobjprop 525 .......................... pSprite.member = member(tMemNum)
+  [129] pushsymb 608 ............................ <#room>
+  [132] pusharglist 1 ........................... <#room>
+  [134] extcall 265 ............................. <getThread(#room)>
+  [137] pusharglist 1 ........................... <getThread(#room)>
+  [139] objcall 43 .............................. <getThread(#room).getComponent()>
+  [141] getprop 606 ............................. <pUserId>
+  [144] pusharglist 2 ........................... <getThread(#room).getComponent(), pUserId>
+  [146] objcall 624 ............................. <getThread(#room).getComponent().getUserObject(pUserId)>
+  [149] setlocal 1 .............................. tHumanObj = getThread(#room).getComponent().getUserObject(pUserId)
+  [151] getlocal 1 .............................. <tHumanObj>
+  [153] pushzero ................................ <0>
+  [154] eq ...................................... <tHumanObj = 0>
+  [155] jmpifz [168] ............................ if tHumanObj = 0 then
+  [158] getparam 0 .............................. <me>
+  [160] pusharglist 1 ........................... <me>
+  [162] objcall 56 .............................. <me.hide()>
+  [164] pusharglistnoret 1 ...................... <me.hide()>
+  [166] extcall 38 .............................. return me.hide()
+  [168] getlocal 1 .............................. <tHumanObj>
+  [170] pushcons 11 ............................. <"hd">
+  [172] pusharglist 2 ........................... <tHumanObj, "hd">
+  [174] objcall 626 ............................. <tHumanObj.getPartLocation("hd")>
+  [177] setlocal 2 .............................. tHumanLoc = tHumanObj.getPartLocation("hd")
+  [179] getlocal 1 .............................. <tHumanObj>
+  [181] pusharglist 1 ........................... <tHumanObj>
+  [183] objcall 627 ............................. <tHumanObj.getDirection()>
+  [186] setlocal 3 .............................. tHumanDir = tHumanObj.getDirection()
+  [188] getprop 604 ............................. <pLastLoc>
+  [191] pusharglist 1 ........................... <pLastLoc>
+  [193] extcall 103 ............................. <voidp(pLastLoc)>
+  [195] jmpifz [208] ............................ if voidp(pLastLoc) then
+  [198] pushzero ................................ <0>
+  [199] pushzero ................................ <0>
+  [200] pusharglist 2 ........................... <0, 0>
+  [202] extcall 617 ............................. <point(0, 0)>
+  [205] setprop 604 ............................. pLastLoc = point(0, 0)
+  [208] getlocal 3 .............................. <tHumanDir>
+  [210] getprop 605 ............................. <pLastDir>
+  [213] nteq .................................... <tHumanDir <> pLastDir>
+  [214] jmpifz [224] ............................ if tHumanDir <> pLastDir then / else
+  [217] pushint8 1 .............................. <1>
+  [219] setlocal 4 .............................. tChanges = 1
+  [221] jmp [294]
+  [224] getlocal 2 .............................. <tHumanLoc>
+  [226] getprop 604 ............................. <pLastLoc>
+  [229] nteq .................................... <tHumanLoc <> pLastLoc>
+  [230] jmpifz [294] ............................ if tHumanLoc <> pLastLoc then
+  [233] getlocal 2 .............................. <tHumanLoc>
+  [235] pushint8 1 .............................. <1>
+  [237] pusharglist 2 ........................... <tHumanLoc, 1>
+  [239] objcall 181 ............................. <tHumanLoc[1]>
+  [241] getprop 604 ............................. <pLastLoc>
+  [244] pushint8 1 .............................. <1>
+  [246] pusharglist 2 ........................... <pLastLoc, 1>
+  [248] objcall 181 ............................. <pLastLoc[1]>
+  [250] nteq .................................... <tHumanLoc[1] <> pLastLoc[1]>
+  [251] jmpifz [261] ............................ if tHumanLoc[1] <> pLastLoc[1] then / else
+  [254] pushint8 1 .............................. <1>
+  [256] setlocal 4 .............................. tChanges = 1
+  [258] jmp [294]
+  [261] getlocal 2 .............................. <tHumanLoc>
+  [263] pushint8 2 .............................. <2>
+  [265] pusharglist 2 ........................... <tHumanLoc, 2>
+  [267] objcall 181 ............................. <tHumanLoc[2]>
+  [269] getprop 604 ............................. <pLastLoc>
+  [272] pushint8 2 .............................. <2>
+  [274] pusharglist 2 ........................... <pLastLoc, 2>
+  [276] objcall 181 ............................. <pLastLoc[2]>
+  [278] sub ..................................... <tHumanLoc[2] - pLastLoc[2]>
+  [279] pusharglist 1 ........................... <tHumanLoc[2] - pLastLoc[2]>
+  [281] extcall 628 ............................. <abs(tHumanLoc[2] - pLastLoc[2])>
+  [284] pushint8 1 .............................. <1>
+  [286] gt ...................................... <abs(tHumanLoc[2] - pLastLoc[2]) > 1>
+  [287] jmpifz [294] ............................ if abs(tHumanLoc[2] - pLastLoc[2]) > 1 then
+  [290] pushint8 1 .............................. <1>
+  [292] setlocal 4 .............................. tChanges = 1
+  [294] getlocal 4 .............................. <tChanges>
+  [296] not ..................................... <not tChanges>
+  [297] jmpifz [306] ............................ if not tChanges then
+  [300] pushint8 1 .............................. <1>
+  [302] pusharglistnoret 1 ...................... <1>
+  [304] extcall 38 .............................. return 1
+  [306] getprop 607 ............................. <pSprite>
+  [309] pusharglist 1 ........................... <pSprite>
+  [311] extcall 182 ............................. <ilk(pSprite)>
+  [313] pushsymb 402 ............................ <#sprite>
+  [316] eq ...................................... <ilk(pSprite) = #sprite>
+  [317] jmpifz [1104] ........................... if ilk(pSprite) = #sprite then
+  [320] getprop 607 ............................. <pSprite>
+  [323] getlocal 1 .............................. <tHumanObj>
+  [325] pushsymb 531 ............................ <#locZ>
+  [328] pusharglist 2 ........................... <tHumanObj, #locZ>
+  [330] objcall 63 .............................. <tHumanObj.getProperty(#locZ)>
+  [332] pushint16 3200 .......................... <3200>
+  [335] add ..................................... <tHumanObj.getProperty(#locZ) + 3200>
+  [336] setobjprop 531 .......................... pSprite.locZ = tHumanObj.getProperty(#locZ) + 3200
+  [339] getlocal 2 .............................. <tHumanLoc>
+  [341] setprop 604 ............................. pLastLoc = tHumanLoc
+  [344] getlocal 3 .............................. <tHumanDir>
+  [346] setprop 605 ............................. pLastDir = tHumanDir
+  [349] getprop 611 ............................. <pSize>
+  [352] pushcons 1 .............................. <"h">
+  [354] eq ...................................... <pSize = "h">
+  [355] jmpifz [731] ............................ if pSize = "h" then / else
+  [358] getlocal 2 .............................. <tHumanLoc>
+  [360] pushint8 2 .............................. <2>
+  [362] pusharglist 2 ........................... <tHumanLoc, 2>
+  [364] objcall 181 ............................. <tHumanLoc[2]>
+  [366] pushint8 65 ............................. <65>
+  [368] sub ..................................... <tHumanLoc[2] - 65>
+  [369] setlocal 5 .............................. tLocV = tHumanLoc[2] - 65
+  [371] getlocal 3 .............................. <tHumanDir>
+  [373] peek 0 .................................. case tHumanDir of
+  [375] pushint8 7 .............................. <7>
+  [377] eq
+  [378] jmpifz [418] ............................ (case) 7:
+  [381] getprop 607 ............................. <pSprite>
+  [384] getlocal 2 .............................. <tHumanLoc>
+  [386] pushint8 1 .............................. <1>
+  [388] pusharglist 2 ........................... <tHumanLoc, 1>
+  [390] objcall 181 ............................. <tHumanLoc[1]>
+  [392] getprop 607 ............................. <pSprite>
+  [395] getobjprop 404 .......................... <pSprite.width>
+  [398] pushint8 2 .............................. <2>
+  [400] div ..................................... <pSprite.width / 2>
+  [401] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [402] pushint8 2 .............................. <2>
+  [404] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 2>
+  [405] getlocal 5 .............................. <tLocV>
+  [407] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV>
+  [409] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)>
+  [412] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)
+  [415] jmp [726]
+  [418] peek 0
+  [420] pushint8 6 .............................. <6>
+  [422] eq
+  [423] jmpifz [463] ............................ (case) 6:
+  [426] getprop 607 ............................. <pSprite>
+  [429] getlocal 2 .............................. <tHumanLoc>
+  [431] pushint8 1 .............................. <1>
+  [433] pusharglist 2 ........................... <tHumanLoc, 1>
+  [435] objcall 181 ............................. <tHumanLoc[1]>
+  [437] getprop 607 ............................. <pSprite>
+  [440] getobjprop 404 .......................... <pSprite.width>
+  [443] pushint8 2 .............................. <2>
+  [445] div ..................................... <pSprite.width / 2>
+  [446] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [447] pushint8 1 .............................. <1>
+  [449] add ..................................... <tHumanLoc[1] - (pSprite.width / 2) + 1>
+  [450] getlocal 5 .............................. <tLocV>
+  [452] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) + 1, tLocV>
+  [454] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) + 1, tLocV)>
+  [457] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) + 1, tLocV)
+  [460] jmp [726]
+  [463] peek 0
+  [465] pushint8 5 .............................. <5>
+  [467] eq
+  [468] jmpifz [508] ............................ (case) 5:
+  [471] getprop 607 ............................. <pSprite>
+  [474] getlocal 2 .............................. <tHumanLoc>
+  [476] pushint8 1 .............................. <1>
+  [478] pusharglist 2 ........................... <tHumanLoc, 1>
+  [480] objcall 181 ............................. <tHumanLoc[1]>
+  [482] getprop 607 ............................. <pSprite>
+  [485] getobjprop 404 .......................... <pSprite.width>
+  [488] pushint8 2 .............................. <2>
+  [490] div ..................................... <pSprite.width / 2>
+  [491] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [492] pushint8 2 .............................. <2>
+  [494] add ..................................... <tHumanLoc[1] - (pSprite.width / 2) + 2>
+  [495] getlocal 5 .............................. <tLocV>
+  [497] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) + 2, tLocV>
+  [499] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) + 2, tLocV)>
+  [502] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) + 2, tLocV)
+  [505] jmp [726]
+  [508] peek 0
+  [510] pushint8 4 .............................. <4>
+  [512] eq
+  [513] jmpifz [553] ............................ (case) 4:
+  [516] getprop 607 ............................. <pSprite>
+  [519] getlocal 2 .............................. <tHumanLoc>
+  [521] pushint8 1 .............................. <1>
+  [523] pusharglist 2 ........................... <tHumanLoc, 1>
+  [525] objcall 181 ............................. <tHumanLoc[1]>
+  [527] getprop 607 ............................. <pSprite>
+  [530] getobjprop 404 .......................... <pSprite.width>
+  [533] pushint8 2 .............................. <2>
+  [535] div ..................................... <pSprite.width / 2>
+  [536] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [537] pushint8 1 .............................. <1>
+  [539] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 1>
+  [540] getlocal 5 .............................. <tLocV>
+  [542] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV>
+  [544] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)>
+  [547] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)
+  [550] jmp [726]
+  [553] peek 0
+  [555] pushint8 3 .............................. <3>
+  [557] eq
+  [558] jmpifz [598] ............................ (case) 3:
+  [561] getprop 607 ............................. <pSprite>
+  [564] getlocal 2 .............................. <tHumanLoc>
+  [566] pushint8 1 .............................. <1>
+  [568] pusharglist 2 ........................... <tHumanLoc, 1>
+  [570] objcall 181 ............................. <tHumanLoc[1]>
+  [572] getprop 607 ............................. <pSprite>
+  [575] getobjprop 404 .......................... <pSprite.width>
+  [578] pushint8 2 .............................. <2>
+  [580] div ..................................... <pSprite.width / 2>
+  [581] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [582] pushint8 2 .............................. <2>
+  [584] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 2>
+  [585] getlocal 5 .............................. <tLocV>
+  [587] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV>
+  [589] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)>
+  [592] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)
+  [595] jmp [726]
+  [598] peek 0
+  [600] pushint8 2 .............................. <2>
+  [602] eq
+  [603] jmpifz [643] ............................ (case) 2:
+  [606] getprop 607 ............................. <pSprite>
+  [609] getlocal 2 .............................. <tHumanLoc>
+  [611] pushint8 1 .............................. <1>
+  [613] pusharglist 2 ........................... <tHumanLoc, 1>
+  [615] objcall 181 ............................. <tHumanLoc[1]>
+  [617] getprop 607 ............................. <pSprite>
+  [620] getobjprop 404 .......................... <pSprite.width>
+  [623] pushint8 2 .............................. <2>
+  [625] div ..................................... <pSprite.width / 2>
+  [626] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [627] pushint8 2 .............................. <2>
+  [629] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 2>
+  [630] getlocal 5 .............................. <tLocV>
+  [632] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV>
+  [634] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)>
+  [637] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)
+  [640] jmp [726]
+  [643] peek 0
+  [645] pushint8 1 .............................. <1>
+  [647] eq
+  [648] jmpifz [685] ............................ (case) 1:
+  [651] getprop 607 ............................. <pSprite>
+  [654] getlocal 2 .............................. <tHumanLoc>
+  [656] pushint8 1 .............................. <1>
+  [658] pusharglist 2 ........................... <tHumanLoc, 1>
+  [660] objcall 181 ............................. <tHumanLoc[1]>
+  [662] getprop 607 ............................. <pSprite>
+  [665] getobjprop 404 .......................... <pSprite.width>
+  [668] pushint8 2 .............................. <2>
+  [670] div ..................................... <pSprite.width / 2>
+  [671] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [672] getlocal 5 .............................. <tLocV>
+  [674] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2), tLocV>
+  [676] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2), tLocV)>
+  [679] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2), tLocV)
+  [682] jmp [726]
+  [685] peek 0
+  [687] pushzero ................................ <0>
+  [688] eq
+  [689] jmpifz [726] ............................ (case) 0:
+  [692] getprop 607 ............................. <pSprite>
+  [695] getlocal 2 .............................. <tHumanLoc>
+  [697] pushint8 1 .............................. <1>
+  [699] pusharglist 2 ........................... <tHumanLoc, 1>
+  [701] objcall 181 ............................. <tHumanLoc[1]>
+  [703] getprop 607 ............................. <pSprite>
+  [706] getobjprop 404 .......................... <pSprite.width>
+  [709] pushint8 2 .............................. <2>
+  [711] div ..................................... <pSprite.width / 2>
+  [712] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [713] pushint8 1 .............................. <1>
+  [715] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 1>
+  [716] getlocal 5 .............................. <tLocV>
+  [718] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV>
+  [720] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)>
+  [723] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)
+  [726] pop 1 ................................... end case
+  [728] jmp [1104]
+  [731] getlocal 2 .............................. <tHumanLoc>
+  [733] pushint8 2 .............................. <2>
+  [735] pusharglist 2 ........................... <tHumanLoc, 2>
+  [737] objcall 181 ............................. <tHumanLoc[2]>
+  [739] pushint8 44 ............................. <44>
+  [741] sub ..................................... <tHumanLoc[2] - 44>
+  [742] setlocal 5 .............................. tLocV = tHumanLoc[2] - 44
+  [744] getlocal 3 .............................. <tHumanDir>
+  [746] peek 0 .................................. case tHumanDir of
+  [748] pushint8 7 .............................. <7>
+  [750] eq
+  [751] jmpifz [791] ............................ (case) 7:
+  [754] getprop 607 ............................. <pSprite>
+  [757] getlocal 2 .............................. <tHumanLoc>
+  [759] pushint8 1 .............................. <1>
+  [761] pusharglist 2 ........................... <tHumanLoc, 1>
+  [763] objcall 181 ............................. <tHumanLoc[1]>
+  [765] getprop 607 ............................. <pSprite>
+  [768] getobjprop 404 .......................... <pSprite.width>
+  [771] pushint8 2 .............................. <2>
+  [773] div ..................................... <pSprite.width / 2>
+  [774] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [775] pushint8 2 .............................. <2>
+  [777] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 2>
+  [778] getlocal 5 .............................. <tLocV>
+  [780] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV>
+  [782] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)>
+  [785] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)
+  [788] jmp [1102]
+  [791] peek 0
+  [793] pushint8 6 .............................. <6>
+  [795] eq
+  [796] jmpifz [836] ............................ (case) 6:
+  [799] getprop 607 ............................. <pSprite>
+  [802] getlocal 2 .............................. <tHumanLoc>
+  [804] pushint8 1 .............................. <1>
+  [806] pusharglist 2 ........................... <tHumanLoc, 1>
+  [808] objcall 181 ............................. <tHumanLoc[1]>
+  [810] getprop 607 ............................. <pSprite>
+  [813] getobjprop 404 .......................... <pSprite.width>
+  [816] pushint8 2 .............................. <2>
+  [818] div ..................................... <pSprite.width / 2>
+  [819] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [820] pushint8 1 .............................. <1>
+  [822] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 1>
+  [823] getlocal 5 .............................. <tLocV>
+  [825] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV>
+  [827] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)>
+  [830] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)
+  [833] jmp [1102]
+  [836] peek 0
+  [838] pushint8 5 .............................. <5>
+  [840] eq
+  [841] jmpifz [881] ............................ (case) 5:
+  [844] getprop 607 ............................. <pSprite>
+  [847] getlocal 2 .............................. <tHumanLoc>
+  [849] pushint8 1 .............................. <1>
+  [851] pusharglist 2 ........................... <tHumanLoc, 1>
+  [853] objcall 181 ............................. <tHumanLoc[1]>
+  [855] getprop 607 ............................. <pSprite>
+  [858] getobjprop 404 .......................... <pSprite.width>
+  [861] pushint8 2 .............................. <2>
+  [863] div ..................................... <pSprite.width / 2>
+  [864] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [865] pushint8 1 .............................. <1>
+  [867] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 1>
+  [868] getlocal 5 .............................. <tLocV>
+  [870] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV>
+  [872] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)>
+  [875] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)
+  [878] jmp [1102]
+  [881] peek 0
+  [883] pushint8 4 .............................. <4>
+  [885] eq
+  [886] jmpifz [926] ............................ (case) 4:
+  [889] getprop 607 ............................. <pSprite>
+  [892] getlocal 2 .............................. <tHumanLoc>
+  [894] pushint8 1 .............................. <1>
+  [896] pusharglist 2 ........................... <tHumanLoc, 1>
+  [898] objcall 181 ............................. <tHumanLoc[1]>
+  [900] getprop 607 ............................. <pSprite>
+  [903] getobjprop 404 .......................... <pSprite.width>
+  [906] pushint8 2 .............................. <2>
+  [908] div ..................................... <pSprite.width / 2>
+  [909] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [910] pushint8 1 .............................. <1>
+  [912] add ..................................... <tHumanLoc[1] - (pSprite.width / 2) + 1>
+  [913] getlocal 5 .............................. <tLocV>
+  [915] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) + 1, tLocV>
+  [917] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) + 1, tLocV)>
+  [920] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) + 1, tLocV)
+  [923] jmp [1102]
+  [926] peek 0
+  [928] pushint8 3 .............................. <3>
+  [930] eq
+  [931] jmpifz [971] ............................ (case) 3:
+  [934] getprop 607 ............................. <pSprite>
+  [937] getlocal 2 .............................. <tHumanLoc>
+  [939] pushint8 1 .............................. <1>
+  [941] pusharglist 2 ........................... <tHumanLoc, 1>
+  [943] objcall 181 ............................. <tHumanLoc[1]>
+  [945] getprop 607 ............................. <pSprite>
+  [948] getobjprop 404 .......................... <pSprite.width>
+  [951] pushint8 2 .............................. <2>
+  [953] div ..................................... <pSprite.width / 2>
+  [954] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [955] pushint8 2 .............................. <2>
+  [957] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2) - 2>
+  [958] getlocal 5 .............................. <tLocV>
+  [960] pusharglist 2 ........................... <tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV>
+  [962] extcall 617 ............................. <point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)>
+  [965] setobjprop 618 .......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)
+  [968] jmp [1102]
+  [971] peek 0
+  [973] pushint8 2 .............................. <2>
+  [975] eq
+  [976] jmpifz [1016] ........................... (case) 2:
+  [979] getprop 607 ............................. <pSprite>
+  [982] getlocal 2 .............................. <tHumanLoc>
+  [984] pushint8 1 .............................. <1>
+  [986] pusharglist 2 ........................... <tHumanLoc, 1>
+  [988] objcall 181 ............................. <tHumanLoc[1]>
+  [990] getprop 607 ............................. <pSprite>
+  [993] getobjprop 404 .......................... <pSprite.width>
+  [996] pushint8 2 .............................. <2>
+  [998] div ..................................... <pSprite.width / 2>
+  [999] sub ..................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [1000] pushint8 2 ............................. <2>
+  [1002] sub .................................... <tHumanLoc[1] - (pSprite.width / 2) - 2>
+  [1003] getlocal 5 ............................. <tLocV>
+  [1005] pusharglist 2 .......................... <tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV>
+  [1007] extcall 617 ............................ <point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)>
+  [1010] setobjprop 618 ......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)
+  [1013] jmp [1102]
+  [1016] peek 0
+  [1018] pushint8 1 ............................. <1>
+  [1020] eq
+  [1021] jmpifz [1061] .......................... (case) 1:
+  [1024] getprop 607 ............................ <pSprite>
+  [1027] getlocal 2 ............................. <tHumanLoc>
+  [1029] pushint8 1 ............................. <1>
+  [1031] pusharglist 2 .......................... <tHumanLoc, 1>
+  [1033] objcall 181 ............................ <tHumanLoc[1]>
+  [1035] getprop 607 ............................ <pSprite>
+  [1038] getobjprop 404 ......................... <pSprite.width>
+  [1041] pushint8 2 ............................. <2>
+  [1043] div .................................... <pSprite.width / 2>
+  [1044] sub .................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [1045] pushint8 1 ............................. <1>
+  [1047] sub .................................... <tHumanLoc[1] - (pSprite.width / 2) - 1>
+  [1048] getlocal 5 ............................. <tLocV>
+  [1050] pusharglist 2 .......................... <tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV>
+  [1052] extcall 617 ............................ <point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)>
+  [1055] setobjprop 618 ......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 1, tLocV)
+  [1058] jmp [1102]
+  [1061] peek 0
+  [1063] pushzero ............................... <0>
+  [1064] eq
+  [1065] jmpifz [1102] .......................... (case) 0:
+  [1068] getprop 607 ............................ <pSprite>
+  [1071] getlocal 2 ............................. <tHumanLoc>
+  [1073] pushint8 1 ............................. <1>
+  [1075] pusharglist 2 .......................... <tHumanLoc, 1>
+  [1077] objcall 181 ............................ <tHumanLoc[1]>
+  [1079] getprop 607 ............................ <pSprite>
+  [1082] getobjprop 404 ......................... <pSprite.width>
+  [1085] pushint8 2 ............................. <2>
+  [1087] div .................................... <pSprite.width / 2>
+  [1088] sub .................................... <tHumanLoc[1] - (pSprite.width / 2)>
+  [1089] pushint8 2 ............................. <2>
+  [1091] sub .................................... <tHumanLoc[1] - (pSprite.width / 2) - 2>
+  [1092] getlocal 5 ............................. <tLocV>
+  [1094] pusharglist 2 .......................... <tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV>
+  [1096] extcall 617 ............................ <point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)>
+  [1099] setobjprop 618 ......................... pSprite.loc = point(tHumanLoc[1] - (pSprite.width / 2) - 2, tLocV)
+  [1102] pop 1 .................................. end case
+  [1104] ret
+end
+
+on checkMemberName me
+  [  0] pushsymb 614 ............................ <#ig>
+  [  3] pusharglist 1 ........................... <#ig>
+  [  5] extcall 265 ............................. <getThread(#ig)>
+  [  8] setlocal 0 .............................. tThread = getThread(#ig)
+  [ 10] getlocal 0 .............................. <tThread>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tThread = 0>
+  [ 14] jmpifz [ 22] ............................ if tThread = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 38 .............................. return 0
+  [ 22] getlocal 0 .............................. <tThread>
+  [ 24] pusharglist 1 ........................... <tThread>
+  [ 26] objcall 43 .............................. <tThread.getComponent()>
+  [ 28] setlocal 1 .............................. tComponent = tThread.getComponent()
+  [ 30] getlocal 1 .............................. <tComponent>
+  [ 32] pushcons 12 ............................. <"GameList">
+  [ 34] pusharglist 2 ........................... <tComponent, "GameList">
+  [ 36] objcall 52 .............................. <tComponent.getIGComponent("GameList")>
+  [ 38] setlocal 2 .............................. tService = tComponent.getIGComponent("GameList")
+  [ 40] getlocal 2 .............................. <tService>
+  [ 42] pushzero ................................ <0>
+  [ 43] eq ...................................... <tService = 0>
+  [ 44] jmpifz [ 52] ............................ if tService = 0 then
+  [ 47] pushzero ................................ <0>
+  [ 48] pusharglistnoret 1 ...................... <0>
+  [ 50] extcall 38 .............................. return 0
+  [ 52] getlocal 2 .............................. <tService>
+  [ 54] pusharglist 1 ........................... <tService>
+  [ 56] objcall 53 .............................. <tService.getJoinedGameId()>
+  [ 58] getprop 613 ............................. <pGameId>
+  [ 61] eq ...................................... <tService.getJoinedGameId() = pGameId>
+  [ 62] jmpifz [ 73] ............................ if tService.getJoinedGameId() = pGameId then / else
+  [ 65] pushint8 1 .............................. <1>
+  [ 67] setprop 1272 ............................ pOwnGame = 1
+  [ 70] jmp [ 77]
+  [ 73] pushzero ................................ <0>
+  [ 74] setprop 1272 ............................ pOwnGame = 0
+  [ 77] pushcons 13 ............................. <"ig_iconbubble_">
+  [ 79] getprop 612 ............................. <pGameType>
+  [ 82] joinstr ................................. <"ig_iconbubble_" & pGameType>
+  [ 83] pushcons 10 ............................. <"_">
+  [ 85] joinstr ................................. <"ig_iconbubble_" & pGameType & "_">
+  [ 86] getprop 1272 ............................ <pOwnGame>
+  [ 89] joinstr ................................. <"ig_iconbubble_" & pGameType & "_" & pOwnGame>
+  [ 90] pushcons 10 ............................. <"_">
+  [ 92] joinstr ................................. <"ig_iconbubble_" & pGameType & "_" & pOwnGame & "_">
+  [ 93] setprop 615 ............................. pMemberName = "ig_iconbubble_" & pGameType & "_" & pOwnGame & "_"
+  [ 96] getprop 611 ............................. <pSize>
+  [ 99] pushcons 2 .............................. <"sh">
+  [101] eq ...................................... <pSize = "sh">
+  [102] jmpifz [114] ............................ if pSize = "sh" then
+  [105] pushcons 14 ............................. <"s_">
+  [107] getprop 615 ............................. <pMemberName>
+  [110] joinstr ................................. <"s_" & pMemberName>
+  [111] setprop 615 ............................. pMemberName = "s_" & pMemberName
+  [114] pushint8 1 .............................. <1>
+  [116] pusharglistnoret 1 ...................... <1>
+  [118] extcall 38 .............................. return 1
+  [120] ret
+end

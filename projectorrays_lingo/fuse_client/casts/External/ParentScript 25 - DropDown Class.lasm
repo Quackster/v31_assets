@@ -1,0 +1,2908 @@
+property pState, pProp, pTextKeys, pTextlist, pShowOrder, pDropMenuImg, pDropActiveBtnImg, pDropDownImg, pLineHeight, pMarginTop, pMarginBottom, pMarginLeft, pAlignment, pOpenDir, pMaxWidth, pDotLineImg, pFont, pFonSize, pSelectedItemNum, pRollOverItem, pLoc, pFixedSize, pOrigWidth, pLastRollOver, pTextWidth, pClickPass, pDelayID, pOnFirstChoice, pDropDownType, pmodel, pOrdering
+
+on define me, tProps
+  [  0] getparam 1 .............................. <tProps>
+  [  2] pusharglist 1 ........................... <tProps>
+  [  4] extcall 499 ............................. <ilk(tProps)>
+  [  7] pushsymb 500 ............................ <#propList>
+  [ 10] nteq .................................... <ilk(tProps) <> #propList>
+  [ 11] jmpifz [ 19] ............................ if ilk(tProps) <> #propList then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 26 .............................. return 0
+  [ 19] getparam 1 .............................. <tProps>
+  [ 21] pushsymb 501 ............................ <#type>
+  [ 24] pusharglist 2 ........................... <tProps, #type>
+  [ 26] objcall 56 .............................. <tProps[#type]>
+  [ 28] getparam 1 .............................. <tProps>
+  [ 30] pushsymb 502 ............................ <#model>
+  [ 33] pusharglist 2 ........................... <tProps, #model>
+  [ 35] objcall 56 .............................. <tProps[#model]>
+  [ 37] joinstr ................................. <tProps[#type] & tProps[#model]>
+  [ 38] pushcons 0 .............................. <".element">
+  [ 40] joinstr ................................. <tProps[#type] & tProps[#model] & ".element">
+  [ 41] setlocal 0 .............................. tField = tProps[#type] & tProps[#model] & ".element"
+  [ 43] pushsymb 504 ............................ <#layout_parser>
+  [ 46] pusharglist 1 ........................... <#layout_parser>
+  [ 48] extcall 60 .............................. <getObject(#layout_parser)>
+  [ 50] getlocal 0 .............................. <tField>
+  [ 52] pusharglist 2 ........................... <getObject(#layout_parser), tField>
+  [ 54] objcall 505 ............................. <getObject(#layout_parser).parse(tField)>
+  [ 57] setprop 503 ............................. pProp = getObject(#layout_parser).parse(tField)
+  [ 60] getprop 503 ............................. <pProp>
+  [ 63] pushzero ................................ <0>
+  [ 64] eq ...................................... <pProp = 0>
+  [ 65] jmpifz [ 73] ............................ if pProp = 0 then
+  [ 68] pushzero ................................ <0>
+  [ 69] pusharglistnoret 1 ...................... <0>
+  [ 71] extcall 26 .............................. return 0
+  [ 73] pushsymb 507 ............................ <#close>
+  [ 76] setprop 506 ............................. pState = #close
+  [ 79] getparam 0 .............................. <me>
+  [ 81] getparam 1 .............................. <tProps>
+  [ 83] pushsymb 35 ............................. <#id>
+  [ 85] pusharglist 2 ........................... <tProps, #id>
+  [ 87] objcall 56 .............................. <tProps[#id]>
+  [ 89] setobjprop 508 .......................... me.pID = tProps[#id]
+  [ 92] getparam 0 .............................. <me>
+  [ 94] getparam 1 .............................. <tProps>
+  [ 96] pushsymb 509 ............................ <#buffer>
+  [ 99] pusharglist 2 ........................... <tProps, #buffer>
+  [101] objcall 56 .............................. <tProps[#buffer]>
+  [103] setobjprop 510 .......................... me.pBuffer = tProps[#buffer]
+  [106] getparam 0 .............................. <me>
+  [108] getparam 1 .............................. <tProps>
+  [110] pushsymb 37 ............................. <#sprite>
+  [112] pusharglist 2 ........................... <tProps, #sprite>
+  [114] objcall 56 .............................. <tProps[#sprite]>
+  [116] setobjprop 36 ........................... me.pSprite = tProps[#sprite]
+  [118] getparam 0 .............................. <me>
+  [120] getparam 0 .............................. <me>
+  [122] getchainedprop 36 ....................... <me.pSprite>
+  [124] getobjprop 511 .......................... <me.pSprite.left>
+  [127] setobjprop 512 .......................... me.pLocX = me.pSprite.left
+  [130] getparam 0 .............................. <me>
+  [132] getparam 0 .............................. <me>
+  [134] getchainedprop 36 ....................... <me.pSprite>
+  [136] getobjprop 513 .......................... <me.pSprite.top>
+  [139] setobjprop 514 .......................... me.pLocY = me.pSprite.top
+  [142] getparam 0 .............................. <me>
+  [144] getparam 1 .............................. <tProps>
+  [146] pushsymb 502 ............................ <#model>
+  [149] pusharglist 2 ........................... <tProps, #model>
+  [151] objcall 56 .............................. <tProps[#model]>
+  [153] setobjprop 515 .......................... me.pmodel = tProps[#model]
+  [156] getparam 1 .............................. <tProps>
+  [158] pushsymb 517 ............................ <#alignment>
+  [161] pusharglist 2 ........................... <tProps, #alignment>
+  [163] objcall 56 .............................. <tProps[#alignment]>
+  [165] setprop 516 ............................. pAlignment = tProps[#alignment]
+  [168] getparam 1 .............................. <tProps>
+  [170] pushsymb 519 ............................ <#keylist>
+  [173] pusharglist 2 ........................... <tProps, #keylist>
+  [175] objcall 56 .............................. <tProps[#keylist]>
+  [177] setprop 518 ............................. pTextKeys = tProps[#keylist]
+  [180] getparam 1 .............................. <tProps>
+  [182] pushsymb 44 ............................. <#width>
+  [184] pusharglist 2 ........................... <tProps, #width>
+  [186] objcall 56 .............................. <tProps[#width]>
+  [188] setprop 520 ............................. pOrigWidth = tProps[#width]
+  [191] getparam 1 .............................. <tProps>
+  [193] pushsymb 522 ............................ <#fixedLineSpace>
+  [196] pusharglist 2 ........................... <tProps, #fixedLineSpace>
+  [198] objcall 56 .............................. <tProps[#fixedLineSpace]>
+  [200] setprop 521 ............................. pLineHeight = tProps[#fixedLineSpace]
+  [203] getparam 1 .............................. <tProps>
+  [205] pushsymb 524 ............................ <#direction>
+  [208] pusharglist 2 ........................... <tProps, #direction>
+  [210] objcall 56 .............................. <tProps[#direction]>
+  [212] setprop 523 ............................. pOpenDir = tProps[#direction]
+  [215] getparam 1 .............................. <tProps>
+  [217] pushsymb 526 ............................ <#maxwidth>
+  [220] pusharglist 2 ........................... <tProps, #maxwidth>
+  [222] objcall 56 .............................. <tProps[#maxwidth]>
+  [224] setprop 525 ............................. pMaxWidth = tProps[#maxwidth]
+  [227] getparam 1 .............................. <tProps>
+  [229] pushsymb 45 ............................. <#height>
+  [231] pusharglist 2 ........................... <tProps, #height>
+  [233] objcall 56 .............................. <tProps[#height]>
+  [235] setprop 521 ............................. pLineHeight = tProps[#height]
+  [238] getparam 1 .............................. <tProps>
+  [240] pushsymb 528 ............................ <#fixedsize>
+  [243] pusharglist 2 ........................... <tProps, #fixedsize>
+  [245] objcall 56 .............................. <tProps[#fixedsize]>
+  [247] setprop 527 ............................. pFixedSize = tProps[#fixedsize]
+  [250] pushint8 1 .............................. <1>
+  [252] setprop 529 ............................. pOrdering = 1
+  [255] getprop 503 ............................. <pProp>
+  [258] pushsymb 530 ............................ <#dropDownType>
+  [261] pusharglist 2 ........................... <pProp, #dropDownType>
+  [263] objcall 56 .............................. <pProp[#dropDownType]>
+  [265] pusharglist 1 ........................... <pProp[#dropDownType]>
+  [267] extcall 21 .............................. <voidp(pProp[#dropDownType])>
+  [269] not ..................................... <not voidp(pProp[#dropDownType])>
+  [270] jmpifz [297] ............................ if not voidp(pProp[#dropDownType]) then / else
+  [273] getprop 503 ............................. <pProp>
+  [276] pushsymb 530 ............................ <#dropDownType>
+  [279] pusharglist 2 ........................... <pProp, #dropDownType>
+  [281] objcall 56 .............................. <pProp[#dropDownType]>
+  [283] pushsymb 532 ............................ <#content>
+  [286] pusharglist 2 ........................... <pProp[#dropDownType], #content>
+  [288] objcall 315 ............................. <pProp[#dropDownType].getProp(#content)>
+  [291] setprop 531 ............................. pDropDownType = pProp[#dropDownType].getProp(#content)
+  [294] jmp [303]
+  [297] pushsymb 533 ............................ <#default>
+  [300] setprop 531 ............................. pDropDownType = #default
+  [303] pusharglist 0 ........................... <[]>
+  [305] pushlist ................................ <[]>
+  [306] setprop 534 ............................. pTextlist = []
+  [309] getprop 518 ............................. <pTextKeys>
+  [312] getobjprop 499 .......................... <pTextKeys.ilk>
+  [315] pushsymb 535 ............................ <#list>
+  [318] nteq .................................... <pTextKeys.ilk <> #list>
+  [319] jmpifz [328] ............................ if pTextKeys.ilk <> #list then
+  [322] pusharglist 0 ........................... <[]>
+  [324] pushlist ................................ <[]>
+  [325] setprop 518 ............................. pTextKeys = []
+  [328] getprop 518 ............................. <pTextKeys>
+  [331] peek 0
+  [333] pusharglist 1
+  [335] extcall 23
+  [337] pushint8 1
+  [339] peek 0
+  [341] peek 2
+  [343] lteq
+  [344] jmpifz [376] ............................ repeat with tKey in pTextKeys
+  [347] peek 2
+  [349] peek 1
+  [351] pusharglist 2
+  [353] extcall 56
+  [355] setlocal 1
+  [357] getprop 534 ............................. <pTextlist>
+  [360] getlocal 1 .............................. <tKey>
+  [362] pusharglist 1 ........................... <tKey>
+  [364] extcall 284 ............................. <getText(tKey)>
+  [367] pusharglistnoret 2 ...................... <pTextlist, getText(tKey)>
+  [369] objcall 135 ............................. pTextlist.add(getText(tKey))
+  [371] pushint8 1
+  [373] add
+  [374] endrepeat [339]
+  [376] pop 3
+  [378] getprop 534 ............................. <pTextlist>
+  [381] getobjprop 23 ........................... <pTextlist.count>
+  [383] pushzero ................................ <0>
+  [384] eq ...................................... <pTextlist.count = 0>
+  [385] jmpifz [397] ............................ if pTextlist.count = 0 then
+  [388] getprop 534 ............................. <pTextlist>
+  [391] pushcons 1 .............................. <"...">
+  [393] pusharglistnoret 2 ...................... <pTextlist, "...">
+  [395] objcall 135 ............................. pTextlist.add("...")
+  [397] pusharglist 0 ........................... <[]>
+  [399] pushlist ................................ <[]>
+  [400] setprop 536 ............................. pShowOrder = []
+  [403] pushint8 1 .............................. <1>
+  [405] setlocal 2
+  [407] getlocal 2
+  [409] getprop 534 ............................. <pTextlist>
+  [412] getobjprop 23 ........................... <pTextlist.count>
+  [414] lteq
+  [415] jmpifz [436] ............................ repeat with i = 1 to pTextlist.count
+  [418] getprop 536 ............................. <pShowOrder>
+  [421] getlocal 2 .............................. <i>
+  [423] pusharglistnoret 2 ...................... <pShowOrder, i>
+  [425] objcall 135 ............................. pShowOrder.add(i)
+  [427] pushint8 1
+  [429] getlocal 2
+  [431] add
+  [432] setlocal 2
+  [434] endrepeat [407]
+  [436] getparam 0 .............................. <me>
+  [438] getobjprop 537 .......................... <me.pPalette>
+  [441] pusharglist 1 ........................... <me.pPalette>
+  [443] extcall 21 .............................. <voidp(me.pPalette)>
+  [445] jmpifz [492] ............................ if voidp(me.pPalette) then / else
+  [448] pushcons 2 .............................. <"interface.palette">
+  [450] pusharglist 1 ........................... <"interface.palette">
+  [452] extcall 405 ............................. <variableExists("interface.palette")>
+  [455] jmpifz [481] ............................ if variableExists("interface.palette") then / else
+  [458] getparam 0 .............................. <me>
+  [460] pushcons 2 .............................. <"interface.palette">
+  [462] pusharglist 1 ........................... <"interface.palette">
+  [464] extcall 399 ............................. <getVariable("interface.palette")>
+  [467] pusharglist 1 ........................... <getVariable("interface.palette")>
+  [469] extcall 54 .............................. <getmemnum(getVariable("interface.palette"))>
+  [471] pusharglist 1 ........................... <getmemnum(getVariable("interface.palette"))>
+  [473] extcall 43 .............................. <member(getmemnum(getVariable("interface.palette")))>
+  [475] setobjprop 537 .......................... me.pPalette = member(getmemnum(getVariable("interface.palette")))
+  [478] jmp [489]
+  [481] getparam 0 .............................. <me>
+  [483] pushsymb 538 ............................ <#systemMac>
+  [486] setobjprop 537 .......................... me.pPalette = #systemMac
+  [489] jmp [522]
+  [492] getparam 0 .............................. <me>
+  [494] getobjprop 537 .......................... <me.pPalette>
+  [497] pusharglist 1 ........................... <me.pPalette>
+  [499] extcall 39 .............................. <stringp(me.pPalette)>
+  [501] jmpifz [522] ............................ if stringp(me.pPalette) then
+  [504] getparam 0 .............................. <me>
+  [506] getparam 0 .............................. <me>
+  [508] getobjprop 537 .......................... <me.pPalette>
+  [511] pusharglist 1 ........................... <me.pPalette>
+  [513] extcall 54 .............................. <getmemnum(me.pPalette)>
+  [515] pusharglist 1 ........................... <getmemnum(me.pPalette)>
+  [517] extcall 43 .............................. <member(getmemnum(me.pPalette))>
+  [519] setobjprop 537 .......................... me.pPalette = member(getmemnum(me.pPalette))
+  [522] getprop 527 ............................. <pFixedSize>
+  [525] pusharglist 1 ........................... <pFixedSize>
+  [527] extcall 21 .............................. <voidp(pFixedSize)>
+  [529] jmpifz [536] ............................ if voidp(pFixedSize) then
+  [532] pushzero ................................ <0>
+  [533] setprop 527 ............................. pFixedSize = 0
+  [536] getprop 525 ............................. <pMaxWidth>
+  [539] pusharglist 1 ........................... <pMaxWidth>
+  [541] extcall 21 .............................. <voidp(pMaxWidth)>
+  [543] jmpifz [552] ............................ if voidp(pMaxWidth) then
+  [546] getprop 520 ............................. <pOrigWidth>
+  [549] setprop 525 ............................. pMaxWidth = pOrigWidth
+  [552] getprop 525 ............................. <pMaxWidth>
+  [555] getprop 520 ............................. <pOrigWidth>
+  [558] lt ...................................... <pMaxWidth < pOrigWidth>
+  [559] jmpifz [568] ............................ if pMaxWidth < pOrigWidth then
+  [562] getprop 520 ............................. <pOrigWidth>
+  [565] setprop 525 ............................. pMaxWidth = pOrigWidth
+  [568] getprop 521 ............................. <pLineHeight>
+  [571] pushint8 2 .............................. <2>
+  [573] mod ..................................... <pLineHeight mod 2>
+  [574] jmpifz [586] ............................ if pLineHeight mod 2 then
+  [577] getprop 521 ............................. <pLineHeight>
+  [580] pushint8 1 .............................. <1>
+  [582] add ..................................... <pLineHeight + 1>
+  [583] setprop 521 ............................. pLineHeight = pLineHeight + 1
+  [586] pushint8 1 .............................. <1>
+  [588] setprop 539 ............................. pSelectedItemNum = 1
+  [591] getparam 0 .............................. <me>
+  [593] getobjprop 515 .......................... <me.pmodel>
+  [596] pushint8 2 .............................. <2>
+  [598] eq ...................................... <me.pmodel = 2>
+  [599] jmpifz [611] ............................ if me.pmodel = 2 then
+  [602] getprop 521 ............................. <pLineHeight>
+  [605] pushint8 1 .............................. <1>
+  [607] sub ..................................... <pLineHeight - 1>
+  [608] setprop 521 ............................. pLineHeight = pLineHeight - 1
+  [611] getparam 0 .............................. <me>
+  [613] pusharglist 0 ........................... <>
+  [615] extcall 33 .............................. <VOID>
+  [617] pushsymb 540 ............................ <#up>
+  [620] pusharglistnoret 3 ...................... <me, VOID, #up>
+  [622] objcall 493 ............................. me.UpdateImageObjects(VOID, #up)
+  [625] getparam 0 .............................. <me>
+  [627] getprop 534 ............................. <pTextlist>
+  [630] pushint8 1 .............................. <1>
+  [632] pushsymb 540 ............................ <#up>
+  [635] pusharglist 4 ........................... <me, pTextlist, 1, #up>
+  [637] objcall 494 ............................. <me.createDropImg(pTextlist, 1, #up)>
+  [640] setprop 541 ............................. pDropMenuImg = me.createDropImg(pTextlist, 1, #up)
+  [643] getparam 0 .............................. <me>
+  [645] getprop 541 ............................. <pDropMenuImg>
+  [648] setobjprop 542 .......................... me.pimage = pDropMenuImg
+  [651] getparam 0 .............................. <me>
+  [653] getparam 0 .............................. <me>
+  [655] getchainedprop 542 ...................... <me.pimage>
+  [658] getobjprop 44 ........................... <me.pimage.width>
+  [660] setobjprop 543 .......................... me.pwidth = me.pimage.width
+  [663] getparam 0 .............................. <me>
+  [665] getchainedprop 542 ...................... <me.pimage>
+  [668] getobjprop 45 ........................... <me.pimage.height>
+  [670] setlocal 3 .............................. pheight = me.pimage.height
+  [672] getparam 0 .............................. <me>
+  [674] getprop 534 ............................. <pTextlist>
+  [677] pushint8 1 .............................. <1>
+  [679] pusharglist 2 ........................... <pTextlist, 1>
+  [681] objcall 56 .............................. <pTextlist[1]>
+  [683] pusharglist 1 ........................... <[pTextlist[1]]>
+  [685] pushlist ................................ <[pTextlist[1]]>
+  [686] pushzero ................................ <0>
+  [687] pushsymb 540 ............................ <#up>
+  [690] pusharglist 4 ........................... <me, [pTextlist[1]], 0, #up>
+  [692] objcall 494 ............................. <me.createDropImg([pTextlist[1]], 0, #up)>
+  [695] setprop 544 ............................. pDropActiveBtnImg = me.createDropImg([pTextlist[1]], 0, #up)
+  [698] getparam 0 .............................. <me>
+  [700] getprop 544 ............................. <pDropActiveBtnImg>
+  [703] setobjprop 542 .......................... me.pimage = pDropActiveBtnImg
+  [706] getparam 0 .............................. <me>
+  [708] getchainedprop 510 ...................... <me.pBuffer>
+  [711] getobjprop 545 .......................... <me.pBuffer.regPoint>
+  [714] setlocal 4 .............................. tTempOffset = me.pBuffer.regPoint
+  [716] getparam 0 .............................. <me>
+  [718] getchainedprop 510 ...................... <me.pBuffer>
+  [721] getparam 0 .............................. <me>
+  [723] getobjprop 542 .......................... <me.pimage>
+  [726] setobjprop 546 .......................... me.pBuffer.image = me.pimage
+  [729] getparam 0 .............................. <me>
+  [731] getchainedprop 510 ...................... <me.pBuffer>
+  [734] getlocal 4 .............................. <tTempOffset>
+  [736] setobjprop 545 .......................... me.pBuffer.regPoint = tTempOffset
+  [739] getparam 0 .............................. <me>
+  [741] getchainedprop 36 ....................... <me.pSprite>
+  [743] getparam 1 .............................. <tProps>
+  [745] pushsymb 547 ............................ <#blend>
+  [748] pusharglist 2 ........................... <tProps, #blend>
+  [750] objcall 56 .............................. <tProps[#blend]>
+  [752] setobjprop 547 .......................... me.pSprite.blend = tProps[#blend]
+  [755] pushint8 1 .............................. <1>
+  [757] pusharglistnoret 1 ...................... <1>
+  [759] extcall 26 .............................. return 1
+  [761] ret
+end
+
+on prepare me
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 0 .............................. <me>
+  [  4] getchainedprop 36 ....................... <me.pSprite>
+  [  6] getobjprop 550 .......................... <me.pSprite.locH>
+  [  9] setobjprop 512 .......................... me.pLocX = me.pSprite.locH
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getchainedprop 36 ....................... <me.pSprite>
+  [ 18] getobjprop 551 .......................... <me.pSprite.locV>
+  [ 21] setobjprop 514 .......................... me.pLocY = me.pSprite.locV
+  [ 24] getprop 516 ............................. <pAlignment>
+  [ 27] peek 0 .................................. case pAlignment of
+  [ 29] pushsymb 552 ............................ <#center>
+  [ 32] eq
+  [ 33] jmpifz [ 62] ............................ (case) #center:
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getparam 0 .............................. <me>
+  [ 40] getobjprop 512 .......................... <me.pLocX>
+  [ 43] getparam 0 .............................. <me>
+  [ 45] getobjprop 543 .......................... <me.pwidth>
+  [ 48] getprop 520 ............................. <pOrigWidth>
+  [ 51] sub ..................................... <me.pwidth - pOrigWidth>
+  [ 52] pushint8 2 .............................. <2>
+  [ 54] div ..................................... <(me.pwidth - pOrigWidth) / 2>
+  [ 55] sub ..................................... <me.pLocX - ((me.pwidth - pOrigWidth) / 2)>
+  [ 56] setobjprop 512 .......................... me.pLocX = me.pLocX - ((me.pwidth - pOrigWidth) / 2)
+  [ 59] jmp [ 91]
+  [ 62] peek 0
+  [ 64] pushsymb 553 ............................ <#right>
+  [ 67] eq
+  [ 68] jmpifz [ 91] ............................ (case) #right:
+  [ 71] getparam 0 .............................. <me>
+  [ 73] getparam 0 .............................. <me>
+  [ 75] getobjprop 512 .......................... <me.pLocX>
+  [ 78] getparam 0 .............................. <me>
+  [ 80] getobjprop 543 .......................... <me.pwidth>
+  [ 83] getprop 520 ............................. <pOrigWidth>
+  [ 86] sub ..................................... <me.pwidth - pOrigWidth>
+  [ 87] sub ..................................... <me.pLocX - (me.pwidth - pOrigWidth)>
+  [ 88] setobjprop 512 .......................... me.pLocX = me.pLocX - (me.pwidth - pOrigWidth)
+  [ 91] pop 1 ................................... end case
+  [ 93] getparam 0 .............................. <me>
+  [ 95] getchainedprop 36 ....................... <me.pSprite>
+  [ 97] getparam 0 .............................. <me>
+  [ 99] getobjprop 512 .......................... <me.pLocX>
+  [102] getparam 0 .............................. <me>
+  [104] getobjprop 514 .......................... <me.pLocY>
+  [107] pusharglist 2 ........................... <me.pLocX, me.pLocY>
+  [109] extcall 554 ............................. <point(me.pLocX, me.pLocY)>
+  [112] setobjprop 555 .......................... me.pSprite.loc = point(me.pLocX, me.pLocY)
+  [115] ret
+end
+
+on Activate me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 36 ....................... <me.pSprite>
+  [  4] pushint8 100 ............................ <100>
+  [  6] setobjprop 547 .......................... me.pSprite.blend = 100
+  [  9] pushint8 1 .............................. <1>
+  [ 11] pusharglistnoret 1 ...................... <1>
+  [ 13] extcall 26 .............................. return 1
+  [ 15] ret
+end
+
+on deactivate me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 36 ....................... <me.pSprite>
+  [  4] pushint8 50 ............................. <50>
+  [  6] setobjprop 547 .......................... me.pSprite.blend = 50
+  [  9] pushint8 1 .............................. <1>
+  [ 11] pusharglistnoret 1 ...................... <1>
+  [ 13] extcall 26 .............................. return 1
+  [ 15] ret
+end
+
+on updateData me, tTextList, tTextKeys, tChosenIndex, tChosenValue
+  [  0] getparam 1 .............................. <tTextList>
+  [  2] pusharglist 1 ........................... <tTextList>
+  [  4] extcall 499 ............................. <ilk(tTextList)>
+  [  7] pushsymb 535 ............................ <#list>
+  [ 10] nteq .................................... <ilk(tTextList) <> #list>
+  [ 11] jmpifz [ 19] ............................ if ilk(tTextList) <> #list then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 26 .............................. return 0
+  [ 19] getparam 2 .............................. <tTextKeys>
+  [ 21] pusharglist 1 ........................... <tTextKeys>
+  [ 23] extcall 499 ............................. <ilk(tTextKeys)>
+  [ 26] pushsymb 535 ............................ <#list>
+  [ 29] nteq .................................... <ilk(tTextKeys) <> #list>
+  [ 30] jmpifz [ 38] ............................ if ilk(tTextKeys) <> #list then
+  [ 33] pushzero ................................ <0>
+  [ 34] pusharglistnoret 1 ...................... <0>
+  [ 36] extcall 26 .............................. return 0
+  [ 38] getparam 1 .............................. <tTextList>
+  [ 40] setprop 534 ............................. pTextlist = tTextList
+  [ 43] getparam 2 .............................. <tTextKeys>
+  [ 45] setprop 518 ............................. pTextKeys = tTextKeys
+  [ 48] pusharglist 0 ........................... <[]>
+  [ 50] pushlist ................................ <[]>
+  [ 51] setprop 536 ............................. pShowOrder = []
+  [ 54] pushint8 1 .............................. <1>
+  [ 56] setlocal 0
+  [ 58] getlocal 0
+  [ 60] getprop 534 ............................. <pTextlist>
+  [ 63] getobjprop 23 ........................... <pTextlist.count>
+  [ 65] lteq
+  [ 66] jmpifz [ 87] ............................ repeat with i = 1 to pTextlist.count
+  [ 69] getprop 536 ............................. <pShowOrder>
+  [ 72] getlocal 0 .............................. <i>
+  [ 74] pusharglistnoret 2 ...................... <pShowOrder, i>
+  [ 76] objcall 135 ............................. pShowOrder.add(i)
+  [ 78] pushint8 1
+  [ 80] getlocal 0
+  [ 82] add
+  [ 83] setlocal 0
+  [ 85] endrepeat [ 58]
+  [ 87] getparam 3 .............................. <tChosenIndex>
+  [ 89] pushzero ................................ <0>
+  [ 90] gt ...................................... <tChosenIndex > 0>
+  [ 91] getparam 3 .............................. <tChosenIndex>
+  [ 93] getprop 536 ............................. <pShowOrder>
+  [ 96] getobjprop 23 ........................... <pShowOrder.count>
+  [ 98] lteq .................................... <tChosenIndex <= pShowOrder.count>
+  [ 99] and ..................................... <(tChosenIndex > 0) and (tChosenIndex <= pShowOrder.count)>
+  [100] jmpifz [108] ............................ if (tChosenIndex > 0) and (tChosenIndex <= pShowOrder.count) then
+  [103] getparam 3 .............................. <tChosenIndex>
+  [105] setprop 539 ............................. pSelectedItemNum = tChosenIndex
+  [108] getparam 3 .............................. <tChosenIndex>
+  [110] getprop 536 ............................. <pShowOrder>
+  [113] getobjprop 23 ........................... <pShowOrder.count>
+  [115] gt ...................................... <tChosenIndex > pShowOrder.count>
+  [116] jmpifz [124] ............................ if tChosenIndex > pShowOrder.count then
+  [119] pushint8 1 .............................. <1>
+  [121] setprop 539 ............................. pSelectedItemNum = 1
+  [124] getparam 4 .............................. <tChosenValue>
+  [126] pusharglist 1 ........................... <tChosenValue>
+  [128] extcall 21 .............................. <voidp(tChosenValue)>
+  [130] not ..................................... <not voidp(tChosenValue)>
+  [131] jmpifz [143] ............................ if not voidp(tChosenValue) then
+  [134] getparam 0 .............................. <me>
+  [136] getparam 4 .............................. <tChosenValue>
+  [138] pusharglistnoret 2 ...................... <me, tChosenValue>
+  [140] objcall 483 ............................. me.setSelection(tChosenValue)
+  [143] getparam 0 .............................. <me>
+  [145] getprop 534 ............................. <pTextlist>
+  [148] getprop 539 ............................. <pSelectedItemNum>
+  [151] pusharglist 2 ........................... <pTextlist, pSelectedItemNum>
+  [153] objcall 56 .............................. <pTextlist[pSelectedItemNum]>
+  [155] pusharglist 1 ........................... <[pTextlist[pSelectedItemNum]]>
+  [157] pushlist ................................ <[pTextlist[pSelectedItemNum]]>
+  [158] pushzero ................................ <0>
+  [159] pushsymb 540 ............................ <#up>
+  [162] pusharglist 4 ........................... <me, [pTextlist[pSelectedItemNum]], 0, #up>
+  [164] objcall 494 ............................. <me.createDropImg([pTextlist[pSelectedItemNum]], 0, #up)>
+  [167] setprop 544 ............................. pDropActiveBtnImg = me.createDropImg([pTextlist[pSelectedItemNum]], 0, #up)
+  [170] getparam 0 .............................. <me>
+  [172] getparam 0 .............................. <me>
+  [174] getobjprop 544 .......................... <me.pDropActiveBtnImg>
+  [177] setobjprop 542 .......................... me.pimage = me.pDropActiveBtnImg
+  [180] getparam 0 .............................. <me>
+  [182] pusharglistnoret 1 ...................... <me>
+  [184] objcall 492 ............................. me.render()
+  [187] pushint8 1 .............................. <1>
+  [189] pusharglistnoret 1 ...................... <1>
+  [191] extcall 26 .............................. return 1
+  [193] ret
+end
+
+on getSelection me, tReturnType
+  [  0] getparam 1 .............................. <tReturnType>
+  [  2] pushsymb 560 ............................ <#text>
+  [  5] eq ...................................... <tReturnType = #text>
+  [  6] jmpifz [ 33] ............................ if tReturnType = #text then / else
+  [  9] getprop 534 ............................. <pTextlist>
+  [ 12] getprop 536 ............................. <pShowOrder>
+  [ 15] getprop 539 ............................. <pSelectedItemNum>
+  [ 18] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [ 20] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [ 22] pusharglist 2 ........................... <pTextlist, pShowOrder[pSelectedItemNum]>
+  [ 24] objcall 56 .............................. <pTextlist[pShowOrder[pSelectedItemNum]]>
+  [ 26] pusharglistnoret 1 ...................... <pTextlist[pShowOrder[pSelectedItemNum]]>
+  [ 28] extcall 26 .............................. return pTextlist[pShowOrder[pSelectedItemNum]]
+  [ 30] jmp [ 63]
+  [ 33] getparam 1 .............................. <tReturnType>
+  [ 35] pushsymb 561 ............................ <#key>
+  [ 38] eq ...................................... <tReturnType = #key>
+  [ 39] jmpifz [ 63] ............................ if tReturnType = #key then
+  [ 42] getprop 518 ............................. <pTextKeys>
+  [ 45] getprop 536 ............................. <pShowOrder>
+  [ 48] getprop 539 ............................. <pSelectedItemNum>
+  [ 51] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [ 53] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [ 55] pusharglist 2 ........................... <pTextKeys, pShowOrder[pSelectedItemNum]>
+  [ 57] objcall 56 .............................. <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [ 59] pusharglistnoret 1 ...................... <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [ 61] extcall 26 .............................. return pTextKeys[pShowOrder[pSelectedItemNum]]
+  [ 63] getprop 518 ............................. <pTextKeys>
+  [ 66] getprop 536 ............................. <pShowOrder>
+  [ 69] getprop 539 ............................. <pSelectedItemNum>
+  [ 72] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [ 74] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [ 76] pusharglist 2 ........................... <pTextKeys, pShowOrder[pSelectedItemNum]>
+  [ 78] objcall 56 .............................. <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [ 80] pusharglistnoret 1 ...................... <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [ 82] extcall 26 .............................. return pTextKeys[pShowOrder[pSelectedItemNum]]
+  [ 84] ret
+end
+
+on setSelection me, tSelNumOrStr, tUpdate
+  [  0] getprop 539 ............................. <pSelectedItemNum>
+  [  3] setlocal 0 .............................. tEarlierSelection = pSelectedItemNum
+  [  5] getprop 518 ............................. <pTextKeys>
+  [  8] pusharglist 1 ........................... <pTextKeys>
+  [ 10] extcall 55 .............................. <listp(pTextKeys)>
+  [ 12] not ..................................... <not listp(pTextKeys)>
+  [ 13] jmpifz [ 33] ............................ if not listp(pTextKeys) then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 3 .............................. <"pTextKeys is not a list!">
+  [ 20] pushsymb 486 ............................ <#arrangeTextList>
+  [ 23] pushsymb 41 ............................. <#major>
+  [ 25] pusharglist 4 ........................... <me, "pTextKeys is not a list!", #arrangeTextList, #major>
+  [ 27] extcall 40 .............................. <error(me, "pTextKeys is not a list!", #arrangeTextList, #major)>
+  [ 29] pusharglistnoret 1 ...................... <error(me, "pTextKeys is not a list!", #arrangeTextList, #major)>
+  [ 31] extcall 26 .............................. return error(me, "pTextKeys is not a list!", #arrangeTextList, #major)
+  [ 33] getprop 536 ............................. <pShowOrder>
+  [ 36] pusharglist 1 ........................... <pShowOrder>
+  [ 38] extcall 55 .............................. <listp(pShowOrder)>
+  [ 40] not ..................................... <not listp(pShowOrder)>
+  [ 41] jmpifz [ 61] ............................ if not listp(pShowOrder) then
+  [ 44] getparam 0 .............................. <me>
+  [ 46] pushcons 4 .............................. <"pShowOrder is not a list!">
+  [ 48] pushsymb 486 ............................ <#arrangeTextList>
+  [ 51] pushsymb 41 ............................. <#major>
+  [ 53] pusharglist 4 ........................... <me, "pShowOrder is not a list!", #arrangeTextList, #major>
+  [ 55] extcall 40 .............................. <error(me, "pShowOrder is not a list!", #arrangeTextList, #major)>
+  [ 57] pusharglistnoret 1 ...................... <error(me, "pShowOrder is not a list!", #arrangeTextList, #major)>
+  [ 59] extcall 26 .............................. return error(me, "pShowOrder is not a list!", #arrangeTextList, #major)
+  [ 61] getparam 1 .............................. <tSelNumOrStr>
+  [ 63] pusharglist 1 ........................... <tSelNumOrStr>
+  [ 65] extcall 39 .............................. <stringp(tSelNumOrStr)>
+  [ 67] jmpifz [104] ............................ if stringp(tSelNumOrStr) then / else
+  [ 70] getprop 534 ............................. <pTextlist>
+  [ 73] getparam 1 .............................. <tSelNumOrStr>
+  [ 75] pusharglist 2 ........................... <pTextlist, tSelNumOrStr>
+  [ 77] objcall 563 ............................. <pTextlist.getPos(tSelNumOrStr)>
+  [ 80] setlocal 1 .............................. tSelNum = pTextlist.getPos(tSelNumOrStr)
+  [ 82] getlocal 1 .............................. <tSelNum>
+  [ 84] pushzero ................................ <0>
+  [ 85] eq ...................................... <tSelNum = 0>
+  [ 86] jmpifz [101] ............................ if tSelNum = 0 then
+  [ 89] getprop 518 ............................. <pTextKeys>
+  [ 92] getparam 1 .............................. <tSelNumOrStr>
+  [ 94] pusharglist 2 ........................... <pTextKeys, tSelNumOrStr>
+  [ 96] objcall 563 ............................. <pTextKeys.getPos(tSelNumOrStr)>
+  [ 99] setlocal 1 .............................. tSelNum = pTextKeys.getPos(tSelNumOrStr)
+  [101] jmp [108]
+  [104] getparam 1 .............................. <tSelNumOrStr>
+  [106] setlocal 1 .............................. tSelNum = tSelNumOrStr
+  [108] getlocal 1 .............................. <tSelNum>
+  [110] pushzero ................................ <0>
+  [111] lteq .................................... <tSelNum <= 0>
+  [112] jmpifz [120] ............................ if tSelNum <= 0 then
+  [115] pushzero ................................ <0>
+  [116] pusharglistnoret 1 ...................... <0>
+  [118] extcall 26 .............................. return 0
+  [120] getprop 536 ............................. <pShowOrder>
+  [123] getlocal 1 .............................. <tSelNum>
+  [125] pusharglist 2 ........................... <pShowOrder, tSelNum>
+  [127] objcall 563 ............................. <pShowOrder.getPos(tSelNum)>
+  [130] setprop 539 ............................. pSelectedItemNum = pShowOrder.getPos(tSelNum)
+  [133] getprop 539 ............................. <pSelectedItemNum>
+  [136] not ..................................... <not pSelectedItemNum>
+  [137] pushzero ................................ <0>
+  [138] gt ...................................... <not pSelectedItemNum > 0>
+  [139] jmpifz [147] ............................ if not pSelectedItemNum > 0 then
+  [142] pushint8 1 .............................. <1>
+  [144] setprop 539 ............................. pSelectedItemNum = 1
+  [147] getlocal 0 .............................. <tEarlierSelection>
+  [149] getprop 539 ............................. <pSelectedItemNum>
+  [152] eq ...................................... <tEarlierSelection = pSelectedItemNum>
+  [153] jmpifz [162] ............................ if tEarlierSelection = pSelectedItemNum then
+  [156] pushint8 1 .............................. <1>
+  [158] pusharglistnoret 1 ...................... <1>
+  [160] extcall 26 .............................. return 1
+  [162] getparam 2 .............................. <tUpdate>
+  [164] jmpifz [236] ............................ if tUpdate then
+  [167] getparam 0 .............................. <me>
+  [169] pushsymb 564 ............................ <#choose>
+  [172] pusharglistnoret 2 ...................... <me, #choose>
+  [174] objcall 486 ............................. me.arrangeTextList(#choose)
+  [177] getparam 0 .............................. <me>
+  [179] getprop 534 ............................. <pTextlist>
+  [182] getprop 536 ............................. <pShowOrder>
+  [185] getprop 539 ............................. <pSelectedItemNum>
+  [188] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [190] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [192] pusharglist 2 ........................... <pTextlist, pShowOrder[pSelectedItemNum]>
+  [194] objcall 56 .............................. <pTextlist[pShowOrder[pSelectedItemNum]]>
+  [196] pusharglist 1 ........................... <[pTextlist[pShowOrder[pSelectedItemNum]]]>
+  [198] pushlist ................................ <[pTextlist[pShowOrder[pSelectedItemNum]]]>
+  [199] pushzero ................................ <0>
+  [200] pushsymb 540 ............................ <#up>
+  [203] pusharglist 4 ........................... <me, [pTextlist[pShowOrder[pSelectedItemNum]]], 0, #up>
+  [205] objcall 494 ............................. <me.createDropImg([pTextlist[pShowOrder[pSelectedItemNum]]], 0, #up)>
+  [208] setprop 544 ............................. pDropActiveBtnImg = me.createDropImg([pTextlist[pShowOrder[pSelectedItemNum]]], 0, #up)
+  [211] getparam 0 .............................. <me>
+  [213] getprop 544 ............................. <pDropActiveBtnImg>
+  [216] setobjprop 542 .......................... me.pimage = pDropActiveBtnImg
+  [219] getparam 0 .............................. <me>
+  [221] getchainedprop 36 ....................... <me.pSprite>
+  [223] getprop 565 ............................. <pLoc>
+  [226] setobjprop 555 .......................... me.pSprite.loc = pLoc
+  [229] getparam 0 .............................. <me>
+  [231] pusharglistnoret 1 ...................... <me>
+  [233] objcall 492 ............................. me.render()
+  [236] pushint8 1 .............................. <1>
+  [238] pusharglistnoret 1 ...................... <1>
+  [240] extcall 26 .............................. return 1
+  [242] ret
+end
+
+on setShowOrder me, tStyle, tFirstNum, tDeleteOne, tOpenDir
+  [  0] getprop 529 ............................. <pOrdering>
+  [  3] not ..................................... <not pOrdering>
+  [  4] jmpifz [ 13] ............................ if not pOrdering then
+  [  7] pushint8 1 .............................. <1>
+  [  9] pusharglistnoret 1 ...................... <1>
+  [ 11] extcall 26 .............................. return 1
+  [ 13] getprop 536 ............................. <pShowOrder>
+  [ 16] pusharglist 1 ........................... <pShowOrder>
+  [ 18] extcall 55 .............................. <listp(pShowOrder)>
+  [ 20] not ..................................... <not listp(pShowOrder)>
+  [ 21] jmpifz [ 41] ............................ if not listp(pShowOrder) then
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pushcons 4 .............................. <"pShowOrder is not a list!">
+  [ 28] pushsymb 486 ............................ <#arrangeTextList>
+  [ 31] pushsymb 41 ............................. <#major>
+  [ 33] pusharglist 4 ........................... <me, "pShowOrder is not a list!", #arrangeTextList, #major>
+  [ 35] extcall 40 .............................. <error(me, "pShowOrder is not a list!", #arrangeTextList, #major)>
+  [ 37] pusharglistnoret 1 ...................... <error(me, "pShowOrder is not a list!", #arrangeTextList, #major)>
+  [ 39] extcall 26 .............................. return error(me, "pShowOrder is not a list!", #arrangeTextList, #major)
+  [ 41] getprop 536 ............................. <pShowOrder>
+  [ 44] getprop 539 ............................. <pSelectedItemNum>
+  [ 47] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [ 49] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [ 51] setlocal 0 .............................. tChoice = pShowOrder[pSelectedItemNum]
+  [ 53] getparam 1 .............................. <tStyle>
+  [ 55] peek 0 .................................. case tStyle of
+  [ 57] pushsymb 570 ............................ <#normal>
+  [ 60] eq
+  [ 61] jmpifz [ 99] ............................ (case) #normal:
+  [ 64] pushint8 1 .............................. <1>
+  [ 66] setlocal 1
+  [ 68] getlocal 1
+  [ 70] getprop 534 ............................. <pTextlist>
+  [ 73] getobjprop 23 ........................... <pTextlist.count>
+  [ 75] lteq
+  [ 76] jmpifz [ 99] ............................ repeat with i = 1 to pTextlist.count
+  [ 79] getprop 536 ............................. <pShowOrder>
+  [ 82] getlocal 1 .............................. <i>
+  [ 84] getlocal 1 .............................. <i>
+  [ 86] pusharglistnoret 3 ...................... <pShowOrder, i, i>
+  [ 88] objcall 25 .............................. pShowOrder[i] = i
+  [ 90] pushint8 1
+  [ 92] getlocal 1
+  [ 94] add
+  [ 95] setlocal 1
+  [ 97] endrepeat [ 68]
+  [ 99] pop 1
+  [101] getparam 2 .............................. <tFirstNum>
+  [103] pushzero ................................ <0>
+  [104] gt ...................................... <tFirstNum > 0>
+  [105] jmpifz [194] ............................ if tFirstNum > 0 then
+  [108] getparam 4 .............................. <tOpenDir>
+  [110] pushsymb 571 ............................ <#down>
+  [113] eq ...................................... <tOpenDir = #down>
+  [114] jmpifz [154] ............................ if tOpenDir = #down then / else
+  [117] getprop 536 ............................. <pShowOrder>
+  [120] getparam 2 .............................. <tFirstNum>
+  [122] pusharglist 2 ........................... <pShowOrder, tFirstNum>
+  [124] objcall 563 ............................. <pShowOrder.getPos(tFirstNum)>
+  [127] setlocal 2 .............................. tTempPlace = pShowOrder.getPos(tFirstNum)
+  [129] getprop 536 ............................. <pShowOrder>
+  [132] getlocal 2 .............................. <tTempPlace>
+  [134] pusharglistnoret 2 ...................... <pShowOrder, tTempPlace>
+  [136] objcall 572 ............................. pShowOrder.deleteAt(tTempPlace)
+  [139] getprop 536 ............................. <pShowOrder>
+  [142] pushint8 1 .............................. <1>
+  [144] getparam 2 .............................. <tFirstNum>
+  [146] pusharglistnoret 3 ...................... <pShowOrder, 1, tFirstNum>
+  [148] objcall 573 ............................. pShowOrder.addAt(1, tFirstNum)
+  [151] jmp [194]
+  [154] getprop 536 ............................. <pShowOrder>
+  [157] getparam 2 .............................. <tFirstNum>
+  [159] pusharglist 2 ........................... <pShowOrder, tFirstNum>
+  [161] objcall 563 ............................. <pShowOrder.getPos(tFirstNum)>
+  [164] setlocal 2 .............................. tTempPlace = pShowOrder.getPos(tFirstNum)
+  [166] getprop 536 ............................. <pShowOrder>
+  [169] getlocal 2 .............................. <tTempPlace>
+  [171] pusharglistnoret 2 ...................... <pShowOrder, tTempPlace>
+  [173] objcall 572 ............................. pShowOrder.deleteAt(tTempPlace)
+  [176] getprop 536 ............................. <pShowOrder>
+  [179] getprop 536 ............................. <pShowOrder>
+  [182] getobjprop 23 ........................... <pShowOrder.count>
+  [184] pushint8 1 .............................. <1>
+  [186] add ..................................... <pShowOrder.count + 1>
+  [187] getparam 2 .............................. <tFirstNum>
+  [189] pusharglistnoret 3 ...................... <pShowOrder, pShowOrder.count + 1, tFirstNum>
+  [191] objcall 573 ............................. pShowOrder.addAt(pShowOrder.count + 1, tFirstNum)
+  [194] getparam 3 .............................. <tDeleteOne>
+  [196] pushzero ................................ <0>
+  [197] gt ...................................... <tDeleteOne > 0>
+  [198] jmpifz [211] ............................ if tDeleteOne > 0 then
+  [201] getprop 536 ............................. <pShowOrder>
+  [204] getparam 3 .............................. <tDeleteOne>
+  [206] pusharglistnoret 2 ...................... <pShowOrder, tDeleteOne>
+  [208] objcall 574 ............................. pShowOrder.deleteOne(tDeleteOne)
+  [211] getprop 536 ............................. <pShowOrder>
+  [214] getlocal 0 .............................. <tChoice>
+  [216] pusharglist 2 ........................... <pShowOrder, tChoice>
+  [218] objcall 563 ............................. <pShowOrder.getPos(tChoice)>
+  [221] setprop 539 ............................. pSelectedItemNum = pShowOrder.getPos(tChoice)
+  [224] pushzero ................................ <0>
+  [225] pusharglistnoret 1 ...................... <0>
+  [227] extcall 26 .............................. return 0
+  [229] ret
+end
+
+on setOrdering me, tMode
+  [  0] getparam 1 .............................. <tMode>
+  [  2] setprop 529 ............................. pOrdering = tMode
+  [  5] pushint8 1 .............................. <1>
+  [  7] pusharglistnoret 1 ...................... <1>
+  [  9] extcall 26 .............................. return 1
+  [ 11] ret
+end
+
+on arrangeTextList me, tStyle
+  [  0] getprop 536 ............................. <pShowOrder>
+  [  3] pusharglist 1 ........................... <pShowOrder>
+  [  5] extcall 55 .............................. <listp(pShowOrder)>
+  [  7] not ..................................... <not listp(pShowOrder)>
+  [  8] jmpifz [ 28] ............................ if not listp(pShowOrder) then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushcons 4 .............................. <"pShowOrder is not a list!">
+  [ 15] pushsymb 486 ............................ <#arrangeTextList>
+  [ 18] pushsymb 41 ............................. <#major>
+  [ 20] pusharglist 4 ........................... <me, "pShowOrder is not a list!", #arrangeTextList, #major>
+  [ 22] extcall 40 .............................. <error(me, "pShowOrder is not a list!", #arrangeTextList, #major)>
+  [ 24] pusharglistnoret 1 ...................... <error(me, "pShowOrder is not a list!", #arrangeTextList, #major)>
+  [ 26] extcall 26 .............................. return error(me, "pShowOrder is not a list!", #arrangeTextList, #major)
+  [ 28] getprop 531 ............................. <pDropDownType>
+  [ 31] pushsymb 582 ............................ <#titleWithCancel>
+  [ 34] eq ...................................... <pDropDownType = #titleWithCancel>
+  [ 35] jmpifz [167] ............................ if pDropDownType = #titleWithCancel then
+  [ 38] getparam 1 .............................. <tStyle>
+  [ 40] peek 0 .................................. case tStyle of
+  [ 42] pushsymb 583 ............................ <#open>
+  [ 45] eq
+  [ 46] jmpifz [125] ............................ (case) #open:
+  [ 49] getprop 536 ............................. <pShowOrder>
+  [ 52] getprop 539 ............................. <pSelectedItemNum>
+  [ 55] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [ 57] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [ 59] pushint8 2 .............................. <2>
+  [ 61] gt ...................................... <pShowOrder[pSelectedItemNum] > 2>
+  [ 62] jmpifz [ 90] ............................ if pShowOrder[pSelectedItemNum] > 2 then / else
+  [ 65] getparam 0 .............................. <me>
+  [ 67] pushsymb 570 ............................ <#normal>
+  [ 70] getprop 536 ............................. <pShowOrder>
+  [ 73] getprop 539 ............................. <pSelectedItemNum>
+  [ 76] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [ 78] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] pusharglistnoret 4 ...................... <me, #normal, pShowOrder[pSelectedItemNum], 1>
+  [ 84] objcall 484 ............................. me.setShowOrder(#normal, pShowOrder[pSelectedItemNum], 1)
+  [ 87] jmp [104]
+  [ 90] getparam 0 .............................. <me>
+  [ 92] pushsymb 570 ............................ <#normal>
+  [ 95] pushint8 1 .............................. <1>
+  [ 97] pushint8 2 .............................. <2>
+  [ 99] pusharglistnoret 4 ...................... <me, #normal, 1, 2>
+  [101] objcall 484 ............................. me.setShowOrder(#normal, 1, 2)
+  [104] getparam 0 .............................. <me>
+  [106] getprop 534 ............................. <pTextlist>
+  [109] pushint8 1 .............................. <1>
+  [111] pushsymb 540 ............................ <#up>
+  [114] pusharglist 4 ........................... <me, pTextlist, 1, #up>
+  [116] objcall 494 ............................. <me.createDropImg(pTextlist, 1, #up)>
+  [119] setprop 541 ............................. pDropMenuImg = me.createDropImg(pTextlist, 1, #up)
+  [122] jmp [165]
+  [125] peek 0
+  [127] pushsymb 564 ............................ <#choose>
+  [130] eq
+  [131] jmpifz [165] ............................ (case) #choose:
+  [134] getprop 536 ............................. <pShowOrder>
+  [137] getprop 539 ............................. <pSelectedItemNum>
+  [140] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [142] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [144] pushint8 2 .............................. <2>
+  [146] lteq .................................... <pShowOrder[pSelectedItemNum] <= 2>
+  [147] jmpifz [165] ............................ if pShowOrder[pSelectedItemNum] <= 2 then
+  [150] getparam 0 .............................. <me>
+  [152] pushsymb 570 ............................ <#normal>
+  [155] pusharglistnoret 2 ...................... <me, #normal>
+  [157] objcall 484 ............................. me.setShowOrder(#normal)
+  [160] pushint8 1 .............................. <1>
+  [162] setprop 539 ............................. pSelectedItemNum = 1
+  [165] pop 1 ................................... end case
+  [167] getprop 531 ............................. <pDropDownType>
+  [170] pushsymb 533 ............................ <#default>
+  [173] eq ...................................... <pDropDownType = #default>
+  [174] getprop 523 ............................. <pOpenDir>
+  [177] pushsymb 540 ............................ <#up>
+  [180] eq ...................................... <pOpenDir = #up>
+  [181] and ..................................... <(pDropDownType = #default) and (pOpenDir = #up)>
+  [182] jmpifz [271] ............................ if (pDropDownType = #default) and (pOpenDir = #up) then
+  [185] getparam 1 .............................. <tStyle>
+  [187] peek 0 .................................. case tStyle of
+  [189] pushsymb 583 ............................ <#open>
+  [192] eq
+  [193] jmpifz [237] ............................ (case) #open:
+  [196] getparam 0 .............................. <me>
+  [198] pushsymb 570 ............................ <#normal>
+  [201] getprop 536 ............................. <pShowOrder>
+  [204] getprop 539 ............................. <pSelectedItemNum>
+  [207] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [209] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [211] pusharglistnoret 3 ...................... <me, #normal, pShowOrder[pSelectedItemNum]>
+  [213] objcall 484 ............................. me.setShowOrder(#normal, pShowOrder[pSelectedItemNum])
+  [216] getparam 0 .............................. <me>
+  [218] getprop 534 ............................. <pTextlist>
+  [221] pushint8 1 .............................. <1>
+  [223] pushsymb 540 ............................ <#up>
+  [226] pusharglist 4 ........................... <me, pTextlist, 1, #up>
+  [228] objcall 494 ............................. <me.createDropImg(pTextlist, 1, #up)>
+  [231] setprop 541 ............................. pDropMenuImg = me.createDropImg(pTextlist, 1, #up)
+  [234] jmp [269]
+  [237] peek 0
+  [239] pushsymb 564 ............................ <#choose>
+  [242] eq
+  [243] jmpifz [269] ............................ (case) #choose:
+  [246] getparam 0 .............................. <me>
+  [248] pushsymb 570 ............................ <#normal>
+  [251] getprop 536 ............................. <pShowOrder>
+  [254] getprop 539 ............................. <pSelectedItemNum>
+  [257] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [259] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [261] pushsymb 571 ............................ <#down>
+  [264] pusharglistnoret 4 ...................... <me, #normal, pShowOrder[pSelectedItemNum], #down>
+  [266] objcall 484 ............................. me.setShowOrder(#normal, pShowOrder[pSelectedItemNum], #down)
+  [269] pop 1 ................................... end case
+  [271] getprop 531 ............................. <pDropDownType>
+  [274] pushsymb 533 ............................ <#default>
+  [277] eq ...................................... <pDropDownType = #default>
+  [278] getprop 523 ............................. <pOpenDir>
+  [281] pushsymb 571 ............................ <#down>
+  [284] eq ...................................... <pOpenDir = #down>
+  [285] and ..................................... <(pDropDownType = #default) and (pOpenDir = #down)>
+  [286] jmpifz [382] ............................ if (pDropDownType = #default) and (pOpenDir = #down) then
+  [289] getparam 1 .............................. <tStyle>
+  [291] peek 0 .................................. case tStyle of
+  [293] pushsymb 583 ............................ <#open>
+  [296] eq
+  [297] jmpifz [348] ............................ (case) #open:
+  [300] getparam 0 .............................. <me>
+  [302] pushsymb 570 ............................ <#normal>
+  [305] getprop 536 ............................. <pShowOrder>
+  [308] getprop 539 ............................. <pSelectedItemNum>
+  [311] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [313] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [315] pusharglist 0 ........................... <>
+  [317] extcall 33 .............................. <VOID>
+  [319] pushsymb 571 ............................ <#down>
+  [322] pusharglistnoret 5 ...................... <me, #normal, pShowOrder[pSelectedItemNum], VOID, #down>
+  [324] objcall 484 ............................. me.setShowOrder(#normal, pShowOrder[pSelectedItemNum], VOID, #down)
+  [327] getparam 0 .............................. <me>
+  [329] getprop 534 ............................. <pTextlist>
+  [332] pushint8 1 .............................. <1>
+  [334] pushsymb 540 ............................ <#up>
+  [337] pusharglist 4 ........................... <me, pTextlist, 1, #up>
+  [339] objcall 494 ............................. <me.createDropImg(pTextlist, 1, #up)>
+  [342] setprop 541 ............................. pDropMenuImg = me.createDropImg(pTextlist, 1, #up)
+  [345] jmp [380]
+  [348] peek 0
+  [350] pushsymb 564 ............................ <#choose>
+  [353] eq
+  [354] jmpifz [380] ............................ (case) #choose:
+  [357] getparam 0 .............................. <me>
+  [359] pushsymb 570 ............................ <#normal>
+  [362] getprop 536 ............................. <pShowOrder>
+  [365] getprop 539 ............................. <pSelectedItemNum>
+  [368] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [370] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [372] pushsymb 571 ............................ <#down>
+  [375] pusharglistnoret 4 ...................... <me, #normal, pShowOrder[pSelectedItemNum], #down>
+  [377] objcall 484 ............................. me.setShowOrder(#normal, pShowOrder[pSelectedItemNum], #down)
+  [380] pop 1 ................................... end case
+  [382] ret
+end
+
+on getProperty me, tProp
+  [  0] getparam 1 .............................. <tProp>
+  [  2] peek 0 .................................. case tProp of
+  [  4] pushsymb 44 ............................. <#width>
+  [  6] eq
+  [  7] jmpifz [ 25] ............................ (case) #width:
+  [ 10] pop 1
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getchainedprop 36 ....................... <me.pSprite>
+  [ 16] getobjprop 44 ........................... <me.pSprite.width>
+  [ 18] pusharglistnoret 1 ...................... <me.pSprite.width>
+  [ 20] extcall 26 .............................. return me.pSprite.width
+  [ 22] jmp [208]
+  [ 25] peek 0
+  [ 27] pushsymb 45 ............................. <#height>
+  [ 29] eq
+  [ 30] jmpifz [ 48] ............................ (case) #height:
+  [ 33] pop 1
+  [ 35] getparam 0 .............................. <me>
+  [ 37] getchainedprop 36 ....................... <me.pSprite>
+  [ 39] getobjprop 45 ........................... <me.pSprite.height>
+  [ 41] pusharglistnoret 1 ...................... <me.pSprite.height>
+  [ 43] extcall 26 .............................. return me.pSprite.height
+  [ 45] jmp [208]
+  [ 48] peek 0
+  [ 50] pushsymb 584 ............................ <#locX>
+  [ 53] eq
+  [ 54] jmpifz [ 71] ............................ (case) #locX:
+  [ 57] pop 1
+  [ 59] getparam 0 .............................. <me>
+  [ 61] getobjprop 512 .......................... <me.pLocX>
+  [ 64] pusharglistnoret 1 ...................... <me.pLocX>
+  [ 66] extcall 26 .............................. return me.pLocX
+  [ 68] jmp [208]
+  [ 71] peek 0
+  [ 73] pushsymb 585 ............................ <#locY>
+  [ 76] eq
+  [ 77] jmpifz [ 94] ............................ (case) #locY:
+  [ 80] pop 1
+  [ 82] getparam 0 .............................. <me>
+  [ 84] getobjprop 514 .......................... <me.pLocY>
+  [ 87] pusharglistnoret 1 ...................... <me.pLocY>
+  [ 89] extcall 26 .............................. return me.pLocY
+  [ 91] jmp [208]
+  [ 94] peek 0
+  [ 96] pushsymb 586 ............................ <#depth>
+  [ 99] eq
+  [100] jmpifz [120] ............................ (case) #depth:
+  [103] pop 1
+  [105] getparam 0 .............................. <me>
+  [107] getchainedprop 542 ...................... <me.pimage>
+  [110] getobjprop 586 .......................... <me.pimage.depth>
+  [113] pusharglistnoret 1 ...................... <me.pimage.depth>
+  [115] extcall 26 .............................. return me.pimage.depth
+  [117] jmp [208]
+  [120] peek 0
+  [122] pushsymb 547 ............................ <#blend>
+  [125] eq
+  [126] jmpifz [145] ............................ (case) #blend:
+  [129] pop 1
+  [131] getparam 0 .............................. <me>
+  [133] getchainedprop 36 ....................... <me.pSprite>
+  [135] getobjprop 547 .......................... <me.pSprite.blend>
+  [138] pusharglistnoret 1 ...................... <me.pSprite.blend>
+  [140] extcall 26 .............................. return me.pSprite.blend
+  [142] jmp [208]
+  [145] peek 0
+  [147] pushsymb 587 ............................ <#selection>
+  [150] eq
+  [151] jmpifz [180] ............................ (case) #selection:
+  [154] pop 1
+  [156] getprop 518 ............................. <pTextKeys>
+  [159] getprop 536 ............................. <pShowOrder>
+  [162] getprop 539 ............................. <pSelectedItemNum>
+  [165] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [167] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [169] pusharglist 2 ........................... <pTextKeys, pShowOrder[pSelectedItemNum]>
+  [171] objcall 56 .............................. <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [173] pusharglistnoret 1 ...................... <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [175] extcall 26 .............................. return pTextKeys[pShowOrder[pSelectedItemNum]]
+  [177] jmp [208]
+  [180] peek 0
+  [182] pushsymb 37 ............................. <#sprite>
+  [184] eq
+  [185] jmpifz [201] ............................ (case) #sprite:
+  [188] pop 1
+  [190] getparam 0 .............................. <me>
+  [192] getobjprop 36 ........................... <me.pSprite>
+  [194] pusharglistnoret 1 ...................... <me.pSprite>
+  [196] extcall 26 .............................. return me.pSprite
+  [198] jmp [208] ............................... (case) otherwise:
+  [201] pop 1
+  [203] pushzero ................................ <0>
+  [204] pusharglistnoret 1 ...................... <0>
+  [206] extcall 26 .............................. return 0
+  [208] pop 1 ................................... end case
+  [210] ret
+end
+
+on openMenu me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 583 ............................ <#open>
+  [  5] pusharglistnoret 2 ...................... <me, #open>
+  [  7] objcall 486 ............................. me.arrangeTextList(#open)
+  [ 10] getparam 0 .............................. <me>
+  [ 12] getprop 541 ............................. <pDropMenuImg>
+  [ 15] setobjprop 542 .......................... me.pimage = pDropMenuImg
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getchainedprop 36 ....................... <me.pSprite>
+  [ 22] getobjprop 555 .......................... <me.pSprite.loc>
+  [ 25] setprop 565 ............................. pLoc = me.pSprite.loc
+  [ 28] getprop 523 ............................. <pOpenDir>
+  [ 31] peek 0 .................................. case pOpenDir of
+  [ 33] pushsymb 588 ............................ <#lastselected>
+  [ 36] eq
+  [ 37] jmpifz [ 70] ............................ (case) #lastselected:
+  [ 40] getparam 0 .............................. <me>
+  [ 42] getchainedprop 36 ....................... <me.pSprite>
+  [ 44] getprop 565 ............................. <pLoc>
+  [ 47] pushzero ................................ <0>
+  [ 48] getprop 539 ............................. <pSelectedItemNum>
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] sub ..................................... <pSelectedItemNum - 1>
+  [ 54] getprop 521 ............................. <pLineHeight>
+  [ 57] mul ..................................... <(pSelectedItemNum - 1) * pLineHeight>
+  [ 58] pusharglist 2 ........................... <0, (pSelectedItemNum - 1) * pLineHeight>
+  [ 60] extcall 554 ............................. <point(0, (pSelectedItemNum - 1) * pLineHeight)>
+  [ 63] sub ..................................... <pLoc - point(0, (pSelectedItemNum - 1) * pLineHeight)>
+  [ 64] setobjprop 555 .......................... me.pSprite.loc = pLoc - point(0, (pSelectedItemNum - 1) * pLineHeight)
+  [ 67] jmp [108]
+  [ 70] peek 0
+  [ 72] pushsymb 540 ............................ <#up>
+  [ 75] eq
+  [ 76] jmpifz [108] ............................ (case) #up:
+  [ 79] getparam 0 .............................. <me>
+  [ 81] getchainedprop 36 ....................... <me.pSprite>
+  [ 83] getprop 565 ............................. <pLoc>
+  [ 86] pushzero ................................ <0>
+  [ 87] getprop 536 ............................. <pShowOrder>
+  [ 90] getobjprop 23 ........................... <pShowOrder.count>
+  [ 92] pushint8 1 .............................. <1>
+  [ 94] sub ..................................... <pShowOrder.count - 1>
+  [ 95] getprop 521 ............................. <pLineHeight>
+  [ 98] mul ..................................... <(pShowOrder.count - 1) * pLineHeight>
+  [ 99] pusharglist 2 ........................... <0, (pShowOrder.count - 1) * pLineHeight>
+  [101] extcall 554 ............................. <point(0, (pShowOrder.count - 1) * pLineHeight)>
+  [104] sub ..................................... <pLoc - point(0, (pShowOrder.count - 1) * pLineHeight)>
+  [105] setobjprop 555 .......................... me.pSprite.loc = pLoc - point(0, (pShowOrder.count - 1) * pLineHeight)
+  [108] pop 1 ................................... end case
+  [110] getparam 0 .............................. <me>
+  [112] pusharglistnoret 1 ...................... <me>
+  [114] objcall 492 ............................. me.render()
+  [117] pushsymb 583 ............................ <#open>
+  [120] setprop 506 ............................. pState = #open
+  [123] pushint8 2 .............................. <2>
+  [125] inv ..................................... <-2>
+  [126] setprop 589 ............................. pLastRollOver = -2
+  [129] pushint8 1 .............................. <1>
+  [131] setprop 590 ............................. pOnFirstChoice = 1
+  [134] pushint8 1 .............................. <1>
+  [136] pusharglistnoret 1 ...................... <1>
+  [138] extcall 26 .............................. return 1
+  [140] ret
+end
+
+on chooseFromMenu me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 591 ............................. pClickPass = 0
+  [  4] pushsymb 507 ............................ <#close>
+  [  7] setprop 506 ............................. pState = #close
+  [ 10] pusharglist 0 ........................... <>
+  [ 12] extcall 33 .............................. <VOID>
+  [ 14] setprop 589 ............................. pLastRollOver = VOID
+  [ 17] getprop 592 ............................. <pRollOverItem>
+  [ 20] pushzero ................................ <0>
+  [ 21] gt ...................................... <pRollOverItem > 0>
+  [ 22] getprop 592 ............................. <pRollOverItem>
+  [ 25] getprop 536 ............................. <pShowOrder>
+  [ 28] getobjprop 23 ........................... <pShowOrder.count>
+  [ 30] lteq .................................... <pRollOverItem <= pShowOrder.count>
+  [ 31] and ..................................... <(pRollOverItem > 0) and (pRollOverItem <= pShowOrder.count)>
+  [ 32] jmpifz [258] ............................ if (pRollOverItem > 0) and (pRollOverItem <= pShowOrder.count) then
+  [ 35] getprop 592 ............................. <pRollOverItem>
+  [ 38] setprop 539 ............................. pSelectedItemNum = pRollOverItem
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pushsymb 564 ............................ <#choose>
+  [ 46] pusharglistnoret 2 ...................... <me, #choose>
+  [ 48] objcall 486 ............................. me.arrangeTextList(#choose)
+  [ 51] getparam 0 .............................. <me>
+  [ 53] getprop 534 ............................. <pTextlist>
+  [ 56] getprop 536 ............................. <pShowOrder>
+  [ 59] getprop 539 ............................. <pSelectedItemNum>
+  [ 62] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [ 64] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [ 66] pusharglist 2 ........................... <pTextlist, pShowOrder[pSelectedItemNum]>
+  [ 68] objcall 56 .............................. <pTextlist[pShowOrder[pSelectedItemNum]]>
+  [ 70] pusharglist 1 ........................... <[pTextlist[pShowOrder[pSelectedItemNum]]]>
+  [ 72] pushlist ................................ <[pTextlist[pShowOrder[pSelectedItemNum]]]>
+  [ 73] pushzero ................................ <0>
+  [ 74] pushsymb 540 ............................ <#up>
+  [ 77] pusharglist 4 ........................... <me, [pTextlist[pShowOrder[pSelectedItemNum]]], 0, #up>
+  [ 79] objcall 494 ............................. <me.createDropImg([pTextlist[pShowOrder[pSelectedItemNum]]], 0, #up)>
+  [ 82] setprop 544 ............................. pDropActiveBtnImg = me.createDropImg([pTextlist[pShowOrder[pSelectedItemNum]]], 0, #up)
+  [ 85] getparam 0 .............................. <me>
+  [ 87] getprop 544 ............................. <pDropActiveBtnImg>
+  [ 90] setobjprop 542 .......................... me.pimage = pDropActiveBtnImg
+  [ 93] getparam 0 .............................. <me>
+  [ 95] getchainedprop 36 ....................... <me.pSprite>
+  [ 97] getprop 565 ............................. <pLoc>
+  [100] setobjprop 555 .......................... me.pSprite.loc = pLoc
+  [103] getparam 0 .............................. <me>
+  [105] pusharglistnoret 1 ...................... <me>
+  [107] objcall 492 ............................. me.render()
+  [110] getprop 518 ............................. <pTextKeys>
+  [113] pusharglist 1 ........................... <pTextKeys>
+  [115] extcall 55 .............................. <listp(pTextKeys)>
+  [117] not ..................................... <not listp(pTextKeys)>
+  [118] jmpifz [138] ............................ if not listp(pTextKeys) then
+  [121] getparam 0 .............................. <me>
+  [123] pushcons 3 .............................. <"pTextKeys is not a list!">
+  [125] pushsymb 489 ............................ <#chooseFromMenu>
+  [128] pushsymb 41 ............................. <#major>
+  [130] pusharglist 4 ........................... <me, "pTextKeys is not a list!", #chooseFromMenu, #major>
+  [132] extcall 40 .............................. <error(me, "pTextKeys is not a list!", #chooseFromMenu, #major)>
+  [134] pusharglistnoret 1 ...................... <error(me, "pTextKeys is not a list!", #chooseFromMenu, #major)>
+  [136] extcall 26 .............................. return error(me, "pTextKeys is not a list!", #chooseFromMenu, #major)
+  [138] getprop 536 ............................. <pShowOrder>
+  [141] pusharglist 1 ........................... <pShowOrder>
+  [143] extcall 55 .............................. <listp(pShowOrder)>
+  [145] not ..................................... <not listp(pShowOrder)>
+  [146] jmpifz [166] ............................ if not listp(pShowOrder) then
+  [149] getparam 0 .............................. <me>
+  [151] pushcons 4 .............................. <"pShowOrder is not a list!">
+  [153] pushsymb 489 ............................ <#chooseFromMenu>
+  [156] pushsymb 41 ............................. <#major>
+  [158] pusharglist 4 ........................... <me, "pShowOrder is not a list!", #chooseFromMenu, #major>
+  [160] extcall 40 .............................. <error(me, "pShowOrder is not a list!", #chooseFromMenu, #major)>
+  [162] pusharglistnoret 1 ...................... <error(me, "pShowOrder is not a list!", #chooseFromMenu, #major)>
+  [164] extcall 26 .............................. return error(me, "pShowOrder is not a list!", #chooseFromMenu, #major)
+  [166] getprop 539 ............................. <pSelectedItemNum>
+  [169] getprop 536 ............................. <pShowOrder>
+  [172] getobjprop 23 ........................... <pShowOrder.count>
+  [174] gt ...................................... <pSelectedItemNum > pShowOrder.count>
+  [175] jmpifz [195] ............................ if pSelectedItemNum > pShowOrder.count then
+  [178] getparam 0 .............................. <me>
+  [180] pushcons 5 .............................. <"pShowOrder is out of sync!">
+  [182] pushsymb 489 ............................ <#chooseFromMenu>
+  [185] pushsymb 41 ............................. <#major>
+  [187] pusharglist 4 ........................... <me, "pShowOrder is out of sync!", #chooseFromMenu, #major>
+  [189] extcall 40 .............................. <error(me, "pShowOrder is out of sync!", #chooseFromMenu, #major)>
+  [191] pusharglistnoret 1 ...................... <error(me, "pShowOrder is out of sync!", #chooseFromMenu, #major)>
+  [193] extcall 26 .............................. return error(me, "pShowOrder is out of sync!", #chooseFromMenu, #major)
+  [195] getprop 518 ............................. <pTextKeys>
+  [198] getobjprop 23 ........................... <pTextKeys.count>
+  [200] pushint8 1 .............................. <1>
+  [202] lt ...................................... <pTextKeys.count < 1>
+  [203] jmpifz [212] ............................ if pTextKeys.count < 1 then
+  [206] pushcons 6 .............................. <EMPTY>
+  [208] pusharglistnoret 1 ...................... <EMPTY>
+  [210] extcall 26 .............................. return EMPTY
+  [212] getprop 518 ............................. <pTextKeys>
+  [215] getprop 536 ............................. <pShowOrder>
+  [218] getprop 539 ............................. <pSelectedItemNum>
+  [221] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [223] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [225] pusharglist 2 ........................... <pTextKeys, pShowOrder[pSelectedItemNum]>
+  [227] objcall 56 .............................. <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [229] pusharglist 1 ........................... <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [231] extcall 21 .............................. <voidp(pTextKeys[pShowOrder[pSelectedItemNum]])>
+  [233] not ..................................... <not voidp(pTextKeys[pShowOrder[pSelectedItemNum]])>
+  [234] jmpifz [258] ............................ if not voidp(pTextKeys[pShowOrder[pSelectedItemNum]]) then
+  [237] getprop 518 ............................. <pTextKeys>
+  [240] getprop 536 ............................. <pShowOrder>
+  [243] getprop 539 ............................. <pSelectedItemNum>
+  [246] pusharglist 2 ........................... <pShowOrder, pSelectedItemNum>
+  [248] objcall 56 .............................. <pShowOrder[pSelectedItemNum]>
+  [250] pusharglist 2 ........................... <pTextKeys, pShowOrder[pSelectedItemNum]>
+  [252] objcall 56 .............................. <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [254] pusharglistnoret 1 ...................... <pTextKeys[pShowOrder[pSelectedItemNum]]>
+  [256] extcall 26 .............................. return pTextKeys[pShowOrder[pSelectedItemNum]]
+  [258] ret
+end
+
+on mouseDown me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 36 ....................... <me.pSprite>
+  [  4] getobjprop 547 .......................... <me.pSprite.blend>
+  [  7] pushint8 100 ............................ <100>
+  [  9] lt ...................................... <me.pSprite.blend < 100>
+  [ 10] jmpifz [ 18] ............................ if me.pSprite.blend < 100 then
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglistnoret 1 ...................... <0>
+  [ 16] extcall 26 .............................. return 0
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] setprop 591 ............................. pClickPass = 1
+  [ 23] getprop 506 ............................. <pState>
+  [ 26] pushsymb 583 ............................ <#open>
+  [ 29] nteq .................................... <pState <> #open>
+  [ 30] jmpifz [ 44] ............................ if pState <> #open then
+  [ 33] getparam 0 .............................. <me>
+  [ 35] pusharglist 1 ........................... <me>
+  [ 37] objcall 488 ............................. <me.openMenu()>
+  [ 40] pusharglistnoret 1 ...................... <me.openMenu()>
+  [ 42] extcall 26 .............................. return me.openMenu()
+  [ 44] ret
+end
+
+on mouseUp me
+  [  0] getprop 590 ............................. <pOnFirstChoice>
+  [  3] jmpifz [ 15] ............................ if pOnFirstChoice then
+  [  6] pushzero ................................ <0>
+  [  7] setprop 590 ............................. pOnFirstChoice = 0
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 26 .............................. return 0
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getchainedprop 36 ....................... <me.pSprite>
+  [ 19] getobjprop 547 .......................... <me.pSprite.blend>
+  [ 22] pushint8 100 ............................ <100>
+  [ 24] lt ...................................... <me.pSprite.blend < 100>
+  [ 25] jmpifz [ 33] ............................ if me.pSprite.blend < 100 then
+  [ 28] pushzero ................................ <0>
+  [ 29] pusharglistnoret 1 ...................... <0>
+  [ 31] extcall 26 .............................. return 0
+  [ 33] getprop 591 ............................. <pClickPass>
+  [ 36] pushzero ................................ <0>
+  [ 37] eq ...................................... <pClickPass = 0>
+  [ 38] jmpifz [ 46] ............................ if pClickPass = 0 then
+  [ 41] pushzero ................................ <0>
+  [ 42] pusharglistnoret 1 ...................... <0>
+  [ 44] extcall 26 .............................. return 0
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pusharglistnoret 1 ...................... <me>
+  [ 50] objcall 490 ............................. me.cancelDelay()
+  [ 53] getparam 0 .............................. <me>
+  [ 55] pusharglist 1 ........................... <me>
+  [ 57] objcall 489 ............................. <me.chooseFromMenu()>
+  [ 60] pusharglistnoret 1 ...................... <me.chooseFromMenu()>
+  [ 62] extcall 26 .............................. return me.chooseFromMenu()
+  [ 64] ret
+end
+
+on mouseUpOutSide me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 36 ....................... <me.pSprite>
+  [  4] getobjprop 550 .......................... <me.pSprite.locH>
+  [  7] pushint16 5000 .......................... <5000>
+  [ 10] gt ...................................... <me.pSprite.locH > 5000>
+  [ 11] jmpifz [ 19] ............................ if me.pSprite.locH > 5000 then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 26 .............................. return 0
+  [ 19] pushzero ................................ <0>
+  [ 20] setprop 591 ............................. pClickPass = 0
+  [ 23] pushsymb 507 ............................ <#close>
+  [ 26] setprop 506 ............................. pState = #close
+  [ 29] pusharglist 0 ........................... <>
+  [ 31] extcall 33 .............................. <VOID>
+  [ 33] setprop 589 ............................. pLastRollOver = VOID
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getprop 544 ............................. <pDropActiveBtnImg>
+  [ 41] setobjprop 542 .......................... me.pimage = pDropActiveBtnImg
+  [ 44] getparam 0 .............................. <me>
+  [ 46] pusharglistnoret 1 ...................... <me>
+  [ 48] objcall 492 ............................. me.render()
+  [ 51] getparam 0 .............................. <me>
+  [ 53] getchainedprop 36 ....................... <me.pSprite>
+  [ 55] getprop 565 ............................. <pLoc>
+  [ 58] setobjprop 555 .......................... me.pSprite.loc = pLoc
+  [ 61] pushzero ................................ <0>
+  [ 62] pusharglistnoret 1 ...................... <0>
+  [ 64] extcall 26 .............................. return 0
+  [ 66] ret
+end
+
+on mouseEnter me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 490 ............................. me.cancelDelay()
+  [  7] ret
+end
+
+on cancelDelay me
+  [  0] getprop 593 ............................. <pDelayID>
+  [  3] pusharglist 1 ........................... <pDelayID>
+  [  5] extcall 21 .............................. <voidp(pDelayID)>
+  [  7] not ..................................... <not voidp(pDelayID)>
+  [  8] jmpifz [ 28] ............................ if not voidp(pDelayID) then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getprop 593 ............................. <pDelayID>
+  [ 16] pusharglistnoret 2 ...................... <me, pDelayID>
+  [ 18] objcall 594 ............................. me.Cancel(pDelayID)
+  [ 21] pusharglist 0 ........................... <>
+  [ 23] extcall 33 .............................. <VOID>
+  [ 25] setprop 593 ............................. pDelayID = VOID
+  [ 28] ret
+end
+
+on mouseLeave me
+  [  0] getprop 506 ............................. <pState>
+  [  3] pushsymb 583 ............................ <#open>
+  [  6] eq ...................................... <pState = #open>
+  [  7] jmpifz [ 25] ............................ if pState = #open then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushint16 500 ........................... <500>
+  [ 15] pushsymb 15 ............................. <#mouseUpOutSide>
+  [ 17] pusharglist 3 ........................... <me, 500, #mouseUpOutSide>
+  [ 19] objcall 595 ............................. <me.delay(500, #mouseUpOutSide)>
+  [ 22] setprop 593 ............................. pDelayID = me.delay(500, #mouseUpOutSide)
+  [ 25] ret
+end
+
+on mouseWithin me
+  [  0] getprop 506 ............................. <pState>
+  [  3] pushsymb 583 ............................ <#open>
+  [  6] eq ...................................... <pState = #open>
+  [  7] jmpifz [353] ............................ if pState = #open then
+  [ 10] getprop 589 ............................. <pLastRollOver>
+  [ 13] pusharglist 1 ........................... <pLastRollOver>
+  [ 15] extcall 21 .............................. <voidp(pLastRollOver)>
+  [ 17] jmpifz [ 24] ............................ if voidp(pLastRollOver) then
+  [ 20] pushzero ................................ <0>
+  [ 21] setprop 589 ............................. pLastRollOver = 0
+  [ 24] pusharglist 0 ........................... <>
+  [ 26] thebuiltin 596 .......................... <the mouseV>
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getchainedprop 36 ....................... <me.pSprite>
+  [ 33] getobjprop 513 .......................... <me.pSprite.top>
+  [ 36] sub ..................................... <the mouseV - me.pSprite.top>
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] sub ..................................... <the mouseV - me.pSprite.top - 1>
+  [ 40] getprop 521 ............................. <pLineHeight>
+  [ 43] div ..................................... <(the mouseV - me.pSprite.top - 1) / pLineHeight>
+  [ 44] pushint8 1 .............................. <1>
+  [ 46] add ..................................... <((the mouseV - me.pSprite.top - 1) / pLineHeight) + 1>
+  [ 47] setprop 592 ............................. pRollOverItem = ((the mouseV - me.pSprite.top - 1) / pLineHeight) + 1
+  [ 50] getprop 589 ............................. <pLastRollOver>
+  [ 53] pushint8 2 .............................. <2>
+  [ 55] inv ..................................... <-2>
+  [ 56] eq ...................................... <pLastRollOver = -2>
+  [ 57] jmpifz [ 72] ............................ if pLastRollOver = -2 then
+  [ 60] pushint8 1 .............................. <1>
+  [ 62] inv ..................................... <-1>
+  [ 63] setprop 589 ............................. pLastRollOver = -1
+  [ 66] pushint8 1 .............................. <1>
+  [ 68] pusharglistnoret 1 ...................... <1>
+  [ 70] extcall 26 .............................. return 1
+  [ 72] getprop 590 ............................. <pOnFirstChoice>
+  [ 75] getprop 589 ............................. <pLastRollOver>
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] inv ..................................... <-1>
+  [ 81] eq ...................................... <pLastRollOver = -1>
+  [ 82] and ..................................... <pOnFirstChoice and (pLastRollOver = -1)>
+  [ 83] jmpifz [ 92] ............................ if pOnFirstChoice and (pLastRollOver = -1) then
+  [ 86] getprop 592 ............................. <pRollOverItem>
+  [ 89] setprop 589 ............................. pLastRollOver = pRollOverItem
+  [ 92] getprop 592 ............................. <pRollOverItem>
+  [ 95] getprop 589 ............................. <pLastRollOver>
+  [ 98] nteq .................................... <pRollOverItem <> pLastRollOver>
+  [ 99] jmpifz [353] ............................ if pRollOverItem <> pLastRollOver then
+  [102] pushzero ................................ <0>
+  [103] setprop 590 ............................. pOnFirstChoice = 0
+  [106] getprop 592 ............................. <pRollOverItem>
+  [109] getprop 536 ............................. <pShowOrder>
+  [112] getobjprop 23 ........................... <pShowOrder.count>
+  [114] gt ...................................... <pRollOverItem > pShowOrder.count>
+  [115] jmpifz [126] ............................ if pRollOverItem > pShowOrder.count then
+  [118] getprop 536 ............................. <pShowOrder>
+  [121] getobjprop 23 ........................... <pShowOrder.count>
+  [123] setprop 592 ............................. pRollOverItem = pShowOrder.count
+  [126] getprop 536 ............................. <pShowOrder>
+  [129] getobjprop 23 ........................... <pShowOrder.count>
+  [131] getprop 592 ............................. <pRollOverItem>
+  [134] eq ...................................... <pShowOrder.count = pRollOverItem>
+  [135] jmpifz [146] ............................ if pShowOrder.count = pRollOverItem then / else
+  [138] getprop 597 ............................. <pMarginBottom>
+  [141] setlocal 0 .............................. tMaskFix = pMarginBottom
+  [143] jmp [149]
+  [146] pushzero ................................ <0>
+  [147] setlocal 0 .............................. tMaskFix = 0
+  [149] getprop 541 ............................. <pDropMenuImg>
+  [152] pusharglist 1 ........................... <pDropMenuImg>
+  [154] objcall 598 ............................. <pDropMenuImg.duplicate()>
+  [157] setlocal 1 .............................. tTempImage = pDropMenuImg.duplicate()
+  [159] getparam 0 .............................. <me>
+  [161] getobjprop 543 .......................... <me.pwidth>
+  [164] getprop 521 ............................. <pLineHeight>
+  [167] getlocal 0 .............................. <tMaskFix>
+  [169] add ..................................... <pLineHeight + tMaskFix>
+  [170] pushint8 8 .............................. <8>
+  [172] getparam 0 .............................. <me>
+  [174] getobjprop 537 .......................... <me.pPalette>
+  [177] pusharglist 4 ........................... <me.pwidth, pLineHeight + tMaskFix, 8, me.pPalette>
+  [179] extcall 546 ............................. <image(me.pwidth, pLineHeight + tMaskFix, 8, me.pPalette)>
+  [182] setlocal 2 .............................. tTempActiveBoxImg = image(me.pwidth, pLineHeight + tMaskFix, 8, me.pPalette)
+  [184] getprop 503 ............................. <pProp>
+  [187] pushsymb 540 ............................ <#up>
+  [190] pusharglist 2 ........................... <pProp, #up>
+  [192] objcall 56 .............................. <pProp[#up]>
+  [194] pushsymb 599 ............................ <#members>
+  [197] pusharglist 2 ........................... <pProp[#up], #members>
+  [199] objcall 56 .............................. <pProp[#up][#members]>
+  [201] pushsymb 600 ............................ <#activeline>
+  [204] pusharglist 2 ........................... <pProp[#up][#members], #activeline>
+  [206] objcall 56 .............................. <pProp[#up][#members][#activeline]>
+  [208] setlocal 3 .............................. tMemberDesc = pProp[#up][#members][#activeline]
+  [210] getlocal 3 .............................. <tMemberDesc>
+  [212] pushsymb 43 ............................. <#member>
+  [214] pusharglist 2 ........................... <tMemberDesc, #member>
+  [216] objcall 56 .............................. <tMemberDesc[#member]>
+  [218] pusharglist 1 ........................... <tMemberDesc[#member]>
+  [220] extcall 54 .............................. <getmemnum(tMemberDesc[#member])>
+  [222] pusharglist 1 ........................... <getmemnum(tMemberDesc[#member])>
+  [224] extcall 43 .............................. <member(getmemnum(tMemberDesc[#member]))>
+  [226] setlocal 4 .............................. tmember = member(getmemnum(tMemberDesc[#member]))
+  [228] getlocal 2 .............................. <tTempActiveBoxImg>
+  [230] getlocal 4 .............................. <tmember>
+  [232] getobjprop 546 .......................... <tmember.image>
+  [235] getlocal 2 .............................. <tTempActiveBoxImg>
+  [237] getobjprop 601 .......................... <tTempActiveBoxImg.rect>
+  [240] getlocal 4 .............................. <tmember>
+  [242] getobjprop 601 .......................... <tmember.rect>
+  [245] pusharglistnoret 4 ...................... <tTempActiveBoxImg, tmember.image, tTempActiveBoxImg.rect, tmember.rect>
+  [247] objcall 602 ............................. tTempActiveBoxImg.copyPixels(tmember.image, tTempActiveBoxImg.rect, tmember.rect)
+  [250] getprop 592 ............................. <pRollOverItem>
+  [253] pushint8 1 .............................. <1>
+  [255] sub ..................................... <pRollOverItem - 1>
+  [256] getprop 521 ............................. <pLineHeight>
+  [259] mul ..................................... <(pRollOverItem - 1) * pLineHeight>
+  [260] setlocal 5 .............................. tActiveTop = (pRollOverItem - 1) * pLineHeight
+  [262] pushzero ................................ <0>
+  [263] getlocal 5 .............................. <tActiveTop>
+  [265] getparam 0 .............................. <me>
+  [267] getobjprop 543 .......................... <me.pwidth>
+  [270] getlocal 5 .............................. <tActiveTop>
+  [272] getprop 521 ............................. <pLineHeight>
+  [275] add ..................................... <tActiveTop + pLineHeight>
+  [276] getlocal 0 .............................. <tMaskFix>
+  [278] add ..................................... <tActiveTop + pLineHeight + tMaskFix>
+  [279] pusharglist 4 ........................... <0, tActiveTop, me.pwidth, tActiveTop + pLineHeight + tMaskFix>
+  [281] extcall 601 ............................. <rect(0, tActiveTop, me.pwidth, tActiveTop + pLineHeight + tMaskFix)>
+  [284] setlocal 6 .............................. tdestrect = rect(0, tActiveTop, me.pwidth, tActiveTop + pLineHeight + tMaskFix)
+  [286] getlocal 1 .............................. <tTempImage>
+  [288] getlocal 2 .............................. <tTempActiveBoxImg>
+  [290] getlocal 6 .............................. <tdestrect>
+  [292] getlocal 2 .............................. <tTempActiveBoxImg>
+  [294] getobjprop 601 .......................... <tTempActiveBoxImg.rect>
+  [297] pushsymb 603 ............................ <#maskImage>
+  [300] getprop 541 ............................. <pDropMenuImg>
+  [303] pusharglist 1 ........................... <pDropMenuImg>
+  [305] objcall 604 ............................. <pDropMenuImg.createMatte()>
+  [308] pushsymb 605 ............................ <#maskOffset>
+  [311] pushzero ................................ <0>
+  [312] getlocal 5 .............................. <tActiveTop>
+  [314] inv ..................................... <-tActiveTop>
+  [315] pusharglist 2 ........................... <0, -tActiveTop>
+  [317] extcall 554 ............................. <point(0, -tActiveTop)>
+  [320] pushsymb 606 ............................ <#ink>
+  [323] pushint8 39 ............................. <39>
+  [325] pusharglist 6 ........................... <[#maskImage: pDropMenuImg.createMatte(), #maskOffset: point(0, -tActiveTop), #ink: 39]>
+  [327] pushproplist ............................ <[#maskImage: pDropMenuImg.createMatte(), #maskOffset: point(0, -tActiveTop), #ink: 39]>
+  [328] pusharglistnoret 5 ...................... <tTempImage, tTempActiveBoxImg, tdestrect, tTempActiveBoxImg.rect, [#maskImage: pDropMenuImg.createMatte(), #maskOffset: point(0, -tActiveTop), #ink: 39]>
+  [330] objcall 602 ............................. tTempImage.copyPixels(tTempActiveBoxImg, tdestrect, tTempActiveBoxImg.rect, [#maskImage: pDropMenuImg.createMatte(), #maskOffset: point(0, -tActiveTop), #ink: 39])
+  [333] getparam 0 .............................. <me>
+  [335] getlocal 1 .............................. <tTempImage>
+  [337] setobjprop 542 .......................... me.pimage = tTempImage
+  [340] getparam 0 .............................. <me>
+  [342] pusharglistnoret 1 ...................... <me>
+  [344] objcall 491 ............................. me.reDraw()
+  [347] getprop 592 ............................. <pRollOverItem>
+  [350] setprop 589 ............................. pLastRollOver = pRollOverItem
+  [353] ret
+end
+
+on reDraw me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 510 ...................... <me.pBuffer>
+  [  5] getchainedprop 546 ...................... <me.pBuffer.image>
+  [  8] getparam 0 .............................. <me>
+  [ 10] getobjprop 542 .......................... <me.pimage>
+  [ 13] getparam 0 .............................. <me>
+  [ 15] getchainedprop 542 ...................... <me.pimage>
+  [ 18] getobjprop 601 .......................... <me.pimage.rect>
+  [ 21] getparam 0 .............................. <me>
+  [ 23] getchainedprop 542 ...................... <me.pimage>
+  [ 26] getobjprop 601 .......................... <me.pimage.rect>
+  [ 29] pusharglistnoret 4 ...................... <me.pBuffer.image, me.pimage, me.pimage.rect, me.pimage.rect>
+  [ 31] objcall 602 ............................. me.pBuffer.image.copyPixels(me.pimage, me.pimage.rect, me.pimage.rect)
+  [ 34] ret
+end
+
+on render me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 510 ...................... <me.pBuffer>
+  [  5] getobjprop 545 .......................... <me.pBuffer.regPoint>
+  [  8] setlocal 0 .............................. tTempOffset = me.pBuffer.regPoint
+  [ 10] getparam 0 .............................. <me>
+  [ 12] getchainedprop 36 ....................... <me.pSprite>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getchainedprop 542 ...................... <me.pimage>
+  [ 19] getobjprop 44 ........................... <me.pimage.width>
+  [ 21] setobjprop 44 ........................... me.pSprite.width = me.pimage.width
+  [ 23] getparam 0 .............................. <me>
+  [ 25] getchainedprop 36 ....................... <me.pSprite>
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getchainedprop 542 ...................... <me.pimage>
+  [ 32] getobjprop 45 ........................... <me.pimage.height>
+  [ 34] setobjprop 45 ........................... me.pSprite.height = me.pimage.height
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getchainedprop 510 ...................... <me.pBuffer>
+  [ 41] getparam 0 .............................. <me>
+  [ 43] getobjprop 542 .......................... <me.pimage>
+  [ 46] setobjprop 546 .......................... me.pBuffer.image = me.pimage
+  [ 49] getparam 0 .............................. <me>
+  [ 51] getchainedprop 510 ...................... <me.pBuffer>
+  [ 54] getlocal 0 .............................. <tTempOffset>
+  [ 56] setobjprop 545 .......................... me.pBuffer.regPoint = tTempOffset
+  [ 59] ret
+end
+
+on UpdateImageObjects me, tPalette, tstate
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 613 ............................. pDropDownImg = [:]
+  [  6] getparam 1 .............................. <tPalette>
+  [  8] pusharglist 1 ........................... <tPalette>
+  [ 10] extcall 21 .............................. <voidp(tPalette)>
+  [ 12] jmpifz [ 25] ............................ if voidp(tPalette) then / else
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getobjprop 537 .......................... <me.pPalette>
+  [ 20] setparam 1 .............................. tPalette = me.pPalette
+  [ 22] jmp [ 46]
+  [ 25] getparam 1 .............................. <tPalette>
+  [ 27] pusharglist 1 ........................... <tPalette>
+  [ 29] extcall 39 .............................. <stringp(tPalette)>
+  [ 31] jmpifz [ 46] ............................ if stringp(tPalette) then
+  [ 34] getparam 1 .............................. <tPalette>
+  [ 36] pusharglist 1 ........................... <tPalette>
+  [ 38] extcall 54 .............................. <getmemnum(tPalette)>
+  [ 40] pusharglist 1 ........................... <getmemnum(tPalette)>
+  [ 42] extcall 43 .............................. <member(getmemnum(tPalette))>
+  [ 44] setparam 1 .............................. tPalette = member(getmemnum(tPalette))
+  [ 46] pushsymb 513 ............................ <#top>
+  [ 49] pushsymb 614 ............................ <#middle>
+  [ 52] pushsymb 615 ............................ <#bottom>
+  [ 55] pusharglist 3 ........................... <[#top, #middle, #bottom]>
+  [ 57] pushlist ................................ <[#top, #middle, #bottom]>
+  [ 58] peek 0
+  [ 60] pusharglist 1
+  [ 62] extcall 23
+  [ 64] pushint8 1
+  [ 66] peek 0
+  [ 68] peek 2
+  [ 70] lteq
+  [ 71] jmpifz [319] ............................ repeat with tV in [#top, #middle, #bottom]
+  [ 74] peek 2
+  [ 76] peek 1
+  [ 78] pusharglist 2
+  [ 80] extcall 56
+  [ 82] setlocal 0
+  [ 84] pushsymb 511 ............................ <#left>
+  [ 87] pushsymb 614 ............................ <#middle>
+  [ 90] pushsymb 553 ............................ <#right>
+  [ 93] pusharglist 3 ........................... <[#left, #middle, #right]>
+  [ 95] pushlist ................................ <[#left, #middle, #right]>
+  [ 96] peek 0
+  [ 98] pusharglist 1
+  [100] extcall 23
+  [102] pushint8 1
+  [104] peek 0
+  [106] peek 2
+  [108] lteq
+  [109] jmpifz [312] ............................ repeat with tH in [#left, #middle, #right]
+  [112] peek 2
+  [114] peek 1
+  [116] pusharglist 2
+  [118] extcall 56
+  [120] setlocal 1
+  [122] getlocal 0 .............................. <tV>
+  [124] getlocal 1 .............................. <tH>
+  [126] joinstr ................................. <tV & tH>
+  [127] pusharglist 1 ........................... <tV & tH>
+  [129] extcall 616 ............................. <symbol(tV & tH)>
+  [132] setlocal 2 .............................. tSymbol = symbol(tV & tH)
+  [134] getprop 503 ............................. <pProp>
+  [137] getparam 2 .............................. <tstate>
+  [139] pusharglist 2 ........................... <pProp, tstate>
+  [141] objcall 56 .............................. <pProp[tstate]>
+  [143] pushsymb 599 ............................ <#members>
+  [146] pusharglist 2 ........................... <pProp[tstate], #members>
+  [148] objcall 56 .............................. <pProp[tstate][#members]>
+  [150] getlocal 2 .............................. <tSymbol>
+  [152] pusharglist 2 ........................... <pProp[tstate][#members], tSymbol>
+  [154] objcall 56 .............................. <pProp[tstate][#members][tSymbol]>
+  [156] setlocal 3 .............................. tDesc = pProp[tstate][#members][tSymbol]
+  [158] getlocal 3 .............................. <tDesc>
+  [160] pushsymb 43 ............................. <#member>
+  [162] pusharglist 2 ........................... <tDesc, #member>
+  [164] objcall 56 .............................. <tDesc[#member]>
+  [166] pusharglist 1 ........................... <tDesc[#member]>
+  [168] extcall 54 .............................. <getmemnum(tDesc[#member])>
+  [170] pusharglist 1 ........................... <getmemnum(tDesc[#member])>
+  [172] extcall 43 .............................. <member(getmemnum(tDesc[#member]))>
+  [174] setlocal 4 .............................. tmember = member(getmemnum(tDesc[#member]))
+  [176] getlocal 4 .............................. <tmember>
+  [178] getchainedprop 546 ...................... <tmember.image>
+  [181] pusharglist 1 ........................... <tmember.image>
+  [183] objcall 598 ............................. <tmember.image.duplicate()>
+  [186] setlocal 5 .............................. tImage = tmember.image.duplicate()
+  [188] getlocal 5 .............................. <tImage>
+  [190] getobjprop 617 .......................... <tImage.paletteRef>
+  [193] getparam 1 .............................. <tPalette>
+  [195] nteq .................................... <tImage.paletteRef <> tPalette>
+  [196] jmpifz [206] ............................ if tImage.paletteRef <> tPalette then
+  [199] getlocal 5 .............................. <tImage>
+  [201] getparam 1 .............................. <tPalette>
+  [203] setobjprop 617 .......................... tImage.paletteRef = tPalette
+  [206] getlocal 3 .............................. <tDesc>
+  [208] pushsymb 495 ............................ <#flipH>
+  [211] pusharglist 2 ........................... <tDesc, #flipH>
+  [213] objcall 56 .............................. <tDesc[#flipH]>
+  [215] jmpifz [229] ............................ if tDesc[#flipH] then
+  [218] getparam 0 .............................. <me>
+  [220] getlocal 5 .............................. <tImage>
+  [222] pusharglist 2 ........................... <me, tImage>
+  [224] objcall 495 ............................. <me.flipH(tImage)>
+  [227] setlocal 5 .............................. tImage = me.flipH(tImage)
+  [229] getlocal 3 .............................. <tDesc>
+  [231] pushsymb 496 ............................ <#flipV>
+  [234] pusharglist 2 ........................... <tDesc, #flipV>
+  [236] objcall 56 .............................. <tDesc[#flipV]>
+  [238] jmpifz [252] ............................ if tDesc[#flipV] then
+  [241] getparam 0 .............................. <me>
+  [243] getlocal 5 .............................. <tImage>
+  [245] pusharglist 2 ........................... <me, tImage>
+  [247] objcall 496 ............................. <me.flipV(tImage)>
+  [250] setlocal 5 .............................. tImage = me.flipV(tImage)
+  [252] getlocal 3 .............................. <tDesc>
+  [254] pushsymb 618 ............................ <#rotate>
+  [257] pusharglist 2 ........................... <tDesc, #rotate>
+  [259] objcall 56 .............................. <tDesc[#rotate]>
+  [261] pusharglist 1 ........................... <tDesc[#rotate]>
+  [263] extcall 21 .............................. <voidp(tDesc[#rotate])>
+  [265] not ..................................... <not voidp(tDesc[#rotate])>
+  [266] jmpifz [289] ............................ if not voidp(tDesc[#rotate]) then
+  [269] getparam 0 .............................. <me>
+  [271] getlocal 5 .............................. <tImage>
+  [273] getlocal 3 .............................. <tDesc>
+  [275] pushsymb 618 ............................ <#rotate>
+  [278] pusharglist 2 ........................... <tDesc, #rotate>
+  [280] objcall 56 .............................. <tDesc[#rotate]>
+  [282] pusharglist 3 ........................... <me, tImage, tDesc[#rotate]>
+  [284] objcall 497 ............................. <me.rotateImg(tImage, tDesc[#rotate])>
+  [287] setlocal 5 .............................. tImage = me.rotateImg(tImage, tDesc[#rotate])
+  [289] getprop 613 ............................. <pDropDownImg>
+  [292] getlocal 0 .............................. <tV>
+  [294] pushcons 7 .............................. <"_">
+  [296] joinstr ................................. <tV & "_">
+  [297] getlocal 1 .............................. <tH>
+  [299] joinstr ................................. <tV & "_" & tH>
+  [300] getlocal 5 .............................. <tImage>
+  [302] pusharglistnoret 3 ...................... <pDropDownImg, tV & "_" & tH, tImage>
+  [304] objcall 619 ............................. pDropDownImg.addProp(tV & "_" & tH, tImage)
+  [307] pushint8 1
+  [309] add
+  [310] endrepeat [104]
+  [312] pop 3
+  [314] pushint8 1
+  [316] add
+  [317] endrepeat [ 66]
+  [319] pop 3
+  [321] getprop 503 ............................. <pProp>
+  [324] pushsymb 620 ............................ <#optionalimage>
+  [327] pusharglist 2 ........................... <pProp, #optionalimage>
+  [329] objcall 56 .............................. <pProp[#optionalimage]>
+  [331] pusharglist 1 ........................... <pProp[#optionalimage]>
+  [333] extcall 21 .............................. <voidp(pProp[#optionalimage])>
+  [335] not ..................................... <not voidp(pProp[#optionalimage])>
+  [336] jmpifz [518] ............................ if not voidp(pProp[#optionalimage]) then
+  [339] getprop 503 ............................. <pProp>
+  [342] pushsymb 620 ............................ <#optionalimage>
+  [345] pusharglist 2 ........................... <pProp, #optionalimage>
+  [347] objcall 56 .............................. <pProp[#optionalimage]>
+  [349] pushsymb 599 ............................ <#members>
+  [352] pusharglist 2 ........................... <pProp[#optionalimage], #members>
+  [354] objcall 56 .............................. <pProp[#optionalimage][#members]>
+  [356] setlocal 6 .............................. tOptionalImages = pProp[#optionalimage][#members]
+  [358] pushint8 1 .............................. <1>
+  [360] setlocal 7
+  [362] getlocal 7
+  [364] getlocal 6 .............................. <tOptionalImages>
+  [366] pusharglist 1 ........................... <tOptionalImages>
+  [368] objcall 23 .............................. <tOptionalImages.count()>
+  [370] lteq
+  [371] jmpifz [518] ............................ repeat with i = 1 to tOptionalImages.count()
+  [374] getlocal 6 .............................. <tOptionalImages>
+  [376] getlocal 6 .............................. <tOptionalImages>
+  [378] getlocal 7 .............................. <i>
+  [380] pusharglist 2 ........................... <tOptionalImages, i>
+  [382] objcall 24 .............................. <tOptionalImages.getPropAt(i)>
+  [384] pusharglist 2 ........................... <tOptionalImages, tOptionalImages.getPropAt(i)>
+  [386] objcall 56 .............................. <tOptionalImages[tOptionalImages.getPropAt(i)]>
+  [388] setlocal 3 .............................. tDesc = tOptionalImages[tOptionalImages.getPropAt(i)]
+  [390] getlocal 3 .............................. <tDesc>
+  [392] pushsymb 43 ............................. <#member>
+  [394] pusharglist 2 ........................... <tDesc, #member>
+  [396] objcall 56 .............................. <tDesc[#member]>
+  [398] setlocal 8 .............................. tMemName = tDesc[#member]
+  [400] getlocal 8 .............................. <tMemName>
+  [402] pusharglist 1 ........................... <tMemName>
+  [404] extcall 54 .............................. <getmemnum(tMemName)>
+  [406] pusharglist 1 ........................... <getmemnum(tMemName)>
+  [408] extcall 43 .............................. <member(getmemnum(tMemName))>
+  [410] setlocal 4 .............................. tmember = member(getmemnum(tMemName))
+  [412] getlocal 4 .............................. <tmember>
+  [414] getchainedprop 546 ...................... <tmember.image>
+  [417] pusharglist 1 ........................... <tmember.image>
+  [419] objcall 598 ............................. <tmember.image.duplicate()>
+  [422] setlocal 5 .............................. tImage = tmember.image.duplicate()
+  [424] getlocal 5 .............................. <tImage>
+  [426] getobjprop 617 .......................... <tImage.paletteRef>
+  [429] getparam 1 .............................. <tPalette>
+  [431] nteq .................................... <tImage.paletteRef <> tPalette>
+  [432] jmpifz [442] ............................ if tImage.paletteRef <> tPalette then
+  [435] getlocal 5 .............................. <tImage>
+  [437] getparam 1 .............................. <tPalette>
+  [439] setobjprop 617 .......................... tImage.paletteRef = tPalette
+  [442] getlocal 3 .............................. <tDesc>
+  [444] pushsymb 495 ............................ <#flipH>
+  [447] pusharglist 2 ........................... <tDesc, #flipH>
+  [449] objcall 56 .............................. <tDesc[#flipH]>
+  [451] jmpifz [465] ............................ if tDesc[#flipH] then
+  [454] getparam 0 .............................. <me>
+  [456] getlocal 5 .............................. <tImage>
+  [458] pusharglist 2 ........................... <me, tImage>
+  [460] objcall 495 ............................. <me.flipH(tImage)>
+  [463] setlocal 5 .............................. tImage = me.flipH(tImage)
+  [465] getlocal 3 .............................. <tDesc>
+  [467] pushsymb 496 ............................ <#flipV>
+  [470] pusharglist 2 ........................... <tDesc, #flipV>
+  [472] objcall 56 .............................. <tDesc[#flipV]>
+  [474] jmpifz [488] ............................ if tDesc[#flipV] then
+  [477] getparam 0 .............................. <me>
+  [479] getlocal 5 .............................. <tImage>
+  [481] pusharglist 2 ........................... <me, tImage>
+  [483] objcall 496 ............................. <me.flipV(tImage)>
+  [486] setlocal 5 .............................. tImage = me.flipV(tImage)
+  [488] getprop 613 ............................. <pDropDownImg>
+  [491] pushcons 8 .............................. <"optionalimage_">
+  [493] getlocal 6 .............................. <tOptionalImages>
+  [495] getlocal 7 .............................. <i>
+  [497] pusharglist 2 ........................... <tOptionalImages, i>
+  [499] objcall 24 .............................. <tOptionalImages.getPropAt(i)>
+  [501] joinstr ................................. <"optionalimage_" & tOptionalImages.getPropAt(i)>
+  [502] getlocal 5 .............................. <tImage>
+  [504] pusharglistnoret 3 ...................... <pDropDownImg, "optionalimage_" & tOptionalImages.getPropAt(i), tImage>
+  [506] objcall 619 ............................. pDropDownImg.addProp("optionalimage_" & tOptionalImages.getPropAt(i), tImage)
+  [509] pushint8 1
+  [511] getlocal 7
+  [513] add
+  [514] setlocal 7
+  [516] endrepeat [362]
+  [518] getprop 525 ............................. <pMaxWidth>
+  [521] pushint8 1 .............................. <1>
+  [523] pushint8 8 .............................. <8>
+  [525] getparam 1 .............................. <tPalette>
+  [527] pusharglist 4 ........................... <pMaxWidth, 1, 8, tPalette>
+  [529] extcall 546 ............................. <image(pMaxWidth, 1, 8, tPalette)>
+  [532] setprop 621 ............................. pDotLineImg = image(pMaxWidth, 1, 8, tPalette)
+  [535] pushzero ................................ <0>
+  [536] setlocal 9
+  [538] getlocal 9
+  [540] getprop 525 ............................. <pMaxWidth>
+  [543] pushint8 2 .............................. <2>
+  [545] div ..................................... <pMaxWidth / 2>
+  [546] lteq
+  [547] jmpifz [581] ............................ repeat with tXPoint = 0 to pMaxWidth / 2
+  [550] getprop 621 ............................. <pDotLineImg>
+  [553] getlocal 9 .............................. <tXPoint>
+  [555] pushint8 2 .............................. <2>
+  [557] mul ..................................... <tXPoint * 2>
+  [558] pushzero ................................ <0>
+  [559] pushzero ................................ <0>
+  [560] pushzero ................................ <0>
+  [561] pushzero ................................ <0>
+  [562] pusharglist 3 ........................... <0, 0, 0>
+  [564] extcall 622 ............................. <rgb(0, 0, 0)>
+  [567] pusharglistnoret 4 ...................... <pDotLineImg, tXPoint * 2, 0, rgb(0, 0, 0)>
+  [569] objcall 623 ............................. pDotLineImg.setPixel(tXPoint * 2, 0, rgb(0, 0, 0))
+  [572] pushint8 1
+  [574] getlocal 9
+  [576] add
+  [577] setlocal 9
+  [579] endrepeat [538]
+  [581] getparam 0 .............................. <me>
+  [583] getparam 1 .............................. <tPalette>
+  [585] setobjprop 537 .......................... me.pPalette = tPalette
+  [588] getparam 1 .............................. <tPalette>
+  [590] pusharglistnoret 1 ...................... <tPalette>
+  [592] extcall 26 .............................. return tPalette
+  [594] ret
+end
+
+on createDropImg me, tItemsList, tListOfAllItemsOrNot, tstate, tSort
+  [  0] pushcons 6 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tStr = EMPTY
+  [  4] getparam 2 .............................. <tListOfAllItemsOrNot>
+  [  6] not ..................................... <not tListOfAllItemsOrNot>
+  [  7] jmpifz [ 29] ............................ if not tListOfAllItemsOrNot then / else
+  [ 10] getlocal 0 .............................. <tStr>
+  [ 12] getparam 1 .............................. <tItemsList>
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglist 2 ........................... <tItemsList, 1>
+  [ 18] objcall 56 .............................. <tItemsList[1]>
+  [ 20] joinstr ................................. <tStr & tItemsList[1]>
+  [ 21] pushcons 9 .............................. <RETURN>
+  [ 23] joinstr ................................. <tStr & tItemsList[1] & RETURN>
+  [ 24] setlocal 0 .............................. tStr = tStr & tItemsList[1] & RETURN
+  [ 26] jmp [ 76]
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] setlocal 1
+  [ 33] getlocal 1
+  [ 35] getprop 536 ............................. <pShowOrder>
+  [ 38] getobjprop 23 ........................... <pShowOrder.count>
+  [ 40] lteq
+  [ 41] jmpifz [ 76] ............................ repeat with f = 1 to pShowOrder.count
+  [ 44] getlocal 0 .............................. <tStr>
+  [ 46] getparam 1 .............................. <tItemsList>
+  [ 48] getprop 536 ............................. <pShowOrder>
+  [ 51] getlocal 1 .............................. <f>
+  [ 53] pusharglist 2 ........................... <pShowOrder, f>
+  [ 55] objcall 56 .............................. <pShowOrder[f]>
+  [ 57] pusharglist 2 ........................... <tItemsList, pShowOrder[f]>
+  [ 59] objcall 56 .............................. <tItemsList[pShowOrder[f]]>
+  [ 61] joinstr ................................. <tStr & tItemsList[pShowOrder[f]]>
+  [ 62] pushcons 9 .............................. <RETURN>
+  [ 64] joinstr ................................. <tStr & tItemsList[pShowOrder[f]] & RETURN>
+  [ 65] setlocal 0 .............................. tStr = tStr & tItemsList[pShowOrder[f]] & RETURN
+  [ 67] pushint8 1
+  [ 69] getlocal 1
+  [ 71] add
+  [ 72] setlocal 1
+  [ 74] endrepeat [ 33]
+  [ 76] pushcons 10 ............................. <"dropdown.button.text">
+  [ 78] pusharglist 1 ........................... <"dropdown.button.text">
+  [ 80] extcall 54 .............................. <getmemnum("dropdown.button.text")>
+  [ 82] setlocal 2 .............................. tMemNum = getmemnum("dropdown.button.text")
+  [ 84] getlocal 2 .............................. <tMemNum>
+  [ 86] pushzero ................................ <0>
+  [ 87] eq ...................................... <tMemNum = 0>
+  [ 88] jmpifz [102] ............................ if tMemNum = 0 then
+  [ 91] pushcons 10 ............................. <"dropdown.button.text">
+  [ 93] pushsymb 560 ............................ <#text>
+  [ 96] pusharglist 2 ........................... <"dropdown.button.text", #text>
+  [ 98] extcall 184 ............................. <createMember("dropdown.button.text", #text)>
+  [100] setlocal 2 .............................. tMemNum = createMember("dropdown.button.text", #text)
+  [102] getlocal 2 .............................. <tMemNum>
+  [104] pusharglist 1 ........................... <tMemNum>
+  [106] extcall 43 .............................. <member(tMemNum)>
+  [108] setlocal 3 .............................. tTextMember = member(tMemNum)
+  [110] getprop 503 ............................. <pProp>
+  [113] getparam 3 .............................. <tstate>
+  [115] pusharglist 2 ........................... <pProp, tstate>
+  [117] objcall 56 .............................. <pProp[tstate]>
+  [119] pushsymb 560 ............................ <#text>
+  [122] pusharglist 2 ........................... <pProp[tstate], #text>
+  [124] objcall 56 .............................. <pProp[tstate][#text]>
+  [126] setlocal 4 .............................. tFontDesc = pProp[tstate][#text]
+  [128] getlocal 4 .............................. <tFontDesc>
+  [130] pushsymb 634 ............................ <#marginV>
+  [133] pusharglist 2 ........................... <tFontDesc, #marginV>
+  [135] objcall 56 .............................. <tFontDesc[#marginV]>
+  [137] setprop 633 ............................. pMarginTop = tFontDesc[#marginV]
+  [140] getlocal 4 .............................. <tFontDesc>
+  [142] pushsymb 636 ............................ <#marginH>
+  [145] pusharglist 2 ........................... <tFontDesc, #marginH>
+  [147] objcall 56 .............................. <tFontDesc[#marginH]>
+  [149] setprop 635 ............................. pMarginLeft = tFontDesc[#marginH]
+  [152] getlocal 4 .............................. <tFontDesc>
+  [154] pushsymb 637 ............................ <#marginbottom>
+  [157] pusharglist 2 ........................... <tFontDesc, #marginbottom>
+  [159] objcall 56 .............................. <tFontDesc[#marginbottom]>
+  [161] setprop 597 ............................. pMarginBottom = tFontDesc[#marginbottom]
+  [164] getlocal 3 .............................. <tTextMember>
+  [166] pushzero ................................ <0>
+  [167] setobjprop 638 .......................... tTextMember.wordWrap = 0
+  [170] getlocal 3 .............................. <tTextMember>
+  [172] getlocal 4 .............................. <tFontDesc>
+  [174] pushsymb 640 ............................ <#font>
+  [177] pusharglist 2 ........................... <tFontDesc, #font>
+  [179] objcall 56 .............................. <tFontDesc[#font]>
+  [181] pusharglist 1 ........................... <tFontDesc[#font]>
+  [183] extcall 639 ............................. <string(tFontDesc[#font])>
+  [186] setobjprop 640 .......................... tTextMember.font = string(tFontDesc[#font])
+  [189] getlocal 3 .............................. <tTextMember>
+  [191] getlocal 4 .............................. <tFontDesc>
+  [193] pushsymb 641 ............................ <#fontStyle>
+  [196] pusharglist 2 ........................... <tFontDesc, #fontStyle>
+  [198] objcall 56 .............................. <tFontDesc[#fontStyle]>
+  [200] pusharglist 1 ........................... <tFontDesc[#fontStyle]>
+  [202] extcall 616 ............................. <symbol(tFontDesc[#fontStyle])>
+  [205] pusharglist 1 ........................... <symbol(tFontDesc[#fontStyle])>
+  [207] extcall 535 ............................. <list(symbol(tFontDesc[#fontStyle]))>
+  [210] setobjprop 641 .......................... tTextMember.fontStyle = list(symbol(tFontDesc[#fontStyle]))
+  [213] getlocal 3 .............................. <tTextMember>
+  [215] getlocal 4 .............................. <tFontDesc>
+  [217] pushsymb 642 ............................ <#fontSize>
+  [220] pusharglist 2 ........................... <tFontDesc, #fontSize>
+  [222] objcall 56 .............................. <tFontDesc[#fontSize]>
+  [224] setobjprop 642 .......................... tTextMember.fontSize = tFontDesc[#fontSize]
+  [227] getlocal 3 .............................. <tTextMember>
+  [229] getlocal 4 .............................. <tFontDesc>
+  [231] pushsymb 643 ............................ <#color>
+  [234] pusharglist 2 ........................... <tFontDesc, #color>
+  [236] objcall 56 .............................. <tFontDesc[#color]>
+  [238] pusharglist 1 ........................... <tFontDesc[#color]>
+  [240] extcall 622 ............................. <rgb(tFontDesc[#color])>
+  [243] setobjprop 643 .......................... tTextMember.color = rgb(tFontDesc[#color])
+  [246] getlocal 3 .............................. <tTextMember>
+  [248] getlocal 0 .............................. <tStr>
+  [250] pushsymb 644 ............................ <#line>
+  [253] pushint8 1 .............................. <1>
+  [255] getlocal 0 .............................. <tStr>
+  [257] pushsymb 644 ............................ <#line>
+  [260] pusharglist 2 ........................... <tStr, #line>
+  [262] objcall 23 .............................. <tStr.line.count>
+  [264] pushint8 1 .............................. <1>
+  [266] sub ..................................... <tStr.line.count - 1>
+  [267] pusharglist 4 ........................... <tStr, #line, 1, tStr.line.count - 1>
+  [269] objcall 315 ............................. <tStr.line[1..tStr.line.count - 1]>
+  [272] setobjprop 560 .......................... tTextMember.text = tStr.line[1..tStr.line.count - 1]
+  [275] getlocal 3 .............................. <tTextMember>
+  [277] getprop 521 ............................. <pLineHeight>
+  [280] setobjprop 522 .......................... tTextMember.fixedLineSpace = pLineHeight
+  [283] getparam 2 .............................. <tListOfAllItemsOrNot>
+  [285] pushint8 1 .............................. <1>
+  [287] eq ...................................... <tListOfAllItemsOrNot = 1>
+  [288] getprop 503 ............................. <pProp>
+  [291] pushsymb 620 ............................ <#optionalimage>
+  [294] pusharglist 2 ........................... <pProp, #optionalimage>
+  [296] objcall 56 .............................. <pProp[#optionalimage]>
+  [298] pusharglist 1 ........................... <pProp[#optionalimage]>
+  [300] extcall 21 .............................. <voidp(pProp[#optionalimage])>
+  [302] not ..................................... <not voidp(pProp[#optionalimage])>
+  [303] and ..................................... <(tListOfAllItemsOrNot = 1) and not voidp(pProp[#optionalimage])>
+  [304] jmpifz [382] ............................ if (tListOfAllItemsOrNot = 1) and not voidp(pProp[#optionalimage]) then / else
+  [307] getprop 503 ............................. <pProp>
+  [310] pushsymb 620 ............................ <#optionalimage>
+  [313] pusharglist 2 ........................... <pProp, #optionalimage>
+  [315] objcall 56 .............................. <pProp[#optionalimage]>
+  [317] pushsymb 599 ............................ <#members>
+  [320] pusharglist 2 ........................... <pProp[#optionalimage], #members>
+  [322] objcall 56 .............................. <pProp[#optionalimage][#members]>
+  [324] setlocal 5 .............................. tOptionalImages = pProp[#optionalimage][#members]
+  [326] pushzero ................................ <0>
+  [327] setlocal 6 .............................. tOptionalImagesWidth = 0
+  [329] pushint8 1 .............................. <1>
+  [331] setlocal 7
+  [333] getlocal 7
+  [335] getlocal 5 .............................. <tOptionalImages>
+  [337] pusharglist 1 ........................... <tOptionalImages>
+  [339] objcall 23 .............................. <tOptionalImages.count()>
+  [341] lteq
+  [342] jmpifz [379] ............................ repeat with i = 1 to tOptionalImages.count()
+  [345] getlocal 6 .............................. <tOptionalImagesWidth>
+  [347] getprop 613 ............................. <pDropDownImg>
+  [350] pushcons 8 .............................. <"optionalimage_">
+  [352] getlocal 5 .............................. <tOptionalImages>
+  [354] getlocal 7 .............................. <i>
+  [356] pusharglist 2 ........................... <tOptionalImages, i>
+  [358] objcall 24 .............................. <tOptionalImages.getPropAt(i)>
+  [360] joinstr ................................. <"optionalimage_" & tOptionalImages.getPropAt(i)>
+  [361] pusharglist 2 ........................... <pDropDownImg, "optionalimage_" & tOptionalImages.getPropAt(i)>
+  [363] objcall 56 .............................. <pDropDownImg["optionalimage_" & tOptionalImages.getPropAt(i)]>
+  [365] getobjprop 44 ........................... <pDropDownImg["optionalimage_" & tOptionalImages.getPropAt(i)].width>
+  [367] add ..................................... <tOptionalImagesWidth + pDropDownImg["optionalimage_" & tOptionalImages.getPropAt(i)].width>
+  [368] setlocal 6 .............................. tOptionalImagesWidth = tOptionalImagesWidth + pDropDownImg["optionalimage_" & tOptionalImages.getPropAt(i)].width
+  [370] pushint8 1
+  [372] getlocal 7
+  [374] add
+  [375] setlocal 7
+  [377] endrepeat [333]
+  [379] jmp [385]
+  [382] pushzero ................................ <0>
+  [383] setlocal 6 .............................. tOptionalImagesWidth = 0
+  [385] getprop 527 ............................. <pFixedSize>
+  [388] pushint8 1 .............................. <1>
+  [390] eq ...................................... <pFixedSize = 1>
+  [391] jmpifz [458] ............................ if pFixedSize = 1 then / else
+  [394] getlocal 3 .............................. <tTextMember>
+  [396] getlocal 4 .............................. <tFontDesc>
+  [398] pushsymb 517 ............................ <#alignment>
+  [401] pusharglist 2 ........................... <tFontDesc, #alignment>
+  [403] objcall 56 .............................. <tFontDesc[#alignment]>
+  [405] setobjprop 517 .......................... tTextMember.alignment = tFontDesc[#alignment]
+  [408] getprop 520 ............................. <pOrigWidth>
+  [411] getprop 635 ............................. <pMarginLeft>
+  [414] pushint8 2 .............................. <2>
+  [416] mul ..................................... <pMarginLeft * 2>
+  [417] sub ..................................... <pOrigWidth - (pMarginLeft * 2)>
+  [418] setprop 645 ............................. pTextWidth = pOrigWidth - (pMarginLeft * 2)
+  [421] getlocal 3 .............................. <tTextMember>
+  [423] pushzero ................................ <0>
+  [424] pushzero ................................ <0>
+  [425] getprop 645 ............................. <pTextWidth>
+  [428] getlocal 3 .............................. <tTextMember>
+  [430] getobjprop 45 ........................... <tTextMember.height>
+  [432] pusharglist 4 ........................... <0, 0, pTextWidth, tTextMember.height>
+  [434] extcall 601 ............................. <rect(0, 0, pTextWidth, tTextMember.height)>
+  [437] setobjprop 601 .......................... tTextMember.rect = rect(0, 0, pTextWidth, tTextMember.height)
+  [440] getlocal 3 .............................. <tTextMember>
+  [442] getobjprop 546 .......................... <tTextMember.image>
+  [445] setlocal 8 .............................. tTextImg = tTextMember.image
+  [447] getparam 0 .............................. <me>
+  [449] getprop 520 ............................. <pOrigWidth>
+  [452] setobjprop 543 .......................... me.pwidth = pOrigWidth
+  [455] jmp [682]
+  [458] getlocal 3 .............................. <tTextMember>
+  [460] pushsymb 511 ............................ <#left>
+  [463] setobjprop 517 .......................... tTextMember.alignment = #left
+  [466] getparam 2 .............................. <tListOfAllItemsOrNot>
+  [468] pushint8 1 .............................. <1>
+  [470] eq ...................................... <tListOfAllItemsOrNot = 1>
+  [471] jmpifz [642] ............................ if tListOfAllItemsOrNot = 1 then
+  [474] pushint8 1 .............................. <1>
+  [476] setlocal 9 .............................. tMaxLengt = 1
+  [478] pushint8 1 .............................. <1>
+  [480] setlocal 10 ............................. tCharNum = 1
+  [482] pushzero ................................ <0>
+  [483] setlocal 11 ............................. tSofarChars = 0
+  [485] pushint8 1 .............................. <1>
+  [487] setlocal 12
+  [489] getlocal 12
+  [491] getlocal 0 .............................. <tStr>
+  [493] pushsymb 644 ............................ <#line>
+  [496] pusharglist 2 ........................... <tStr, #line>
+  [498] objcall 23 .............................. <tStr.line.count>
+  [500] lteq
+  [501] jmpifz [611] ............................ repeat with tLineN = 1 to tStr.line.count
+  [504] getlocal 11 ............................. <tSofarChars>
+  [506] getlocal 0 .............................. <tStr>
+  [508] pushsymb 644 ............................ <#line>
+  [511] getlocal 12 ............................. <tLineN>
+  [513] pusharglist 3 ........................... <tStr, #line, tLineN>
+  [515] objcall 313 ............................. <tStr.line[tLineN]>
+  [518] pushsymb 316 ............................ <#char>
+  [521] pusharglist 2 ........................... <tStr.line[tLineN], #char>
+  [523] objcall 23 .............................. <tStr.line[tLineN].char.count>
+  [525] add ..................................... <tSofarChars + tStr.line[tLineN].char.count>
+  [526] setlocal 11 ............................. tSofarChars = tSofarChars + tStr.line[tLineN].char.count
+  [528] getlocal 0 .............................. <tStr>
+  [530] pushsymb 644 ............................ <#line>
+  [533] getlocal 12 ............................. <tLineN>
+  [535] pusharglist 3 ........................... <tStr, #line, tLineN>
+  [537] objcall 313 ............................. <tStr.line[tLineN]>
+  [540] pushsymb 316 ............................ <#char>
+  [543] pusharglist 2 ........................... <tStr.line[tLineN], #char>
+  [545] objcall 23 .............................. <tStr.line[tLineN].char.count>
+  [547] getlocal 9 .............................. <tMaxLengt>
+  [549] gt ...................................... <tStr.line[tLineN].char.count > tMaxLengt>
+  [550] jmpifz [602] ............................ if tStr.line[tLineN].char.count > tMaxLengt then
+  [553] getlocal 11 ............................. <tSofarChars>
+  [555] setlocal 9 .............................. tMaxLengt = tSofarChars
+  [557] getlocal 11 ............................. <tSofarChars>
+  [559] setlocal 10 ............................. tCharNum = tSofarChars
+  [561] getlocal 3 .............................. <tTextMember>
+  [563] getlocal 10 ............................. <tCharNum>
+  [565] pusharglist 2 ........................... <tTextMember, tCharNum>
+  [567] objcall 646 ............................. <tTextMember.charPosToLoc(tCharNum)>
+  [570] getobjprop 550 .......................... <tTextMember.charPosToLoc(tCharNum).locH>
+  [573] getlocal 4 .............................. <tFontDesc>
+  [575] pushsymb 642 ............................ <#fontSize>
+  [578] pusharglist 2 ........................... <tFontDesc, #fontSize>
+  [580] objcall 56 .............................. <tFontDesc[#fontSize]>
+  [582] pushint8 2 .............................. <2>
+  [584] mul ..................................... <tFontDesc[#fontSize] * 2>
+  [585] add ..................................... <tTextMember.charPosToLoc(tCharNum).locH + (tFontDesc[#fontSize] * 2)>
+  [586] setlocal 13 ............................. tLineWidth = tTextMember.charPosToLoc(tCharNum).locH + (tFontDesc[#fontSize] * 2)
+  [588] getlocal 13 ............................. <tLineWidth>
+  [590] getprop 645 ............................. <pTextWidth>
+  [593] gt ...................................... <tLineWidth > pTextWidth>
+  [594] jmpifz [602] ............................ if tLineWidth > pTextWidth then
+  [597] getlocal 13 ............................. <tLineWidth>
+  [599] setprop 645 ............................. pTextWidth = tLineWidth
+  [602] pushint8 1
+  [604] getlocal 12
+  [606] add
+  [607] setlocal 12
+  [609] endrepeat [489]
+  [611] getparam 0 .............................. <me>
+  [613] getprop 645 ............................. <pTextWidth>
+  [616] getprop 635 ............................. <pMarginLeft>
+  [619] pushint8 2 .............................. <2>
+  [621] mul ..................................... <pMarginLeft * 2>
+  [622] add ..................................... <pTextWidth + (pMarginLeft * 2)>
+  [623] getlocal 6 .............................. <tOptionalImagesWidth>
+  [625] add ..................................... <pTextWidth + (pMarginLeft * 2) + tOptionalImagesWidth>
+  [626] setobjprop 543 .......................... me.pwidth = pTextWidth + (pMarginLeft * 2) + tOptionalImagesWidth
+  [629] pushint8 1 .............................. <1>
+  [631] setprop 527 ............................. pFixedSize = 1
+  [634] getparam 0 .............................. <me>
+  [636] getobjprop 543 .......................... <me.pwidth>
+  [639] setprop 520 ............................. pOrigWidth = me.pwidth
+  [642] getlocal 3 .............................. <tTextMember>
+  [644] pushzero ................................ <0>
+  [645] pushzero ................................ <0>
+  [646] getprop 645 ............................. <pTextWidth>
+  [649] getlocal 3 .............................. <tTextMember>
+  [651] getobjprop 45 ........................... <tTextMember.height>
+  [653] pusharglist 4 ........................... <0, 0, pTextWidth, tTextMember.height>
+  [655] extcall 601 ............................. <rect(0, 0, pTextWidth, tTextMember.height)>
+  [658] setobjprop 601 .......................... tTextMember.rect = rect(0, 0, pTextWidth, tTextMember.height)
+  [661] getlocal 3 .............................. <tTextMember>
+  [663] getlocal 4 .............................. <tFontDesc>
+  [665] pushsymb 517 ............................ <#alignment>
+  [668] pusharglist 2 ........................... <tFontDesc, #alignment>
+  [670] objcall 56 .............................. <tFontDesc[#alignment]>
+  [672] setobjprop 517 .......................... tTextMember.alignment = tFontDesc[#alignment]
+  [675] getlocal 3 .............................. <tTextMember>
+  [677] getobjprop 546 .......................... <tTextMember.image>
+  [680] setlocal 8 .............................. tTextImg = tTextMember.image
+  [682] getparam 0 .............................. <me>
+  [684] getobjprop 543 .......................... <me.pwidth>
+  [687] setlocal 14 ............................. tWidth = me.pwidth
+  [689] getparam 1 .............................. <tItemsList>
+  [691] getobjprop 23 ........................... <tItemsList.count>
+  [693] pushint8 1 .............................. <1>
+  [695] eq ...................................... <tItemsList.count = 1>
+  [696] jmpifz [758] ............................ if tItemsList.count = 1 then / else
+  [699] getparam 0 .............................. <me>
+  [701] getobjprop 515 .......................... <me.pmodel>
+  [704] pushint8 2 .............................. <2>
+  [706] eq ...................................... <me.pmodel = 2>
+  [707] jmpifz [732] ............................ if me.pmodel = 2 then / else
+  [710] getlocal 14 ............................. <tWidth>
+  [712] getprop 521 ............................. <pLineHeight>
+  [715] pushint8 8 .............................. <8>
+  [717] getparam 0 .............................. <me>
+  [719] getobjprop 537 .......................... <me.pPalette>
+  [722] pusharglist 4 ........................... <tWidth, pLineHeight, 8, me.pPalette>
+  [724] extcall 546 ............................. <image(tWidth, pLineHeight, 8, me.pPalette)>
+  [727] setlocal 15 ............................. tNewImg = image(tWidth, pLineHeight, 8, me.pPalette)
+  [729] jmp [755]
+  [732] getlocal 14 ............................. <tWidth>
+  [734] getprop 521 ............................. <pLineHeight>
+  [737] getprop 597 ............................. <pMarginBottom>
+  [740] add ..................................... <pLineHeight + pMarginBottom>
+  [741] pushint8 8 .............................. <8>
+  [743] getparam 0 .............................. <me>
+  [745] getobjprop 537 .......................... <me.pPalette>
+  [748] pusharglist 4 ........................... <tWidth, pLineHeight + pMarginBottom, 8, me.pPalette>
+  [750] extcall 546 ............................. <image(tWidth, pLineHeight + pMarginBottom, 8, me.pPalette)>
+  [753] setlocal 15 ............................. tNewImg = image(tWidth, pLineHeight + pMarginBottom, 8, me.pPalette)
+  [755] jmp [787]
+  [758] getlocal 14 ............................. <tWidth>
+  [760] getprop 536 ............................. <pShowOrder>
+  [763] getobjprop 23 ........................... <pShowOrder.count>
+  [765] getprop 521 ............................. <pLineHeight>
+  [768] mul ..................................... <pShowOrder.count * pLineHeight>
+  [769] getprop 597 ............................. <pMarginBottom>
+  [772] add ..................................... <(pShowOrder.count * pLineHeight) + pMarginBottom>
+  [773] pushint8 8 .............................. <8>
+  [775] getparam 0 .............................. <me>
+  [777] getobjprop 537 .......................... <me.pPalette>
+  [780] pusharglist 4 ........................... <tWidth, (pShowOrder.count * pLineHeight) + pMarginBottom, 8, me.pPalette>
+  [782] extcall 546 ............................. <image(tWidth, (pShowOrder.count * pLineHeight) + pMarginBottom, 8, me.pPalette)>
+  [785] setlocal 15 ............................. tNewImg = image(tWidth, (pShowOrder.count * pLineHeight) + pMarginBottom, 8, me.pPalette)
+  [787] pushzero ................................ <0>
+  [788] pushzero ................................ <0>
+  [789] pushzero ................................ <0>
+  [790] pushzero ................................ <0>
+  [791] pusharglist 4 ........................... <0, 0, 0, 0>
+  [793] extcall 601 ............................. <rect(0, 0, 0, 0)>
+  [796] setlocal 16 ............................. tdestrect = rect(0, 0, 0, 0)
+  [798] pushzero ................................ <0>
+  [799] setlocal 17 ............................. tEndPointX = 0
+  [801] pushzero ................................ <0>
+  [802] setlocal 18 ............................. tEndPointY = 0
+  [804] pushzero ................................ <0>
+  [805] setlocal 19 ............................. tLastX = 0
+  [807] pushzero ................................ <0>
+  [808] setlocal 20 ............................. tStartPoint = 0
+  [810] getparam 1 .............................. <tItemsList>
+  [812] getobjprop 23 ........................... <tItemsList.count>
+  [814] pushint8 1 .............................. <1>
+  [816] eq ...................................... <tItemsList.count = 1>
+  [817] jmpifz [827] ............................ if tItemsList.count = 1 then / else
+  [820] pushint8 1 .............................. <1>
+  [822] setlocal 21 ............................. tItemCount = 1
+  [824] jmp [834]
+  [827] getprop 536 ............................. <pShowOrder>
+  [830] getobjprop 23 ........................... <pShowOrder.count>
+  [832] setlocal 21 ............................. tItemCount = pShowOrder.count
+  [834] pushcons 11 ............................. <"top">
+  [836] pushcons 12 ............................. <"middle">
+  [838] pushcons 13 ............................. <"bottom">
+  [840] pusharglist 3 ........................... <["top", "middle", "bottom"]>
+  [842] pushlist ................................ <["top", "middle", "bottom"]>
+  [843] peek 0
+  [845] pusharglist 1
+  [847] extcall 23
+  [849] pushint8 1
+  [851] peek 0
+  [853] peek 2
+  [855] lteq
+  [856] jmpifz [1189] ........................... repeat with f in ["top", "middle", "bottom"]
+  [859] peek 2
+  [861] peek 1
+  [863] pusharglist 2
+  [865] extcall 56
+  [867] setlocal 1
+  [869] getlocal 18 ............................. <tEndPointY>
+  [871] setlocal 20 ............................. tStartPoint = tEndPointY
+  [873] pushzero ................................ <0>
+  [874] setlocal 17 ............................. tEndPointX = 0
+  [876] getlocal 1 .............................. <f>
+  [878] peek 0 .................................. case f of
+  [880] pushcons 11 ............................. <"top">
+  [882] eq
+  [883] jmpifz [905] ............................ (case) "top":
+  [886] getlocal 18 ............................. <tEndPointY>
+  [888] getprop 613 ............................. <pDropDownImg>
+  [891] pushint8 1 .............................. <1>
+  [893] pusharglist 2 ........................... <pDropDownImg, 1>
+  [895] objcall 56 .............................. <pDropDownImg[1]>
+  [897] getobjprop 45 ........................... <pDropDownImg[1].height>
+  [899] add ..................................... <tEndPointY + pDropDownImg[1].height>
+  [900] setlocal 18 ............................. tEndPointY = tEndPointY + pDropDownImg[1].height
+  [902] jmp [961]
+  [905] peek 0
+  [907] pushcons 12 ............................. <"middle">
+  [909] eq
+  [910] jmpifz [937] ............................ (case) "middle":
+  [913] getlocal 18 ............................. <tEndPointY>
+  [915] getlocal 21 ............................. <tItemCount>
+  [917] getprop 521 ............................. <pLineHeight>
+  [920] mul ..................................... <tItemCount * pLineHeight>
+  [921] add ..................................... <tEndPointY + (tItemCount * pLineHeight)>
+  [922] getlocal 18 ............................. <tEndPointY>
+  [924] pushint8 2 .............................. <2>
+  [926] mul ..................................... <tEndPointY * 2>
+  [927] sub ..................................... <tEndPointY + (tItemCount * pLineHeight) - (tEndPointY * 2)>
+  [928] getprop 597 ............................. <pMarginBottom>
+  [931] add ..................................... <tEndPointY + (tItemCount * pLineHeight) - (tEndPointY * 2) + pMarginBottom>
+  [932] setlocal 18 ............................. tEndPointY = tEndPointY + (tItemCount * pLineHeight) - (tEndPointY * 2) + pMarginBottom
+  [934] jmp [961]
+  [937] peek 0
+  [939] pushcons 13 ............................. <"bottom">
+  [941] eq
+  [942] jmpifz [961] ............................ (case) "bottom":
+  [945] getlocal 18 ............................. <tEndPointY>
+  [947] getprop 613 ............................. <pDropDownImg>
+  [950] pushint8 1 .............................. <1>
+  [952] pusharglist 2 ........................... <pDropDownImg, 1>
+  [954] objcall 56 .............................. <pDropDownImg[1]>
+  [956] getobjprop 45 ........................... <pDropDownImg[1].height>
+  [958] add ..................................... <tEndPointY + pDropDownImg[1].height>
+  [959] setlocal 18 ............................. tEndPointY = tEndPointY + pDropDownImg[1].height
+  [961] pop 1 ................................... end case
+  [963] pushcons 14 ............................. <"left">
+  [965] pushcons 12 ............................. <"middle">
+  [967] pushcons 15 ............................. <"right">
+  [969] pusharglist 3 ........................... <["left", "middle", "right"]>
+  [971] pushlist ................................ <["left", "middle", "right"]>
+  [972] peek 0
+  [974] pusharglist 1
+  [976] extcall 23
+  [978] pushint8 1
+  [980] peek 0
+  [982] peek 2
+  [984] lteq
+  [985] jmpifz [1181] ........................... repeat with i in ["left", "middle", "right"]
+  [988] peek 2
+  [990] peek 1
+  [992] pusharglist 2
+  [994] extcall 56
+  [996] setlocal 7
+  [998] getlocal 17 ............................. <tEndPointX>
+  [1000] setlocal 19 ............................ tLastX = tEndPointX
+  [1002] getlocal 7 ............................. <i>
+  [1004] peek 0 ................................. case i of
+  [1006] pushcons 14 ............................ <"left">
+  [1008] eq
+  [1009] jmpifz [1038] .......................... (case) "left":
+  [1012] getlocal 17 ............................ <tEndPointX>
+  [1014] getprop 613 ............................ <pDropDownImg>
+  [1017] getlocal 1 ............................. <f>
+  [1019] pushcons 7 ............................. <"_">
+  [1021] joinstr ................................ <f & "_">
+  [1022] getlocal 7 ............................. <i>
+  [1024] joinstr ................................ <f & "_" & i>
+  [1025] pusharglist 2 .......................... <pDropDownImg, f & "_" & i>
+  [1027] objcall 315 ............................ <pDropDownImg.getProp(f & "_" & i)>
+  [1030] getobjprop 44 .......................... <pDropDownImg.getProp(f & "_" & i).width>
+  [1032] add .................................... <tEndPointX + pDropDownImg.getProp(f & "_" & i).width>
+  [1033] setlocal 17 ............................ tEndPointX = tEndPointX + pDropDownImg.getProp(f & "_" & i).width
+  [1035] jmp [1115]
+  [1038] peek 0
+  [1040] pushcons 12 ............................ <"middle">
+  [1042] eq
+  [1043] jmpifz [1084] .......................... (case) "middle":
+  [1046] getlocal 17 ............................ <tEndPointX>
+  [1048] getlocal 14 ............................ <tWidth>
+  [1050] add .................................... <tEndPointX + tWidth>
+  [1051] getprop 613 ............................ <pDropDownImg>
+  [1054] pushsymb 647 ........................... <#top_left>
+  [1057] pusharglist 2 .......................... <pDropDownImg, #top_left>
+  [1059] objcall 315 ............................ <pDropDownImg.getProp(#top_left)>
+  [1062] getobjprop 44 .......................... <pDropDownImg.getProp(#top_left).width>
+  [1064] sub .................................... <tEndPointX + tWidth - pDropDownImg.getProp(#top_left).width>
+  [1065] getprop 613 ............................ <pDropDownImg>
+  [1068] pushsymb 648 ........................... <#top_right>
+  [1071] pusharglist 2 .......................... <pDropDownImg, #top_right>
+  [1073] objcall 315 ............................ <pDropDownImg.getProp(#top_right)>
+  [1076] getobjprop 44 .......................... <pDropDownImg.getProp(#top_right).width>
+  [1078] sub .................................... <tEndPointX + tWidth - pDropDownImg.getProp(#top_left).width - pDropDownImg.getProp(#top_right).width>
+  [1079] setlocal 17 ............................ tEndPointX = tEndPointX + tWidth - pDropDownImg.getProp(#top_left).width - pDropDownImg.getProp(#top_right).width
+  [1081] jmp [1115]
+  [1084] peek 0
+  [1086] pushcons 15 ............................ <"right">
+  [1088] eq
+  [1089] jmpifz [1115] .......................... (case) "right":
+  [1092] getlocal 17 ............................ <tEndPointX>
+  [1094] getprop 613 ............................ <pDropDownImg>
+  [1097] getlocal 1 ............................. <f>
+  [1099] pushcons 7 ............................. <"_">
+  [1101] joinstr ................................ <f & "_">
+  [1102] getlocal 7 ............................. <i>
+  [1104] joinstr ................................ <f & "_" & i>
+  [1105] pusharglist 2 .......................... <pDropDownImg, f & "_" & i>
+  [1107] objcall 315 ............................ <pDropDownImg.getProp(f & "_" & i)>
+  [1110] getobjprop 44 .......................... <pDropDownImg.getProp(f & "_" & i).width>
+  [1112] add .................................... <tEndPointX + pDropDownImg.getProp(f & "_" & i).width>
+  [1113] setlocal 17 ............................ tEndPointX = tEndPointX + pDropDownImg.getProp(f & "_" & i).width
+  [1115] pop 1 .................................. end case
+  [1117] getlocal 19 ............................ <tLastX>
+  [1119] getlocal 20 ............................ <tStartPoint>
+  [1121] getlocal 17 ............................ <tEndPointX>
+  [1123] getlocal 18 ............................ <tEndPointY>
+  [1125] pusharglist 4 .......................... <tLastX, tStartPoint, tEndPointX, tEndPointY>
+  [1127] extcall 601 ............................ <rect(tLastX, tStartPoint, tEndPointX, tEndPointY)>
+  [1130] setlocal 16 ............................ tdestrect = rect(tLastX, tStartPoint, tEndPointX, tEndPointY)
+  [1132] getlocal 15 ............................ <tNewImg>
+  [1134] getprop 613 ............................ <pDropDownImg>
+  [1137] getlocal 1 ............................. <f>
+  [1139] pushcons 7 ............................. <"_">
+  [1141] joinstr ................................ <f & "_">
+  [1142] getlocal 7 ............................. <i>
+  [1144] joinstr ................................ <f & "_" & i>
+  [1145] pusharglist 2 .......................... <pDropDownImg, f & "_" & i>
+  [1147] objcall 315 ............................ <pDropDownImg.getProp(f & "_" & i)>
+  [1150] getlocal 16 ............................ <tdestrect>
+  [1152] getprop 613 ............................ <pDropDownImg>
+  [1155] getlocal 1 ............................. <f>
+  [1157] pushcons 7 ............................. <"_">
+  [1159] joinstr ................................ <f & "_">
+  [1160] getlocal 7 ............................. <i>
+  [1162] joinstr ................................ <f & "_" & i>
+  [1163] pusharglist 2 .......................... <pDropDownImg, f & "_" & i>
+  [1165] objcall 315 ............................ <pDropDownImg.getProp(f & "_" & i)>
+  [1168] getobjprop 601 ......................... <pDropDownImg.getProp(f & "_" & i).rect>
+  [1171] pusharglistnoret 4 ..................... <tNewImg, pDropDownImg.getProp(f & "_" & i), tdestrect, pDropDownImg.getProp(f & "_" & i).rect>
+  [1173] objcall 602 ............................ tNewImg.copyPixels(pDropDownImg.getProp(f & "_" & i), tdestrect, pDropDownImg.getProp(f & "_" & i).rect)
+  [1176] pushint8 1
+  [1178] add
+  [1179] endrepeat [980]
+  [1181] pop 3
+  [1183] pushint8 1
+  [1185] add
+  [1186] endrepeat [851]
+  [1189] pop 3
+  [1191] getparam 2 ............................. <tListOfAllItemsOrNot>
+  [1193] pushzero ............................... <0>
+  [1194] eq ..................................... <tListOfAllItemsOrNot = 0>
+  [1195] getprop 503 ............................ <pProp>
+  [1198] pushsymb 620 ........................... <#optionalimage>
+  [1201] pusharglist 2 .......................... <pProp, #optionalimage>
+  [1203] objcall 56 ............................. <pProp[#optionalimage]>
+  [1205] pusharglist 1 .......................... <pProp[#optionalimage]>
+  [1207] extcall 21 ............................. <voidp(pProp[#optionalimage])>
+  [1209] not .................................... <not voidp(pProp[#optionalimage])>
+  [1210] and .................................... <(tListOfAllItemsOrNot = 0) and not voidp(pProp[#optionalimage])>
+  [1211] jmpifz [1435] .......................... if (tListOfAllItemsOrNot = 0) and not voidp(pProp[#optionalimage]) then
+  [1214] getprop 503 ............................ <pProp>
+  [1217] pushsymb 620 ........................... <#optionalimage>
+  [1220] pusharglist 2 .......................... <pProp, #optionalimage>
+  [1222] objcall 56 ............................. <pProp[#optionalimage]>
+  [1224] pushsymb 599 ........................... <#members>
+  [1227] pusharglist 2 .......................... <pProp[#optionalimage], #members>
+  [1229] objcall 56 ............................. <pProp[#optionalimage][#members]>
+  [1231] setlocal 5 ............................. tOptionalImages = pProp[#optionalimage][#members]
+  [1233] pushint8 1 ............................. <1>
+  [1235] setlocal 7
+  [1237] getlocal 7
+  [1239] getlocal 5 ............................. <tOptionalImages>
+  [1241] pusharglist 1 .......................... <tOptionalImages>
+  [1243] objcall 23 ............................. <tOptionalImages.count()>
+  [1245] lteq
+  [1246] jmpifz [1435] .......................... repeat with i = 1 to tOptionalImages.count()
+  [1249] getlocal 5 ............................. <tOptionalImages>
+  [1251] getlocal 7 ............................. <i>
+  [1253] pusharglist 2 .......................... <tOptionalImages, i>
+  [1255] objcall 24 ............................. <tOptionalImages.getPropAt(i)>
+  [1257] setlocal 22 ............................ tPosition = tOptionalImages.getPropAt(i)
+  [1259] getprop 613 ............................ <pDropDownImg>
+  [1262] pushcons 8 ............................. <"optionalimage_">
+  [1264] getlocal 5 ............................. <tOptionalImages>
+  [1266] getlocal 7 ............................. <i>
+  [1268] pusharglist 2 .......................... <tOptionalImages, i>
+  [1270] objcall 24 ............................. <tOptionalImages.getPropAt(i)>
+  [1272] joinstr ................................ <"optionalimage_" & tOptionalImages.getPropAt(i)>
+  [1273] pusharglist 2 .......................... <pDropDownImg, "optionalimage_" & tOptionalImages.getPropAt(i)>
+  [1275] objcall 56 ............................. <pDropDownImg["optionalimage_" & tOptionalImages.getPropAt(i)]>
+  [1277] setlocal 23 ............................ tOptionalImg = pDropDownImg["optionalimage_" & tOptionalImages.getPropAt(i)]
+  [1279] getlocal 23 ............................ <tOptionalImg>
+  [1281] getobjprop 601 ......................... <tOptionalImg.rect>
+  [1284] setlocal 24 ............................ tOptionImgRect = tOptionalImg.rect
+  [1286] getlocal 5 ............................. <tOptionalImages>
+  [1288] getlocal 5 ............................. <tOptionalImages>
+  [1290] getlocal 7 ............................. <i>
+  [1292] pusharglist 2 .......................... <tOptionalImages, i>
+  [1294] objcall 24 ............................. <tOptionalImages.getPropAt(i)>
+  [1296] pusharglist 2 .......................... <tOptionalImages, tOptionalImages.getPropAt(i)>
+  [1298] objcall 56 ............................. <tOptionalImages[tOptionalImages.getPropAt(i)]>
+  [1300] pushsymb 636 ........................... <#marginH>
+  [1303] pusharglist 2 .......................... <tOptionalImages[tOptionalImages.getPropAt(i)], #marginH>
+  [1305] objcall 56 ............................. <tOptionalImages[tOptionalImages.getPropAt(i)][#marginH]>
+  [1307] setlocal 25 ............................ tOptionImgMargH = tOptionalImages[tOptionalImages.getPropAt(i)][#marginH]
+  [1309] getlocal 15 ............................ <tNewImg>
+  [1311] getobjprop 45 .......................... <tNewImg.height>
+  [1313] pushint8 2 ............................. <2>
+  [1315] div .................................... <tNewImg.height / 2>
+  [1316] getlocal 24 ............................ <tOptionImgRect>
+  [1318] getobjprop 45 .......................... <tOptionImgRect.height>
+  [1320] pushint8 2 ............................. <2>
+  [1322] div .................................... <tOptionImgRect.height / 2>
+  [1323] sub .................................... <(tNewImg.height / 2) - (tOptionImgRect.height / 2)>
+  [1324] setlocal 26 ............................ tOptionImgMargV = (tNewImg.height / 2) - (tOptionImgRect.height / 2)
+  [1326] getlocal 22 ............................ <tPosition>
+  [1328] pushsymb 553 ........................... <#right>
+  [1331] eq ..................................... <tPosition = #right>
+  [1332] jmpifz [1378] .......................... if tPosition = #right then / else
+  [1335] getlocal 24 ............................ <tOptionImgRect>
+  [1337] getparam 0 ............................. <me>
+  [1339] getobjprop 543 ......................... <me.pwidth>
+  [1342] getlocal 25 ............................ <tOptionImgMargH>
+  [1344] sub .................................... <me.pwidth - tOptionImgMargH>
+  [1345] getlocal 24 ............................ <tOptionImgRect>
+  [1347] getobjprop 44 .......................... <tOptionImgRect.width>
+  [1349] sub .................................... <me.pwidth - tOptionImgMargH - tOptionImgRect.width>
+  [1350] getlocal 26 ............................ <tOptionImgMargV>
+  [1352] getparam 0 ............................. <me>
+  [1354] getobjprop 543 ......................... <me.pwidth>
+  [1357] getlocal 25 ............................ <tOptionImgMargH>
+  [1359] sub .................................... <me.pwidth - tOptionImgMargH>
+  [1360] getlocal 24 ............................ <tOptionImgRect>
+  [1362] getobjprop 44 .......................... <tOptionImgRect.width>
+  [1364] sub .................................... <me.pwidth - tOptionImgMargH - tOptionImgRect.width>
+  [1365] getlocal 26 ............................ <tOptionImgMargV>
+  [1367] pusharglist 4 .......................... <me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV, me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV>
+  [1369] extcall 601 ............................ <rect(me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV, me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV)>
+  [1372] add .................................... <tOptionImgRect + rect(me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV, me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV)>
+  [1373] setlocal 16 ............................ tdestrect = tOptionImgRect + rect(me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV, me.pwidth - tOptionImgMargH - tOptionImgRect.width, tOptionImgMargV)
+  [1375] jmp [1405]
+  [1378] getlocal 22 ............................ <tPosition>
+  [1380] pushsymb 511 ........................... <#left>
+  [1383] eq ..................................... <tPosition = #left>
+  [1384] jmpifz [1405] .......................... if tPosition = #left then
+  [1387] getlocal 24 ............................ <tOptionImgRect>
+  [1389] getlocal 25 ............................ <tOptionImgMargH>
+  [1391] getlocal 26 ............................ <tOptionImgMargV>
+  [1393] getlocal 25 ............................ <tOptionImgMargH>
+  [1395] getlocal 26 ............................ <tOptionImgMargV>
+  [1397] pusharglist 4 .......................... <tOptionImgMargH, tOptionImgMargV, tOptionImgMargH, tOptionImgMargV>
+  [1399] extcall 601 ............................ <rect(tOptionImgMargH, tOptionImgMargV, tOptionImgMargH, tOptionImgMargV)>
+  [1402] add .................................... <tOptionImgRect + rect(tOptionImgMargH, tOptionImgMargV, tOptionImgMargH, tOptionImgMargV)>
+  [1403] setlocal 16 ............................ tdestrect = tOptionImgRect + rect(tOptionImgMargH, tOptionImgMargV, tOptionImgMargH, tOptionImgMargV)
+  [1405] getlocal 15 ............................ <tNewImg>
+  [1407] getlocal 23 ............................ <tOptionalImg>
+  [1409] getlocal 16 ............................ <tdestrect>
+  [1411] getlocal 24 ............................ <tOptionImgRect>
+  [1413] pushsymb 606 ........................... <#ink>
+  [1416] pushint8 36 ............................ <36>
+  [1418] pusharglist 2 .......................... <[#ink: 36]>
+  [1420] pushproplist ........................... <[#ink: 36]>
+  [1421] pusharglistnoret 5 ..................... <tNewImg, tOptionalImg, tdestrect, tOptionImgRect, [#ink: 36]>
+  [1423] objcall 602 ............................ tNewImg.copyPixels(tOptionalImg, tdestrect, tOptionImgRect, [#ink: 36])
+  [1426] pushint8 1
+  [1428] getlocal 7
+  [1430] add
+  [1431] setlocal 7
+  [1433] endrepeat [1237]
+  [1435] getlocal 21 ............................ <tItemCount>
+  [1437] pushint8 1 ............................. <1>
+  [1439] gt ..................................... <tItemCount > 1>
+  [1440] jmpifz [1529] .......................... if tItemCount > 1 then
+  [1443] pushint8 1 ............................. <1>
+  [1445] setlocal 1
+  [1447] getlocal 1
+  [1449] getlocal 21 ............................ <tItemCount>
+  [1451] pushint8 1 ............................. <1>
+  [1453] sub .................................... <tItemCount - 1>
+  [1454] lteq
+  [1455] jmpifz [1529] .......................... repeat with f = 1 to tItemCount - 1
+  [1458] pushzero ............................... <0>
+  [1459] getlocal 1 ............................. <f>
+  [1461] getprop 521 ............................ <pLineHeight>
+  [1464] mul .................................... <f * pLineHeight>
+  [1465] getlocal 14 ............................ <tWidth>
+  [1467] pushint8 1 ............................. <1>
+  [1469] sub .................................... <tWidth - 1>
+  [1470] getlocal 1 ............................. <f>
+  [1472] getprop 521 ............................ <pLineHeight>
+  [1475] mul .................................... <f * pLineHeight>
+  [1476] pushint8 1 ............................. <1>
+  [1478] add .................................... <(f * pLineHeight) + 1>
+  [1479] pusharglist 4 .......................... <0, f * pLineHeight, tWidth - 1, (f * pLineHeight) + 1>
+  [1481] extcall 601 ............................ <rect(0, f * pLineHeight, tWidth - 1, (f * pLineHeight) + 1)>
+  [1484] setlocal 16 ............................ tdestrect = rect(0, f * pLineHeight, tWidth - 1, (f * pLineHeight) + 1)
+  [1486] getlocal 15 ............................ <tNewImg>
+  [1488] getprop 621 ............................ <pDotLineImg>
+  [1491] getlocal 16 ............................ <tdestrect>
+  [1493] pushzero ............................... <0>
+  [1494] pushzero ............................... <0>
+  [1495] getlocal 14 ............................ <tWidth>
+  [1497] pushint8 1 ............................. <1>
+  [1499] sub .................................... <tWidth - 1>
+  [1500] pushint8 1 ............................. <1>
+  [1502] pusharglist 4 .......................... <0, 0, tWidth - 1, 1>
+  [1504] extcall 601 ............................ <rect(0, 0, tWidth - 1, 1)>
+  [1507] pushsymb 606 ........................... <#ink>
+  [1510] pushint8 36 ............................ <36>
+  [1512] pusharglist 2 .......................... <[#ink: 36]>
+  [1514] pushproplist ........................... <[#ink: 36]>
+  [1515] pusharglistnoret 5 ..................... <tNewImg, pDotLineImg, tdestrect, rect(0, 0, tWidth - 1, 1), [#ink: 36]>
+  [1517] objcall 602 ............................ tNewImg.copyPixels(pDotLineImg, tdestrect, rect(0, 0, tWidth - 1, 1), [#ink: 36])
+  [1520] pushint8 1
+  [1522] getlocal 1
+  [1524] add
+  [1525] setlocal 1
+  [1527] endrepeat [1447]
+  [1529] getlocal 8 ............................. <tTextImg>
+  [1531] getobjprop 601 ......................... <tTextImg.rect>
+  [1534] pushzero ............................... <0>
+  [1535] getprop 633 ............................ <pMarginTop>
+  [1538] pushzero ............................... <0>
+  [1539] getprop 633 ............................ <pMarginTop>
+  [1542] pusharglist 4 .......................... <0, pMarginTop, 0, pMarginTop>
+  [1544] extcall 601 ............................ <rect(0, pMarginTop, 0, pMarginTop)>
+  [1547] add .................................... <tTextImg.rect + rect(0, pMarginTop, 0, pMarginTop)>
+  [1548] setlocal 16 ............................ tdestrect = tTextImg.rect + rect(0, pMarginTop, 0, pMarginTop)
+  [1550] getlocal 4 ............................. <tFontDesc>
+  [1552] pushsymb 517 ........................... <#alignment>
+  [1555] pusharglist 2 .......................... <tFontDesc, #alignment>
+  [1557] objcall 56 ............................. <tFontDesc[#alignment]>
+  [1559] peek 0 ................................. case tFontDesc[#alignment] of
+  [1561] pushsymb 511 ........................... <#left>
+  [1564] eq
+  [1565] jmpifz [1589] .......................... (case) #left:
+  [1568] getlocal 16 ............................ <tdestrect>
+  [1570] getprop 635 ............................ <pMarginLeft>
+  [1573] pushzero ............................... <0>
+  [1574] getprop 635 ............................ <pMarginLeft>
+  [1577] pushzero ............................... <0>
+  [1578] pusharglist 4 .......................... <pMarginLeft, 0, pMarginLeft, 0>
+  [1580] extcall 601 ............................ <rect(pMarginLeft, 0, pMarginLeft, 0)>
+  [1583] add .................................... <tdestrect + rect(pMarginLeft, 0, pMarginLeft, 0)>
+  [1584] setlocal 16 ............................ tdestrect = tdestrect + rect(pMarginLeft, 0, pMarginLeft, 0)
+  [1586] jmp [1716]
+  [1589] peek 0
+  [1591] pushsymb 552 ........................... <#center>
+  [1594] eq
+  [1595] jmpifz [1647] .......................... (case) #center:
+  [1598] getlocal 16 ............................ <tdestrect>
+  [1600] getlocal 15 ............................ <tNewImg>
+  [1602] getobjprop 44 .......................... <tNewImg.width>
+  [1604] pushint8 2 ............................. <2>
+  [1606] div .................................... <tNewImg.width / 2>
+  [1607] pushzero ............................... <0>
+  [1608] getlocal 15 ............................ <tNewImg>
+  [1610] getobjprop 44 .......................... <tNewImg.width>
+  [1612] pushint8 2 ............................. <2>
+  [1614] div .................................... <tNewImg.width / 2>
+  [1615] pushzero ............................... <0>
+  [1616] pusharglist 4 .......................... <tNewImg.width / 2, 0, tNewImg.width / 2, 0>
+  [1618] extcall 601 ............................ <rect(tNewImg.width / 2, 0, tNewImg.width / 2, 0)>
+  [1621] add .................................... <tdestrect + rect(tNewImg.width / 2, 0, tNewImg.width / 2, 0)>
+  [1622] getprop 645 ............................ <pTextWidth>
+  [1625] pushint8 2 ............................. <2>
+  [1627] div .................................... <pTextWidth / 2>
+  [1628] pushzero ............................... <0>
+  [1629] getprop 645 ............................ <pTextWidth>
+  [1632] pushint8 2 ............................. <2>
+  [1634] div .................................... <pTextWidth / 2>
+  [1635] pushzero ............................... <0>
+  [1636] pusharglist 4 .......................... <pTextWidth / 2, 0, pTextWidth / 2, 0>
+  [1638] extcall 601 ............................ <rect(pTextWidth / 2, 0, pTextWidth / 2, 0)>
+  [1641] sub .................................... <tdestrect + rect(tNewImg.width / 2, 0, tNewImg.width / 2, 0) - rect(pTextWidth / 2, 0, pTextWidth / 2, 0)>
+  [1642] setlocal 16 ............................ tdestrect = tdestrect + rect(tNewImg.width / 2, 0, tNewImg.width / 2, 0) - rect(pTextWidth / 2, 0, pTextWidth / 2, 0)
+  [1644] jmp [1716]
+  [1647] peek 0
+  [1649] pushsymb 553 ........................... <#right>
+  [1652] eq
+  [1653] jmpifz [1716] .......................... (case) #right:
+  [1656] getlocal 16 ............................ <tdestrect>
+  [1658] getlocal 15 ............................ <tNewImg>
+  [1660] getobjprop 44 .......................... <tNewImg.width>
+  [1662] pushzero ............................... <0>
+  [1663] getlocal 15 ............................ <tNewImg>
+  [1665] getobjprop 44 .......................... <tNewImg.width>
+  [1667] pushzero ............................... <0>
+  [1668] pusharglist 4 .......................... <tNewImg.width, 0, tNewImg.width, 0>
+  [1670] extcall 601 ............................ <rect(tNewImg.width, 0, tNewImg.width, 0)>
+  [1673] add .................................... <tdestrect + rect(tNewImg.width, 0, tNewImg.width, 0)>
+  [1674] getprop 645 ............................ <pTextWidth>
+  [1677] getprop 613 ............................ <pDropDownImg>
+  [1680] pushcons 16 ............................ <"top_right">
+  [1682] pusharglist 2 .......................... <pDropDownImg, "top_right">
+  [1684] objcall 315 ............................ <pDropDownImg.getProp("top_right")>
+  [1687] getobjprop 44 .......................... <pDropDownImg.getProp("top_right").width>
+  [1689] add .................................... <pTextWidth + pDropDownImg.getProp("top_right").width>
+  [1690] pushzero ............................... <0>
+  [1691] getprop 645 ............................ <pTextWidth>
+  [1694] getprop 613 ............................ <pDropDownImg>
+  [1697] pushcons 16 ............................ <"top_right">
+  [1699] pusharglist 2 .......................... <pDropDownImg, "top_right">
+  [1701] objcall 315 ............................ <pDropDownImg.getProp("top_right")>
+  [1704] getobjprop 44 .......................... <pDropDownImg.getProp("top_right").width>
+  [1706] add .................................... <pTextWidth + pDropDownImg.getProp("top_right").width>
+  [1707] pushzero ............................... <0>
+  [1708] pusharglist 4 .......................... <pTextWidth + pDropDownImg.getProp("top_right").width, 0, pTextWidth + pDropDownImg.getProp("top_right").width, 0>
+  [1710] extcall 601 ............................ <rect(pTextWidth + pDropDownImg.getProp("top_right").width, 0, pTextWidth + pDropDownImg.getProp("top_right").width, 0)>
+  [1713] sub .................................... <tdestrect + rect(tNewImg.width, 0, tNewImg.width, 0) - rect(pTextWidth + pDropDownImg.getProp("top_right").width, 0, pTextWidth + pDropDownImg.getProp("top_right").width, 0)>
+  [1714] setlocal 16 ............................ tdestrect = tdestrect + rect(tNewImg.width, 0, tNewImg.width, 0) - rect(pTextWidth + pDropDownImg.getProp("top_right").width, 0, pTextWidth + pDropDownImg.getProp("top_right").width, 0)
+  [1716] pop 1 .................................. end case
+  [1718] pushcons 17 ............................ <"dropdown.top.offset">
+  [1720] pusharglist 1 .......................... <"dropdown.top.offset">
+  [1722] extcall 405 ............................ <variableExists("dropdown.top.offset")>
+  [1725] jmpifz [1754] .......................... if variableExists("dropdown.top.offset") then
+  [1728] getlocal 16 ............................ <tdestrect>
+  [1730] pushzero ............................... <0>
+  [1731] pushcons 17 ............................ <"dropdown.top.offset">
+  [1733] pusharglist 1 .......................... <"dropdown.top.offset">
+  [1735] extcall 399 ............................ <getVariable("dropdown.top.offset")>
+  [1738] pushzero ............................... <0>
+  [1739] pushcons 17 ............................ <"dropdown.top.offset">
+  [1741] pusharglist 1 .......................... <"dropdown.top.offset">
+  [1743] extcall 399 ............................ <getVariable("dropdown.top.offset")>
+  [1746] pusharglist 4 .......................... <0, getVariable("dropdown.top.offset"), 0, getVariable("dropdown.top.offset")>
+  [1748] extcall 601 ............................ <rect(0, getVariable("dropdown.top.offset"), 0, getVariable("dropdown.top.offset"))>
+  [1751] add .................................... <tdestrect + rect(0, getVariable("dropdown.top.offset"), 0, getVariable("dropdown.top.offset"))>
+  [1752] setlocal 16 ............................ tdestrect = tdestrect + rect(0, getVariable("dropdown.top.offset"), 0, getVariable("dropdown.top.offset"))
+  [1754] getlocal 15 ............................ <tNewImg>
+  [1756] getlocal 8 ............................. <tTextImg>
+  [1758] getlocal 16 ............................ <tdestrect>
+  [1760] getlocal 8 ............................. <tTextImg>
+  [1762] getobjprop 601 ......................... <tTextImg.rect>
+  [1765] pusharglistnoret 4 ..................... <tNewImg, tTextImg, tdestrect, tTextImg.rect>
+  [1767] objcall 602 ............................ tNewImg.copyPixels(tTextImg, tdestrect, tTextImg.rect)
+  [1770] getlocal 15 ............................ <tNewImg>
+  [1772] pusharglistnoret 1 ..................... <tNewImg>
+  [1774] extcall 26 ............................. return tNewImg
+  [1776] ret
+end
+
+on flipH me, tImg
+  [  0] getparam 1 .............................. <tImg>
+  [  2] getobjprop 44 ........................... <tImg.width>
+  [  4] getparam 1 .............................. <tImg>
+  [  6] getobjprop 45 ........................... <tImg.height>
+  [  8] getparam 1 .............................. <tImg>
+  [ 10] getobjprop 586 .......................... <tImg.depth>
+  [ 13] getparam 1 .............................. <tImg>
+  [ 15] getobjprop 617 .......................... <tImg.paletteRef>
+  [ 18] pusharglist 4 ........................... <tImg.width, tImg.height, tImg.depth, tImg.paletteRef>
+  [ 20] extcall 546 ............................. <image(tImg.width, tImg.height, tImg.depth, tImg.paletteRef)>
+  [ 23] setlocal 0 .............................. tImage = image(tImg.width, tImg.height, tImg.depth, tImg.paletteRef)
+  [ 25] getparam 1 .............................. <tImg>
+  [ 27] getobjprop 44 ........................... <tImg.width>
+  [ 29] pushzero ................................ <0>
+  [ 30] pusharglist 2 ........................... <tImg.width, 0>
+  [ 32] extcall 554 ............................. <point(tImg.width, 0)>
+  [ 35] pushzero ................................ <0>
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglist 2 ........................... <0, 0>
+  [ 39] extcall 554 ............................. <point(0, 0)>
+  [ 42] pushzero ................................ <0>
+  [ 43] getparam 1 .............................. <tImg>
+  [ 45] getobjprop 45 ........................... <tImg.height>
+  [ 47] pusharglist 2 ........................... <0, tImg.height>
+  [ 49] extcall 554 ............................. <point(0, tImg.height)>
+  [ 52] getparam 1 .............................. <tImg>
+  [ 54] getobjprop 44 ........................... <tImg.width>
+  [ 56] getparam 1 .............................. <tImg>
+  [ 58] getobjprop 45 ........................... <tImg.height>
+  [ 60] pusharglist 2 ........................... <tImg.width, tImg.height>
+  [ 62] extcall 554 ............................. <point(tImg.width, tImg.height)>
+  [ 65] pusharglist 4 ........................... <[point(tImg.width, 0), point(0, 0), point(0, tImg.height), point(tImg.width, tImg.height)]>
+  [ 67] pushlist ................................ <[point(tImg.width, 0), point(0, 0), point(0, tImg.height), point(tImg.width, tImg.height)]>
+  [ 68] setlocal 1 .............................. tQuad = [point(tImg.width, 0), point(0, 0), point(0, tImg.height), point(tImg.width, tImg.height)]
+  [ 70] getlocal 0 .............................. <tImage>
+  [ 72] getparam 1 .............................. <tImg>
+  [ 74] getlocal 1 .............................. <tQuad>
+  [ 76] getparam 1 .............................. <tImg>
+  [ 78] getobjprop 601 .......................... <tImg.rect>
+  [ 81] pusharglistnoret 4 ...................... <tImage, tImg, tQuad, tImg.rect>
+  [ 83] objcall 602 ............................. tImage.copyPixels(tImg, tQuad, tImg.rect)
+  [ 86] getlocal 0 .............................. <tImage>
+  [ 88] pusharglistnoret 1 ...................... <tImage>
+  [ 90] extcall 26 .............................. return tImage
+  [ 92] ret
+end
+
+on flipV me, tImg
+  [  0] getparam 1 .............................. <tImg>
+  [  2] getobjprop 44 ........................... <tImg.width>
+  [  4] getparam 1 .............................. <tImg>
+  [  6] getobjprop 45 ........................... <tImg.height>
+  [  8] getparam 1 .............................. <tImg>
+  [ 10] getobjprop 586 .......................... <tImg.depth>
+  [ 13] getparam 1 .............................. <tImg>
+  [ 15] getobjprop 617 .......................... <tImg.paletteRef>
+  [ 18] pusharglist 4 ........................... <tImg.width, tImg.height, tImg.depth, tImg.paletteRef>
+  [ 20] extcall 546 ............................. <image(tImg.width, tImg.height, tImg.depth, tImg.paletteRef)>
+  [ 23] setlocal 0 .............................. tImage = image(tImg.width, tImg.height, tImg.depth, tImg.paletteRef)
+  [ 25] pushzero ................................ <0>
+  [ 26] getparam 1 .............................. <tImg>
+  [ 28] getobjprop 45 ........................... <tImg.height>
+  [ 30] pusharglist 2 ........................... <0, tImg.height>
+  [ 32] extcall 554 ............................. <point(0, tImg.height)>
+  [ 35] getparam 1 .............................. <tImg>
+  [ 37] getobjprop 44 ........................... <tImg.width>
+  [ 39] getparam 1 .............................. <tImg>
+  [ 41] getobjprop 45 ........................... <tImg.height>
+  [ 43] pusharglist 2 ........................... <tImg.width, tImg.height>
+  [ 45] extcall 554 ............................. <point(tImg.width, tImg.height)>
+  [ 48] getparam 1 .............................. <tImg>
+  [ 50] getobjprop 44 ........................... <tImg.width>
+  [ 52] pushzero ................................ <0>
+  [ 53] pusharglist 2 ........................... <tImg.width, 0>
+  [ 55] extcall 554 ............................. <point(tImg.width, 0)>
+  [ 58] pushzero ................................ <0>
+  [ 59] pushzero ................................ <0>
+  [ 60] pusharglist 2 ........................... <0, 0>
+  [ 62] extcall 554 ............................. <point(0, 0)>
+  [ 65] pusharglist 4 ........................... <[point(0, tImg.height), point(tImg.width, tImg.height), point(tImg.width, 0), point(0, 0)]>
+  [ 67] pushlist ................................ <[point(0, tImg.height), point(tImg.width, tImg.height), point(tImg.width, 0), point(0, 0)]>
+  [ 68] setlocal 1 .............................. tQuad = [point(0, tImg.height), point(tImg.width, tImg.height), point(tImg.width, 0), point(0, 0)]
+  [ 70] getlocal 0 .............................. <tImage>
+  [ 72] getparam 1 .............................. <tImg>
+  [ 74] getlocal 1 .............................. <tQuad>
+  [ 76] getparam 1 .............................. <tImg>
+  [ 78] getobjprop 601 .......................... <tImg.rect>
+  [ 81] pusharglistnoret 4 ...................... <tImage, tImg, tQuad, tImg.rect>
+  [ 83] objcall 602 ............................. tImage.copyPixels(tImg, tQuad, tImg.rect)
+  [ 86] getlocal 0 .............................. <tImage>
+  [ 88] pusharglistnoret 1 ...................... <tImage>
+  [ 90] extcall 26 .............................. return tImage
+  [ 92] ret
+end
+
+on rotateImg me, tImg, tDirection
+  [  0] getparam 1 .............................. <tImg>
+  [  2] getobjprop 45 ........................... <tImg.height>
+  [  4] getparam 1 .............................. <tImg>
+  [  6] getobjprop 44 ........................... <tImg.width>
+  [  8] getparam 1 .............................. <tImg>
+  [ 10] getobjprop 586 .......................... <tImg.depth>
+  [ 13] getparam 1 .............................. <tImg>
+  [ 15] getobjprop 617 .......................... <tImg.paletteRef>
+  [ 18] pusharglist 4 ........................... <tImg.height, tImg.width, tImg.depth, tImg.paletteRef>
+  [ 20] extcall 546 ............................. <image(tImg.height, tImg.width, tImg.depth, tImg.paletteRef)>
+  [ 23] setlocal 0 .............................. tImage = image(tImg.height, tImg.width, tImg.depth, tImg.paletteRef)
+  [ 25] pushzero ................................ <0>
+  [ 26] pushzero ................................ <0>
+  [ 27] pusharglist 2 ........................... <0, 0>
+  [ 29] extcall 554 ............................. <point(0, 0)>
+  [ 32] getparam 1 .............................. <tImg>
+  [ 34] getobjprop 45 ........................... <tImg.height>
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglist 2 ........................... <tImg.height, 0>
+  [ 39] extcall 554 ............................. <point(tImg.height, 0)>
+  [ 42] getparam 1 .............................. <tImg>
+  [ 44] getobjprop 45 ........................... <tImg.height>
+  [ 46] getparam 1 .............................. <tImg>
+  [ 48] getobjprop 44 ........................... <tImg.width>
+  [ 50] pusharglist 2 ........................... <tImg.height, tImg.width>
+  [ 52] extcall 554 ............................. <point(tImg.height, tImg.width)>
+  [ 55] pushzero ................................ <0>
+  [ 56] getparam 1 .............................. <tImg>
+  [ 58] getobjprop 44 ........................... <tImg.width>
+  [ 60] pusharglist 2 ........................... <0, tImg.width>
+  [ 62] extcall 554 ............................. <point(0, tImg.width)>
+  [ 65] pusharglist 4 ........................... <[point(0, 0), point(tImg.height, 0), point(tImg.height, tImg.width), point(0, tImg.width)]>
+  [ 67] pushlist ................................ <[point(0, 0), point(tImg.height, 0), point(tImg.height, tImg.width), point(0, tImg.width)]>
+  [ 68] setlocal 1 .............................. tQuad = [point(0, 0), point(tImg.height, 0), point(tImg.height, tImg.width), point(0, tImg.width)]
+  [ 70] getparam 0 .............................. <me>
+  [ 72] getlocal 1 .............................. <tQuad>
+  [ 74] getparam 2 .............................. <tDirection>
+  [ 76] pusharglist 3 ........................... <me, tQuad, tDirection>
+  [ 78] objcall 498 ............................. <me.RotateQuad(tQuad, tDirection)>
+  [ 81] setlocal 1 .............................. tQuad = me.RotateQuad(tQuad, tDirection)
+  [ 83] getlocal 0 .............................. <tImage>
+  [ 85] getparam 1 .............................. <tImg>
+  [ 87] getlocal 1 .............................. <tQuad>
+  [ 89] getparam 1 .............................. <tImg>
+  [ 91] getobjprop 601 .......................... <tImg.rect>
+  [ 94] pusharglistnoret 4 ...................... <tImage, tImg, tQuad, tImg.rect>
+  [ 96] objcall 602 ............................. tImage.copyPixels(tImg, tQuad, tImg.rect)
+  [ 99] getlocal 0 .............................. <tImage>
+  [101] pusharglistnoret 1 ...................... <tImage>
+  [103] extcall 26 .............................. return tImage
+  [105] ret
+end
+
+on RotateQuad me, tDestquad, tClockwise
+  [  0] getparam 1 .............................. <tDestquad>
+  [  2] pushint8 1 .............................. <1>
+  [  4] pusharglist 2 ........................... <tDestquad, 1>
+  [  6] objcall 56 .............................. <tDestquad[1]>
+  [  8] setlocal 0 .............................. tPoint1 = tDestquad[1]
+  [ 10] getparam 1 .............................. <tDestquad>
+  [ 12] pushint8 2 .............................. <2>
+  [ 14] pusharglist 2 ........................... <tDestquad, 2>
+  [ 16] objcall 56 .............................. <tDestquad[2]>
+  [ 18] setlocal 1 .............................. tPoint2 = tDestquad[2]
+  [ 20] getparam 1 .............................. <tDestquad>
+  [ 22] pushint8 3 .............................. <3>
+  [ 24] pusharglist 2 ........................... <tDestquad, 3>
+  [ 26] objcall 56 .............................. <tDestquad[3]>
+  [ 28] setlocal 2 .............................. tPoint3 = tDestquad[3]
+  [ 30] getparam 1 .............................. <tDestquad>
+  [ 32] pushint8 4 .............................. <4>
+  [ 34] pusharglist 2 ........................... <tDestquad, 4>
+  [ 36] objcall 56 .............................. <tDestquad[4]>
+  [ 38] setlocal 3 .............................. tPoint4 = tDestquad[4]
+  [ 40] getparam 2 .............................. <tClockwise>
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] eq ...................................... <tClockwise = 1>
+  [ 45] jmpifz [ 64] ............................ if tClockwise = 1 then / else
+  [ 48] getlocal 1 .............................. <tPoint2>
+  [ 50] getlocal 2 .............................. <tPoint3>
+  [ 52] getlocal 3 .............................. <tPoint4>
+  [ 54] getlocal 0 .............................. <tPoint1>
+  [ 56] pusharglist 4 ........................... <[tPoint2, tPoint3, tPoint4, tPoint1]>
+  [ 58] pushlist ................................ <[tPoint2, tPoint3, tPoint4, tPoint1]>
+  [ 59] setparam 1 .............................. tDestquad = [tPoint2, tPoint3, tPoint4, tPoint1]
+  [ 61] jmp [ 77]
+  [ 64] getlocal 3 .............................. <tPoint4>
+  [ 66] getlocal 0 .............................. <tPoint1>
+  [ 68] getlocal 1 .............................. <tPoint2>
+  [ 70] getlocal 2 .............................. <tPoint3>
+  [ 72] pusharglist 4 ........................... <[tPoint4, tPoint1, tPoint2, tPoint3]>
+  [ 74] pushlist ................................ <[tPoint4, tPoint1, tPoint2, tPoint3]>
+  [ 75] setparam 1 .............................. tDestquad = [tPoint4, tPoint1, tPoint2, tPoint3]
+  [ 77] getparam 1 .............................. <tDestquad>
+  [ 79] pusharglistnoret 1 ...................... <tDestquad>
+  [ 81] extcall 26 .............................. return tDestquad
+  [ 83] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

@@ -1,0 +1,475 @@
+property pSpectatorMode, pVisualizerId, pSpecCountId, pSpecCountTimerId, pWriterBold
+
+on construct me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 1128 ............................ pSpectatorMode = 0
+  [  4] pushcons 0 .............................. <"passive_tv_screen">
+  [  6] setprop 1129 ............................ pVisualizerId = "passive_tv_screen"
+  [  9] pushcons 1 .............................. <"spec_count_id">
+  [ 11] setprop 1130 ............................ pSpecCountId = "spec_count_id"
+  [ 14] pushcons 2 .............................. <"spec_count_timer">
+  [ 16] setprop 1131 ............................ pSpecCountTimerId = "spec_count_timer"
+  [ 19] pushcons 3 .............................. <"spectator_writer_bold">
+  [ 21] setprop 1132 ............................ pWriterBold = "spectator_writer_bold"
+  [ 24] pushcons 4 .............................. <"struct.font.bold">
+  [ 26] pusharglist 1 ........................... <"struct.font.bold">
+  [ 28] extcall 1133 ............................ <getStructVariable("struct.font.bold")>
+  [ 31] setlocal 0 .............................. tFontBold = getStructVariable("struct.font.bold")
+  [ 33] getlocal 0 .............................. <tFontBold>
+  [ 35] pushsymb 186 ............................ <#color>
+  [ 37] pushint16 240 ........................... <240>
+  [ 40] pushint16 240 ........................... <240>
+  [ 43] pushint16 240 ........................... <240>
+  [ 46] pusharglist 3 ........................... <240, 240, 240>
+  [ 48] extcall 187 ............................. <rgb(240, 240, 240)>
+  [ 50] pusharglistnoret 3 ...................... <tFontBold, #color, rgb(240, 240, 240)>
+  [ 52] objcall 183 ............................. tFontBold.setaProp(#color, rgb(240, 240, 240))
+  [ 54] getprop 1132 ............................ <pWriterBold>
+  [ 57] getlocal 0 .............................. <tFontBold>
+  [ 59] pusharglistnoret 2 ...................... <pWriterBold, tFontBold>
+  [ 61] extcall 1134 ............................ createWriter(pWriterBold, tFontBold)
+  [ 64] pushsymb 408 ............................ <#leaveRoom>
+  [ 67] getparam 0 .............................. <me>
+  [ 69] pusharglist 1 ........................... <me>
+  [ 71] objcall 409 ............................. <me.getID()>
+  [ 74] pushsymb 1126 ........................... <#hideSpectatorView>
+  [ 77] pusharglistnoret 3 ...................... <#leaveRoom, me.getID(), #hideSpectatorView>
+  [ 79] extcall 407 ............................. registerMessage(#leaveRoom, me.getID(), #hideSpectatorView)
+  [ 82] pushsymb 410 ............................ <#changeRoom>
+  [ 85] getparam 0 .............................. <me>
+  [ 87] pusharglist 1 ........................... <me>
+  [ 89] objcall 409 ............................. <me.getID()>
+  [ 92] pushsymb 1126 ........................... <#hideSpectatorView>
+  [ 95] pusharglistnoret 3 ...................... <#changeRoom, me.getID(), #hideSpectatorView>
+  [ 97] extcall 407 ............................. registerMessage(#changeRoom, me.getID(), #hideSpectatorView)
+  [100] pushint8 1 .............................. <1>
+  [102] pusharglistnoret 1 ...................... <1>
+  [104] extcall 94 .............................. return 1
+  [106] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 408 ............................ <#leaveRoom>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 409 ............................. <me.getID()>
+  [ 10] pusharglistnoret 2 ...................... <#leaveRoom, me.getID()>
+  [ 12] extcall 638 ............................. unregisterMessage(#leaveRoom, me.getID())
+  [ 15] pushsymb 410 ............................ <#changeRoom>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pusharglist 1 ........................... <me>
+  [ 22] objcall 409 ............................. <me.getID()>
+  [ 25] pusharglistnoret 2 ...................... <#changeRoom, me.getID()>
+  [ 27] extcall 638 ............................. unregisterMessage(#changeRoom, me.getID())
+  [ 30] getprop 1130 ............................ <pSpecCountId>
+  [ 33] pusharglist 1 ........................... <pSpecCountId>
+  [ 35] extcall 641 ............................. <windowExists(pSpecCountId)>
+  [ 38] jmpifz [ 49] ............................ if windowExists(pSpecCountId) then
+  [ 41] getprop 1130 ............................ <pSpecCountId>
+  [ 44] pusharglistnoret 1 ...................... <pSpecCountId>
+  [ 46] extcall 711 ............................. removeWindow(pSpecCountId)
+  [ 49] getprop 1131 ............................ <pSpecCountTimerId>
+  [ 52] pusharglist 1 ........................... <pSpecCountTimerId>
+  [ 54] extcall 1011 ............................ <timeoutExists(pSpecCountTimerId)>
+  [ 57] jmpifz [ 68] ............................ if timeoutExists(pSpecCountTimerId) then
+  [ 60] getprop 1131 ............................ <pSpecCountTimerId>
+  [ 63] pusharglistnoret 1 ...................... <pSpecCountTimerId>
+  [ 65] extcall 1099 ............................ removeTimeout(pSpecCountTimerId)
+  [ 68] getprop 1132 ............................ <pWriterBold>
+  [ 71] pusharglist 1 ........................... <pWriterBold>
+  [ 73] extcall 1136 ............................ <writerExists(pWriterBold)>
+  [ 76] jmpifz [ 87] ............................ if writerExists(pWriterBold) then
+  [ 79] getprop 1132 ............................ <pWriterBold>
+  [ 82] pusharglistnoret 1 ...................... <pWriterBold>
+  [ 84] extcall 1137 ............................ removeWriter(pWriterBold)
+  [ 87] pushint8 1 .............................. <1>
+  [ 89] pusharglistnoret 1 ...................... <1>
+  [ 91] extcall 94 .............................. return 1
+  [ 93] ret
+end
+
+on getSpectatorMode me
+  [  0] getprop 1128 ............................ <pSpectatorMode>
+  [  3] pusharglistnoret 1 ...................... <pSpectatorMode>
+  [  5] extcall 94 .............................. return pSpectatorMode
+  [  7] ret
+end
+
+on setSpectatorMode me, tstate, tSpaceType
+  [  0] getparam 1 .............................. <tstate>
+  [  2] pushint8 1 .............................. <1>
+  [  4] eq ...................................... <tstate = 1>
+  [  5] jmpifz [ 37] ............................ if tstate = 1 then / else
+  [  8] pushint8 1 .............................. <1>
+  [ 10] setprop 1128 ............................ pSpectatorMode = 1
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pusharglistnoret 1 ...................... <me>
+  [ 17] objcall 1125 ............................ me.showSpectatorView()
+  [ 20] getparam 0 .............................. <me>
+  [ 22] pusharglistnoret 1 ...................... <me>
+  [ 24] objcall 1127 ............................ me.getSpectatorCount()
+  [ 27] pushsymb 1138 ........................... <#spectatorMode_on>
+  [ 30] pusharglistnoret 1 ...................... <#spectatorMode_on>
+  [ 32] extcall 233 ............................. executeMessage(#spectatorMode_on)
+  [ 34] jmp [127]
+  [ 37] pushzero ................................ <0>
+  [ 38] setprop 1128 ............................ pSpectatorMode = 0
+  [ 41] getparam 2 .............................. <tSpaceType>
+  [ 43] peek 0 .................................. case tSpaceType of
+  [ 45] pushsymb 1054 ........................... <#public>
+  [ 48] eq
+  [ 49] jmpifz [ 97] ............................ (case) #public:
+  [ 52] pushsymb 601 ............................ <#Info>
+  [ 55] pusharglist 1 ........................... <#Info>
+  [ 57] extcall 850 ............................. <getConnection(#Info)>
+  [ 60] pushzero ................................ <0>
+  [ 61] nteq .................................... <getConnection(#Info) <> 0>
+  [ 62] jmpifz [ 80] ............................ if getConnection(#Info) <> 0 then
+  [ 65] pushsymb 601 ............................ <#Info>
+  [ 68] pusharglist 1 ........................... <#Info>
+  [ 70] extcall 850 ............................. <getConnection(#Info)>
+  [ 73] pushcons 5 .............................. <"QUIT">
+  [ 75] pusharglistnoret 2 ...................... <getConnection(#Info), "QUIT">
+  [ 77] objcall 351 ............................. getConnection(#Info).send("QUIT")
+  [ 80] pushsymb 408 ............................ <#leaveRoom>
+  [ 83] pusharglistnoret 1 ...................... <#leaveRoom>
+  [ 85] extcall 233 ............................. executeMessage(#leaveRoom)
+  [ 87] pushsymb 1139 ........................... <#spectatorMode_off>
+  [ 90] pusharglistnoret 1 ...................... <#spectatorMode_off>
+  [ 92] extcall 233 ............................. executeMessage(#spectatorMode_off)
+  [ 94] jmp [125]
+  [ 97] peek 0
+  [ 99] pushsymb 814 ............................ <#private>
+  [102] eq
+  [103] jmpifz [109] ............................ (case) #private:
+  [106] jmp [125]
+  [109] peek 0
+  [111] pushsymb 1089 ........................... <#game>
+  [114] eq
+  [115] jmpifz [125] ............................ (case) #game:
+  [118] pushsymb 1139 ........................... <#spectatorMode_off>
+  [121] pusharglistnoret 1 ...................... <#spectatorMode_off>
+  [123] extcall 233 ............................. executeMessage(#spectatorMode_off)
+  [125] pop 1 ................................... end case
+  [127] pushint8 1 .............................. <1>
+  [129] pusharglistnoret 1 ...................... <1>
+  [131] extcall 94 .............................. return 1
+  [133] ret
+end
+
+on updateSpectatorCount me, tSpectatorCount, tSpectatorMax
+  [  0] getprop 1131 ............................ <pSpecCountTimerId>
+  [  3] pushint16 15000 ......................... <15000>
+  [  6] pushsymb 1127 ........................... <#getSpectatorCount>
+  [  9] getparam 0 .............................. <me>
+  [ 11] pusharglist 1 ........................... <me>
+  [ 13] objcall 409 ............................. <me.getID()>
+  [ 16] pusharglist 0 ........................... <>
+  [ 18] extcall 92 .............................. <VOID>
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] pusharglistnoret 6 ...................... <pSpecCountTimerId, 15000, #getSpectatorCount, me.getID(), VOID, 1>
+  [ 24] extcall 683 ............................. createTimeout(pSpecCountTimerId, 15000, #getSpectatorCount, me.getID(), VOID, 1)
+  [ 27] getparam 1 .............................. <tSpectatorCount>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] inv ..................................... <-1>
+  [ 32] eq ...................................... <tSpectatorCount = -1>
+  [ 33] jmpifz [ 61] ............................ if tSpectatorCount = -1 then
+  [ 36] getprop 1130 ............................ <pSpecCountId>
+  [ 39] pusharglist 1 ........................... <pSpecCountId>
+  [ 41] extcall 641 ............................. <windowExists(pSpecCountId)>
+  [ 44] jmpifz [ 55] ............................ if windowExists(pSpecCountId) then
+  [ 47] getprop 1130 ............................ <pSpecCountId>
+  [ 50] pusharglistnoret 1 ...................... <pSpecCountId>
+  [ 52] extcall 711 ............................. removeWindow(pSpecCountId)
+  [ 55] pushint8 1 .............................. <1>
+  [ 57] pusharglistnoret 1 ...................... <1>
+  [ 59] extcall 94 .............................. return 1
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] setlocal 0 .............................. tUnmerge = 1
+  [ 65] getprop 1130 ............................ <pSpecCountId>
+  [ 68] pusharglist 1 ........................... <pSpecCountId>
+  [ 70] extcall 641 ............................. <windowExists(pSpecCountId)>
+  [ 73] not ..................................... <not windowExists(pSpecCountId)>
+  [ 74] jmpifz [ 90] ............................ if not windowExists(pSpecCountId) then
+  [ 77] getprop 1130 ............................ <pSpecCountId>
+  [ 80] pushcons 6 .............................. <"spec_count.window">
+  [ 82] pusharglistnoret 2 ...................... <pSpecCountId, "spec_count.window">
+  [ 84] extcall 397 ............................. createWindow(pSpecCountId, "spec_count.window")
+  [ 87] pushzero ................................ <0>
+  [ 88] setlocal 0 .............................. tUnmerge = 0
+  [ 90] pushcons 7 .............................. <"spectator_count">
+  [ 92] pusharglist 1 ........................... <"spectator_count">
+  [ 94] extcall 231 ............................. <getText("spectator_count")>
+  [ 96] setlocal 1 .............................. tText = getText("spectator_count")
+  [ 98] getprop 1132 ............................ <pWriterBold>
+  [101] pusharglist 1 ........................... <pWriterBold>
+  [103] extcall 1141 ............................ <getWriter(pWriterBold)>
+  [106] getlocal 1 .............................. <tText>
+  [108] pusharglist 2 ........................... <getWriter(pWriterBold), tText>
+  [110] objcall 1102 ............................ <getWriter(pWriterBold).render(tText)>
+  [113] pusharglist 1 ........................... <getWriter(pWriterBold).render(tText)>
+  [115] objcall 151 ............................. <getWriter(pWriterBold).render(tText).duplicate()>
+  [117] setlocal 2 .............................. tTextImg = getWriter(pWriterBold).render(tText).duplicate()
+  [119] getlocal 2 .............................. <tTextImg>
+  [121] getobjprop 243 .......................... <tTextImg.width>
+  [123] setlocal 3 .............................. tTextWd = tTextImg.width
+  [125] getlocal 2 .............................. <tTextImg>
+  [127] getobjprop 244 .......................... <tTextImg.height>
+  [129] setlocal 4 .............................. tTextHt = tTextImg.height
+  [131] getlocal 1 .............................. <tText>
+  [133] pushcons 8 .............................. <"%cnt%">
+  [135] getparam 1 .............................. <tSpectatorCount>
+  [137] pusharglist 3 ........................... <tText, "%cnt%", tSpectatorCount>
+  [139] extcall 232 ............................. <replaceChunks(tText, "%cnt%", tSpectatorCount)>
+  [141] setlocal 1 .............................. tText = replaceChunks(tText, "%cnt%", tSpectatorCount)
+  [143] getlocal 1 .............................. <tText>
+  [145] pushcons 9 .............................. <"%max%">
+  [147] getparam 2 .............................. <tSpectatorMax>
+  [149] pusharglist 3 ........................... <tText, "%max%", tSpectatorMax>
+  [151] extcall 232 ............................. <replaceChunks(tText, "%max%", tSpectatorMax)>
+  [153] setlocal 1 .............................. tText = replaceChunks(tText, "%max%", tSpectatorMax)
+  [155] getprop 1132 ............................ <pWriterBold>
+  [158] pusharglist 1 ........................... <pWriterBold>
+  [160] extcall 1141 ............................ <getWriter(pWriterBold)>
+  [163] getlocal 1 .............................. <tText>
+  [165] pusharglist 2 ........................... <getWriter(pWriterBold), tText>
+  [167] objcall 1102 ............................ <getWriter(pWriterBold).render(tText)>
+  [170] pusharglist 1 ........................... <getWriter(pWriterBold).render(tText)>
+  [172] objcall 151 ............................. <getWriter(pWriterBold).render(tText).duplicate()>
+  [174] setlocal 2 .............................. tTextImg = getWriter(pWriterBold).render(tText).duplicate()
+  [176] getprop 1130 ............................ <pSpecCountId>
+  [179] pusharglist 1 ........................... <pSpecCountId>
+  [181] extcall 398 ............................. <getWindow(pSpecCountId)>
+  [184] setlocal 5 .............................. tWndObj = getWindow(pSpecCountId)
+  [186] getlocal 5 .............................. <tWndObj>
+  [188] pushzero ................................ <0>
+  [189] eq ...................................... <tWndObj = 0>
+  [190] jmpifz [198] ............................ if tWndObj = 0 then
+  [193] pushzero ................................ <0>
+  [194] pusharglistnoret 1 ...................... <0>
+  [196] extcall 94 .............................. return 0
+  [198] getlocal 5 .............................. <tWndObj>
+  [200] pushint8 1 .............................. <1>
+  [202] pusharglistnoret 2 ...................... <tWndObj, 1>
+  [204] objcall 793 ............................. tWndObj.lock(1)
+  [207] getlocal 0 .............................. <tUnmerge>
+  [209] jmpifz [219] ............................ if tUnmerge then
+  [212] getlocal 5 .............................. <tWndObj>
+  [214] pusharglistnoret 1 ...................... <tWndObj>
+  [216] objcall 715 ............................. tWndObj.unmerge()
+  [219] getlocal 5 .............................. <tWndObj>
+  [221] pushcons 10 ............................. <"spec_count_2.window">
+  [223] pusharglist 2 ........................... <tWndObj, "spec_count_2.window">
+  [225] objcall 402 ............................. <tWndObj.merge("spec_count_2.window")>
+  [228] not ..................................... <not tWndObj.merge("spec_count_2.window")>
+  [229] jmpifz [237] ............................ if not tWndObj.merge("spec_count_2.window") then
+  [232] pushzero ................................ <0>
+  [233] pusharglistnoret 1 ...................... <0>
+  [235] extcall 94 .............................. return 0
+  [237] getlocal 5 .............................. <tWndObj>
+  [239] pushcons 11 ............................. <"spec_count_text">
+  [241] pusharglist 2 ........................... <tWndObj, "spec_count_text">
+  [243] objcall 403 ............................. <tWndObj.getElement("spec_count_text")>
+  [246] setlocal 6 .............................. tElem = tWndObj.getElement("spec_count_text")
+  [248] getlocal 6 .............................. <tElem>
+  [250] pushzero ................................ <0>
+  [251] nteq .................................... <tElem <> 0>
+  [252] jmpifz [366] ............................ if tElem <> 0 then
+  [255] getlocal 6 .............................. <tElem>
+  [257] getlocal 1 .............................. <tText>
+  [259] pusharglistnoret 2 ...................... <tElem, tText>
+  [261] objcall 404 ............................. tElem.setText(tText)
+  [264] getlocal 6 .............................. <tElem>
+  [266] pushsymb 243 ............................ <#width>
+  [268] pusharglist 2 ........................... <tElem, #width>
+  [270] objcall 569 ............................. <tElem.getProperty(#width)>
+  [273] setlocal 7 .............................. tElemWd = tElem.getProperty(#width)
+  [275] getlocal 5 .............................. <tWndObj>
+  [277] pushsymb 243 ............................ <#width>
+  [279] pusharglist 2 ........................... <tWndObj, #width>
+  [281] objcall 569 ............................. <tWndObj.getProperty(#width)>
+  [284] setlocal 8 .............................. tWindowWd = tWndObj.getProperty(#width)
+  [286] getlocal 5 .............................. <tWndObj>
+  [288] pushsymb 244 ............................ <#height>
+  [290] pusharglist 2 ........................... <tWndObj, #height>
+  [292] objcall 569 ............................. <tWndObj.getProperty(#height)>
+  [295] setlocal 9 .............................. tWindowHt = tWndObj.getProperty(#height)
+  [297] getlocal 5 .............................. <tWndObj>
+  [299] getlocal 3 .............................. <tTextWd>
+  [301] getlocal 8 .............................. <tWindowWd>
+  [303] getlocal 7 .............................. <tElemWd>
+  [305] sub ..................................... <tWindowWd - tElemWd>
+  [306] add ..................................... <tTextWd + (tWindowWd - tElemWd)>
+  [307] getlocal 9 .............................. <tWindowHt>
+  [309] pusharglistnoret 3 ...................... <tWndObj, tTextWd + (tWindowWd - tElemWd), tWindowHt>
+  [311] objcall 1142 ............................ tWndObj.resizeTo(tTextWd + (tWindowWd - tElemWd), tWindowHt)
+  [314] getlocal 6 .............................. <tElem>
+  [316] getlocal 3 .............................. <tTextWd>
+  [318] getlocal 6 .............................. <tElem>
+  [320] pushsymb 244 ............................ <#height>
+  [322] pusharglist 2 ........................... <tElem, #height>
+  [324] objcall 569 ............................. <tElem.getProperty(#height)>
+  [327] pusharglistnoret 3 ...................... <tElem, tTextWd, tElem.getProperty(#height)>
+  [329] objcall 1142 ............................ tElem.resizeTo(tTextWd, tElem.getProperty(#height))
+  [332] getlocal 6 .............................. <tElem>
+  [334] getlocal 3 .............................. <tTextWd>
+  [336] getlocal 2 .............................. <tTextImg>
+  [338] getobjprop 243 .......................... <tTextImg.width>
+  [340] sub ..................................... <tTextWd - tTextImg.width>
+  [341] pushint8 2 .............................. <2>
+  [343] div ..................................... <(tTextWd - tTextImg.width) / 2>
+  [344] getlocal 9 .............................. <tWindowHt>
+  [346] getlocal 4 .............................. <tTextHt>
+  [348] sub ..................................... <tWindowHt - tTextHt>
+  [349] pushint8 2 .............................. <2>
+  [351] div ..................................... <(tWindowHt - tTextHt) / 2>
+  [352] pusharglistnoret 3 ...................... <tElem, (tTextWd - tTextImg.width) / 2, (tWindowHt - tTextHt) / 2>
+  [354] objcall 1143 ............................ tElem.moveBy((tTextWd - tTextImg.width) / 2, (tWindowHt - tTextHt) / 2)
+  [357] getlocal 6 .............................. <tElem>
+  [359] getlocal 2 .............................. <tTextImg>
+  [361] pusharglistnoret 2 ...................... <tElem, tTextImg>
+  [363] objcall 406 ............................. tElem.feedImage(tTextImg)
+  [366] getlocal 5 .............................. <tWndObj>
+  [368] pusharglistnoret 1 ...................... <tWndObj>
+  [370] objcall 689 ............................. tWndObj.center()
+  [373] getlocal 5 .............................. <tWndObj>
+  [375] getlocal 5 .............................. <tWndObj>
+  [377] pushsymb 646 ............................ <#locX>
+  [380] pusharglist 2 ........................... <tWndObj, #locX>
+  [382] objcall 569 ............................. <tWndObj.getProperty(#locX)>
+  [385] pushint8 2 .............................. <2>
+  [387] pusharglistnoret 3 ...................... <tWndObj, tWndObj.getProperty(#locX), 2>
+  [389] objcall 399 ............................. tWndObj.moveTo(tWndObj.getProperty(#locX), 2)
+  [392] pushint8 1 .............................. <1>
+  [394] pusharglistnoret 1 ...................... <1>
+  [396] extcall 94 .............................. return 1
+  [398] ret
+end
+
+on showSpectatorView me
+  [  0] pushsymb 1151 ........................... <#room_interface>
+  [  3] pusharglist 1 ........................... <#room_interface>
+  [  5] extcall 110 ............................. <getObject(#room_interface)>
+  [  7] setlocal 0 .............................. tRoomInt = getObject(#room_interface)
+  [  9] getlocal 0 .............................. <tRoomInt>
+  [ 11] pusharglist 1 ........................... <tRoomInt>
+  [ 13] extcall 223 ............................. <objectp(tRoomInt)>
+  [ 15] jmpifz [ 78] ............................ if objectp(tRoomInt) then
+  [ 18] pushsymb 1152 ........................... <#removeObjectInfo>
+  [ 21] pusharglistnoret 1 ...................... <#removeObjectInfo>
+  [ 23] extcall 233 ............................. executeMessage(#removeObjectInfo)
+  [ 25] getlocal 0 .............................. <tRoomInt>
+  [ 27] pusharglistnoret 1 ...................... <tRoomInt>
+  [ 29] objcall 547 ............................. tRoomInt.showRoomBar()
+  [ 32] getlocal 0 .............................. <tRoomInt>
+  [ 34] pusharglist 1 ........................... <tRoomInt>
+  [ 36] objcall 561 ............................. <tRoomInt.getHiliter()>
+  [ 39] pushzero ................................ <0>
+  [ 40] nteq .................................... <tRoomInt.getHiliter() <> 0>
+  [ 41] jmpifz [ 78] ............................ if tRoomInt.getHiliter() <> 0 then
+  [ 44] getlocal 0 .............................. <tRoomInt>
+  [ 46] pusharglist 1 ........................... <tRoomInt>
+  [ 48] objcall 561 ............................. <tRoomInt.getHiliter()>
+  [ 51] pusharglist 1 ........................... <tRoomInt.getHiliter()>
+  [ 53] objcall 409 ............................. <tRoomInt.getHiliter().getID()>
+  [ 56] pusharglistnoret 1 ...................... <tRoomInt.getHiliter().getID()>
+  [ 58] extcall 675 ............................. removeUpdate(tRoomInt.getHiliter().getID())
+  [ 61] getlocal 0 .............................. <tRoomInt>
+  [ 63] pusharglist 1 ........................... <tRoomInt>
+  [ 65] objcall 561 ............................. <tRoomInt.getHiliter()>
+  [ 68] pusharglist 1 ........................... <tRoomInt.getHiliter()>
+  [ 70] objcall 409 ............................. <tRoomInt.getHiliter().getID()>
+  [ 73] pusharglistnoret 1 ...................... <tRoomInt.getHiliter().getID()>
+  [ 75] extcall 639 ............................. removeObject(tRoomInt.getHiliter().getID())
+  [ 78] getprop 1129 ............................ <pVisualizerId>
+  [ 81] pusharglist 1 ........................... <pVisualizerId>
+  [ 83] extcall 676 ............................. <visualizerExists(pVisualizerId)>
+  [ 86] jmpifz [ 95] ............................ if visualizerExists(pVisualizerId) then
+  [ 89] pushint8 1 .............................. <1>
+  [ 91] pusharglistnoret 1 ...................... <1>
+  [ 93] extcall 94 .............................. return 1
+  [ 95] getmovieprop 765 ........................ <the stage>
+  [ 98] getchainedprop 719 ...................... <(the stage).rect>
+  [101] getobjprop 243 .......................... <(the stage).rect.width>
+  [103] pushint16 720 ........................... <720>
+  [106] lteq .................................... <(the stage).rect.width <= 720>
+  [107] jmpifz [123] ............................ if (the stage).rect.width <= 720 then / else
+  [110] getprop 1129 ............................ <pVisualizerId>
+  [113] pushcons 12 ............................. <"habbo_tv.visual">
+  [115] pusharglistnoret 2 ...................... <pVisualizerId, "habbo_tv.visual">
+  [117] extcall 643 ............................. createVisualizer(pVisualizerId, "habbo_tv.visual")
+  [120] jmp [133]
+  [123] getprop 1129 ............................ <pVisualizerId>
+  [126] pushcons 13 ............................. <"habbo_tv_wide.visual">
+  [128] pusharglistnoret 2 ...................... <pVisualizerId, "habbo_tv_wide.visual">
+  [130] extcall 643 ............................. createVisualizer(pVisualizerId, "habbo_tv_wide.visual")
+  [133] getprop 1129 ............................ <pVisualizerId>
+  [136] pusharglist 1 ........................... <pVisualizerId>
+  [138] extcall 645 ............................. <getVisualizer(pVisualizerId)>
+  [141] setlocal 1 .............................. tVisObj = getVisualizer(pVisualizerId)
+  [143] getlocal 0 .............................. <tRoomInt>
+  [145] pusharglist 1 ........................... <tRoomInt>
+  [147] objcall 389 ............................. <tRoomInt.getRoomVisualizer()>
+  [150] setlocal 2 .............................. tRoomVis = tRoomInt.getRoomVisualizer()
+  [152] getlocal 2 .............................. <tRoomVis>
+  [154] pushzero ................................ <0>
+  [155] eq ...................................... <tRoomVis = 0>
+  [156] jmpifz [164] ............................ if tRoomVis = 0 then
+  [159] pushzero ................................ <0>
+  [160] pusharglistnoret 1 ...................... <0>
+  [162] extcall 94 .............................. return 0
+  [164] getlocal 1 .............................. <tVisObj>
+  [166] pushcons 14 ............................. <"window.default.locz">
+  [168] pusharglist 1 ........................... <"window.default.locz">
+  [170] extcall 926 ............................. <getIntVariable("window.default.locz")>
+  [173] pushint8 10 ............................. <10>
+  [175] sub ..................................... <getIntVariable("window.default.locz") - 10>
+  [176] pusharglistnoret 2 ...................... <tVisObj, getIntVariable("window.default.locz") - 10>
+  [178] objcall 1153 ............................ tVisObj.moveZ(getIntVariable("window.default.locz") - 10)
+  [181] pushint8 1 .............................. <1>
+  [183] pusharglistnoret 1 ...................... <1>
+  [185] extcall 94 .............................. return 1
+  [187] ret
+end
+
+on hideSpectatorView me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 1128 ............................ pSpectatorMode = 0
+  [  4] getprop 1129 ............................ <pVisualizerId>
+  [  7] pusharglist 1 ........................... <pVisualizerId>
+  [  9] extcall 676 ............................. <visualizerExists(pVisualizerId)>
+  [ 12] jmpifz [ 23] ............................ if visualizerExists(pVisualizerId) then
+  [ 15] getprop 1129 ............................ <pVisualizerId>
+  [ 18] pusharglistnoret 1 ...................... <pVisualizerId>
+  [ 20] extcall 677 ............................. removeVisualizer(pVisualizerId)
+  [ 23] getprop 1130 ............................ <pSpecCountId>
+  [ 26] pusharglist 1 ........................... <pSpecCountId>
+  [ 28] extcall 641 ............................. <windowExists(pSpecCountId)>
+  [ 31] jmpifz [ 42] ............................ if windowExists(pSpecCountId) then
+  [ 34] getprop 1130 ............................ <pSpecCountId>
+  [ 37] pusharglistnoret 1 ...................... <pSpecCountId>
+  [ 39] extcall 711 ............................. removeWindow(pSpecCountId)
+  [ 42] getprop 1131 ............................ <pSpecCountTimerId>
+  [ 45] pusharglist 1 ........................... <pSpecCountTimerId>
+  [ 47] extcall 1011 ............................ <timeoutExists(pSpecCountTimerId)>
+  [ 50] jmpifz [ 61] ............................ if timeoutExists(pSpecCountTimerId) then
+  [ 53] getprop 1131 ............................ <pSpecCountTimerId>
+  [ 56] pusharglistnoret 1 ...................... <pSpecCountTimerId>
+  [ 58] extcall 1099 ............................ removeTimeout(pSpecCountTimerId)
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] pusharglistnoret 1 ...................... <1>
+  [ 65] extcall 94 .............................. return 1
+  [ 67] ret
+end
+
+on getSpectatorCount me
+  [  0] pushcons 15 ............................. <"connection.room.id">
+  [  2] pusharglist 1 ........................... <"connection.room.id">
+  [  4] extcall 536 ............................. <getVariable("connection.room.id")>
+  [  7] pusharglist 1 ........................... <getVariable("connection.room.id")>
+  [  9] extcall 850 ............................. <getConnection(getVariable("connection.room.id"))>
+  [ 12] pushcons 16 ............................. <"GET_SPECTATOR_AMOUNT">
+  [ 14] pusharglistnoret 2 ...................... <getConnection(getVariable("connection.room.id")), "GET_SPECTATOR_AMOUNT">
+  [ 16] objcall 351 ............................. getConnection(getVariable("connection.room.id")).send("GET_SPECTATOR_AMOUNT")
+  [ 19] ret
+end

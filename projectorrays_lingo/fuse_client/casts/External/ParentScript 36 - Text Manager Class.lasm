@@ -1,0 +1,273 @@
+property pDontProfile
+
+on GET me, tKey, tDefault
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 685 ...................... <me.pItemList>
+  [  5] getparam 1 .............................. <tKey>
+  [  7] pusharglist 2 ........................... <me.pItemList, tKey>
+  [  9] objcall 32 .............................. <me.pItemList.getaProp(tKey)>
+  [ 11] setlocal 0 .............................. tText = me.pItemList.getaProp(tKey)
+  [ 13] getlocal 0 .............................. <tText>
+  [ 15] pusharglist 1 ........................... <tText>
+  [ 17] extcall 21 .............................. <voidp(tText)>
+  [ 19] jmpifz [ 76] ............................ if voidp(tText) then
+  [ 22] pushcons 0 .............................. <"Text not found:">
+  [ 24] getparam 1 .............................. <tKey>
+  [ 26] joinpadstr .............................. <"Text not found:" && tKey>
+  [ 27] setlocal 1 .............................. tError = "Text not found:" && tKey
+  [ 29] getparam 2 .............................. <tDefault>
+  [ 31] pusharglist 1 ........................... <tDefault>
+  [ 33] extcall 21 .............................. <voidp(tDefault)>
+  [ 35] not ..................................... <not voidp(tDefault)>
+  [ 36] jmpifz [ 59] ............................ if not voidp(tDefault) then / else
+  [ 39] getparam 2 .............................. <tDefault>
+  [ 41] setlocal 0 .............................. tText = tDefault
+  [ 43] getlocal 1 .............................. <tError>
+  [ 45] pushcons 1 .............................. <RETURN>
+  [ 47] joinstr ................................. <tError & RETURN>
+  [ 48] pushcons 2 .............................. <"Using given default:">
+  [ 50] joinstr ................................. <tError & RETURN & "Using given default:">
+  [ 51] getparam 2 .............................. <tDefault>
+  [ 53] joinpadstr .............................. <tError & RETURN & "Using given default:" && tDefault>
+  [ 54] setlocal 1 .............................. tError = tError & RETURN & "Using given default:" && tDefault
+  [ 56] jmp [ 63]
+  [ 59] getparam 1 .............................. <tKey>
+  [ 61] setlocal 0 .............................. tText = tKey
+  [ 63] getparam 0 .............................. <me>
+  [ 65] getlocal 1 .............................. <tError>
+  [ 67] pushsymb 104 ............................ <#GET>
+  [ 69] pushsymb 718 ............................ <#minor>
+  [ 72] pusharglistnoret 4 ...................... <me, tError, #GET, #minor>
+  [ 74] extcall 40 .............................. error(me, tError, #GET, #minor)
+  [ 76] pusharglist 0 ........................... <>
+  [ 78] extcall 295 ............................. <getStringServices()>
+  [ 81] getlocal 0 .............................. <tText>
+  [ 83] pusharglist 2 ........................... <getStringServices(), tText>
+  [ 85] objcall 298 ............................. <getStringServices().convertSpecialChars(tText)>
+  [ 88] setlocal 0 .............................. tText = getStringServices().convertSpecialChars(tText)
+  [ 90] getlocal 0 .............................. <tText>
+  [ 92] pusharglistnoret 1 ...................... <tText>
+  [ 94] extcall 26 .............................. return tText
+  [ 96] ret
+end
+
+on dump me, tField, tDelimiter
+  [  0] getparam 1 .............................. <tField>
+  [  2] pusharglist 1 ........................... <tField>
+  [  4] extcall 190 ............................. <memberExists(tField)>
+  [  6] not ..................................... <not memberExists(tField)>
+  [  7] jmpifz [ 30] ............................ if not memberExists(tField) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 3 .............................. <"Field member expected:">
+  [ 14] getparam 1 .............................. <tField>
+  [ 16] joinpadstr .............................. <"Field member expected:" && tField>
+  [ 17] pushsymb 290 ............................ <#dump>
+  [ 20] pushsymb 41 ............................. <#major>
+  [ 22] pusharglist 4 ........................... <me, "Field member expected:" && tField, #dump, #major>
+  [ 24] extcall 40 .............................. <error(me, "Field member expected:" && tField, #dump, #major)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Field member expected:" && tField, #dump, #major)>
+  [ 28] extcall 26 .............................. return error(me, "Field member expected:" && tField, #dump, #major)
+  [ 30] pushcons 4 .............................. <"Text Manager::dump">
+  [ 32] pusharglistnoret 1 ...................... <"Text Manager::dump">
+  [ 34] extcall 69 .............................. startProfilingTask("Text Manager::dump")
+  [ 36] getparam 1 .............................. <tField>
+  [ 38] pushzero ................................ <0>
+  [ 39] getfield ................................ <field(tField)>
+  [ 40] setlocal 0 .............................. tRawStr = field(tField)
+  [ 42] getlocal 0 .............................. <tRawStr>
+  [ 44] pusharglist 1 ........................... <tRawStr>
+  [ 46] extcall 309 ............................. <decodeUTF8(tRawStr)>
+  [ 49] setlocal 0 .............................. tRawStr = decodeUTF8(tRawStr)
+  [ 51] pusharglist 0 ........................... <>
+  [ 53] extcall 295 ............................. <getStringServices()>
+  [ 56] setlocal 1 .............................. tStrServices = getStringServices()
+  [ 58] pushcons 5 .............................. <"\\r">
+  [ 60] pushcons 1 .............................. <RETURN>
+  [ 62] pushcons 6 .............................. <"\\t">
+  [ 64] pushcons 7 .............................. <TAB>
+  [ 66] pushcons 8 .............................. <"\\s">
+  [ 68] pusharglist 0 ........................... <>
+  [ 70] extcall 1039 ............................ <SPACE>
+  [ 73] pushcons 9 .............................. <"<BR>">
+  [ 75] pushcons 1 .............................. <RETURN>
+  [ 77] pusharglist 8 ........................... <["\\r": RETURN, "\\t": TAB, "\\s": SPACE, "<BR>": RETURN]>
+  [ 79] pushproplist ............................ <["\\r": RETURN, "\\t": TAB, "\\s": SPACE, "<BR>": RETURN]>
+  [ 80] setlocal 2 .............................. tSpecialChunks = ["\\r": RETURN, "\\t": TAB, "\\s": SPACE, "<BR>": RETURN]
+  [ 82] pusharglist 0 ........................... <[]>
+  [ 84] pushlist ................................ <[]>
+  [ 85] setlocal 3 .............................. tLineChunks = []
+  [ 87] pushint8 100 ............................ <100>
+  [ 89] setlocal 4 .............................. tMaxLinesPerChunk = 100
+  [ 91] getlocal 0 .............................. <tRawStr>
+  [ 93] pushsymb 644 ............................ <#line>
+  [ 96] pusharglist 2 ........................... <tRawStr, #line>
+  [ 98] objcall 23 .............................. <tRawStr.line.count>
+  [100] getlocal 4 .............................. <tMaxLinesPerChunk>
+  [102] div ..................................... <tRawStr.line.count / tMaxLinesPerChunk>
+  [103] pushint8 1 .............................. <1>
+  [105] add ..................................... <(tRawStr.line.count / tMaxLinesPerChunk) + 1>
+  [106] setlocal 5 .............................. tTotalChunkCount = (tRawStr.line.count / tMaxLinesPerChunk) + 1
+  [108] pushint8 1 .............................. <1>
+  [110] setlocal 6
+  [112] getlocal 6
+  [114] getlocal 5 .............................. <tTotalChunkCount>
+  [116] lteq
+  [117] jmpifz [178] ............................ repeat with tChunk = 1 to tTotalChunkCount
+  [120] getlocal 6 .............................. <tChunk>
+  [122] pushint8 1 .............................. <1>
+  [124] sub ..................................... <tChunk - 1>
+  [125] getlocal 4 .............................. <tMaxLinesPerChunk>
+  [127] mul ..................................... <(tChunk - 1) * tMaxLinesPerChunk>
+  [128] pushint8 1 .............................. <1>
+  [130] add ..................................... <((tChunk - 1) * tMaxLinesPerChunk) + 1>
+  [131] setlocal 7 .............................. tStartChunkIndex = ((tChunk - 1) * tMaxLinesPerChunk) + 1
+  [133] getlocal 7 .............................. <tStartChunkIndex>
+  [135] getlocal 4 .............................. <tMaxLinesPerChunk>
+  [137] add ..................................... <tStartChunkIndex + tMaxLinesPerChunk>
+  [138] pushint8 1 .............................. <1>
+  [140] sub ..................................... <tStartChunkIndex + tMaxLinesPerChunk - 1>
+  [141] setlocal 8 .............................. tEndChunkIndex = tStartChunkIndex + tMaxLinesPerChunk - 1
+  [143] getlocal 0 .............................. <tRawStr>
+  [145] pushsymb 644 ............................ <#line>
+  [148] getlocal 7 .............................. <tStartChunkIndex>
+  [150] getlocal 8 .............................. <tEndChunkIndex>
+  [152] pusharglist 4 ........................... <tRawStr, #line, tStartChunkIndex, tEndChunkIndex>
+  [154] objcall 315 ............................. <tRawStr.line[tStartChunkIndex..tEndChunkIndex]>
+  [157] setlocal 9 .............................. tLines = tRawStr.line[tStartChunkIndex..tEndChunkIndex]
+  [159] getlocal 3 .............................. <tLineChunks>
+  [161] getlocal 6 .............................. <tChunk>
+  [163] getlocal 9 .............................. <tLines>
+  [165] pusharglistnoret 3 ...................... <tLineChunks, tChunk, tLines>
+  [167] objcall 25 .............................. tLineChunks[tChunk] = tLines
+  [169] pushint8 1
+  [171] getlocal 6
+  [173] add
+  [174] setlocal 6
+  [176] endrepeat [112]
+  [178] getmovieprop 311 ........................ <the itemDelimiter>
+  [181] setlocal 10 ............................. tDelim = the itemDelimiter
+  [183] pushcons 10 ............................. <"=">
+  [185] setmovieprop 311 ........................ the itemDelimiter = "="
+  [188] getlocal 3 .............................. <tLineChunks>
+  [190] peek 0
+  [192] pusharglist 1
+  [194] extcall 23
+  [196] pushint8 1
+  [198] peek 0
+  [200] peek 2
+  [202] lteq
+  [203] jmpifz [403] ............................ repeat with tStr in tLineChunks
+  [206] peek 2
+  [208] peek 1
+  [210] pusharglist 2
+  [212] extcall 56
+  [214] setlocal 11
+  [216] getlocal 11 ............................. <tStr>
+  [218] pushsymb 644 ............................ <#line>
+  [221] pusharglist 2 ........................... <tStr, #line>
+  [223] objcall 23 .............................. <tStr.line.count>
+  [225] setlocal 12 ............................. tLineCount = tStr.line.count
+  [227] pushint8 1 .............................. <1>
+  [229] setlocal 13
+  [231] getlocal 13
+  [233] getlocal 12 ............................. <tLineCount>
+  [235] lteq
+  [236] jmpifz [398] ............................ repeat with tLineNo = 1 to tLineCount
+  [239] getlocal 11 ............................. <tStr>
+  [241] pushsymb 644 ............................ <#line>
+  [244] getlocal 13 ............................. <tLineNo>
+  [246] pusharglist 3 ........................... <tStr, #line, tLineNo>
+  [248] objcall 315 ............................. <tStr.line[tLineNo]>
+  [251] setlocal 14 ............................. tPair = tStr.line[tLineNo]
+  [253] getlocal 14 ............................. <tPair>
+  [255] pushint8 1 .............................. <1>
+  [257] pushint8 1 .............................. <1>
+  [259] pusharglist 3 ........................... <tPair, 1, 1>
+  [261] extcall 750 ............................. <chars(tPair, 1, 1)>
+  [264] pushcons 11 ............................. <"#">
+  [266] nteq .................................... <chars(tPair, 1, 1) <> "#">
+  [267] getlocal 14 ............................. <tPair>
+  [269] pushcons 12 ............................. <EMPTY>
+  [271] nteq .................................... <tPair <> EMPTY>
+  [272] and ..................................... <(chars(tPair, 1, 1) <> "#") and (tPair <> EMPTY)>
+  [273] jmpifz [389] ............................ if (chars(tPair, 1, 1) <> "#") and (tPair <> EMPTY) then
+  [276] getlocal 14 ............................. <tPair>
+  [278] pushsymb 312 ............................ <#item>
+  [281] pushint8 1 .............................. <1>
+  [283] pusharglist 3 ........................... <tPair, #item, 1>
+  [285] objcall 315 ............................. <tPair.item[1]>
+  [288] setlocal 15 ............................. tProp = tPair.item[1]
+  [290] getlocal 14 ............................. <tPair>
+  [292] pushsymb 312 ............................ <#item>
+  [295] pushint8 2 .............................. <2>
+  [297] getlocal 14 ............................. <tPair>
+  [299] pushsymb 312 ............................ <#item>
+  [302] pusharglist 2 ........................... <tPair, #item>
+  [304] objcall 23 .............................. <tPair.item.count>
+  [306] pusharglist 4 ........................... <tPair, #item, 2, tPair.item.count>
+  [308] objcall 315 ............................. <tPair.item[2..tPair.item.count]>
+  [311] setlocal 16 ............................. tValue = tPair.item[2..tPair.item.count]
+  [313] pushint8 1 .............................. <1>
+  [315] setlocal 17
+  [317] getlocal 17
+  [319] getlocal 2 .............................. <tSpecialChunks>
+  [321] getobjprop 23 ........................... <tSpecialChunks.count>
+  [323] lteq
+  [324] jmpifz [375] ............................ repeat with k = 1 to tSpecialChunks.count
+  [327] getlocal 2 .............................. <tSpecialChunks>
+  [329] getlocal 17 ............................. <k>
+  [331] pusharglist 2 ........................... <tSpecialChunks, k>
+  [333] objcall 24 .............................. <tSpecialChunks.getPropAt(k)>
+  [335] setlocal 18 ............................. tMark = tSpecialChunks.getPropAt(k)
+  [337] getlocal 16 ............................. <tValue>
+  [339] getlocal 18 ............................. <tMark>
+  [341] containsstr ............................. <tValue contains tMark>
+  [342] jmpifz [366] ............................ if tValue contains tMark then
+  [345] getlocal 1 .............................. <tStrServices>
+  [347] getlocal 16 ............................. <tValue>
+  [349] getlocal 18 ............................. <tMark>
+  [351] getlocal 2 .............................. <tSpecialChunks>
+  [353] getlocal 17 ............................. <k>
+  [355] pusharglist 2 ........................... <tSpecialChunks, k>
+  [357] objcall 56 .............................. <tSpecialChunks[k]>
+  [359] pusharglist 4 ........................... <tStrServices, tValue, tMark, tSpecialChunks[k]>
+  [361] objcall 304 ............................. <tStrServices.replaceChunks(tValue, tMark, tSpecialChunks[k])>
+  [364] setlocal 16 ............................. tValue = tStrServices.replaceChunks(tValue, tMark, tSpecialChunks[k])
+  [366] pushint8 1
+  [368] getlocal 17
+  [370] add
+  [371] setlocal 17
+  [373] endrepeat [317]
+  [375] getparam 0 .............................. <me>
+  [377] pushsymb 685 ............................ <#pItemList>
+  [380] getlocal 15 ............................. <tProp>
+  [382] getlocal 16 ............................. <tValue>
+  [384] pusharglistnoret 4 ...................... <me, #pItemList, tProp, tValue>
+  [386] objcall 1044 ............................ me.pItemList[tProp] = tValue
+  [389] pushint8 1
+  [391] getlocal 13
+  [393] add
+  [394] setlocal 13
+  [396] endrepeat [231]
+  [398] pushint8 1
+  [400] add
+  [401] endrepeat [198]
+  [403] pop 3
+  [405] getlocal 10 ............................. <tDelim>
+  [407] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [410] pushcons 4 .............................. <"Text Manager::dump">
+  [412] pusharglistnoret 1 ...................... <"Text Manager::dump">
+  [414] extcall 72 .............................. finishProfilingTask("Text Manager::dump")
+  [416] pushint8 1 .............................. <1>
+  [418] pusharglistnoret 1 ...................... <1>
+  [420] extcall 26 .............................. return 1
+  [422] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

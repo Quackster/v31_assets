@@ -1,0 +1,138 @@
+property pState, pBlinkCounter
+
+on prepare me, tdata
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tdata>
+  [  4] pushsymb 4 .............................. <#stuffdata>
+  [  6] pusharglist 2 ........................... <tdata, #stuffdata>
+  [  8] objcall 5 ............................... <tdata[#stuffdata]>
+  [ 10] pusharglistnoret 2 ...................... <me, tdata[#stuffdata]>
+  [ 12] objcall 251 ............................. me.setState(tdata[#stuffdata])
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglistnoret 1 ...................... <1>
+  [ 18] extcall 12 .............................. return 1
+  [ 20] ret
+end
+
+on updateStuffdata me, tValue
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tValue>
+  [  4] pusharglistnoret 2 ...................... <me, tValue>
+  [  6] objcall 251 ............................. me.setState(tValue)
+  [  8] ret
+end
+
+on setState me, tValue
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 28 ............................. <#pSprList>
+  [  4] pusharglist 2 ........................... <me, #pSprList>
+  [  6] objcall 86 .............................. <me.pSprList.count>
+  [  8] pushint8 5 .............................. <5>
+  [ 10] lt ...................................... <me.pSprList.count < 5>
+  [ 11] jmpifz [ 19] ............................ if me.pSprList.count < 5 then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 12 .............................. return 0
+  [ 19] pushzero ................................ <0>
+  [ 20] setprop 720 ............................. pBlinkCounter = 0
+  [ 23] getparam 1 .............................. <tValue>
+  [ 25] pusharglist 1 ........................... <tValue>
+  [ 27] extcall 136 ............................. <integer(tValue)>
+  [ 29] setprop 321 ............................. pState = integer(tValue)
+  [ 32] getparam 0 .............................. <me>
+  [ 34] pushsymb 28 ............................. <#pSprList>
+  [ 36] pushint8 5 .............................. <5>
+  [ 38] pusharglist 3 ........................... <me, #pSprList, 5>
+  [ 40] objcall 29 .............................. <me.pSprList[5]>
+  [ 42] getprop 321 ............................. <pState>
+  [ 45] pushzero ................................ <0>
+  [ 46] nteq .................................... <pState <> 0>
+  [ 47] setobjprop 167 .......................... me.pSprList[5].visible = pState <> 0
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] pusharglistnoret 1 ...................... <1>
+  [ 53] extcall 12 .............................. return 1
+  [ 55] ret
+end
+
+on update me
+  [  0] getprop 321 ............................. <pState>
+  [  3] pushzero ................................ <0>
+  [  4] eq ...................................... <pState = 0>
+  [  5] jmpifz [ 14] ............................ if pState = 0 then
+  [  8] pushint8 1 .............................. <1>
+  [ 10] pusharglistnoret 1 ...................... <1>
+  [ 12] extcall 12 .............................. return 1
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushsymb 28 ............................. <#pSprList>
+  [ 18] pusharglist 2 ........................... <me, #pSprList>
+  [ 20] objcall 86 .............................. <me.pSprList.count>
+  [ 22] pushint8 5 .............................. <5>
+  [ 24] lt ...................................... <me.pSprList.count < 5>
+  [ 25] jmpifz [ 33] ............................ if me.pSprList.count < 5 then
+  [ 28] pushzero ................................ <0>
+  [ 29] pusharglistnoret 1 ...................... <0>
+  [ 31] extcall 12 .............................. return 0
+  [ 33] getprop 720 ............................. <pBlinkCounter>
+  [ 36] pushzero ................................ <0>
+  [ 37] eq ...................................... <pBlinkCounter = 0>
+  [ 38] jmpifz [ 55] ............................ if pBlinkCounter = 0 then
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pushsymb 28 ............................. <#pSprList>
+  [ 45] pushint8 5 .............................. <5>
+  [ 47] pusharglist 3 ........................... <me, #pSprList, 5>
+  [ 49] objcall 29 .............................. <me.pSprList[5]>
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] setobjprop 167 .......................... me.pSprList[5].visible = 1
+  [ 55] getprop 720 ............................. <pBlinkCounter>
+  [ 58] pushint8 20 ............................. <20>
+  [ 60] eq ...................................... <pBlinkCounter = 20>
+  [ 61] jmpifz [ 77] ............................ if pBlinkCounter = 20 then
+  [ 64] getparam 0 .............................. <me>
+  [ 66] pushsymb 28 ............................. <#pSprList>
+  [ 68] pushint8 5 .............................. <5>
+  [ 70] pusharglist 3 ........................... <me, #pSprList, 5>
+  [ 72] objcall 29 .............................. <me.pSprList[5]>
+  [ 74] pushzero ................................ <0>
+  [ 75] setobjprop 167 .......................... me.pSprList[5].visible = 0
+  [ 77] getprop 720 ............................. <pBlinkCounter>
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] add ..................................... <pBlinkCounter + 1>
+  [ 83] setprop 720 ............................. pBlinkCounter = pBlinkCounter + 1
+  [ 86] getprop 720 ............................. <pBlinkCounter>
+  [ 89] pushint8 45 ............................. <45>
+  [ 91] gt ...................................... <pBlinkCounter > 45>
+  [ 92] jmpifz [ 99] ............................ if pBlinkCounter > 45 then
+  [ 95] pushzero ................................ <0>
+  [ 96] setprop 720 ............................. pBlinkCounter = 0
+  [ 99] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] jmpifz [ 45] ............................ if the doubleClick then
+  [  7] pushsymb 70 ............................. <#room>
+  [  9] pusharglist 1 ........................... <#room>
+  [ 11] extcall 69 .............................. <getThread(#room)>
+  [ 13] pusharglist 1 ........................... <getThread(#room)>
+  [ 15] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 17] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 19] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 21] pushcons 0 .............................. <"USEFURNITURE">
+  [ 23] pushsymb 136 ............................ <#integer>
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pusharglist 1 ........................... <me>
+  [ 29] objcall 21 .............................. <me.getID()>
+  [ 31] pusharglist 1 ........................... <me.getID()>
+  [ 33] extcall 136 ............................. <integer(me.getID())>
+  [ 35] pushsymb 136 ............................ <#integer>
+  [ 37] pushzero ................................ <0>
+  [ 38] pusharglist 4 ........................... <[#integer: integer(me.getID()), #integer: 0]>
+  [ 40] pushproplist ............................ <[#integer: integer(me.getID()), #integer: 0]>
+  [ 41] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "USEFURNITURE", [#integer: integer(me.getID()), #integer: 0]>
+  [ 43] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("USEFURNITURE", [#integer: integer(me.getID()), #integer: 0])
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] pusharglistnoret 1 ...................... <1>
+  [ 49] extcall 12 .............................. return 1
+  [ 51] ret
+end

@@ -1,0 +1,109 @@
+global g_meterObj, g_io
+
+on startResponseMeter
+  [  0] getglobal 2213 .......................... <g_meterObj>
+  [  3] pusharglist 1 ........................... <g_meterObj>
+  [  5] extcall 126 ............................. <objectp(g_meterObj)>
+  [  7] not ..................................... <not objectp(g_meterObj)>
+  [  8] jmpifz [ 20] ............................ if not objectp(g_meterObj) then
+  [ 11] pushcons 0 .............................. <"Response Meter Class">
+  [ 13] pusharglist 1 ........................... <"Response Meter Class">
+  [ 15] newobj 84 ............................... <new script("Response Meter Class")>
+  [ 17] setglobal 2213 .......................... g_meterObj = new script("Response Meter Class")
+  [ 20] getglobal 2213 .......................... <g_meterObj>
+  [ 23] pusharglistnoret 1 ...................... <g_meterObj>
+  [ 25] objcall 2214 ............................ g_meterObj.startMeasuring()
+  [ 28] ret
+end
+
+on stopResponseMeter
+  [  0] getglobal 2213 .......................... <g_meterObj>
+  [  3] pusharglist 1 ........................... <g_meterObj>
+  [  5] extcall 126 ............................. <objectp(g_meterObj)>
+  [  7] not ..................................... <not objectp(g_meterObj)>
+  [  8] jmpifz [ 23] ............................ if not objectp(g_meterObj) then
+  [ 11] pushcons 1 .............................. <"Error : Response meter not started yet!">
+  [ 13] pusharglistnoret 1 ...................... <"Error : Response meter not started yet!">
+  [ 15] extcall 690 ............................. put "Error : Response meter not started yet!"
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 26 .............................. return 0
+  [ 23] getglobal 2213 .......................... <g_meterObj>
+  [ 26] pusharglistnoret 1 ...................... <g_meterObj>
+  [ 28] objcall 2215 ............................ g_meterObj.stopMeasuring()
+  [ 31] ret
+end
+
+on printResponseMeterGraph
+  [  0] getglobal 2213 .......................... <g_meterObj>
+  [  3] pusharglist 1 ........................... <g_meterObj>
+  [  5] extcall 126 ............................. <objectp(g_meterObj)>
+  [  7] not ..................................... <not objectp(g_meterObj)>
+  [  8] jmpifz [ 23] ............................ if not objectp(g_meterObj) then
+  [ 11] pushcons 1 .............................. <"Error : Response meter not started yet!">
+  [ 13] pusharglistnoret 1 ...................... <"Error : Response meter not started yet!">
+  [ 15] extcall 690 ............................. put "Error : Response meter not started yet!"
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 26 .............................. return 0
+  [ 23] getglobal 2213 .......................... <g_meterObj>
+  [ 26] pusharglistnoret 1 ...................... <g_meterObj>
+  [ 28] objcall 2216 ............................ g_meterObj.printGraph()
+  [ 31] ret
+end
+
+on clearResponseMeter
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 33 .............................. <VOID>
+  [  4] setglobal 2213 .......................... g_meterObj = VOID
+  [  7] ret
+end
+
+on printSkipCountToFile tFileName
+  [  0] getglobal 2217 .......................... <g_io>
+  [  3] pusharglist 1 ........................... <g_io>
+  [  5] extcall 21 .............................. <voidp(g_io)>
+  [  7] jmpifz [ 20] ............................ if voidp(g_io) then
+  [ 10] pushcons 2 .............................. <"fileio">
+  [ 12] pusharglist 1 ........................... <"fileio">
+  [ 14] newobj 1408 ............................. <new xtra("fileio")>
+  [ 17] setglobal 2217 .......................... g_io = new xtra("fileio")
+  [ 20] getglobal 2217 .......................... <g_io>
+  [ 23] getmovieprop 1254 ....................... <the moviePath>
+  [ 26] getparam 0 .............................. <tFileName>
+  [ 28] joinstr ................................. <the moviePath & tFileName>
+  [ 29] pushzero ................................ <0>
+  [ 30] pusharglistnoret 3 ...................... <g_io, the moviePath & tFileName, 0>
+  [ 32] objcall 2218 ............................ g_io.openfile(the moviePath & tFileName, 0)
+  [ 35] getglobal 2217 .......................... <g_io>
+  [ 38] pusharglistnoret 1 ...................... <g_io>
+  [ 40] objcall 1090 ............................ delete g_io
+  [ 43] getglobal 2217 .......................... <g_io>
+  [ 46] pusharglistnoret 1 ...................... <g_io>
+  [ 48] objcall 2219 ............................ g_io.closeFile()
+  [ 51] getglobal 2217 .......................... <g_io>
+  [ 54] getmovieprop 1254 ....................... <the moviePath>
+  [ 57] getparam 0 .............................. <tFileName>
+  [ 59] joinstr ................................. <the moviePath & tFileName>
+  [ 60] pusharglistnoret 2 ...................... <g_io, the moviePath & tFileName>
+  [ 62] objcall 2220 ............................ g_io.createFile(the moviePath & tFileName)
+  [ 65] getglobal 2213 .......................... <g_meterObj>
+  [ 68] pusharglist 1 ........................... <g_meterObj>
+  [ 70] objcall 2221 ............................ <g_meterObj.getSkipCountAsString()>
+  [ 73] setlocal 0 .............................. tString = g_meterObj.getSkipCountAsString()
+  [ 75] getglobal 2217 .......................... <g_io>
+  [ 78] getmovieprop 1254 ....................... <the moviePath>
+  [ 81] getparam 0 .............................. <tFileName>
+  [ 83] joinstr ................................. <the moviePath & tFileName>
+  [ 84] pushint8 2 .............................. <2>
+  [ 86] pusharglistnoret 3 ...................... <g_io, the moviePath & tFileName, 2>
+  [ 88] objcall 2218 ............................ g_io.openfile(the moviePath & tFileName, 2)
+  [ 91] getglobal 2217 .......................... <g_io>
+  [ 94] getlocal 0 .............................. <tString>
+  [ 96] pusharglistnoret 2 ...................... <g_io, tString>
+  [ 98] objcall 2222 ............................ g_io.writeString(tString)
+  [101] getglobal 2217 .......................... <g_io>
+  [104] pusharglistnoret 1 ...................... <g_io>
+  [106] objcall 2219 ............................ g_io.closeFile()
+  [109] ret
+end

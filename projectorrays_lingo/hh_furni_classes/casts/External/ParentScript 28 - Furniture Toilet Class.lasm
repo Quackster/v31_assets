@@ -1,0 +1,335 @@
+property pChanges, pActive
+
+on prepare me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 4 .............................. <#stuffdata>
+  [  4] pusharglist 2 ........................... <tdata, #stuffdata>
+  [  6] objcall 5 ............................... <tdata[#stuffdata]>
+  [  8] pusharglist 1 ........................... <tdata[#stuffdata]>
+  [ 10] extcall 136 ............................. <integer(tdata[#stuffdata])>
+  [ 12] setlocal 0 .............................. tValue = integer(tdata[#stuffdata])
+  [ 14] getlocal 0 .............................. <tValue>
+  [ 16] pushzero ................................ <0>
+  [ 17] eq ...................................... <tValue = 0>
+  [ 18] jmpifz [ 35] ............................ if tValue = 0 then / else
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pusharglistnoret 1 ...................... <me>
+  [ 25] objcall 525 ............................. me.setOff()
+  [ 28] pushzero ................................ <0>
+  [ 29] setprop 547 ............................. pChanges = 0
+  [ 32] jmp [ 47]
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglistnoret 1 ...................... <me>
+  [ 39] objcall 524 ............................. me.setOn()
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] setprop 547 ............................. pChanges = 1
+  [ 47] pushint8 1 .............................. <1>
+  [ 49] pusharglistnoret 1 ...................... <1>
+  [ 51] extcall 12 .............................. return 1
+  [ 53] ret
+end
+
+on updateStuffdata me, tValue
+  [  0] getparam 1 .............................. <tValue>
+  [  2] pusharglist 1 ........................... <tValue>
+  [  4] extcall 136 ............................. <integer(tValue)>
+  [  6] setparam 1 .............................. tValue = integer(tValue)
+  [  8] getparam 1 .............................. <tValue>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tValue = 0>
+  [ 12] jmpifz [ 25] ............................ if tValue = 0 then / else
+  [ 15] getparam 0 .............................. <me>
+  [ 17] pusharglistnoret 1 ...................... <me>
+  [ 19] objcall 525 ............................. me.setOff()
+  [ 22] jmp [ 32]
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pusharglistnoret 1 ...................... <me>
+  [ 29] objcall 524 ............................. me.setOn()
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] setprop 547 ............................. pChanges = 1
+  [ 37] ret
+end
+
+on update me
+  [  0] getprop 547 ............................. <pChanges>
+  [  3] not ..................................... <not pChanges>
+  [  4] jmpifz [ 11] ............................ if not pChanges then
+  [  7] pusharglistnoret 0 ...................... <>
+  [  9] extcall 12 .............................. return 
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushsymb 28 ............................. <#pSprList>
+  [ 15] pusharglist 2 ........................... <me, #pSprList>
+  [ 17] objcall 86 .............................. <me.pSprList.count>
+  [ 19] pushint8 2 .............................. <2>
+  [ 21] lt ...................................... <me.pSprList.count < 2>
+  [ 22] jmpifz [ 29] ............................ if me.pSprList.count < 2 then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 12 .............................. return 
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pushsymb 28 ............................. <#pSprList>
+  [ 33] pushint8 2 .............................. <2>
+  [ 35] pusharglist 3 ........................... <me, #pSprList, 2>
+  [ 37] objcall 29 .............................. <me.pSprList[2]>
+  [ 39] getchainedprop 127 ...................... <me.pSprList[2].member>
+  [ 41] getobjprop 111 .......................... <me.pSprList[2].member.name>
+  [ 43] setlocal 0 .............................. tCurName = me.pSprList[2].member.name
+  [ 45] getlocal 0 .............................. <tCurName>
+  [ 47] pushsymb 189 ............................ <#char>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] getlocal 0 .............................. <tCurName>
+  [ 53] pusharglist 1 ........................... <tCurName>
+  [ 55] extcall 267 ............................. <length(tCurName)>
+  [ 58] pushint8 1 .............................. <1>
+  [ 60] sub ..................................... <length(tCurName) - 1>
+  [ 61] pusharglist 4 ........................... <tCurName, #char, 1, length(tCurName) - 1>
+  [ 63] objcall 133 ............................. <tCurName.char[1..length(tCurName) - 1]>
+  [ 65] getprop 500 ............................. <pActive>
+  [ 68] joinstr ................................. <tCurName.char[1..length(tCurName) - 1] & pActive>
+  [ 69] setlocal 1 .............................. tNewName = tCurName.char[1..length(tCurName) - 1] & pActive
+  [ 71] getlocal 1 .............................. <tNewName>
+  [ 73] pusharglist 1 ........................... <tNewName>
+  [ 75] extcall 178 ............................. <getmemnum(tNewName)>
+  [ 77] setlocal 2 .............................. tMemNum = getmemnum(tNewName)
+  [ 79] getprop 500 ............................. <pActive>
+  [ 82] jmpifz [240] ............................ if pActive then / else
+  [ 85] getmovieprop 131 ........................ <the itemDelimiter>
+  [ 87] setlocal 3 .............................. tDelim = the itemDelimiter
+  [ 89] pushcons 0 .............................. <"_">
+  [ 91] setmovieprop 131 ........................ the itemDelimiter = "_"
+  [ 93] getlocal 1 .............................. <tNewName>
+  [ 95] pushsymb 132 ............................ <#item>
+  [ 97] pusharglist 2 ........................... <tNewName, #item>
+  [ 99] objcall 86 .............................. <tNewName.item.count>
+  [101] setlocal 4 .............................. tItemCount = tNewName.item.count
+  [103] getlocal 1 .............................. <tNewName>
+  [105] pushsymb 132 ............................ <#item>
+  [107] getlocal 4 .............................. <tItemCount>
+  [109] pushint8 1 .............................. <1>
+  [111] sub ..................................... <tItemCount - 1>
+  [112] pusharglist 3 ........................... <tNewName, #item, tItemCount - 1>
+  [114] objcall 133 ............................. <tNewName.item[tItemCount - 1]>
+  [116] pushcons 1 .............................. <"0">
+  [118] eq ...................................... <tNewName.item[tItemCount - 1] = "0">
+  [119] getlocal 1 .............................. <tNewName>
+  [121] pushsymb 132 ............................ <#item>
+  [123] getlocal 4 .............................. <tItemCount>
+  [125] pushint8 1 .............................. <1>
+  [127] sub ..................................... <tItemCount - 1>
+  [128] pusharglist 3 ........................... <tNewName, #item, tItemCount - 1>
+  [130] objcall 133 ............................. <tNewName.item[tItemCount - 1]>
+  [132] pushcons 2 .............................. <"6">
+  [134] eq ...................................... <tNewName.item[tItemCount - 1] = "6">
+  [135] or ...................................... <(tNewName.item[tItemCount - 1] = "0") or (tNewName.item[tItemCount - 1] = "6")>
+  [136] jmpifz [170] ............................ if (tNewName.item[tItemCount - 1] = "0") or (tNewName.item[tItemCount - 1] = "6") then / else
+  [139] getparam 0 .............................. <me>
+  [141] pushsymb 28 ............................. <#pSprList>
+  [143] pushint8 2 .............................. <2>
+  [145] pusharglist 3 ........................... <me, #pSprList, 2>
+  [147] objcall 29 .............................. <me.pSprList[2]>
+  [149] getparam 0 .............................. <me>
+  [151] pushsymb 28 ............................. <#pSprList>
+  [153] pushint8 1 .............................. <1>
+  [155] pusharglist 3 ........................... <me, #pSprList, 1>
+  [157] objcall 29 .............................. <me.pSprList[1]>
+  [159] getobjprop 234 .......................... <me.pSprList[1].locZ>
+  [161] pushint16 502 ........................... <502>
+  [164] add ..................................... <me.pSprList[1].locZ + 502>
+  [165] setobjprop 234 .......................... me.pSprList[2].locZ = me.pSprList[1].locZ + 502
+  [167] jmp [233]
+  [170] getlocal 1 .............................. <tNewName>
+  [172] pushsymb 132 ............................ <#item>
+  [174] getlocal 4 .............................. <tItemCount>
+  [176] pushint8 1 .............................. <1>
+  [178] sub ..................................... <tItemCount - 1>
+  [179] pusharglist 3 ........................... <tNewName, #item, tItemCount - 1>
+  [181] objcall 133 ............................. <tNewName.item[tItemCount - 1]>
+  [183] pushcons 1 .............................. <"0">
+  [185] nteq .................................... <tNewName.item[tItemCount - 1] <> "0">
+  [186] getlocal 1 .............................. <tNewName>
+  [188] pushsymb 132 ............................ <#item>
+  [190] getlocal 4 .............................. <tItemCount>
+  [192] pushint8 1 .............................. <1>
+  [194] sub ..................................... <tItemCount - 1>
+  [195] pusharglist 3 ........................... <tNewName, #item, tItemCount - 1>
+  [197] objcall 133 ............................. <tNewName.item[tItemCount - 1]>
+  [199] pushcons 2 .............................. <"6">
+  [201] nteq .................................... <tNewName.item[tItemCount - 1] <> "6">
+  [202] and ..................................... <(tNewName.item[tItemCount - 1] <> "0") and (tNewName.item[tItemCount - 1] <> "6")>
+  [203] jmpifz [233] ............................ if (tNewName.item[tItemCount - 1] <> "0") and (tNewName.item[tItemCount - 1] <> "6") then
+  [206] getparam 0 .............................. <me>
+  [208] pushsymb 28 ............................. <#pSprList>
+  [210] pushint8 2 .............................. <2>
+  [212] pusharglist 3 ........................... <me, #pSprList, 2>
+  [214] objcall 29 .............................. <me.pSprList[2]>
+  [216] getparam 0 .............................. <me>
+  [218] pushsymb 28 ............................. <#pSprList>
+  [220] pushint8 1 .............................. <1>
+  [222] pusharglist 3 ........................... <me, #pSprList, 1>
+  [224] objcall 29 .............................. <me.pSprList[1]>
+  [226] getobjprop 234 .......................... <me.pSprList[1].locZ>
+  [228] pushint8 2 .............................. <2>
+  [230] add ..................................... <me.pSprList[1].locZ + 2>
+  [231] setobjprop 234 .......................... me.pSprList[2].locZ = me.pSprList[1].locZ + 2
+  [233] getlocal 3 .............................. <tDelim>
+  [235] setmovieprop 131 ........................ the itemDelimiter = tDelim
+  [237] jmp [267]
+  [240] getparam 0 .............................. <me>
+  [242] pushsymb 28 ............................. <#pSprList>
+  [244] pushint8 2 .............................. <2>
+  [246] pusharglist 3 ........................... <me, #pSprList, 2>
+  [248] objcall 29 .............................. <me.pSprList[2]>
+  [250] getparam 0 .............................. <me>
+  [252] pushsymb 28 ............................. <#pSprList>
+  [254] pushint8 1 .............................. <1>
+  [256] pusharglist 3 ........................... <me, #pSprList, 1>
+  [258] objcall 29 .............................. <me.pSprList[1]>
+  [260] getobjprop 234 .......................... <me.pSprList[1].locZ>
+  [262] pushint8 1 .............................. <1>
+  [264] add ..................................... <me.pSprList[1].locZ + 1>
+  [265] setobjprop 234 .......................... me.pSprList[2].locZ = me.pSprList[1].locZ + 1
+  [267] getlocal 2 .............................. <tMemNum>
+  [269] pushzero ................................ <0>
+  [270] gt ...................................... <tMemNum > 0>
+  [271] jmpifz [328] ............................ if tMemNum > 0 then
+  [274] getlocal 2 .............................. <tMemNum>
+  [276] pusharglist 1 ........................... <tMemNum>
+  [278] extcall 127 ............................. <member(tMemNum)>
+  [280] setlocal 5 .............................. tmember = member(tMemNum)
+  [282] getparam 0 .............................. <me>
+  [284] pushsymb 28 ............................. <#pSprList>
+  [286] pushint8 2 .............................. <2>
+  [288] pusharglist 3 ........................... <me, #pSprList, 2>
+  [290] objcall 29 .............................. <me.pSprList[2]>
+  [292] getlocal 2 .............................. <tMemNum>
+  [294] setobjprop 207 .......................... me.pSprList[2].castNum = tMemNum
+  [296] getparam 0 .............................. <me>
+  [298] pushsymb 28 ............................. <#pSprList>
+  [300] pushint8 2 .............................. <2>
+  [302] pusharglist 3 ........................... <me, #pSprList, 2>
+  [304] objcall 29 .............................. <me.pSprList[2]>
+  [306] getlocal 5 .............................. <tmember>
+  [308] getobjprop 171 .......................... <tmember.width>
+  [310] setobjprop 171 .......................... me.pSprList[2].width = tmember.width
+  [312] getparam 0 .............................. <me>
+  [314] pushsymb 28 ............................. <#pSprList>
+  [316] pushint8 2 .............................. <2>
+  [318] pusharglist 3 ........................... <me, #pSprList, 2>
+  [320] objcall 29 .............................. <me.pSprList[2]>
+  [322] getlocal 5 .............................. <tmember>
+  [324] getobjprop 172 .......................... <tmember.height>
+  [326] setobjprop 172 .......................... me.pSprList[2].height = tmember.height
+  [328] pushzero ................................ <0>
+  [329] setprop 547 ............................. pChanges = 0
+  [332] ret
+end
+
+on setOn me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 500 ............................. pActive = 1
+  [  5] getparam 0 .............................. <me>
+  [  7] pushsymb 58 ............................. <#pLoczList>
+  [  9] pusharglist 2 ........................... <me, #pLoczList>
+  [ 11] objcall 86 .............................. <me.pLoczList.count>
+  [ 13] pushint8 2 .............................. <2>
+  [ 15] lt ...................................... <me.pLoczList.count < 2>
+  [ 16] jmpifz [ 24] ............................ if me.pLoczList.count < 2 then
+  [ 19] pushzero ................................ <0>
+  [ 20] pusharglistnoret 1 ...................... <0>
+  [ 22] extcall 12 .............................. return 0
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pushsymb 58 ............................. <#pLoczList>
+  [ 28] pushint8 2 .............................. <2>
+  [ 30] pushint16 200 ........................... <200>
+  [ 33] pushint16 200 ........................... <200>
+  [ 36] pushzero ................................ <0>
+  [ 37] pushzero ................................ <0>
+  [ 38] pushzero ................................ <0>
+  [ 39] pushzero ................................ <0>
+  [ 40] pushint16 200 ........................... <200>
+  [ 43] pushint16 200 ........................... <200>
+  [ 46] pusharglist 8 ........................... <[200, 200, 0, 0, 0, 0, 200, 200]>
+  [ 48] pushlist ................................ <[200, 200, 0, 0, 0, 0, 200, 200]>
+  [ 49] pusharglistnoret 4 ...................... <me, #pLoczList, 2, [200, 200, 0, 0, 0, 0, 200, 200]>
+  [ 51] objcall 549 ............................. me.pLoczList[2] = [200, 200, 0, 0, 0, 0, 200, 200]
+  [ 54] ret
+end
+
+on setOff me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 500 ............................. pActive = 0
+  [  4] getparam 0 .............................. <me>
+  [  6] pushsymb 58 ............................. <#pLoczList>
+  [  8] pusharglist 2 ........................... <me, #pLoczList>
+  [ 10] objcall 86 .............................. <me.pLoczList.count>
+  [ 12] pushint8 2 .............................. <2>
+  [ 14] lt ...................................... <me.pLoczList.count < 2>
+  [ 15] jmpifz [ 23] ............................ if me.pLoczList.count < 2 then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 12 .............................. return 0
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushsymb 58 ............................. <#pLoczList>
+  [ 27] pushint8 2 .............................. <2>
+  [ 29] pushzero ................................ <0>
+  [ 30] pushzero ................................ <0>
+  [ 31] pushzero ................................ <0>
+  [ 32] pushzero ................................ <0>
+  [ 33] pushzero ................................ <0>
+  [ 34] pushzero ................................ <0>
+  [ 35] pushzero ................................ <0>
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglist 8 ........................... <[0, 0, 0, 0, 0, 0, 0, 0]>
+  [ 39] pushlist ................................ <[0, 0, 0, 0, 0, 0, 0, 0]>
+  [ 40] pusharglistnoret 4 ...................... <me, #pLoczList, 2, [0, 0, 0, 0, 0, 0, 0, 0]>
+  [ 42] objcall 549 ............................. me.pLoczList[2] = [0, 0, 0, 0, 0, 0, 0, 0]
+  [ 45] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] jmpifz [ 48] ............................ if the doubleClick then / else
+  [  7] pushsymb 70 ............................. <#room>
+  [  9] pusharglist 1 ........................... <#room>
+  [ 11] extcall 69 .............................. <getThread(#room)>
+  [ 13] pusharglist 1 ........................... <getThread(#room)>
+  [ 15] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 17] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 19] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 21] pushcons 3 .............................. <"USEFURNITURE">
+  [ 23] pushsymb 136 ............................ <#integer>
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pusharglist 1 ........................... <me>
+  [ 29] objcall 21 .............................. <me.getID()>
+  [ 31] pusharglist 1 ........................... <me.getID()>
+  [ 33] extcall 136 ............................. <integer(me.getID())>
+  [ 35] pushsymb 136 ............................ <#integer>
+  [ 37] pushzero ................................ <0>
+  [ 38] pusharglist 4 ........................... <[#integer: integer(me.getID()), #integer: 0]>
+  [ 40] pushproplist ............................ <[#integer: integer(me.getID()), #integer: 0]>
+  [ 41] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "USEFURNITURE", [#integer: integer(me.getID()), #integer: 0]>
+  [ 43] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("USEFURNITURE", [#integer: integer(me.getID()), #integer: 0])
+  [ 45] jmp [ 85]
+  [ 48] pushsymb 70 ............................. <#room>
+  [ 50] pusharglist 1 ........................... <#room>
+  [ 52] extcall 69 .............................. <getThread(#room)>
+  [ 54] pusharglist 1 ........................... <getThread(#room)>
+  [ 56] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 58] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 60] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 62] pushcons 4 .............................. <"MOVE">
+  [ 64] pushsymb 540 ............................ <#short>
+  [ 67] getparam 0 .............................. <me>
+  [ 69] getobjprop 62 ........................... <me.pLocX>
+  [ 71] pushsymb 540 ............................ <#short>
+  [ 74] getparam 0 .............................. <me>
+  [ 76] getobjprop 63 ........................... <me.pLocY>
+  [ 78] pusharglist 4 ........................... <[#short: me.pLocX, #short: me.pLocY]>
+  [ 80] pushproplist ............................ <[#short: me.pLocX, #short: me.pLocY]>
+  [ 81] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "MOVE", [#short: me.pLocX, #short: me.pLocY]>
+  [ 83] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("MOVE", [#short: me.pLocX, #short: me.pLocY])
+  [ 85] pushint8 1 .............................. <1>
+  [ 87] pusharglistnoret 1 ...................... <1>
+  [ 89] extcall 12 .............................. return 1
+  [ 91] ret
+end

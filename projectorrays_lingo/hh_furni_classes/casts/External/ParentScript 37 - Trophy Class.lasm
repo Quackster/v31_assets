@@ -1,0 +1,219 @@
+property pName, pMsg, pDate, pWindowName, pPlateObjID
+
+on prepare me, tdata
+  [  0] pushcons 0 .............................. <"trophy_plate">
+  [  2] setprop 619 ............................. pPlateObjID = "trophy_plate"
+  [  5] pushcons 1 .............................. <EMPTY>
+  [  7] setprop 54 .............................. pName = EMPTY
+  [  9] pushcons 1 .............................. <EMPTY>
+  [ 11] setprop 620 ............................. pMsg = EMPTY
+  [ 14] pushcons 1 .............................. <EMPTY>
+  [ 16] setprop 621 ............................. pDate = EMPTY
+  [ 19] pushcons 2 .............................. <"plate_gold.window">
+  [ 21] setprop 622 ............................. pWindowName = "plate_gold.window"
+  [ 24] getparam 1 .............................. <tdata>
+  [ 26] getobjprop 179 .......................... <tdata.ilk>
+  [ 28] pushsymb 180 ............................ <#propList>
+  [ 30] nteq .................................... <tdata.ilk <> #propList>
+  [ 31] jmpifz [ 50] ............................ if tdata.ilk <> #propList then
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pushcons 3 .............................. <"Incorrect data">
+  [ 38] pushsymb 0 .............................. <#prepare>
+  [ 40] pushsymb 195 ............................ <#major>
+  [ 42] pusharglist 4 ........................... <me, "Incorrect data", #prepare, #major>
+  [ 44] extcall 76 .............................. <error(me, "Incorrect data", #prepare, #major)>
+  [ 46] pusharglistnoret 1 ...................... <error(me, "Incorrect data", #prepare, #major)>
+  [ 48] extcall 12 .............................. return error(me, "Incorrect data", #prepare, #major)
+  [ 50] getparam 1 .............................. <tdata>
+  [ 52] pushsymb 4 .............................. <#stuffdata>
+  [ 54] pusharglist 2 ........................... <tdata, #stuffdata>
+  [ 56] objcall 5 ............................... <tdata[#stuffdata]>
+  [ 58] pusharglist 1 ........................... <tdata[#stuffdata]>
+  [ 60] extcall 107 ............................. <voidp(tdata[#stuffdata])>
+  [ 62] jmpifz [ 74] ............................ if voidp(tdata[#stuffdata]) then / else
+  [ 65] pushint8 1 .............................. <1>
+  [ 67] pusharglistnoret 1 ...................... <1>
+  [ 69] extcall 12 .............................. return 1
+  [ 71] jmp [372]
+  [ 74] getparam 1 .............................. <tdata>
+  [ 76] pushsymb 4 .............................. <#stuffdata>
+  [ 78] pusharglist 2 ........................... <tdata, #stuffdata>
+  [ 80] objcall 5 ............................... <tdata[#stuffdata]>
+  [ 82] setlocal 0 .............................. tTemp = tdata[#stuffdata]
+  [ 84] getmovieprop 131 ........................ <the itemDelimiter>
+  [ 86] setlocal 1 .............................. tDelim = the itemDelimiter
+  [ 88] pushcons 4 .............................. <TAB>
+  [ 90] setmovieprop 131 ........................ the itemDelimiter = TAB
+  [ 92] getlocal 0 .............................. <tTemp>
+  [ 94] pushsymb 132 ............................ <#item>
+  [ 96] pusharglist 2 ........................... <tTemp, #item>
+  [ 98] objcall 86 .............................. <tTemp.item.count>
+  [100] pushint8 2 .............................. <2>
+  [102] gt ...................................... <tTemp.item.count > 2>
+  [103] jmpifz [170] ............................ if tTemp.item.count > 2 then / else
+  [106] getlocal 0 .............................. <tTemp>
+  [108] pushsymb 132 ............................ <#item>
+  [110] pushint8 1 .............................. <1>
+  [112] pusharglist 3 ........................... <tTemp, #item, 1>
+  [114] objcall 133 ............................. <tTemp.item[1]>
+  [116] setprop 54 .............................. pName = tTemp.item[1]
+  [118] getlocal 0 .............................. <tTemp>
+  [120] pushsymb 132 ............................ <#item>
+  [122] pushint8 2 .............................. <2>
+  [124] pusharglist 3 ........................... <tTemp, #item, 2>
+  [126] objcall 133 ............................. <tTemp.item[2]>
+  [128] setprop 621 ............................. pDate = tTemp.item[2]
+  [131] getlocal 0 .............................. <tTemp>
+  [133] pushsymb 132 ............................ <#item>
+  [135] pushint8 3 .............................. <3>
+  [137] getlocal 0 .............................. <tTemp>
+  [139] pushsymb 132 ............................ <#item>
+  [141] pusharglist 2 ........................... <tTemp, #item>
+  [143] objcall 86 .............................. <tTemp.item.count>
+  [145] pusharglist 4 ........................... <tTemp, #item, 3, tTemp.item.count>
+  [147] objcall 133 ............................. <tTemp.item[3..tTemp.item.count]>
+  [149] setprop 620 ............................. pMsg = tTemp.item[3..tTemp.item.count]
+  [152] getprop 620 ............................. <pMsg>
+  [155] pushcons 5 .............................. <"\\r">
+  [157] pushcons 6 .............................. <RETURN>
+  [159] pusharglist 3 ........................... <pMsg, "\\r", RETURN>
+  [161] extcall 337 ............................. <replaceChunks(pMsg, "\\r", RETURN)>
+  [164] setprop 620 ............................. pMsg = replaceChunks(pMsg, "\\r", RETURN)
+  [167] jmp [238]
+  [170] getlocal 0 .............................. <tTemp>
+  [172] pushsymb 132 ............................ <#item>
+  [174] pusharglist 2 ........................... <tTemp, #item>
+  [176] objcall 86 .............................. <tTemp.item.count>
+  [178] pushint8 2 .............................. <2>
+  [180] eq ...................................... <tTemp.item.count = 2>
+  [181] jmpifz [212] ............................ if tTemp.item.count = 2 then / else
+  [184] getlocal 0 .............................. <tTemp>
+  [186] pushsymb 132 ............................ <#item>
+  [188] pushint8 1 .............................. <1>
+  [190] pusharglist 3 ........................... <tTemp, #item, 1>
+  [192] objcall 133 ............................. <tTemp.item[1]>
+  [194] setprop 54 .............................. pName = tTemp.item[1]
+  [196] getlocal 0 .............................. <tTemp>
+  [198] pushsymb 132 ............................ <#item>
+  [200] pushint8 2 .............................. <2>
+  [202] pusharglist 3 ........................... <tTemp, #item, 2>
+  [204] objcall 133 ............................. <tTemp.item[2]>
+  [206] setprop 621 ............................. pDate = tTemp.item[2]
+  [209] jmp [238]
+  [212] pushcons 1 .............................. <EMPTY>
+  [214] setprop 54 .............................. pName = EMPTY
+  [216] pushcons 1 .............................. <EMPTY>
+  [218] setprop 621 ............................. pDate = EMPTY
+  [221] pushcons 1 .............................. <EMPTY>
+  [223] setprop 620 ............................. pMsg = EMPTY
+  [226] getparam 0 .............................. <me>
+  [228] pushcons 7 .............................. <"Name and date missing">
+  [230] pushsymb 0 .............................. <#prepare>
+  [232] pushsymb 134 ............................ <#minor>
+  [234] pusharglistnoret 4 ...................... <me, "Name and date missing", #prepare, #minor>
+  [236] extcall 76 .............................. error(me, "Name and date missing", #prepare, #minor)
+  [238] getlocal 1 .............................. <tDelim>
+  [240] setmovieprop 131 ........................ the itemDelimiter = tDelim
+  [242] getparam 0 .............................. <me>
+  [244] getchainedprop 60 ....................... <me.pPartColors>
+  [246] getobjprop 179 .......................... <me.pPartColors.ilk>
+  [248] pushsymb 279 ............................ <#list>
+  [251] eq ...................................... <me.pPartColors.ilk = #list>
+  [252] jmpifz [372] ............................ if me.pPartColors.ilk = #list then
+  [255] getparam 0 .............................. <me>
+  [257] pushsymb 60 ............................. <#pPartColors>
+  [259] pusharglist 2 ........................... <me, #pPartColors>
+  [261] objcall 86 .............................. <me.pPartColors.count>
+  [263] pushint8 5 .............................. <5>
+  [265] eq ...................................... <me.pPartColors.count = 5>
+  [266] jmpifz [372] ............................ if me.pPartColors.count = 5 then
+  [269] pushzero ................................ <0>
+  [270] setlocal 2 .............................. tSilverDetected = 0
+  [272] getparam 0 .............................. <me>
+  [274] pushsymb 60 ............................. <#pPartColors>
+  [276] pushint8 3 .............................. <3>
+  [278] pusharglist 3 ........................... <me, #pPartColors, 3>
+  [280] objcall 133 ............................. <me.pPartColors[3]>
+  [282] setlocal 3 .............................. tCol = me.pPartColors[3]
+  [284] getlocal 3 .............................. <tCol>
+  [286] pushint8 2 .............................. <2>
+  [288] pushint8 3 .............................. <3>
+  [290] pusharglist 3 ........................... <tCol, 2, 3>
+  [292] extcall 623 ............................. <chars(tCol, 2, 3)>
+  [295] getlocal 3 .............................. <tCol>
+  [297] pushint8 4 .............................. <4>
+  [299] pushint8 5 .............................. <5>
+  [301] pusharglist 3 ........................... <tCol, 4, 5>
+  [303] extcall 623 ............................. <chars(tCol, 4, 5)>
+  [306] eq ...................................... <chars(tCol, 2, 3) = chars(tCol, 4, 5)>
+  [307] getlocal 3 .............................. <tCol>
+  [309] pushint8 2 .............................. <2>
+  [311] pushint8 3 .............................. <3>
+  [313] pusharglist 3 ........................... <tCol, 2, 3>
+  [315] extcall 623 ............................. <chars(tCol, 2, 3)>
+  [318] getlocal 3 .............................. <tCol>
+  [320] pushint8 6 .............................. <6>
+  [322] pushint8 7 .............................. <7>
+  [324] pusharglist 3 ........................... <tCol, 6, 7>
+  [326] extcall 623 ............................. <chars(tCol, 6, 7)>
+  [329] eq ...................................... <chars(tCol, 2, 3) = chars(tCol, 6, 7)>
+  [330] and ..................................... <(chars(tCol, 2, 3) = chars(tCol, 4, 5)) and (chars(tCol, 2, 3) = chars(tCol, 6, 7))>
+  [331] jmpifz [338] ............................ if (chars(tCol, 2, 3) = chars(tCol, 4, 5)) and (chars(tCol, 2, 3) = chars(tCol, 6, 7)) then
+  [334] pushint8 1 .............................. <1>
+  [336] setlocal 2 .............................. tSilverDetected = 1
+  [338] getlocal 2 .............................. <tSilverDetected>
+  [340] jmpifz [351] ............................ if tSilverDetected then / else
+  [343] pushcons 8 .............................. <"plate_silver.window">
+  [345] setprop 622 ............................. pWindowName = "plate_silver.window"
+  [348] jmp [372]
+  [351] getparam 0 .............................. <me>
+  [353] pushsymb 60 ............................. <#pPartColors>
+  [355] pushint8 3 .............................. <3>
+  [357] pusharglist 3 ........................... <me, #pPartColors, 3>
+  [359] objcall 133 ............................. <me.pPartColors[3]>
+  [361] pushcons 9 .............................. <"#996600">
+  [363] eq ...................................... <me.pPartColors[3] = "#996600">
+  [364] jmpifz [372] ............................ if me.pPartColors[3] = "#996600" then
+  [367] pushcons 10 ............................. <"plate_bronze.window">
+  [369] setprop 622 ............................. pWindowName = "plate_bronze.window"
+  [372] pushint8 1 .............................. <1>
+  [374] pusharglistnoret 1 ...................... <1>
+  [376] extcall 12 .............................. return 1
+  [378] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] jmpifz [ 65] ............................ if the doubleClick then
+  [  7] getprop 619 ............................. <pPlateObjID>
+  [ 10] pusharglist 1 ........................... <pPlateObjID>
+  [ 12] extcall 8 ............................... <objectExists(pPlateObjID)>
+  [ 14] not ..................................... <not objectExists(pPlateObjID)>
+  [ 15] jmpifz [ 32] ............................ if not objectExists(pPlateObjID) then / else
+  [ 18] getprop 619 ............................. <pPlateObjID>
+  [ 21] pushcons 11 ............................. <"Plate Class">
+  [ 23] pusharglist 2 ........................... <pPlateObjID, "Plate Class">
+  [ 25] extcall 19 .............................. <createObject(pPlateObjID, "Plate Class")>
+  [ 27] setlocal 0 .............................. tObj = createObject(pPlateObjID, "Plate Class")
+  [ 29] jmp [ 41]
+  [ 32] getprop 619 ............................. <pPlateObjID>
+  [ 35] pusharglist 1 ........................... <pPlateObjID>
+  [ 37] extcall 10 .............................. <getObject(pPlateObjID)>
+  [ 39] setlocal 0 .............................. tObj = getObject(pPlateObjID)
+  [ 41] getlocal 0 .............................. <tObj>
+  [ 43] pushzero ................................ <0>
+  [ 44] nteq .................................... <tObj <> 0>
+  [ 45] jmpifz [ 65] ............................ if tObj <> 0 then
+  [ 48] getlocal 0 .............................. <tObj>
+  [ 50] getprop 54 .............................. <pName>
+  [ 52] getprop 621 ............................. <pDate>
+  [ 55] getprop 620 ............................. <pMsg>
+  [ 58] getprop 622 ............................. <pWindowName>
+  [ 61] pusharglistnoret 5 ...................... <tObj, pName, pDate, pMsg, pWindowName>
+  [ 63] objcall 239 ............................. tObj.show(pName, pDate, pMsg, pWindowName)
+  [ 65] pushint8 1 .............................. <1>
+  [ 67] pusharglistnoret 1 ...................... <1>
+  [ 69] extcall 12 .............................. return 1
+  [ 71] ret
+end

@@ -1,0 +1,1245 @@
+property pImageWidth, pImageHeight, pCellWidth, pCellHeight, pwidth, pheight, pMarginLeft, pMarginRight, pMarginTop, pMarginBottom, pNumberPosX, pNumberPosY, pDealList, pCountWriterID, pAlign
+
+on construct me
+  [  0] pushcons 0 .............................. <"catalogue.deal.cellwidth">
+  [  2] pusharglist 1 ........................... <"catalogue.deal.cellwidth">
+  [  4] extcall 276 ............................. <getVariable("catalogue.deal.cellwidth")>
+  [  7] setprop 561 ............................. pCellWidth = getVariable("catalogue.deal.cellwidth")
+  [ 10] pushcons 1 .............................. <"catalogue.deal.cellheight">
+  [ 12] pusharglist 1 ........................... <"catalogue.deal.cellheight">
+  [ 14] extcall 276 ............................. <getVariable("catalogue.deal.cellheight")>
+  [ 17] setprop 562 ............................. pCellHeight = getVariable("catalogue.deal.cellheight")
+  [ 20] pushcons 2 .............................. <"catalogue.deal.gridwidth">
+  [ 22] pusharglist 1 ........................... <"catalogue.deal.gridwidth">
+  [ 24] extcall 276 ............................. <getVariable("catalogue.deal.gridwidth")>
+  [ 27] setprop 563 ............................. pwidth = getVariable("catalogue.deal.gridwidth")
+  [ 30] pushcons 3 .............................. <"catalogue.deal.gridheight">
+  [ 32] pusharglist 1 ........................... <"catalogue.deal.gridheight">
+  [ 34] extcall 276 ............................. <getVariable("catalogue.deal.gridheight")>
+  [ 37] setprop 564 ............................. pheight = getVariable("catalogue.deal.gridheight")
+  [ 40] pushcons 4 .............................. <"catalogue.deal.numberpos.x">
+  [ 42] pusharglist 1 ........................... <"catalogue.deal.numberpos.x">
+  [ 44] extcall 276 ............................. <getVariable("catalogue.deal.numberpos.x")>
+  [ 47] setprop 565 ............................. pNumberPosX = getVariable("catalogue.deal.numberpos.x")
+  [ 50] pushcons 5 .............................. <"catalogue.deal.numberpos.y">
+  [ 52] pusharglist 1 ........................... <"catalogue.deal.numberpos.y">
+  [ 54] extcall 276 ............................. <getVariable("catalogue.deal.numberpos.y")>
+  [ 57] setprop 566 ............................. pNumberPosY = getVariable("catalogue.deal.numberpos.y")
+  [ 60] pushcons 6 .............................. <"catalogue.deal.margin.left">
+  [ 62] pusharglist 1 ........................... <"catalogue.deal.margin.left">
+  [ 64] extcall 276 ............................. <getVariable("catalogue.deal.margin.left")>
+  [ 67] setprop 567 ............................. pMarginLeft = getVariable("catalogue.deal.margin.left")
+  [ 70] pushcons 7 .............................. <"catalogue.deal.margin.right">
+  [ 72] pusharglist 1 ........................... <"catalogue.deal.margin.right">
+  [ 74] extcall 276 ............................. <getVariable("catalogue.deal.margin.right")>
+  [ 77] setprop 568 ............................. pMarginRight = getVariable("catalogue.deal.margin.right")
+  [ 80] pushcons 8 .............................. <"catalogue.deal.margin.top">
+  [ 82] pusharglist 1 ........................... <"catalogue.deal.margin.top">
+  [ 84] extcall 276 ............................. <getVariable("catalogue.deal.margin.top")>
+  [ 87] setprop 569 ............................. pMarginTop = getVariable("catalogue.deal.margin.top")
+  [ 90] pushcons 9 .............................. <"catalogue.deal.margin.bottom">
+  [ 92] pusharglist 1 ........................... <"catalogue.deal.margin.bottom">
+  [ 94] extcall 276 ............................. <getVariable("catalogue.deal.margin.bottom")>
+  [ 97] setprop 570 ............................. pMarginBottom = getVariable("catalogue.deal.margin.bottom")
+  [100] pushint8 1 .............................. <1>
+  [102] setprop 571 ............................. pAlign = 1
+  [105] pushcons 10 ............................. <"catalogue.deal.number.align">
+  [107] pusharglist 1 ........................... <"catalogue.deal.number.align">
+  [109] extcall 276 ............................. <getVariable("catalogue.deal.number.align")>
+  [112] setlocal 0 .............................. tAlign = getVariable("catalogue.deal.number.align")
+  [114] getlocal 0 .............................. <tAlign>
+  [116] pushcons 11 ............................. <"left">
+  [118] eq ...................................... <tAlign = "left">
+  [119] jmpifz [129] ............................ if tAlign = "left" then / else
+  [122] pushzero ................................ <0>
+  [123] setprop 571 ............................. pAlign = 0
+  [126] jmp [142]
+  [129] getlocal 0 .............................. <tAlign>
+  [131] pushcons 12 ............................. <"right">
+  [133] eq ...................................... <tAlign = "right">
+  [134] jmpifz [142] ............................ if tAlign = "right" then
+  [137] pushint8 2 .............................. <2>
+  [139] setprop 571 ............................. pAlign = 2
+  [142] pusharglist 0 ........................... <[:]>
+  [144] pushproplist ............................ <[:]>
+  [145] setprop 572 ............................. pDealList = [:]
+  [148] pusharglist 0 ........................... <>
+  [150] extcall 54 .............................. <getUniqueID()>
+  [152] setprop 573 ............................. pCountWriterID = getUniqueID()
+  [155] pushcons 13 ............................. <"struct.font.bold">
+  [157] pusharglist 1 ........................... <"struct.font.bold">
+  [159] extcall 55 .............................. <getStructVariable("struct.font.bold")>
+  [161] setlocal 1 .............................. tBold = getStructVariable("struct.font.bold")
+  [163] pushsymb 56 ............................. <#font>
+  [165] getlocal 1 .............................. <tBold>
+  [167] pushsymb 56 ............................. <#font>
+  [169] pusharglist 2 ........................... <tBold, #font>
+  [171] objcall 57 .............................. <tBold.getaProp(#font)>
+  [173] pushsymb 58 ............................. <#fontStyle>
+  [175] getlocal 1 .............................. <tBold>
+  [177] pushsymb 58 ............................. <#fontStyle>
+  [179] pusharglist 2 ........................... <tBold, #fontStyle>
+  [181] objcall 57 .............................. <tBold.getaProp(#fontStyle)>
+  [183] pushsymb 59 ............................. <#color>
+  [185] pushcons 14 ............................. <"#FFFFCC">
+  [187] pusharglist 1 ........................... <"#FFFFCC">
+  [189] extcall 60 .............................. <rgb("#FFFFCC")>
+  [191] pusharglist 6 ........................... <[#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#FFFFCC")]>
+  [193] pushproplist ............................ <[#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#FFFFCC")]>
+  [194] setlocal 2 .............................. tMetrics = [#font: tBold.getaProp(#font), #fontStyle: tBold.getaProp(#fontStyle), #color: rgb("#FFFFCC")]
+  [196] getprop 573 ............................. <pCountWriterID>
+  [199] getlocal 2 .............................. <tMetrics>
+  [201] pusharglistnoret 2 ...................... <pCountWriterID, tMetrics>
+  [203] extcall 61 .............................. createWriter(pCountWriterID, tMetrics)
+  [205] pushint8 1 .............................. <1>
+  [207] pusharglistnoret 1 ...................... <1>
+  [209] extcall 49 .............................. return 1
+  [211] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 572 ............................. pDealList = [:]
+  [  6] getprop 573 ............................. <pCountWriterID>
+  [  9] pusharglistnoret 1 ...................... <pCountWriterID>
+  [ 11] extcall 79 .............................. removeWriter(pCountWriterID)
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] pusharglistnoret 1 ...................... <1>
+  [ 17] extcall 49 .............................. return 1
+  [ 19] ret
+end
+
+on define me, tDealList, tCellWidth, tCellHeight, tWidth, tHeight, tNumberPosX, tNumberPosY
+  [  0] getparam 1 .............................. <tDealList>
+  [  2] pusharglist 1 ........................... <tDealList>
+  [  4] objcall 154 ............................. <tDealList.duplicate()>
+  [  6] setprop 572 ............................. pDealList = tDealList.duplicate()
+  [  9] getparam 2 .............................. <tCellWidth>
+  [ 11] pusharglist 1 ........................... <tCellWidth>
+  [ 13] extcall 314 ............................. <integerp(tCellWidth)>
+  [ 16] jmpifz [ 24] ............................ if integerp(tCellWidth) then
+  [ 19] getparam 2 .............................. <tCellWidth>
+  [ 21] setprop 561 ............................. pCellWidth = tCellWidth
+  [ 24] getparam 3 .............................. <tCellHeight>
+  [ 26] pusharglist 1 ........................... <tCellHeight>
+  [ 28] extcall 314 ............................. <integerp(tCellHeight)>
+  [ 31] jmpifz [ 39] ............................ if integerp(tCellHeight) then
+  [ 34] getparam 3 .............................. <tCellHeight>
+  [ 36] setprop 562 ............................. pCellHeight = tCellHeight
+  [ 39] getparam 4 .............................. <tWidth>
+  [ 41] pusharglist 1 ........................... <tWidth>
+  [ 43] extcall 314 ............................. <integerp(tWidth)>
+  [ 46] jmpifz [ 54] ............................ if integerp(tWidth) then
+  [ 49] getparam 4 .............................. <tWidth>
+  [ 51] setprop 563 ............................. pwidth = tWidth
+  [ 54] getparam 5 .............................. <tHeight>
+  [ 56] pusharglist 1 ........................... <tHeight>
+  [ 58] extcall 314 ............................. <integerp(tHeight)>
+  [ 61] jmpifz [ 69] ............................ if integerp(tHeight) then
+  [ 64] getparam 5 .............................. <tHeight>
+  [ 66] setprop 564 ............................. pheight = tHeight
+  [ 69] getparam 6 .............................. <tNumberPosX>
+  [ 71] pusharglist 1 ........................... <tNumberPosX>
+  [ 73] extcall 314 ............................. <integerp(tNumberPosX)>
+  [ 76] jmpifz [ 84] ............................ if integerp(tNumberPosX) then
+  [ 79] getparam 6 .............................. <tNumberPosX>
+  [ 81] setprop 565 ............................. pNumberPosX = tNumberPosX
+  [ 84] getparam 7 .............................. <tNumberPosY>
+  [ 86] pusharglist 1 ........................... <tNumberPosY>
+  [ 88] extcall 314 ............................. <integerp(tNumberPosY)>
+  [ 91] jmpifz [ 99] ............................ if integerp(tNumberPosY) then
+  [ 94] getparam 7 .............................. <tNumberPosY>
+  [ 96] setprop 566 ............................. pNumberPosY = tNumberPosY
+  [ 99] getprop 563 ............................. <pwidth>
+  [102] pushint8 1 .............................. <1>
+  [104] lt ...................................... <pwidth < 1>
+  [105] jmpifz [113] ............................ if pwidth < 1 then
+  [108] pushint8 1 .............................. <1>
+  [110] setprop 563 ............................. pwidth = 1
+  [113] getprop 564 ............................. <pheight>
+  [116] pushint8 1 .............................. <1>
+  [118] lt ...................................... <pheight < 1>
+  [119] jmpifz [127] ............................ if pheight < 1 then
+  [122] pushint8 1 .............................. <1>
+  [124] setprop 564 ............................. pheight = 1
+  [127] getprop 563 ............................. <pwidth>
+  [130] getprop 561 ............................. <pCellWidth>
+  [133] mul ..................................... <pwidth * pCellWidth>
+  [134] pushint8 1 .............................. <1>
+  [136] add ..................................... <(pwidth * pCellWidth) + 1>
+  [137] getprop 567 ............................. <pMarginLeft>
+  [140] add ..................................... <(pwidth * pCellWidth) + 1 + pMarginLeft>
+  [141] getprop 568 ............................. <pMarginRight>
+  [144] add ..................................... <(pwidth * pCellWidth) + 1 + pMarginLeft + pMarginRight>
+  [145] setprop 575 ............................. pImageWidth = (pwidth * pCellWidth) + 1 + pMarginLeft + pMarginRight
+  [148] getprop 564 ............................. <pheight>
+  [151] getprop 562 ............................. <pCellHeight>
+  [154] mul ..................................... <pheight * pCellHeight>
+  [155] pushint8 1 .............................. <1>
+  [157] add ..................................... <(pheight * pCellHeight) + 1>
+  [158] getprop 569 ............................. <pMarginTop>
+  [161] add ..................................... <(pheight * pCellHeight) + 1 + pMarginTop>
+  [162] getprop 570 ............................. <pMarginBottom>
+  [165] add ..................................... <(pheight * pCellHeight) + 1 + pMarginTop + pMarginBottom>
+  [166] setprop 576 ............................. pImageHeight = (pheight * pCellHeight) + 1 + pMarginTop + pMarginBottom
+  [169] pushint8 1 .............................. <1>
+  [171] pusharglistnoret 1 ...................... <1>
+  [173] extcall 49 .............................. return 1
+  [175] ret
+end
+
+on getPicture me, tImg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 557 ............................. <me.drawBackground()>
+  [  7] setlocal 0 .............................. tCanvas = me.drawBackground()
+  [  9] getprop 572 ............................. <pDealList>
+  [ 12] pusharglist 1 ........................... <pDealList>
+  [ 14] objcall 176 ............................. <pDealList.count()>
+  [ 16] setlocal 1 .............................. tLimit = pDealList.count()
+  [ 18] getprop 564 ............................. <pheight>
+  [ 21] getprop 563 ............................. <pwidth>
+  [ 24] mul ..................................... <pheight * pwidth>
+  [ 25] getlocal 1 .............................. <tLimit>
+  [ 27] lt ...................................... <(pheight * pwidth) < tLimit>
+  [ 28] jmpifz [ 40] ............................ if (pheight * pwidth) < tLimit then
+  [ 31] getprop 564 ............................. <pheight>
+  [ 34] getprop 563 ............................. <pwidth>
+  [ 37] mul ..................................... <pheight * pwidth>
+  [ 38] setlocal 1 .............................. tLimit = pheight * pwidth
+  [ 40] getlocal 1 .............................. <tLimit>
+  [ 42] setlocal 2
+  [ 44] getlocal 2
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] gteq
+  [ 49] jmpifz [238] ............................ repeat with i = tLimit down to 1
+  [ 52] getprop 572 ............................. <pDealList>
+  [ 55] getlocal 2 .............................. <i>
+  [ 57] pusharglist 2 ........................... <pDealList, i>
+  [ 59] objcall 85 .............................. <pDealList[i]>
+  [ 61] pushcons 15 ............................. <"class">
+  [ 63] pusharglist 2 ........................... <pDealList[i], "class">
+  [ 65] objcall 85 .............................. <pDealList[i]["class"]>
+  [ 67] pusharglist 1 ........................... <pDealList[i]["class"]>
+  [ 69] extcall 95 .............................. <voidp(pDealList[i]["class"])>
+  [ 71] jmpifz [ 93] ............................ if voidp(pDealList[i]["class"]) then
+  [ 74] getparam 0 .............................. <me>
+  [ 76] pushcons 16 ............................. <"class property missing">
+  [ 78] pushsymb 24 ............................. <#showPreviewImage>
+  [ 80] pushsymb 155 ............................ <#minor>
+  [ 82] pusharglist 4 ........................... <me, "class property missing", #showPreviewImage, #minor>
+  [ 84] extcall 50 .............................. <error(me, "class property missing", #showPreviewImage, #minor)>
+  [ 86] pusharglistnoret 1 ...................... <error(me, "class property missing", #showPreviewImage, #minor)>
+  [ 88] extcall 49 .............................. return error(me, "class property missing", #showPreviewImage, #minor)
+  [ 90] jmp [229] ............................... next repeat
+  [ 93] getprop 572 ............................. <pDealList>
+  [ 96] getlocal 2 .............................. <i>
+  [ 98] pusharglist 2 ........................... <pDealList, i>
+  [100] objcall 85 .............................. <pDealList[i]>
+  [102] pushcons 15 ............................. <"class">
+  [104] pusharglist 2 ........................... <pDealList[i], "class">
+  [106] objcall 85 .............................. <pDealList[i]["class"]>
+  [108] setlocal 3 .............................. tClass = pDealList[i]["class"]
+  [110] getprop 572 ............................. <pDealList>
+  [113] getlocal 2 .............................. <i>
+  [115] pusharglist 2 ........................... <pDealList, i>
+  [117] objcall 85 .............................. <pDealList[i]>
+  [119] pushcons 17 ............................. <"partColors">
+  [121] pusharglist 2 ........................... <pDealList[i], "partColors">
+  [123] objcall 85 .............................. <pDealList[i]["partColors"]>
+  [125] setlocal 4 .............................. tpartColors = pDealList[i]["partColors"]
+  [127] getprop 572 ............................. <pDealList>
+  [130] getlocal 2 .............................. <i>
+  [132] pusharglist 2 ........................... <pDealList, i>
+  [134] objcall 85 .............................. <pDealList[i]>
+  [136] pushcons 18 ............................. <"count">
+  [138] pusharglist 2 ........................... <pDealList[i], "count">
+  [140] objcall 85 .............................. <pDealList[i]["count"]>
+  [142] setlocal 5 .............................. tCount = pDealList[i]["count"]
+  [144] getlocal 3 .............................. <tClass>
+  [146] pusharglist 1 ........................... <tClass>
+  [148] localcall 7 ............................. <getImage(tClass)>
+  [150] setlocal 6 .............................. tmember = getImage(tClass)
+  [152] getlocal 6 .............................. <tmember>
+  [154] pushzero ................................ <0>
+  [155] nteq .................................... <tmember <> 0>
+  [156] jmpifz [229] ............................ if tmember <> 0 then
+  [159] getlocal 3 .............................. <tClass>
+  [161] pusharglist 1 ........................... <tClass>
+  [163] extcall 95 .............................. <voidp(tClass)>
+  [165] not ..................................... <not voidp(tClass)>
+  [166] getlocal 4 .............................. <tpartColors>
+  [168] pusharglist 1 ........................... <tpartColors>
+  [170] extcall 95 .............................. <voidp(tpartColors)>
+  [172] not ..................................... <not voidp(tpartColors)>
+  [173] and ..................................... <not voidp(tClass) and not voidp(tpartColors)>
+  [174] jmpifz [204] ............................ if not voidp(tClass) and not voidp(tpartColors) then / else
+  [177] pushcons 19 ............................. <"Preview_renderer">
+  [179] pusharglist 1 ........................... <"Preview_renderer">
+  [181] extcall 87 .............................. <getObject("Preview_renderer")>
+  [183] pusharglist 0 ........................... <>
+  [185] extcall 109 ............................. <VOID>
+  [187] pusharglist 0 ........................... <>
+  [189] extcall 109 ............................. <VOID>
+  [191] getlocal 4 .............................. <tpartColors>
+  [193] getlocal 3 .............................. <tClass>
+  [195] pusharglist 5 ........................... <getObject("Preview_renderer"), VOID, VOID, tpartColors, tClass>
+  [197] objcall 23 .............................. <getObject("Preview_renderer").renderPreviewImage(VOID, VOID, tpartColors, tClass)>
+  [199] setlocal 7 .............................. tRenderedImage = getObject("Preview_renderer").renderPreviewImage(VOID, VOID, tpartColors, tClass)
+  [201] jmp [214]
+  [204] getlocal 6 .............................. <tmember>
+  [206] pusharglist 1 ........................... <tmember>
+  [208] extcall 197 ............................. <member(tmember)>
+  [210] getobjprop 42 ........................... <member(tmember).image>
+  [212] setlocal 7 .............................. tRenderedImage = member(tmember).image
+  [214] getparam 0 .............................. <me>
+  [216] getlocal 0 .............................. <tCanvas>
+  [218] getlocal 7 .............................. <tRenderedImage>
+  [220] getlocal 2 .............................. <i>
+  [222] getlocal 5 .............................. <tCount>
+  [224] pusharglistnoret 5 ...................... <me, tCanvas, tRenderedImage, i, tCount>
+  [226] objcall 558 ............................. me.drawItem(tCanvas, tRenderedImage, i, tCount)
+  [229] pushint8 -1
+  [231] getlocal 2
+  [233] add
+  [234] setlocal 2
+  [236] endrepeat [ 44]
+  [238] getparam 1 .............................. <tImg>
+  [240] pusharglist 1 ........................... <tImg>
+  [242] extcall 95 .............................. <voidp(tImg)>
+  [244] jmpifz [254] ............................ if voidp(tImg) then / else
+  [247] getlocal 0 .............................. <tCanvas>
+  [249] setparam 1 .............................. tImg = tCanvas
+  [251] jmp [330]
+  [254] getparam 1 .............................. <tImg>
+  [256] getobjprop 198 .......................... <tImg.rect>
+  [258] getlocal 0 .............................. <tCanvas>
+  [260] getobjprop 198 .......................... <tCanvas.rect>
+  [262] sub ..................................... <tImg.rect - tCanvas.rect>
+  [263] setlocal 8 .............................. tdestrect = tImg.rect - tCanvas.rect
+  [265] getlocal 8 .............................. <tdestrect>
+  [267] getobjprop 167 .......................... <tdestrect.width>
+  [269] pushint8 2 .............................. <2>
+  [271] div ..................................... <tdestrect.width / 2>
+  [272] getlocal 8 .............................. <tdestrect>
+  [274] getobjprop 169 .......................... <tdestrect.height>
+  [276] pushint8 2 .............................. <2>
+  [278] div ..................................... <tdestrect.height / 2>
+  [279] getlocal 0 .............................. <tCanvas>
+  [281] getobjprop 167 .......................... <tCanvas.width>
+  [283] getlocal 8 .............................. <tdestrect>
+  [285] getobjprop 167 .......................... <tdestrect.width>
+  [287] pushint8 2 .............................. <2>
+  [289] div ..................................... <tdestrect.width / 2>
+  [290] add ..................................... <tCanvas.width + (tdestrect.width / 2)>
+  [291] getlocal 8 .............................. <tdestrect>
+  [293] getobjprop 169 .......................... <tdestrect.height>
+  [295] pushint8 2 .............................. <2>
+  [297] div ..................................... <tdestrect.height / 2>
+  [298] getlocal 0 .............................. <tCanvas>
+  [300] getobjprop 169 .......................... <tCanvas.height>
+  [302] add ..................................... <(tdestrect.height / 2) + tCanvas.height>
+  [303] pusharglist 4 ........................... <tdestrect.width / 2, tdestrect.height / 2, tCanvas.width + (tdestrect.width / 2), (tdestrect.height / 2) + tCanvas.height>
+  [305] extcall 198 ............................. <rect(tdestrect.width / 2, tdestrect.height / 2, tCanvas.width + (tdestrect.width / 2), (tdestrect.height / 2) + tCanvas.height)>
+  [307] setlocal 8 .............................. tdestrect = rect(tdestrect.width / 2, tdestrect.height / 2, tCanvas.width + (tdestrect.width / 2), (tdestrect.height / 2) + tCanvas.height)
+  [309] getparam 1 .............................. <tImg>
+  [311] getlocal 0 .............................. <tCanvas>
+  [313] getlocal 8 .............................. <tdestrect>
+  [315] getlocal 0 .............................. <tCanvas>
+  [317] getobjprop 198 .......................... <tCanvas.rect>
+  [319] pushsymb 199 ............................ <#ink>
+  [321] pushint8 36 ............................. <36>
+  [323] pusharglist 2 ........................... <[#ink: 36]>
+  [325] pushproplist ............................ <[#ink: 36]>
+  [326] pusharglistnoret 5 ...................... <tImg, tCanvas, tdestrect, tCanvas.rect, [#ink: 36]>
+  [328] objcall 200 ............................. tImg.copyPixels(tCanvas, tdestrect, tCanvas.rect, [#ink: 36])
+  [330] getparam 1 .............................. <tImg>
+  [332] pusharglist 1 ........................... <tImg>
+  [334] objcall 515 ............................. <tImg.trimWhiteSpace()>
+  [337] pusharglistnoret 1 ...................... <tImg.trimWhiteSpace()>
+  [339] extcall 49 .............................. return tImg.trimWhiteSpace()
+  [341] ret
+end
+
+on renderDealPreviewImage me, tDealNumber, tDealList, tWidth, tHeight
+  [  0] getparam 2 .............................. <tDealList>
+  [  2] getobjprop 176 .......................... <tDealList.count>
+  [  4] pushint8 1 .............................. <1>
+  [  6] gt ...................................... <tDealList.count > 1>
+  [  7] jmpifz [282] ............................ if tDealList.count > 1 then / else
+  [ 10] pushcons 20 ............................. <"ctlg_pic_deal_icon_narrow">
+  [ 12] setlocal 0 .............................. tmember = "ctlg_pic_deal_icon_narrow"
+  [ 14] getlocal 0 .............................. <tmember>
+  [ 16] pusharglist 1 ........................... <tmember>
+  [ 18] extcall 107 ............................. <memberExists(tmember)>
+  [ 20] jmpifz [267] ............................ if memberExists(tmember) then / else
+  [ 23] getlocal 0 .............................. <tmember>
+  [ 25] pusharglist 1 ........................... <tmember>
+  [ 27] extcall 212 ............................. <getmemnum(tmember)>
+  [ 29] pusharglist 1 ........................... <getmemnum(tmember)>
+  [ 31] extcall 197 ............................. <member(getmemnum(tmember))>
+  [ 33] setlocal 1 .............................. tMem = member(getmemnum(tmember))
+  [ 35] getlocal 1 .............................. <tMem>
+  [ 37] getobjprop 167 .......................... <tMem.width>
+  [ 39] getlocal 1 .............................. <tMem>
+  [ 41] getobjprop 169 .......................... <tMem.height>
+  [ 43] pushint8 32 ............................. <32>
+  [ 45] pusharglist 3 ........................... <tMem.width, tMem.height, 32>
+  [ 47] extcall 42 .............................. <image(tMem.width, tMem.height, 32)>
+  [ 49] setlocal 2 .............................. tRenderedImage = image(tMem.width, tMem.height, 32)
+  [ 51] getlocal 2 .............................. <tRenderedImage>
+  [ 53] getlocal 1 .............................. <tMem>
+  [ 55] getobjprop 42 ........................... <tMem.image>
+  [ 57] getlocal 1 .............................. <tMem>
+  [ 59] getobjprop 198 .......................... <tMem.rect>
+  [ 61] getlocal 1 .............................. <tMem>
+  [ 63] getobjprop 198 .......................... <tMem.rect>
+  [ 65] pusharglistnoret 4 ...................... <tRenderedImage, tMem.image, tMem.rect, tMem.rect>
+  [ 67] objcall 200 ............................. tRenderedImage.copyPixels(tMem.image, tMem.rect, tMem.rect)
+  [ 69] getprop 573 ............................. <pCountWriterID>
+  [ 72] pusharglist 1 ........................... <pCountWriterID>
+  [ 74] extcall 277 ............................. <getWriter(pCountWriterID)>
+  [ 77] setlocal 3 .............................. tWriteObj = getWriter(pCountWriterID)
+  [ 79] getlocal 3 .............................. <tWriteObj>
+  [ 81] getparam 1 .............................. <tDealNumber>
+  [ 83] pusharglist 1 ........................... <tDealNumber>
+  [ 85] extcall 106 ............................. <string(tDealNumber)>
+  [ 87] pusharglist 2 ........................... <tWriteObj, string(tDealNumber)>
+  [ 89] objcall 284 ............................. <tWriteObj.render(string(tDealNumber))>
+  [ 92] setlocal 4 .............................. tCountImg = tWriteObj.render(string(tDealNumber))
+  [ 94] getlocal 4 .............................. <tCountImg>
+  [ 96] getobjprop 167 .......................... <tCountImg.width>
+  [ 98] getlocal 4 .............................. <tCountImg>
+  [100] getobjprop 169 .......................... <tCountImg.height>
+  [102] pushint8 32 ............................. <32>
+  [104] pusharglist 3 ........................... <tCountImg.width, tCountImg.height, 32>
+  [106] extcall 42 .............................. <image(tCountImg.width, tCountImg.height, 32)>
+  [108] setlocal 5 .............................. tCountImgTrimmed = image(tCountImg.width, tCountImg.height, 32)
+  [110] getlocal 5 .............................. <tCountImgTrimmed>
+  [112] getlocal 4 .............................. <tCountImg>
+  [114] getlocal 4 .............................. <tCountImg>
+  [116] getobjprop 198 .......................... <tCountImg.rect>
+  [118] getlocal 4 .............................. <tCountImg>
+  [120] getobjprop 198 .......................... <tCountImg.rect>
+  [122] pushsymb 199 ............................ <#ink>
+  [124] pushint8 36 ............................. <36>
+  [126] pusharglist 2 ........................... <[#ink: 36]>
+  [128] pushproplist ............................ <[#ink: 36]>
+  [129] pusharglistnoret 5 ...................... <tCountImgTrimmed, tCountImg, tCountImg.rect, tCountImg.rect, [#ink: 36]>
+  [131] objcall 200 ............................. tCountImgTrimmed.copyPixels(tCountImg, tCountImg.rect, tCountImg.rect, [#ink: 36])
+  [133] getlocal 5 .............................. <tCountImgTrimmed>
+  [135] pusharglist 1 ........................... <tCountImgTrimmed>
+  [137] objcall 515 ............................. <tCountImgTrimmed.trimWhiteSpace()>
+  [140] setlocal 5 .............................. tCountImgTrimmed = tCountImgTrimmed.trimWhiteSpace()
+  [142] getlocal 5 .............................. <tCountImgTrimmed>
+  [144] pushsymb 198 ............................ <#rect>
+  [146] pushint8 3 .............................. <3>
+  [148] pusharglist 3 ........................... <tCountImgTrimmed, #rect, 3>
+  [150] objcall 179 ............................. <tCountImgTrimmed.rect[3]>
+  [152] getlocal 5 .............................. <tCountImgTrimmed>
+  [154] pushsymb 198 ............................ <#rect>
+  [156] pushint8 1 .............................. <1>
+  [158] pusharglist 3 ........................... <tCountImgTrimmed, #rect, 1>
+  [160] objcall 179 ............................. <tCountImgTrimmed.rect[1]>
+  [162] sub ..................................... <tCountImgTrimmed.rect[3] - tCountImgTrimmed.rect[1]>
+  [163] setlocal 6 .............................. tNumberWd = tCountImgTrimmed.rect[3] - tCountImgTrimmed.rect[1]
+  [165] getlocal 5 .............................. <tCountImgTrimmed>
+  [167] pushsymb 198 ............................ <#rect>
+  [169] pushint8 4 .............................. <4>
+  [171] pusharglist 3 ........................... <tCountImgTrimmed, #rect, 4>
+  [173] objcall 179 ............................. <tCountImgTrimmed.rect[4]>
+  [175] getlocal 5 .............................. <tCountImgTrimmed>
+  [177] pushsymb 198 ............................ <#rect>
+  [179] pushint8 2 .............................. <2>
+  [181] pusharglist 3 ........................... <tCountImgTrimmed, #rect, 2>
+  [183] objcall 179 ............................. <tCountImgTrimmed.rect[2]>
+  [185] sub ..................................... <tCountImgTrimmed.rect[4] - tCountImgTrimmed.rect[2]>
+  [186] setlocal 7 .............................. tNumberHt = tCountImgTrimmed.rect[4] - tCountImgTrimmed.rect[2]
+  [188] pushint8 20 ............................. <20>
+  [190] getlocal 6 .............................. <tNumberWd>
+  [192] pushint8 1 .............................. <1>
+  [194] add ..................................... <tNumberWd + 1>
+  [195] pushint8 2 .............................. <2>
+  [197] div ..................................... <(tNumberWd + 1) / 2>
+  [198] sub ..................................... <20 - ((tNumberWd + 1) / 2)>
+  [199] pushint8 20 ............................. <20>
+  [201] getlocal 7 .............................. <tNumberHt>
+  [203] pushint8 1 .............................. <1>
+  [205] add ..................................... <tNumberHt + 1>
+  [206] pushint8 2 .............................. <2>
+  [208] div ..................................... <(tNumberHt + 1) / 2>
+  [209] sub ..................................... <20 - ((tNumberHt + 1) / 2)>
+  [210] pushint8 20 ............................. <20>
+  [212] getlocal 6 .............................. <tNumberWd>
+  [214] pushint8 1 .............................. <1>
+  [216] add ..................................... <tNumberWd + 1>
+  [217] pushint8 2 .............................. <2>
+  [219] div ..................................... <(tNumberWd + 1) / 2>
+  [220] sub ..................................... <20 - ((tNumberWd + 1) / 2)>
+  [221] pushint8 20 ............................. <20>
+  [223] getlocal 7 .............................. <tNumberHt>
+  [225] pushint8 1 .............................. <1>
+  [227] add ..................................... <tNumberHt + 1>
+  [228] pushint8 2 .............................. <2>
+  [230] div ..................................... <(tNumberHt + 1) / 2>
+  [231] sub ..................................... <20 - ((tNumberHt + 1) / 2)>
+  [232] pusharglist 4 ........................... <20 - ((tNumberWd + 1) / 2), 20 - ((tNumberHt + 1) / 2), 20 - ((tNumberWd + 1) / 2), 20 - ((tNumberHt + 1) / 2)>
+  [234] extcall 198 ............................. <rect(20 - ((tNumberWd + 1) / 2), 20 - ((tNumberHt + 1) / 2), 20 - ((tNumberWd + 1) / 2), 20 - ((tNumberHt + 1) / 2))>
+  [236] setlocal 8 .............................. tOffsetRect = rect(20 - ((tNumberWd + 1) / 2), 20 - ((tNumberHt + 1) / 2), 20 - ((tNumberWd + 1) / 2), 20 - ((tNumberHt + 1) / 2))
+  [238] getlocal 2 .............................. <tRenderedImage>
+  [240] getlocal 4 .............................. <tCountImg>
+  [242] getlocal 4 .............................. <tCountImg>
+  [244] getobjprop 198 .......................... <tCountImg.rect>
+  [246] getlocal 8 .............................. <tOffsetRect>
+  [248] add ..................................... <tCountImg.rect + tOffsetRect>
+  [249] getlocal 4 .............................. <tCountImg>
+  [251] getobjprop 198 .......................... <tCountImg.rect>
+  [253] pushsymb 199 ............................ <#ink>
+  [255] pushint8 36 ............................. <36>
+  [257] pusharglist 2 ........................... <[#ink: 36]>
+  [259] pushproplist ............................ <[#ink: 36]>
+  [260] pusharglistnoret 5 ...................... <tRenderedImage, tCountImg, tCountImg.rect + tOffsetRect, tCountImg.rect, [#ink: 36]>
+  [262] objcall 200 ............................. tRenderedImage.copyPixels(tCountImg, tCountImg.rect + tOffsetRect, tCountImg.rect, [#ink: 36])
+  [264] jmp [279]
+  [267] pushint8 1 .............................. <1>
+  [269] pushint8 1 .............................. <1>
+  [271] pushint8 32 ............................. <32>
+  [273] pusharglist 3 ........................... <1, 1, 32>
+  [275] extcall 42 .............................. <image(1, 1, 32)>
+  [277] setlocal 2 .............................. tRenderedImage = image(1, 1, 32)
+  [279] jmp [544]
+  [282] getparam 2 .............................. <tDealList>
+  [284] pushint8 1 .............................. <1>
+  [286] pusharglist 2 ........................... <tDealList, 1>
+  [288] objcall 85 .............................. <tDealList[1]>
+  [290] pushsymb 458 ............................ <#partColors>
+  [293] pusharglist 2 ........................... <tDealList[1], #partColors>
+  [295] objcall 85 .............................. <tDealList[1][#partColors]>
+  [297] setlocal 9 .............................. tpartColors = tDealList[1][#partColors]
+  [299] getparam 2 .............................. <tDealList>
+  [301] pushint8 1 .............................. <1>
+  [303] pusharglist 2 ........................... <tDealList, 1>
+  [305] objcall 85 .............................. <tDealList[1]>
+  [307] pushsymb 266 ............................ <#class>
+  [310] pusharglist 2 ........................... <tDealList[1], #class>
+  [312] objcall 85 .............................. <tDealList[1][#class]>
+  [314] setlocal 10 ............................. tClass = tDealList[1][#class]
+  [316] getparam 2 .............................. <tDealList>
+  [318] pushint8 1 .............................. <1>
+  [320] pusharglist 2 ........................... <tDealList, 1>
+  [322] objcall 85 .............................. <tDealList[1]>
+  [324] pushsymb 176 ............................ <#count>
+  [326] pusharglist 2 ........................... <tDealList[1], #count>
+  [328] objcall 85 .............................. <tDealList[1][#count]>
+  [330] setlocal 11 ............................. tCount = tDealList[1][#count]
+  [332] getparam 3 .............................. <tWidth>
+  [334] getparam 4 .............................. <tHeight>
+  [336] pushint8 32 ............................. <32>
+  [338] pusharglist 3 ........................... <tWidth, tHeight, 32>
+  [340] extcall 42 .............................. <image(tWidth, tHeight, 32)>
+  [342] setlocal 12 ............................. tBackgroundImage = image(tWidth, tHeight, 32)
+  [344] pushcons 19 ............................. <"Preview_renderer">
+  [346] pusharglist 1 ........................... <"Preview_renderer">
+  [348] extcall 87 .............................. <getObject("Preview_renderer")>
+  [350] pusharglist 0 ........................... <>
+  [352] extcall 109 ............................. <VOID>
+  [354] pusharglist 0 ........................... <>
+  [356] extcall 109 ............................. <VOID>
+  [358] getlocal 9 .............................. <tpartColors>
+  [360] getlocal 10 ............................. <tClass>
+  [362] pusharglist 5 ........................... <getObject("Preview_renderer"), VOID, VOID, tpartColors, tClass>
+  [364] objcall 23 .............................. <getObject("Preview_renderer").renderPreviewImage(VOID, VOID, tpartColors, tClass)>
+  [366] setlocal 2 .............................. tRenderedImage = getObject("Preview_renderer").renderPreviewImage(VOID, VOID, tpartColors, tClass)
+  [368] getlocal 2 .............................. <tRenderedImage>
+  [370] pushsymb 198 ............................ <#rect>
+  [372] pushint8 3 .............................. <3>
+  [374] pusharglist 3 ........................... <tRenderedImage, #rect, 3>
+  [376] objcall 179 ............................. <tRenderedImage.rect[3]>
+  [378] getlocal 2 .............................. <tRenderedImage>
+  [380] pushsymb 198 ............................ <#rect>
+  [382] pushint8 1 .............................. <1>
+  [384] pusharglist 3 ........................... <tRenderedImage, #rect, 1>
+  [386] objcall 179 ............................. <tRenderedImage.rect[1]>
+  [388] sub ..................................... <tRenderedImage.rect[3] - tRenderedImage.rect[1]>
+  [389] setlocal 13 ............................. tRenderWd = tRenderedImage.rect[3] - tRenderedImage.rect[1]
+  [391] getlocal 2 .............................. <tRenderedImage>
+  [393] pushsymb 198 ............................ <#rect>
+  [395] pushint8 4 .............................. <4>
+  [397] pusharglist 3 ........................... <tRenderedImage, #rect, 4>
+  [399] objcall 179 ............................. <tRenderedImage.rect[4]>
+  [401] getlocal 2 .............................. <tRenderedImage>
+  [403] pushsymb 198 ............................ <#rect>
+  [405] pushint8 2 .............................. <2>
+  [407] pusharglist 3 ........................... <tRenderedImage, #rect, 2>
+  [409] objcall 179 ............................. <tRenderedImage.rect[2]>
+  [411] sub ..................................... <tRenderedImage.rect[4] - tRenderedImage.rect[2]>
+  [412] setlocal 14 ............................. tRenderHt = tRenderedImage.rect[4] - tRenderedImage.rect[2]
+  [414] getparam 3 .............................. <tWidth>
+  [416] getlocal 13 ............................. <tRenderWd>
+  [418] sub ..................................... <tWidth - tRenderWd>
+  [419] pushint8 2 .............................. <2>
+  [421] div ..................................... <(tWidth - tRenderWd) / 2>
+  [422] pushint8 8 .............................. <8>
+  [424] getparam 4 .............................. <tHeight>
+  [426] getlocal 14 ............................. <tRenderHt>
+  [428] sub ..................................... <tHeight - tRenderHt>
+  [429] pusharglist 2 ........................... <8, tHeight - tRenderHt>
+  [431] extcall 582 ............................. <min(8, tHeight - tRenderHt)>
+  [434] getparam 3 .............................. <tWidth>
+  [436] getlocal 13 ............................. <tRenderWd>
+  [438] sub ..................................... <tWidth - tRenderWd>
+  [439] pushint8 2 .............................. <2>
+  [441] div ..................................... <(tWidth - tRenderWd) / 2>
+  [442] pushint8 8 .............................. <8>
+  [444] getparam 4 .............................. <tHeight>
+  [446] getlocal 14 ............................. <tRenderHt>
+  [448] sub ..................................... <tHeight - tRenderHt>
+  [449] pusharglist 2 ........................... <8, tHeight - tRenderHt>
+  [451] extcall 582 ............................. <min(8, tHeight - tRenderHt)>
+  [454] pusharglist 4 ........................... <(tWidth - tRenderWd) / 2, min(8, tHeight - tRenderHt), (tWidth - tRenderWd) / 2, min(8, tHeight - tRenderHt)>
+  [456] extcall 198 ............................. <rect((tWidth - tRenderWd) / 2, min(8, tHeight - tRenderHt), (tWidth - tRenderWd) / 2, min(8, tHeight - tRenderHt))>
+  [458] setlocal 8 .............................. tOffsetRect = rect((tWidth - tRenderWd) / 2, min(8, tHeight - tRenderHt), (tWidth - tRenderWd) / 2, min(8, tHeight - tRenderHt))
+  [460] getlocal 12 ............................. <tBackgroundImage>
+  [462] getlocal 2 .............................. <tRenderedImage>
+  [464] getlocal 2 .............................. <tRenderedImage>
+  [466] getobjprop 198 .......................... <tRenderedImage.rect>
+  [468] getlocal 8 .............................. <tOffsetRect>
+  [470] add ..................................... <tRenderedImage.rect + tOffsetRect>
+  [471] getlocal 2 .............................. <tRenderedImage>
+  [473] getobjprop 198 .......................... <tRenderedImage.rect>
+  [475] pushsymb 199 ............................ <#ink>
+  [477] pushint8 36 ............................. <36>
+  [479] pusharglist 2 ........................... <[#ink: 36]>
+  [481] pushproplist ............................ <[#ink: 36]>
+  [482] pusharglistnoret 5 ...................... <tBackgroundImage, tRenderedImage, tRenderedImage.rect + tOffsetRect, tRenderedImage.rect, [#ink: 36]>
+  [484] objcall 200 ............................. tBackgroundImage.copyPixels(tRenderedImage, tRenderedImage.rect + tOffsetRect, tRenderedImage.rect, [#ink: 36])
+  [486] getparam 0 .............................. <me>
+  [488] getlocal 11 ............................. <tCount>
+  [490] pusharglist 2 ........................... <me, tCount>
+  [492] objcall 560 ............................. <me.getNumberImage(tCount)>
+  [495] setlocal 4 .............................. tCountImg = me.getNumberImage(tCount)
+  [497] pushint8 2 .............................. <2>
+  [499] pushzero ................................ <0>
+  [500] pushint8 2 .............................. <2>
+  [502] pushzero ................................ <0>
+  [503] pusharglist 4 ........................... <2, 0, 2, 0>
+  [505] extcall 198 ............................. <rect(2, 0, 2, 0)>
+  [507] setlocal 8 .............................. tOffsetRect = rect(2, 0, 2, 0)
+  [509] getlocal 12 ............................. <tBackgroundImage>
+  [511] getlocal 4 .............................. <tCountImg>
+  [513] getlocal 4 .............................. <tCountImg>
+  [515] getobjprop 198 .......................... <tCountImg.rect>
+  [517] getlocal 8 .............................. <tOffsetRect>
+  [519] add ..................................... <tCountImg.rect + tOffsetRect>
+  [520] getlocal 4 .............................. <tCountImg>
+  [522] getobjprop 198 .......................... <tCountImg.rect>
+  [524] pushsymb 199 ............................ <#ink>
+  [526] pushint8 36 ............................. <36>
+  [528] pusharglist 2 ........................... <[#ink: 36]>
+  [530] pushproplist ............................ <[#ink: 36]>
+  [531] pusharglistnoret 5 ...................... <tBackgroundImage, tCountImg, tCountImg.rect + tOffsetRect, tCountImg.rect, [#ink: 36]>
+  [533] objcall 200 ............................. tBackgroundImage.copyPixels(tCountImg, tCountImg.rect + tOffsetRect, tCountImg.rect, [#ink: 36])
+  [535] getlocal 12 ............................. <tBackgroundImage>
+  [537] pusharglist 1 ........................... <tBackgroundImage>
+  [539] objcall 515 ............................. <tBackgroundImage.trimWhiteSpace()>
+  [542] setlocal 2 .............................. tRenderedImage = tBackgroundImage.trimWhiteSpace()
+  [544] getlocal 2 .............................. <tRenderedImage>
+  [546] pusharglistnoret 1 ...................... <tRenderedImage>
+  [548] extcall 49 .............................. return tRenderedImage
+  [550] ret
+end
+
+on drawBackground me
+  [  0] getprop 575 ............................. <pImageWidth>
+  [  3] getprop 576 ............................. <pImageHeight>
+  [  6] pushint8 32 ............................. <32>
+  [  8] pusharglist 3 ........................... <pImageWidth, pImageHeight, 32>
+  [ 10] extcall 42 .............................. <image(pImageWidth, pImageHeight, 32)>
+  [ 12] setlocal 0 .............................. tCanvas = image(pImageWidth, pImageHeight, 32)
+  [ 14] pushzero ................................ <0>
+  [ 15] setlocal 1 .............................. tFlipFlag = 0
+  [ 17] pushcons 21 ............................. <"ctlg_dyndeal_background">
+  [ 19] pusharglist 1 ........................... <"ctlg_dyndeal_background">
+  [ 21] extcall 107 ............................. <memberExists("ctlg_dyndeal_background")>
+  [ 23] jmpifz [ 56] ............................ if memberExists("ctlg_dyndeal_background") then
+  [ 26] pushcons 21 ............................. <"ctlg_dyndeal_background">
+  [ 28] pusharglist 1 ........................... <"ctlg_dyndeal_background">
+  [ 30] extcall 212 ............................. <getmemnum("ctlg_dyndeal_background")>
+  [ 32] pusharglist 1 ........................... <getmemnum("ctlg_dyndeal_background")>
+  [ 34] extcall 197 ............................. <member(getmemnum("ctlg_dyndeal_background"))>
+  [ 36] getobjprop 42 ........................... <member(getmemnum("ctlg_dyndeal_background")).image>
+  [ 38] setlocal 2 .............................. tImage = member(getmemnum("ctlg_dyndeal_background")).image
+  [ 40] getlocal 0 .............................. <tCanvas>
+  [ 42] getlocal 2 .............................. <tImage>
+  [ 44] getlocal 2 .............................. <tImage>
+  [ 46] getobjprop 198 .......................... <tImage.rect>
+  [ 48] getlocal 2 .............................. <tImage>
+  [ 50] getobjprop 198 .......................... <tImage.rect>
+  [ 52] pusharglistnoret 4 ...................... <tCanvas, tImage, tImage.rect, tImage.rect>
+  [ 54] objcall 200 ............................. tCanvas.copyPixels(tImage, tImage.rect, tImage.rect)
+  [ 56] getlocal 0 .............................. <tCanvas>
+  [ 58] pusharglistnoret 1 ...................... <tCanvas>
+  [ 60] extcall 49 .............................. return tCanvas
+  [ 62] ret
+end
+
+on drawItem me, tCanvas, tImage, tIndex, tCount
+  [  0] getparam 3 .............................. <tIndex>
+  [  2] pushint8 1 .............................. <1>
+  [  4] sub ..................................... <tIndex - 1>
+  [  5] getprop 563 ............................. <pwidth>
+  [  8] mod ..................................... <(tIndex - 1) mod pwidth>
+  [  9] getprop 561 ............................. <pCellWidth>
+  [ 12] mul ..................................... <(tIndex - 1) mod pwidth * pCellWidth>
+  [ 13] getprop 567 ............................. <pMarginLeft>
+  [ 16] add ..................................... <((tIndex - 1) mod pwidth * pCellWidth) + pMarginLeft>
+  [ 17] setlocal 0 .............................. tX = ((tIndex - 1) mod pwidth * pCellWidth) + pMarginLeft
+  [ 19] getparam 3 .............................. <tIndex>
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] sub ..................................... <tIndex - 1>
+  [ 24] getprop 563 ............................. <pwidth>
+  [ 27] div ..................................... <(tIndex - 1) / pwidth>
+  [ 28] getprop 562 ............................. <pCellHeight>
+  [ 31] mul ..................................... <(tIndex - 1) / pwidth * pCellHeight>
+  [ 32] getprop 569 ............................. <pMarginTop>
+  [ 35] add ..................................... <((tIndex - 1) / pwidth * pCellHeight) + pMarginTop>
+  [ 36] setlocal 1 .............................. tY = ((tIndex - 1) / pwidth * pCellHeight) + pMarginTop
+  [ 38] getlocal 0 .............................. <tX>
+  [ 40] getprop 561 ............................. <pCellWidth>
+  [ 43] getparam 2 .............................. <tImage>
+  [ 45] pushsymb 198 ............................ <#rect>
+  [ 47] pushint8 3 .............................. <3>
+  [ 49] pusharglist 3 ........................... <tImage, #rect, 3>
+  [ 51] objcall 179 ............................. <tImage.rect[3]>
+  [ 53] getparam 2 .............................. <tImage>
+  [ 55] pushsymb 198 ............................ <#rect>
+  [ 57] pushint8 1 .............................. <1>
+  [ 59] pusharglist 3 ........................... <tImage, #rect, 1>
+  [ 61] objcall 179 ............................. <tImage.rect[1]>
+  [ 63] sub ..................................... <tImage.rect[3] - tImage.rect[1]>
+  [ 64] sub ..................................... <pCellWidth - (tImage.rect[3] - tImage.rect[1])>
+  [ 65] pushint8 2 .............................. <2>
+  [ 67] div ..................................... <(pCellWidth - (tImage.rect[3] - tImage.rect[1])) / 2>
+  [ 68] add ..................................... <tX + ((pCellWidth - (tImage.rect[3] - tImage.rect[1])) / 2)>
+  [ 69] setlocal 2 .............................. tCenteredX = tX + ((pCellWidth - (tImage.rect[3] - tImage.rect[1])) / 2)
+  [ 71] getlocal 1 .............................. <tY>
+  [ 73] getprop 562 ............................. <pCellHeight>
+  [ 76] getparam 2 .............................. <tImage>
+  [ 78] pushsymb 198 ............................ <#rect>
+  [ 80] pushint8 4 .............................. <4>
+  [ 82] pusharglist 3 ........................... <tImage, #rect, 4>
+  [ 84] objcall 179 ............................. <tImage.rect[4]>
+  [ 86] getparam 2 .............................. <tImage>
+  [ 88] pushsymb 198 ............................ <#rect>
+  [ 90] pushint8 2 .............................. <2>
+  [ 92] pusharglist 3 ........................... <tImage, #rect, 2>
+  [ 94] objcall 179 ............................. <tImage.rect[2]>
+  [ 96] sub ..................................... <tImage.rect[4] - tImage.rect[2]>
+  [ 97] sub ..................................... <pCellHeight - (tImage.rect[4] - tImage.rect[2])>
+  [ 98] pushint8 2 .............................. <2>
+  [100] div ..................................... <(pCellHeight - (tImage.rect[4] - tImage.rect[2])) / 2>
+  [101] add ..................................... <tY + ((pCellHeight - (tImage.rect[4] - tImage.rect[2])) / 2)>
+  [102] setlocal 3 .............................. tCenteredY = tY + ((pCellHeight - (tImage.rect[4] - tImage.rect[2])) / 2)
+  [104] getparam 1 .............................. <tCanvas>
+  [106] getparam 2 .............................. <tImage>
+  [108] getparam 2 .............................. <tImage>
+  [110] getobjprop 198 .......................... <tImage.rect>
+  [112] getlocal 2 .............................. <tCenteredX>
+  [114] getlocal 3 .............................. <tCenteredY>
+  [116] getlocal 2 .............................. <tCenteredX>
+  [118] getlocal 3 .............................. <tCenteredY>
+  [120] pusharglist 4 ........................... <tCenteredX, tCenteredY, tCenteredX, tCenteredY>
+  [122] extcall 198 ............................. <rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY)>
+  [124] add ..................................... <tImage.rect + rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY)>
+  [125] getparam 2 .............................. <tImage>
+  [127] getobjprop 198 .......................... <tImage.rect>
+  [129] pushsymb 199 ............................ <#ink>
+  [131] pushint8 36 ............................. <36>
+  [133] pusharglist 2 ........................... <[#ink: 36]>
+  [135] pushproplist ............................ <[#ink: 36]>
+  [136] pusharglistnoret 5 ...................... <tCanvas, tImage, tImage.rect + rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY), tImage.rect, [#ink: 36]>
+  [138] objcall 200 ............................. tCanvas.copyPixels(tImage, tImage.rect + rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY), tImage.rect, [#ink: 36])
+  [140] getparam 4 .............................. <tCount>
+  [142] pushint8 1 .............................. <1>
+  [144] gt ...................................... <tCount > 1>
+  [145] jmpifz [319] ............................ if tCount > 1 then
+  [148] getparam 0 .............................. <me>
+  [150] getparam 4 .............................. <tCount>
+  [152] pusharglist 2 ........................... <me, tCount>
+  [154] objcall 560 ............................. <me.getNumberImage(tCount)>
+  [157] setlocal 4 .............................. tCountImg = me.getNumberImage(tCount)
+  [159] getlocal 0 .............................. <tX>
+  [161] getprop 565 ............................. <pNumberPosX>
+  [164] add ..................................... <tX + pNumberPosX>
+  [165] getlocal 4 .............................. <tCountImg>
+  [167] pushsymb 198 ............................ <#rect>
+  [169] pushint8 3 .............................. <3>
+  [171] pusharglist 3 ........................... <tCountImg, #rect, 3>
+  [173] objcall 179 ............................. <tCountImg.rect[3]>
+  [175] getlocal 4 .............................. <tCountImg>
+  [177] pushsymb 198 ............................ <#rect>
+  [179] pushint8 1 .............................. <1>
+  [181] pusharglist 3 ........................... <tCountImg, #rect, 1>
+  [183] objcall 179 ............................. <tCountImg.rect[1]>
+  [185] sub ..................................... <tCountImg.rect[3] - tCountImg.rect[1]>
+  [186] pushint8 2 .............................. <2>
+  [188] div ..................................... <(tCountImg.rect[3] - tCountImg.rect[1]) / 2>
+  [189] sub ..................................... <tX + pNumberPosX - ((tCountImg.rect[3] - tCountImg.rect[1]) / 2)>
+  [190] setlocal 2 .............................. tCenteredX = tX + pNumberPosX - ((tCountImg.rect[3] - tCountImg.rect[1]) / 2)
+  [192] getlocal 1 .............................. <tY>
+  [194] getprop 566 ............................. <pNumberPosY>
+  [197] add ..................................... <tY + pNumberPosY>
+  [198] getlocal 4 .............................. <tCountImg>
+  [200] pushsymb 198 ............................ <#rect>
+  [202] pushint8 4 .............................. <4>
+  [204] pusharglist 3 ........................... <tCountImg, #rect, 4>
+  [206] objcall 179 ............................. <tCountImg.rect[4]>
+  [208] getlocal 4 .............................. <tCountImg>
+  [210] pushsymb 198 ............................ <#rect>
+  [212] pushint8 2 .............................. <2>
+  [214] pusharglist 3 ........................... <tCountImg, #rect, 2>
+  [216] objcall 179 ............................. <tCountImg.rect[2]>
+  [218] sub ..................................... <tCountImg.rect[4] - tCountImg.rect[2]>
+  [219] pushint8 2 .............................. <2>
+  [221] div ..................................... <(tCountImg.rect[4] - tCountImg.rect[2]) / 2>
+  [222] sub ..................................... <tY + pNumberPosY - ((tCountImg.rect[4] - tCountImg.rect[2]) / 2)>
+  [223] setlocal 3 .............................. tCenteredY = tY + pNumberPosY - ((tCountImg.rect[4] - tCountImg.rect[2]) / 2)
+  [225] getprop 571 ............................. <pAlign>
+  [228] pushzero ................................ <0>
+  [229] eq ...................................... <pAlign = 0>
+  [230] jmpifz [244] ............................ if pAlign = 0 then / else
+  [233] getlocal 0 .............................. <tX>
+  [235] getprop 565 ............................. <pNumberPosX>
+  [238] add ..................................... <tX + pNumberPosX>
+  [239] setlocal 2 .............................. tCenteredX = tX + pNumberPosX
+  [241] jmp [283]
+  [244] getprop 571 ............................. <pAlign>
+  [247] pushint8 2 .............................. <2>
+  [249] eq ...................................... <pAlign = 2>
+  [250] jmpifz [283] ............................ if pAlign = 2 then
+  [253] getlocal 0 .............................. <tX>
+  [255] getprop 565 ............................. <pNumberPosX>
+  [258] add ..................................... <tX + pNumberPosX>
+  [259] getlocal 4 .............................. <tCountImg>
+  [261] pushsymb 198 ............................ <#rect>
+  [263] pushint8 3 .............................. <3>
+  [265] pusharglist 3 ........................... <tCountImg, #rect, 3>
+  [267] objcall 179 ............................. <tCountImg.rect[3]>
+  [269] getlocal 4 .............................. <tCountImg>
+  [271] pushsymb 198 ............................ <#rect>
+  [273] pushint8 1 .............................. <1>
+  [275] pusharglist 3 ........................... <tCountImg, #rect, 1>
+  [277] objcall 179 ............................. <tCountImg.rect[1]>
+  [279] sub ..................................... <tCountImg.rect[3] - tCountImg.rect[1]>
+  [280] sub ..................................... <tX + pNumberPosX - (tCountImg.rect[3] - tCountImg.rect[1])>
+  [281] setlocal 2 .............................. tCenteredX = tX + pNumberPosX - (tCountImg.rect[3] - tCountImg.rect[1])
+  [283] getparam 1 .............................. <tCanvas>
+  [285] getlocal 4 .............................. <tCountImg>
+  [287] getlocal 4 .............................. <tCountImg>
+  [289] getobjprop 198 .......................... <tCountImg.rect>
+  [291] getlocal 2 .............................. <tCenteredX>
+  [293] getlocal 3 .............................. <tCenteredY>
+  [295] getlocal 2 .............................. <tCenteredX>
+  [297] getlocal 3 .............................. <tCenteredY>
+  [299] pusharglist 4 ........................... <tCenteredX, tCenteredY, tCenteredX, tCenteredY>
+  [301] extcall 198 ............................. <rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY)>
+  [303] add ..................................... <tCountImg.rect + rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY)>
+  [304] getlocal 4 .............................. <tCountImg>
+  [306] getobjprop 198 .......................... <tCountImg.rect>
+  [308] pushsymb 199 ............................ <#ink>
+  [310] pushint8 36 ............................. <36>
+  [312] pusharglist 2 ........................... <[#ink: 36]>
+  [314] pushproplist ............................ <[#ink: 36]>
+  [315] pusharglistnoret 5 ...................... <tCanvas, tCountImg, tCountImg.rect + rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY), tCountImg.rect, [#ink: 36]>
+  [317] objcall 200 ............................. tCanvas.copyPixels(tCountImg, tCountImg.rect + rect(tCenteredX, tCenteredY, tCenteredX, tCenteredY), tCountImg.rect, [#ink: 36])
+  [319] ret
+end
+
+on getImage me, tClass
+  [  0] getparam 1 .............................. <tClass>
+  [  2] pusharglist 1 ........................... <tClass>
+  [  4] extcall 95 .............................. <voidp(tClass)>
+  [  6] not ..................................... <not voidp(tClass)>
+  [  7] jmpifz [ 96] ............................ if not voidp(tClass) then
+  [ 10] getparam 1 .............................. <tClass>
+  [ 12] pushcons 22 ............................. <"*">
+  [ 14] containsstr ............................. <tClass contains "*">
+  [ 15] jmpifz [ 70] ............................ if tClass contains "*" then / else
+  [ 18] getparam 1 .............................. <tClass>
+  [ 20] pushcons 23 ............................. <"_small">
+  [ 22] joinstr ................................. <tClass & "_small">
+  [ 23] setlocal 0 .............................. tSmallMem = tClass & "_small"
+  [ 25] getparam 1 .............................. <tClass>
+  [ 27] pushsymb 380 ............................ <#char>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pushcons 22 ............................. <"*">
+  [ 34] getparam 1 .............................. <tClass>
+  [ 36] pusharglist 2 ........................... <"*", tClass>
+  [ 38] extcall 381 ............................. <offset("*", tClass)>
+  [ 41] pushint8 1 .............................. <1>
+  [ 43] sub ..................................... <offset("*", tClass) - 1>
+  [ 44] pusharglist 4 ........................... <tClass, #char, 1, offset("*", tClass) - 1>
+  [ 46] objcall 179 ............................. <tClass.char[1..offset("*", tClass) - 1]>
+  [ 48] setparam 1 .............................. tClass = tClass.char[1..offset("*", tClass) - 1]
+  [ 50] getlocal 0 .............................. <tSmallMem>
+  [ 52] pusharglist 1 ........................... <tSmallMem>
+  [ 54] extcall 107 ............................. <memberExists(tSmallMem)>
+  [ 56] not ..................................... <not memberExists(tSmallMem)>
+  [ 57] jmpifz [ 67] ............................ if not memberExists(tSmallMem) then
+  [ 60] getparam 1 .............................. <tClass>
+  [ 62] pushcons 23 ............................. <"_small">
+  [ 64] joinstr ................................. <tClass & "_small">
+  [ 65] setlocal 0 .............................. tSmallMem = tClass & "_small"
+  [ 67] jmp [ 77]
+  [ 70] getparam 1 .............................. <tClass>
+  [ 72] pushcons 23 ............................. <"_small">
+  [ 74] joinstr ................................. <tClass & "_small">
+  [ 75] setlocal 0 .............................. tSmallMem = tClass & "_small"
+  [ 77] getlocal 0 .............................. <tSmallMem>
+  [ 79] pusharglist 1 ........................... <tSmallMem>
+  [ 81] extcall 107 ............................. <memberExists(tSmallMem)>
+  [ 83] jmpifz [ 96] ............................ if memberExists(tSmallMem) then
+  [ 86] getlocal 0 .............................. <tSmallMem>
+  [ 88] pusharglist 1 ........................... <tSmallMem>
+  [ 90] extcall 212 ............................. <getmemnum(tSmallMem)>
+  [ 92] pusharglistnoret 1 ...................... <getmemnum(tSmallMem)>
+  [ 94] extcall 49 .............................. return getmemnum(tSmallMem)
+  [ 96] pushcons 24 ............................. <"no_icon_small">
+  [ 98] pusharglist 1 ........................... <"no_icon_small">
+  [100] extcall 212 ............................. <getmemnum("no_icon_small")>
+  [102] pusharglistnoret 1 ...................... <getmemnum("no_icon_small")>
+  [104] extcall 49 .............................. return getmemnum("no_icon_small")
+  [106] ret
+end
+
+on getNumberImage me, tNumber
+  [  0] pushint8 80 ............................. <80>
+  [  2] pushint8 20 ............................. <20>
+  [  4] pushint8 32 ............................. <32>
+  [  6] pusharglist 3 ........................... <80, 20, 32>
+  [  8] extcall 42 .............................. <image(80, 20, 32)>
+  [ 10] setlocal 0 .............................. tCountImg = image(80, 20, 32)
+  [ 12] getparam 1 .............................. <tNumber>
+  [ 14] pusharglist 1 ........................... <tNumber>
+  [ 16] extcall 97 .............................. <integer(tNumber)>
+  [ 18] setlocal 1 .............................. tTemp = integer(tNumber)
+  [ 20] pusharglist 0 ........................... <[]>
+  [ 22] pushlist ................................ <[]>
+  [ 23] setlocal 2 .............................. tDigit = []
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] setlocal 3
+  [ 29] getlocal 3
+  [ 31] pushint8 2 .............................. <2>
+  [ 33] lteq
+  [ 34] jmpifz [ 75] ............................ repeat with i = 1 to 2
+  [ 37] getlocal 2 .............................. <tDigit>
+  [ 39] getlocal 3 .............................. <i>
+  [ 41] getlocal 1 .............................. <tTemp>
+  [ 43] pushint8 10 ............................. <10>
+  [ 45] mod ..................................... <tTemp mod 10>
+  [ 46] pusharglistnoret 3 ...................... <tDigit, i, tTemp mod 10>
+  [ 48] objcall 82 .............................. tDigit[i] = tTemp mod 10
+  [ 50] getlocal 1 .............................. <tTemp>
+  [ 52] getlocal 2 .............................. <tDigit>
+  [ 54] getlocal 3 .............................. <i>
+  [ 56] pusharglist 2 ........................... <tDigit, i>
+  [ 58] objcall 85 .............................. <tDigit[i]>
+  [ 60] sub ..................................... <tTemp - tDigit[i]>
+  [ 61] pushint8 10 ............................. <10>
+  [ 63] div ..................................... <(tTemp - tDigit[i]) / 10>
+  [ 64] setlocal 1 .............................. tTemp = (tTemp - tDigit[i]) / 10
+  [ 66] pushint8 1
+  [ 68] getlocal 3
+  [ 70] add
+  [ 71] setlocal 3
+  [ 73] endrepeat [ 29]
+  [ 75] pushzero ................................ <0>
+  [ 76] setlocal 4 .............................. tstart = 0
+  [ 78] pushzero ................................ <0>
+  [ 79] setlocal 5 .............................. tWidth = 0
+  [ 81] pushint8 2 .............................. <2>
+  [ 83] setlocal 3
+  [ 85] getlocal 3
+  [ 87] pushint8 1 .............................. <1>
+  [ 89] gteq
+  [ 90] jmpifz [142] ............................ repeat with i = 2 down to 1
+  [ 93] getlocal 2 .............................. <tDigit>
+  [ 95] getlocal 3 .............................. <i>
+  [ 97] pusharglist 2 ........................... <tDigit, i>
+  [ 99] objcall 85 .............................. <tDigit[i]>
+  [101] pushzero ................................ <0>
+  [102] eq ...................................... <tDigit[i] = 0>
+  [103] jmpifz [120] ............................ if tDigit[i] = 0 then
+  [106] getlocal 2 .............................. <tDigit>
+  [108] getlocal 3 .............................. <i>
+  [110] pushint8 1 .............................. <1>
+  [112] inv ..................................... <-1>
+  [113] pusharglistnoret 3 ...................... <tDigit, i, -1>
+  [115] objcall 82 .............................. tDigit[i] = -1
+  [117] jmp [133] ............................... next repeat
+  [120] getlocal 5 .............................. <tWidth>
+  [122] getlocal 3 .............................. <i>
+  [124] pushint8 1 .............................. <1>
+  [126] sub ..................................... <i - 1>
+  [127] add ..................................... <tWidth + (i - 1)>
+  [128] setlocal 5 .............................. tWidth = tWidth + (i - 1)
+  [130] jmp [142] ............................... exit repeat
+  [133] pushint8 -1
+  [135] getlocal 3
+  [137] add
+  [138] setlocal 3
+  [140] endrepeat [ 85]
+  [142] pusharglist 0 ........................... <[]>
+  [144] pushlist ................................ <[]>
+  [145] setlocal 6 .............................. tDigitImg = []
+  [147] pushint8 1 .............................. <1>
+  [149] setlocal 3
+  [151] getlocal 3
+  [153] pushint8 2 .............................. <2>
+  [155] lteq
+  [156] jmpifz [276] ............................ repeat with i = 1 to 2
+  [159] pushcons 25 ............................. <"ctlg_dyndeal_">
+  [161] getlocal 2 .............................. <tDigit>
+  [163] getlocal 3 .............................. <i>
+  [165] pusharglist 2 ........................... <tDigit, i>
+  [167] objcall 85 .............................. <tDigit[i]>
+  [169] pusharglist 1 ........................... <tDigit[i]>
+  [171] extcall 106 ............................. <string(tDigit[i])>
+  [173] joinstr ................................. <"ctlg_dyndeal_" & string(tDigit[i])>
+  [174] pusharglist 1 ........................... <"ctlg_dyndeal_" & string(tDigit[i])>
+  [176] extcall 107 ............................. <memberExists("ctlg_dyndeal_" & string(tDigit[i]))>
+  [178] jmpifz [255] ............................ if memberExists("ctlg_dyndeal_" & string(tDigit[i])) then
+  [181] getlocal 6 .............................. <tDigitImg>
+  [183] getlocal 3 .............................. <i>
+  [185] pushcons 25 ............................. <"ctlg_dyndeal_">
+  [187] getlocal 2 .............................. <tDigit>
+  [189] getlocal 3 .............................. <i>
+  [191] pusharglist 2 ........................... <tDigit, i>
+  [193] objcall 85 .............................. <tDigit[i]>
+  [195] pusharglist 1 ........................... <tDigit[i]>
+  [197] extcall 106 ............................. <string(tDigit[i])>
+  [199] joinstr ................................. <"ctlg_dyndeal_" & string(tDigit[i])>
+  [200] pusharglist 1 ........................... <"ctlg_dyndeal_" & string(tDigit[i])>
+  [202] extcall 212 ............................. <getmemnum("ctlg_dyndeal_" & string(tDigit[i]))>
+  [204] pusharglist 1 ........................... <getmemnum("ctlg_dyndeal_" & string(tDigit[i]))>
+  [206] extcall 197 ............................. <member(getmemnum("ctlg_dyndeal_" & string(tDigit[i])))>
+  [208] getobjprop 42 ........................... <member(getmemnum("ctlg_dyndeal_" & string(tDigit[i]))).image>
+  [210] pusharglistnoret 3 ...................... <tDigitImg, i, member(getmemnum("ctlg_dyndeal_" & string(tDigit[i]))).image>
+  [212] objcall 82 .............................. tDigitImg[i] = member(getmemnum("ctlg_dyndeal_" & string(tDigit[i]))).image
+  [214] getlocal 5 .............................. <tWidth>
+  [216] getlocal 6 .............................. <tDigitImg>
+  [218] getlocal 3 .............................. <i>
+  [220] pusharglist 2 ........................... <tDigitImg, i>
+  [222] objcall 85 .............................. <tDigitImg[i]>
+  [224] pushsymb 198 ............................ <#rect>
+  [226] pushint8 3 .............................. <3>
+  [228] pusharglist 3 ........................... <tDigitImg[i], #rect, 3>
+  [230] objcall 179 ............................. <tDigitImg[i].rect[3]>
+  [232] getlocal 6 .............................. <tDigitImg>
+  [234] getlocal 3 .............................. <i>
+  [236] pusharglist 2 ........................... <tDigitImg, i>
+  [238] objcall 85 .............................. <tDigitImg[i]>
+  [240] pushsymb 198 ............................ <#rect>
+  [242] pushint8 1 .............................. <1>
+  [244] pusharglist 3 ........................... <tDigitImg[i], #rect, 1>
+  [246] objcall 179 ............................. <tDigitImg[i].rect[1]>
+  [248] sub ..................................... <tDigitImg[i].rect[3] - tDigitImg[i].rect[1]>
+  [249] add ..................................... <tWidth + (tDigitImg[i].rect[3] - tDigitImg[i].rect[1])>
+  [250] setlocal 5 .............................. tWidth = tWidth + (tDigitImg[i].rect[3] - tDigitImg[i].rect[1])
+  [252] jmp [267] ............................... next repeat
+  [255] getlocal 6 .............................. <tDigitImg>
+  [257] getlocal 3 .............................. <i>
+  [259] pusharglist 0 ........................... <>
+  [261] extcall 109 ............................. <VOID>
+  [263] pusharglistnoret 3 ...................... <tDigitImg, i, VOID>
+  [265] objcall 82 .............................. tDigitImg[i] = VOID
+  [267] pushint8 1
+  [269] getlocal 3
+  [271] add
+  [272] setlocal 3
+  [274] endrepeat [151]
+  [276] pushcons 26 ............................. <"ctlg_dyndeal_button_left">
+  [278] pusharglist 1 ........................... <"ctlg_dyndeal_button_left">
+  [280] extcall 107 ............................. <memberExists("ctlg_dyndeal_button_left")>
+  [282] jmpifz [338] ............................ if memberExists("ctlg_dyndeal_button_left") then
+  [285] pushcons 26 ............................. <"ctlg_dyndeal_button_left">
+  [287] pusharglist 1 ........................... <"ctlg_dyndeal_button_left">
+  [289] extcall 212 ............................. <getmemnum("ctlg_dyndeal_button_left")>
+  [291] pusharglist 1 ........................... <getmemnum("ctlg_dyndeal_button_left")>
+  [293] extcall 197 ............................. <member(getmemnum("ctlg_dyndeal_button_left"))>
+  [295] getobjprop 42 ........................... <member(getmemnum("ctlg_dyndeal_button_left")).image>
+  [297] setlocal 7 .............................. tImage = member(getmemnum("ctlg_dyndeal_button_left")).image
+  [299] getlocal 0 .............................. <tCountImg>
+  [301] getlocal 7 .............................. <tImage>
+  [303] getlocal 7 .............................. <tImage>
+  [305] getobjprop 198 .......................... <tImage.rect>
+  [307] getlocal 7 .............................. <tImage>
+  [309] getobjprop 198 .......................... <tImage.rect>
+  [311] pusharglistnoret 4 ...................... <tCountImg, tImage, tImage.rect, tImage.rect>
+  [313] objcall 200 ............................. tCountImg.copyPixels(tImage, tImage.rect, tImage.rect)
+  [315] getlocal 7 .............................. <tImage>
+  [317] pushsymb 198 ............................ <#rect>
+  [319] pushint8 3 .............................. <3>
+  [321] pusharglist 3 ........................... <tImage, #rect, 3>
+  [323] objcall 179 ............................. <tImage.rect[3]>
+  [325] getlocal 7 .............................. <tImage>
+  [327] pushsymb 198 ............................ <#rect>
+  [329] pushint8 1 .............................. <1>
+  [331] pusharglist 3 ........................... <tImage, #rect, 1>
+  [333] objcall 179 ............................. <tImage.rect[1]>
+  [335] sub ..................................... <tImage.rect[3] - tImage.rect[1]>
+  [336] setlocal 4 .............................. tstart = tImage.rect[3] - tImage.rect[1]
+  [338] pushcons 27 ............................. <"ctlg_dyndeal_button_center">
+  [340] pusharglist 1 ........................... <"ctlg_dyndeal_button_center">
+  [342] extcall 107 ............................. <memberExists("ctlg_dyndeal_button_center")>
+  [344] jmpifz [412] ............................ if memberExists("ctlg_dyndeal_button_center") then
+  [347] pushcons 27 ............................. <"ctlg_dyndeal_button_center">
+  [349] pusharglist 1 ........................... <"ctlg_dyndeal_button_center">
+  [351] extcall 212 ............................. <getmemnum("ctlg_dyndeal_button_center")>
+  [353] pusharglist 1 ........................... <getmemnum("ctlg_dyndeal_button_center")>
+  [355] extcall 197 ............................. <member(getmemnum("ctlg_dyndeal_button_center"))>
+  [357] getobjprop 42 ........................... <member(getmemnum("ctlg_dyndeal_button_center")).image>
+  [359] setlocal 7 .............................. tImage = member(getmemnum("ctlg_dyndeal_button_center")).image
+  [361] getlocal 4 .............................. <tstart>
+  [363] setlocal 3
+  [365] getlocal 3
+  [367] getlocal 4 .............................. <tstart>
+  [369] getlocal 5 .............................. <tWidth>
+  [371] add ..................................... <tstart + tWidth>
+  [372] lteq
+  [373] jmpifz [412] ............................ repeat with i = tstart to tstart + tWidth
+  [376] getlocal 0 .............................. <tCountImg>
+  [378] getlocal 7 .............................. <tImage>
+  [380] getlocal 7 .............................. <tImage>
+  [382] getobjprop 198 .......................... <tImage.rect>
+  [384] getlocal 3 .............................. <i>
+  [386] pushzero ................................ <0>
+  [387] getlocal 3 .............................. <i>
+  [389] pushzero ................................ <0>
+  [390] pusharglist 4 ........................... <i, 0, i, 0>
+  [392] extcall 198 ............................. <rect(i, 0, i, 0)>
+  [394] add ..................................... <tImage.rect + rect(i, 0, i, 0)>
+  [395] getlocal 7 .............................. <tImage>
+  [397] getobjprop 198 .......................... <tImage.rect>
+  [399] pusharglistnoret 4 ...................... <tCountImg, tImage, tImage.rect + rect(i, 0, i, 0), tImage.rect>
+  [401] objcall 200 ............................. tCountImg.copyPixels(tImage, tImage.rect + rect(i, 0, i, 0), tImage.rect)
+  [403] pushint8 1
+  [405] getlocal 3
+  [407] add
+  [408] setlocal 3
+  [410] endrepeat [365]
+  [412] pushcons 28 ............................. <"ctlg_dyndeal_button_right">
+  [414] pusharglist 1 ........................... <"ctlg_dyndeal_button_right">
+  [416] extcall 107 ............................. <memberExists("ctlg_dyndeal_button_right")>
+  [418] jmpifz [474] ............................ if memberExists("ctlg_dyndeal_button_right") then
+  [421] pushcons 28 ............................. <"ctlg_dyndeal_button_right">
+  [423] pusharglist 1 ........................... <"ctlg_dyndeal_button_right">
+  [425] extcall 212 ............................. <getmemnum("ctlg_dyndeal_button_right")>
+  [427] pusharglist 1 ........................... <getmemnum("ctlg_dyndeal_button_right")>
+  [429] extcall 197 ............................. <member(getmemnum("ctlg_dyndeal_button_right"))>
+  [431] getobjprop 42 ........................... <member(getmemnum("ctlg_dyndeal_button_right")).image>
+  [433] setlocal 7 .............................. tImage = member(getmemnum("ctlg_dyndeal_button_right")).image
+  [435] getlocal 0 .............................. <tCountImg>
+  [437] getlocal 7 .............................. <tImage>
+  [439] getlocal 7 .............................. <tImage>
+  [441] getobjprop 198 .......................... <tImage.rect>
+  [443] getlocal 4 .............................. <tstart>
+  [445] getlocal 5 .............................. <tWidth>
+  [447] add ..................................... <tstart + tWidth>
+  [448] pushint8 1 .............................. <1>
+  [450] add ..................................... <tstart + tWidth + 1>
+  [451] pushzero ................................ <0>
+  [452] getlocal 4 .............................. <tstart>
+  [454] getlocal 5 .............................. <tWidth>
+  [456] add ..................................... <tstart + tWidth>
+  [457] pushint8 1 .............................. <1>
+  [459] add ..................................... <tstart + tWidth + 1>
+  [460] pushzero ................................ <0>
+  [461] pusharglist 4 ........................... <tstart + tWidth + 1, 0, tstart + tWidth + 1, 0>
+  [463] extcall 198 ............................. <rect(tstart + tWidth + 1, 0, tstart + tWidth + 1, 0)>
+  [465] add ..................................... <tImage.rect + rect(tstart + tWidth + 1, 0, tstart + tWidth + 1, 0)>
+  [466] getlocal 7 .............................. <tImage>
+  [468] getobjprop 198 .......................... <tImage.rect>
+  [470] pusharglistnoret 4 ...................... <tCountImg, tImage, tImage.rect + rect(tstart + tWidth + 1, 0, tstart + tWidth + 1, 0), tImage.rect>
+  [472] objcall 200 ............................. tCountImg.copyPixels(tImage, tImage.rect + rect(tstart + tWidth + 1, 0, tstart + tWidth + 1, 0), tImage.rect)
+  [474] pushint8 2 .............................. <2>
+  [476] setlocal 3
+  [478] getlocal 3
+  [480] pushint8 1 .............................. <1>
+  [482] gteq
+  [483] jmpifz [612] ............................ repeat with i = 2 down to 1
+  [486] getlocal 6 .............................. <tDigitImg>
+  [488] getlocal 3 .............................. <i>
+  [490] pusharglist 2 ........................... <tDigitImg, i>
+  [492] objcall 85 .............................. <tDigitImg[i]>
+  [494] pusharglist 1 ........................... <tDigitImg[i]>
+  [496] extcall 95 .............................. <voidp(tDigitImg[i])>
+  [498] not ..................................... <not voidp(tDigitImg[i])>
+  [499] jmpifz [603] ............................ if not voidp(tDigitImg[i]) then
+  [502] getlocal 0 .............................. <tCountImg>
+  [504] getlocal 6 .............................. <tDigitImg>
+  [506] getlocal 3 .............................. <i>
+  [508] pusharglist 2 ........................... <tDigitImg, i>
+  [510] objcall 85 .............................. <tDigitImg[i]>
+  [512] getlocal 6 .............................. <tDigitImg>
+  [514] getlocal 3 .............................. <i>
+  [516] pusharglist 2 ........................... <tDigitImg, i>
+  [518] objcall 85 .............................. <tDigitImg[i]>
+  [520] getobjprop 198 .......................... <tDigitImg[i].rect>
+  [522] getlocal 4 .............................. <tstart>
+  [524] pushint8 2 .............................. <2>
+  [526] add ..................................... <tstart + 2>
+  [527] pushint8 3 .............................. <3>
+  [529] getlocal 4 .............................. <tstart>
+  [531] pushint8 2 .............................. <2>
+  [533] add ..................................... <tstart + 2>
+  [534] pushint8 3 .............................. <3>
+  [536] pusharglist 4 ........................... <tstart + 2, 3, tstart + 2, 3>
+  [538] extcall 198 ............................. <rect(tstart + 2, 3, tstart + 2, 3)>
+  [540] add ..................................... <tDigitImg[i].rect + rect(tstart + 2, 3, tstart + 2, 3)>
+  [541] getlocal 6 .............................. <tDigitImg>
+  [543] getlocal 3 .............................. <i>
+  [545] pusharglist 2 ........................... <tDigitImg, i>
+  [547] objcall 85 .............................. <tDigitImg[i]>
+  [549] getobjprop 198 .......................... <tDigitImg[i].rect>
+  [551] pushsymb 199 ............................ <#ink>
+  [553] pushint8 36 ............................. <36>
+  [555] pusharglist 2 ........................... <[#ink: 36]>
+  [557] pushproplist ............................ <[#ink: 36]>
+  [558] pusharglistnoret 5 ...................... <tCountImg, tDigitImg[i], tDigitImg[i].rect + rect(tstart + 2, 3, tstart + 2, 3), tDigitImg[i].rect, [#ink: 36]>
+  [560] objcall 200 ............................. tCountImg.copyPixels(tDigitImg[i], tDigitImg[i].rect + rect(tstart + 2, 3, tstart + 2, 3), tDigitImg[i].rect, [#ink: 36])
+  [562] getlocal 4 .............................. <tstart>
+  [564] getlocal 6 .............................. <tDigitImg>
+  [566] getlocal 3 .............................. <i>
+  [568] pusharglist 2 ........................... <tDigitImg, i>
+  [570] objcall 85 .............................. <tDigitImg[i]>
+  [572] pushsymb 198 ............................ <#rect>
+  [574] pushint8 3 .............................. <3>
+  [576] pusharglist 3 ........................... <tDigitImg[i], #rect, 3>
+  [578] objcall 179 ............................. <tDigitImg[i].rect[3]>
+  [580] getlocal 6 .............................. <tDigitImg>
+  [582] getlocal 3 .............................. <i>
+  [584] pusharglist 2 ........................... <tDigitImg, i>
+  [586] objcall 85 .............................. <tDigitImg[i]>
+  [588] pushsymb 198 ............................ <#rect>
+  [590] pushint8 1 .............................. <1>
+  [592] pusharglist 3 ........................... <tDigitImg[i], #rect, 1>
+  [594] objcall 179 ............................. <tDigitImg[i].rect[1]>
+  [596] sub ..................................... <tDigitImg[i].rect[3] - tDigitImg[i].rect[1]>
+  [597] add ..................................... <tstart + (tDigitImg[i].rect[3] - tDigitImg[i].rect[1])>
+  [598] pushint8 1 .............................. <1>
+  [600] add ..................................... <tstart + (tDigitImg[i].rect[3] - tDigitImg[i].rect[1]) + 1>
+  [601] setlocal 4 .............................. tstart = tstart + (tDigitImg[i].rect[3] - tDigitImg[i].rect[1]) + 1
+  [603] pushint8 -1
+  [605] getlocal 3
+  [607] add
+  [608] setlocal 3
+  [610] endrepeat [478]
+  [612] getlocal 0 .............................. <tCountImg>
+  [614] pusharglist 1 ........................... <tCountImg>
+  [616] objcall 515 ............................. <tCountImg.trimWhiteSpace()>
+  [619] pusharglistnoret 1 ...................... <tCountImg.trimWhiteSpace()>
+  [621] extcall 49 .............................. return tCountImg.trimWhiteSpace()
+  [623] ret
+end

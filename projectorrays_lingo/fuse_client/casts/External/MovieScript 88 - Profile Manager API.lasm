@@ -1,0 +1,165 @@
+on constructProfileManager
+  [  0] pushsymb 2191 ........................... <#profile_manager>
+  [  3] pushcons 0 .............................. <"Profile Manager Class">
+  [  5] pusharglist 1 ........................... <["Profile Manager Class"]>
+  [  7] pushlist ................................ <["Profile Manager Class"]>
+  [  8] pusharglist 2 ........................... <#profile_manager, ["Profile Manager Class"]>
+  [ 10] extcall 113 ............................. <createManager(#profile_manager, ["Profile Manager Class"])>
+  [ 12] pusharglistnoret 1 ...................... <createManager(#profile_manager, ["Profile Manager Class"])>
+  [ 14] extcall 26 .............................. return createManager(#profile_manager, ["Profile Manager Class"])
+  [ 16] ret
+end
+
+on deconstructProfileManager
+  [  0] pushsymb 2191 ........................... <#profile_manager>
+  [  3] pusharglist 1 ........................... <#profile_manager>
+  [  5] extcall 114 ............................. <removeManager(#profile_manager)>
+  [  7] pusharglistnoret 1 ...................... <removeManager(#profile_manager)>
+  [  9] extcall 26 .............................. return removeManager(#profile_manager)
+  [ 11] ret
+end
+
+on getProfileManager
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] setlocal 0 .............................. tMgr = getObjectManager()
+  [  6] getlocal 0 .............................. <tMgr>
+  [  8] pushsymb 2191 ........................... <#profile_manager>
+  [ 11] pusharglist 2 ........................... <tMgr, #profile_manager>
+  [ 13] objcall 116 ............................. <tMgr.managerExists(#profile_manager)>
+  [ 15] not ..................................... <not tMgr.managerExists(#profile_manager)>
+  [ 16] jmpifz [ 27] ............................ if not tMgr.managerExists(#profile_manager) then
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] localcall 0 ............................. <constructProfileManager()>
+  [ 23] pusharglistnoret 1 ...................... <constructProfileManager()>
+  [ 25] extcall 26 .............................. return constructProfileManager()
+  [ 27] getlocal 0 .............................. <tMgr>
+  [ 29] pushsymb 2191 ........................... <#profile_manager>
+  [ 32] pusharglist 2 ........................... <tMgr, #profile_manager>
+  [ 34] objcall 115 ............................. <tMgr.getManager(#profile_manager)>
+  [ 36] pusharglistnoret 1 ...................... <tMgr.getManager(#profile_manager)>
+  [ 38] extcall 26 .............................. return tMgr.getManager(#profile_manager)
+  [ 40] ret
+end
+
+on createProfileTask tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getProfileManager()>
+  [  4] getparam 0 .............................. <tTask>
+  [  6] pusharglist 2 ........................... <getProfileManager(), tTask>
+  [  8] objcall 95 .............................. <getProfileManager().create(tTask)>
+  [ 10] pusharglistnoret 1 ...................... <getProfileManager().create(tTask)>
+  [ 12] extcall 26 .............................. return getProfileManager().create(tTask)
+  [ 14] ret
+end
+
+on removeProfileTask tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getProfileManager()>
+  [  4] getparam 0 .............................. <tTask>
+  [  6] pusharglist 2 ........................... <getProfileManager(), tTask>
+  [  8] objcall 138 ............................. <getProfileManager().Remove(tTask)>
+  [ 10] pusharglistnoret 1 ...................... <getProfileManager().Remove(tTask)>
+  [ 12] extcall 26 .............................. return getProfileManager().Remove(tTask)
+  [ 14] ret
+end
+
+on getProfileTask tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getProfileManager()>
+  [  4] getparam 0 .............................. <tTask>
+  [  6] pusharglist 2 ........................... <getProfileManager(), tTask>
+  [  8] objcall 104 ............................. <getProfileManager().GET(tTask)>
+  [ 10] pusharglistnoret 1 ...................... <getProfileManager().GET(tTask)>
+  [ 12] extcall 26 .............................. return getProfileManager().GET(tTask)
+  [ 14] ret
+end
+
+on profileTaskExists tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getProfileManager()>
+  [  4] getparam 0 .............................. <tTask>
+  [  6] pusharglist 2 ........................... <getProfileManager(), tTask>
+  [  8] objcall 102 ............................. <getProfileManager().exists(tTask)>
+  [ 10] pusharglistnoret 1 ...................... <getProfileManager().exists(tTask)>
+  [ 12] extcall 26 .............................. return getProfileManager().exists(tTask)
+  [ 14] ret
+end
+
+on startProfilingTask tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 2191 ........................... <#profile_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #profile_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#profile_manager)>
+  [ 11] not ..................................... <not getObjectManager().managerExists(#profile_manager)>
+  [ 12] jmpifz [ 19] ............................ if not getObjectManager().managerExists(#profile_manager) then
+  [ 15] pusharglistnoret 0 ...................... <>
+  [ 17] extcall 26 .............................. return 
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] localcall 2 ............................. <getProfileManager()>
+  [ 23] getparam 0 .............................. <tTask>
+  [ 25] pusharglist 2 ........................... <getProfileManager(), tTask>
+  [ 27] objcall 2192 ............................ <getProfileManager().start(tTask)>
+  [ 30] pusharglistnoret 1 ...................... <getProfileManager().start(tTask)>
+  [ 32] extcall 26 .............................. return getProfileManager().start(tTask)
+  [ 34] ret
+end
+
+on finishProfilingTask tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 2191 ........................... <#profile_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #profile_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#profile_manager)>
+  [ 11] not ..................................... <not getObjectManager().managerExists(#profile_manager)>
+  [ 12] jmpifz [ 19] ............................ if not getObjectManager().managerExists(#profile_manager) then
+  [ 15] pusharglistnoret 0 ...................... <>
+  [ 17] extcall 26 .............................. return 
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] localcall 2 ............................. <getProfileManager()>
+  [ 23] getparam 0 .............................. <tTask>
+  [ 25] pusharglist 2 ........................... <getProfileManager(), tTask>
+  [ 27] objcall 2193 ............................ <getProfileManager().finish(tTask)>
+  [ 30] pusharglistnoret 1 ...................... <getProfileManager().finish(tTask)>
+  [ 32] extcall 26 .............................. return getProfileManager().finish(tTask)
+  [ 34] ret
+end
+
+on resetProfiler
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getProfileManager()>
+  [  4] pusharglist 1 ........................... <getProfileManager()>
+  [  6] objcall 2194 ............................ <getProfileManager().reset()>
+  [  9] pusharglistnoret 1 ...................... <getProfileManager().reset()>
+  [ 11] extcall 26 .............................. return getProfileManager().reset()
+  [ 13] ret
+end
+
+on printProfileTasks
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getProfileManager()>
+  [  4] pusharglist 1 ........................... <getProfileManager()>
+  [  6] objcall 139 ............................. <getProfileManager().print()>
+  [  8] pusharglistnoret 1 ...................... <getProfileManager().print()>
+  [ 10] extcall 26 .............................. return getProfileManager().print()
+  [ 12] ret
+end
+
+on showProfileWindow
+  [  0] pusharglist 0 ........................... <>
+  [  2] localcall 2 ............................. <getProfileManager()>
+  [  4] pusharglist 1 ........................... <getProfileManager()>
+  [  6] objcall 2195 ............................ <getProfileManager().printToDialog()>
+  [  9] pusharglistnoret 1 ...................... <getProfileManager().printToDialog()>
+  [ 11] extcall 26 .............................. return getProfileManager().printToDialog()
+  [ 13] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

@@ -1,0 +1,646 @@
+property pTaskId, pBuffer, pBgColor, pcolor, pwidth, pheight, pBarRect, pOffRect, pTaskType, pPercent, pDrawPoint, pWindowID, pExtraTasks, pReadyFlag
+
+on construct me
+  [  0] pushsymb 1488 ........................... <#bgColor>
+  [  3] getmovieprop 1124 ....................... <the stage>
+  [  6] getobjprop 1488 ......................... <(the stage).bgColor>
+  [  9] pushsymb 643 ............................ <#color>
+  [ 12] pushint16 128 ........................... <128>
+  [ 15] pushint16 128 ........................... <128>
+  [ 18] pushint16 128 ........................... <128>
+  [ 21] pusharglist 3 ........................... <128, 128, 128>
+  [ 23] extcall 622 ............................. <rgb(128, 128, 128)>
+  [ 26] pushsymb 44 ............................. <#width>
+  [ 28] pushint16 128 ........................... <128>
+  [ 31] pushsymb 45 ............................. <#height>
+  [ 33] pushint8 16 ............................. <16>
+  [ 35] pusharglist 8 ........................... <[#bgColor: (the stage).bgColor, #color: rgb(128, 128, 128), #width: 128, #height: 16]>
+  [ 37] pushproplist ............................ <[#bgColor: (the stage).bgColor, #color: rgb(128, 128, 128), #width: 128, #height: 16]>
+  [ 38] setlocal 0 .............................. tProps = [#bgColor: (the stage).bgColor, #color: rgb(128, 128, 128), #width: 128, #height: 16]
+  [ 40] pushcons 0 .............................. <"loading.bar.props">
+  [ 42] getlocal 0 .............................. <tProps>
+  [ 44] pusharglist 2 ........................... <"loading.bar.props", tProps>
+  [ 46] extcall 404 ............................. <getVariableValue("loading.bar.props", tProps)>
+  [ 49] setlocal 0 .............................. tProps = getVariableValue("loading.bar.props", tProps)
+  [ 51] pushcons 1 .............................. <EMPTY>
+  [ 53] setprop 1860 ............................ pTaskId = EMPTY
+  [ 56] getmovieprop 1124 ....................... <the stage>
+  [ 59] getobjprop 546 .......................... <(the stage).image>
+  [ 62] setprop 510 ............................. pBuffer = (the stage).image
+  [ 65] getlocal 0 .............................. <tProps>
+  [ 67] pushsymb 44 ............................. <#width>
+  [ 69] pusharglist 2 ........................... <tProps, #width>
+  [ 71] objcall 56 .............................. <tProps[#width]>
+  [ 73] setprop 543 ............................. pwidth = tProps[#width]
+  [ 76] getlocal 0 .............................. <tProps>
+  [ 78] pushsymb 45 ............................. <#height>
+  [ 80] pusharglist 2 ........................... <tProps, #height>
+  [ 82] objcall 56 .............................. <tProps[#height]>
+  [ 84] setprop 549 ............................. pheight = tProps[#height]
+  [ 87] getlocal 0 .............................. <tProps>
+  [ 89] pushsymb 1488 ........................... <#bgColor>
+  [ 92] pusharglist 2 ........................... <tProps, #bgColor>
+  [ 94] objcall 56 .............................. <tProps[#bgColor]>
+  [ 96] setprop 1861 ............................ pBgColor = tProps[#bgColor]
+  [ 99] getlocal 0 .............................. <tProps>
+  [101] pushsymb 643 ............................ <#color>
+  [104] pusharglist 2 ........................... <tProps, #color>
+  [106] objcall 56 .............................. <tProps[#color]>
+  [108] setprop 1862 ............................ pcolor = tProps[#color]
+  [111] pushsymb 1864 ........................... <#cast>
+  [114] setprop 1863 ............................ pTaskType = #cast
+  [117] pushzero ................................ <0>
+  [118] setprop 1865 ............................ pDrawPoint = 0
+  [121] pushcons 1 .............................. <EMPTY>
+  [123] setprop 1866 ............................ pWindowID = EMPTY
+  [126] pushzero ................................ <0>
+  [127] setprop 1867 ............................ pReadyFlag = 0
+  [130] pusharglist 0 ........................... <[:]>
+  [132] pushproplist ............................ <[:]>
+  [133] setprop 1868 ............................ pExtraTasks = [:]
+  [136] pushsymb 1869 ........................... <#loadingBarSetExtraTaskDone>
+  [139] getparam 0 .............................. <me>
+  [141] pusharglist 1 ........................... <me>
+  [143] objcall 2 ............................... <me.getID()>
+  [145] pushsymb 1859 ........................... <#setExtraTaskDone>
+  [148] pusharglistnoret 3 ...................... <#loadingBarSetExtraTaskDone, me.getID(), #setExtraTaskDone>
+  [150] extcall 382 ............................. registerMessage(#loadingBarSetExtraTaskDone, me.getID(), #setExtraTaskDone)
+  [153] pushint8 1 .............................. <1>
+  [155] pusharglistnoret 1 ...................... <1>
+  [157] extcall 26 .............................. return 1
+  [159] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 33 .............................. <VOID>
+  [  4] setprop 1860 ............................ pTaskId = VOID
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 1 ........................... <me>
+  [ 11] objcall 2 ............................... <me.getID()>
+  [ 13] pusharglistnoret 1 ...................... <me.getID()>
+  [ 15] extcall 121 ............................. removePrepare(me.getID())
+  [ 17] getprop 1866 ............................ <pWindowID>
+  [ 20] pushcons 1 .............................. <EMPTY>
+  [ 22] nteq .................................... <pWindowID <> EMPTY>
+  [ 23] jmpifz [ 39] ............................ if pWindowID <> EMPTY then
+  [ 26] getprop 1866 ............................ <pWindowID>
+  [ 29] pusharglistnoret 1 ...................... <pWindowID>
+  [ 31] extcall 351 ............................. removeWindow(pWindowID)
+  [ 34] pushcons 1 .............................. <EMPTY>
+  [ 36] setprop 1866 ............................ pWindowID = EMPTY
+  [ 39] pushsymb 1869 ........................... <#loadingBarSetExtraTaskDone>
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pusharglist 1 ........................... <me>
+  [ 46] objcall 2 ............................... <me.getID()>
+  [ 48] pusharglistnoret 2 ...................... <#loadingBarSetExtraTaskDone, me.getID()>
+  [ 50] extcall 383 ............................. unregisterMessage(#loadingBarSetExtraTaskDone, me.getID())
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] pusharglistnoret 1 ...................... <1>
+  [ 57] extcall 26 .............................. return 1
+  [ 59] ret
+end
+
+on define me, tLoadID, tProps
+  [  0] getparam 1 .............................. <tLoadID>
+  [  2] pusharglist 1 ........................... <tLoadID>
+  [  4] extcall 39 .............................. <stringp(tLoadID)>
+  [  6] not ..................................... <not stringp(tLoadID)>
+  [  7] getparam 1 .............................. <tLoadID>
+  [  9] pusharglist 1 ........................... <tLoadID>
+  [ 11] extcall 48 .............................. <symbolp(tLoadID)>
+  [ 13] not ..................................... <not symbolp(tLoadID)>
+  [ 14] and ..................................... <not stringp(tLoadID) and not symbolp(tLoadID)>
+  [ 15] jmpifz [ 38] ............................ if not stringp(tLoadID) and not symbolp(tLoadID) then
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushcons 2 .............................. <"Invalid castload task ID:">
+  [ 22] getparam 1 .............................. <tLoadID>
+  [ 24] joinpadstr .............................. <"Invalid castload task ID:" && tLoadID>
+  [ 25] pushsymb 479 ............................ <#define>
+  [ 28] pushsymb 41 ............................. <#major>
+  [ 30] pusharglist 4 ........................... <me, "Invalid castload task ID:" && tLoadID, #define, #major>
+  [ 32] extcall 40 .............................. <error(me, "Invalid castload task ID:" && tLoadID, #define, #major)>
+  [ 34] pusharglistnoret 1 ...................... <error(me, "Invalid castload task ID:" && tLoadID, #define, #major)>
+  [ 36] extcall 26 .............................. return error(me, "Invalid castload task ID:" && tLoadID, #define, #major)
+  [ 38] getparam 1 .............................. <tLoadID>
+  [ 40] setprop 1860 ............................ pTaskId = tLoadID
+  [ 43] pushfloat32 0.0 ......................... <0.0>
+  [ 48] setprop 961 ............................. pPercent = 0.0
+  [ 51] pushzero ................................ <0>
+  [ 52] setprop 1865 ............................ pDrawPoint = 0
+  [ 55] pushzero ................................ <0>
+  [ 56] setprop 1867 ............................ pReadyFlag = 0
+  [ 59] getparam 2 .............................. <tProps>
+  [ 61] pushsymb 500 ............................ <#propList>
+  [ 64] pusharglist 2 ........................... <tProps, #propList>
+  [ 66] extcall 499 ............................. <ilk(tProps, #propList)>
+  [ 69] jmpifz [448] ............................ if ilk(tProps, #propList) then
+  [ 72] getparam 2 .............................. <tProps>
+  [ 74] pushsymb 509 ............................ <#buffer>
+  [ 77] pusharglist 2 ........................... <tProps, #buffer>
+  [ 79] objcall 56 .............................. <tProps[#buffer]>
+  [ 81] pusharglist 1 ........................... <tProps[#buffer]>
+  [ 83] extcall 499 ............................. <ilk(tProps[#buffer])>
+  [ 86] pushsymb 546 ............................ <#image>
+  [ 89] eq ...................................... <ilk(tProps[#buffer]) = #image>
+  [ 90] jmpifz [105] ............................ if ilk(tProps[#buffer]) = #image then
+  [ 93] getparam 2 .............................. <tProps>
+  [ 95] pushsymb 509 ............................ <#buffer>
+  [ 98] pusharglist 2 ........................... <tProps, #buffer>
+  [100] objcall 56 .............................. <tProps[#buffer]>
+  [102] setprop 510 ............................. pBuffer = tProps[#buffer]
+  [105] getparam 2 .............................. <tProps>
+  [107] pushsymb 44 ............................. <#width>
+  [109] pusharglist 2 ........................... <tProps, #width>
+  [111] objcall 56 .............................. <tProps[#width]>
+  [113] pusharglist 1 ........................... <tProps[#width]>
+  [115] extcall 499 ............................. <ilk(tProps[#width])>
+  [118] pushsymb 768 ............................ <#integer>
+  [121] eq ...................................... <ilk(tProps[#width]) = #integer>
+  [122] jmpifz [136] ............................ if ilk(tProps[#width]) = #integer then
+  [125] getparam 2 .............................. <tProps>
+  [127] pushsymb 44 ............................. <#width>
+  [129] pusharglist 2 ........................... <tProps, #width>
+  [131] objcall 56 .............................. <tProps[#width]>
+  [133] setprop 543 ............................. pwidth = tProps[#width]
+  [136] getparam 2 .............................. <tProps>
+  [138] pushsymb 45 ............................. <#height>
+  [140] pusharglist 2 ........................... <tProps, #height>
+  [142] objcall 56 .............................. <tProps[#height]>
+  [144] pusharglist 1 ........................... <tProps[#height]>
+  [146] extcall 499 ............................. <ilk(tProps[#height])>
+  [149] pushsymb 768 ............................ <#integer>
+  [152] eq ...................................... <ilk(tProps[#height]) = #integer>
+  [153] jmpifz [167] ............................ if ilk(tProps[#height]) = #integer then
+  [156] getparam 2 .............................. <tProps>
+  [158] pushsymb 45 ............................. <#height>
+  [160] pusharglist 2 ........................... <tProps, #height>
+  [162] objcall 56 .............................. <tProps[#height]>
+  [164] setprop 549 ............................. pheight = tProps[#height]
+  [167] getparam 2 .............................. <tProps>
+  [169] pushsymb 1488 ........................... <#bgColor>
+  [172] pusharglist 2 ........................... <tProps, #bgColor>
+  [174] objcall 56 .............................. <tProps[#bgColor]>
+  [176] pusharglist 1 ........................... <tProps[#bgColor]>
+  [178] extcall 499 ............................. <ilk(tProps[#bgColor])>
+  [181] pushsymb 643 ............................ <#color>
+  [184] eq ...................................... <ilk(tProps[#bgColor]) = #color>
+  [185] jmpifz [200] ............................ if ilk(tProps[#bgColor]) = #color then
+  [188] getparam 2 .............................. <tProps>
+  [190] pushsymb 1488 ........................... <#bgColor>
+  [193] pusharglist 2 ........................... <tProps, #bgColor>
+  [195] objcall 56 .............................. <tProps[#bgColor]>
+  [197] setprop 1861 ............................ pBgColor = tProps[#bgColor]
+  [200] getparam 2 .............................. <tProps>
+  [202] pushsymb 643 ............................ <#color>
+  [205] pusharglist 2 ........................... <tProps, #color>
+  [207] objcall 56 .............................. <tProps[#color]>
+  [209] pusharglist 1 ........................... <tProps[#color]>
+  [211] extcall 499 ............................. <ilk(tProps[#color])>
+  [214] pushsymb 643 ............................ <#color>
+  [217] eq ...................................... <ilk(tProps[#color]) = #color>
+  [218] jmpifz [233] ............................ if ilk(tProps[#color]) = #color then
+  [221] getparam 2 .............................. <tProps>
+  [223] pushsymb 643 ............................ <#color>
+  [226] pusharglist 2 ........................... <tProps, #color>
+  [228] objcall 56 .............................. <tProps[#color]>
+  [230] setprop 1862 ............................ pcolor = tProps[#color]
+  [233] getparam 2 .............................. <tProps>
+  [235] pushsymb 501 ............................ <#type>
+  [238] pusharglist 2 ........................... <tProps, #type>
+  [240] objcall 56 .............................. <tProps[#type]>
+  [242] pusharglist 1 ........................... <tProps[#type]>
+  [244] extcall 499 ............................. <ilk(tProps[#type])>
+  [247] pushsymb 616 ............................ <#symbol>
+  [250] eq ...................................... <ilk(tProps[#type]) = #symbol>
+  [251] jmpifz [266] ............................ if ilk(tProps[#type]) = #symbol then
+  [254] getparam 2 .............................. <tProps>
+  [256] pushsymb 501 ............................ <#type>
+  [259] pusharglist 2 ........................... <tProps, #type>
+  [261] objcall 56 .............................. <tProps[#type]>
+  [263] setprop 1863 ............................ pTaskType = tProps[#type]
+  [266] getparam 2 .............................. <tProps>
+  [268] pushsymb 1870 ........................... <#extraTasks>
+  [271] pusharglist 2 ........................... <tProps, #extraTasks>
+  [273] objcall 56 .............................. <tProps[#extraTasks]>
+  [275] pusharglist 1 ........................... <tProps[#extraTasks]>
+  [277] extcall 499 ............................. <ilk(tProps[#extraTasks])>
+  [280] pushsymb 535 ............................ <#list>
+  [283] eq ...................................... <ilk(tProps[#extraTasks]) = #list>
+  [284] jmpifz [339] ............................ if ilk(tProps[#extraTasks]) = #list then
+  [287] getparam 2 .............................. <tProps>
+  [289] pushsymb 1870 ........................... <#extraTasks>
+  [292] pusharglist 2 ........................... <tProps, #extraTasks>
+  [294] objcall 56 .............................. <tProps[#extraTasks]>
+  [296] peek 0
+  [298] pusharglist 1
+  [300] extcall 23
+  [302] pushint8 1
+  [304] peek 0
+  [306] peek 2
+  [308] lteq
+  [309] jmpifz [337] ............................ repeat with tTask in tProps[#extraTasks]
+  [312] peek 2
+  [314] peek 1
+  [316] pusharglist 2
+  [318] extcall 56
+  [320] setlocal 0
+  [322] getprop 1868 ............................ <pExtraTasks>
+  [325] getlocal 0 .............................. <tTask>
+  [327] pushzero ................................ <0>
+  [328] pusharglistnoret 3 ...................... <pExtraTasks, tTask, 0>
+  [330] objcall 141 ............................. pExtraTasks.setaProp(tTask, 0)
+  [332] pushint8 1
+  [334] add
+  [335] endrepeat [304]
+  [337] pop 3
+  [339] getparam 2 .............................. <tProps>
+  [341] pushsymb 509 ............................ <#buffer>
+  [344] pusharglist 2 ........................... <tProps, #buffer>
+  [346] objcall 56 .............................. <tProps[#buffer]>
+  [348] pushsymb 1871 ........................... <#window>
+  [351] eq ...................................... <tProps[#buffer] = #window>
+  [352] jmpifz [448] ............................ if tProps[#buffer] = #window then
+  [355] getprop 1866 ............................ <pWindowID>
+  [358] pushcons 1 .............................. <EMPTY>
+  [360] nteq .................................... <pWindowID <> EMPTY>
+  [361] jmpifz [372] ............................ if pWindowID <> EMPTY then
+  [364] getprop 1866 ............................ <pWindowID>
+  [367] pusharglistnoret 1 ...................... <pWindowID>
+  [369] extcall 351 ............................. removeWindow(pWindowID)
+  [372] getparam 0 .............................. <me>
+  [374] pusharglist 1 ........................... <me>
+  [376] objcall 2 ............................... <me.getID()>
+  [378] getmovieprop 720 ........................ <the milliSeconds>
+  [381] joinpadstr .............................. <me.getID() && the milliSeconds>
+  [382] setprop 1866 ............................ pWindowID = me.getID() && the milliSeconds
+  [385] getprop 1866 ............................ <pWindowID>
+  [388] pushcons 3 .............................. <"system.window">
+  [390] pusharglistnoret 2 ...................... <pWindowID, "system.window">
+  [392] extcall 350 ............................. createWindow(pWindowID, "system.window")
+  [395] getprop 1866 ............................ <pWindowID>
+  [398] pusharglist 1 ........................... <pWindowID>
+  [400] extcall 352 ............................. <getWindow(pWindowID)>
+  [403] setlocal 1 .............................. tWndObj = getWindow(pWindowID)
+  [405] getlocal 1 .............................. <tWndObj>
+  [407] getprop 543 ............................. <pwidth>
+  [410] getprop 549 ............................. <pheight>
+  [413] pusharglistnoret 3 ...................... <tWndObj, pwidth, pheight>
+  [415] objcall 1163 ............................ tWndObj.resizeTo(pwidth, pheight)
+  [418] getlocal 1 .............................. <tWndObj>
+  [420] pusharglistnoret 1 ...................... <tWndObj>
+  [422] objcall 552 ............................. tWndObj.center()
+  [425] getlocal 1 .............................. <tWndObj>
+  [427] pushcons 4 .............................. <"drag">
+  [429] pusharglist 2 ........................... <tWndObj, "drag">
+  [431] objcall 1164 ............................ <tWndObj.getElement("drag")>
+  [434] pushsymb 509 ............................ <#buffer>
+  [437] pusharglist 2 ........................... <tWndObj.getElement("drag"), #buffer>
+  [439] objcall 487 ............................. <tWndObj.getElement("drag").getProperty(#buffer)>
+  [442] getobjprop 546 .......................... <tWndObj.getElement("drag").getProperty(#buffer).image>
+  [445] setprop 510 ............................. pBuffer = tWndObj.getElement("drag").getProperty(#buffer).image
+  [448] getparam 2 .............................. <tProps>
+  [450] pushsymb 585 ............................ <#locY>
+  [453] pusharglist 2 ........................... <tProps, #locY>
+  [455] objcall 56 .............................. <tProps[#locY]>
+  [457] pusharglist 1 ........................... <tProps[#locY]>
+  [459] extcall 21 .............................. <voidp(tProps[#locY])>
+  [461] not ..................................... <not voidp(tProps[#locY])>
+  [462] jmpifz [491] ............................ if not voidp(tProps[#locY]) then
+  [465] getlocal 1 .............................. <tWndObj>
+  [467] getlocal 1 .............................. <tWndObj>
+  [469] pushsymb 584 ............................ <#locX>
+  [472] pusharglist 2 ........................... <tWndObj, #locX>
+  [474] objcall 487 ............................. <tWndObj.getProperty(#locX)>
+  [477] getparam 2 .............................. <tProps>
+  [479] pushsymb 585 ............................ <#locY>
+  [482] pusharglist 2 ........................... <tProps, #locY>
+  [484] objcall 56 .............................. <tProps[#locY]>
+  [486] pusharglistnoret 3 ...................... <tWndObj, tWndObj.getProperty(#locX), tProps[#locY]>
+  [488] objcall 1162 ............................ tWndObj.moveTo(tWndObj.getProperty(#locX), tProps[#locY])
+  [491] getparam 2 .............................. <tProps>
+  [493] pushsymb 584 ............................ <#locX>
+  [496] pusharglist 2 ........................... <tProps, #locX>
+  [498] objcall 56 .............................. <tProps[#locX]>
+  [500] pusharglist 1 ........................... <tProps[#locX]>
+  [502] extcall 21 .............................. <voidp(tProps[#locX])>
+  [504] not ..................................... <not voidp(tProps[#locX])>
+  [505] jmpifz [534] ............................ if not voidp(tProps[#locX]) then
+  [508] getlocal 1 .............................. <tWndObj>
+  [510] getparam 2 .............................. <tProps>
+  [512] pushsymb 584 ............................ <#locX>
+  [515] pusharglist 2 ........................... <tProps, #locX>
+  [517] objcall 56 .............................. <tProps[#locX]>
+  [519] getlocal 1 .............................. <tWndObj>
+  [521] pushsymb 585 ............................ <#locY>
+  [524] pusharglist 2 ........................... <tWndObj, #locY>
+  [526] objcall 487 ............................. <tWndObj.getProperty(#locY)>
+  [529] pusharglistnoret 3 ...................... <tWndObj, tProps[#locX], tWndObj.getProperty(#locY)>
+  [531] objcall 1162 ............................ tWndObj.moveTo(tProps[#locX], tWndObj.getProperty(#locY))
+  [534] getprop 510 ............................. <pBuffer>
+  [537] getobjprop 601 .......................... <pBuffer.rect>
+  [540] setlocal 2 .............................. tRect = pBuffer.rect
+  [542] getprop 543 ............................. <pwidth>
+  [545] getlocal 2 .............................. <tRect>
+  [547] getobjprop 44 ........................... <tRect.width>
+  [549] gt ...................................... <pwidth > tRect.width>
+  [550] jmpifz [560] ............................ if pwidth > tRect.width then
+  [553] getlocal 2 .............................. <tRect>
+  [555] getobjprop 44 ........................... <tRect.width>
+  [557] setprop 543 ............................. pwidth = tRect.width
+  [560] getprop 549 ............................. <pheight>
+  [563] getlocal 2 .............................. <tRect>
+  [565] getobjprop 45 ........................... <tRect.height>
+  [567] gt ...................................... <pheight > tRect.height>
+  [568] jmpifz [578] ............................ if pheight > tRect.height then
+  [571] getlocal 2 .............................. <tRect>
+  [573] getobjprop 45 ........................... <tRect.height>
+  [575] setprop 549 ............................. pheight = tRect.height
+  [578] getlocal 2 .............................. <tRect>
+  [580] getobjprop 44 ........................... <tRect.width>
+  [582] pushint8 2 .............................. <2>
+  [584] div ..................................... <tRect.width / 2>
+  [585] getprop 543 ............................. <pwidth>
+  [588] pushint8 2 .............................. <2>
+  [590] div ..................................... <pwidth / 2>
+  [591] sub ..................................... <(tRect.width / 2) - (pwidth / 2)>
+  [592] getlocal 2 .............................. <tRect>
+  [594] getobjprop 45 ........................... <tRect.height>
+  [596] pushint8 2 .............................. <2>
+  [598] div ..................................... <tRect.height / 2>
+  [599] getprop 549 ............................. <pheight>
+  [602] pushint8 2 .............................. <2>
+  [604] div ..................................... <pheight / 2>
+  [605] sub ..................................... <(tRect.height / 2) - (pheight / 2)>
+  [606] getlocal 2 .............................. <tRect>
+  [608] getobjprop 44 ........................... <tRect.width>
+  [610] pushint8 2 .............................. <2>
+  [612] div ..................................... <tRect.width / 2>
+  [613] getprop 543 ............................. <pwidth>
+  [616] pushint8 2 .............................. <2>
+  [618] div ..................................... <pwidth / 2>
+  [619] add ..................................... <(tRect.width / 2) + (pwidth / 2)>
+  [620] getlocal 2 .............................. <tRect>
+  [622] getobjprop 45 ........................... <tRect.height>
+  [624] pushint8 2 .............................. <2>
+  [626] div ..................................... <tRect.height / 2>
+  [627] getprop 549 ............................. <pheight>
+  [630] pushint8 2 .............................. <2>
+  [632] div ..................................... <pheight / 2>
+  [633] add ..................................... <(tRect.height / 2) + (pheight / 2)>
+  [634] pusharglist 4 ........................... <(tRect.width / 2) - (pwidth / 2), (tRect.height / 2) - (pheight / 2), (tRect.width / 2) + (pwidth / 2), (tRect.height / 2) + (pheight / 2)>
+  [636] extcall 601 ............................. <rect((tRect.width / 2) - (pwidth / 2), (tRect.height / 2) - (pheight / 2), (tRect.width / 2) + (pwidth / 2), (tRect.height / 2) + (pheight / 2))>
+  [639] setprop 1872 ............................ pBarRect = rect((tRect.width / 2) - (pwidth / 2), (tRect.height / 2) - (pheight / 2), (tRect.width / 2) + (pwidth / 2), (tRect.height / 2) + (pheight / 2))
+  [642] getprop 1872 ............................ <pBarRect>
+  [645] pushint8 1 .............................. <1>
+  [647] pusharglist 2 ........................... <pBarRect, 1>
+  [649] objcall 56 .............................. <pBarRect[1]>
+  [651] pushint8 2 .............................. <2>
+  [653] add ..................................... <pBarRect[1] + 2>
+  [654] getprop 1872 ............................ <pBarRect>
+  [657] pushint8 2 .............................. <2>
+  [659] pusharglist 2 ........................... <pBarRect, 2>
+  [661] objcall 56 .............................. <pBarRect[2]>
+  [663] pushint8 2 .............................. <2>
+  [665] add ..................................... <pBarRect[2] + 2>
+  [666] getprop 1872 ............................ <pBarRect>
+  [669] pushint8 3 .............................. <3>
+  [671] pusharglist 2 ........................... <pBarRect, 3>
+  [673] objcall 56 .............................. <pBarRect[3]>
+  [675] pushint8 2 .............................. <2>
+  [677] sub ..................................... <pBarRect[3] - 2>
+  [678] getprop 1872 ............................ <pBarRect>
+  [681] pushint8 4 .............................. <4>
+  [683] pusharglist 2 ........................... <pBarRect, 4>
+  [685] objcall 56 .............................. <pBarRect[4]>
+  [687] pushint8 2 .............................. <2>
+  [689] sub ..................................... <pBarRect[4] - 2>
+  [690] pusharglist 4 ........................... <pBarRect[1] + 2, pBarRect[2] + 2, pBarRect[3] - 2, pBarRect[4] - 2>
+  [692] extcall 601 ............................. <rect(pBarRect[1] + 2, pBarRect[2] + 2, pBarRect[3] - 2, pBarRect[4] - 2)>
+  [695] setprop 1873 ............................ pOffRect = rect(pBarRect[1] + 2, pBarRect[2] + 2, pBarRect[3] - 2, pBarRect[4] - 2)
+  [698] getprop 510 ............................. <pBuffer>
+  [701] getprop 1872 ............................ <pBarRect>
+  [704] getprop 1861 ............................ <pBgColor>
+  [707] pusharglistnoret 3 ...................... <pBuffer, pBarRect, pBgColor>
+  [709] objcall 1724 ............................ pBuffer.fill(pBarRect, pBgColor)
+  [712] getprop 510 ............................. <pBuffer>
+  [715] getprop 1872 ............................ <pBarRect>
+  [718] pushsymb 643 ............................ <#color>
+  [721] getprop 1862 ............................ <pcolor>
+  [724] pushsymb 1702 ........................... <#shapeType>
+  [727] pushsymb 601 ............................ <#rect>
+  [730] pusharglist 4 ........................... <[#color: pcolor, #shapeType: #rect]>
+  [732] pushproplist ............................ <[#color: pcolor, #shapeType: #rect]>
+  [733] pusharglistnoret 3 ...................... <pBuffer, pBarRect, [#color: pcolor, #shapeType: #rect]>
+  [735] objcall 1638 ............................ pBuffer.draw(pBarRect, [#color: pcolor, #shapeType: #rect])
+  [738] getparam 0 .............................. <me>
+  [740] pusharglist 1 ........................... <me>
+  [742] objcall 2 ............................... <me.getID()>
+  [744] pusharglist 1 ........................... <me.getID()>
+  [746] extcall 120 ............................. <receivePrepare(me.getID())>
+  [748] pusharglistnoret 1 ...................... <receivePrepare(me.getID())>
+  [750] extcall 26 .............................. return receivePrepare(me.getID())
+  [752] ret
+end
+
+on setExtraTaskDone me, tTaskId
+  [  0] getprop 1868 ............................ <pExtraTasks>
+  [  3] getparam 1 .............................. <tTaskId>
+  [  5] pusharglist 2 ........................... <pExtraTasks, tTaskId>
+  [  7] objcall 32 .............................. <pExtraTasks.getaProp(tTaskId)>
+  [  9] pusharglist 1 ........................... <pExtraTasks.getaProp(tTaskId)>
+  [ 11] extcall 21 .............................. <voidp(pExtraTasks.getaProp(tTaskId))>
+  [ 13] not ..................................... <not voidp(pExtraTasks.getaProp(tTaskId))>
+  [ 14] jmpifz [ 28] ............................ if not voidp(pExtraTasks.getaProp(tTaskId)) then
+  [ 17] getprop 1868 ............................ <pExtraTasks>
+  [ 20] getparam 1 .............................. <tTaskId>
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] pusharglistnoret 3 ...................... <pExtraTasks, tTaskId, 1>
+  [ 26] objcall 141 ............................. pExtraTasks.setaProp(tTaskId, 1)
+  [ 28] ret
+end
+
+on prepare me
+  [  0] getprop 1860 ............................ <pTaskId>
+  [  3] pusharglist 1 ........................... <pTaskId>
+  [  5] extcall 21 .............................. <voidp(pTaskId)>
+  [  7] getprop 1867 ............................ <pReadyFlag>
+  [ 10] or ...................................... <voidp(pTaskId) or pReadyFlag>
+  [ 11] jmpifz [ 28] ............................ if voidp(pTaskId) or pReadyFlag then
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 1 ........................... <me>
+  [ 18] objcall 2 ............................... <me.getID()>
+  [ 20] pusharglist 1 ........................... <me.getID()>
+  [ 22] extcall 109 ............................. <removeObject(me.getID())>
+  [ 24] pusharglistnoret 1 ...................... <removeObject(me.getID())>
+  [ 26] extcall 26 .............................. return removeObject(me.getID())
+  [ 28] getprop 1863 ............................ <pTaskType>
+  [ 31] peek 0 .................................. case pTaskType of
+  [ 33] pushsymb 1864 ........................... <#cast>
+  [ 36] eq
+  [ 37] jmpifz [ 56] ............................ (case) #cast:
+  [ 40] pusharglist 0 ........................... <>
+  [ 42] extcall 200 ............................. <getCastLoadManager()>
+  [ 44] getprop 1860 ............................ <pTaskId>
+  [ 47] pusharglist 2 ........................... <getCastLoadManager(), pTaskId>
+  [ 49] objcall 218 ............................. <getCastLoadManager().getLoadPercent(pTaskId)>
+  [ 51] setlocal 0 .............................. tPercent = getCastLoadManager().getLoadPercent(pTaskId)
+  [ 53] jmp [ 78]
+  [ 56] peek 0
+  [ 58] pushsymb 1875 ........................... <#file>
+  [ 61] eq
+  [ 62] jmpifz [ 78] ............................ (case) #file:
+  [ 65] pusharglist 0 ........................... <>
+  [ 67] extcall 222 ............................. <getDownloadManager()>
+  [ 69] getprop 1860 ............................ <pTaskId>
+  [ 72] pusharglist 2 ........................... <getDownloadManager(), pTaskId>
+  [ 74] objcall 218 ............................. <getDownloadManager().getLoadPercent(pTaskId)>
+  [ 76] setlocal 0 .............................. tPercent = getDownloadManager().getLoadPercent(pTaskId)
+  [ 78] pop 1 ................................... end case
+  [ 80] getprop 1868 ............................ <pExtraTasks>
+  [ 83] peek 0
+  [ 85] pusharglist 1
+  [ 87] extcall 23
+  [ 89] pushint8 1
+  [ 91] peek 0
+  [ 93] peek 2
+  [ 95] lteq
+  [ 96] jmpifz [133] ............................ repeat with tTask in pExtraTasks
+  [ 99] peek 2
+  [101] peek 1
+  [103] pusharglist 2
+  [105] extcall 56
+  [107] setlocal 1
+  [109] getlocal 1 .............................. <tTask>
+  [111] not ..................................... <not tTask>
+  [112] jmpifz [128] ............................ if not tTask then
+  [115] getlocal 0 .............................. <tPercent>
+  [117] pushcons 5 .............................. <0.10000000000000001>
+  [119] getprop 1868 ............................ <pExtraTasks>
+  [122] getobjprop 23 ........................... <pExtraTasks.count>
+  [124] div ..................................... <0.10000000000000001 / pExtraTasks.count>
+  [125] sub ..................................... <tPercent - (0.10000000000000001 / pExtraTasks.count)>
+  [126] setlocal 0 .............................. tPercent = tPercent - (0.10000000000000001 / pExtraTasks.count)
+  [128] pushint8 1
+  [130] add
+  [131] endrepeat [ 91]
+  [133] pop 3
+  [135] getprop 1865 ............................ <pDrawPoint>
+  [138] pushint8 1 .............................. <1>
+  [140] add ..................................... <pDrawPoint + 1>
+  [141] setprop 1865 ............................ pDrawPoint = pDrawPoint + 1
+  [144] getprop 1865 ............................ <pDrawPoint>
+  [147] getprop 961 ............................. <pPercent>
+  [150] getprop 1873 ............................ <pOffRect>
+  [153] getobjprop 44 ........................... <pOffRect.width>
+  [155] mul ..................................... <pPercent * pOffRect.width>
+  [156] lteq .................................... <pDrawPoint <= (pPercent * pOffRect.width)>
+  [157] jmpifz [227] ............................ if pDrawPoint <= (pPercent * pOffRect.width) then
+  [160] getprop 1873 ............................ <pOffRect>
+  [163] pushint8 1 .............................. <1>
+  [165] pusharglist 2 ........................... <pOffRect, 1>
+  [167] objcall 56 .............................. <pOffRect[1]>
+  [169] getprop 1865 ............................ <pDrawPoint>
+  [172] add ..................................... <pOffRect[1] + pDrawPoint>
+  [173] pushint8 1 .............................. <1>
+  [175] sub ..................................... <pOffRect[1] + pDrawPoint - 1>
+  [176] getprop 1873 ............................ <pOffRect>
+  [179] pushint8 2 .............................. <2>
+  [181] pusharglist 2 ........................... <pOffRect, 2>
+  [183] objcall 56 .............................. <pOffRect[2]>
+  [185] getprop 1873 ............................ <pOffRect>
+  [188] pushint8 1 .............................. <1>
+  [190] pusharglist 2 ........................... <pOffRect, 1>
+  [192] objcall 56 .............................. <pOffRect[1]>
+  [194] getprop 1865 ............................ <pDrawPoint>
+  [197] add ..................................... <pOffRect[1] + pDrawPoint>
+  [198] getprop 1873 ............................ <pOffRect>
+  [201] pushint8 4 .............................. <4>
+  [203] pusharglist 2 ........................... <pOffRect, 4>
+  [205] objcall 56 .............................. <pOffRect[4]>
+  [207] pusharglist 4 ........................... <pOffRect[1] + pDrawPoint - 1, pOffRect[2], pOffRect[1] + pDrawPoint, pOffRect[4]>
+  [209] extcall 601 ............................. <rect(pOffRect[1] + pDrawPoint - 1, pOffRect[2], pOffRect[1] + pDrawPoint, pOffRect[4])>
+  [212] setlocal 2 .............................. tRect = rect(pOffRect[1] + pDrawPoint - 1, pOffRect[2], pOffRect[1] + pDrawPoint, pOffRect[4])
+  [214] getprop 510 ............................. <pBuffer>
+  [217] getlocal 2 .............................. <tRect>
+  [219] getprop 1862 ............................ <pcolor>
+  [222] pusharglistnoret 3 ...................... <pBuffer, tRect, pcolor>
+  [224] objcall 1724 ............................ pBuffer.fill(tRect, pcolor)
+  [227] getprop 961 ............................. <pPercent>
+  [230] getlocal 0 .............................. <tPercent>
+  [232] eq ...................................... <pPercent = tPercent>
+  [233] jmpifz [240] ............................ if pPercent = tPercent then
+  [236] pusharglistnoret 0 ...................... <>
+  [238] extcall 26 .............................. return 
+  [240] getprop 510 ............................. <pBuffer>
+  [243] getprop 1872 ............................ <pBarRect>
+  [246] getprop 1861 ............................ <pBgColor>
+  [249] pusharglistnoret 3 ...................... <pBuffer, pBarRect, pBgColor>
+  [251] objcall 1724 ............................ pBuffer.fill(pBarRect, pBgColor)
+  [254] getprop 510 ............................. <pBuffer>
+  [257] getprop 1872 ............................ <pBarRect>
+  [260] pushsymb 643 ............................ <#color>
+  [263] getprop 1862 ............................ <pcolor>
+  [266] pushsymb 1702 ........................... <#shapeType>
+  [269] pushsymb 601 ............................ <#rect>
+  [272] pusharglist 4 ........................... <[#color: pcolor, #shapeType: #rect]>
+  [274] pushproplist ............................ <[#color: pcolor, #shapeType: #rect]>
+  [275] pusharglistnoret 3 ...................... <pBuffer, pBarRect, [#color: pcolor, #shapeType: #rect]>
+  [277] objcall 1638 ............................ pBuffer.draw(pBarRect, [#color: pcolor, #shapeType: #rect])
+  [280] getprop 1873 ............................ <pOffRect>
+  [283] pushint8 1 .............................. <1>
+  [285] pusharglist 2 ........................... <pOffRect, 1>
+  [287] objcall 56 .............................. <pOffRect[1]>
+  [289] getprop 1873 ............................ <pOffRect>
+  [292] pushint8 2 .............................. <2>
+  [294] pusharglist 2 ........................... <pOffRect, 2>
+  [296] objcall 56 .............................. <pOffRect[2]>
+  [298] getprop 961 ............................. <pPercent>
+  [301] getprop 1873 ............................ <pOffRect>
+  [304] getobjprop 44 ........................... <pOffRect.width>
+  [306] mul ..................................... <pPercent * pOffRect.width>
+  [307] getprop 1873 ............................ <pOffRect>
+  [310] pushint8 1 .............................. <1>
+  [312] pusharglist 2 ........................... <pOffRect, 1>
+  [314] objcall 56 .............................. <pOffRect[1]>
+  [316] add ..................................... <(pPercent * pOffRect.width) + pOffRect[1]>
+  [317] getprop 1873 ............................ <pOffRect>
+  [320] pushint8 4 .............................. <4>
+  [322] pusharglist 2 ........................... <pOffRect, 4>
+  [324] objcall 56 .............................. <pOffRect[4]>
+  [326] pusharglist 4 ........................... <pOffRect[1], pOffRect[2], (pPercent * pOffRect.width) + pOffRect[1], pOffRect[4]>
+  [328] extcall 601 ............................. <rect(pOffRect[1], pOffRect[2], (pPercent * pOffRect.width) + pOffRect[1], pOffRect[4])>
+  [331] setlocal 2 .............................. tRect = rect(pOffRect[1], pOffRect[2], (pPercent * pOffRect.width) + pOffRect[1], pOffRect[4])
+  [333] getprop 510 ............................. <pBuffer>
+  [336] getlocal 2 .............................. <tRect>
+  [338] getprop 1862 ............................ <pcolor>
+  [341] pusharglistnoret 3 ...................... <pBuffer, tRect, pcolor>
+  [343] objcall 1724 ............................ pBuffer.fill(tRect, pcolor)
+  [346] getprop 961 ............................. <pPercent>
+  [349] getprop 1873 ............................ <pOffRect>
+  [352] getobjprop 44 ........................... <pOffRect.width>
+  [354] mul ..................................... <pPercent * pOffRect.width>
+  [355] setprop 1865 ............................ pDrawPoint = pPercent * pOffRect.width
+  [358] getlocal 0 .............................. <tPercent>
+  [360] setprop 961 ............................. pPercent = tPercent
+  [363] getprop 961 ............................. <pPercent>
+  [366] pushfloat32 1.0 ......................... <1.0>
+  [371] gteq .................................... <pPercent >= 1.0>
+  [372] jmpifz [394] ............................ if pPercent >= 1.0 then
+  [375] getprop 510 ............................. <pBuffer>
+  [378] getprop 1873 ............................ <pOffRect>
+  [381] getprop 1862 ............................ <pcolor>
+  [384] pusharglistnoret 3 ...................... <pBuffer, pOffRect, pcolor>
+  [386] objcall 1724 ............................ pBuffer.fill(pOffRect, pcolor)
+  [389] pushint8 1 .............................. <1>
+  [391] setprop 1867 ............................ pReadyFlag = 1
+  [394] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

@@ -1,0 +1,2059 @@
+property pCatchFlag, pSavedHook, pToolTipAct, pToolTipSpr, pToolTipMem, pToolTipID, pToolTipDel, pCurrCursor, pLastCursor, pUniqueSeed, pProcessList, pSessionHash
+
+on construct me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 1231 ............................ pCatchFlag = 0
+  [  4] pushzero ................................ <0>
+  [  5] setprop 1232 ............................ pSavedHook = 0
+  [  8] pushcons 0 .............................. <"tooltip.active">
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglist 2 ........................... <"tooltip.active", 0>
+  [ 13] extcall 400 ............................. <getIntVariable("tooltip.active", 0)>
+  [ 16] setprop 1233 ............................ pToolTipAct = getIntVariable("tooltip.active", 0)
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] extcall 33 .............................. <VOID>
+  [ 23] setprop 1234 ............................ pToolTipMem = VOID
+  [ 26] pusharglist 0 ........................... <>
+  [ 28] extcall 33 .............................. <VOID>
+  [ 30] setprop 1235 ............................ pToolTipSpr = VOID
+  [ 33] pushzero ................................ <0>
+  [ 34] setprop 1236 ............................ pCurrCursor = 0
+  [ 37] pushzero ................................ <0>
+  [ 38] setprop 1237 ............................ pLastCursor = 0
+  [ 41] pushzero ................................ <0>
+  [ 42] setprop 1238 ............................ pUniqueSeed = 0
+  [ 45] pusharglist 0 ........................... <[]>
+  [ 47] pushlist ................................ <[]>
+  [ 48] setprop 1239 ............................ pProcessList = []
+  [ 51] pushcons 1 .............................. <EMPTY>
+  [ 53] setprop 1240 ............................ pSessionHash = EMPTY
+  [ 56] gettoplevelprop 81 ...................... <_player>
+  [ 58] pusharglist 0 ........................... <>
+  [ 60] extcall 33 .............................. <VOID>
+  [ 62] nteq .................................... <_player <> VOID>
+  [ 63] jmpifz [ 83] ............................ if _player <> VOID then
+  [ 66] gettoplevelprop 81 ...................... <_player>
+  [ 68] getobjprop 78 ........................... <_player.traceScript>
+  [ 70] gettoplevelprop 80 ...................... <_movie>
+  [ 72] getobjprop 78 ........................... <_movie.traceScript>
+  [ 74] or ...................................... <_player.traceScript or _movie.traceScript>
+  [ 75] jmpifz [ 83] ............................ if _player.traceScript or _movie.traceScript then
+  [ 78] pushzero ................................ <0>
+  [ 79] pusharglistnoret 1 ...................... <0>
+  [ 81] extcall 26 .............................. return 0
+  [ 83] gettoplevelprop 81 ...................... <_player>
+  [ 85] pushzero ................................ <0>
+  [ 86] setobjprop 78 ........................... _player.traceScript = 0
+  [ 88] gettoplevelprop 80 ...................... <_movie>
+  [ 90] pushzero ................................ <0>
+  [ 91] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 93] pushint8 1 .............................. <1>
+  [ 95] pusharglistnoret 1 ...................... <1>
+  [ 97] extcall 26 .............................. return 1
+  [ 99] ret
+end
+
+on deconstruct me
+  [  0] getprop 1235 ............................ <pToolTipSpr>
+  [  3] pusharglist 1 ........................... <pToolTipSpr>
+  [  5] extcall 21 .............................. <voidp(pToolTipSpr)>
+  [  7] not ..................................... <not voidp(pToolTipSpr)>
+  [  8] jmpifz [ 21] ............................ if not voidp(pToolTipSpr) then
+  [ 11] getprop 1235 ............................ <pToolTipSpr>
+  [ 14] getobjprop 38 ........................... <pToolTipSpr.spriteNum>
+  [ 16] pusharglistnoret 1 ...................... <pToolTipSpr.spriteNum>
+  [ 18] extcall 258 ............................. releaseSprite(pToolTipSpr.spriteNum)
+  [ 21] getprop 1234 ............................ <pToolTipMem>
+  [ 24] pusharglist 1 ........................... <pToolTipMem>
+  [ 26] extcall 21 .............................. <voidp(pToolTipMem)>
+  [ 28] not ..................................... <not voidp(pToolTipMem)>
+  [ 29] jmpifz [ 42] ............................ if not voidp(pToolTipMem) then
+  [ 32] getprop 1234 ............................ <pToolTipMem>
+  [ 35] getobjprop 722 .......................... <pToolTipMem.name>
+  [ 38] pusharglistnoret 1 ...................... <pToolTipMem.name>
+  [ 40] extcall 185 ............................. removeMember(pToolTipMem.name)
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] pusharglistnoret 1 ...................... <1>
+  [ 46] extcall 26 .............................. return 1
+  [ 48] ret
+end
+
+on try me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 1231 ............................ pCatchFlag = 0
+  [  4] getmovieprop 726 ........................ <the alertHook>
+  [  7] setprop 1232 ............................ pSavedHook = the alertHook
+  [ 10] getparam 0 .............................. <me>
+  [ 12] setmovieprop 726 ........................ the alertHook = me
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] pusharglistnoret 1 ...................... <1>
+  [ 19] extcall 26 .............................. return 1
+  [ 21] ret
+end
+
+on catch me
+  [  0] getprop 1232 ............................ <pSavedHook>
+  [  3] setmovieprop 726 ........................ the alertHook = pSavedHook
+  [  6] getprop 1231 ............................ <pCatchFlag>
+  [  9] pusharglistnoret 1 ...................... <pCatchFlag>
+  [ 11] extcall 26 .............................. return pCatchFlag
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglistnoret 1 ...................... <0>
+  [ 16] extcall 26 .............................. return 0
+  [ 18] ret
+end
+
+on callJavaScriptFunction me, tCallString, tdata
+  [  0] pushcons 2 .............................. <"Special Services::callJavascriptFunction">
+  [  2] pusharglistnoret 1 ...................... <"Special Services::callJavascriptFunction">
+  [  4] extcall 69 .............................. startProfilingTask("Special Services::callJavascriptFunction")
+  [  6] getmovieprop 96 ......................... <the runMode>
+  [  8] pushcons 3 .............................. <"Author">
+  [ 10] eq ...................................... <the runMode = "Author">
+  [ 11] jmpifz [ 19] ............................ if the runMode = "Author" then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 26 .............................. return 0
+  [ 19] pushcons 4 .............................. <"JavaScript Proxy">
+  [ 21] pusharglist 1 ........................... <"JavaScript Proxy">
+  [ 23] extcall 84 .............................. <script("JavaScript Proxy")>
+  [ 25] pushcons 5 .............................. <QUOTE>
+  [ 27] getparam 1 .............................. <tCallString>
+  [ 29] joinstr ................................. <QUOTE & tCallString>
+  [ 30] pushcons 5 .............................. <QUOTE>
+  [ 32] joinstr ................................. <QUOTE & tCallString & QUOTE>
+  [ 33] pushcons 5 .............................. <QUOTE>
+  [ 35] getparam 2 .............................. <tdata>
+  [ 37] joinstr ................................. <QUOTE & tdata>
+  [ 38] pushcons 5 .............................. <QUOTE>
+  [ 40] joinstr ................................. <QUOTE & tdata & QUOTE>
+  [ 41] pusharglistnoret 3 ...................... <script("JavaScript Proxy"), QUOTE & tCallString & QUOTE, QUOTE & tdata & QUOTE>
+  [ 43] objcall 1241 ............................ script("JavaScript Proxy").callJavaScript(QUOTE & tCallString & QUOTE, QUOTE & tdata & QUOTE)
+  [ 46] pushcons 2 .............................. <"Special Services::callJavascriptFunction">
+  [ 48] pusharglistnoret 1 ...................... <"Special Services::callJavascriptFunction">
+  [ 50] extcall 72 .............................. finishProfilingTask("Special Services::callJavascriptFunction")
+  [ 52] ret
+end
+
+on createToolTip me, tText
+  [  0] getprop 1233 ............................ <pToolTipAct>
+  [  3] jmpifz [129] ............................ if pToolTipAct then
+  [  6] getprop 1234 ............................ <pToolTipMem>
+  [  9] pusharglist 1 ........................... <pToolTipMem>
+  [ 11] extcall 21 .............................. <voidp(pToolTipMem)>
+  [ 13] jmpifz [ 23] ............................ if voidp(pToolTipMem) then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglistnoret 1 ...................... <me>
+  [ 20] objcall 1227 ............................ me.prepareToolTip()
+  [ 23] getprop 1235 ............................ <pToolTipSpr>
+  [ 26] pusharglist 1 ........................... <pToolTipSpr>
+  [ 28] extcall 21 .............................. <voidp(pToolTipSpr)>
+  [ 30] jmpifz [ 40] ............................ if voidp(pToolTipSpr) then
+  [ 33] getparam 0 .............................. <me>
+  [ 35] pusharglistnoret 1 ...................... <me>
+  [ 37] objcall 1227 ............................ me.prepareToolTip()
+  [ 40] getparam 1 .............................. <tText>
+  [ 42] pusharglist 1 ........................... <tText>
+  [ 44] extcall 21 .............................. <voidp(tText)>
+  [ 46] jmpifz [ 53] ............................ if voidp(tText) then
+  [ 49] pushcons 6 .............................. <"...">
+  [ 51] setparam 1 .............................. tText = "..."
+  [ 53] getprop 1235 ............................ <pToolTipSpr>
+  [ 56] pushzero ................................ <0>
+  [ 57] setobjprop 1031 ......................... pToolTipSpr.visible = 0
+  [ 60] getprop 1234 ............................ <pToolTipMem>
+  [ 63] pushzero ................................ <0>
+  [ 64] pushzero ................................ <0>
+  [ 65] getparam 1 .............................. <tText>
+  [ 67] pushsymb 644 ............................ <#line>
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] pusharglist 3 ........................... <tText, #line, 1>
+  [ 74] objcall 315 ............................. <tText.line[1]>
+  [ 77] pusharglist 1 ........................... <tText.line[1]>
+  [ 79] extcall 318 ............................. <length(tText.line[1])>
+  [ 82] pushint8 8 .............................. <8>
+  [ 84] mul ..................................... <length(tText.line[1]) * 8>
+  [ 85] pushint8 20 ............................. <20>
+  [ 87] pusharglist 4 ........................... <0, 0, length(tText.line[1]) * 8, 20>
+  [ 89] extcall 601 ............................. <rect(0, 0, length(tText.line[1]) * 8, 20)>
+  [ 92] setobjprop 601 .......................... pToolTipMem.rect = rect(0, 0, length(tText.line[1]) * 8, 20)
+  [ 95] getprop 1234 ............................ <pToolTipMem>
+  [ 98] getparam 1 .............................. <tText>
+  [100] setobjprop 560 .......................... pToolTipMem.text = tText
+  [103] getmovieprop 720 ........................ <the milliSeconds>
+  [106] setprop 1242 ............................ pToolTipID = the milliSeconds
+  [109] getparam 0 .............................. <me>
+  [111] getprop 1243 ............................ <pToolTipDel>
+  [114] pushsymb 1219 ........................... <#renderToolTip>
+  [117] getprop 1242 ............................ <pToolTipID>
+  [120] pusharglist 4 ........................... <me, pToolTipDel, #renderToolTip, pToolTipID>
+  [122] objcall 595 ............................. <me.delay(pToolTipDel, #renderToolTip, pToolTipID)>
+  [125] pusharglistnoret 1 ...................... <me.delay(pToolTipDel, #renderToolTip, pToolTipID)>
+  [127] extcall 26 .............................. return me.delay(pToolTipDel, #renderToolTip, pToolTipID)
+  [129] ret
+end
+
+on removeToolTip me, tNextID
+  [  0] getprop 1233 ............................ <pToolTipAct>
+  [  3] jmpifz [ 42] ............................ if pToolTipAct then
+  [  6] getparam 1 .............................. <tNextID>
+  [  8] pusharglist 1 ........................... <tNextID>
+  [ 10] extcall 21 .............................. <voidp(tNextID)>
+  [ 12] getprop 1242 ............................ <pToolTipID>
+  [ 15] getparam 1 .............................. <tNextID>
+  [ 17] eq ...................................... <pToolTipID = tNextID>
+  [ 18] or ...................................... <voidp(tNextID) or (pToolTipID = tNextID)>
+  [ 19] jmpifz [ 42] ............................ if voidp(tNextID) or (pToolTipID = tNextID) then
+  [ 22] pusharglist 0 ........................... <>
+  [ 24] extcall 33 .............................. <VOID>
+  [ 26] setprop 1242 ............................ pToolTipID = VOID
+  [ 29] getprop 1235 ............................ <pToolTipSpr>
+  [ 32] pushzero ................................ <0>
+  [ 33] setobjprop 1031 ......................... pToolTipSpr.visible = 0
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] pusharglistnoret 1 ...................... <1>
+  [ 40] extcall 26 .............................. return 1
+  [ 42] ret
+end
+
+on renderToolTip me, tNextID
+  [  0] getprop 1233 ............................ <pToolTipAct>
+  [  3] jmpifz [ 73] ............................ if pToolTipAct then
+  [  6] getparam 1 .............................. <tNextID>
+  [  8] getprop 1242 ............................ <pToolTipID>
+  [ 11] nteq .................................... <tNextID <> pToolTipID>
+  [ 12] getprop 1242 ............................ <pToolTipID>
+  [ 15] pusharglist 1 ........................... <pToolTipID>
+  [ 17] extcall 21 .............................. <voidp(pToolTipID)>
+  [ 19] or ...................................... <(tNextID <> pToolTipID) or voidp(pToolTipID)>
+  [ 20] jmpifz [ 28] ............................ if (tNextID <> pToolTipID) or voidp(pToolTipID) then
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 26 .............................. return 0
+  [ 28] getprop 1235 ............................ <pToolTipSpr>
+  [ 31] getmovieprop 1245 ....................... <the mouseLoc>
+  [ 34] pushint8 2 .............................. <2>
+  [ 36] inv ..................................... <-2>
+  [ 37] pushint8 15 ............................. <15>
+  [ 39] pusharglist 2 ........................... <[-2, 15]>
+  [ 41] pushlist ................................ <[-2, 15]>
+  [ 42] add ..................................... <the mouseLoc + [-2, 15]>
+  [ 43] setobjprop 555 .......................... pToolTipSpr.loc = the mouseLoc + [-2, 15]
+  [ 46] getprop 1235 ............................ <pToolTipSpr>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] setobjprop 1031 ......................... pToolTipSpr.visible = 1
+  [ 54] getparam 0 .............................. <me>
+  [ 56] getprop 1243 ............................ <pToolTipDel>
+  [ 59] pushint8 2 .............................. <2>
+  [ 61] mul ..................................... <pToolTipDel * 2>
+  [ 62] pushsymb 438 ............................ <#removeToolTip>
+  [ 65] getprop 1242 ............................ <pToolTipID>
+  [ 68] pusharglistnoret 4 ...................... <me, pToolTipDel * 2, #removeToolTip, pToolTipID>
+  [ 70] objcall 595 ............................. me.delay(pToolTipDel * 2, #removeToolTip, pToolTipID)
+  [ 73] ret
+end
+
+on setcursor me, ttype
+  [  0] getparam 1 .............................. <ttype>
+  [  2] peek 0 .................................. case ttype of
+  [  4] pusharglist 0 ........................... <>
+  [  6] extcall 33 .............................. <VOID>
+  [  8] eq
+  [  9] jmpifz [ 18] ............................ (case) VOID:
+  [ 12] pushzero ................................ <0>
+  [ 13] setparam 1 .............................. ttype = 0
+  [ 15] jmp [106]
+  [ 18] peek 0
+  [ 20] pushsymb 49 ............................. <#arrow>
+  [ 22] eq
+  [ 23] jmpifz [ 32] ............................ (case) #arrow:
+  [ 26] pushzero ................................ <0>
+  [ 27] setparam 1 .............................. ttype = 0
+  [ 29] jmp [106]
+  [ 32] peek 0
+  [ 34] pushsymb 50 ............................. <#ibeam>
+  [ 36] eq
+  [ 37] jmpifz [ 47] ............................ (case) #ibeam:
+  [ 40] pushint8 1 .............................. <1>
+  [ 42] setparam 1 .............................. ttype = 1
+  [ 44] jmp [106]
+  [ 47] peek 0
+  [ 49] pushsymb 51 ............................. <#crosshair>
+  [ 51] eq
+  [ 52] jmpifz [ 62] ............................ (case) #crosshair:
+  [ 55] pushint8 2 .............................. <2>
+  [ 57] setparam 1 .............................. ttype = 2
+  [ 59] jmp [106]
+  [ 62] peek 0
+  [ 64] pushsymb 52 ............................. <#crossbar>
+  [ 66] eq
+  [ 67] jmpifz [ 77] ............................ (case) #crossbar:
+  [ 70] pushint8 3 .............................. <3>
+  [ 72] setparam 1 .............................. ttype = 3
+  [ 74] jmp [106]
+  [ 77] peek 0
+  [ 79] pushsymb 53 ............................. <#timer>
+  [ 81] eq
+  [ 82] jmpifz [ 92] ............................ (case) #timer:
+  [ 85] pushint8 4 .............................. <4>
+  [ 87] setparam 1 .............................. ttype = 4
+  [ 89] jmp [106]
+  [ 92] peek 0
+  [ 94] pushsymb 1246 ........................... <#previous>
+  [ 97] eq
+  [ 98] jmpifz [106] ............................ (case) #previous:
+  [101] getprop 1237 ............................ <pLastCursor>
+  [104] setparam 1 .............................. ttype = pLastCursor
+  [106] pop 1 ................................... end case
+  [108] getparam 1 .............................. <ttype>
+  [110] pusharglistnoret 1 ...................... <ttype>
+  [112] extcall 47 .............................. cursor(ttype)
+  [114] getprop 1236 ............................ <pCurrCursor>
+  [117] setprop 1237 ............................ pLastCursor = pCurrCursor
+  [120] getparam 1 .............................. <ttype>
+  [122] setprop 1236 ............................ pCurrCursor = ttype
+  [125] pushint8 1 .............................. <1>
+  [127] pusharglistnoret 1 ...................... <1>
+  [129] extcall 26 .............................. return 1
+  [131] ret
+end
+
+on openNetPage me, tURL_key, tTarget
+  [  0] getparam 1 .............................. <tURL_key>
+  [  2] pusharglist 1 ........................... <tURL_key>
+  [  4] extcall 39 .............................. <stringp(tURL_key)>
+  [  6] not ..................................... <not stringp(tURL_key)>
+  [  7] jmpifz [ 15] ............................ if not stringp(tURL_key) then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 26 .............................. return 0
+  [ 15] getparam 1 .............................. <tURL_key>
+  [ 17] pusharglist 1 ........................... <tURL_key>
+  [ 19] extcall 285 ............................. <textExists(tURL_key)>
+  [ 22] jmpifz [ 39] ............................ if textExists(tURL_key) then / else
+  [ 25] getparam 1 .............................. <tURL_key>
+  [ 27] getparam 1 .............................. <tURL_key>
+  [ 29] pusharglist 2 ........................... <tURL_key, tURL_key>
+  [ 31] extcall 284 ............................. <getText(tURL_key, tURL_key)>
+  [ 34] setlocal 0 .............................. tURL = getText(tURL_key, tURL_key)
+  [ 36] jmp [ 43]
+  [ 39] getparam 1 .............................. <tURL_key>
+  [ 41] setlocal 0 .............................. tURL = tURL_key
+  [ 43] getparam 0 .............................. <me>
+  [ 45] getlocal 0 .............................. <tURL>
+  [ 47] pusharglist 2 ........................... <me, tURL>
+  [ 49] objcall 442 ............................. <me.getPredefinedURL(tURL)>
+  [ 52] setlocal 0 .............................. tURL = me.getPredefinedURL(tURL)
+  [ 54] pusharglist 0 ........................... <>
+  [ 56] extcall 33 .............................. <VOID>
+  [ 58] setlocal 1 .............................. tResolvedTarget = VOID
+  [ 60] pushzero ................................ <0>
+  [ 61] setlocal 2 .............................. tTargetIsPArent = 0
+  [ 63] getparam 2 .............................. <tTarget>
+  [ 65] pusharglist 1 ........................... <tTarget>
+  [ 67] extcall 21 .............................. <voidp(tTarget)>
+  [ 69] jmpifz [105] ............................ if voidp(tTarget) then / else
+  [ 72] pushcons 7 .............................. <"default.url.open.target">
+  [ 74] pusharglist 1 ........................... <"default.url.open.target">
+  [ 76] extcall 405 ............................. <variableExists("default.url.open.target")>
+  [ 79] jmpifz [ 98] ............................ if variableExists("default.url.open.target") then / else
+  [ 82] pushcons 7 .............................. <"default.url.open.target">
+  [ 84] pusharglist 1 ........................... <"default.url.open.target">
+  [ 86] extcall 399 ............................. <getVariable("default.url.open.target")>
+  [ 89] setlocal 1 .............................. tResolvedTarget = getVariable("default.url.open.target")
+  [ 91] pushint8 1 .............................. <1>
+  [ 93] setlocal 2 .............................. tTargetIsPArent = 1
+  [ 95] jmp [102]
+  [ 98] pushcons 8 .............................. <"_new">
+  [100] setlocal 1 .............................. tResolvedTarget = "_new"
+  [102] jmp [153]
+  [105] getparam 2 .............................. <tTarget>
+  [107] pushcons 9 .............................. <"self">
+  [109] eq ...................................... <tTarget = "self">
+  [110] getparam 2 .............................. <tTarget>
+  [112] pushcons 10 ............................. <"_self">
+  [114] eq ...................................... <tTarget = "_self">
+  [115] or ...................................... <(tTarget = "self") or (tTarget = "_self")>
+  [116] jmpifz [128] ............................ if (tTarget = "self") or (tTarget = "_self") then / else
+  [119] pusharglist 0 ........................... <>
+  [121] extcall 33 .............................. <VOID>
+  [123] setlocal 1 .............................. tResolvedTarget = VOID
+  [125] jmp [153]
+  [128] getparam 2 .............................. <tTarget>
+  [130] pushcons 8 .............................. <"_new">
+  [132] eq ...................................... <tTarget = "_new">
+  [133] getparam 2 .............................. <tTarget>
+  [135] pushcons 11 ............................. <"new">
+  [137] eq ...................................... <tTarget = "new">
+  [138] or ...................................... <(tTarget = "_new") or (tTarget = "new")>
+  [139] jmpifz [149] ............................ if (tTarget = "_new") or (tTarget = "new") then / else
+  [142] pushcons 8 .............................. <"_new">
+  [144] setlocal 1 .............................. tResolvedTarget = "_new"
+  [146] jmp [153]
+  [149] getparam 2 .............................. <tTarget>
+  [151] setlocal 1 .............................. tResolvedTarget = tTarget
+  [153] getlocal 0 .............................. <tURL>
+  [155] setlocal 3 .............................. tURLStart = tURL
+  [157] pushcons 1 .............................. <EMPTY>
+  [159] setlocal 4 .............................. tURLEnd = EMPTY
+  [161] getlocal 0 .............................. <tURL>
+  [163] pushcons 12 ............................. <"#">
+  [165] containsstr ............................. <tURL contains "#">
+  [166] jmpifz [215] ............................ if tURL contains "#" then
+  [169] getlocal 0 .............................. <tURL>
+  [171] pushint8 1 .............................. <1>
+  [173] pushcons 12 ............................. <"#">
+  [175] getlocal 0 .............................. <tURL>
+  [177] pusharglist 2 ........................... <"#", tURL>
+  [179] extcall 317 ............................. <offset("#", tURL)>
+  [182] pushint8 1 .............................. <1>
+  [184] sub ..................................... <offset("#", tURL) - 1>
+  [185] pusharglist 3 ........................... <tURL, 1, offset("#", tURL) - 1>
+  [187] extcall 750 ............................. <chars(tURL, 1, offset("#", tURL) - 1)>
+  [190] setlocal 3 .............................. tURLStart = chars(tURL, 1, offset("#", tURL) - 1)
+  [192] getlocal 0 .............................. <tURL>
+  [194] pushcons 12 ............................. <"#">
+  [196] getlocal 0 .............................. <tURL>
+  [198] pusharglist 2 ........................... <"#", tURL>
+  [200] extcall 317 ............................. <offset("#", tURL)>
+  [203] getlocal 0 .............................. <tURL>
+  [205] getobjprop 318 .......................... <tURL.length>
+  [208] pusharglist 3 ........................... <tURL, offset("#", tURL), tURL.length>
+  [210] extcall 750 ............................. <chars(tURL, offset("#", tURL), tURL.length)>
+  [213] setlocal 4 .............................. tURLEnd = chars(tURL, offset("#", tURL), tURL.length)
+  [215] pushcons 13 ............................. <"client.http.request.sourceid">
+  [217] pusharglist 1 ........................... <"client.http.request.sourceid">
+  [219] extcall 405 ............................. <variableExists("client.http.request.sourceid")>
+  [222] getlocal 2 .............................. <tTargetIsPArent>
+  [224] and ..................................... <variableExists("client.http.request.sourceid") and tTargetIsPArent>
+  [225] jmpifz [280] ............................ if variableExists("client.http.request.sourceid") and tTargetIsPArent then
+  [228] pushcons 13 ............................. <"client.http.request.sourceid">
+  [230] pusharglist 1 ........................... <"client.http.request.sourceid">
+  [232] extcall 399 ............................. <getVariable("client.http.request.sourceid")>
+  [235] pushcons 14 ............................. <"=1">
+  [237] joinstr ................................. <getVariable("client.http.request.sourceid") & "=1">
+  [238] setlocal 5 .............................. tSourceParamTxt = getVariable("client.http.request.sourceid") & "=1"
+  [240] getlocal 3 .............................. <tURLStart>
+  [242] getlocal 5 .............................. <tSourceParamTxt>
+  [244] containsstr ............................. <tURLStart contains tSourceParamTxt>
+  [245] not ..................................... <not (tURLStart contains tSourceParamTxt)>
+  [246] jmpifz [280] ............................ if not (tURLStart contains tSourceParamTxt) then
+  [249] getlocal 3 .............................. <tURLStart>
+  [251] pushcons 15 ............................. <"?">
+  [253] containsstr ............................. <tURLStart contains "?">
+  [254] jmpifz [270] ............................ if tURLStart contains "?" then / else
+  [257] getlocal 3 .............................. <tURLStart>
+  [259] pushcons 16 ............................. <"&">
+  [261] joinstr ................................. <tURLStart & "&">
+  [262] getlocal 5 .............................. <tSourceParamTxt>
+  [264] joinstr ................................. <tURLStart & "&" & tSourceParamTxt>
+  [265] setlocal 3 .............................. tURLStart = tURLStart & "&" & tSourceParamTxt
+  [267] jmp [280]
+  [270] getlocal 3 .............................. <tURLStart>
+  [272] pushcons 15 ............................. <"?">
+  [274] joinstr ................................. <tURLStart & "?">
+  [275] getlocal 5 .............................. <tSourceParamTxt>
+  [277] joinstr ................................. <tURLStart & "?" & tSourceParamTxt>
+  [278] setlocal 3 .............................. tURLStart = tURLStart & "?" & tSourceParamTxt
+  [280] getlocal 3 .............................. <tURLStart>
+  [282] getlocal 4 .............................. <tURLEnd>
+  [284] joinstr ................................. <tURLStart & tURLEnd>
+  [285] setlocal 0 .............................. tURL = tURLStart & tURLEnd
+  [287] getlocal 0 .............................. <tURL>
+  [289] pushcons 17 ............................. <"%random%">
+  [291] pushcons 18 ............................. <9999999999.0>
+  [293] pusharglist 1 ........................... <9999999999.0>
+  [295] extcall 703 ............................. <random(9999999999.0)>
+  [298] pusharglist 3 ........................... <tURL, "%random%", random(9999999999.0)>
+  [300] extcall 304 ............................. <replaceChunks(tURL, "%random%", random(9999999999.0))>
+  [303] setlocal 0 .............................. tURL = replaceChunks(tURL, "%random%", random(9999999999.0))
+  [305] getlocal 0 .............................. <tURL>
+  [307] getlocal 1 .............................. <tResolvedTarget>
+  [309] pusharglistnoret 2 ...................... <tURL, tResolvedTarget>
+  [311] extcall 105 ............................. gotoNetPage(tURL, tResolvedTarget)
+  [313] pushcons 19 ............................. <"Open page:">
+  [315] getlocal 0 .............................. <tURL>
+  [317] joinpadstr .............................. <"Open page:" && tURL>
+  [318] pushcons 20 ............................. <"target:">
+  [320] joinpadstr .............................. <"Open page:" && tURL && "target:">
+  [321] getlocal 1 .............................. <tResolvedTarget>
+  [323] joinpadstr .............................. <"Open page:" && tURL && "target:" && tResolvedTarget>
+  [324] pusharglistnoret 1 ...................... <"Open page:" && tURL && "target:" && tResolvedTarget>
+  [326] extcall 690 ............................. put "Open page:" && tURL && "target:" && tResolvedTarget
+  [329] pushint8 1 .............................. <1>
+  [331] pusharglistnoret 1 ...................... <1>
+  [333] extcall 26 .............................. return 1
+  [335] ret
+end
+
+on showLoadingBar me, tLoadID, tProps
+  [  0] pushsymb 703 ............................ <#random>
+  [  3] pushcons 21 ............................. <"loading.bar.class">
+  [  5] pusharglist 1 ........................... <"loading.bar.class">
+  [  7] extcall 175 ............................. <getClassVariable("loading.bar.class")>
+  [  9] pusharglist 2 ........................... <#random, getClassVariable("loading.bar.class")>
+  [ 11] extcall 108 ............................. <createObject(#random, getClassVariable("loading.bar.class"))>
+  [ 13] setlocal 0 .............................. tObj = createObject(#random, getClassVariable("loading.bar.class"))
+  [ 15] getlocal 0 .............................. <tObj>
+  [ 17] pushzero ................................ <0>
+  [ 18] eq ...................................... <tObj = 0>
+  [ 19] jmpifz [ 39] ............................ if tObj = 0 then
+  [ 22] getparam 0 .............................. <me>
+  [ 24] pushcons 22 ............................. <"Couldn't create loading bar instance!">
+  [ 26] pushsymb 439 ............................ <#showLoadingBar>
+  [ 29] pushsymb 41 ............................. <#major>
+  [ 31] pusharglist 4 ........................... <me, "Couldn't create loading bar instance!", #showLoadingBar, #major>
+  [ 33] extcall 40 .............................. <error(me, "Couldn't create loading bar instance!", #showLoadingBar, #major)>
+  [ 35] pusharglistnoret 1 ...................... <error(me, "Couldn't create loading bar instance!", #showLoadingBar, #major)>
+  [ 37] extcall 26 .............................. return error(me, "Couldn't create loading bar instance!", #showLoadingBar, #major)
+  [ 39] getlocal 0 .............................. <tObj>
+  [ 41] getparam 1 .............................. <tLoadID>
+  [ 43] getparam 2 .............................. <tProps>
+  [ 45] pusharglist 3 ........................... <tObj, tLoadID, tProps>
+  [ 47] objcall 479 ............................. <tObj.define(tLoadID, tProps)>
+  [ 50] not ..................................... <not tObj.define(tLoadID, tProps)>
+  [ 51] jmpifz [ 81] ............................ if not tObj.define(tLoadID, tProps) then
+  [ 54] getlocal 0 .............................. <tObj>
+  [ 56] pusharglist 1 ........................... <tObj>
+  [ 58] objcall 2 ............................... <tObj.getID()>
+  [ 60] pusharglistnoret 1 ...................... <tObj.getID()>
+  [ 62] extcall 109 ............................. removeObject(tObj.getID())
+  [ 64] getparam 0 .............................. <me>
+  [ 66] pushcons 23 ............................. <"Couldn't initialize loading bar instance!">
+  [ 68] pushsymb 439 ............................ <#showLoadingBar>
+  [ 71] pushsymb 41 ............................. <#major>
+  [ 73] pusharglist 4 ........................... <me, "Couldn't initialize loading bar instance!", #showLoadingBar, #major>
+  [ 75] extcall 40 .............................. <error(me, "Couldn't initialize loading bar instance!", #showLoadingBar, #major)>
+  [ 77] pusharglistnoret 1 ...................... <error(me, "Couldn't initialize loading bar instance!", #showLoadingBar, #major)>
+  [ 79] extcall 26 .............................. return error(me, "Couldn't initialize loading bar instance!", #showLoadingBar, #major)
+  [ 81] getlocal 0 .............................. <tObj>
+  [ 83] pusharglist 1 ........................... <tObj>
+  [ 85] objcall 2 ............................... <tObj.getID()>
+  [ 87] pusharglistnoret 1 ...................... <tObj.getID()>
+  [ 89] extcall 26 .............................. return tObj.getID()
+  [ 91] ret
+end
+
+on getUniqueID me
+  [  0] getprop 1238 ............................ <pUniqueSeed>
+  [  3] pushint8 1 .............................. <1>
+  [  5] add ..................................... <pUniqueSeed + 1>
+  [  6] setprop 1238 ............................ pUniqueSeed = pUniqueSeed + 1
+  [  9] pushcons 24 ............................. <"uid:">
+  [ 11] getprop 1238 ............................ <pUniqueSeed>
+  [ 14] joinstr ................................. <"uid:" & pUniqueSeed>
+  [ 15] pushcons 25 ............................. <":">
+  [ 17] joinstr ................................. <"uid:" & pUniqueSeed & ":">
+  [ 18] getmovieprop 720 ........................ <the milliSeconds>
+  [ 21] joinstr ................................. <"uid:" & pUniqueSeed & ":" & the milliSeconds>
+  [ 22] pusharglistnoret 1 ...................... <"uid:" & pUniqueSeed & ":" & the milliSeconds>
+  [ 24] extcall 26 .............................. return "uid:" & pUniqueSeed & ":" & the milliSeconds
+  [ 26] ret
+end
+
+on setMachineId me, tString
+  [  0] pushcons 26 ............................. <"pref.value.id">
+  [  2] pusharglist 1 ........................... <"pref.value.id">
+  [  4] extcall 399 ............................. <getVariable("pref.value.id")>
+  [  7] getparam 1 .............................. <tString>
+  [  9] pusharglistnoret 2 ...................... <getVariable("pref.value.id"), tString>
+  [ 11] extcall 782 ............................. setPref(getVariable("pref.value.id"), tString)
+  [ 14] ret
+end
+
+on getMachineID me
+  [  0] pushcons 26 ............................. <"pref.value.id">
+  [  2] pusharglist 1 ........................... <"pref.value.id">
+  [  4] extcall 399 ............................. <getVariable("pref.value.id")>
+  [  7] pusharglist 1 ........................... <getVariable("pref.value.id")>
+  [  9] extcall 1252 ............................ <getPref(getVariable("pref.value.id"))>
+  [ 12] pusharglist 1 ........................... <getPref(getVariable("pref.value.id"))>
+  [ 14] extcall 639 ............................. <string(getPref(getVariable("pref.value.id")))>
+  [ 17] setlocal 0 .............................. tStoredMachineID = string(getPref(getVariable("pref.value.id")))
+  [ 19] getlocal 0 .............................. <tStoredMachineID>
+  [ 21] pusharglistnoret 1 ...................... <tStoredMachineID>
+  [ 23] extcall 26 .............................. return tStoredMachineID
+  [ 25] ret
+end
+
+on getMoviePath me
+  [  0] pushcons 27 ............................. <"system.v1">
+  [  2] setlocal 0 .............................. tVariableID = "system.v1"
+  [  4] getlocal 0 .............................. <tVariableID>
+  [  6] pusharglist 1 ........................... <tVariableID>
+  [  8] extcall 405 ............................. <variableExists(tVariableID)>
+  [ 11] not ..................................... <not variableExists(tVariableID)>
+  [ 12] jmpifz [ 30] ............................ if not variableExists(tVariableID) then
+  [ 15] getlocal 0 .............................. <tVariableID>
+  [ 17] getmovieprop 1254 ....................... <the moviePath>
+  [ 20] pusharglist 1 ........................... <the moviePath>
+  [ 22] extcall 306 ............................. <obfuscate(the moviePath)>
+  [ 25] pusharglistnoret 2 ...................... <tVariableID, obfuscate(the moviePath)>
+  [ 27] extcall 398 ............................. setVariable(tVariableID, obfuscate(the moviePath))
+  [ 30] getlocal 0 .............................. <tVariableID>
+  [ 32] pusharglist 1 ........................... <tVariableID>
+  [ 34] extcall 399 ............................. <getVariable(tVariableID)>
+  [ 37] pusharglist 1 ........................... <getVariable(tVariableID)>
+  [ 39] extcall 103 ............................. <deobfuscate(getVariable(tVariableID))>
+  [ 41] pusharglistnoret 1 ...................... <deobfuscate(getVariable(tVariableID))>
+  [ 43] extcall 26 .............................. return deobfuscate(getVariable(tVariableID))
+  [ 45] ret
+end
+
+on getDomainPart me, tPath
+  [  0] getparam 1 .............................. <tPath>
+  [  2] pusharglist 1 ........................... <tPath>
+  [  4] extcall 21 .............................. <voidp(tPath)>
+  [  6] jmpifz [ 15] ............................ if voidp(tPath) then
+  [  9] pushcons 1 .............................. <EMPTY>
+  [ 11] pusharglistnoret 1 ...................... <EMPTY>
+  [ 13] extcall 26 .............................. return EMPTY
+  [ 15] getparam 1 .............................. <tPath>
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] pushint8 8 .............................. <8>
+  [ 21] pusharglist 3 ........................... <tPath, 1, 8>
+  [ 23] extcall 750 ............................. <chars(tPath, 1, 8)>
+  [ 26] pushcons 28 ............................. <"https://">
+  [ 28] eq ...................................... <chars(tPath, 1, 8) = "https://">
+  [ 29] jmpifz [ 51] ............................ if chars(tPath, 1, 8) = "https://" then / else
+  [ 32] getparam 1 .............................. <tPath>
+  [ 34] pushint8 9 .............................. <9>
+  [ 36] getparam 1 .............................. <tPath>
+  [ 38] getobjprop 318 .......................... <tPath.length>
+  [ 41] pusharglist 3 ........................... <tPath, 9, tPath.length>
+  [ 43] extcall 750 ............................. <chars(tPath, 9, tPath.length)>
+  [ 46] setparam 1 .............................. tPath = chars(tPath, 9, tPath.length)
+  [ 48] jmp [ 84]
+  [ 51] getparam 1 .............................. <tPath>
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] pushint8 7 .............................. <7>
+  [ 57] pusharglist 3 ........................... <tPath, 1, 7>
+  [ 59] extcall 750 ............................. <chars(tPath, 1, 7)>
+  [ 62] pushcons 29 ............................. <"http://">
+  [ 64] eq ...................................... <chars(tPath, 1, 7) = "http://">
+  [ 65] jmpifz [ 84] ............................ if chars(tPath, 1, 7) = "http://" then
+  [ 68] getparam 1 .............................. <tPath>
+  [ 70] pushint8 8 .............................. <8>
+  [ 72] getparam 1 .............................. <tPath>
+  [ 74] getobjprop 318 .......................... <tPath.length>
+  [ 77] pusharglist 3 ........................... <tPath, 8, tPath.length>
+  [ 79] extcall 750 ............................. <chars(tPath, 8, tPath.length)>
+  [ 82] setparam 1 .............................. tPath = chars(tPath, 8, tPath.length)
+  [ 84] getmovieprop 311 ........................ <the itemDelimiter>
+  [ 87] setlocal 0 .............................. tDelim = the itemDelimiter
+  [ 89] pushcons 30 ............................. <"/">
+  [ 91] setmovieprop 311 ........................ the itemDelimiter = "/"
+  [ 94] getparam 1 .............................. <tPath>
+  [ 96] pushsymb 312 ............................ <#item>
+  [ 99] pushint8 1 .............................. <1>
+  [101] pusharglist 3 ........................... <tPath, #item, 1>
+  [103] objcall 315 ............................. <tPath.item[1]>
+  [106] setparam 1 .............................. tPath = tPath.item[1]
+  [108] pushcons 31 ............................. <".">
+  [110] setmovieprop 311 ........................ the itemDelimiter = "."
+  [113] pushint8 2 .............................. <2>
+  [115] setlocal 1 .............................. tMaxItemCount = 2
+  [117] getparam 1 .............................. <tPath>
+  [119] pushcons 32 ............................. <".co.">
+  [121] containsstr ............................. <tPath contains ".co.">
+  [122] jmpifz [132] ............................ if tPath contains ".co." then
+  [125] getlocal 1 .............................. <tMaxItemCount>
+  [127] pushint8 1 .............................. <1>
+  [129] add ..................................... <tMaxItemCount + 1>
+  [130] setlocal 1 .............................. tMaxItemCount = tMaxItemCount + 1
+  [132] getparam 1 .............................. <tPath>
+  [134] pushsymb 312 ............................ <#item>
+  [137] getparam 1 .............................. <tPath>
+  [139] pushsymb 312 ............................ <#item>
+  [142] pusharglist 2 ........................... <tPath, #item>
+  [144] objcall 23 .............................. <tPath.item.count>
+  [146] getlocal 1 .............................. <tMaxItemCount>
+  [148] sub ..................................... <tPath.item.count - tMaxItemCount>
+  [149] pushint8 1 .............................. <1>
+  [151] add ..................................... <tPath.item.count - tMaxItemCount + 1>
+  [152] getparam 1 .............................. <tPath>
+  [154] pushsymb 312 ............................ <#item>
+  [157] pusharglist 2 ........................... <tPath, #item>
+  [159] objcall 23 .............................. <tPath.item.count>
+  [161] pusharglist 4 ........................... <tPath, #item, tPath.item.count - tMaxItemCount + 1, tPath.item.count>
+  [163] objcall 315 ............................. <tPath.item[tPath.item.count - tMaxItemCount + 1..tPath.item.count]>
+  [166] setparam 1 .............................. tPath = tPath.item[tPath.item.count - tMaxItemCount + 1..tPath.item.count]
+  [168] pushcons 25 ............................. <":">
+  [170] setmovieprop 311 ........................ the itemDelimiter = ":"
+  [173] getparam 1 .............................. <tPath>
+  [175] pushsymb 312 ............................ <#item>
+  [178] pushint8 1 .............................. <1>
+  [180] pusharglist 3 ........................... <tPath, #item, 1>
+  [182] objcall 315 ............................. <tPath.item[1]>
+  [185] setparam 1 .............................. tPath = tPath.item[1]
+  [187] getlocal 0 .............................. <tDelim>
+  [189] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [192] getparam 1 .............................. <tPath>
+  [194] pusharglistnoret 1 ...................... <tPath>
+  [196] extcall 26 .............................. return tPath
+  [198] ret
+end
+
+on getPredefinedURL me, tURL
+  [  0] getparam 1 .............................. <tURL>
+  [  2] pushcons 33 ............................. <"http://%predefined%/">
+  [  4] containsstr ............................. <tURL contains "http://%predefined%/">
+  [  5] jmpifz [ 92] ............................ if tURL contains "http://%predefined%/" then
+  [  8] pushcons 34 ............................. <"url.prefix">
+  [ 10] pusharglist 1 ........................... <"url.prefix">
+  [ 12] extcall 405 ............................. <variableExists("url.prefix")>
+  [ 15] jmpifz [ 74] ............................ if variableExists("url.prefix") then / else
+  [ 18] pushcons 35 ............................. <"http://%predefined%">
+  [ 20] setlocal 0 .............................. tReplace = "http://%predefined%"
+  [ 22] pushcons 34 ............................. <"url.prefix">
+  [ 24] pusharglist 1 ........................... <"url.prefix">
+  [ 26] extcall 399 ............................. <getVariable("url.prefix")>
+  [ 29] setlocal 1 .............................. tPrefix = getVariable("url.prefix")
+  [ 31] getlocal 1 .............................. <tPrefix>
+  [ 33] getlocal 1 .............................. <tPrefix>
+  [ 35] getobjprop 318 .......................... <tPrefix.length>
+  [ 38] getlocal 1 .............................. <tPrefix>
+  [ 40] getobjprop 318 .......................... <tPrefix.length>
+  [ 43] pusharglist 3 ........................... <tPrefix, tPrefix.length, tPrefix.length>
+  [ 45] extcall 750 ............................. <chars(tPrefix, tPrefix.length, tPrefix.length)>
+  [ 48] pushcons 30 ............................. <"/">
+  [ 50] eq ...................................... <chars(tPrefix, tPrefix.length, tPrefix.length) = "/">
+  [ 51] jmpifz [ 58] ............................ if chars(tPrefix, tPrefix.length, tPrefix.length) = "/" then
+  [ 54] pushcons 33 ............................. <"http://%predefined%/">
+  [ 56] setlocal 0 .............................. tReplace = "http://%predefined%/"
+  [ 58] getparam 1 .............................. <tURL>
+  [ 60] getlocal 0 .............................. <tReplace>
+  [ 62] getlocal 1 .............................. <tPrefix>
+  [ 64] pusharglist 3 ........................... <tURL, tReplace, tPrefix>
+  [ 66] extcall 304 ............................. <replaceChunks(tURL, tReplace, tPrefix)>
+  [ 69] setparam 1 .............................. tURL = replaceChunks(tURL, tReplace, tPrefix)
+  [ 71] jmp [ 92]
+  [ 74] getparam 0 .............................. <me>
+  [ 76] pushcons 36 ............................. <"URL prefix not defined, invalid link.">
+  [ 78] pushsymb 442 ............................ <#getPredefinedURL>
+  [ 81] pushsymb 718 ............................ <#minor>
+  [ 84] pusharglist 4 ........................... <me, "URL prefix not defined, invalid link.", #getPredefinedURL, #minor>
+  [ 86] extcall 40 .............................. <error(me, "URL prefix not defined, invalid link.", #getPredefinedURL, #minor)>
+  [ 88] pusharglistnoret 1 ...................... <error(me, "URL prefix not defined, invalid link.", #getPredefinedURL, #minor)>
+  [ 90] extcall 26 .............................. return error(me, "URL prefix not defined, invalid link.", #getPredefinedURL, #minor)
+  [ 92] getparam 1 .............................. <tURL>
+  [ 94] pusharglistnoret 1 ...................... <tURL>
+  [ 96] extcall 26 .............................. return tURL
+  [ 98] ret
+end
+
+on getExtVarPath me
+  [  0] pushcons 37 ............................. <"system.v2">
+  [  2] setlocal 0 .............................. tVariableID = "system.v2"
+  [  4] getlocal 0 .............................. <tVariableID>
+  [  6] pusharglist 1 ........................... <tVariableID>
+  [  8] extcall 405 ............................. <variableExists(tVariableID)>
+  [ 11] not ..................................... <not variableExists(tVariableID)>
+  [ 12] jmpifz [ 30] ............................ if not variableExists(tVariableID) then
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 395 ............................. <getVariableManager()>
+  [ 20] pushcons 38 ............................. <"external.variables.txt">
+  [ 22] pusharglist 2 ........................... <getVariableManager(), "external.variables.txt">
+  [ 24] objcall 104 ............................. <getVariableManager().GET("external.variables.txt")>
+  [ 26] pusharglistnoret 1 ...................... <getVariableManager().GET("external.variables.txt")>
+  [ 28] extcall 26 .............................. return getVariableManager().GET("external.variables.txt")
+  [ 30] getlocal 0 .............................. <tVariableID>
+  [ 32] pusharglist 1 ........................... <tVariableID>
+  [ 34] extcall 399 ............................. <getVariable(tVariableID)>
+  [ 37] pusharglist 1 ........................... <getVariable(tVariableID)>
+  [ 39] extcall 103 ............................. <deobfuscate(getVariable(tVariableID))>
+  [ 41] pusharglistnoret 1 ...................... <deobfuscate(getVariable(tVariableID))>
+  [ 43] extcall 26 .............................. return deobfuscate(getVariable(tVariableID))
+  [ 45] ret
+end
+
+on sendProcessTracking me, tStepValue
+  [  0] pushcons 39 ............................. <"Special Services::sendProcessTracking">
+  [  2] pusharglistnoret 1 ...................... <"Special Services::sendProcessTracking">
+  [  4] extcall 69 .............................. startProfilingTask("Special Services::sendProcessTracking")
+  [  6] getprop 1239 ............................ <pProcessList>
+  [  9] getparam 1 .............................. <tStepValue>
+  [ 11] pusharglistnoret 2 ...................... <pProcessList, tStepValue>
+  [ 13] objcall 135 ............................. pProcessList.add(tStepValue)
+  [ 15] getprop 1239 ............................ <pProcessList>
+  [ 18] getobjprop 23 ........................... <pProcessList.count>
+  [ 20] pushint8 25 ............................. <25>
+  [ 22] gt ...................................... <pProcessList.count > 25>
+  [ 23] jmpifz [ 36] ............................ if pProcessList.count > 25 then
+  [ 26] getprop 1239 ............................ <pProcessList>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] pusharglistnoret 2 ...................... <pProcessList, 1>
+  [ 33] objcall 572 ............................. pProcessList.deleteAt(1)
+  [ 36] getmovieprop 96 ......................... <the runMode>
+  [ 38] pushcons 3 .............................. <"Author">
+  [ 40] containsstr ............................. <the runMode contains "Author">
+  [ 41] jmpifz [ 44] ............................ if the runMode contains "Author" then
+  [ 44] getparam 1 .............................. <tStepValue>
+  [ 46] pushint8 100 ............................ <100>
+  [ 48] gt ...................................... <tStepValue > 100>
+  [ 49] jmpifz [ 58] ............................ if tStepValue > 100 then
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] pusharglistnoret 1 ...................... <1>
+  [ 56] extcall 26 .............................. return 1
+  [ 58] pushcons 40 ............................. <"processlog.url">
+  [ 60] pusharglist 1 ........................... <"processlog.url">
+  [ 62] extcall 405 ............................. <variableExists("processlog.url")>
+  [ 65] jmpifz [186] ............................ if variableExists("processlog.url") then
+  [ 68] pushcons 40 ............................. <"processlog.url">
+  [ 70] pusharglist 1 ........................... <"processlog.url">
+  [ 72] extcall 399 ............................. <getVariable("processlog.url")>
+  [ 75] pusharglist 1 ........................... <getVariable("processlog.url")>
+  [ 77] extcall 639 ............................. <string(getVariable("processlog.url"))>
+  [ 80] setlocal 0 .............................. tReportURL = string(getVariable("processlog.url"))
+  [ 82] getlocal 0 .............................. <tReportURL>
+  [ 84] pushcons 41 ............................. <"javascript">
+  [ 86] eq ...................................... <tReportURL = "javascript">
+  [ 87] jmpifz [143] ............................ if tReportURL = "javascript" then / else
+  [ 90] pushcons 42 ............................. <"javascriptLog">
+  [ 92] pusharglist 1 ........................... <"javascriptLog">
+  [ 94] extcall 190 ............................. <memberExists("javascriptLog")>
+  [ 96] not ..................................... <not memberExists("javascriptLog")>
+  [ 97] jmpifz [110] ............................ if not memberExists("javascriptLog") then
+  [100] pushcons 43 ............................. <"JavascriptLog script not found.">
+  [102] pusharglist 1 ........................... <"JavascriptLog script not found.">
+  [104] extcall 40 .............................. <error("JavascriptLog script not found.")>
+  [106] pusharglistnoret 1 ...................... <error("JavascriptLog script not found.")>
+  [108] extcall 26 .............................. return error("JavascriptLog script not found.")
+  [110] pushcons 42 ............................. <"javascriptLog">
+  [112] pusharglist 1 ........................... <"javascriptLog">
+  [114] extcall 84 .............................. <script("javascriptLog")>
+  [116] pusharglist 1 ........................... <script("javascriptLog")>
+  [118] objcall 1260 ............................ <script("javascriptLog").newJavaScriptLog()>
+  [121] setlocal 1 .............................. tJsHandler = script("javascriptLog").newJavaScriptLog()
+  [123] getlocal 1 .............................. <tJsHandler>
+  [125] pusharglist 1 ........................... <tJsHandler>
+  [127] extcall 126 ............................. <objectp(tJsHandler)>
+  [129] jmpifz [140] ............................ if objectp(tJsHandler) then
+  [132] getlocal 1 .............................. <tJsHandler>
+  [134] getparam 1 .............................. <tStepValue>
+  [136] pusharglistnoret 2 ...................... <tJsHandler, tStepValue>
+  [138] objcall 71 .............................. tJsHandler.call(tStepValue)
+  [140] jmp [186]
+  [143] getlocal 0 .............................. <tReportURL>
+  [145] pushcons 1 .............................. <EMPTY>
+  [147] nteq .................................... <tReportURL <> EMPTY>
+  [148] getlocal 0 .............................. <tReportURL>
+  [150] pusharglist 0 ........................... <>
+  [152] extcall 33 .............................. <VOID>
+  [154] nteq .................................... <tReportURL <> VOID>
+  [155] and ..................................... <(tReportURL <> EMPTY) and (tReportURL <> VOID)>
+  [156] jmpifz [186] ............................ if (tReportURL <> EMPTY) and (tReportURL <> VOID) then
+  [159] pushcons 44 ............................. <"step">
+  [161] getparam 1 .............................. <tStepValue>
+  [163] pushcons 45 ............................. <"account_id">
+  [165] pushcons 45 ............................. <"account_id">
+  [167] pusharglist 1 ........................... <"account_id">
+  [169] extcall 399 ............................. <getVariable("account_id")>
+  [172] pusharglist 4 ........................... <["step": tStepValue, "account_id": getVariable("account_id")]>
+  [174] pushproplist ............................ <["step": tStepValue, "account_id": getVariable("account_id")]>
+  [175] setlocal 2 .............................. tParams = ["step": tStepValue, "account_id": getVariable("account_id")]
+  [177] getlocal 0 .............................. <tReportURL>
+  [179] getlocal 2 .............................. <tParams>
+  [181] pusharglistnoret 2 ...................... <tReportURL, tParams>
+  [183] extcall 1261 ............................ postNetText(tReportURL, tParams)
+  [186] pushcons 39 ............................. <"Special Services::sendProcessTracking">
+  [188] pusharglistnoret 1 ...................... <"Special Services::sendProcessTracking">
+  [190] extcall 72 .............................. finishProfilingTask("Special Services::sendProcessTracking")
+  [192] ret
+end
+
+on getProcessTrackingList me
+  [  0] getprop 1239 ............................ <pProcessList>
+  [  3] pusharglistnoret 1 ...................... <pProcessList>
+  [  5] extcall 26 .............................. return pProcessList
+  [  7] ret
+end
+
+on secretDecode me, tKey
+  [  0] getparam 1 .............................. <tKey>
+  [  2] getobjprop 318 .......................... <tKey.length>
+  [  5] setlocal 0 .............................. tLength = tKey.length
+  [  7] getlocal 0 .............................. <tLength>
+  [  9] pushint8 2 .............................. <2>
+  [ 11] mod ..................................... <tLength mod 2>
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] eq ...................................... <(tLength mod 2) = 1>
+  [ 15] jmpifz [ 25] ............................ if (tLength mod 2) = 1 then
+  [ 18] getlocal 0 .............................. <tLength>
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] sub ..................................... <tLength - 1>
+  [ 23] setlocal 0 .............................. tLength = tLength - 1
+  [ 25] getparam 1 .............................. <tKey>
+  [ 27] pushsymb 316 ............................ <#char>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] getparam 1 .............................. <tKey>
+  [ 34] getobjprop 318 .......................... <tKey.length>
+  [ 37] pushint8 2 .............................. <2>
+  [ 39] div ..................................... <tKey.length / 2>
+  [ 40] pusharglist 4 ........................... <tKey, #char, 1, tKey.length / 2>
+  [ 42] objcall 315 ............................. <tKey.char[1..tKey.length / 2]>
+  [ 45] setlocal 1 .............................. tTable = tKey.char[1..tKey.length / 2]
+  [ 47] getparam 1 .............................. <tKey>
+  [ 49] pushsymb 316 ............................ <#char>
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] getparam 1 .............................. <tKey>
+  [ 56] getobjprop 318 .......................... <tKey.length>
+  [ 59] pushint8 2 .............................. <2>
+  [ 61] div ..................................... <tKey.length / 2>
+  [ 62] add ..................................... <1 + (tKey.length / 2)>
+  [ 63] getlocal 0 .............................. <tLength>
+  [ 65] pusharglist 4 ........................... <tKey, #char, 1 + (tKey.length / 2), tLength>
+  [ 67] objcall 315 ............................. <tKey.char[1 + (tKey.length / 2)..tLength]>
+  [ 70] setparam 1 .............................. tKey = tKey.char[1 + (tKey.length / 2)..tLength]
+  [ 72] pushzero ................................ <0>
+  [ 73] setlocal 2 .............................. tCheckSum = 0
+  [ 75] pushint8 1 .............................. <1>
+  [ 77] setlocal 3
+  [ 79] getlocal 3
+  [ 81] getparam 1 .............................. <tKey>
+  [ 83] getobjprop 318 .......................... <tKey.length>
+  [ 86] lteq
+  [ 87] jmpifz [218] ............................ repeat with i = 1 to tKey.length
+  [ 90] getparam 1 .............................. <tKey>
+  [ 92] pushsymb 316 ............................ <#char>
+  [ 95] getlocal 3 .............................. <i>
+  [ 97] pusharglist 3 ........................... <tKey, #char, i>
+  [ 99] objcall 315 ............................. <tKey.char[i]>
+  [102] setlocal 4 .............................. c = tKey.char[i]
+  [104] getlocal 4 .............................. <c>
+  [106] getlocal 1 .............................. <tTable>
+  [108] pusharglist 2 ........................... <c, tTable>
+  [110] extcall 317 ............................. <offset(c, tTable)>
+  [113] pushint8 1 .............................. <1>
+  [115] sub ..................................... <offset(c, tTable) - 1>
+  [116] setlocal 5 .............................. a = offset(c, tTable) - 1
+  [118] getlocal 5 .............................. <a>
+  [120] pushint8 2 .............................. <2>
+  [122] mod ..................................... <a mod 2>
+  [123] pushzero ................................ <0>
+  [124] eq ...................................... <(a mod 2) = 0>
+  [125] jmpifz [135] ............................ if (a mod 2) = 0 then
+  [128] getlocal 5 .............................. <a>
+  [130] pushint8 2 .............................. <2>
+  [132] mul ..................................... <a * 2>
+  [133] setlocal 5 .............................. a = a * 2
+  [135] getlocal 3 .............................. <i>
+  [137] pushint8 1 .............................. <1>
+  [139] sub ..................................... <i - 1>
+  [140] pushint8 3 .............................. <3>
+  [142] mod ..................................... <(i - 1) mod 3>
+  [143] pushzero ................................ <0>
+  [144] eq ...................................... <((i - 1) mod 3) = 0>
+  [145] jmpifz [155] ............................ if ((i - 1) mod 3) = 0 then
+  [148] getlocal 5 .............................. <a>
+  [150] pushint8 3 .............................. <3>
+  [152] mul ..................................... <a * 3>
+  [153] setlocal 5 .............................. a = a * 3
+  [155] getlocal 5 .............................. <a>
+  [157] pushzero ................................ <0>
+  [158] lt ...................................... <a < 0>
+  [159] jmpifz [172] ............................ if a < 0 then
+  [162] getparam 1 .............................. <tKey>
+  [164] getobjprop 318 .......................... <tKey.length>
+  [167] pushint8 2 .............................. <2>
+  [169] mod ..................................... <tKey.length mod 2>
+  [170] setlocal 5 .............................. a = tKey.length mod 2
+  [172] getlocal 2 .............................. <tCheckSum>
+  [174] getlocal 5 .............................. <a>
+  [176] add ..................................... <tCheckSum + a>
+  [177] setlocal 2 .............................. tCheckSum = tCheckSum + a
+  [179] getlocal 2 .............................. <tCheckSum>
+  [181] getlocal 5 .............................. <a>
+  [183] pushint8 2 .............................. <2>
+  [185] getlocal 3 .............................. <i>
+  [187] pushint8 1 .............................. <1>
+  [189] sub ..................................... <i - 1>
+  [190] pushint8 3 .............................. <3>
+  [192] mod ..................................... <(i - 1) mod 3>
+  [193] pushint8 8 .............................. <8>
+  [195] mul ..................................... <(i - 1) mod 3 * 8>
+  [196] pusharglist 2 ........................... <2, (i - 1) mod 3 * 8>
+  [198] extcall 1265 ............................ <power(2, (i - 1) mod 3 * 8)>
+  [201] mul ..................................... <a * power(2, (i - 1) mod 3 * 8)>
+  [202] pusharglist 2 ........................... <tCheckSum, a * power(2, (i - 1) mod 3 * 8)>
+  [204] extcall 1264 ............................ <bitXor(tCheckSum, a * power(2, (i - 1) mod 3 * 8))>
+  [207] setlocal 2 .............................. tCheckSum = bitXor(tCheckSum, a * power(2, (i - 1) mod 3 * 8))
+  [209] pushint8 1
+  [211] getlocal 3
+  [213] add
+  [214] setlocal 3
+  [216] endrepeat [ 79]
+  [218] getlocal 2 .............................. <tCheckSum>
+  [220] pusharglistnoret 1 ...................... <tCheckSum>
+  [222] extcall 26 .............................. return tCheckSum
+  [224] ret
+end
+
+on readValueFromField me, tField, tDelimiter, tSearchedKey
+  [  0] getparam 1 .............................. <tField>
+  [  2] pushzero ................................ <0>
+  [  3] getfield ................................ <field(tField)>
+  [  4] setlocal 0 .............................. tStr = field(tField)
+  [  6] getmovieprop 311 ........................ <the itemDelimiter>
+  [  9] setlocal 1 .............................. tDelim = the itemDelimiter
+  [ 11] getparam 2 .............................. <tDelimiter>
+  [ 13] pusharglist 1 ........................... <tDelimiter>
+  [ 15] extcall 21 .............................. <voidp(tDelimiter)>
+  [ 17] jmpifz [ 24] ............................ if voidp(tDelimiter) then
+  [ 20] pushcons 46 ............................. <RETURN>
+  [ 22] setparam 2 .............................. tDelimiter = RETURN
+  [ 24] getparam 2 .............................. <tDelimiter>
+  [ 26] setmovieprop 311 ........................ the itemDelimiter = tDelimiter
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] setlocal 2
+  [ 33] getlocal 2
+  [ 35] getlocal 0 .............................. <tStr>
+  [ 37] pushsymb 312 ............................ <#item>
+  [ 40] pusharglist 2 ........................... <tStr, #item>
+  [ 42] objcall 23 .............................. <tStr.item.count>
+  [ 44] lteq
+  [ 45] jmpifz [367] ............................ repeat with i = 1 to tStr.item.count
+  [ 48] getlocal 0 .............................. <tStr>
+  [ 50] pushsymb 312 ............................ <#item>
+  [ 53] getlocal 2 .............................. <i>
+  [ 55] pusharglist 3 ........................... <tStr, #item, i>
+  [ 57] objcall 315 ............................. <tStr.item[i]>
+  [ 60] setlocal 3 .............................. tPair = tStr.item[i]
+  [ 62] getlocal 3 .............................. <tPair>
+  [ 64] pushsymb 314 ............................ <#word>
+  [ 67] pushint8 1 .............................. <1>
+  [ 69] pusharglist 3 ........................... <tPair, #word, 1>
+  [ 71] objcall 313 ............................. <tPair.word[1]>
+  [ 74] pushsymb 316 ............................ <#char>
+  [ 77] pushint8 1 .............................. <1>
+  [ 79] pusharglist 3 ........................... <tPair.word[1], #char, 1>
+  [ 81] objcall 315 ............................. <tPair.word[1].char[1]>
+  [ 84] pushcons 12 ............................. <"#">
+  [ 86] nteq .................................... <tPair.word[1].char[1] <> "#">
+  [ 87] getlocal 3 .............................. <tPair>
+  [ 89] pushcons 1 .............................. <EMPTY>
+  [ 91] nteq .................................... <tPair <> EMPTY>
+  [ 92] and ..................................... <(tPair.word[1].char[1] <> "#") and (tPair <> EMPTY)>
+  [ 93] jmpifz [352] ............................ if (tPair.word[1].char[1] <> "#") and (tPair <> EMPTY) then
+  [ 96] pushcons 47 ............................. <"=">
+  [ 98] setmovieprop 311 ........................ the itemDelimiter = "="
+  [101] getlocal 3 .............................. <tPair>
+  [103] pushsymb 312 ............................ <#item>
+  [106] pushint8 1 .............................. <1>
+  [108] pusharglist 3 ........................... <tPair, #item, 1>
+  [110] objcall 313 ............................. <tPair.item[1]>
+  [113] pushsymb 314 ............................ <#word>
+  [116] pushint8 1 .............................. <1>
+  [118] getlocal 3 .............................. <tPair>
+  [120] pushsymb 312 ............................ <#item>
+  [123] pushint8 1 .............................. <1>
+  [125] pusharglist 3 ........................... <tPair, #item, 1>
+  [127] objcall 313 ............................. <tPair.item[1]>
+  [130] pushsymb 314 ............................ <#word>
+  [133] pusharglist 2 ........................... <tPair.item[1], #word>
+  [135] objcall 23 .............................. <tPair.item[1].word.count>
+  [137] pusharglist 4 ........................... <tPair.item[1], #word, 1, tPair.item[1].word.count>
+  [139] objcall 315 ............................. <tPair.item[1].word[1..tPair.item[1].word.count]>
+  [142] setlocal 4 .............................. tProp = tPair.item[1].word[1..tPair.item[1].word.count]
+  [144] getlocal 3 .............................. <tPair>
+  [146] pushsymb 312 ............................ <#item>
+  [149] pushint8 2 .............................. <2>
+  [151] getlocal 3 .............................. <tPair>
+  [153] pushsymb 312 ............................ <#item>
+  [156] pusharglist 2 ........................... <tPair, #item>
+  [158] objcall 23 .............................. <tPair.item.count>
+  [160] pusharglist 4 ........................... <tPair, #item, 2, tPair.item.count>
+  [162] objcall 315 ............................. <tPair.item[2..tPair.item.count]>
+  [165] setlocal 5 .............................. tValue = tPair.item[2..tPair.item.count]
+  [167] getlocal 5 .............................. <tValue>
+  [169] pushsymb 314 ............................ <#word>
+  [172] pushint8 1 .............................. <1>
+  [174] getlocal 5 .............................. <tValue>
+  [176] pushsymb 314 ............................ <#word>
+  [179] pusharglist 2 ........................... <tValue, #word>
+  [181] objcall 23 .............................. <tValue.word.count>
+  [183] pusharglist 4 ........................... <tValue, #word, 1, tValue.word.count>
+  [185] objcall 315 ............................. <tValue.word[1..tValue.word.count]>
+  [188] setlocal 5 .............................. tValue = tValue.word[1..tValue.word.count]
+  [190] getlocal 4 .............................. <tProp>
+  [192] getparam 3 .............................. <tSearchedKey>
+  [194] eq ...................................... <tProp = tSearchedKey>
+  [195] jmpifz [352] ............................ if tProp = tSearchedKey then
+  [198] getlocal 5 .............................. <tValue>
+  [200] pusharglist 0 ........................... <>
+  [202] extcall 1039 ............................ <SPACE>
+  [205] containsstr ............................. <tValue contains SPACE>
+  [206] not ..................................... <not (tValue contains SPACE)>
+  [207] getlocal 5 .............................. <tValue>
+  [209] pusharglist 1 ........................... <tValue>
+  [211] extcall 768 ............................. <integer(tValue)>
+  [214] pusharglist 1 ........................... <integer(tValue)>
+  [216] extcall 752 ............................. <integerp(integer(tValue))>
+  [219] and ..................................... <not (tValue contains SPACE) and integerp(integer(tValue))>
+  [220] jmpifz [263] ............................ if not (tValue contains SPACE) and integerp(integer(tValue)) then / else
+  [223] getlocal 5 .............................. <tValue>
+  [225] pusharglist 1 ........................... <tValue>
+  [227] extcall 768 ............................. <integer(tValue)>
+  [230] pusharglist 1 ........................... <integer(tValue)>
+  [232] extcall 639 ............................. <string(integer(tValue))>
+  [235] pusharglist 1 ........................... <string(integer(tValue))>
+  [237] extcall 318 ............................. <length(string(integer(tValue)))>
+  [240] getlocal 5 .............................. <tValue>
+  [242] pusharglist 1 ........................... <tValue>
+  [244] extcall 318 ............................. <length(tValue)>
+  [247] eq ...................................... <length(string(integer(tValue))) = length(tValue)>
+  [248] jmpifz [260] ............................ if length(string(integer(tValue))) = length(tValue) then
+  [251] getlocal 5 .............................. <tValue>
+  [253] pusharglist 1 ........................... <tValue>
+  [255] extcall 768 ............................. <integer(tValue)>
+  [258] setlocal 5 .............................. tValue = integer(tValue)
+  [260] jmp [287]
+  [263] getlocal 5 .............................. <tValue>
+  [265] pusharglist 1 ........................... <tValue>
+  [267] extcall 1099 ............................ <float(tValue)>
+  [270] pusharglist 1 ........................... <float(tValue)>
+  [272] extcall 1270 ............................ <floatp(float(tValue))>
+  [275] jmpifz [287] ............................ if floatp(float(tValue)) then
+  [278] getlocal 5 .............................. <tValue>
+  [280] pusharglist 1 ........................... <tValue>
+  [282] extcall 1099 ............................ <float(tValue)>
+  [285] setlocal 5 .............................. tValue = float(tValue)
+  [287] getlocal 5 .............................. <tValue>
+  [289] pusharglist 1 ........................... <tValue>
+  [291] extcall 39 .............................. <stringp(tValue)>
+  [293] jmpifz [341] ............................ if stringp(tValue) then
+  [296] pushint8 1 .............................. <1>
+  [298] setlocal 6
+  [300] getlocal 6
+  [302] getlocal 5 .............................. <tValue>
+  [304] pusharglist 1 ........................... <tValue>
+  [306] extcall 318 ............................. <length(tValue)>
+  [309] lteq
+  [310] jmpifz [341] ............................ repeat with j = 1 to length(tValue)
+  [313] getlocal 5 .............................. <tValue>
+  [315] pushsymb 316 ............................ <#char>
+  [318] getlocal 6 .............................. <j>
+  [320] pusharglist 3 ........................... <tValue, #char, j>
+  [322] objcall 315 ............................. <tValue.char[j]>
+  [325] pusharglist 1 ........................... <tValue.char[j]>
+  [327] extcall 1074 ............................ <charToNum(tValue.char[j])>
+  [330] pop 1 ................................... case charToNum(tValue.char[j]) of / end case
+  [332] pushint8 1
+  [334] getlocal 6
+  [336] add
+  [337] setlocal 6
+  [339] endrepeat [300]
+  [341] getlocal 1 .............................. <tDelim>
+  [343] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [346] getlocal 5 .............................. <tValue>
+  [348] pusharglistnoret 1 ...................... <tValue>
+  [350] extcall 26 .............................. return tValue
+  [352] getparam 2 .............................. <tDelimiter>
+  [354] setmovieprop 311 ........................ the itemDelimiter = tDelimiter
+  [357] pushint8 1
+  [359] getlocal 2
+  [361] add
+  [362] setlocal 2
+  [364] endrepeat [ 33]
+  [367] getlocal 1 .............................. <tDelim>
+  [369] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [372] pushzero ................................ <0>
+  [373] pusharglistnoret 1 ...................... <0>
+  [375] extcall 26 .............................. return 0
+  [377] ret
+end
+
+on addRandomParamToURL me, tURL
+  [  0] pushcons 48 ............................. <"randp">
+  [  2] setlocal 0 .............................. tRandomParamName = "randp"
+  [  4] pushcons 15 ............................. <"?">
+  [  6] setlocal 1 .............................. tSeparator = "?"
+  [  8] getparam 1 .............................. <tURL>
+  [ 10] pushcons 15 ............................. <"?">
+  [ 12] containsstr ............................. <tURL contains "?">
+  [ 13] jmpifz [ 20] ............................ if tURL contains "?" then
+  [ 16] pushcons 16 ............................. <"&">
+  [ 18] setlocal 1 .............................. tSeparator = "&"
+  [ 20] getparam 1 .............................. <tURL>
+  [ 22] getlocal 1 .............................. <tSeparator>
+  [ 24] joinstr ................................. <tURL & tSeparator>
+  [ 25] getlocal 0 .............................. <tRandomParamName>
+  [ 27] joinstr ................................. <tURL & tSeparator & tRandomParamName>
+  [ 28] pushint16 999 ........................... <999>
+  [ 31] pusharglist 1 ........................... <999>
+  [ 33] extcall 703 ............................. <random(999)>
+  [ 36] joinstr ................................. <tURL & tSeparator & tRandomParamName & random(999)>
+  [ 37] pushcons 14 ............................. <"=1">
+  [ 39] joinstr ................................. <tURL & tSeparator & tRandomParamName & random(999) & "=1">
+  [ 40] setparam 1 .............................. tURL = tURL & tSeparator & tRandomParamName & random(999) & "=1"
+  [ 42] getparam 1 .............................. <tURL>
+  [ 44] pusharglistnoret 1 ...................... <tURL>
+  [ 46] extcall 26 .............................. return tURL
+  [ 48] ret
+end
+
+on checkForXtra me, tXtraName
+  [  0] getmovieprop 1273 ....................... <the xtraList>
+  [  3] setlocal 0 .............................. tList = the xtraList
+  [  5] getlocal 0 .............................. <tList>
+  [  7] peek 0
+  [  9] pusharglist 1
+  [ 11] extcall 23
+  [ 13] pushint8 1
+  [ 15] peek 0
+  [ 17] peek 2
+  [ 19] lteq
+  [ 20] jmpifz [123] ............................ repeat with tXtra in tList
+  [ 23] peek 2
+  [ 25] peek 1
+  [ 27] pusharglist 2
+  [ 29] extcall 56
+  [ 31] setlocal 1
+  [ 33] pushcons 1 .............................. <EMPTY>
+  [ 35] setlocal 2 .............................. tXtraListName = EMPTY
+  [ 37] getlocal 1 .............................. <tXtra>
+  [ 39] pushsymb 722 ............................ <#name>
+  [ 42] pusharglist 2 ........................... <tXtra, #name>
+  [ 44] objcall 56 .............................. <tXtra[#name]>
+  [ 46] pusharglist 1 ........................... <tXtra[#name]>
+  [ 48] extcall 21 .............................. <voidp(tXtra[#name])>
+  [ 50] not ..................................... <not voidp(tXtra[#name])>
+  [ 51] jmpifz [ 68] ............................ if not voidp(tXtra[#name]) then / else
+  [ 54] getlocal 1 .............................. <tXtra>
+  [ 56] pushsymb 722 ............................ <#name>
+  [ 59] pusharglist 2 ........................... <tXtra, #name>
+  [ 61] objcall 56 .............................. <tXtra[#name]>
+  [ 63] setlocal 2 .............................. tXtraListName = tXtra[#name]
+  [ 65] jmp [ 96]
+  [ 68] getlocal 1 .............................. <tXtra>
+  [ 70] pushsymb 950 ............................ <#fileName>
+  [ 73] pusharglist 2 ........................... <tXtra, #fileName>
+  [ 75] objcall 56 .............................. <tXtra[#fileName]>
+  [ 77] pusharglist 1 ........................... <tXtra[#fileName]>
+  [ 79] extcall 21 .............................. <voidp(tXtra[#fileName])>
+  [ 81] not ..................................... <not voidp(tXtra[#fileName])>
+  [ 82] jmpifz [ 96] ............................ if not voidp(tXtra[#fileName]) then
+  [ 85] getlocal 1 .............................. <tXtra>
+  [ 87] pushsymb 950 ............................ <#fileName>
+  [ 90] pusharglist 2 ........................... <tXtra, #fileName>
+  [ 92] objcall 56 .............................. <tXtra[#fileName]>
+  [ 94] setlocal 2 .............................. tXtraListName = tXtra[#fileName]
+  [ 96] getlocal 2 .............................. <tXtraListName>
+  [ 98] pushcons 1 .............................. <EMPTY>
+  [100] nteq .................................... <tXtraListName <> EMPTY>
+  [101] jmpifz [118] ............................ if tXtraListName <> EMPTY then
+  [104] getlocal 2 .............................. <tXtraListName>
+  [106] getparam 1 .............................. <tXtraName>
+  [108] containsstr ............................. <tXtraListName contains tXtraName>
+  [109] jmpifz [118] ............................ if tXtraListName contains tXtraName then
+  [112] pushint8 1 .............................. <1>
+  [114] pusharglistnoret 1 ...................... <1>
+  [116] extcall 26 .............................. return 1
+  [118] pushint8 1
+  [120] add
+  [121] endrepeat [ 15]
+  [123] pop 3
+  [125] pushzero ................................ <0>
+  [126] pusharglistnoret 1 ...................... <0>
+  [128] extcall 26 .............................. return 0
+  [130] ret
+end
+
+on print me, tObj, tMsg
+  [  0] getparam 1 .............................. <tObj>
+  [  2] pusharglist 1 ........................... <tObj>
+  [  4] extcall 639 ............................. <string(tObj)>
+  [  7] setparam 1 .............................. tObj = string(tObj)
+  [  9] getparam 1 .............................. <tObj>
+  [ 11] pushsymb 314 ............................ <#word>
+  [ 14] pushint8 2 .............................. <2>
+  [ 16] getparam 1 .............................. <tObj>
+  [ 18] pushsymb 314 ............................ <#word>
+  [ 21] pusharglist 2 ........................... <tObj, #word>
+  [ 23] objcall 23 .............................. <tObj.word.count>
+  [ 25] pushint8 2 .............................. <2>
+  [ 27] sub ..................................... <tObj.word.count - 2>
+  [ 28] pusharglist 4 ........................... <tObj, #word, 2, tObj.word.count - 2>
+  [ 30] objcall 315 ............................. <tObj.word[2..tObj.word.count - 2]>
+  [ 33] setparam 1 .............................. tObj = tObj.word[2..tObj.word.count - 2]
+  [ 35] getparam 1 .............................. <tObj>
+  [ 37] pushsymb 316 ............................ <#char>
+  [ 40] pushint8 2 .............................. <2>
+  [ 42] getparam 1 .............................. <tObj>
+  [ 44] pusharglist 1 ........................... <tObj>
+  [ 46] extcall 318 ............................. <length(tObj)>
+  [ 49] pusharglist 4 ........................... <tObj, #char, 2, length(tObj)>
+  [ 51] objcall 315 ............................. <tObj.char[2..length(tObj)]>
+  [ 54] setparam 1 .............................. tObj = tObj.char[2..length(tObj)]
+  [ 56] pushcons 49 ............................. <"Print:">
+  [ 58] pushcons 46 ............................. <RETURN>
+  [ 60] joinstr ................................. <"Print:" & RETURN>
+  [ 61] pushcons 50 ............................. <TAB>
+  [ 63] joinstr ................................. <"Print:" & RETURN & TAB>
+  [ 64] pushcons 51 ............................. <"Object: ">
+  [ 66] joinpadstr .............................. <"Print:" & RETURN & TAB && "Object: ">
+  [ 67] getparam 1 .............................. <tObj>
+  [ 69] joinpadstr .............................. <"Print:" & RETURN & TAB && "Object: " && tObj>
+  [ 70] pushcons 46 ............................. <RETURN>
+  [ 72] joinstr ................................. <"Print:" & RETURN & TAB && "Object: " && tObj & RETURN>
+  [ 73] pushcons 50 ............................. <TAB>
+  [ 75] joinstr ................................. <"Print:" & RETURN & TAB && "Object: " && tObj & RETURN & TAB>
+  [ 76] pushcons 52 ............................. <"Message:">
+  [ 78] joinpadstr .............................. <"Print:" & RETURN & TAB && "Object: " && tObj & RETURN & TAB && "Message:">
+  [ 79] getparam 2 .............................. <tMsg>
+  [ 81] joinpadstr .............................. <"Print:" & RETURN & TAB && "Object: " && tObj & RETURN & TAB && "Message:" && tMsg>
+  [ 82] pusharglistnoret 1 ...................... <"Print:" & RETURN & TAB && "Object: " && tObj & RETURN & TAB && "Message:" && tMsg>
+  [ 84] extcall 690 ............................. put "Print:" & RETURN & TAB && "Object: " && tObj & RETURN & TAB && "Message:" && tMsg
+  [ 87] ret
+end
+
+on generateMachineId me, tMaxLength
+  [  0] pushcons 53 ............................. <"machine.id.white.list">
+  [  2] pusharglist 1 ........................... <"machine.id.white.list">
+  [  4] extcall 399 ............................. <getVariable("machine.id.white.list")>
+  [  7] pusharglist 1 ........................... <getVariable("machine.id.white.list")>
+  [  9] extcall 639 ............................. <string(getVariable("machine.id.white.list"))>
+  [ 12] setlocal 0 .............................. tWhiteList = string(getVariable("machine.id.white.list"))
+  [ 14] getmovieprop 720 ........................ <the milliSeconds>
+  [ 17] pusharglist 1 ........................... <the milliSeconds>
+  [ 19] extcall 639 ............................. <string(the milliSeconds)>
+  [ 22] pusharglist 0 ........................... <>
+  [ 24] thebuiltin 749 .......................... <the time>
+  [ 27] pusharglist 1 ........................... <the time>
+  [ 29] extcall 639 ............................. <string(the time)>
+  [ 32] joinstr ................................. <string(the milliSeconds) & string(the time)>
+  [ 33] pusharglist 0 ........................... <>
+  [ 35] thebuiltin 781 .......................... <the date>
+  [ 38] pusharglist 1 ........................... <the date>
+  [ 40] extcall 639 ............................. <string(the date)>
+  [ 43] joinstr ................................. <string(the milliSeconds) & string(the time) & string(the date)>
+  [ 44] setlocal 1 .............................. tRawMachineId = string(the milliSeconds) & string(the time) & string(the date)
+  [ 46] pushcons 1 .............................. <EMPTY>
+  [ 48] setlocal 2 .............................. tMachineID = EMPTY
+  [ 50] pushint8 1 .............................. <1>
+  [ 52] setlocal 3
+  [ 54] getlocal 3
+  [ 56] getlocal 1 .............................. <tRawMachineId>
+  [ 58] getobjprop 318 .......................... <tRawMachineId.length>
+  [ 61] lteq
+  [ 62] jmpifz [102] ............................ repeat with tCharNo = 1 to tRawMachineId.length
+  [ 65] getlocal 1 .............................. <tRawMachineId>
+  [ 67] getlocal 3 .............................. <tCharNo>
+  [ 69] getlocal 3 .............................. <tCharNo>
+  [ 71] pusharglist 3 ........................... <tRawMachineId, tCharNo, tCharNo>
+  [ 73] extcall 750 ............................. <chars(tRawMachineId, tCharNo, tCharNo)>
+  [ 76] setlocal 4 .............................. tChar = chars(tRawMachineId, tCharNo, tCharNo)
+  [ 78] getlocal 0 .............................. <tWhiteList>
+  [ 80] getlocal 4 .............................. <tChar>
+  [ 82] containsstr ............................. <tWhiteList contains tChar>
+  [ 83] jmpifz [ 93] ............................ if tWhiteList contains tChar then
+  [ 86] getlocal 2 .............................. <tMachineID>
+  [ 88] getlocal 4 .............................. <tChar>
+  [ 90] joinstr ................................. <tMachineID & tChar>
+  [ 91] setlocal 2 .............................. tMachineID = tMachineID & tChar
+  [ 93] pushint8 1
+  [ 95] getlocal 3
+  [ 97] add
+  [ 98] setlocal 3
+  [100] endrepeat [ 54]
+  [102] getlocal 2 .............................. <tMachineID>
+  [104] pushcons 54 ............................. <"AM">
+  [106] pushcons 1 .............................. <EMPTY>
+  [108] pusharglist 3 ........................... <tMachineID, "AM", EMPTY>
+  [110] extcall 304 ............................. <replaceChunks(tMachineID, "AM", EMPTY)>
+  [113] setlocal 2 .............................. tMachineID = replaceChunks(tMachineID, "AM", EMPTY)
+  [115] getlocal 2 .............................. <tMachineID>
+  [117] pushcons 55 ............................. <"PM">
+  [119] pushcons 1 .............................. <EMPTY>
+  [121] pusharglist 3 ........................... <tMachineID, "PM", EMPTY>
+  [123] extcall 304 ............................. <replaceChunks(tMachineID, "PM", EMPTY)>
+  [126] setlocal 2 .............................. tMachineID = replaceChunks(tMachineID, "PM", EMPTY)
+  [128] getlocal 2 .............................. <tMachineID>
+  [130] pushcons 56 ............................. <"am">
+  [132] pushcons 1 .............................. <EMPTY>
+  [134] pusharglist 3 ........................... <tMachineID, "am", EMPTY>
+  [136] extcall 304 ............................. <replaceChunks(tMachineID, "am", EMPTY)>
+  [139] setlocal 2 .............................. tMachineID = replaceChunks(tMachineID, "am", EMPTY)
+  [141] getlocal 2 .............................. <tMachineID>
+  [143] pushcons 57 ............................. <"pm">
+  [145] pushcons 1 .............................. <EMPTY>
+  [147] pusharglist 3 ........................... <tMachineID, "pm", EMPTY>
+  [149] extcall 304 ............................. <replaceChunks(tMachineID, "pm", EMPTY)>
+  [152] setlocal 2 .............................. tMachineID = replaceChunks(tMachineID, "pm", EMPTY)
+  [154] pushcons 58 ............................. <"machine.id.max.length">
+  [156] pusharglist 1 ........................... <"machine.id.max.length">
+  [158] extcall 399 ............................. <getVariable("machine.id.max.length")>
+  [161] setparam 1 .............................. tMaxLength = getVariable("machine.id.max.length")
+  [163] getlocal 2 .............................. <tMachineID>
+  [165] pushint8 1 .............................. <1>
+  [167] getparam 1 .............................. <tMaxLength>
+  [169] pusharglist 3 ........................... <tMachineID, 1, tMaxLength>
+  [171] extcall 750 ............................. <chars(tMachineID, 1, tMaxLength)>
+  [174] setlocal 2 .............................. tMachineID = chars(tMachineID, 1, tMaxLength)
+  [176] getlocal 2 .............................. <tMachineID>
+  [178] pusharglistnoret 1 ...................... <tMachineID>
+  [180] extcall 26 .............................. return tMachineID
+  [182] ret
+end
+
+on generateMachineId_ me, tMaxLength
+  [  0] getmovieprop 720 ........................ <the milliSeconds>
+  [  3] pusharglist 1 ........................... <the milliSeconds>
+  [  5] extcall 639 ............................. <string(the milliSeconds)>
+  [  8] pusharglist 0 ........................... <>
+  [ 10] thebuiltin 749 .......................... <the time>
+  [ 13] pusharglist 1 ........................... <the time>
+  [ 15] extcall 639 ............................. <string(the time)>
+  [ 18] joinstr ................................. <string(the milliSeconds) & string(the time)>
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] thebuiltin 781 .......................... <the date>
+  [ 24] pusharglist 1 ........................... <the date>
+  [ 26] extcall 639 ............................. <string(the date)>
+  [ 29] joinstr ................................. <string(the milliSeconds) & string(the time) & string(the date)>
+  [ 30] setlocal 0 .............................. tMachineID = string(the milliSeconds) & string(the time) & string(the date)
+  [ 32] pushcons 31 ............................. <".">
+  [ 34] pushcons 59 ............................. <",">
+  [ 36] pushcons 25 ............................. <":">
+  [ 38] pushcons 60 ............................. <";">
+  [ 40] pushcons 30 ............................. <"/">
+  [ 42] pushcons 61 ............................. <"\\">
+  [ 44] pushcons 56 ............................. <"am">
+  [ 46] pushcons 57 ............................. <"pm">
+  [ 48] pushcons 62 ............................. <" ">
+  [ 50] pushcons 63 ............................. <"-">
+  [ 52] pushcons 54 ............................. <"AM">
+  [ 54] pushcons 55 ............................. <"PM">
+  [ 56] pushint8 10 ............................. <10>
+  [ 58] pusharglist 1 ........................... <10>
+  [ 60] extcall 1008 ............................ <numToChar(10)>
+  [ 63] pushint8 13 ............................. <13>
+  [ 65] pusharglist 1 ........................... <13>
+  [ 67] extcall 1008 ............................ <numToChar(13)>
+  [ 70] pusharglist 14 .......................... <[".", ",", ":", ";", "/", "\\", "am", "pm", " ", "-", "AM", "PM", numToChar(10), numToChar(13)]>
+  [ 72] pushlist ................................ <[".", ",", ":", ";", "/", "\\", "am", "pm", " ", "-", "AM", "PM", numToChar(10), numToChar(13)]>
+  [ 73] setlocal 1 .............................. tLocaleDelimiters = [".", ",", ":", ";", "/", "\\", "am", "pm", " ", "-", "AM", "PM", numToChar(10), numToChar(13)]
+  [ 75] getlocal 1 .............................. <tLocaleDelimiters>
+  [ 77] peek 0
+  [ 79] pusharglist 1
+  [ 81] extcall 23
+  [ 83] pushint8 1
+  [ 85] peek 0
+  [ 87] peek 2
+  [ 89] lteq
+  [ 90] jmpifz [121] ............................ repeat with tDelimiter in tLocaleDelimiters
+  [ 93] peek 2
+  [ 95] peek 1
+  [ 97] pusharglist 2
+  [ 99] extcall 56
+  [101] setlocal 2
+  [103] getlocal 0 .............................. <tMachineID>
+  [105] getlocal 2 .............................. <tDelimiter>
+  [107] pushcons 1 .............................. <EMPTY>
+  [109] pusharglist 3 ........................... <tMachineID, tDelimiter, EMPTY>
+  [111] extcall 304 ............................. <replaceChunks(tMachineID, tDelimiter, EMPTY)>
+  [114] setlocal 0 .............................. tMachineID = replaceChunks(tMachineID, tDelimiter, EMPTY)
+  [116] pushint8 1
+  [118] add
+  [119] endrepeat [ 85]
+  [121] pop 3
+  [123] getlocal 0 .............................. <tMachineID>
+  [125] pushint8 1 .............................. <1>
+  [127] getparam 1 .............................. <tMaxLength>
+  [129] pusharglist 3 ........................... <tMachineID, 1, tMaxLength>
+  [131] extcall 750 ............................. <chars(tMachineID, 1, tMaxLength)>
+  [134] setlocal 0 .............................. tMachineID = chars(tMachineID, 1, tMaxLength)
+  [136] getlocal 0 .............................. <tMachineID>
+  [138] pusharglistnoret 1 ...................... <tMachineID>
+  [140] extcall 26 .............................. return tMachineID
+  [142] ret
+end
+
+on setExtVarPath me, tURL
+  [  0] pushcons 37 ............................. <"system.v2">
+  [  2] getparam 1 .............................. <tURL>
+  [  4] pushcons 64 ............................. <"&hash=">
+  [  6] joinstr ................................. <tURL & "&hash=">
+  [  7] getprop 1240 ............................ <pSessionHash>
+  [ 10] joinstr ................................. <tURL & "&hash=" & pSessionHash>
+  [ 11] pusharglist 1 ........................... <tURL & "&hash=" & pSessionHash>
+  [ 13] extcall 306 ............................. <obfuscate(tURL & "&hash=" & pSessionHash)>
+  [ 16] pusharglist 2 ........................... <"system.v2", obfuscate(tURL & "&hash=" & pSessionHash)>
+  [ 18] extcall 398 ............................. <setVariable("system.v2", obfuscate(tURL & "&hash=" & pSessionHash))>
+  [ 21] pusharglistnoret 1 ...................... <setVariable("system.v2", obfuscate(tURL & "&hash=" & pSessionHash))>
+  [ 23] extcall 26 .............................. return setVariable("system.v2", obfuscate(tURL & "&hash=" & pSessionHash))
+  [ 25] ret
+end
+
+on setSessionHash me, tHash
+  [  0] getparam 1 .............................. <tHash>
+  [  2] setprop 1240 ............................ pSessionHash = tHash
+  [  5] ret
+end
+
+on getSessionHash me
+  [  0] getprop 1240 ............................ <pSessionHash>
+  [  3] pusharglistnoret 1 ...................... <pSessionHash>
+  [  5] extcall 26 .............................. return pSessionHash
+  [  7] ret
+end
+
+on prepareToolTip me
+  [  0] getprop 1233 ............................ <pToolTipAct>
+  [  3] jmpifz [197] ............................ if pToolTipAct then
+  [  6] pushcons 65 ............................. <"struct.font.tooltip">
+  [  8] pusharglist 1 ........................... <"struct.font.tooltip">
+  [ 10] extcall 403 ............................. <getStructVariable("struct.font.tooltip")>
+  [ 13] setlocal 0 .............................. tFontStruct = getStructVariable("struct.font.tooltip")
+  [ 15] pushcons 66 ............................. <"ToolTip Text">
+  [ 17] pushsymb 905 ............................ <#field>
+  [ 20] pusharglist 2 ........................... <"ToolTip Text", #field>
+  [ 22] extcall 184 ............................. <createMember("ToolTip Text", #field)>
+  [ 24] pusharglist 1 ........................... <createMember("ToolTip Text", #field)>
+  [ 26] extcall 43 .............................. <member(createMember("ToolTip Text", #field))>
+  [ 28] setprop 1234 ............................ pToolTipMem = member(createMember("ToolTip Text", #field))
+  [ 31] getprop 1234 ............................ <pToolTipMem>
+  [ 34] pushsymb 1281 ........................... <#adjust>
+  [ 37] setobjprop 1000 ......................... pToolTipMem.boxType = #adjust
+  [ 40] getprop 1234 ............................ <pToolTipMem>
+  [ 43] pushzero ................................ <0>
+  [ 44] setobjprop 638 .......................... pToolTipMem.wordWrap = 0
+  [ 47] getprop 1234 ............................ <pToolTipMem>
+  [ 50] pushzero ................................ <0>
+  [ 51] pushzero ................................ <0>
+  [ 52] pushint8 10 ............................. <10>
+  [ 54] pushint8 20 ............................. <20>
+  [ 56] pusharglist 4 ........................... <0, 0, 10, 20>
+  [ 58] extcall 601 ............................. <rect(0, 0, 10, 20)>
+  [ 61] setobjprop 601 .......................... pToolTipMem.rect = rect(0, 0, 10, 20)
+  [ 64] getprop 1234 ............................ <pToolTipMem>
+  [ 67] pushint8 1 .............................. <1>
+  [ 69] setobjprop 1282 ......................... pToolTipMem.border = 1
+  [ 72] getprop 1234 ............................ <pToolTipMem>
+  [ 75] pushint8 4 .............................. <4>
+  [ 77] setobjprop 1283 ......................... pToolTipMem.margin = 4
+  [ 80] getprop 1234 ............................ <pToolTipMem>
+  [ 83] pushcons 67 ............................. <"center">
+  [ 85] setobjprop 517 .......................... pToolTipMem.alignment = "center"
+  [ 88] getprop 1234 ............................ <pToolTipMem>
+  [ 91] getlocal 0 .............................. <tFontStruct>
+  [ 93] pushsymb 640 ............................ <#font>
+  [ 96] pusharglist 2 ........................... <tFontStruct, #font>
+  [ 98] objcall 32 .............................. <tFontStruct.getaProp(#font)>
+  [100] setobjprop 640 .......................... pToolTipMem.font = tFontStruct.getaProp(#font)
+  [103] getprop 1234 ............................ <pToolTipMem>
+  [106] getlocal 0 .............................. <tFontStruct>
+  [108] pushsymb 642 ............................ <#fontSize>
+  [111] pusharglist 2 ........................... <tFontStruct, #fontSize>
+  [113] objcall 32 .............................. <tFontStruct.getaProp(#fontSize)>
+  [115] setobjprop 642 .......................... pToolTipMem.fontSize = tFontStruct.getaProp(#fontSize)
+  [118] getprop 1234 ............................ <pToolTipMem>
+  [121] getlocal 0 .............................. <tFontStruct>
+  [123] pushsymb 643 ............................ <#color>
+  [126] pusharglist 2 ........................... <tFontStruct, #color>
+  [128] objcall 32 .............................. <tFontStruct.getaProp(#color)>
+  [130] setobjprop 643 .......................... pToolTipMem.color = tFontStruct.getaProp(#color)
+  [133] getparam 0 .............................. <me>
+  [135] pusharglist 1 ........................... <me>
+  [137] objcall 2 ............................... <me.getID()>
+  [139] pusharglist 1 ........................... <me.getID()>
+  [141] extcall 257 ............................. <reserveSprite(me.getID())>
+  [144] pusharglist 1 ........................... <reserveSprite(me.getID())>
+  [146] extcall 37 .............................. <sprite(reserveSprite(me.getID()))>
+  [148] setprop 1235 ............................ pToolTipSpr = sprite(reserveSprite(me.getID()))
+  [151] getprop 1235 ............................ <pToolTipSpr>
+  [154] getprop 1234 ............................ <pToolTipMem>
+  [157] setobjprop 43 ........................... pToolTipSpr.member = pToolTipMem
+  [159] getprop 1235 ............................ <pToolTipSpr>
+  [162] pushzero ................................ <0>
+  [163] setobjprop 1031 ......................... pToolTipSpr.visible = 0
+  [166] getprop 1235 ............................ <pToolTipSpr>
+  [169] pushint32 200000000 ..................... <200000000>
+  [174] setobjprop 1034 ......................... pToolTipSpr.locZ = 200000000
+  [177] pusharglist 0 ........................... <>
+  [179] extcall 33 .............................. <VOID>
+  [181] setprop 1242 ............................ pToolTipID = VOID
+  [184] pushcons 68 ............................. <"tooltip.delay">
+  [186] pushint16 2000 .......................... <2000>
+  [189] pusharglist 2 ........................... <"tooltip.delay", 2000>
+  [191] extcall 400 ............................. <getIntVariable("tooltip.delay", 2000)>
+  [194] setprop 1243 ............................ pToolTipDel = getIntVariable("tooltip.delay", 2000)
+  [197] ret
+end
+
+on alertHook me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 1231 ............................ pCatchFlag = 1
+  [  5] getprop 1232 ............................ <pSavedHook>
+  [  8] setmovieprop 726 ........................ the alertHook = pSavedHook
+  [ 11] pushint8 1 .............................. <1>
+  [ 13] pusharglistnoret 1 ...................... <1>
+  [ 15] extcall 26 .............................. return 1
+  [ 17] ret
+end
+
+on getReceipt me, tStamp
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setlocal 0 .............................. tReceipt = []
+  [  5] pushint8 1 .............................. <1>
+  [  7] setlocal 1
+  [  9] getlocal 1
+  [ 11] getparam 1 .............................. <tStamp>
+  [ 13] getobjprop 318 .......................... <tStamp.length>
+  [ 16] lteq
+  [ 17] jmpifz [ 74] ............................ repeat with tCharNo = 1 to tStamp.length
+  [ 20] getparam 1 .............................. <tStamp>
+  [ 22] getlocal 1 .............................. <tCharNo>
+  [ 24] getlocal 1 .............................. <tCharNo>
+  [ 26] pusharglist 3 ........................... <tStamp, tCharNo, tCharNo>
+  [ 28] extcall 750 ............................. <chars(tStamp, tCharNo, tCharNo)>
+  [ 31] setlocal 2 .............................. tChar = chars(tStamp, tCharNo, tCharNo)
+  [ 33] getlocal 2 .............................. <tChar>
+  [ 35] pusharglist 1 ........................... <tChar>
+  [ 37] extcall 1074 ............................ <charToNum(tChar)>
+  [ 40] setlocal 2 .............................. tChar = charToNum(tChar)
+  [ 42] getlocal 2 .............................. <tChar>
+  [ 44] getlocal 1 .............................. <tCharNo>
+  [ 46] mul ..................................... <tChar * tCharNo>
+  [ 47] pushint32 309203 ........................ <309203>
+  [ 52] add ..................................... <(tChar * tCharNo) + 309203>
+  [ 53] setlocal 2 .............................. tChar = (tChar * tCharNo) + 309203
+  [ 55] getlocal 0 .............................. <tReceipt>
+  [ 57] getlocal 1 .............................. <tCharNo>
+  [ 59] getlocal 2 .............................. <tChar>
+  [ 61] pusharglistnoret 3 ...................... <tReceipt, tCharNo, tChar>
+  [ 63] objcall 25 .............................. tReceipt[tCharNo] = tChar
+  [ 65] pushint8 1
+  [ 67] getlocal 1
+  [ 69] add
+  [ 70] setlocal 1
+  [ 72] endrepeat [  9]
+  [ 74] getlocal 0 .............................. <tReceipt>
+  [ 76] pusharglistnoret 1 ...................... <tReceipt>
+  [ 78] extcall 26 .............................. return tReceipt
+  [ 80] ret
+end
+
+on getClientUpTime me
+  [  0] pushint8 8 .............................. <8>
+  [  2] get 0 ................................... <the long time>
+  [  4] setlocal 0 .............................. tTimeNow = the long time
+  [  6] pusharglist 0 ........................... <>
+  [  8] thebuiltin 781 .......................... <the date>
+  [ 11] setlocal 1 .............................. tDateNow = the date
+  [ 13] pushsymb 61 ............................. <#session>
+  [ 15] pusharglist 1 ........................... <#session>
+  [ 17] extcall 70 .............................. <objectExists(#session)>
+  [ 19] not ..................................... <not objectExists(#session)>
+  [ 20] jmpifz [ 28] ............................ if not objectExists(#session) then
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 26 .............................. return 0
+  [ 28] pushsymb 61 ............................. <#session>
+  [ 30] pusharglist 1 ........................... <#session>
+  [ 32] extcall 60 .............................. <getObject(#session)>
+  [ 34] pushcons 69 ............................. <"client_starttime">
+  [ 36] pusharglist 2 ........................... <getObject(#session), "client_starttime">
+  [ 38] objcall 104 ............................. <getObject(#session).GET("client_starttime")>
+  [ 40] setlocal 2 .............................. tTimeStart = getObject(#session).GET("client_starttime")
+  [ 42] pushsymb 61 ............................. <#session>
+  [ 44] pusharglist 1 ........................... <#session>
+  [ 46] extcall 60 .............................. <getObject(#session)>
+  [ 48] pushcons 70 ............................. <"client_startdate">
+  [ 50] pusharglist 2 ........................... <getObject(#session), "client_startdate">
+  [ 52] objcall 104 ............................. <getObject(#session).GET("client_startdate")>
+  [ 54] setlocal 3 .............................. tDateStart = getObject(#session).GET("client_startdate")
+  [ 56] pushzero ................................ <0>
+  [ 57] setlocal 4 .............................. tSeconds = 0
+  [ 59] getparam 0 .............................. <me>
+  [ 61] getlocal 0 .............................. <tTimeNow>
+  [ 63] pusharglist 2 ........................... <me, tTimeNow>
+  [ 65] objcall 1230 ............................ <me.getDelimiter(tTimeNow)>
+  [ 68] setlocal 5 .............................. tTimeDelimiter = me.getDelimiter(tTimeNow)
+  [ 70] getlocal 1 .............................. <tDateNow>
+  [ 72] getlocal 3 .............................. <tDateStart>
+  [ 74] nteq .................................... <tDateNow <> tDateStart>
+  [ 75] jmpifz [112] ............................ if tDateNow <> tDateStart then / else
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] setlocal 6 .............................. tDays = 1
+  [ 82] getlocal 6 .............................. <tDays>
+  [ 84] pushint8 24 ............................. <24>
+  [ 86] mul ..................................... <tDays * 24>
+  [ 87] pushint8 60 ............................. <60>
+  [ 89] mul ..................................... <tDays * 24 * 60>
+  [ 90] pushint8 60 ............................. <60>
+  [ 92] mul ..................................... <tDays * 24 * 60 * 60>
+  [ 93] getparam 0 .............................. <me>
+  [ 95] getlocal 2 .............................. <tTimeStart>
+  [ 97] getlocal 0 .............................. <tTimeNow>
+  [ 99] getlocal 5 .............................. <tTimeDelimiter>
+  [101] pusharglist 4 ........................... <me, tTimeStart, tTimeNow, tTimeDelimiter>
+  [103] objcall 1229 ............................ <me.calculateTimeDifference(tTimeStart, tTimeNow, tTimeDelimiter)>
+  [106] add ..................................... <(tDays * 24 * 60 * 60) + me.calculateTimeDifference(tTimeStart, tTimeNow, tTimeDelimiter)>
+  [107] setlocal 4 .............................. tSeconds = (tDays * 24 * 60 * 60) + me.calculateTimeDifference(tTimeStart, tTimeNow, tTimeDelimiter)
+  [109] jmp [127]
+  [112] getparam 0 .............................. <me>
+  [114] getlocal 2 .............................. <tTimeStart>
+  [116] getlocal 0 .............................. <tTimeNow>
+  [118] getlocal 5 .............................. <tTimeDelimiter>
+  [120] pusharglist 4 ........................... <me, tTimeStart, tTimeNow, tTimeDelimiter>
+  [122] objcall 1229 ............................ <me.calculateTimeDifference(tTimeStart, tTimeNow, tTimeDelimiter)>
+  [125] setlocal 4 .............................. tSeconds = me.calculateTimeDifference(tTimeStart, tTimeNow, tTimeDelimiter)
+  [127] getlocal 4 .............................. <tSeconds>
+  [129] pusharglistnoret 1 ...................... <tSeconds>
+  [131] extcall 26 .............................. return tSeconds
+  [133] ret
+end
+
+on calculateTimeDifference me, a_from, a_to, a_delimiter
+  [  0] getmovieprop 311 ........................ <the itemDelimiter>
+  [  3] setlocal 0 .............................. tItemDeLim = the itemDelimiter
+  [  5] getparam 3 .............................. <a_delimiter>
+  [  7] setmovieprop 311 ........................ the itemDelimiter = a_delimiter
+  [ 10] getparam 2 .............................. <a_to>
+  [ 12] pushsymb 312 ............................ <#item>
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] pusharglist 3 ........................... <a_to, #item, 1>
+  [ 19] objcall 315 ............................. <a_to.item[1]>
+  [ 22] pusharglist 1 ........................... <a_to.item[1]>
+  [ 24] extcall 768 ............................. <integer(a_to.item[1])>
+  [ 27] getparam 1 .............................. <a_from>
+  [ 29] pushsymb 312 ............................ <#item>
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] pusharglist 3 ........................... <a_from, #item, 1>
+  [ 36] objcall 315 ............................. <a_from.item[1]>
+  [ 39] pusharglist 1 ........................... <a_from.item[1]>
+  [ 41] extcall 768 ............................. <integer(a_from.item[1])>
+  [ 44] sub ..................................... <integer(a_to.item[1]) - integer(a_from.item[1])>
+  [ 45] setlocal 1 .............................. tHours = integer(a_to.item[1]) - integer(a_from.item[1])
+  [ 47] getparam 2 .............................. <a_to>
+  [ 49] pushsymb 312 ............................ <#item>
+  [ 52] pushint8 2 .............................. <2>
+  [ 54] pusharglist 3 ........................... <a_to, #item, 2>
+  [ 56] objcall 315 ............................. <a_to.item[2]>
+  [ 59] pusharglist 1 ........................... <a_to.item[2]>
+  [ 61] extcall 768 ............................. <integer(a_to.item[2])>
+  [ 64] getparam 1 .............................. <a_from>
+  [ 66] pushsymb 312 ............................ <#item>
+  [ 69] pushint8 2 .............................. <2>
+  [ 71] pusharglist 3 ........................... <a_from, #item, 2>
+  [ 73] objcall 315 ............................. <a_from.item[2]>
+  [ 76] pusharglist 1 ........................... <a_from.item[2]>
+  [ 78] extcall 768 ............................. <integer(a_from.item[2])>
+  [ 81] sub ..................................... <integer(a_to.item[2]) - integer(a_from.item[2])>
+  [ 82] setlocal 2 .............................. tMinutes = integer(a_to.item[2]) - integer(a_from.item[2])
+  [ 84] getparam 2 .............................. <a_to>
+  [ 86] pushsymb 312 ............................ <#item>
+  [ 89] pushint8 3 .............................. <3>
+  [ 91] pusharglist 3 ........................... <a_to, #item, 3>
+  [ 93] objcall 315 ............................. <a_to.item[3]>
+  [ 96] pusharglist 1 ........................... <a_to.item[3]>
+  [ 98] extcall 768 ............................. <integer(a_to.item[3])>
+  [101] getparam 1 .............................. <a_from>
+  [103] pushsymb 312 ............................ <#item>
+  [106] pushint8 3 .............................. <3>
+  [108] pusharglist 3 ........................... <a_from, #item, 3>
+  [110] objcall 315 ............................. <a_from.item[3]>
+  [113] pusharglist 1 ........................... <a_from.item[3]>
+  [115] extcall 768 ............................. <integer(a_from.item[3])>
+  [118] sub ..................................... <integer(a_to.item[3]) - integer(a_from.item[3])>
+  [119] setlocal 3 .............................. tSeconds = integer(a_to.item[3]) - integer(a_from.item[3])
+  [121] pushzero ................................ <0>
+  [122] setlocal 4 .............................. tAmPmMod = 0
+  [124] getparam 1 .............................. <a_from>
+  [126] pushcons 56 ............................. <"am">
+  [128] containsstr ............................. <a_from contains "am">
+  [129] getparam 1 .............................. <a_from>
+  [131] pushcons 57 ............................. <"pm">
+  [133] containsstr ............................. <a_from contains "pm">
+  [134] or ...................................... <(a_from contains "am") or (a_from contains "pm")>
+  [135] jmpifz [186] ............................ if (a_from contains "am") or (a_from contains "pm") then
+  [138] getparam 1 .............................. <a_from>
+  [140] pushcons 56 ............................. <"am">
+  [142] containsstr ............................. <a_from contains "am">
+  [143] getparam 2 .............................. <a_to>
+  [145] pushcons 57 ............................. <"pm">
+  [147] containsstr ............................. <a_to contains "pm">
+  [148] and ..................................... <(a_from contains "am") and (a_to contains "pm")>
+  [149] jmpifz [162] ............................ if (a_from contains "am") and (a_to contains "pm") then
+  [152] pushint8 12 ............................. <12>
+  [154] pushint8 60 ............................. <60>
+  [156] mul ..................................... <12 * 60>
+  [157] pushint8 60 ............................. <60>
+  [159] mul ..................................... <12 * 60 * 60>
+  [160] setlocal 4 .............................. tAmPmMod = 12 * 60 * 60
+  [162] getparam 2 .............................. <a_to>
+  [164] pushcons 56 ............................. <"am">
+  [166] containsstr ............................. <a_to contains "am">
+  [167] getparam 1 .............................. <a_from>
+  [169] pushcons 57 ............................. <"pm">
+  [171] containsstr ............................. <a_from contains "pm">
+  [172] and ..................................... <(a_to contains "am") and (a_from contains "pm")>
+  [173] jmpifz [186] ............................ if (a_to contains "am") and (a_from contains "pm") then
+  [176] pushint8 12 ............................. <12>
+  [178] pushint8 60 ............................. <60>
+  [180] mul ..................................... <12 * 60>
+  [181] pushint8 60 ............................. <60>
+  [183] mul ..................................... <12 * 60 * 60>
+  [184] setlocal 4 .............................. tAmPmMod = 12 * 60 * 60
+  [186] getlocal 0 .............................. <tItemDeLim>
+  [188] setmovieprop 311 ........................ the itemDelimiter = tItemDeLim
+  [191] getlocal 1 .............................. <tHours>
+  [193] pushint8 60 ............................. <60>
+  [195] mul ..................................... <tHours * 60>
+  [196] pushint8 60 ............................. <60>
+  [198] mul ..................................... <tHours * 60 * 60>
+  [199] getlocal 2 .............................. <tMinutes>
+  [201] pushint8 60 ............................. <60>
+  [203] mul ..................................... <tMinutes * 60>
+  [204] add ..................................... <(tHours * 60 * 60) + (tMinutes * 60)>
+  [205] getlocal 3 .............................. <tSeconds>
+  [207] add ..................................... <(tHours * 60 * 60) + (tMinutes * 60) + tSeconds>
+  [208] getlocal 4 .............................. <tAmPmMod>
+  [210] add ..................................... <(tHours * 60 * 60) + (tMinutes * 60) + tSeconds + tAmPmMod>
+  [211] pusharglistnoret 1 ...................... <(tHours * 60 * 60) + (tMinutes * 60) + tSeconds + tAmPmMod>
+  [213] extcall 26 .............................. return (tHours * 60 * 60) + (tMinutes * 60) + tSeconds + tAmPmMod
+  [215] ret
+end
+
+on getDelimiter me, a_string
+  [  0] pushcons 31 ............................. <".">
+  [  2] pushcons 59 ............................. <",">
+  [  4] pushcons 25 ............................. <":">
+  [  6] pushcons 60 ............................. <";">
+  [  8] pushcons 30 ............................. <"/">
+  [ 10] pushcons 61 ............................. <"\\">
+  [ 12] pushcons 62 ............................. <" ">
+  [ 14] pushcons 63 ............................. <"-">
+  [ 16] pushint8 10 ............................. <10>
+  [ 18] pusharglist 1 ........................... <10>
+  [ 20] extcall 1008 ............................ <numToChar(10)>
+  [ 23] pushint8 13 ............................. <13>
+  [ 25] pusharglist 1 ........................... <13>
+  [ 27] extcall 1008 ............................ <numToChar(13)>
+  [ 30] pusharglist 10 .......................... <[".", ",", ":", ";", "/", "\\", " ", "-", numToChar(10), numToChar(13)]>
+  [ 32] pushlist ................................ <[".", ",", ":", ";", "/", "\\", " ", "-", numToChar(10), numToChar(13)]>
+  [ 33] setlocal 0 .............................. tLocaleDelimiters = [".", ",", ":", ";", "/", "\\", " ", "-", numToChar(10), numToChar(13)]
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] setlocal 1
+  [ 39] getlocal 1
+  [ 41] getlocal 0 .............................. <tLocaleDelimiters>
+  [ 43] getobjprop 23 ........................... <tLocaleDelimiters.count>
+  [ 45] lteq
+  [ 46] jmpifz [109] ............................ repeat with i = 1 to tLocaleDelimiters.count
+  [ 49] getlocal 0 .............................. <tLocaleDelimiters>
+  [ 51] getlocal 1 .............................. <i>
+  [ 53] pusharglist 2 ........................... <tLocaleDelimiters, i>
+  [ 55] objcall 56 .............................. <tLocaleDelimiters[i]>
+  [ 57] getparam 1 .............................. <a_string>
+  [ 59] pusharglist 2 ........................... <tLocaleDelimiters[i], a_string>
+  [ 61] extcall 317 ............................. <offset(tLocaleDelimiters[i], a_string)>
+  [ 64] setlocal 2 .............................. tOffset = offset(tLocaleDelimiters[i], a_string)
+  [ 66] getlocal 2 .............................. <tOffset>
+  [ 68] pushzero ................................ <0>
+  [ 69] gt ...................................... <tOffset > 0>
+  [ 70] getlocal 2 .............................. <tOffset>
+  [ 72] pushint8 5 .............................. <5>
+  [ 74] lt ...................................... <tOffset < 5>
+  [ 75] and ..................................... <(tOffset > 0) and (tOffset < 5)>
+  [ 76] jmpifz [100] ............................ if (tOffset > 0) and (tOffset < 5) then
+  [ 79] getlocal 0 .............................. <tLocaleDelimiters>
+  [ 81] pusharglist 1 ........................... <tLocaleDelimiters>
+  [ 83] objcall 598 ............................. <tLocaleDelimiters.duplicate()>
+  [ 86] getlocal 1 .............................. <i>
+  [ 88] pusharglist 2 ........................... <tLocaleDelimiters.duplicate(), i>
+  [ 90] objcall 56 .............................. <tLocaleDelimiters.duplicate()[i]>
+  [ 92] setlocal 3 .............................. temp = tLocaleDelimiters.duplicate()[i]
+  [ 94] getlocal 3 .............................. <temp>
+  [ 96] pusharglistnoret 1 ...................... <temp>
+  [ 98] extcall 26 .............................. return temp
+  [100] pushint8 1
+  [102] getlocal 1
+  [104] add
+  [105] setlocal 1
+  [107] endrepeat [ 39]
+  [109] pushcons 25 ............................. <":">
+  [111] pusharglistnoret 1 ...................... <":">
+  [113] extcall 26 .............................. return ":"
+  [115] ret
+end
+
+on getValueByType me, tContent, tExpectedType
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] extcall 33 .............................. <VOID>
+  [ 27] setlocal 0 .............................. tReturnValue = VOID
+  [ 29] getparam 2 .............................. <tExpectedType>
+  [ 31] peek 0 .................................. case tExpectedType of
+  [ 33] pushsymb 639 ............................ <#string>
+  [ 36] eq
+  [ 37] jmpifz [ 52] ............................ (case) #string:
+  [ 40] getparam 1 .............................. <tContent>
+  [ 42] pusharglist 1 ........................... <tContent>
+  [ 44] extcall 639 ............................. <string(tContent)>
+  [ 47] setlocal 0 .............................. tReturnValue = string(tContent)
+  [ 49] jmp [344]
+  [ 52] peek 0
+  [ 54] pushsymb 768 ............................ <#integer>
+  [ 57] eq
+  [ 58] jmpifz [ 73] ............................ (case) #integer:
+  [ 61] getparam 1 .............................. <tContent>
+  [ 63] pusharglist 1 ........................... <tContent>
+  [ 65] extcall 768 ............................. <integer(tContent)>
+  [ 68] setlocal 0 .............................. tReturnValue = integer(tContent)
+  [ 70] jmp [344]
+  [ 73] peek 0
+  [ 75] pushsymb 616 ............................ <#symbol>
+  [ 78] eq
+  [ 79] jmpifz [ 99] ............................ (case) #symbol:
+  [ 82] getparam 1 .............................. <tContent>
+  [ 84] pusharglist 1 ........................... <tContent>
+  [ 86] extcall 639 ............................. <string(tContent)>
+  [ 89] pusharglist 1 ........................... <string(tContent)>
+  [ 91] extcall 616 ............................. <symbol(string(tContent))>
+  [ 94] setlocal 0 .............................. tReturnValue = symbol(string(tContent))
+  [ 96] jmp [344]
+  [ 99] peek 0
+  [101] pushsymb 535 ............................ <#list>
+  [104] eq
+  [105] jmpifz [210] ............................ (case) #list:
+  [108] getparam 1 .............................. <tContent>
+  [110] pusharglist 1 ........................... <tContent>
+  [112] extcall 639 ............................. <string(tContent)>
+  [115] setlocal 1 .............................. tContentStr = string(tContent)
+  [117] getlocal 1 .............................. <tContentStr>
+  [119] pushint8 1 .............................. <1>
+  [121] pushint8 1 .............................. <1>
+  [123] pusharglist 3 ........................... <tContentStr, 1, 1>
+  [125] extcall 750 ............................. <chars(tContentStr, 1, 1)>
+  [128] pushcons 71 ............................. <"[">
+  [130] nteq .................................... <chars(tContentStr, 1, 1) <> "[">
+  [131] jmpifz [143] ............................ if chars(tContentStr, 1, 1) <> "[" then
+  [134] pop 1
+  [136] pusharglist 0 ........................... <[]>
+  [138] pushlist ................................ <[]>
+  [139] pusharglistnoret 1 ...................... <[]>
+  [141] extcall 26 .............................. return []
+  [143] getlocal 1 .............................. <tContentStr>
+  [145] getlocal 1 .............................. <tContentStr>
+  [147] getobjprop 318 .......................... <tContentStr.length>
+  [150] getlocal 1 .............................. <tContentStr>
+  [152] getobjprop 318 .......................... <tContentStr.length>
+  [155] pusharglist 3 ........................... <tContentStr, tContentStr.length, tContentStr.length>
+  [157] extcall 750 ............................. <chars(tContentStr, tContentStr.length, tContentStr.length)>
+  [160] pushcons 72 ............................. <"]">
+  [162] nteq .................................... <chars(tContentStr, tContentStr.length, tContentStr.length) <> "]">
+  [163] jmpifz [175] ............................ if chars(tContentStr, tContentStr.length, tContentStr.length) <> "]" then
+  [166] pop 1
+  [168] pusharglist 0 ........................... <[]>
+  [170] pushlist ................................ <[]>
+  [171] pusharglistnoret 1 ...................... <[]>
+  [173] extcall 26 .............................. return []
+  [175] pushcons 46 ............................. <RETURN>
+  [177] getlocal 1 .............................. <tContentStr>
+  [179] pusharglist 2 ........................... <RETURN, tContentStr>
+  [181] extcall 317 ............................. <offset(RETURN, tContentStr)>
+  [184] pushint8 1 .............................. <1>
+  [186] gt ...................................... <offset(RETURN, tContentStr) > 1>
+  [187] jmpifz [199] ............................ if offset(RETURN, tContentStr) > 1 then
+  [190] pop 1
+  [192] pusharglist 0 ........................... <[]>
+  [194] pushlist ................................ <[]>
+  [195] pusharglistnoret 1 ...................... <[]>
+  [197] extcall 26 .............................. return []
+  [199] getparam 1 .............................. <tContent>
+  [201] pusharglist 1 ........................... <tContent>
+  [203] extcall 127 ............................. <value(tContent)>
+  [205] setlocal 0 .............................. tReturnValue = value(tContent)
+  [207] jmp [344]
+  [210] peek 0
+  [212] pushsymb 500 ............................ <#propList>
+  [215] eq
+  [216] jmpifz [344] ............................ (case) #propList:
+  [219] getparam 1 .............................. <tContent>
+  [221] pusharglist 1 ........................... <tContent>
+  [223] extcall 639 ............................. <string(tContent)>
+  [226] setlocal 1 .............................. tContentStr = string(tContent)
+  [228] getlocal 1 .............................. <tContentStr>
+  [230] pushint8 1 .............................. <1>
+  [232] pushint8 1 .............................. <1>
+  [234] pusharglist 3 ........................... <tContentStr, 1, 1>
+  [236] extcall 750 ............................. <chars(tContentStr, 1, 1)>
+  [239] pushcons 71 ............................. <"[">
+  [241] nteq .................................... <chars(tContentStr, 1, 1) <> "[">
+  [242] jmpifz [254] ............................ if chars(tContentStr, 1, 1) <> "[" then
+  [245] pop 1
+  [247] pusharglist 0 ........................... <[:]>
+  [249] pushproplist ............................ <[:]>
+  [250] pusharglistnoret 1 ...................... <[:]>
+  [252] extcall 26 .............................. return [:]
+  [254] getlocal 1 .............................. <tContentStr>
+  [256] getlocal 1 .............................. <tContentStr>
+  [258] getobjprop 318 .......................... <tContentStr.length>
+  [261] getlocal 1 .............................. <tContentStr>
+  [263] getobjprop 318 .......................... <tContentStr.length>
+  [266] pusharglist 3 ........................... <tContentStr, tContentStr.length, tContentStr.length>
+  [268] extcall 750 ............................. <chars(tContentStr, tContentStr.length, tContentStr.length)>
+  [271] pushcons 72 ............................. <"]">
+  [273] nteq .................................... <chars(tContentStr, tContentStr.length, tContentStr.length) <> "]">
+  [274] jmpifz [286] ............................ if chars(tContentStr, tContentStr.length, tContentStr.length) <> "]" then
+  [277] pop 1
+  [279] pusharglist 0 ........................... <[:]>
+  [281] pushproplist ............................ <[:]>
+  [282] pusharglistnoret 1 ...................... <[:]>
+  [284] extcall 26 .............................. return [:]
+  [286] pushcons 46 ............................. <RETURN>
+  [288] getlocal 1 .............................. <tContentStr>
+  [290] pusharglist 2 ........................... <RETURN, tContentStr>
+  [292] extcall 317 ............................. <offset(RETURN, tContentStr)>
+  [295] pushint8 1 .............................. <1>
+  [297] gt ...................................... <offset(RETURN, tContentStr) > 1>
+  [298] jmpifz [310] ............................ if offset(RETURN, tContentStr) > 1 then
+  [301] pop 1
+  [303] pusharglist 0 ........................... <[:]>
+  [305] pushproplist ............................ <[:]>
+  [306] pusharglistnoret 1 ...................... <[:]>
+  [308] extcall 26 .............................. return [:]
+  [310] pushcons 25 ............................. <":">
+  [312] getlocal 1 .............................. <tContentStr>
+  [314] pusharglist 2 ........................... <":", tContentStr>
+  [316] extcall 317 ............................. <offset(":", tContentStr)>
+  [319] pushzero ................................ <0>
+  [320] eq ...................................... <offset(":", tContentStr) = 0>
+  [321] jmpifz [333] ............................ if offset(":", tContentStr) = 0 then
+  [324] pop 1
+  [326] pusharglist 0 ........................... <[:]>
+  [328] pushproplist ............................ <[:]>
+  [329] pusharglistnoret 1 ...................... <[:]>
+  [331] extcall 26 .............................. return [:]
+  [333] getparam 1 .............................. <tContent>
+  [335] pusharglist 1 ........................... <tContent>
+  [337] extcall 127 ............................. <value(tContent)>
+  [339] setlocal 0 .............................. tReturnValue = value(tContent)
+  [341] jmp [344]
+  [344] pop 1 ................................... end case
+  [346] getlocal 0 .............................. <tReturnValue>
+  [348] pusharglistnoret 1 ...................... <tReturnValue>
+  [350] extcall 26 .............................. return tReturnValue
+  [352] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

@@ -1,0 +1,2468 @@
+property pUpdateTimeout, pQueueTimeout, pPlayTimeout, pPreviewChannel, pSongChannels, pSongChannelsInUse, pPlaylistStack, pSilentSampleName
+
+on construct me
+  [  0] pushcons 0 .............................. <"song player loop update">
+  [  2] setprop 799 ............................. pUpdateTimeout = "song player loop update"
+  [  5] pushcons 1 .............................. <"song queue timeout">
+  [  7] setprop 800 ............................. pQueueTimeout = "song queue timeout"
+  [ 10] pushcons 2 .............................. <"song play timeout">
+  [ 12] setprop 801 ............................. pPlayTimeout = "song play timeout"
+  [ 15] pushint8 5 .............................. <5>
+  [ 17] setprop 802 ............................. pPreviewChannel = 5
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] pushint8 2 .............................. <2>
+  [ 24] pushint8 3 .............................. <3>
+  [ 26] pushint8 4 .............................. <4>
+  [ 28] pusharglist 4 ........................... <[1, 2, 3, 4]>
+  [ 30] pushlist ................................ <[1, 2, 3, 4]>
+  [ 31] setprop 803 ............................. pSongChannels = [1, 2, 3, 4]
+  [ 34] pusharglist 0 ........................... <[]>
+  [ 36] pushlist ................................ <[]>
+  [ 37] setprop 804 ............................. pSongChannelsInUse = []
+  [ 40] pushcons 3 .............................. <"sound_machine_sample_0">
+  [ 42] setprop 805 ............................. pSilentSampleName = "sound_machine_sample_0"
+  [ 45] pusharglist 0 ........................... <[:]>
+  [ 47] pushproplist ............................ <[:]>
+  [ 48] setprop 806 ............................. pPlaylistStack = [:]
+  [ 51] ret
+end
+
+on deconstruct me
+  [  0] getprop 799 ............................. <pUpdateTimeout>
+  [  3] pusharglist 1 ........................... <pUpdateTimeout>
+  [  5] extcall 148 ............................. <timeoutExists(pUpdateTimeout)>
+  [  7] jmpifz [ 17] ............................ if timeoutExists(pUpdateTimeout) then
+  [ 10] getprop 799 ............................. <pUpdateTimeout>
+  [ 13] pusharglistnoret 1 ...................... <pUpdateTimeout>
+  [ 15] extcall 149 ............................. removeTimeout(pUpdateTimeout)
+  [ 17] getprop 800 ............................. <pQueueTimeout>
+  [ 20] pusharglist 1 ........................... <pQueueTimeout>
+  [ 22] extcall 148 ............................. <timeoutExists(pQueueTimeout)>
+  [ 24] jmpifz [ 34] ............................ if timeoutExists(pQueueTimeout) then
+  [ 27] getprop 800 ............................. <pQueueTimeout>
+  [ 30] pusharglistnoret 1 ...................... <pQueueTimeout>
+  [ 32] extcall 149 ............................. removeTimeout(pQueueTimeout)
+  [ 34] getprop 801 ............................. <pPlayTimeout>
+  [ 37] pusharglist 1 ........................... <pPlayTimeout>
+  [ 39] extcall 148 ............................. <timeoutExists(pPlayTimeout)>
+  [ 41] jmpifz [ 51] ............................ if timeoutExists(pPlayTimeout) then
+  [ 44] getprop 801 ............................. <pPlayTimeout>
+  [ 47] pusharglistnoret 1 ...................... <pPlayTimeout>
+  [ 49] extcall 149 ............................. removeTimeout(pPlayTimeout)
+  [ 51] ret
+end
+
+on startSong me, tStackIndex, tSongData, tLoop
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 2 .............................. <tSongData>
+  [  4] pusharglist 2 ........................... <me, tSongData>
+  [  6] objcall 513 ............................. <me.getSongLength(tSongData)>
+  [  9] setlocal 0 .............................. tSongLength = me.getSongLength(tSongData)
+  [ 11] pushzero ................................ <0>
+  [ 12] setlocal 1 .............................. tOffset = 0
+  [ 14] getparam 2 .............................. <tSongData>
+  [ 16] pushsymb 386 ............................ <#offset>
+  [ 19] pusharglist 2 ........................... <tSongData, #offset>
+  [ 21] objcall 202 ............................. <tSongData[#offset]>
+  [ 23] pusharglist 1 ........................... <tSongData[#offset]>
+  [ 25] extcall 201 ............................. <voidp(tSongData[#offset])>
+  [ 27] not ..................................... <not voidp(tSongData[#offset])>
+  [ 28] jmpifz [ 45] ............................ if not voidp(tSongData[#offset]) then
+  [ 31] getparam 2 .............................. <tSongData>
+  [ 33] pushsymb 386 ............................ <#offset>
+  [ 36] pusharglist 2 ........................... <tSongData, #offset>
+  [ 38] objcall 202 ............................. <tSongData[#offset]>
+  [ 40] pushint8 100 ............................ <100>
+  [ 42] div ..................................... <tSongData[#offset] / 100>
+  [ 43] setlocal 1 .............................. tOffset = tSongData[#offset] / 100
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] setlocal 2 .............................. tID = 1
+  [ 49] getparam 0 .............................. <me>
+  [ 51] getparam 1 .............................. <tStackIndex>
+  [ 53] pushsymb 208 ............................ <#length>
+  [ 55] getlocal 0 .............................. <tSongLength>
+  [ 57] pushsymb 203 ............................ <#id>
+  [ 59] getlocal 2 .............................. <tID>
+  [ 61] pusharglist 4 ........................... <[#length: tSongLength, #id: tID]>
+  [ 63] pushproplist ............................ <[#length: tSongLength, #id: tID]>
+  [ 64] pusharglist 1 ........................... <[[#length: tSongLength, #id: tID]]>
+  [ 66] pushlist ................................ <[[#length: tSongLength, #id: tID]]>
+  [ 67] getlocal 1 .............................. <tOffset>
+  [ 69] getparam 3 .............................. <tLoop>
+  [ 71] pusharglist 5 ........................... <me, tStackIndex, [[#length: tSongLength, #id: tID]], tOffset, tLoop>
+  [ 73] objcall 620 ............................. <me.initPlaylist(tStackIndex, [[#length: tSongLength, #id: tID]], tOffset, tLoop)>
+  [ 76] not ..................................... <not me.initPlaylist(tStackIndex, [[#length: tSongLength, #id: tID]], tOffset, tLoop)>
+  [ 77] jmpifz [ 85] ............................ if not me.initPlaylist(tStackIndex, [[#length: tSongLength, #id: tID]], tOffset, tLoop) then
+  [ 80] pushzero ................................ <0>
+  [ 81] pusharglistnoret 1 ...................... <0>
+  [ 83] extcall 142 ............................. return 0
+  [ 85] getparam 0 .............................. <me>
+  [ 87] getlocal 2 .............................. <tID>
+  [ 89] getparam 2 .............................. <tSongData>
+  [ 91] pusharglist 3 ........................... <me, tID, tSongData>
+  [ 93] objcall 636 ............................. <me.updatePlaylistSong(tID, tSongData)>
+  [ 96] pusharglistnoret 1 ...................... <me.updatePlaylistSong(tID, tSongData)>
+  [ 98] extcall 142 ............................. return me.updatePlaylistSong(tID, tSongData)
+  [100] ret
+end
+
+on stopSong me, tStackIndex, tResetPlaylist
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 784 ............................. <me.getIsTopInstance(tStackIndex)>
+  [  9] jmpifz [160] ............................ if me.getIsTopInstance(tStackIndex) then / else
+  [ 12] getprop 800 ............................. <pQueueTimeout>
+  [ 15] pusharglist 1 ........................... <pQueueTimeout>
+  [ 17] extcall 148 ............................. <timeoutExists(pQueueTimeout)>
+  [ 19] jmpifz [ 29] ............................ if timeoutExists(pQueueTimeout) then
+  [ 22] getprop 800 ............................. <pQueueTimeout>
+  [ 25] pusharglistnoret 1 ...................... <pQueueTimeout>
+  [ 27] extcall 149 ............................. removeTimeout(pQueueTimeout)
+  [ 29] getprop 801 ............................. <pPlayTimeout>
+  [ 32] pusharglist 1 ........................... <pPlayTimeout>
+  [ 34] extcall 148 ............................. <timeoutExists(pPlayTimeout)>
+  [ 36] jmpifz [ 46] ............................ if timeoutExists(pPlayTimeout) then
+  [ 39] getprop 801 ............................. <pPlayTimeout>
+  [ 42] pusharglistnoret 1 ...................... <pPlayTimeout>
+  [ 44] extcall 149 ............................. removeTimeout(pPlayTimeout)
+  [ 46] getprop 799 ............................. <pUpdateTimeout>
+  [ 49] pusharglist 1 ........................... <pUpdateTimeout>
+  [ 51] extcall 148 ............................. <timeoutExists(pUpdateTimeout)>
+  [ 53] jmpifz [ 63] ............................ if timeoutExists(pUpdateTimeout) then
+  [ 56] getprop 799 ............................. <pUpdateTimeout>
+  [ 59] pusharglistnoret 1 ...................... <pUpdateTimeout>
+  [ 61] extcall 149 ............................. removeTimeout(pUpdateTimeout)
+  [ 63] getprop 804 ............................. <pSongChannelsInUse>
+  [ 66] peek 0
+  [ 68] pusharglist 1
+  [ 70] extcall 200
+  [ 72] pushint8 1
+  [ 74] peek 0
+  [ 76] peek 2
+  [ 78] lteq
+  [ 79] jmpifz [128] ............................ repeat with tChannel in pSongChannelsInUse
+  [ 82] peek 2
+  [ 84] peek 1
+  [ 86] pusharglist 2
+  [ 88] extcall 202
+  [ 90] setlocal 0
+  [ 92] getlocal 0 .............................. <tChannel>
+  [ 94] pushint8 1 .............................. <1>
+  [ 96] gteq .................................... <tChannel >= 1>
+  [ 97] getlocal 0 .............................. <tChannel>
+  [ 99] getprop 803 ............................. <pSongChannels>
+  [102] getobjprop 200 .......................... <pSongChannels.count>
+  [104] lteq .................................... <tChannel <= pSongChannels.count>
+  [105] and ..................................... <(tChannel >= 1) and (tChannel <= pSongChannels.count)>
+  [106] jmpifz [123] ............................ if (tChannel >= 1) and (tChannel <= pSongChannels.count) then
+  [109] getprop 803 ............................. <pSongChannels>
+  [112] getlocal 0 .............................. <tChannel>
+  [114] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [116] objcall 202 ............................. <pSongChannels[tChannel]>
+  [118] pusharglistnoret 1 ...................... <pSongChannels[tChannel]>
+  [120] extcall 807 ............................. stopSoundChannel(pSongChannels[tChannel])
+  [123] pushint8 1
+  [125] add
+  [126] endrepeat [ 74]
+  [128] pop 3
+  [130] pusharglist 0 ........................... <[]>
+  [132] pushlist ................................ <[]>
+  [133] setprop 804 ............................. pSongChannelsInUse = []
+  [136] getparam 2 .............................. <tResetPlaylist>
+  [138] jmpifz [157] ............................ if tResetPlaylist then
+  [141] getparam 0 .............................. <me>
+  [143] getparam 1 .............................. <tStackIndex>
+  [145] pusharglistnoret 2 ...................... <me, tStackIndex>
+  [147] objcall 786 ............................. me.removePlaylistInstance(tStackIndex)
+  [150] getparam 0 .............................. <me>
+  [152] pusharglistnoret 1 ...................... <me>
+  [154] objcall 797 ............................. me.checkLoopData()
+  [157] jmp [174]
+  [160] getparam 2 .............................. <tResetPlaylist>
+  [162] jmpifz [174] ............................ if tResetPlaylist then
+  [165] getparam 0 .............................. <me>
+  [167] getparam 1 .............................. <tStackIndex>
+  [169] pusharglistnoret 2 ...................... <me, tStackIndex>
+  [171] objcall 786 ............................. me.removePlaylistInstance(tStackIndex)
+  [174] pushint8 1 .............................. <1>
+  [176] pusharglistnoret 1 ...................... <1>
+  [178] extcall 142 ............................. return 1
+  [180] ret
+end
+
+on initPlaylist me, tStackIndex, tSongList, tPlayTime, tLoop
+  [  0] getparam 2 .............................. <tSongList>
+  [  2] pusharglist 1 ........................... <tSongList>
+  [  4] extcall 401 ............................. <ilk(tSongList)>
+  [  7] pushsymb 722 ............................ <#list>
+  [ 10] nteq .................................... <ilk(tSongList) <> #list>
+  [ 11] jmpifz [ 31] ............................ if ilk(tSongList) <> #list then
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushcons 4 .............................. <"Invalid data">
+  [ 18] pushsymb 620 ............................ <#initPlaylist>
+  [ 21] pushsymb 222 ............................ <#major>
+  [ 23] pusharglist 4 ........................... <me, "Invalid data", #initPlaylist, #major>
+  [ 25] extcall 220 ............................. <error(me, "Invalid data", #initPlaylist, #major)>
+  [ 27] pusharglistnoret 1 ...................... <error(me, "Invalid data", #initPlaylist, #major)>
+  [ 29] extcall 142 ............................. return error(me, "Invalid data", #initPlaylist, #major)
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pusharglist 1 ........................... <me>
+  [ 35] objcall 785 ............................. <me.getTopInstanceIndex()>
+  [ 38] setlocal 0 .............................. tTopIndex = me.getTopInstanceIndex()
+  [ 40] getlocal 0 .............................. <tTopIndex>
+  [ 42] getparam 1 .............................. <tStackIndex>
+  [ 44] lteq .................................... <tTopIndex <= tStackIndex>
+  [ 45] jmpifz [ 57] ............................ if tTopIndex <= tStackIndex then
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getlocal 0 .............................. <tTopIndex>
+  [ 52] pushzero ................................ <0>
+  [ 53] pusharglistnoret 3 ...................... <me, tTopIndex, 0>
+  [ 55] objcall 86 .............................. me.stopSong(tTopIndex, 0)
+  [ 57] getparam 4 .............................. <tLoop>
+  [ 59] pusharglist 1 ........................... <tLoop>
+  [ 61] extcall 201 ............................. <voidp(tLoop)>
+  [ 63] jmpifz [ 70] ............................ if voidp(tLoop) then
+  [ 66] pushint8 1 .............................. <1>
+  [ 68] setparam 4 .............................. tLoop = 1
+  [ 70] getparam 0 .............................. <me>
+  [ 72] getparam 1 .............................. <tStackIndex>
+  [ 74] pusharglistnoret 2 ...................... <me, tStackIndex>
+  [ 76] objcall 786 ............................. me.removePlaylistInstance(tStackIndex)
+  [ 79] getparam 0 .............................. <me>
+  [ 81] getparam 1 .............................. <tStackIndex>
+  [ 83] pusharglist 2 ........................... <me, tStackIndex>
+  [ 85] objcall 787 ............................. <me.createPlaylistInstance(tStackIndex)>
+  [ 88] setlocal 1 .............................. tPlaylistInstance = me.createPlaylistInstance(tStackIndex)
+  [ 90] getparam 2 .............................. <tSongList>
+  [ 92] peek 0
+  [ 94] pusharglist 1
+  [ 96] extcall 200
+  [ 98] pushint8 1
+  [100] peek 0
+  [102] peek 2
+  [104] lteq
+  [105] jmpifz [300] ............................ repeat with tSong in tSongList
+  [108] peek 2
+  [110] peek 1
+  [112] pusharglist 2
+  [114] extcall 202
+  [116] setlocal 2
+  [118] getlocal 2 .............................. <tSong>
+  [120] pusharglist 1 ........................... <tSong>
+  [122] extcall 401 ............................. <ilk(tSong)>
+  [125] pushsymb 402 ............................ <#propList>
+  [128] nteq .................................... <ilk(tSong) <> #propList>
+  [129] jmpifz [162] ............................ if ilk(tSong) <> #propList then
+  [132] getlocal 1 .............................. <tPlaylistInstance>
+  [134] pushsymb 809 ............................ <#songList>
+  [137] pusharglist 0 ........................... <[]>
+  [139] pushlist ................................ <[]>
+  [140] pusharglistnoret 3 ...................... <tPlaylistInstance, #songList, []>
+  [142] objcall 287 ............................. tPlaylistInstance[#songList] = []
+  [145] getparam 0 .............................. <me>
+  [147] pushcons 4 .............................. <"Invalid data">
+  [149] pushsymb 620 ............................ <#initPlaylist>
+  [152] pushsymb 222 ............................ <#major>
+  [154] pusharglist 4 ........................... <me, "Invalid data", #initPlaylist, #major>
+  [156] extcall 220 ............................. <error(me, "Invalid data", #initPlaylist, #major)>
+  [158] pusharglistnoret 1 ...................... <error(me, "Invalid data", #initPlaylist, #major)>
+  [160] extcall 142 ............................. return error(me, "Invalid data", #initPlaylist, #major)
+  [162] getlocal 2 .............................. <tSong>
+  [164] pushsymb 208 ............................ <#length>
+  [166] pusharglist 2 ........................... <tSong, #length>
+  [168] objcall 202 ............................. <tSong[#length]>
+  [170] pusharglist 1 ........................... <tSong[#length]>
+  [172] extcall 201 ............................. <voidp(tSong[#length])>
+  [174] getlocal 2 .............................. <tSong>
+  [176] pushsymb 203 ............................ <#id>
+  [178] pusharglist 2 ........................... <tSong, #id>
+  [180] objcall 202 ............................. <tSong[#id]>
+  [182] pusharglist 1 ........................... <tSong[#id]>
+  [184] extcall 201 ............................. <voidp(tSong[#id])>
+  [186] or ...................................... <voidp(tSong[#length]) or voidp(tSong[#id])>
+  [187] jmpifz [220] ............................ if voidp(tSong[#length]) or voidp(tSong[#id]) then
+  [190] getlocal 1 .............................. <tPlaylistInstance>
+  [192] pushsymb 809 ............................ <#songList>
+  [195] pusharglist 0 ........................... <[]>
+  [197] pushlist ................................ <[]>
+  [198] pusharglistnoret 3 ...................... <tPlaylistInstance, #songList, []>
+  [200] objcall 287 ............................. tPlaylistInstance[#songList] = []
+  [203] getparam 0 .............................. <me>
+  [205] pushcons 4 .............................. <"Invalid data">
+  [207] pushsymb 620 ............................ <#initPlaylist>
+  [210] pushsymb 222 ............................ <#major>
+  [212] pusharglist 4 ........................... <me, "Invalid data", #initPlaylist, #major>
+  [214] extcall 220 ............................. <error(me, "Invalid data", #initPlaylist, #major)>
+  [216] pusharglistnoret 1 ...................... <error(me, "Invalid data", #initPlaylist, #major)>
+  [218] extcall 142 ............................. return error(me, "Invalid data", #initPlaylist, #major)
+  [220] getparam 4 .............................. <tLoop>
+  [222] not ..................................... <not tLoop>
+  [223] jmpifz [260] ............................ if not tLoop then
+  [226] getlocal 2 .............................. <tSong>
+  [228] pushsymb 208 ............................ <#length>
+  [230] pusharglist 2 ........................... <tSong, #length>
+  [232] objcall 202 ............................. <tSong[#length]>
+  [234] pushint8 100 ............................ <100>
+  [236] div ..................................... <tSong[#length] / 100>
+  [237] setlocal 3 .............................. tSongLength = tSong[#length] / 100
+  [239] getparam 3 .............................. <tPlayTime>
+  [241] getlocal 3 .............................. <tSongLength>
+  [243] gteq .................................... <tPlayTime >= tSongLength>
+  [244] jmpifz [260] ............................ if tPlayTime >= tSongLength then
+  [247] getparam 3 .............................. <tPlayTime>
+  [249] getlocal 3 .............................. <tSongLength>
+  [251] sub ..................................... <tPlayTime - tSongLength>
+  [252] setparam 3 .............................. tPlayTime = tPlayTime - tSongLength
+  [254] pusharglist 0 ........................... <>
+  [256] extcall 153 ............................. <VOID>
+  [258] setlocal 2 .............................. tSong = VOID
+  [260] getlocal 2 .............................. <tSong>
+  [262] pusharglist 1 ........................... <tSong>
+  [264] extcall 201 ............................. <voidp(tSong)>
+  [266] not ..................................... <not voidp(tSong)>
+  [267] jmpifz [295] ............................ if not voidp(tSong) then
+  [270] getlocal 2 .............................. <tSong>
+  [272] pusharglist 1 ........................... <tSong>
+  [274] objcall 279 ............................. <tSong.duplicate()>
+  [277] setlocal 4 .............................. tPlaylistItem = tSong.duplicate()
+  [279] getlocal 1 .............................. <tPlaylistInstance>
+  [281] pushsymb 809 ............................ <#songList>
+  [284] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [286] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [288] getlocal 4 .............................. <tPlaylistItem>
+  [290] pusharglistnoret 2 ...................... <tPlaylistInstance[#songList], tPlaylistItem>
+  [292] objcall 343 ............................. tPlaylistInstance[#songList].add(tPlaylistItem)
+  [295] pushint8 1
+  [297] add
+  [298] endrepeat [100]
+  [300] pop 3
+  [302] getlocal 1 .............................. <tPlaylistInstance>
+  [304] pushsymb 810 ............................ <#loop>
+  [307] getparam 4 .............................. <tLoop>
+  [309] pusharglistnoret 3 ...................... <tPlaylistInstance, #loop, tLoop>
+  [311] objcall 287 ............................. tPlaylistInstance[#loop] = tLoop
+  [314] getlocal 1 .............................. <tPlaylistInstance>
+  [316] pushsymb 811 ............................ <#playTime>
+  [319] getparam 3 .............................. <tPlayTime>
+  [321] pusharglistnoret 3 ...................... <tPlaylistInstance, #playTime, tPlayTime>
+  [323] objcall 287 ............................. tPlaylistInstance[#playTime] = tPlayTime
+  [326] getlocal 1 .............................. <tPlaylistInstance>
+  [328] pushsymb 812 ............................ <#initialPlayTime>
+  [331] getmovieprop 227 ........................ <the milliSeconds>
+  [333] pusharglistnoret 3 ...................... <tPlaylistInstance, #initialPlayTime, the milliSeconds>
+  [335] objcall 287 ............................. tPlaylistInstance[#initialPlayTime] = the milliSeconds
+  [338] pushint8 1 .............................. <1>
+  [340] pusharglistnoret 1 ...................... <1>
+  [342] extcall 142 ............................. return 1
+  [344] ret
+end
+
+on addPlaylistSong me, tStackIndex, tID, tLength
+  [  0] getparam 2 .............................. <tID>
+  [  2] pusharglist 1 ........................... <tID>
+  [  4] extcall 201 ............................. <voidp(tID)>
+  [  6] getparam 3 .............................. <tLength>
+  [  8] pusharglist 1 ........................... <tLength>
+  [ 10] extcall 201 ............................. <voidp(tLength)>
+  [ 12] or ...................................... <voidp(tID) or voidp(tLength)>
+  [ 13] jmpifz [ 33] ............................ if voidp(tID) or voidp(tLength) then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 4 .............................. <"Invalid data">
+  [ 20] pushsymb 566 ............................ <#addPlaylistSong>
+  [ 23] pushsymb 222 ............................ <#major>
+  [ 25] pusharglist 4 ........................... <me, "Invalid data", #addPlaylistSong, #major>
+  [ 27] extcall 220 ............................. <error(me, "Invalid data", #addPlaylistSong, #major)>
+  [ 29] pusharglistnoret 1 ...................... <error(me, "Invalid data", #addPlaylistSong, #major)>
+  [ 31] extcall 142 ............................. return error(me, "Invalid data", #addPlaylistSong, #major)
+  [ 33] getparam 0 .............................. <me>
+  [ 35] getparam 1 .............................. <tStackIndex>
+  [ 37] pusharglist 2 ........................... <me, tStackIndex>
+  [ 39] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [ 42] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 44] getlocal 0 .............................. <tPlaylistInstance>
+  [ 46] pushzero ................................ <0>
+  [ 47] nteq .................................... <tPlaylistInstance <> 0>
+  [ 48] jmpifz [ 83] ............................ if tPlaylistInstance <> 0 then / else
+  [ 51] getlocal 0 .............................. <tPlaylistInstance>
+  [ 53] pushsymb 810 ............................ <#loop>
+  [ 56] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [ 58] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [ 60] jmpifz [ 80] ............................ if tPlaylistInstance[#loop] then
+  [ 63] getparam 0 .............................. <me>
+  [ 65] pushcons 5 .............................. <"Looping playlist">
+  [ 67] pushsymb 566 ............................ <#addPlaylistSong>
+  [ 70] pushsymb 222 ............................ <#major>
+  [ 72] pusharglist 4 ........................... <me, "Looping playlist", #addPlaylistSong, #major>
+  [ 74] extcall 220 ............................. <error(me, "Looping playlist", #addPlaylistSong, #major)>
+  [ 76] pusharglistnoret 1 ...................... <error(me, "Looping playlist", #addPlaylistSong, #major)>
+  [ 78] extcall 142 ............................. return error(me, "Looping playlist", #addPlaylistSong, #major)
+  [ 80] jmp [105]
+  [ 83] getparam 0 .............................. <me>
+  [ 85] getparam 1 .............................. <tStackIndex>
+  [ 87] pusharglist 2 ........................... <me, tStackIndex>
+  [ 89] objcall 787 ............................. <me.createPlaylistInstance(tStackIndex)>
+  [ 92] setlocal 0 .............................. tPlaylistInstance = me.createPlaylistInstance(tStackIndex)
+  [ 94] getlocal 0 .............................. <tPlaylistInstance>
+  [ 96] pushsymb 810 ............................ <#loop>
+  [ 99] pushzero ................................ <0>
+  [100] pusharglistnoret 3 ...................... <tPlaylistInstance, #loop, 0>
+  [102] objcall 287 ............................. tPlaylistInstance[#loop] = 0
+  [105] getparam 0 .............................. <me>
+  [107] getparam 1 .............................. <tStackIndex>
+  [109] pusharglistnoret 2 ...................... <me, tStackIndex>
+  [111] objcall 798 ............................. me.removePlayedSongs(tStackIndex)
+  [114] pushsymb 208 ............................ <#length>
+  [116] getparam 3 .............................. <tLength>
+  [118] pushsymb 203 ............................ <#id>
+  [120] getparam 2 .............................. <tID>
+  [122] pusharglist 4 ........................... <[#length: tLength, #id: tID]>
+  [124] pushproplist ............................ <[#length: tLength, #id: tID]>
+  [125] setlocal 1 .............................. tPlaylistItem = [#length: tLength, #id: tID]
+  [127] getlocal 0 .............................. <tPlaylistInstance>
+  [129] pushsymb 809 ............................ <#songList>
+  [132] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [134] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [136] getlocal 1 .............................. <tPlaylistItem>
+  [138] pusharglistnoret 2 ...................... <tPlaylistInstance[#songList], tPlaylistItem>
+  [140] objcall 343 ............................. tPlaylistInstance[#songList].add(tPlaylistItem)
+  [143] getlocal 0 .............................. <tPlaylistInstance>
+  [145] pushsymb 809 ............................ <#songList>
+  [148] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [150] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [152] getobjprop 200 .......................... <tPlaylistInstance[#songList].count>
+  [154] pushint8 1 .............................. <1>
+  [156] eq ...................................... <tPlaylistInstance[#songList].count = 1>
+  [157] jmpifz [183] ............................ if tPlaylistInstance[#songList].count = 1 then
+  [160] getlocal 0 .............................. <tPlaylistInstance>
+  [162] pushsymb 811 ............................ <#playTime>
+  [165] pushzero ................................ <0>
+  [166] pusharglistnoret 3 ...................... <tPlaylistInstance, #playTime, 0>
+  [168] objcall 287 ............................. tPlaylistInstance[#playTime] = 0
+  [171] getlocal 0 .............................. <tPlaylistInstance>
+  [173] pushsymb 812 ............................ <#initialPlayTime>
+  [176] getmovieprop 227 ........................ <the milliSeconds>
+  [178] pusharglistnoret 3 ...................... <tPlaylistInstance, #initialPlayTime, the milliSeconds>
+  [180] objcall 287 ............................. tPlaylistInstance[#initialPlayTime] = the milliSeconds
+  [183] pushint8 1 .............................. <1>
+  [185] pusharglistnoret 1 ...................... <1>
+  [187] extcall 142 ............................. return 1
+  [189] ret
+end
+
+on updatePlaylistSong me, tID, tSongData
+  [  0] pushzero ................................ <0>
+  [  1] setlocal 0 .............................. tUpdated = 0
+  [  3] pushint8 1 .............................. <1>
+  [  5] setlocal 1
+  [  7] getlocal 1
+  [  9] getparam 0 .............................. <me>
+  [ 11] pusharglist 1 ........................... <me>
+  [ 13] objcall 788 ............................. <me.getPlaylistInstanceCount()>
+  [ 16] lteq
+  [ 17] jmpifz [228] ............................ repeat with tIndex = 1 to me.getPlaylistInstanceCount()
+  [ 20] getparam 0 .............................. <me>
+  [ 22] getlocal 1 .............................. <tIndex>
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] pusharglist 3 ........................... <me, tIndex, 1>
+  [ 28] objcall 782 ............................. <me.getPlaylistInstance(tIndex, 1)>
+  [ 31] setlocal 2 .............................. tPlaylistInstance = me.getPlaylistInstance(tIndex, 1)
+  [ 33] getlocal 2 .............................. <tPlaylistInstance>
+  [ 35] pushzero ................................ <0>
+  [ 36] eq ...................................... <tPlaylistInstance = 0>
+  [ 37] jmpifz [ 45] ............................ if tPlaylistInstance = 0 then
+  [ 40] pushzero ................................ <0>
+  [ 41] pusharglistnoret 1 ...................... <0>
+  [ 43] extcall 142 ............................. return 0
+  [ 45] getlocal 2 .............................. <tPlaylistInstance>
+  [ 47] pushsymb 809 ............................ <#songList>
+  [ 50] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 52] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 54] setlocal 3 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 56] pushint8 1 .............................. <1>
+  [ 58] setlocal 4
+  [ 60] getlocal 4
+  [ 62] getlocal 3 .............................. <tSongList>
+  [ 64] getobjprop 200 .......................... <tSongList.count>
+  [ 66] lteq
+  [ 67] jmpifz [219] ............................ repeat with i = 1 to tSongList.count
+  [ 70] getlocal 3 .............................. <tSongList>
+  [ 72] getlocal 4 .............................. <i>
+  [ 74] pusharglist 2 ........................... <tSongList, i>
+  [ 76] objcall 202 ............................. <tSongList[i]>
+  [ 78] pushsymb 203 ............................ <#id>
+  [ 80] pusharglist 2 ........................... <tSongList[i], #id>
+  [ 82] objcall 202 ............................. <tSongList[i][#id]>
+  [ 84] getparam 1 .............................. <tID>
+  [ 86] eq ...................................... <tSongList[i][#id] = tID>
+  [ 87] jmpifz [210] ............................ if tSongList[i][#id] = tID then
+  [ 90] getlocal 3 .............................. <tSongList>
+  [ 92] getlocal 4 .............................. <i>
+  [ 94] pusharglist 2 ........................... <tSongList, i>
+  [ 96] objcall 202 ............................. <tSongList[i]>
+  [ 98] pushsymb 816 ............................ <#songData>
+  [101] pusharglist 2 ........................... <tSongList[i], #songData>
+  [103] objcall 202 ............................. <tSongList[i][#songData]>
+  [105] pusharglist 1 ........................... <tSongList[i][#songData]>
+  [107] extcall 201 ............................. <voidp(tSongList[i][#songData])>
+  [109] jmpifz [210] ............................ if voidp(tSongList[i][#songData]) then
+  [112] pushint8 1 .............................. <1>
+  [114] setlocal 0 .............................. tUpdated = 1
+  [116] getparam 2 .............................. <tSongData>
+  [118] pusharglist 1 ........................... <tSongData>
+  [120] objcall 279 ............................. <tSongData.duplicate()>
+  [123] setlocal 5 .............................. tSongDataDuplicate = tSongData.duplicate()
+  [125] getlocal 3 .............................. <tSongList>
+  [127] getlocal 4 .............................. <i>
+  [129] pusharglist 2 ........................... <tSongList, i>
+  [131] objcall 202 ............................. <tSongList[i]>
+  [133] pushsymb 816 ............................ <#songData>
+  [136] getlocal 5 .............................. <tSongDataDuplicate>
+  [138] pusharglistnoret 3 ...................... <tSongList[i], #songData, tSongDataDuplicate>
+  [140] objcall 287 ............................. tSongList[i][#songData] = tSongDataDuplicate
+  [143] getparam 0 .............................. <me>
+  [145] getlocal 5 .............................. <tSongDataDuplicate>
+  [147] pusharglist 2 ........................... <me, tSongDataDuplicate>
+  [149] objcall 513 ............................. <me.getSongLength(tSongDataDuplicate)>
+  [152] setlocal 6 .............................. tLength = me.getSongLength(tSongDataDuplicate)
+  [154] getlocal 6 .............................. <tLength>
+  [156] getlocal 3 .............................. <tSongList>
+  [158] getlocal 4 .............................. <i>
+  [160] pusharglist 2 ........................... <tSongList, i>
+  [162] objcall 202 ............................. <tSongList[i]>
+  [164] pushsymb 208 ............................ <#length>
+  [166] pusharglist 2 ........................... <tSongList[i], #length>
+  [168] objcall 202 ............................. <tSongList[i][#length]>
+  [170] nteq .................................... <tLength <> tSongList[i][#length]>
+  [171] getlocal 2 .............................. <tPlaylistInstance>
+  [173] pushsymb 810 ............................ <#loop>
+  [176] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [178] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [180] and ..................................... <(tLength <> tSongList[i][#length]) and tPlaylistInstance[#loop]>
+  [181] jmpifz [210] ............................ if (tLength <> tSongList[i][#length]) and tPlaylistInstance[#loop] then
+  [184] getparam 0 .............................. <me>
+  [186] getlocal 1 .............................. <tIndex>
+  [188] pushzero ................................ <0>
+  [189] pusharglistnoret 3 ...................... <me, tIndex, 0>
+  [191] objcall 86 .............................. me.stopSong(tIndex, 0)
+  [193] getlocal 3 .............................. <tSongList>
+  [195] getlocal 4 .............................. <i>
+  [197] pusharglist 2 ........................... <tSongList, i>
+  [199] objcall 202 ............................. <tSongList[i]>
+  [201] pushsymb 208 ............................ <#length>
+  [203] getlocal 6 .............................. <tLength>
+  [205] pusharglistnoret 3 ...................... <tSongList[i], #length, tLength>
+  [207] objcall 287 ............................. tSongList[i][#length] = tLength
+  [210] pushint8 1
+  [212] getlocal 4
+  [214] add
+  [215] setlocal 4
+  [217] endrepeat [ 60]
+  [219] pushint8 1
+  [221] getlocal 1
+  [223] add
+  [224] setlocal 1
+  [226] endrepeat [  7]
+  [228] getlocal 0 .............................. <tUpdated>
+  [230] jmpifz [240] ............................ if tUpdated then
+  [233] getparam 0 .............................. <me>
+  [235] pusharglistnoret 1 ...................... <me>
+  [237] objcall 797 ............................. me.checkLoopData()
+  [240] pushint8 1 .............................. <1>
+  [242] pusharglistnoret 1 ...................... <1>
+  [244] extcall 142 ............................. return 1
+  [246] ret
+end
+
+on getPlaylistInstance me, tStackIndex, tAbsoluteIndex
+  [  0] getparam 2 .............................. <tAbsoluteIndex>
+  [  2] pusharglist 1 ........................... <tAbsoluteIndex>
+  [  4] extcall 201 ............................. <voidp(tAbsoluteIndex)>
+  [  6] jmpifz [ 12] ............................ if voidp(tAbsoluteIndex) then
+  [  9] pushzero ................................ <0>
+  [ 10] setparam 2 .............................. tAbsoluteIndex = 0
+  [ 12] getparam 2 .............................. <tAbsoluteIndex>
+  [ 14] not ..................................... <not tAbsoluteIndex>
+  [ 15] jmpifz [ 50] ............................ if not tAbsoluteIndex then / else
+  [ 18] getprop 806 ............................. <pPlaylistStack>
+  [ 21] getparam 1 .............................. <tStackIndex>
+  [ 23] pusharglist 2 ........................... <pPlaylistStack, tStackIndex>
+  [ 25] objcall 112 ............................. <pPlaylistStack.getaProp(tStackIndex)>
+  [ 27] setlocal 0 .............................. tPlaylistInstance = pPlaylistStack.getaProp(tStackIndex)
+  [ 29] getlocal 0 .............................. <tPlaylistInstance>
+  [ 31] pushzero ................................ <0>
+  [ 32] eq ...................................... <tPlaylistInstance = 0>
+  [ 33] jmpifz [ 41] ............................ if tPlaylistInstance = 0 then
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 1 ...................... <0>
+  [ 39] extcall 142 ............................. return 0
+  [ 41] getlocal 0 .............................. <tPlaylistInstance>
+  [ 43] pusharglistnoret 1 ...................... <tPlaylistInstance>
+  [ 45] extcall 142 ............................. return tPlaylistInstance
+  [ 47] jmp [ 85]
+  [ 50] getparam 1 .............................. <tStackIndex>
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] lt ...................................... <tStackIndex < 1>
+  [ 55] getparam 1 .............................. <tStackIndex>
+  [ 57] getprop 806 ............................. <pPlaylistStack>
+  [ 60] getobjprop 200 .......................... <pPlaylistStack.count>
+  [ 62] gt ...................................... <tStackIndex > pPlaylistStack.count>
+  [ 63] or ...................................... <(tStackIndex < 1) or (tStackIndex > pPlaylistStack.count)>
+  [ 64] jmpifz [ 72] ............................ if (tStackIndex < 1) or (tStackIndex > pPlaylistStack.count) then
+  [ 67] pushzero ................................ <0>
+  [ 68] pusharglistnoret 1 ...................... <0>
+  [ 70] extcall 142 ............................. return 0
+  [ 72] getprop 806 ............................. <pPlaylistStack>
+  [ 75] getparam 1 .............................. <tStackIndex>
+  [ 77] pusharglist 2 ........................... <pPlaylistStack, tStackIndex>
+  [ 79] objcall 202 ............................. <pPlaylistStack[tStackIndex]>
+  [ 81] pusharglistnoret 1 ...................... <pPlaylistStack[tStackIndex]>
+  [ 83] extcall 142 ............................. return pPlaylistStack[tStackIndex]
+  [ 85] ret
+end
+
+on getPlaylistTopInstance me
+  [  0] getprop 806 ............................. <pPlaylistStack>
+  [  3] getobjprop 200 .......................... <pPlaylistStack.count>
+  [  5] pushzero ................................ <0>
+  [  6] eq ...................................... <pPlaylistStack.count = 0>
+  [  7] jmpifz [ 15] ............................ if pPlaylistStack.count = 0 then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 142 ............................. return 0
+  [ 15] getprop 806 ............................. <pPlaylistStack>
+  [ 18] getprop 806 ............................. <pPlaylistStack>
+  [ 21] getobjprop 200 .......................... <pPlaylistStack.count>
+  [ 23] pusharglist 2 ........................... <pPlaylistStack, pPlaylistStack.count>
+  [ 25] objcall 202 ............................. <pPlaylistStack[pPlaylistStack.count]>
+  [ 27] pusharglistnoret 1 ...................... <pPlaylistStack[pPlaylistStack.count]>
+  [ 29] extcall 142 ............................. return pPlaylistStack[pPlaylistStack.count]
+  [ 31] ret
+end
+
+on getIsTopInstance me, tStackIndex
+  [  0] getprop 806 ............................. <pPlaylistStack>
+  [  3] getparam 1 .............................. <tStackIndex>
+  [  5] pusharglist 2 ........................... <pPlaylistStack, tStackIndex>
+  [  7] objcall 627 ............................. <pPlaylistStack.findPos(tStackIndex)>
+  [ 10] getprop 806 ............................. <pPlaylistStack>
+  [ 13] getobjprop 200 .......................... <pPlaylistStack.count>
+  [ 15] eq ...................................... <pPlaylistStack.findPos(tStackIndex) = pPlaylistStack.count>
+  [ 16] getprop 806 ............................. <pPlaylistStack>
+  [ 19] getobjprop 200 .......................... <pPlaylistStack.count>
+  [ 21] pushzero ................................ <0>
+  [ 22] gt ...................................... <pPlaylistStack.count > 0>
+  [ 23] and ..................................... <(pPlaylistStack.findPos(tStackIndex) = pPlaylistStack.count) and (pPlaylistStack.count > 0)>
+  [ 24] jmpifz [ 33] ............................ if (pPlaylistStack.findPos(tStackIndex) = pPlaylistStack.count) and (pPlaylistStack.count > 0) then
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] pusharglistnoret 1 ...................... <1>
+  [ 31] extcall 142 ............................. return 1
+  [ 33] pushzero ................................ <0>
+  [ 34] pusharglistnoret 1 ...................... <0>
+  [ 36] extcall 142 ............................. return 0
+  [ 38] ret
+end
+
+on getTopInstanceIndex me
+  [  0] getprop 806 ............................. <pPlaylistStack>
+  [  3] getobjprop 200 .......................... <pPlaylistStack.count>
+  [  5] pushzero ................................ <0>
+  [  6] eq ...................................... <pPlaylistStack.count = 0>
+  [  7] jmpifz [ 15] ............................ if pPlaylistStack.count = 0 then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 142 ............................. return 0
+  [ 15] getprop 806 ............................. <pPlaylistStack>
+  [ 18] getprop 806 ............................. <pPlaylistStack>
+  [ 21] getobjprop 200 .......................... <pPlaylistStack.count>
+  [ 23] pusharglist 2 ........................... <pPlaylistStack, pPlaylistStack.count>
+  [ 25] objcall 626 ............................. <pPlaylistStack.getPropAt(pPlaylistStack.count)>
+  [ 28] pusharglistnoret 1 ...................... <pPlaylistStack.getPropAt(pPlaylistStack.count)>
+  [ 30] extcall 142 ............................. return pPlaylistStack.getPropAt(pPlaylistStack.count)
+  [ 32] ret
+end
+
+on removePlaylistInstance me, tStackIndex
+  [  0] getprop 806 ............................. <pPlaylistStack>
+  [  3] getparam 1 .............................. <tStackIndex>
+  [  5] pusharglist 2 ........................... <pPlaylistStack, tStackIndex>
+  [  7] objcall 627 ............................. <pPlaylistStack.findPos(tStackIndex)>
+  [ 10] setlocal 0 .............................. tPos = pPlaylistStack.findPos(tStackIndex)
+  [ 12] getlocal 0 .............................. <tPos>
+  [ 14] pushzero ................................ <0>
+  [ 15] gt ...................................... <tPos > 0>
+  [ 16] jmpifz [ 35] ............................ if tPos > 0 then
+  [ 19] getprop 806 ............................. <pPlaylistStack>
+  [ 22] getlocal 0 .............................. <tPos>
+  [ 24] pusharglistnoret 2 ...................... <pPlaylistStack, tPos>
+  [ 26] objcall 352 ............................. pPlaylistStack.deleteAt(tPos)
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] pusharglistnoret 1 ...................... <1>
+  [ 33] extcall 142 ............................. return 1
+  [ 35] pushzero ................................ <0>
+  [ 36] pusharglistnoret 1 ...................... <0>
+  [ 38] extcall 142 ............................. return 0
+  [ 40] ret
+end
+
+on createPlaylistInstance me, tStackIndex
+  [  0] getprop 806 ............................. <pPlaylistStack>
+  [  3] getparam 1 .............................. <tStackIndex>
+  [  5] pusharglist 2 ........................... <pPlaylistStack, tStackIndex>
+  [  7] objcall 627 ............................. <pPlaylistStack.findPos(tStackIndex)>
+  [ 10] setlocal 0 .............................. tPos = pPlaylistStack.findPos(tStackIndex)
+  [ 12] getlocal 0 .............................. <tPos>
+  [ 14] pushzero ................................ <0>
+  [ 15] eq ...................................... <tPos = 0>
+  [ 16] jmpifz [ 78] ............................ if tPos = 0 then
+  [ 19] pushsymb 809 ............................ <#songList>
+  [ 22] pusharglist 0 ........................... <[]>
+  [ 24] pushlist ................................ <[]>
+  [ 25] pushsymb 820 ............................ <#listIndex>
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] pushsymb 811 ............................ <#playTime>
+  [ 33] pushzero ................................ <0>
+  [ 34] pushsymb 812 ............................ <#initialPlayTime>
+  [ 37] pushzero ................................ <0>
+  [ 38] pushsymb 821 ............................ <#playOffset>
+  [ 41] pushzero ................................ <0>
+  [ 42] pushsymb 810 ............................ <#loop>
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] pusharglist 12 .......................... <[#songList: [], #listIndex: 1, #playTime: 0, #initialPlayTime: 0, #playOffset: 0, #loop: 1]>
+  [ 49] pushproplist ............................ <[#songList: [], #listIndex: 1, #playTime: 0, #initialPlayTime: 0, #playOffset: 0, #loop: 1]>
+  [ 50] setlocal 1 .............................. tPlaylistInstance = [#songList: [], #listIndex: 1, #playTime: 0, #initialPlayTime: 0, #playOffset: 0, #loop: 1]
+  [ 52] getprop 806 ............................. <pPlaylistStack>
+  [ 55] getparam 1 .............................. <tStackIndex>
+  [ 57] getlocal 1 .............................. <tPlaylistInstance>
+  [ 59] pusharglistnoret 3 ...................... <pPlaylistStack, tStackIndex, tPlaylistInstance>
+  [ 61] objcall 256 ............................. pPlaylistStack.addProp(tStackIndex, tPlaylistInstance)
+  [ 64] getprop 806 ............................. <pPlaylistStack>
+  [ 67] pusharglistnoret 1 ...................... <pPlaylistStack>
+  [ 69] objcall 822 ............................. pPlaylistStack.sort()
+  [ 72] getlocal 1 .............................. <tPlaylistInstance>
+  [ 74] pusharglistnoret 1 ...................... <tPlaylistInstance>
+  [ 76] extcall 142 ............................. return tPlaylistInstance
+  [ 78] getprop 806 ............................. <pPlaylistStack>
+  [ 81] getlocal 0 .............................. <tPos>
+  [ 83] pusharglist 2 ........................... <pPlaylistStack, tPos>
+  [ 85] objcall 202 ............................. <pPlaylistStack[tPos]>
+  [ 87] pusharglistnoret 1 ...................... <pPlaylistStack[tPos]>
+  [ 89] extcall 142 ............................. return pPlaylistStack[tPos]
+  [ 91] ret
+end
+
+on getPlaylistInstanceCount me
+  [  0] getprop 806 ............................. <pPlaylistStack>
+  [  3] getobjprop 200 .......................... <pPlaylistStack.count>
+  [  5] pusharglistnoret 1 ...................... <pPlaylistStack.count>
+  [  7] extcall 142 ............................. return pPlaylistStack.count
+  [  9] ret
+end
+
+on getSongData me, tStackIndex, tIndex
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [  9] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 11] getlocal 0 .............................. <tPlaylistInstance>
+  [ 13] pushzero ................................ <0>
+  [ 14] eq ...................................... <tPlaylistInstance = 0>
+  [ 15] jmpifz [ 23] ............................ if tPlaylistInstance = 0 then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 142 ............................. return 0
+  [ 23] getparam 2 .............................. <tIndex>
+  [ 25] pusharglist 1 ........................... <tIndex>
+  [ 27] extcall 201 ............................. <voidp(tIndex)>
+  [ 29] jmpifz [ 43] ............................ if voidp(tIndex) then
+  [ 32] getlocal 0 .............................. <tPlaylistInstance>
+  [ 34] pushsymb 820 ............................ <#listIndex>
+  [ 37] pusharglist 2 ........................... <tPlaylistInstance, #listIndex>
+  [ 39] objcall 202 ............................. <tPlaylistInstance[#listIndex]>
+  [ 41] setparam 2 .............................. tIndex = tPlaylistInstance[#listIndex]
+  [ 43] getlocal 0 .............................. <tPlaylistInstance>
+  [ 45] pushsymb 809 ............................ <#songList>
+  [ 48] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 50] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 52] setlocal 1 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 54] getparam 2 .............................. <tIndex>
+  [ 56] pushint8 1 .............................. <1>
+  [ 58] lt ...................................... <tIndex < 1>
+  [ 59] getparam 2 .............................. <tIndex>
+  [ 61] getlocal 1 .............................. <tSongList>
+  [ 63] getobjprop 200 .......................... <tSongList.count>
+  [ 65] gt ...................................... <tIndex > tSongList.count>
+  [ 66] or ...................................... <(tIndex < 1) or (tIndex > tSongList.count)>
+  [ 67] jmpifz [ 75] ............................ if (tIndex < 1) or (tIndex > tSongList.count) then
+  [ 70] pushzero ................................ <0>
+  [ 71] pusharglistnoret 1 ...................... <0>
+  [ 73] extcall 142 ............................. return 0
+  [ 75] getlocal 1 .............................. <tSongList>
+  [ 77] getparam 2 .............................. <tIndex>
+  [ 79] pusharglist 2 ........................... <tSongList, tIndex>
+  [ 81] objcall 202 ............................. <tSongList[tIndex]>
+  [ 83] pushsymb 816 ............................ <#songData>
+  [ 86] pusharglist 2 ........................... <tSongList[tIndex], #songData>
+  [ 88] objcall 202 ............................. <tSongList[tIndex][#songData]>
+  [ 90] pusharglist 1 ........................... <tSongList[tIndex][#songData]>
+  [ 92] extcall 201 ............................. <voidp(tSongList[tIndex][#songData])>
+  [ 94] jmpifz [102] ............................ if voidp(tSongList[tIndex][#songData]) then
+  [ 97] pushzero ................................ <0>
+  [ 98] pusharglistnoret 1 ...................... <0>
+  [100] extcall 142 ............................. return 0
+  [102] getlocal 1 .............................. <tSongList>
+  [104] getparam 2 .............................. <tIndex>
+  [106] pusharglist 2 ........................... <tSongList, tIndex>
+  [108] objcall 202 ............................. <tSongList[tIndex]>
+  [110] pushsymb 816 ............................ <#songData>
+  [113] pusharglist 2 ........................... <tSongList[tIndex], #songData>
+  [115] objcall 202 ............................. <tSongList[tIndex][#songData]>
+  [117] pusharglistnoret 1 ...................... <tSongList[tIndex][#songData]>
+  [119] extcall 142 ............................. return tSongList[tIndex][#songData]
+  [121] ret
+end
+
+on getSongChannelList me, tStackIndex
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [  9] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 11] getlocal 0 .............................. <tPlaylistInstance>
+  [ 13] pushzero ................................ <0>
+  [ 14] eq ...................................... <tPlaylistInstance = 0>
+  [ 15] jmpifz [ 25] ............................ if tPlaylistInstance = 0 then
+  [ 18] pusharglist 0 ........................... <[]>
+  [ 20] pushlist ................................ <[]>
+  [ 21] pusharglistnoret 1 ...................... <[]>
+  [ 23] extcall 142 ............................. return []
+  [ 25] getlocal 0 .............................. <tPlaylistInstance>
+  [ 27] pushsymb 809 ............................ <#songList>
+  [ 30] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 32] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 34] getobjprop 200 .......................... <tPlaylistInstance[#songList].count>
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] eq ...................................... <tPlaylistInstance[#songList].count = 1>
+  [ 39] jmpifz [ 97] ............................ if tPlaylistInstance[#songList].count = 1 then
+  [ 42] getparam 0 .............................. <me>
+  [ 44] getparam 1 .............................. <tStackIndex>
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] pusharglist 3 ........................... <me, tStackIndex, 1>
+  [ 50] objcall 385 ............................. <me.getSongData(tStackIndex, 1)>
+  [ 53] setlocal 1 .............................. tSongData = me.getSongData(tStackIndex, 1)
+  [ 55] getlocal 1 .............................. <tSongData>
+  [ 57] pushzero ................................ <0>
+  [ 58] nteq .................................... <tSongData <> 0>
+  [ 59] jmpifz [ 97] ............................ if tSongData <> 0 then
+  [ 62] getlocal 1 .............................. <tSongData>
+  [ 64] pushsymb 823 ............................ <#channelList>
+  [ 67] pusharglist 2 ........................... <tSongData, #channelList>
+  [ 69] objcall 202 ............................. <tSongData[#channelList]>
+  [ 71] pusharglist 1 ........................... <tSongData[#channelList]>
+  [ 73] extcall 201 ............................. <voidp(tSongData[#channelList])>
+  [ 75] not ..................................... <not voidp(tSongData[#channelList])>
+  [ 76] jmpifz [ 97] ............................ if not voidp(tSongData[#channelList]) then
+  [ 79] getlocal 1 .............................. <tSongData>
+  [ 81] pushsymb 823 ............................ <#channelList>
+  [ 84] pusharglist 2 ........................... <tSongData, #channelList>
+  [ 86] objcall 202 ............................. <tSongData[#channelList]>
+  [ 88] pusharglist 1 ........................... <tSongData[#channelList]>
+  [ 90] objcall 279 ............................. <tSongData[#channelList].duplicate()>
+  [ 93] pusharglistnoret 1 ...................... <tSongData[#channelList].duplicate()>
+  [ 95] extcall 142 ............................. return tSongData[#channelList].duplicate()
+  [ 97] pusharglist 0 ........................... <[]>
+  [ 99] pushlist ................................ <[]>
+  [100] setlocal 2 .............................. tChannels = []
+  [102] pushint8 1 .............................. <1>
+  [104] setlocal 3
+  [106] getlocal 3
+  [108] getprop 803 ............................. <pSongChannels>
+  [111] getobjprop 200 .......................... <pSongChannels.count>
+  [113] lteq
+  [114] jmpifz [135] ............................ repeat with i = 1 to pSongChannels.count
+  [117] getlocal 2 .............................. <tChannels>
+  [119] getlocal 3 .............................. <i>
+  [121] pusharglistnoret 2 ...................... <tChannels, i>
+  [123] objcall 343 ............................. tChannels.add(i)
+  [126] pushint8 1
+  [128] getlocal 3
+  [130] add
+  [131] setlocal 3
+  [133] endrepeat [106]
+  [135] getlocal 2 .............................. <tChannels>
+  [137] pusharglistnoret 1 ...................... <tChannels>
+  [139] extcall 142 ............................. return tChannels
+  [141] ret
+end
+
+on getSongLength me, tSongData
+  [  0] getparam 1 .............................. <tSongData>
+  [  2] pusharglist 1 ........................... <tSongData>
+  [  4] extcall 201 ............................. <voidp(tSongData)>
+  [  6] getparam 1 .............................. <tSongData>
+  [  8] pushzero ................................ <0>
+  [  9] eq ...................................... <tSongData = 0>
+  [ 10] or ...................................... <voidp(tSongData) or (tSongData = 0)>
+  [ 11] jmpifz [ 21] ............................ if voidp(tSongData) or (tSongData = 0) then
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] inv ..................................... <-1>
+  [ 17] pusharglistnoret 1 ...................... <-1>
+  [ 19] extcall 142 ............................. return -1
+  [ 21] getparam 1 .............................. <tSongData>
+  [ 23] getobjprop 670 .......................... <tSongData.sounds>
+  [ 26] pusharglist 1 ........................... <tSongData.sounds>
+  [ 28] extcall 201 ............................. <voidp(tSongData.sounds)>
+  [ 30] jmpifz [ 40] ............................ if voidp(tSongData.sounds) then
+  [ 33] pushint8 1 .............................. <1>
+  [ 35] inv ..................................... <-1>
+  [ 36] pusharglistnoret 1 ...................... <-1>
+  [ 38] extcall 142 ............................. return -1
+  [ 40] getparam 1 .............................. <tSongData>
+  [ 42] pushsymb 411 ............................ <#songLength>
+  [ 45] pusharglist 2 ........................... <tSongData, #songLength>
+  [ 47] objcall 202 ............................. <tSongData[#songLength]>
+  [ 49] pusharglist 1 ........................... <tSongData[#songLength]>
+  [ 51] extcall 201 ............................. <voidp(tSongData[#songLength])>
+  [ 53] not ..................................... <not voidp(tSongData[#songLength])>
+  [ 54] jmpifz [ 70] ............................ if not voidp(tSongData[#songLength]) then
+  [ 57] getparam 1 .............................. <tSongData>
+  [ 59] pushsymb 411 ............................ <#songLength>
+  [ 62] pusharglist 2 ........................... <tSongData, #songLength>
+  [ 64] objcall 202 ............................. <tSongData[#songLength]>
+  [ 66] pusharglistnoret 1 ...................... <tSongData[#songLength]>
+  [ 68] extcall 142 ............................. return tSongData[#songLength]
+  [ 70] pusharglist 0 ........................... <[]>
+  [ 72] pushlist ................................ <[]>
+  [ 73] setlocal 0 .............................. tPlayLengthList = []
+  [ 75] pushint8 1 .............................. <1>
+  [ 77] setlocal 1
+  [ 79] getlocal 1
+  [ 81] getprop 803 ............................. <pSongChannels>
+  [ 84] getobjprop 200 .......................... <pSongChannels.count>
+  [ 86] lteq
+  [ 87] jmpifz [107] ............................ repeat with i = 1 to pSongChannels.count
+  [ 90] getlocal 0 .............................. <tPlayLengthList>
+  [ 92] pushzero ................................ <0>
+  [ 93] pusharglistnoret 2 ...................... <tPlayLengthList, 0>
+  [ 95] objcall 343 ............................. tPlayLengthList.add(0)
+  [ 98] pushint8 1
+  [100] getlocal 1
+  [102] add
+  [103] setlocal 1
+  [105] endrepeat [ 79]
+  [107] pushint8 1 .............................. <1>
+  [109] setlocal 1
+  [111] getlocal 1
+  [113] getparam 1 .............................. <tSongData>
+  [115] pushsymb 670 ............................ <#sounds>
+  [118] pusharglist 2 ........................... <tSongData, #sounds>
+  [120] objcall 200 ............................. <tSongData.sounds.count>
+  [122] lteq
+  [123] jmpifz [255] ............................ repeat with i = 1 to tSongData.sounds.count
+  [126] getparam 1 .............................. <tSongData>
+  [128] pushsymb 670 ............................ <#sounds>
+  [131] getlocal 1 .............................. <i>
+  [133] pusharglist 3 ........................... <tSongData, #sounds, i>
+  [135] objcall 327 ............................. <tSongData.sounds[i]>
+  [138] setlocal 2 .............................. tSound = tSongData.sounds[i]
+  [140] pushint8 1 .............................. <1>
+  [142] setlocal 3
+  [144] getlocal 3
+  [146] getlocal 2 .............................. <tSound>
+  [148] getobjprop 671 .......................... <tSound.loops>
+  [151] lteq
+  [152] jmpifz [246] ............................ repeat with j = 1 to tSound.loops
+  [155] getlocal 2 .............................. <tSound>
+  [157] getobjprop 672 .......................... <tSound.channel>
+  [160] setlocal 4 .............................. tChannel = tSound.channel
+  [162] getlocal 4 .............................. <tChannel>
+  [164] pushint8 1 .............................. <1>
+  [166] gteq .................................... <tChannel >= 1>
+  [167] getlocal 4 .............................. <tChannel>
+  [169] getprop 803 ............................. <pSongChannels>
+  [172] getobjprop 200 .......................... <pSongChannels.count>
+  [174] lteq .................................... <tChannel <= pSongChannels.count>
+  [175] and ..................................... <(tChannel >= 1) and (tChannel <= pSongChannels.count)>
+  [176] jmpifz [237] ............................ if (tChannel >= 1) and (tChannel <= pSongChannels.count) then
+  [179] getlocal 2 .............................. <tSound>
+  [181] getobjprop 342 .......................... <tSound.name>
+  [184] pusharglist 1 ........................... <tSound.name>
+  [186] extcall 285 ............................. <getMember(tSound.name)>
+  [189] setlocal 5 .............................. tmember = getMember(tSound.name)
+  [191] getlocal 5 .............................. <tmember>
+  [193] pushzero ................................ <0>
+  [194] nteq .................................... <tmember <> 0>
+  [195] jmpifz [237] ............................ if tmember <> 0 then
+  [198] getlocal 5 .............................. <tmember>
+  [200] getobjprop 413 .......................... <tmember.type>
+  [203] pushsymb 677 ............................ <#sound>
+  [206] eq ...................................... <tmember.type = #sound>
+  [207] jmpifz [237] ............................ if tmember.type = #sound then
+  [210] getlocal 5 .............................. <tmember>
+  [212] getobjprop 774 .......................... <tmember.duration>
+  [215] setlocal 6 .............................. tLength = tmember.duration
+  [217] getlocal 0 .............................. <tPlayLengthList>
+  [219] getlocal 4 .............................. <tChannel>
+  [221] getlocal 0 .............................. <tPlayLengthList>
+  [223] getlocal 4 .............................. <tChannel>
+  [225] pusharglist 2 ........................... <tPlayLengthList, tChannel>
+  [227] objcall 202 ............................. <tPlayLengthList[tChannel]>
+  [229] getlocal 6 .............................. <tLength>
+  [231] add ..................................... <tPlayLengthList[tChannel] + tLength>
+  [232] pusharglistnoret 3 ...................... <tPlayLengthList, tChannel, tPlayLengthList[tChannel] + tLength>
+  [234] objcall 287 ............................. tPlayLengthList[tChannel] = tPlayLengthList[tChannel] + tLength
+  [237] pushint8 1
+  [239] getlocal 3
+  [241] add
+  [242] setlocal 3
+  [244] endrepeat [144]
+  [246] pushint8 1
+  [248] getlocal 1
+  [250] add
+  [251] setlocal 1
+  [253] endrepeat [111]
+  [255] getlocal 0 .............................. <tPlayLengthList>
+  [257] pushint8 1 .............................. <1>
+  [259] pusharglist 2 ........................... <tPlayLengthList, 1>
+  [261] objcall 202 ............................. <tPlayLengthList[1]>
+  [263] setlocal 7 .............................. tPlayLength = tPlayLengthList[1]
+  [265] pushint8 2 .............................. <2>
+  [267] setlocal 1
+  [269] getlocal 1
+  [271] getlocal 0 .............................. <tPlayLengthList>
+  [273] getobjprop 200 .......................... <tPlayLengthList.count>
+  [275] lteq
+  [276] jmpifz [312] ............................ repeat with i = 2 to tPlayLengthList.count
+  [279] getlocal 0 .............................. <tPlayLengthList>
+  [281] getlocal 1 .............................. <i>
+  [283] pusharglist 2 ........................... <tPlayLengthList, i>
+  [285] objcall 202 ............................. <tPlayLengthList[i]>
+  [287] getlocal 7 .............................. <tPlayLength>
+  [289] gt ...................................... <tPlayLengthList[i] > tPlayLength>
+  [290] jmpifz [303] ............................ if tPlayLengthList[i] > tPlayLength then
+  [293] getlocal 0 .............................. <tPlayLengthList>
+  [295] getlocal 1 .............................. <i>
+  [297] pusharglist 2 ........................... <tPlayLengthList, i>
+  [299] objcall 202 ............................. <tPlayLengthList[i]>
+  [301] setlocal 7 .............................. tPlayLength = tPlayLengthList[i]
+  [303] pushint8 1
+  [305] getlocal 1
+  [307] add
+  [308] setlocal 1
+  [310] endrepeat [269]
+  [312] getparam 1 .............................. <tSongData>
+  [314] pushsymb 411 ............................ <#songLength>
+  [317] getlocal 7 .............................. <tPlayLength>
+  [319] pusharglistnoret 3 ...................... <tSongData, #songLength, tPlayLength>
+  [321] objcall 287 ............................. tSongData[#songLength] = tPlayLength
+  [324] getlocal 7 .............................. <tPlayLength>
+  [326] pusharglistnoret 1 ...................... <tPlayLength>
+  [328] extcall 142 ............................. return tPlayLength
+  [330] ret
+end
+
+on getPlaylistSongLength me, tStackIndex, tIndex
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [  9] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 11] getlocal 0 .............................. <tPlaylistInstance>
+  [ 13] pushzero ................................ <0>
+  [ 14] eq ...................................... <tPlaylistInstance = 0>
+  [ 15] jmpifz [ 25] ............................ if tPlaylistInstance = 0 then
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] inv ..................................... <-1>
+  [ 21] pusharglistnoret 1 ...................... <-1>
+  [ 23] extcall 142 ............................. return -1
+  [ 25] getlocal 0 .............................. <tPlaylistInstance>
+  [ 27] pushsymb 809 ............................ <#songList>
+  [ 30] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 32] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 34] setlocal 1 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 36] getparam 2 .............................. <tIndex>
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] lt ...................................... <tIndex < 1>
+  [ 41] getparam 2 .............................. <tIndex>
+  [ 43] getlocal 1 .............................. <tSongList>
+  [ 45] getobjprop 200 .......................... <tSongList.count>
+  [ 47] gt ...................................... <tIndex > tSongList.count>
+  [ 48] or ...................................... <(tIndex < 1) or (tIndex > tSongList.count)>
+  [ 49] jmpifz [ 59] ............................ if (tIndex < 1) or (tIndex > tSongList.count) then
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] inv ..................................... <-1>
+  [ 55] pusharglistnoret 1 ...................... <-1>
+  [ 57] extcall 142 ............................. return -1
+  [ 59] getparam 0 .............................. <me>
+  [ 61] getparam 1 .............................. <tStackIndex>
+  [ 63] getparam 2 .............................. <tIndex>
+  [ 65] pusharglist 3 ........................... <me, tStackIndex, tIndex>
+  [ 67] objcall 385 ............................. <me.getSongData(tStackIndex, tIndex)>
+  [ 70] setlocal 2 .............................. tSongData = me.getSongData(tStackIndex, tIndex)
+  [ 72] getparam 0 .............................. <me>
+  [ 74] getlocal 2 .............................. <tSongData>
+  [ 76] pusharglist 2 ........................... <me, tSongData>
+  [ 78] objcall 513 ............................. <me.getSongLength(tSongData)>
+  [ 81] setlocal 3 .............................. tLength = me.getSongLength(tSongData)
+  [ 83] getlocal 3 .............................. <tLength>
+  [ 85] pushzero ................................ <0>
+  [ 86] lt ...................................... <tLength < 0>
+  [ 87] jmpifz [106] ............................ if tLength < 0 then
+  [ 90] getlocal 1 .............................. <tSongList>
+  [ 92] getparam 2 .............................. <tIndex>
+  [ 94] pusharglist 2 ........................... <tSongList, tIndex>
+  [ 96] objcall 202 ............................. <tSongList[tIndex]>
+  [ 98] pushsymb 208 ............................ <#length>
+  [100] pusharglist 2 ........................... <tSongList[tIndex], #length>
+  [102] objcall 202 ............................. <tSongList[tIndex][#length]>
+  [104] setlocal 3 .............................. tLength = tSongList[tIndex][#length]
+  [106] getlocal 3 .............................. <tLength>
+  [108] pushzero ................................ <0>
+  [109] lt ...................................... <tLength < 0>
+  [110] jmpifz [120] ............................ if tLength < 0 then
+  [113] pushint16 2000 .......................... <2000>
+  [116] pusharglistnoret 1 ...................... <2000>
+  [118] extcall 142 ............................. return 2000
+  [120] getlocal 3 .............................. <tLength>
+  [122] pusharglistnoret 1 ...................... <tLength>
+  [124] extcall 142 ............................. return tLength
+  [126] ret
+end
+
+on getPlaylistLength me, tStackIndex
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [  9] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 11] getlocal 0 .............................. <tPlaylistInstance>
+  [ 13] pushzero ................................ <0>
+  [ 14] eq ...................................... <tPlaylistInstance = 0>
+  [ 15] jmpifz [ 23] ............................ if tPlaylistInstance = 0 then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 142 ............................. return 0
+  [ 23] getlocal 0 .............................. <tPlaylistInstance>
+  [ 25] pushsymb 809 ............................ <#songList>
+  [ 28] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 30] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 32] setlocal 1 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 34] pushzero ................................ <0>
+  [ 35] setlocal 2 .............................. tPlaylistLength = 0
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] setlocal 3
+  [ 41] getlocal 3
+  [ 43] getlocal 1 .............................. <tSongList>
+  [ 45] getobjprop 200 .......................... <tSongList.count>
+  [ 47] lteq
+  [ 48] jmpifz [ 80] ............................ repeat with i = 1 to tSongList.count
+  [ 51] getparam 0 .............................. <me>
+  [ 53] getparam 1 .............................. <tStackIndex>
+  [ 55] getlocal 3 .............................. <i>
+  [ 57] pusharglist 3 ........................... <me, tStackIndex, i>
+  [ 59] objcall 516 ............................. <me.getPlaylistSongLength(tStackIndex, i)>
+  [ 62] setlocal 4 .............................. tLength = me.getPlaylistSongLength(tStackIndex, i)
+  [ 64] getlocal 2 .............................. <tPlaylistLength>
+  [ 66] getlocal 4 .............................. <tLength>
+  [ 68] add ..................................... <tPlaylistLength + tLength>
+  [ 69] setlocal 2 .............................. tPlaylistLength = tPlaylistLength + tLength
+  [ 71] pushint8 1
+  [ 73] getlocal 3
+  [ 75] add
+  [ 76] setlocal 3
+  [ 78] endrepeat [ 41]
+  [ 80] getlocal 2 .............................. <tPlaylistLength>
+  [ 82] pusharglistnoret 1 ...................... <tPlaylistLength>
+  [ 84] extcall 142 ............................. return tPlaylistLength
+  [ 86] ret
+end
+
+on getPlayTime me, tStackIndex
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [  9] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 11] getlocal 0 .............................. <tPlaylistInstance>
+  [ 13] pushzero ................................ <0>
+  [ 14] eq ...................................... <tPlaylistInstance = 0>
+  [ 15] jmpifz [ 23] ............................ if tPlaylistInstance = 0 then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 142 ............................. return 0
+  [ 23] getlocal 0 .............................. <tPlaylistInstance>
+  [ 25] pushsymb 811 ............................ <#playTime>
+  [ 28] pusharglist 2 ........................... <tPlaylistInstance, #playTime>
+  [ 30] objcall 202 ............................. <tPlaylistInstance[#playTime]>
+  [ 32] getmovieprop 227 ........................ <the milliSeconds>
+  [ 34] getlocal 0 .............................. <tPlaylistInstance>
+  [ 36] pushsymb 812 ............................ <#initialPlayTime>
+  [ 39] pusharglist 2 ........................... <tPlaylistInstance, #initialPlayTime>
+  [ 41] objcall 202 ............................. <tPlaylistInstance[#initialPlayTime]>
+  [ 43] sub ..................................... <the milliSeconds - tPlaylistInstance[#initialPlayTime]>
+  [ 44] pushint8 100 ............................ <100>
+  [ 46] div ..................................... <(the milliSeconds - tPlaylistInstance[#initialPlayTime]) / 100>
+  [ 47] add ..................................... <tPlaylistInstance[#playTime] + ((the milliSeconds - tPlaylistInstance[#initialPlayTime]) / 100)>
+  [ 48] pusharglistnoret 1 ...................... <tPlaylistInstance[#playTime] + ((the milliSeconds - tPlaylistInstance[#initialPlayTime]) / 100)>
+  [ 50] extcall 142 ............................. return tPlaylistInstance[#playTime] + ((the milliSeconds - tPlaylistInstance[#initialPlayTime]) / 100)
+  [ 52] ret
+end
+
+on initializePlaying me
+  [  0] getprop 800 ............................. <pQueueTimeout>
+  [  3] pusharglist 1 ........................... <pQueueTimeout>
+  [  5] extcall 148 ............................. <timeoutExists(pQueueTimeout)>
+  [  7] getprop 801 ............................. <pPlayTimeout>
+  [ 10] pusharglist 1 ........................... <pPlayTimeout>
+  [ 12] extcall 148 ............................. <timeoutExists(pPlayTimeout)>
+  [ 14] or ...................................... <timeoutExists(pQueueTimeout) or timeoutExists(pPlayTimeout)>
+  [ 15] jmpifz [ 24] ............................ if timeoutExists(pQueueTimeout) or timeoutExists(pPlayTimeout) then
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 142 ............................. return 1
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pusharglist 1 ........................... <me>
+  [ 28] objcall 785 ............................. <me.getTopInstanceIndex()>
+  [ 31] setlocal 0 .............................. tStackIndex = me.getTopInstanceIndex()
+  [ 33] getparam 0 .............................. <me>
+  [ 35] getlocal 0 .............................. <tStackIndex>
+  [ 37] pusharglist 2 ........................... <me, tStackIndex>
+  [ 39] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [ 42] setlocal 1 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 44] getlocal 1 .............................. <tPlaylistInstance>
+  [ 46] pushzero ................................ <0>
+  [ 47] eq ...................................... <tPlaylistInstance = 0>
+  [ 48] jmpifz [ 56] ............................ if tPlaylistInstance = 0 then
+  [ 51] pushzero ................................ <0>
+  [ 52] pusharglistnoret 1 ...................... <0>
+  [ 54] extcall 142 ............................. return 0
+  [ 56] getlocal 1 .............................. <tPlaylistInstance>
+  [ 58] pushsymb 809 ............................ <#songList>
+  [ 61] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 63] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 65] setlocal 2 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 67] getlocal 1 .............................. <tPlaylistInstance>
+  [ 69] pushsymb 810 ............................ <#loop>
+  [ 72] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [ 74] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [ 76] not ..................................... <not tPlaylistInstance[#loop]>
+  [ 77] jmpifz [118] ............................ if not tPlaylistInstance[#loop] then
+  [ 80] getparam 0 .............................. <me>
+  [ 82] getlocal 0 .............................. <tStackIndex>
+  [ 84] pusharglistnoret 2 ...................... <me, tStackIndex>
+  [ 86] objcall 798 ............................. me.removePlayedSongs(tStackIndex)
+  [ 89] getlocal 2 .............................. <tSongList>
+  [ 91] getobjprop 200 .......................... <tSongList.count>
+  [ 93] pushzero ................................ <0>
+  [ 94] eq ...................................... <tSongList.count = 0>
+  [ 95] jmpifz [118] ............................ if tSongList.count = 0 then
+  [ 98] getparam 0 .............................. <me>
+  [100] getlocal 0 .............................. <tStackIndex>
+  [102] pusharglistnoret 2 ...................... <me, tStackIndex>
+  [104] objcall 786 ............................. me.removePlaylistInstance(tStackIndex)
+  [107] getparam 0 .............................. <me>
+  [109] pusharglist 1 ........................... <me>
+  [111] objcall 790 ............................. <me.initializePlaying()>
+  [114] pusharglistnoret 1 ...................... <me.initializePlaying()>
+  [116] extcall 142 ............................. return me.initializePlaying()
+  [118] getparam 0 .............................. <me>
+  [120] getlocal 0 .............................. <tStackIndex>
+  [122] pusharglist 2 ........................... <me, tStackIndex>
+  [124] objcall 625 ............................. <me.getPlaylistLength(tStackIndex)>
+  [127] pushint8 100 ............................ <100>
+  [129] div ..................................... <me.getPlaylistLength(tStackIndex) / 100>
+  [130] setlocal 3 .............................. tPlaylistLength = me.getPlaylistLength(tStackIndex) / 100
+  [132] getparam 0 .............................. <me>
+  [134] getlocal 0 .............................. <tStackIndex>
+  [136] pusharglist 2 ........................... <me, tStackIndex>
+  [138] objcall 515 ............................. <me.getPlayTime(tStackIndex)>
+  [141] setlocal 4 .............................. tPlayTime = me.getPlayTime(tStackIndex)
+  [143] pushint16 2000 .......................... <2000>
+  [146] pushint8 100 ............................ <100>
+  [148] div ..................................... <2000 / 100>
+  [149] setlocal 5 .............................. tSyncDelta = 2000 / 100
+  [151] getlocal 5 .............................. <tSyncDelta>
+  [153] getlocal 4 .............................. <tPlayTime>
+  [155] getlocal 5 .............................. <tSyncDelta>
+  [157] mod ..................................... <tPlayTime mod tSyncDelta>
+  [158] sub ..................................... <tSyncDelta - (tPlayTime mod tSyncDelta)>
+  [159] getlocal 5 .............................. <tSyncDelta>
+  [161] mod ..................................... <(tSyncDelta - (tPlayTime mod tSyncDelta)) mod tSyncDelta>
+  [162] pushint8 100 ............................ <100>
+  [164] mul ..................................... <(tSyncDelta - (tPlayTime mod tSyncDelta)) mod tSyncDelta * 100>
+  [165] setlocal 6 .............................. tExtraOffset = (tSyncDelta - (tPlayTime mod tSyncDelta)) mod tSyncDelta * 100
+  [167] getlocal 4 .............................. <tPlayTime>
+  [169] getlocal 6 .............................. <tExtraOffset>
+  [171] pushint8 100 ............................ <100>
+  [173] div ..................................... <tExtraOffset / 100>
+  [174] add ..................................... <tPlayTime + (tExtraOffset / 100)>
+  [175] setlocal 4 .............................. tPlayTime = tPlayTime + (tExtraOffset / 100)
+  [177] getlocal 1 .............................. <tPlaylistInstance>
+  [179] pushsymb 821 ............................ <#playOffset>
+  [182] pushzero ................................ <0>
+  [183] pusharglistnoret 3 ...................... <tPlaylistInstance, #playOffset, 0>
+  [185] objcall 287 ............................. tPlaylistInstance[#playOffset] = 0
+  [188] getlocal 1 .............................. <tPlaylistInstance>
+  [190] pushsymb 820 ............................ <#listIndex>
+  [193] pushint8 1 .............................. <1>
+  [195] pusharglistnoret 3 ...................... <tPlaylistInstance, #listIndex, 1>
+  [197] objcall 287 ............................. tPlaylistInstance[#listIndex] = 1
+  [200] getlocal 3 .............................. <tPlaylistLength>
+  [202] pushint8 1 .............................. <1>
+  [204] gteq .................................... <tPlaylistLength >= 1>
+  [205] jmpifz [339] ............................ if tPlaylistLength >= 1 then
+  [208] getlocal 1 .............................. <tPlaylistInstance>
+  [210] pushsymb 810 ............................ <#loop>
+  [213] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [215] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [217] not ..................................... <not tPlaylistInstance[#loop]>
+  [218] getlocal 4 .............................. <tPlayTime>
+  [220] getlocal 3 .............................. <tPlaylistLength>
+  [222] gteq .................................... <tPlayTime >= tPlaylistLength>
+  [223] and ..................................... <not tPlaylistInstance[#loop] and (tPlayTime >= tPlaylistLength)>
+  [224] jmpifz [232] ............................ if not tPlaylistInstance[#loop] and (tPlayTime >= tPlaylistLength) then
+  [227] pushzero ................................ <0>
+  [228] pusharglistnoret 1 ...................... <0>
+  [230] extcall 142 ............................. return 0
+  [232] pushzero ................................ <0>
+  [233] setlocal 7 .............................. tPos = 0
+  [235] getlocal 4 .............................. <tPlayTime>
+  [237] getlocal 3 .............................. <tPlaylistLength>
+  [239] mod ..................................... <tPlayTime mod tPlaylistLength>
+  [240] setlocal 8 .............................. tOffset = tPlayTime mod tPlaylistLength
+  [242] pushint8 1 .............................. <1>
+  [244] setlocal 9
+  [246] getlocal 9
+  [248] getlocal 1 .............................. <tPlaylistInstance>
+  [250] pushsymb 809 ............................ <#songList>
+  [253] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [255] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [257] getobjprop 200 .......................... <tPlaylistInstance[#songList].count>
+  [259] lteq
+  [260] jmpifz [339] ............................ repeat with i = 1 to tPlaylistInstance[#songList].count
+  [263] getparam 0 .............................. <me>
+  [265] getlocal 0 .............................. <tStackIndex>
+  [267] getlocal 9 .............................. <i>
+  [269] pusharglist 3 ........................... <me, tStackIndex, i>
+  [271] objcall 516 ............................. <me.getPlaylistSongLength(tStackIndex, i)>
+  [274] pushint8 100 ............................ <100>
+  [276] div ..................................... <me.getPlaylistSongLength(tStackIndex, i) / 100>
+  [277] setlocal 10 ............................. tLength = me.getPlaylistSongLength(tStackIndex, i) / 100
+  [279] getlocal 7 .............................. <tPos>
+  [281] getlocal 10 ............................. <tLength>
+  [283] add ..................................... <tPos + tLength>
+  [284] setlocal 7 .............................. tPos = tPos + tLength
+  [286] getlocal 7 .............................. <tPos>
+  [288] getlocal 8 .............................. <tOffset>
+  [290] gt ...................................... <tPos > tOffset>
+  [291] jmpifz [330] ............................ if tPos > tOffset then
+  [294] getlocal 1 .............................. <tPlaylistInstance>
+  [296] pushsymb 820 ............................ <#listIndex>
+  [299] getlocal 9 .............................. <i>
+  [301] pusharglistnoret 3 ...................... <tPlaylistInstance, #listIndex, i>
+  [303] objcall 287 ............................. tPlaylistInstance[#listIndex] = i
+  [306] getlocal 1 .............................. <tPlaylistInstance>
+  [308] pushsymb 821 ............................ <#playOffset>
+  [311] getlocal 8 .............................. <tOffset>
+  [313] getlocal 7 .............................. <tPos>
+  [315] getlocal 10 ............................. <tLength>
+  [317] sub ..................................... <tPos - tLength>
+  [318] sub ..................................... <tOffset - (tPos - tLength)>
+  [319] pushint8 100 ............................ <100>
+  [321] mul ..................................... <(tOffset - (tPos - tLength)) * 100>
+  [322] pusharglistnoret 3 ...................... <tPlaylistInstance, #playOffset, (tOffset - (tPos - tLength)) * 100>
+  [324] objcall 287 ............................. tPlaylistInstance[#playOffset] = (tOffset - (tPos - tLength)) * 100
+  [327] jmp [339] ............................... exit repeat
+  [330] pushint8 1
+  [332] getlocal 9
+  [334] add
+  [335] setlocal 9
+  [337] endrepeat [246]
+  [339] getparam 0 .............................. <me>
+  [341] getlocal 0 .............................. <tStackIndex>
+  [343] pusharglist 2 ........................... <me, tStackIndex>
+  [345] objcall 385 ............................. <me.getSongData(tStackIndex)>
+  [348] pushzero ................................ <0>
+  [349] nteq .................................... <me.getSongData(tStackIndex) <> 0>
+  [350] jmpifz [397] ............................ if me.getSongData(tStackIndex) <> 0 then
+  [353] getparam 0 .............................. <me>
+  [355] getlocal 0 .............................. <tStackIndex>
+  [357] pusharglistnoret 2 ...................... <me, tStackIndex>
+  [359] objcall 791 ............................. me.solveSongChannels(tStackIndex)
+  [362] getparam 0 .............................. <me>
+  [364] pusharglistnoret 1 ...................... <me>
+  [366] objcall 792 ............................. me.reserveSongChannels()
+  [369] getprop 800 ............................. <pQueueTimeout>
+  [372] pushint8 50 ............................. <50>
+  [374] getlocal 6 .............................. <tExtraOffset>
+  [376] add ..................................... <50 + tExtraOffset>
+  [377] pushsymb 793 ............................ <#queueChannels>
+  [380] getparam 0 .............................. <me>
+  [382] pusharglist 1 ........................... <me>
+  [384] objcall 132 ............................. <me.getID()>
+  [386] pusharglist 0 ........................... <>
+  [388] extcall 153 ............................. <VOID>
+  [390] pushint8 1 .............................. <1>
+  [392] pusharglistnoret 6 ...................... <pQueueTimeout, 50 + tExtraOffset, #queueChannels, me.getID(), VOID, 1>
+  [394] extcall 396 ............................. createTimeout(pQueueTimeout, 50 + tExtraOffset, #queueChannels, me.getID(), VOID, 1)
+  [397] pushint8 1 .............................. <1>
+  [399] pusharglistnoret 1 ...................... <1>
+  [401] extcall 142 ............................. return 1
+  [403] ret
+end
+
+on solveSongChannels me, tStackIndex
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [  9] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 11] getlocal 0 .............................. <tPlaylistInstance>
+  [ 13] pushzero ................................ <0>
+  [ 14] eq ...................................... <tPlaylistInstance = 0>
+  [ 15] jmpifz [ 23] ............................ if tPlaylistInstance = 0 then
+  [ 18] pushzero ................................ <0>
+  [ 19] pusharglistnoret 1 ...................... <0>
+  [ 21] extcall 142 ............................. return 0
+  [ 23] getlocal 0 .............................. <tPlaylistInstance>
+  [ 25] pushsymb 809 ............................ <#songList>
+  [ 28] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 30] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 32] setlocal 1 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] setlocal 2
+  [ 38] getlocal 2
+  [ 40] getlocal 1 .............................. <tSongList>
+  [ 42] getobjprop 200 .......................... <tSongList.count>
+  [ 44] lteq
+  [ 45] jmpifz [405] ............................ repeat with j = 1 to tSongList.count
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getparam 1 .............................. <tStackIndex>
+  [ 52] getlocal 2 .............................. <j>
+  [ 54] pusharglist 3 ........................... <me, tStackIndex, j>
+  [ 56] objcall 385 ............................. <me.getSongData(tStackIndex, j)>
+  [ 59] setlocal 3 .............................. tSongData = me.getSongData(tStackIndex, j)
+  [ 61] getlocal 3 .............................. <tSongData>
+  [ 63] pushzero ................................ <0>
+  [ 64] nteq .................................... <tSongData <> 0>
+  [ 65] jmpifz [395] ............................ if tSongData <> 0 then
+  [ 68] getlocal 3 .............................. <tSongData>
+  [ 70] pushsymb 823 ............................ <#channelList>
+  [ 73] pusharglist 2 ........................... <tSongData, #channelList>
+  [ 75] objcall 202 ............................. <tSongData[#channelList]>
+  [ 77] pusharglist 1 ........................... <tSongData[#channelList]>
+  [ 79] extcall 201 ............................. <voidp(tSongData[#channelList])>
+  [ 81] jmpifz [395] ............................ if voidp(tSongData[#channelList]) then
+  [ 84] getlocal 3 .............................. <tSongData>
+  [ 86] pushsymb 670 ............................ <#sounds>
+  [ 89] pusharglist 2 ........................... <tSongData, #sounds>
+  [ 91] objcall 112 ............................. <tSongData.getaProp(#sounds)>
+  [ 93] setlocal 4 .............................. tSounds = tSongData.getaProp(#sounds)
+  [ 95] getlocal 4 .............................. <tSounds>
+  [ 97] pusharglist 1 ........................... <tSounds>
+  [ 99] extcall 201 ............................. <voidp(tSounds)>
+  [101] not ..................................... <not voidp(tSounds)>
+  [102] jmpifz [379] ............................ if not voidp(tSounds) then
+  [105] pusharglist 0 ........................... <[]>
+  [107] pushlist ................................ <[]>
+  [108] setlocal 5 .............................. tChannels = []
+  [110] pushint8 1 .............................. <1>
+  [112] setlocal 6
+  [114] getlocal 6
+  [116] getlocal 4 .............................. <tSounds>
+  [118] getobjprop 200 .......................... <tSounds.count>
+  [120] lteq
+  [121] jmpifz [172] ............................ repeat with i = 1 to tSounds.count
+  [124] getlocal 4 .............................. <tSounds>
+  [126] getlocal 6 .............................. <i>
+  [128] pusharglist 2 ........................... <tSounds, i>
+  [130] objcall 202 ............................. <tSounds[i]>
+  [132] setlocal 7 .............................. tSound = tSounds[i]
+  [134] getlocal 7 .............................. <tSound>
+  [136] getobjprop 672 .......................... <tSound.channel>
+  [139] setlocal 8 .............................. tChannel = tSound.channel
+  [141] getlocal 5 .............................. <tChannels>
+  [143] getlocal 8 .............................. <tChannel>
+  [145] pusharglist 2 ........................... <tChannels, tChannel>
+  [147] objcall 627 ............................. <tChannels.findPos(tChannel)>
+  [150] not ..................................... <not tChannels.findPos(tChannel)>
+  [151] jmpifz [163] ............................ if not tChannels.findPos(tChannel) then
+  [154] getlocal 5 .............................. <tChannels>
+  [156] getlocal 8 .............................. <tChannel>
+  [158] pusharglistnoret 2 ...................... <tChannels, tChannel>
+  [160] objcall 343 ............................. tChannels.add(tChannel)
+  [163] pushint8 1
+  [165] getlocal 6
+  [167] add
+  [168] setlocal 6
+  [170] endrepeat [114]
+  [172] getlocal 5 .............................. <tChannels>
+  [174] pusharglistnoret 1 ...................... <tChannels>
+  [176] objcall 822 ............................. tChannels.sort()
+  [179] getlocal 1 .............................. <tSongList>
+  [181] getobjprop 200 .......................... <tSongList.count>
+  [183] pushint8 1 .............................. <1>
+  [185] gt ...................................... <tSongList.count > 1>
+  [186] getlocal 0 .............................. <tPlaylistInstance>
+  [188] pushsymb 810 ............................ <#loop>
+  [191] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [193] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [195] not ..................................... <not tPlaylistInstance[#loop]>
+  [196] or ...................................... <(tSongList.count > 1) or not tPlaylistInstance[#loop]>
+  [197] jmpifz [238] ............................ if (tSongList.count > 1) or not tPlaylistInstance[#loop] then
+  [200] pusharglist 0 ........................... <[]>
+  [202] pushlist ................................ <[]>
+  [203] setlocal 5 .............................. tChannels = []
+  [205] pushint8 1 .............................. <1>
+  [207] setlocal 6
+  [209] getlocal 6
+  [211] getprop 803 ............................. <pSongChannels>
+  [214] getobjprop 200 .......................... <pSongChannels.count>
+  [216] lteq
+  [217] jmpifz [238] ............................ repeat with i = 1 to pSongChannels.count
+  [220] getlocal 5 .............................. <tChannels>
+  [222] getlocal 6 .............................. <i>
+  [224] pusharglistnoret 2 ...................... <tChannels, i>
+  [226] objcall 343 ............................. tChannels.add(i)
+  [229] pushint8 1
+  [231] getlocal 6
+  [233] add
+  [234] setlocal 6
+  [236] endrepeat [209]
+  [238] getlocal 4 .............................. <tSounds>
+  [240] getobjprop 200 .......................... <tSounds.count>
+  [242] setlocal 6
+  [244] getlocal 6
+  [246] pushint8 1 .............................. <1>
+  [248] gteq
+  [249] jmpifz [327] ............................ repeat with i = tSounds.count down to 1
+  [252] getlocal 4 .............................. <tSounds>
+  [254] getlocal 6 .............................. <i>
+  [256] pusharglist 2 ........................... <tSounds, i>
+  [258] objcall 202 ............................. <tSounds[i]>
+  [260] setlocal 7 .............................. tSound = tSounds[i]
+  [262] getlocal 7 .............................. <tSound>
+  [264] getobjprop 672 .......................... <tSound.channel>
+  [267] setlocal 8 .............................. tChannel = tSound.channel
+  [269] getlocal 7 .............................. <tSound>
+  [271] getlocal 5 .............................. <tChannels>
+  [273] getlocal 8 .............................. <tChannel>
+  [275] pusharglist 2 ........................... <tChannels, tChannel>
+  [277] objcall 627 ............................. <tChannels.findPos(tChannel)>
+  [280] setobjprop 672 .......................... tSound.channel = tChannels.findPos(tChannel)
+  [283] getlocal 7 .............................. <tSound>
+  [285] getobjprop 672 .......................... <tSound.channel>
+  [288] pushzero ................................ <0>
+  [289] eq ...................................... <tSound.channel = 0>
+  [290] jmpifz [318] ............................ if tSound.channel = 0 then
+  [293] getlocal 4 .............................. <tSounds>
+  [295] getlocal 6 .............................. <i>
+  [297] pusharglistnoret 2 ...................... <tSounds, i>
+  [299] objcall 352 ............................. tSounds.deleteAt(i)
+  [302] getparam 0 .............................. <me>
+  [304] pushcons 6 .............................. <"Invalid sound channel">
+  [306] getlocal 8 .............................. <tChannel>
+  [308] joinpadstr .............................. <"Invalid sound channel" && tChannel>
+  [309] pushsymb 791 ............................ <#solveSongChannels>
+  [312] pushsymb 222 ............................ <#major>
+  [314] pusharglistnoret 4 ...................... <me, "Invalid sound channel" && tChannel, #solveSongChannels, #major>
+  [316] extcall 220 ............................. error(me, "Invalid sound channel" && tChannel, #solveSongChannels, #major)
+  [318] pushint8 -1
+  [320] getlocal 6
+  [322] add
+  [323] setlocal 6
+  [325] endrepeat [244]
+  [327] pusharglist 0 ........................... <[]>
+  [329] pushlist ................................ <[]>
+  [330] setlocal 9 .............................. tChannelsFinal = []
+  [332] pushint8 1 .............................. <1>
+  [334] setlocal 6
+  [336] getlocal 6
+  [338] getlocal 5 .............................. <tChannels>
+  [340] getobjprop 200 .......................... <tChannels.count>
+  [342] lteq
+  [343] jmpifz [364] ............................ repeat with i = 1 to tChannels.count
+  [346] getlocal 9 .............................. <tChannelsFinal>
+  [348] getlocal 6 .............................. <i>
+  [350] pusharglistnoret 2 ...................... <tChannelsFinal, i>
+  [352] objcall 343 ............................. tChannelsFinal.add(i)
+  [355] pushint8 1
+  [357] getlocal 6
+  [359] add
+  [360] setlocal 6
+  [362] endrepeat [336]
+  [364] getlocal 3 .............................. <tSongData>
+  [366] pushsymb 823 ............................ <#channelList>
+  [369] getlocal 9 .............................. <tChannelsFinal>
+  [371] pusharglistnoret 3 ...................... <tSongData, #channelList, tChannelsFinal>
+  [373] objcall 287 ............................. tSongData[#channelList] = tChannelsFinal
+  [376] jmp [395] ............................... next repeat
+  [379] getparam 0 .............................. <me>
+  [381] pushcons 7 .............................. <"Song with no sounds">
+  [383] getlocal 8 .............................. <tChannel>
+  [385] joinpadstr .............................. <"Song with no sounds" && tChannel>
+  [386] pushsymb 791 ............................ <#solveSongChannels>
+  [389] pushsymb 222 ............................ <#major>
+  [391] pusharglistnoret 4 ...................... <me, "Song with no sounds" && tChannel, #solveSongChannels, #major>
+  [393] extcall 220 ............................. error(me, "Song with no sounds" && tChannel, #solveSongChannels, #major)
+  [395] pushint8 1
+  [397] getlocal 2
+  [399] add
+  [400] setlocal 2
+  [402] endrepeat [ 38]
+  [405] ret
+end
+
+on reserveSongChannels me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 785 ............................. <me.getTopInstanceIndex()>
+  [  7] setlocal 0 .............................. tStackIndex = me.getTopInstanceIndex()
+  [  9] getparam 0 .............................. <me>
+  [ 11] getlocal 0 .............................. <tStackIndex>
+  [ 13] pusharglist 2 ........................... <me, tStackIndex>
+  [ 15] objcall 789 ............................. <me.getSongChannelList(tStackIndex)>
+  [ 18] setlocal 1 .............................. tChannelList = me.getSongChannelList(tStackIndex)
+  [ 20] pusharglist 0 ........................... <[]>
+  [ 22] pushlist ................................ <[]>
+  [ 23] setprop 804 ............................. pSongChannelsInUse = []
+  [ 26] getlocal 1 .............................. <tChannelList>
+  [ 28] peek 0
+  [ 30] pusharglist 1
+  [ 32] extcall 200
+  [ 34] pushint8 1
+  [ 36] peek 0
+  [ 38] peek 2
+  [ 40] lteq
+  [ 41] jmpifz [117] ............................ repeat with tChannel in tChannelList
+  [ 44] peek 2
+  [ 46] peek 1
+  [ 48] pusharglist 2
+  [ 50] extcall 202
+  [ 52] setlocal 2
+  [ 54] getlocal 2 .............................. <tChannel>
+  [ 56] pushint8 1 .............................. <1>
+  [ 58] gteq .................................... <tChannel >= 1>
+  [ 59] getlocal 2 .............................. <tChannel>
+  [ 61] getprop 803 ............................. <pSongChannels>
+  [ 64] getobjprop 200 .......................... <pSongChannels.count>
+  [ 66] lteq .................................... <tChannel <= pSongChannels.count>
+  [ 67] and ..................................... <(tChannel >= 1) and (tChannel <= pSongChannels.count)>
+  [ 68] jmpifz [112] ............................ if (tChannel >= 1) and (tChannel <= pSongChannels.count) then
+  [ 71] getprop 805 ............................. <pSilentSampleName>
+  [ 74] getprop 803 ............................. <pSongChannels>
+  [ 77] getlocal 2 .............................. <tChannel>
+  [ 79] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [ 81] objcall 202 ............................. <pSongChannels[tChannel]>
+  [ 83] pusharglistnoret 2 ...................... <pSilentSampleName, pSongChannels[tChannel]>
+  [ 85] extcall 833 ............................. queueSound(pSilentSampleName, pSongChannels[tChannel])
+  [ 88] getprop 803 ............................. <pSongChannels>
+  [ 91] getlocal 2 .............................. <tChannel>
+  [ 93] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [ 95] objcall 202 ............................. <pSongChannels[tChannel]>
+  [ 97] pusharglistnoret 1 ...................... <pSongChannels[tChannel]>
+  [ 99] extcall 834 ............................. startSoundChannel(pSongChannels[tChannel])
+  [102] getprop 804 ............................. <pSongChannelsInUse>
+  [105] getlocal 2 .............................. <tChannel>
+  [107] pusharglistnoret 2 ...................... <pSongChannelsInUse, tChannel>
+  [109] objcall 343 ............................. pSongChannelsInUse.add(tChannel)
+  [112] pushint8 1
+  [114] add
+  [115] endrepeat [ 36]
+  [117] pop 3
+  [119] ret
+end
+
+on queueChannels me
+  [  0] getprop 804 ............................. <pSongChannelsInUse>
+  [  3] peek 0
+  [  5] pusharglist 1
+  [  7] extcall 200
+  [  9] pushint8 1
+  [ 11] peek 0
+  [ 13] peek 2
+  [ 15] lteq
+  [ 16] jmpifz [ 65] ............................ repeat with tChannel in pSongChannelsInUse
+  [ 19] peek 2
+  [ 21] peek 1
+  [ 23] pusharglist 2
+  [ 25] extcall 202
+  [ 27] setlocal 0
+  [ 29] getlocal 0 .............................. <tChannel>
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] gteq .................................... <tChannel >= 1>
+  [ 34] getlocal 0 .............................. <tChannel>
+  [ 36] getprop 803 ............................. <pSongChannels>
+  [ 39] getobjprop 200 .......................... <pSongChannels.count>
+  [ 41] lteq .................................... <tChannel <= pSongChannels.count>
+  [ 42] and ..................................... <(tChannel >= 1) and (tChannel <= pSongChannels.count)>
+  [ 43] jmpifz [ 60] ............................ if (tChannel >= 1) and (tChannel <= pSongChannels.count) then
+  [ 46] getprop 803 ............................. <pSongChannels>
+  [ 49] getlocal 0 .............................. <tChannel>
+  [ 51] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [ 53] objcall 202 ............................. <pSongChannels[tChannel]>
+  [ 55] pusharglistnoret 1 ...................... <pSongChannels[tChannel]>
+  [ 57] extcall 807 ............................. stopSoundChannel(pSongChannels[tChannel])
+  [ 60] pushint8 1
+  [ 62] add
+  [ 63] endrepeat [ 11]
+  [ 65] pop 3
+  [ 67] pushint8 2 .............................. <2>
+  [ 69] setlocal 1 .............................. tPlayRoundsOnQueue = 2
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] setlocal 2
+  [ 75] getlocal 2
+  [ 77] getlocal 1 .............................. <tPlayRoundsOnQueue>
+  [ 79] lteq
+  [ 80] jmpifz [ 99] ............................ repeat with i = 1 to tPlayRoundsOnQueue
+  [ 83] getparam 0 .............................. <me>
+  [ 85] pusharglistnoret 1 ...................... <me>
+  [ 87] objcall 795 ............................. me.addPlayRound()
+  [ 90] pushint8 1
+  [ 92] getlocal 2
+  [ 94] add
+  [ 95] setlocal 2
+  [ 97] endrepeat [ 75]
+  [ 99] getprop 801 ............................. <pPlayTimeout>
+  [102] pusharglist 1 ........................... <pPlayTimeout>
+  [104] extcall 148 ............................. <timeoutExists(pPlayTimeout)>
+  [106] jmpifz [116] ............................ if timeoutExists(pPlayTimeout) then
+  [109] getprop 801 ............................. <pPlayTimeout>
+  [112] pusharglistnoret 1 ...................... <pPlayTimeout>
+  [114] extcall 149 ............................. removeTimeout(pPlayTimeout)
+  [116] getprop 801 ............................. <pPlayTimeout>
+  [119] pushint8 50 ............................. <50>
+  [121] pushsymb 794 ............................ <#startChannels>
+  [124] getparam 0 .............................. <me>
+  [126] pusharglist 1 ........................... <me>
+  [128] objcall 132 ............................. <me.getID()>
+  [130] pusharglist 0 ........................... <>
+  [132] extcall 153 ............................. <VOID>
+  [134] pushint8 1 .............................. <1>
+  [136] pusharglistnoret 6 ...................... <pPlayTimeout, 50, #startChannels, me.getID(), VOID, 1>
+  [138] extcall 396 ............................. createTimeout(pPlayTimeout, 50, #startChannels, me.getID(), VOID, 1)
+  [141] ret
+end
+
+on startChannels me
+  [  0] getprop 804 ............................. <pSongChannelsInUse>
+  [  3] getobjprop 200 .......................... <pSongChannelsInUse.count>
+  [  5] setlocal 0
+  [  7] getlocal 0
+  [  9] pushint8 1 .............................. <1>
+  [ 11] gteq
+  [ 12] jmpifz [ 66] ............................ repeat with i = pSongChannelsInUse.count down to 1
+  [ 15] getprop 804 ............................. <pSongChannelsInUse>
+  [ 18] getlocal 0 .............................. <i>
+  [ 20] pusharglist 2 ........................... <pSongChannelsInUse, i>
+  [ 22] objcall 202 ............................. <pSongChannelsInUse[i]>
+  [ 24] setlocal 1 .............................. tChannel = pSongChannelsInUse[i]
+  [ 26] getlocal 1 .............................. <tChannel>
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] gteq .................................... <tChannel >= 1>
+  [ 31] getlocal 1 .............................. <tChannel>
+  [ 33] getprop 803 ............................. <pSongChannels>
+  [ 36] getobjprop 200 .......................... <pSongChannels.count>
+  [ 38] lteq .................................... <tChannel <= pSongChannels.count>
+  [ 39] and ..................................... <(tChannel >= 1) and (tChannel <= pSongChannels.count)>
+  [ 40] jmpifz [ 57] ............................ if (tChannel >= 1) and (tChannel <= pSongChannels.count) then
+  [ 43] getprop 803 ............................. <pSongChannels>
+  [ 46] getlocal 1 .............................. <tChannel>
+  [ 48] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [ 50] objcall 202 ............................. <pSongChannels[tChannel]>
+  [ 52] pusharglistnoret 1 ...................... <pSongChannels[tChannel]>
+  [ 54] extcall 834 ............................. startSoundChannel(pSongChannels[tChannel])
+  [ 57] pushint8 -1
+  [ 59] getlocal 0
+  [ 61] add
+  [ 62] setlocal 0
+  [ 64] endrepeat [  7]
+  [ 66] getprop 799 ............................. <pUpdateTimeout>
+  [ 69] pusharglist 1 ........................... <pUpdateTimeout>
+  [ 71] extcall 148 ............................. <timeoutExists(pUpdateTimeout)>
+  [ 73] not ..................................... <not timeoutExists(pUpdateTimeout)>
+  [ 74] jmpifz [102] ............................ if not timeoutExists(pUpdateTimeout) then
+  [ 77] getprop 799 ............................. <pUpdateTimeout>
+  [ 80] pushint16 1500 .......................... <1500>
+  [ 83] pushsymb 797 ............................ <#checkLoopData>
+  [ 86] getparam 0 .............................. <me>
+  [ 88] pusharglist 1 ........................... <me>
+  [ 90] objcall 132 ............................. <me.getID()>
+  [ 92] pusharglist 0 ........................... <>
+  [ 94] extcall 153 ............................. <VOID>
+  [ 96] pushzero ................................ <0>
+  [ 97] pusharglistnoret 6 ...................... <pUpdateTimeout, 1500, #checkLoopData, me.getID(), VOID, 0>
+  [ 99] extcall 396 ............................. createTimeout(pUpdateTimeout, 1500, #checkLoopData, me.getID(), VOID, 0)
+  [102] ret
+end
+
+on addPlayRound me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 785 ............................. <me.getTopInstanceIndex()>
+  [  7] setlocal 0 .............................. tStackIndex = me.getTopInstanceIndex()
+  [  9] getparam 0 .............................. <me>
+  [ 11] getlocal 0 .............................. <tStackIndex>
+  [ 13] pusharglist 2 ........................... <me, tStackIndex>
+  [ 15] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [ 18] setlocal 1 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 20] getlocal 1 .............................. <tPlaylistInstance>
+  [ 22] pushzero ................................ <0>
+  [ 23] eq ...................................... <tPlaylistInstance = 0>
+  [ 24] jmpifz [ 32] ............................ if tPlaylistInstance = 0 then
+  [ 27] pushzero ................................ <0>
+  [ 28] pusharglistnoret 1 ...................... <0>
+  [ 30] extcall 142 ............................. return 0
+  [ 32] getlocal 1 .............................. <tPlaylistInstance>
+  [ 34] pushsymb 809 ............................ <#songList>
+  [ 37] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 39] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 41] setlocal 2 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 43] getlocal 1 .............................. <tPlaylistInstance>
+  [ 45] pushsymb 810 ............................ <#loop>
+  [ 48] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [ 50] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [ 52] not ..................................... <not tPlaylistInstance[#loop]>
+  [ 53] jmpifz [ 79] ............................ if not tPlaylistInstance[#loop] then
+  [ 56] getlocal 1 .............................. <tPlaylistInstance>
+  [ 58] pushsymb 820 ............................ <#listIndex>
+  [ 61] pusharglist 2 ........................... <tPlaylistInstance, #listIndex>
+  [ 63] objcall 202 ............................. <tPlaylistInstance[#listIndex]>
+  [ 65] getlocal 2 .............................. <tSongList>
+  [ 67] getobjprop 200 .......................... <tSongList.count>
+  [ 69] gt ...................................... <tPlaylistInstance[#listIndex] > tSongList.count>
+  [ 70] jmpifz [ 79] ............................ if tPlaylistInstance[#listIndex] > tSongList.count then
+  [ 73] pushint8 1 .............................. <1>
+  [ 75] pusharglistnoret 1 ...................... <1>
+  [ 77] extcall 142 ............................. return 1
+  [ 79] getparam 0 .............................. <me>
+  [ 81] getlocal 0 .............................. <tStackIndex>
+  [ 83] pusharglist 2 ........................... <me, tStackIndex>
+  [ 85] objcall 385 ............................. <me.getSongData(tStackIndex)>
+  [ 88] setlocal 3 .............................. tSongData = me.getSongData(tStackIndex)
+  [ 90] getlocal 3 .............................. <tSongData>
+  [ 92] pushzero ................................ <0>
+  [ 93] eq ...................................... <tSongData = 0>
+  [ 94] getlocal 2 .............................. <tSongList>
+  [ 96] getobjprop 200 .......................... <tSongList.count>
+  [ 98] pushzero ................................ <0>
+  [ 99] eq ...................................... <tSongList.count = 0>
+  [100] or ...................................... <(tSongData = 0) or (tSongList.count = 0)>
+  [101] jmpifz [113] ............................ if (tSongData = 0) or (tSongList.count = 0) then / else
+  [104] pushint8 1 .............................. <1>
+  [106] pusharglistnoret 1 ...................... <1>
+  [108] extcall 142 ............................. return 1
+  [110] jmp [178]
+  [113] getlocal 1 .............................. <tPlaylistInstance>
+  [115] pushsymb 810 ............................ <#loop>
+  [118] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [120] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [122] not ..................................... <not tPlaylistInstance[#loop]>
+  [123] jmpifz [151] ............................ if not tPlaylistInstance[#loop] then / else
+  [126] getlocal 1 .............................. <tPlaylistInstance>
+  [128] pushsymb 820 ............................ <#listIndex>
+  [131] getlocal 1 .............................. <tPlaylistInstance>
+  [133] pushsymb 820 ............................ <#listIndex>
+  [136] pusharglist 2 ........................... <tPlaylistInstance, #listIndex>
+  [138] objcall 202 ............................. <tPlaylistInstance[#listIndex]>
+  [140] pushint8 1 .............................. <1>
+  [142] add ..................................... <tPlaylistInstance[#listIndex] + 1>
+  [143] pusharglistnoret 3 ...................... <tPlaylistInstance, #listIndex, tPlaylistInstance[#listIndex] + 1>
+  [145] objcall 287 ............................. tPlaylistInstance[#listIndex] = tPlaylistInstance[#listIndex] + 1
+  [148] jmp [178]
+  [151] getlocal 1 .............................. <tPlaylistInstance>
+  [153] pushsymb 820 ............................ <#listIndex>
+  [156] pushint8 1 .............................. <1>
+  [158] getlocal 1 .............................. <tPlaylistInstance>
+  [160] pushsymb 820 ............................ <#listIndex>
+  [163] pusharglist 2 ........................... <tPlaylistInstance, #listIndex>
+  [165] objcall 202 ............................. <tPlaylistInstance[#listIndex]>
+  [167] getlocal 2 .............................. <tSongList>
+  [169] getobjprop 200 .......................... <tSongList.count>
+  [171] mod ..................................... <tPlaylistInstance[#listIndex] mod tSongList.count>
+  [172] add ..................................... <1 + (tPlaylistInstance[#listIndex] mod tSongList.count)>
+  [173] pusharglistnoret 3 ...................... <tPlaylistInstance, #listIndex, 1 + (tPlaylistInstance[#listIndex] mod tSongList.count)>
+  [175] objcall 287 ............................. tPlaylistInstance[#listIndex] = 1 + (tPlaylistInstance[#listIndex] mod tSongList.count)
+  [178] getlocal 3 .............................. <tSongData>
+  [180] pushsymb 670 ............................ <#sounds>
+  [183] pusharglist 2 ........................... <tSongData, #sounds>
+  [185] objcall 112 ............................. <tSongData.getaProp(#sounds)>
+  [187] pusharglist 0 ........................... <>
+  [189] extcall 153 ............................. <VOID>
+  [191] eq ...................................... <tSongData.getaProp(#sounds) = VOID>
+  [192] jmpifz [201] ............................ if tSongData.getaProp(#sounds) = VOID then
+  [195] pushint8 1 .............................. <1>
+  [197] pusharglistnoret 1 ...................... <1>
+  [199] extcall 142 ............................. return 1
+  [201] getlocal 1 .............................. <tPlaylistInstance>
+  [203] pushsymb 821 ............................ <#playOffset>
+  [206] pusharglist 2 ........................... <tPlaylistInstance, #playOffset>
+  [208] objcall 202 ............................. <tPlaylistInstance[#playOffset]>
+  [210] setlocal 4 .............................. tOffset = tPlaylistInstance[#playOffset]
+  [212] pusharglist 0 ........................... <[]>
+  [214] pushlist ................................ <[]>
+  [215] setlocal 5 .............................. tPlayLengthList = []
+  [217] pusharglist 0 ........................... <[]>
+  [219] pushlist ................................ <[]>
+  [220] setlocal 6 .............................. tOffsetList = []
+  [222] pushint8 1 .............................. <1>
+  [224] setlocal 7
+  [226] getlocal 7
+  [228] getprop 803 ............................. <pSongChannels>
+  [231] getobjprop 200 .......................... <pSongChannels.count>
+  [233] lteq
+  [234] jmpifz [263] ............................ repeat with i = 1 to pSongChannels.count
+  [237] getlocal 6 .............................. <tOffsetList>
+  [239] getlocal 4 .............................. <tOffset>
+  [241] pusharglistnoret 2 ...................... <tOffsetList, tOffset>
+  [243] objcall 343 ............................. tOffsetList.add(tOffset)
+  [246] getlocal 5 .............................. <tPlayLengthList>
+  [248] pushzero ................................ <0>
+  [249] pusharglistnoret 2 ...................... <tPlayLengthList, 0>
+  [251] objcall 343 ............................. tPlayLengthList.add(0)
+  [254] pushint8 1
+  [256] getlocal 7
+  [258] add
+  [259] setlocal 7
+  [261] endrepeat [226]
+  [263] pushint8 1 .............................. <1>
+  [265] setlocal 7
+  [267] getlocal 7
+  [269] getlocal 3 .............................. <tSongData>
+  [271] pushsymb 670 ............................ <#sounds>
+  [274] pusharglist 2 ........................... <tSongData, #sounds>
+  [276] objcall 200 ............................. <tSongData.sounds.count>
+  [278] lteq
+  [279] jmpifz [548] ............................ repeat with i = 1 to tSongData.sounds.count
+  [282] getlocal 3 .............................. <tSongData>
+  [284] pushsymb 670 ............................ <#sounds>
+  [287] getlocal 7 .............................. <i>
+  [289] pusharglist 3 ........................... <tSongData, #sounds, i>
+  [291] objcall 327 ............................. <tSongData.sounds[i]>
+  [294] setlocal 8 .............................. tSound = tSongData.sounds[i]
+  [296] pushint8 1 .............................. <1>
+  [298] setlocal 9
+  [300] getlocal 9
+  [302] getlocal 8 .............................. <tSound>
+  [304] getobjprop 671 .......................... <tSound.loops>
+  [307] lteq
+  [308] jmpifz [538] ............................ repeat with j = 1 to tSound.loops
+  [311] getlocal 8 .............................. <tSound>
+  [313] getobjprop 672 .......................... <tSound.channel>
+  [316] setlocal 10 ............................. tChannel = tSound.channel
+  [318] getlocal 10 ............................. <tChannel>
+  [320] pushint8 1 .............................. <1>
+  [322] gteq .................................... <tChannel >= 1>
+  [323] getlocal 10 ............................. <tChannel>
+  [325] getprop 803 ............................. <pSongChannels>
+  [328] getobjprop 200 .......................... <pSongChannels.count>
+  [330] lteq .................................... <tChannel <= pSongChannels.count>
+  [331] and ..................................... <(tChannel >= 1) and (tChannel <= pSongChannels.count)>
+  [332] jmpifz [529] ............................ if (tChannel >= 1) and (tChannel <= pSongChannels.count) then
+  [335] getlocal 8 .............................. <tSound>
+  [337] getobjprop 342 .......................... <tSound.name>
+  [340] pusharglist 1 ........................... <tSound.name>
+  [342] extcall 285 ............................. <getMember(tSound.name)>
+  [345] setlocal 11 ............................. tmember = getMember(tSound.name)
+  [347] getlocal 11 ............................. <tmember>
+  [349] pushzero ................................ <0>
+  [350] nteq .................................... <tmember <> 0>
+  [351] jmpifz [529] ............................ if tmember <> 0 then
+  [354] getlocal 11 ............................. <tmember>
+  [356] getobjprop 413 .......................... <tmember.type>
+  [359] pushsymb 677 ............................ <#sound>
+  [362] eq ...................................... <tmember.type = #sound>
+  [363] jmpifz [529] ............................ if tmember.type = #sound then
+  [366] getlocal 11 ............................. <tmember>
+  [368] getobjprop 774 .......................... <tmember.duration>
+  [371] setlocal 12 ............................. tLength = tmember.duration
+  [373] getlocal 6 .............................. <tOffsetList>
+  [375] getlocal 10 ............................. <tChannel>
+  [377] pusharglist 2 ........................... <tOffsetList, tChannel>
+  [379] objcall 202 ............................. <tOffsetList[tChannel]>
+  [381] pushzero ................................ <0>
+  [382] gt ...................................... <tOffsetList[tChannel] > 0>
+  [383] jmpifz [490] ............................ if tOffsetList[tChannel] > 0 then
+  [386] getlocal 12 ............................. <tLength>
+  [388] getlocal 6 .............................. <tOffsetList>
+  [390] getlocal 10 ............................. <tChannel>
+  [392] pusharglist 2 ........................... <tOffsetList, tChannel>
+  [394] objcall 202 ............................. <tOffsetList[tChannel]>
+  [396] gt ...................................... <tLength > tOffsetList[tChannel]>
+  [397] jmpifz [462] ............................ if tLength > tOffsetList[tChannel] then
+  [400] getlocal 8 .............................. <tSound>
+  [402] getobjprop 342 .......................... <tSound.name>
+  [405] getprop 803 ............................. <pSongChannels>
+  [408] getlocal 10 ............................. <tChannel>
+  [410] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [412] objcall 202 ............................. <pSongChannels[tChannel]>
+  [414] pushsymb 837 ............................ <#startTime>
+  [417] getlocal 6 .............................. <tOffsetList>
+  [419] getlocal 10 ............................. <tChannel>
+  [421] pusharglist 2 ........................... <tOffsetList, tChannel>
+  [423] objcall 202 ............................. <tOffsetList[tChannel]>
+  [425] pusharglist 2 ........................... <[#startTime: tOffsetList[tChannel]]>
+  [427] pushproplist ............................ <[#startTime: tOffsetList[tChannel]]>
+  [428] pusharglistnoret 3 ...................... <tSound.name, pSongChannels[tChannel], [#startTime: tOffsetList[tChannel]]>
+  [430] extcall 833 ............................. queueSound(tSound.name, pSongChannels[tChannel], [#startTime: tOffsetList[tChannel]])
+  [433] getlocal 5 .............................. <tPlayLengthList>
+  [435] getlocal 10 ............................. <tChannel>
+  [437] getlocal 5 .............................. <tPlayLengthList>
+  [439] getlocal 10 ............................. <tChannel>
+  [441] pusharglist 2 ........................... <tPlayLengthList, tChannel>
+  [443] objcall 202 ............................. <tPlayLengthList[tChannel]>
+  [445] getlocal 12 ............................. <tLength>
+  [447] getlocal 6 .............................. <tOffsetList>
+  [449] getlocal 10 ............................. <tChannel>
+  [451] pusharglist 2 ........................... <tOffsetList, tChannel>
+  [453] objcall 202 ............................. <tOffsetList[tChannel]>
+  [455] sub ..................................... <tLength - tOffsetList[tChannel]>
+  [456] add ..................................... <tPlayLengthList[tChannel] + (tLength - tOffsetList[tChannel])>
+  [457] pusharglistnoret 3 ...................... <tPlayLengthList, tChannel, tPlayLengthList[tChannel] + (tLength - tOffsetList[tChannel])>
+  [459] objcall 287 ............................. tPlayLengthList[tChannel] = tPlayLengthList[tChannel] + (tLength - tOffsetList[tChannel])
+  [462] getlocal 6 .............................. <tOffsetList>
+  [464] getlocal 10 ............................. <tChannel>
+  [466] pushzero ................................ <0>
+  [467] getlocal 6 .............................. <tOffsetList>
+  [469] getlocal 10 ............................. <tChannel>
+  [471] pusharglist 2 ........................... <tOffsetList, tChannel>
+  [473] objcall 202 ............................. <tOffsetList[tChannel]>
+  [475] getlocal 12 ............................. <tLength>
+  [477] sub ..................................... <tOffsetList[tChannel] - tLength>
+  [478] pusharglist 2 ........................... <0, tOffsetList[tChannel] - tLength>
+  [480] extcall 234 ............................. <max(0, tOffsetList[tChannel] - tLength)>
+  [482] pusharglistnoret 3 ...................... <tOffsetList, tChannel, max(0, tOffsetList[tChannel] - tLength)>
+  [484] objcall 287 ............................. tOffsetList[tChannel] = max(0, tOffsetList[tChannel] - tLength)
+  [487] jmp [529] ............................... next repeat
+  [490] getlocal 8 .............................. <tSound>
+  [492] getobjprop 342 .......................... <tSound.name>
+  [495] getprop 803 ............................. <pSongChannels>
+  [498] getlocal 10 ............................. <tChannel>
+  [500] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [502] objcall 202 ............................. <pSongChannels[tChannel]>
+  [504] pusharglistnoret 2 ...................... <tSound.name, pSongChannels[tChannel]>
+  [506] extcall 833 ............................. queueSound(tSound.name, pSongChannels[tChannel])
+  [509] getlocal 5 .............................. <tPlayLengthList>
+  [511] getlocal 10 ............................. <tChannel>
+  [513] getlocal 5 .............................. <tPlayLengthList>
+  [515] getlocal 10 ............................. <tChannel>
+  [517] pusharglist 2 ........................... <tPlayLengthList, tChannel>
+  [519] objcall 202 ............................. <tPlayLengthList[tChannel]>
+  [521] getlocal 12 ............................. <tLength>
+  [523] add ..................................... <tPlayLengthList[tChannel] + tLength>
+  [524] pusharglistnoret 3 ...................... <tPlayLengthList, tChannel, tPlayLengthList[tChannel] + tLength>
+  [526] objcall 287 ............................. tPlayLengthList[tChannel] = tPlayLengthList[tChannel] + tLength
+  [529] pushint8 1
+  [531] getlocal 9
+  [533] add
+  [534] setlocal 9
+  [536] endrepeat [300]
+  [538] pushint8 1
+  [540] getlocal 7
+  [542] add
+  [543] setlocal 7
+  [545] endrepeat [267]
+  [548] getlocal 1 .............................. <tPlaylistInstance>
+  [550] pushsymb 821 ............................ <#playOffset>
+  [553] pushzero ................................ <0>
+  [554] pusharglistnoret 3 ...................... <tPlaylistInstance, #playOffset, 0>
+  [556] objcall 287 ............................. tPlaylistInstance[#playOffset] = 0
+  [559] getlocal 2 .............................. <tSongList>
+  [561] getobjprop 200 .......................... <tSongList.count>
+  [563] pushint8 2 .............................. <2>
+  [565] lt ...................................... <tSongList.count < 2>
+  [566] getlocal 1 .............................. <tPlaylistInstance>
+  [568] pushsymb 810 ............................ <#loop>
+  [571] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [573] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [575] and ..................................... <(tSongList.count < 2) and tPlaylistInstance[#loop]>
+  [576] jmpifz [585] ............................ if (tSongList.count < 2) and tPlaylistInstance[#loop] then
+  [579] pushint8 1 .............................. <1>
+  [581] pusharglistnoret 1 ...................... <1>
+  [583] extcall 142 ............................. return 1
+  [585] getlocal 5 .............................. <tPlayLengthList>
+  [587] pushint8 1 .............................. <1>
+  [589] pusharglist 2 ........................... <tPlayLengthList, 1>
+  [591] objcall 202 ............................. <tPlayLengthList[1]>
+  [593] setlocal 13 ............................. tPlayLength = tPlayLengthList[1]
+  [595] pushint8 2 .............................. <2>
+  [597] setlocal 7
+  [599] getlocal 7
+  [601] getlocal 5 .............................. <tPlayLengthList>
+  [603] getobjprop 200 .......................... <tPlayLengthList.count>
+  [605] lteq
+  [606] jmpifz [642] ............................ repeat with i = 2 to tPlayLengthList.count
+  [609] getlocal 5 .............................. <tPlayLengthList>
+  [611] getlocal 7 .............................. <i>
+  [613] pusharglist 2 ........................... <tPlayLengthList, i>
+  [615] objcall 202 ............................. <tPlayLengthList[i]>
+  [617] getlocal 13 ............................. <tPlayLength>
+  [619] gt ...................................... <tPlayLengthList[i] > tPlayLength>
+  [620] jmpifz [633] ............................ if tPlayLengthList[i] > tPlayLength then
+  [623] getlocal 5 .............................. <tPlayLengthList>
+  [625] getlocal 7 .............................. <i>
+  [627] pusharglist 2 ........................... <tPlayLengthList, i>
+  [629] objcall 202 ............................. <tPlayLengthList[i]>
+  [631] setlocal 13 ............................. tPlayLength = tPlayLengthList[i]
+  [633] pushint8 1
+  [635] getlocal 7
+  [637] add
+  [638] setlocal 7
+  [640] endrepeat [599]
+  [642] getprop 805 ............................. <pSilentSampleName>
+  [645] pusharglist 1 ........................... <pSilentSampleName>
+  [647] extcall 285 ............................. <getMember(pSilentSampleName)>
+  [650] setlocal 11 ............................. tmember = getMember(pSilentSampleName)
+  [652] getlocal 11 ............................. <tmember>
+  [654] pushzero ................................ <0>
+  [655] nteq .................................... <tmember <> 0>
+  [656] jmpifz [793] ............................ if tmember <> 0 then
+  [659] getlocal 11 ............................. <tmember>
+  [661] getobjprop 413 .......................... <tmember.type>
+  [664] pushsymb 677 ............................ <#sound>
+  [667] eq ...................................... <tmember.type = #sound>
+  [668] jmpifz [793] ............................ if tmember.type = #sound then
+  [671] getlocal 11 ............................. <tmember>
+  [673] getobjprop 774 .......................... <tmember.duration>
+  [676] setlocal 12 ............................. tLength = tmember.duration
+  [678] getlocal 12 ............................. <tLength>
+  [680] pushzero ................................ <0>
+  [681] gt ...................................... <tLength > 0>
+  [682] jmpifz [793] ............................ if tLength > 0 then
+  [685] pushint8 1 .............................. <1>
+  [687] setlocal 10
+  [689] getlocal 10
+  [691] getlocal 5 .............................. <tPlayLengthList>
+  [693] getobjprop 200 .......................... <tPlayLengthList.count>
+  [695] lteq
+  [696] jmpifz [793] ............................ repeat with tChannel = 1 to tPlayLengthList.count
+  [699] getlocal 13 ............................. <tPlayLength>
+  [701] getlocal 5 .............................. <tPlayLengthList>
+  [703] getlocal 10 ............................. <tChannel>
+  [705] pusharglist 2 ........................... <tPlayLengthList, tChannel>
+  [707] objcall 202 ............................. <tPlayLengthList[tChannel]>
+  [709] sub ..................................... <tPlayLength - tPlayLengthList[tChannel]>
+  [710] setlocal 14 ............................. tDelta = tPlayLength - tPlayLengthList[tChannel]
+  [712] getlocal 14 ............................. <tDelta>
+  [714] pushzero ................................ <0>
+  [715] gt ...................................... <tDelta > 0>
+  [716] jmpifz [784] ............................ repeat while tDelta > 0
+  [719] getlocal 14 ............................. <tDelta>
+  [721] getlocal 12 ............................. <tLength>
+  [723] gteq .................................... <tDelta >= tLength>
+  [724] jmpifz [747] ............................ if tDelta >= tLength then / else
+  [727] getprop 805 ............................. <pSilentSampleName>
+  [730] getprop 803 ............................. <pSongChannels>
+  [733] getlocal 10 ............................. <tChannel>
+  [735] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [737] objcall 202 ............................. <pSongChannels[tChannel]>
+  [739] pusharglistnoret 2 ...................... <pSilentSampleName, pSongChannels[tChannel]>
+  [741] extcall 833 ............................. queueSound(pSilentSampleName, pSongChannels[tChannel])
+  [744] jmp [775]
+  [747] getprop 805 ............................. <pSilentSampleName>
+  [750] getprop 803 ............................. <pSongChannels>
+  [753] getlocal 10 ............................. <tChannel>
+  [755] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [757] objcall 202 ............................. <pSongChannels[tChannel]>
+  [759] pushsymb 837 ............................ <#startTime>
+  [762] getlocal 12 ............................. <tLength>
+  [764] getlocal 14 ............................. <tDelta>
+  [766] sub ..................................... <tLength - tDelta>
+  [767] pusharglist 2 ........................... <[#startTime: tLength - tDelta]>
+  [769] pushproplist ............................ <[#startTime: tLength - tDelta]>
+  [770] pusharglistnoret 3 ...................... <pSilentSampleName, pSongChannels[tChannel], [#startTime: tLength - tDelta]>
+  [772] extcall 833 ............................. queueSound(pSilentSampleName, pSongChannels[tChannel], [#startTime: tLength - tDelta])
+  [775] getlocal 14 ............................. <tDelta>
+  [777] getlocal 12 ............................. <tLength>
+  [779] sub ..................................... <tDelta - tLength>
+  [780] setlocal 14 ............................. tDelta = tDelta - tLength
+  [782] endrepeat [712]
+  [784] pushint8 1
+  [786] getlocal 10
+  [788] add
+  [789] setlocal 10
+  [791] endrepeat [689]
+  [793] pushint8 1 .............................. <1>
+  [795] pusharglistnoret 1 ...................... <1>
+  [797] extcall 142 ............................. return 1
+  [799] ret
+end
+
+on getPlayBufferLength me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 785 ............................. <me.getTopInstanceIndex()>
+  [  7] setlocal 0 .............................. tStackIndex = me.getTopInstanceIndex()
+  [  9] getparam 0 .............................. <me>
+  [ 11] getlocal 0 .............................. <tStackIndex>
+  [ 13] pusharglist 2 ........................... <me, tStackIndex>
+  [ 15] objcall 789 ............................. <me.getSongChannelList(tStackIndex)>
+  [ 18] setlocal 1 .............................. tChannelList = me.getSongChannelList(tStackIndex)
+  [ 20] getlocal 1 .............................. <tChannelList>
+  [ 22] getobjprop 200 .......................... <tChannelList.count>
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] lt ...................................... <tChannelList.count < 1>
+  [ 27] jmpifz [ 37] ............................ if tChannelList.count < 1 then
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] inv ..................................... <-1>
+  [ 33] pusharglistnoret 1 ...................... <-1>
+  [ 35] extcall 142 ............................. return -1
+  [ 37] getlocal 1 .............................. <tChannelList>
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] pusharglist 2 ........................... <tChannelList, 1>
+  [ 43] objcall 202 ............................. <tChannelList[1]>
+  [ 45] setlocal 2 .............................. tChannel = tChannelList[1]
+  [ 47] getlocal 2 .............................. <tChannel>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] lt ...................................... <tChannel < 1>
+  [ 52] getlocal 2 .............................. <tChannel>
+  [ 54] getprop 803 ............................. <pSongChannels>
+  [ 57] getobjprop 200 .......................... <pSongChannels.count>
+  [ 59] gt ...................................... <tChannel > pSongChannels.count>
+  [ 60] or ...................................... <(tChannel < 1) or (tChannel > pSongChannels.count)>
+  [ 61] jmpifz [ 71] ............................ if (tChannel < 1) or (tChannel > pSongChannels.count) then
+  [ 64] pushint8 1 .............................. <1>
+  [ 66] inv ..................................... <-1>
+  [ 67] pusharglistnoret 1 ...................... <-1>
+  [ 69] extcall 142 ............................. return -1
+  [ 71] getprop 803 ............................. <pSongChannels>
+  [ 74] getlocal 2 .............................. <tChannel>
+  [ 76] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [ 78] objcall 202 ............................. <pSongChannels[tChannel]>
+  [ 80] pusharglist 1 ........................... <pSongChannels[tChannel]>
+  [ 82] extcall 677 ............................. <sound(pSongChannels[tChannel])>
+  [ 85] setlocal 3 .............................. tSoundChannel = sound(pSongChannels[tChannel])
+  [ 87] getlocal 3 .............................. <tSoundChannel>
+  [ 89] pusharglist 1 ........................... <tSoundChannel>
+  [ 91] extcall 401 ............................. <ilk(tSoundChannel)>
+  [ 94] pushsymb 839 ............................ <#instance>
+  [ 97] nteq .................................... <ilk(tSoundChannel) <> #instance>
+  [ 98] jmpifz [131] ............................ if ilk(tSoundChannel) <> #instance then
+  [101] getparam 0 .............................. <me>
+  [103] pushcons 8 .............................. <"Sound channel bug:">
+  [105] getprop 803 ............................. <pSongChannels>
+  [108] getlocal 2 .............................. <tChannel>
+  [110] pusharglist 2 ........................... <pSongChannels, tChannel>
+  [112] objcall 202 ............................. <pSongChannels[tChannel]>
+  [114] joinpadstr .............................. <"Sound channel bug:" && pSongChannels[tChannel]>
+  [115] pushsymb 796 ............................ <#getPlayBufferLength>
+  [118] pushsymb 222 ............................ <#major>
+  [120] pusharglistnoret 4 ...................... <me, "Sound channel bug:" && pSongChannels[tChannel], #getPlayBufferLength, #major>
+  [122] extcall 220 ............................. error(me, "Sound channel bug:" && pSongChannels[tChannel], #getPlayBufferLength, #major)
+  [124] pushint8 1 .............................. <1>
+  [126] inv ..................................... <-1>
+  [127] pusharglistnoret 1 ...................... <-1>
+  [129] extcall 142 ............................. return -1
+  [131] getlocal 3 .............................. <tSoundChannel>
+  [133] getobjprop 840 .......................... <tSoundChannel.endTime>
+  [136] getlocal 3 .............................. <tSoundChannel>
+  [138] getobjprop 837 .......................... <tSoundChannel.startTime>
+  [141] sub ..................................... <tSoundChannel.endTime - tSoundChannel.startTime>
+  [142] setlocal 4 .............................. tLength = tSoundChannel.endTime - tSoundChannel.startTime
+  [144] getlocal 3 .............................. <tSoundChannel>
+  [146] pusharglist 1 ........................... <tSoundChannel>
+  [148] objcall 841 ............................. <tSoundChannel.getPlaylist()>
+  [151] setlocal 5 .............................. tPlayList = tSoundChannel.getPlaylist()
+  [153] pushint8 1 .............................. <1>
+  [155] setlocal 6
+  [157] getlocal 6
+  [159] getlocal 5 .............................. <tPlayList>
+  [161] getobjprop 200 .......................... <tPlayList.count>
+  [163] lteq
+  [164] jmpifz [195] ............................ repeat with i = 1 to tPlayList.count
+  [167] getlocal 4 .............................. <tLength>
+  [169] getlocal 5 .............................. <tPlayList>
+  [171] getlocal 6 .............................. <i>
+  [173] pusharglist 2 ........................... <tPlayList, i>
+  [175] objcall 202 ............................. <tPlayList[i]>
+  [177] getchainedprop 842 ...................... <tPlayList[i].member>
+  [180] getobjprop 774 .......................... <tPlayList[i].member.duration>
+  [183] add ..................................... <tLength + tPlayList[i].member.duration>
+  [184] setlocal 4 .............................. tLength = tLength + tPlayList[i].member.duration
+  [186] pushint8 1
+  [188] getlocal 6
+  [190] add
+  [191] setlocal 6
+  [193] endrepeat [157]
+  [195] getlocal 4 .............................. <tLength>
+  [197] pusharglistnoret 1 ...................... <tLength>
+  [199] extcall 142 ............................. return tLength
+  [201] ret
+end
+
+on checkLoopData me
+  [  0] getprop 800 ............................. <pQueueTimeout>
+  [  3] pusharglist 1 ........................... <pQueueTimeout>
+  [  5] extcall 148 ............................. <timeoutExists(pQueueTimeout)>
+  [  7] getprop 801 ............................. <pPlayTimeout>
+  [ 10] pusharglist 1 ........................... <pPlayTimeout>
+  [ 12] extcall 148 ............................. <timeoutExists(pPlayTimeout)>
+  [ 14] or ...................................... <timeoutExists(pQueueTimeout) or timeoutExists(pPlayTimeout)>
+  [ 15] jmpifz [ 24] ............................ if timeoutExists(pQueueTimeout) or timeoutExists(pPlayTimeout) then
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 142 ............................. return 1
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pusharglist 1 ........................... <me>
+  [ 28] objcall 796 ............................. <me.getPlayBufferLength()>
+  [ 31] setlocal 0 .............................. tLength = me.getPlayBufferLength()
+  [ 33] getlocal 0 .............................. <tLength>
+  [ 35] pushzero ................................ <0>
+  [ 36] lteq .................................... <tLength <= 0>
+  [ 37] jmpifz [ 51] ............................ if tLength <= 0 then
+  [ 40] getparam 0 .............................. <me>
+  [ 42] pusharglist 1 ........................... <me>
+  [ 44] objcall 790 ............................. <me.initializePlaying()>
+  [ 47] pusharglistnoret 1 ...................... <me.initializePlaying()>
+  [ 49] extcall 142 ............................. return me.initializePlaying()
+  [ 51] getlocal 0 .............................. <tLength>
+  [ 53] pushint32 60000 ......................... <60000>
+  [ 58] lt ...................................... <tLength < 60000>
+  [ 59] jmpifz [ 69] ............................ if tLength < 60000 then
+  [ 62] getparam 0 .............................. <me>
+  [ 64] pusharglistnoret 1 ...................... <me>
+  [ 66] objcall 795 ............................. me.addPlayRound()
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] pusharglistnoret 1 ...................... <1>
+  [ 73] extcall 142 ............................. return 1
+  [ 75] ret
+end
+
+on removePlayedSongs me, tStackIndex
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tStackIndex>
+  [  4] pusharglist 2 ........................... <me, tStackIndex>
+  [  6] objcall 782 ............................. <me.getPlaylistInstance(tStackIndex)>
+  [  9] setlocal 0 .............................. tPlaylistInstance = me.getPlaylistInstance(tStackIndex)
+  [ 11] getlocal 0 .............................. <tPlaylistInstance>
+  [ 13] pushzero ................................ <0>
+  [ 14] nteq .................................... <tPlaylistInstance <> 0>
+  [ 15] jmpifz [183] ............................ if tPlaylistInstance <> 0 then
+  [ 18] getlocal 0 .............................. <tPlaylistInstance>
+  [ 20] pushsymb 809 ............................ <#songList>
+  [ 23] pusharglist 2 ........................... <tPlaylistInstance, #songList>
+  [ 25] objcall 202 ............................. <tPlaylistInstance[#songList]>
+  [ 27] setlocal 1 .............................. tSongList = tPlaylistInstance[#songList]
+  [ 29] getlocal 0 .............................. <tPlaylistInstance>
+  [ 31] pushsymb 810 ............................ <#loop>
+  [ 34] pusharglist 2 ........................... <tPlaylistInstance, #loop>
+  [ 36] objcall 202 ............................. <tPlaylistInstance[#loop]>
+  [ 38] not ..................................... <not tPlaylistInstance[#loop]>
+  [ 39] jmpifz [183] ............................ if not tPlaylistInstance[#loop] then
+  [ 42] getlocal 0 .............................. <tPlaylistInstance>
+  [ 44] pushsymb 820 ............................ <#listIndex>
+  [ 47] pusharglist 2 ........................... <tPlaylistInstance, #listIndex>
+  [ 49] objcall 202 ............................. <tPlaylistInstance[#listIndex]>
+  [ 51] getlocal 1 .............................. <tSongList>
+  [ 53] getobjprop 200 .......................... <tSongList.count>
+  [ 55] pusharglist 2 ........................... <tPlaylistInstance[#listIndex], tSongList.count>
+  [ 57] extcall 235 ............................. <min(tPlaylistInstance[#listIndex], tSongList.count)>
+  [ 59] setlocal 2 .............................. tCount = min(tPlaylistInstance[#listIndex], tSongList.count)
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] setlocal 3
+  [ 65] getlocal 3
+  [ 67] getlocal 2 .............................. <tCount>
+  [ 69] lteq
+  [ 70] jmpifz [183] ............................ repeat with i = 1 to tCount
+  [ 73] getparam 0 .............................. <me>
+  [ 75] getparam 1 .............................. <tStackIndex>
+  [ 77] pusharglist 2 ........................... <me, tStackIndex>
+  [ 79] objcall 515 ............................. <me.getPlayTime(tStackIndex)>
+  [ 82] getlocal 1 .............................. <tSongList>
+  [ 84] pushint8 1 .............................. <1>
+  [ 86] pusharglist 2 ........................... <tSongList, 1>
+  [ 88] objcall 202 ............................. <tSongList[1]>
+  [ 90] pushsymb 208 ............................ <#length>
+  [ 92] pusharglist 2 ........................... <tSongList[1], #length>
+  [ 94] objcall 202 ............................. <tSongList[1][#length]>
+  [ 96] pushint8 100 ............................ <100>
+  [ 98] div ..................................... <tSongList[1][#length] / 100>
+  [ 99] lt ...................................... <me.getPlayTime(tStackIndex) < (tSongList[1][#length] / 100)>
+  [100] jmpifz [106] ............................ if me.getPlayTime(tStackIndex) < (tSongList[1][#length] / 100) then
+  [103] jmp [183] ............................... exit repeat
+  [106] getlocal 0 .............................. <tPlaylistInstance>
+  [108] pushsymb 811 ............................ <#playTime>
+  [111] getlocal 0 .............................. <tPlaylistInstance>
+  [113] pushsymb 811 ............................ <#playTime>
+  [116] pusharglist 2 ........................... <tPlaylistInstance, #playTime>
+  [118] objcall 202 ............................. <tPlaylistInstance[#playTime]>
+  [120] getlocal 1 .............................. <tSongList>
+  [122] pushint8 1 .............................. <1>
+  [124] pusharglist 2 ........................... <tSongList, 1>
+  [126] objcall 202 ............................. <tSongList[1]>
+  [128] pushsymb 208 ............................ <#length>
+  [130] pusharglist 2 ........................... <tSongList[1], #length>
+  [132] objcall 202 ............................. <tSongList[1][#length]>
+  [134] pushint8 100 ............................ <100>
+  [136] div ..................................... <tSongList[1][#length] / 100>
+  [137] sub ..................................... <tPlaylistInstance[#playTime] - (tSongList[1][#length] / 100)>
+  [138] pusharglistnoret 3 ...................... <tPlaylistInstance, #playTime, tPlaylistInstance[#playTime] - (tSongList[1][#length] / 100)>
+  [140] objcall 287 ............................. tPlaylistInstance[#playTime] = tPlaylistInstance[#playTime] - (tSongList[1][#length] / 100)
+  [143] getlocal 1 .............................. <tSongList>
+  [145] pushint8 1 .............................. <1>
+  [147] pusharglistnoret 2 ...................... <tSongList, 1>
+  [149] objcall 352 ............................. tSongList.deleteAt(1)
+  [152] getlocal 0 .............................. <tPlaylistInstance>
+  [154] pushsymb 820 ............................ <#listIndex>
+  [157] getlocal 0 .............................. <tPlaylistInstance>
+  [159] pushsymb 820 ............................ <#listIndex>
+  [162] pusharglist 2 ........................... <tPlaylistInstance, #listIndex>
+  [164] objcall 202 ............................. <tPlaylistInstance[#listIndex]>
+  [166] pushint8 1 .............................. <1>
+  [168] sub ..................................... <tPlaylistInstance[#listIndex] - 1>
+  [169] pusharglistnoret 3 ...................... <tPlaylistInstance, #listIndex, tPlaylistInstance[#listIndex] - 1>
+  [171] objcall 287 ............................. tPlaylistInstance[#listIndex] = tPlaylistInstance[#listIndex] - 1
+  [174] pushint8 1
+  [176] getlocal 3
+  [178] add
+  [179] setlocal 3
+  [181] endrepeat [ 65]
+  [183] ret
+end
+
+on startSamplePreview me, tParams
+  [  0] getparam 1 .............................. <tParams>
+  [  2] getobjprop 342 .......................... <tParams.name>
+  [  5] getprop 802 ............................. <pPreviewChannel>
+  [  8] pusharglist 2 ........................... <tParams.name, pPreviewChannel>
+  [ 10] extcall 845 ............................. <playSoundInChannel(tParams.name, pPreviewChannel)>
+  [ 13] setlocal 0 .............................. tSuccess = playSoundInChannel(tParams.name, pPreviewChannel)
+  [ 15] getlocal 0 .............................. <tSuccess>
+  [ 17] not ..................................... <not tSuccess>
+  [ 18] jmpifz [ 39] ............................ if not tSuccess then
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pushcons 9 .............................. <"Sound could not be started">
+  [ 25] pushsymb 378 ............................ <#startSamplePreview>
+  [ 28] pushsymb 637 ............................ <#minor>
+  [ 31] pusharglist 4 ........................... <me, "Sound could not be started", #startSamplePreview, #minor>
+  [ 33] extcall 220 ............................. <error(me, "Sound could not be started", #startSamplePreview, #minor)>
+  [ 35] pusharglistnoret 1 ...................... <error(me, "Sound could not be started", #startSamplePreview, #minor)>
+  [ 37] extcall 142 ............................. return error(me, "Sound could not be started", #startSamplePreview, #minor)
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] pusharglistnoret 1 ...................... <1>
+  [ 43] extcall 142 ............................. return 1
+  [ 45] ret
+end
+
+on stopSamplePreview me
+  [  0] getprop 802 ............................. <pPreviewChannel>
+  [  3] pusharglist 1 ........................... <pPreviewChannel>
+  [  5] extcall 807 ............................. <stopSoundChannel(pPreviewChannel)>
+  [  8] setlocal 0 .............................. tSuccess = stopSoundChannel(pPreviewChannel)
+  [ 10] getlocal 0 .............................. <tSuccess>
+  [ 12] not ..................................... <not tSuccess>
+  [ 13] jmpifz [ 34] ............................ if not tSuccess then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 10 ............................. <"Sound could not be stopped">
+  [ 20] pushsymb 381 ............................ <#stopSamplePreview>
+  [ 23] pushsymb 637 ............................ <#minor>
+  [ 26] pusharglist 4 ........................... <me, "Sound could not be stopped", #stopSamplePreview, #minor>
+  [ 28] extcall 220 ............................. <error(me, "Sound could not be stopped", #stopSamplePreview, #minor)>
+  [ 30] pusharglistnoret 1 ...................... <error(me, "Sound could not be stopped", #stopSamplePreview, #minor)>
+  [ 32] extcall 142 ............................. return error(me, "Sound could not be stopped", #stopSamplePreview, #minor)
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] pusharglistnoret 1 ...................... <1>
+  [ 38] extcall 142 ............................. return 1
+  [ 40] ret
+end

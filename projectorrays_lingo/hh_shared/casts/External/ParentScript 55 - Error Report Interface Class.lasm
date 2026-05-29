@@ -1,0 +1,374 @@
+property pWindowID, pCurrentErrorIndex, pErrorLock
+
+on construct me
+  [  0] pushcons 0 .............................. <"error_report">
+  [  2] pusharglist 1 ........................... <"error_report">
+  [  4] extcall 90 .............................. <getText("error_report")>
+  [  6] setprop 285 ............................. pWindowID = getText("error_report")
+  [  9] pushint8 1 .............................. <1>
+  [ 11] setprop 564 ............................. pCurrentErrorIndex = 1
+  [ 14] pushzero ................................ <0>
+  [ 15] setprop 565 ............................. pErrorLock = 0
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 7 ............................... return 1
+  [ 24] ret
+end
+
+on deconstruct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 7 ............................... return 1
+  [  6] ret
+end
+
+on showErrors me
+  [  0] getprop 565 ............................. <pErrorLock>
+  [  3] jmpifz [ 12] ............................ if pErrorLock then
+  [  6] pushint8 1 .............................. <1>
+  [  8] pusharglistnoret 1 ...................... <1>
+  [ 10] extcall 7 ............................... return 1
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] setprop 565 ............................. pErrorLock = 1
+  [ 17] getparam 0 .............................. <me>
+  [ 19] pusharglist 1 ........................... <me>
+  [ 21] objcall 36 .............................. <me.getComponent()>
+  [ 23] pusharglist 1 ........................... <me.getComponent()>
+  [ 25] objcall 566 ............................. <me.getComponent().getErrorLists()>
+  [ 28] setlocal 0 .............................. tReportLists = me.getComponent().getErrorLists()
+  [ 30] getlocal 0 .............................. <tReportLists>
+  [ 32] getobjprop 143 .......................... <tReportLists.count>
+  [ 34] pushzero ................................ <0>
+  [ 35] eq ...................................... <tReportLists.count = 0>
+  [ 36] jmpifz [ 48] ............................ if tReportLists.count = 0 then
+  [ 39] pushzero ................................ <0>
+  [ 40] setprop 565 ............................. pErrorLock = 0
+  [ 43] pushzero ................................ <0>
+  [ 44] pusharglistnoret 1 ...................... <0>
+  [ 46] extcall 7 ............................... return 0
+  [ 48] getprop 285 ............................. <pWindowID>
+  [ 51] pusharglist 1 ........................... <pWindowID>
+  [ 53] extcall 110 ............................. <windowExists(pWindowID)>
+  [ 55] not ..................................... <not windowExists(pWindowID)>
+  [ 56] jmpifz [149] ............................ if not windowExists(pWindowID) then
+  [ 59] getprop 285 ............................. <pWindowID>
+  [ 62] pushcons 1 .............................. <"habbo_full.window">
+  [ 64] pusharglistnoret 2 ...................... <pWindowID, "habbo_full.window">
+  [ 66] extcall 144 ............................. createWindow(pWindowID, "habbo_full.window")
+  [ 68] getprop 285 ............................. <pWindowID>
+  [ 71] pusharglist 1 ........................... <pWindowID>
+  [ 73] extcall 141 ............................. <getWindow(pWindowID)>
+  [ 75] setlocal 1 .............................. tWndObj = getWindow(pWindowID)
+  [ 77] getlocal 1 .............................. <tWndObj>
+  [ 79] pushcons 2 .............................. <"error_report_details.window">
+  [ 81] pusharglistnoret 2 ...................... <tWndObj, "error_report_details.window">
+  [ 83] objcall 145 ............................. tWndObj.merge("error_report_details.window")
+  [ 85] getlocal 1 .............................. <tWndObj>
+  [ 87] pusharglistnoret 1 ...................... <tWndObj>
+  [ 89] objcall 294 ............................. tWndObj.center()
+  [ 92] getlocal 1 .............................. <tWndObj>
+  [ 94] getparam 0 .............................. <me>
+  [ 96] pusharglist 1 ........................... <me>
+  [ 98] objcall 56 .............................. <me.getID()>
+  [100] pusharglistnoret 2 ...................... <tWndObj, me.getID()>
+  [102] objcall 146 ............................. tWndObj.registerClient(me.getID())
+  [104] getlocal 1 .............................. <tWndObj>
+  [106] pushsymb 563 ............................ <#eventProcErrorReport>
+  [109] getparam 0 .............................. <me>
+  [111] pusharglist 1 ........................... <me>
+  [113] objcall 56 .............................. <me.getID()>
+  [115] pushsymb 128 ............................ <#mouseUp>
+  [117] pusharglistnoret 4 ...................... <tWndObj, #eventProcErrorReport, me.getID(), #mouseUp>
+  [119] objcall 129 ............................. tWndObj.registerProcedure(#eventProcErrorReport, me.getID(), #mouseUp)
+  [121] getlocal 1 .............................. <tWndObj>
+  [123] pushcons 3 .............................. <"error_report_prev">
+  [125] pusharglist 2 ........................... <tWndObj, "error_report_prev">
+  [127] objcall 148 ............................. <tWndObj.getElement("error_report_prev")>
+  [129] pushcons 4 .............................. <"<<<">
+  [131] pusharglistnoret 2 ...................... <tWndObj.getElement("error_report_prev"), "<<<">
+  [133] objcall 155 ............................. tWndObj.getElement("error_report_prev").setText("<<<")
+  [135] getlocal 1 .............................. <tWndObj>
+  [137] pushcons 5 .............................. <"error_report_next">
+  [139] pusharglist 2 ........................... <tWndObj, "error_report_next">
+  [141] objcall 148 ............................. <tWndObj.getElement("error_report_next")>
+  [143] pushcons 6 .............................. <">>>">
+  [145] pusharglistnoret 2 ...................... <tWndObj.getElement("error_report_next"), ">>>">
+  [147] objcall 155 ............................. tWndObj.getElement("error_report_next").setText(">>>")
+  [149] getparam 0 .............................. <me>
+  [151] pusharglistnoret 1 ...................... <me>
+  [153] objcall 561 ............................. me.updateErrorView()
+  [156] pushzero ................................ <0>
+  [157] setprop 565 ............................. pErrorLock = 0
+  [160] ret
+end
+
+on showPreviousError me
+  [  0] getprop 564 ............................. <pCurrentErrorIndex>
+  [  3] pushint8 1 .............................. <1>
+  [  5] sub ..................................... <pCurrentErrorIndex - 1>
+  [  6] setlocal 0 .............................. tTriedErrorIndex = pCurrentErrorIndex - 1
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglist 1 ........................... <me>
+  [ 12] objcall 36 .............................. <me.getComponent()>
+  [ 14] pusharglist 1 ........................... <me.getComponent()>
+  [ 16] objcall 566 ............................. <me.getComponent().getErrorLists()>
+  [ 19] setlocal 1 .............................. tReportList = me.getComponent().getErrorLists()
+  [ 21] getlocal 0 .............................. <tTriedErrorIndex>
+  [ 23] pushint8 1 .............................. <1>
+  [ 25] lt ...................................... <tTriedErrorIndex < 1>
+  [ 26] getlocal 1 .............................. <tReportList>
+  [ 28] getobjprop 143 .......................... <tReportList.count>
+  [ 30] pushzero ................................ <0>
+  [ 31] eq ...................................... <tReportList.count = 0>
+  [ 32] or ...................................... <(tTriedErrorIndex < 1) or (tReportList.count = 0)>
+  [ 33] jmpifz [ 41] ............................ if (tTriedErrorIndex < 1) or (tReportList.count = 0) then
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 1 ...................... <0>
+  [ 39] extcall 7 ............................... return 0
+  [ 41] getlocal 0 .............................. <tTriedErrorIndex>
+  [ 43] setprop 564 ............................. pCurrentErrorIndex = tTriedErrorIndex
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pusharglistnoret 1 ...................... <me>
+  [ 50] objcall 561 ............................. me.updateErrorView()
+  [ 53] ret
+end
+
+on showNextError me
+  [  0] getprop 564 ............................. <pCurrentErrorIndex>
+  [  3] pushint8 1 .............................. <1>
+  [  5] add ..................................... <pCurrentErrorIndex + 1>
+  [  6] setlocal 0 .............................. tTriedErrorIndex = pCurrentErrorIndex + 1
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglist 1 ........................... <me>
+  [ 12] objcall 36 .............................. <me.getComponent()>
+  [ 14] pusharglist 1 ........................... <me.getComponent()>
+  [ 16] objcall 566 ............................. <me.getComponent().getErrorLists()>
+  [ 19] setlocal 1 .............................. tReportList = me.getComponent().getErrorLists()
+  [ 21] getlocal 0 .............................. <tTriedErrorIndex>
+  [ 23] getlocal 1 .............................. <tReportList>
+  [ 25] getobjprop 143 .......................... <tReportList.count>
+  [ 27] gt ...................................... <tTriedErrorIndex > tReportList.count>
+  [ 28] jmpifz [ 36] ............................ if tTriedErrorIndex > tReportList.count then
+  [ 31] pushzero ................................ <0>
+  [ 32] pusharglistnoret 1 ...................... <0>
+  [ 34] extcall 7 ............................... return 0
+  [ 36] getlocal 0 .............................. <tTriedErrorIndex>
+  [ 38] setprop 564 ............................. pCurrentErrorIndex = tTriedErrorIndex
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pusharglistnoret 1 ...................... <me>
+  [ 45] objcall 561 ............................. me.updateErrorView()
+  [ 48] ret
+end
+
+on updateErrorView me
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pusharglist 1 ........................... <pWindowID>
+  [  5] extcall 141 ............................. <getWindow(pWindowID)>
+  [  7] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [  9] getprop 564 ............................. <pCurrentErrorIndex>
+  [ 12] setlocal 1 .............................. tIndexOfCurrentReport = pCurrentErrorIndex
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 1 ........................... <me>
+  [ 18] objcall 36 .............................. <me.getComponent()>
+  [ 20] pusharglist 1 ........................... <me.getComponent()>
+  [ 22] objcall 566 ............................. <me.getComponent().getErrorLists()>
+  [ 25] setlocal 2 .............................. tReportList = me.getComponent().getErrorLists()
+  [ 27] getlocal 2 .............................. <tReportList>
+  [ 29] getlocal 1 .............................. <tIndexOfCurrentReport>
+  [ 31] pusharglist 2 ........................... <tReportList, tIndexOfCurrentReport>
+  [ 33] objcall 30 .............................. <tReportList[tIndexOfCurrentReport]>
+  [ 35] setlocal 3 .............................. tErrorReport = tReportList[tIndexOfCurrentReport]
+  [ 37] getprop 564 ............................. <pCurrentErrorIndex>
+  [ 40] pushcons 7 .............................. <"/">
+  [ 42] joinstr ................................. <pCurrentErrorIndex & "/">
+  [ 43] getlocal 2 .............................. <tReportList>
+  [ 45] getobjprop 143 .......................... <tReportList.count>
+  [ 47] joinstr ................................. <pCurrentErrorIndex & "/" & tReportList.count>
+  [ 48] setlocal 4 .............................. tCounts = pCurrentErrorIndex & "/" & tReportList.count
+  [ 50] getlocal 0 .............................. <tWndObj>
+  [ 52] pushcons 8 .............................. <"error_report_count">
+  [ 54] pusharglist 2 ........................... <tWndObj, "error_report_count">
+  [ 56] objcall 148 ............................. <tWndObj.getElement("error_report_count")>
+  [ 58] setlocal 5 .............................. tElement = tWndObj.getElement("error_report_count")
+  [ 60] getlocal 5 .............................. <tElement>
+  [ 62] pushzero ................................ <0>
+  [ 63] nteq .................................... <tElement <> 0>
+  [ 64] jmpifz [ 75] ............................ if tElement <> 0 then
+  [ 67] getlocal 5 .............................. <tElement>
+  [ 69] getlocal 4 .............................. <tCounts>
+  [ 71] pusharglistnoret 2 ...................... <tElement, tCounts>
+  [ 73] objcall 155 ............................. tElement.setText(tCounts)
+  [ 75] pusharglist 0 ........................... <[:]>
+  [ 77] pushproplist ............................ <[:]>
+  [ 78] setlocal 6 .............................. tTexts = [:]
+  [ 80] getlocal 6 .............................. <tTexts>
+  [ 82] pushcons 9 .............................. <"error_report_errorid">
+  [ 84] pushcons 10 ............................. <"ID:">
+  [ 86] getlocal 3 .............................. <tErrorReport>
+  [ 88] pushsymb 570 ............................ <#errorId>
+  [ 91] pusharglist 2 ........................... <tErrorReport, #errorId>
+  [ 93] objcall 30 .............................. <tErrorReport[#errorId]>
+  [ 95] joinpadstr .............................. <"ID:" && tErrorReport[#errorId]>
+  [ 96] pusharglistnoret 3 ...................... <tTexts, "error_report_errorid", "ID:" && tErrorReport[#errorId]>
+  [ 98] objcall 14 .............................. tTexts["error_report_errorid"] = "ID:" && tErrorReport[#errorId]
+  [100] pushcons 11 ............................. <EMPTY>
+  [102] setlocal 7 .............................. tExplainText = EMPTY
+  [104] getlocal 3 .............................. <tErrorReport>
+  [106] pushsymb 17 ............................. <#time>
+  [108] pusharglist 2 ........................... <tErrorReport, #time>
+  [110] objcall 30 .............................. <tErrorReport[#time]>
+  [112] pusharglist 1 ........................... <tErrorReport[#time]>
+  [114] extcall 137 ............................. <voidp(tErrorReport[#time])>
+  [116] not ..................................... <not voidp(tErrorReport[#time])>
+  [117] jmpifz [133] ............................ if not voidp(tErrorReport[#time]) then
+  [120] getlocal 3 .............................. <tErrorReport>
+  [122] pushsymb 17 ............................. <#time>
+  [124] pusharglist 2 ........................... <tErrorReport, #time>
+  [126] objcall 30 .............................. <tErrorReport[#time]>
+  [128] pushcons 12 ............................. <RETURN>
+  [130] joinstr ................................. <tErrorReport[#time] & RETURN>
+  [131] setlocal 7 .............................. tExplainText = tErrorReport[#time] & RETURN
+  [133] getlocal 3 .............................. <tErrorReport>
+  [135] pushsymb 571 ............................ <#errorMsgId>
+  [138] pusharglist 2 ........................... <tErrorReport, #errorMsgId>
+  [140] objcall 30 .............................. <tErrorReport[#errorMsgId]>
+  [142] pusharglist 1 ........................... <tErrorReport[#errorMsgId]>
+  [144] extcall 137 ............................. <voidp(tErrorReport[#errorMsgId])>
+  [146] not ..................................... <not voidp(tErrorReport[#errorMsgId])>
+  [147] jmpifz [177] ............................ if not voidp(tErrorReport[#errorMsgId]) then / else
+  [150] getlocal 7 .............................. <tExplainText>
+  [152] pushcons 13 ............................. <"error_report_trigger_message">
+  [154] pusharglist 1 ........................... <"error_report_trigger_message">
+  [156] extcall 90 .............................. <getText("error_report_trigger_message")>
+  [158] joinstr ................................. <tExplainText & getText("error_report_trigger_message")>
+  [159] pushcons 14 ............................. <":">
+  [161] joinstr ................................. <tExplainText & getText("error_report_trigger_message") & ":">
+  [162] getlocal 3 .............................. <tErrorReport>
+  [164] pushsymb 571 ............................ <#errorMsgId>
+  [167] pusharglist 2 ........................... <tErrorReport, #errorMsgId>
+  [169] objcall 30 .............................. <tErrorReport[#errorMsgId]>
+  [171] joinpadstr .............................. <tExplainText & getText("error_report_trigger_message") & ":" && tErrorReport[#errorMsgId]>
+  [172] setlocal 7 .............................. tExplainText = tExplainText & getText("error_report_trigger_message") & ":" && tErrorReport[#errorMsgId]
+  [174] jmp [208]
+  [177] getlocal 3 .............................. <tErrorReport>
+  [179] pushsymb 572 ............................ <#errorMsg>
+  [182] pusharglist 2 ........................... <tErrorReport, #errorMsg>
+  [184] objcall 30 .............................. <tErrorReport[#errorMsg]>
+  [186] pusharglist 1 ........................... <tErrorReport[#errorMsg]>
+  [188] extcall 137 ............................. <voidp(tErrorReport[#errorMsg])>
+  [190] not ..................................... <not voidp(tErrorReport[#errorMsg])>
+  [191] jmpifz [208] ............................ if not voidp(tErrorReport[#errorMsg]) then
+  [194] getlocal 7 .............................. <tExplainText>
+  [196] getlocal 3 .............................. <tErrorReport>
+  [198] pushsymb 572 ............................ <#errorMsg>
+  [201] pusharglist 2 ........................... <tErrorReport, #errorMsg>
+  [203] objcall 30 .............................. <tErrorReport[#errorMsg]>
+  [205] joinstr ................................. <tExplainText & tErrorReport[#errorMsg]>
+  [206] setlocal 7 .............................. tExplainText = tExplainText & tErrorReport[#errorMsg]
+  [208] getlocal 6 .............................. <tTexts>
+  [210] pushcons 15 ............................. <"error_report_details">
+  [212] getlocal 7 .............................. <tExplainText>
+  [214] pusharglistnoret 3 ...................... <tTexts, "error_report_details", tExplainText>
+  [216] objcall 14 .............................. tTexts["error_report_details"] = tExplainText
+  [218] pushint8 1 .............................. <1>
+  [220] setlocal 8
+  [222] getlocal 8
+  [224] getlocal 6 .............................. <tTexts>
+  [226] getobjprop 143 .......................... <tTexts.count>
+  [228] lteq
+  [229] jmpifz [290] ............................ repeat with tIndex = 1 to tTexts.count
+  [232] getlocal 6 .............................. <tTexts>
+  [234] getlocal 8 .............................. <tIndex>
+  [236] pusharglist 2 ........................... <tTexts, tIndex>
+  [238] objcall 168 ............................. <tTexts.getPropAt(tIndex)>
+  [240] setlocal 9 .............................. tElementName = tTexts.getPropAt(tIndex)
+  [242] getlocal 6 .............................. <tTexts>
+  [244] getlocal 8 .............................. <tIndex>
+  [246] pusharglist 2 ........................... <tTexts, tIndex>
+  [248] objcall 30 .............................. <tTexts[tIndex]>
+  [250] setlocal 10 ............................. tText = tTexts[tIndex]
+  [252] getlocal 0 .............................. <tWndObj>
+  [254] getlocal 9 .............................. <tElementName>
+  [256] pusharglist 2 ........................... <tWndObj, tElementName>
+  [258] objcall 154 ............................. <tWndObj.elementExists(tElementName)>
+  [260] jmpifz [281] ............................ if tWndObj.elementExists(tElementName) then
+  [263] getlocal 0 .............................. <tWndObj>
+  [265] getlocal 9 .............................. <tElementName>
+  [267] pusharglist 2 ........................... <tWndObj, tElementName>
+  [269] objcall 148 ............................. <tWndObj.getElement(tElementName)>
+  [271] setlocal 5 .............................. tElement = tWndObj.getElement(tElementName)
+  [273] getlocal 5 .............................. <tElement>
+  [275] getlocal 10 ............................. <tText>
+  [277] pusharglistnoret 2 ...................... <tElement, tText>
+  [279] objcall 155 ............................. tElement.setText(tText)
+  [281] pushint8 1
+  [283] getlocal 8
+  [285] add
+  [286] setlocal 8
+  [288] endrepeat [222]
+  [290] ret
+end
+
+on hideErrorReportWindow me
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pusharglist 1 ........................... <pWindowID>
+  [  5] extcall 110 ............................. <windowExists(pWindowID)>
+  [  7] not ..................................... <not windowExists(pWindowID)>
+  [  8] jmpifz [ 16] ............................ if not windowExists(pWindowID) then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 7 ............................... return 0
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <me>
+  [ 20] objcall 36 .............................. <me.getComponent()>
+  [ 22] getprop 564 ............................. <pCurrentErrorIndex>
+  [ 25] pusharglistnoret 2 ...................... <me.getComponent(), pCurrentErrorIndex>
+  [ 27] objcall 581 ............................. me.getComponent().clearErrorLists(pCurrentErrorIndex)
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] setprop 564 ............................. pCurrentErrorIndex = 1
+  [ 35] getprop 285 ............................. <pWindowID>
+  [ 38] pusharglist 1 ........................... <pWindowID>
+  [ 40] extcall 141 ............................. <getWindow(pWindowID)>
+  [ 42] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [ 44] getlocal 0 .............................. <tWndObj>
+  [ 46] pusharglistnoret 1 ...................... <tWndObj>
+  [ 48] objcall 582 ............................. tWndObj.close()
+  [ 51] ret
+end
+
+on eventProcErrorReport me, tEvent, tElemID, tParams
+  [  0] getparam 1 .............................. <tEvent>
+  [  2] pushsymb 128 ............................ <#mouseUp>
+  [  4] eq ...................................... <tEvent = #mouseUp>
+  [  5] jmpifz [ 71] ............................ if tEvent = #mouseUp then
+  [  8] getparam 2 .............................. <tElemID>
+  [ 10] peek 0 .................................. case tElemID of
+  [ 12] pushcons 16 ............................. <"error_report_ok">
+  [ 14] nteq
+  [ 15] jmpifz [ 26] ............................ (case) "error_report_ok", ...
+  [ 18] peek 0
+  [ 20] pushcons 17 ............................. <"close">
+  [ 22] eq
+  [ 23] jmpifz [ 36] ............................ (case) ..., "close":
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pusharglistnoret 1 ...................... <me>
+  [ 30] objcall 562 ............................. me.hideErrorReportWindow()
+  [ 33] jmp [ 69]
+  [ 36] peek 0
+  [ 38] pushcons 3 .............................. <"error_report_prev">
+  [ 40] eq
+  [ 41] jmpifz [ 54] ............................ (case) "error_report_prev":
+  [ 44] getparam 0 .............................. <me>
+  [ 46] pusharglistnoret 1 ...................... <me>
+  [ 48] objcall 559 ............................. me.showPreviousError()
+  [ 51] jmp [ 69]
+  [ 54] peek 0
+  [ 56] pushcons 5 .............................. <"error_report_next">
+  [ 58] eq
+  [ 59] jmpifz [ 69] ............................ (case) "error_report_next":
+  [ 62] getparam 0 .............................. <me>
+  [ 64] pusharglistnoret 1 ...................... <me>
+  [ 66] objcall 560 ............................. me.showNextError()
+  [ 69] pop 1 ................................... end case
+  [ 71] ret
+end

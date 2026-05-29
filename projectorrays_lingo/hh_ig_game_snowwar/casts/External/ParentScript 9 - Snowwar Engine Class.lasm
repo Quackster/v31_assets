@@ -1,0 +1,591 @@
+property pObjectCache
+
+on construct me
+  [  0] pushcons 0 .............................. <"human.partset.head.sh">
+  [  2] setlocal 0 .............................. tSetName = "human.partset.head.sh"
+  [  4] pusharglist 0 ........................... <[]>
+  [  6] pushlist ................................ <[]>
+  [  7] setlocal 1 .............................. tPartList = []
+  [  9] getlocal 0 .............................. <tSetName>
+  [ 11] pusharglist 1 ........................... <tSetName>
+  [ 13] extcall 612 ............................. <variableExists(tSetName)>
+  [ 16] jmpifz [ 58] ............................ if variableExists(tSetName) then
+  [ 19] getlocal 0 .............................. <tSetName>
+  [ 21] pusharglist 1 ........................... <tSetName>
+  [ 23] extcall 265 ............................. <getVariable(tSetName)>
+  [ 26] setlocal 1 .............................. tPartList = getVariable(tSetName)
+  [ 28] getlocal 1 .............................. <tPartList>
+  [ 30] pusharglist 1 ........................... <tPartList>
+  [ 32] extcall 324 ............................. <ilk(tPartList)>
+  [ 35] pushsymb 895 ............................ <#list>
+  [ 38] nteq .................................... <ilk(tPartList) <> #list>
+  [ 39] jmpifz [ 50] ............................ if ilk(tPartList) <> #list then / else
+  [ 42] pusharglist 0 ........................... <[]>
+  [ 44] pushlist ................................ <[]>
+  [ 45] setlocal 1 .............................. tPartList = []
+  [ 47] jmp [ 58]
+  [ 50] getlocal 1 .............................. <tPartList>
+  [ 52] pusharglist 1 ........................... <tPartList>
+  [ 54] objcall 36 .............................. <tPartList.duplicate()>
+  [ 56] setlocal 1 .............................. tPartList = tPartList.duplicate()
+  [ 58] getlocal 1 .............................. <tPartList>
+  [ 60] pushcons 1 .............................. <"bd">
+  [ 62] pusharglistnoret 2 ...................... <tPartList, "bd">
+  [ 64] objcall 406 ............................. tPartList.add("bd")
+  [ 67] getlocal 1 .............................. <tPartList>
+  [ 69] pushcons 2 .............................. <"sh">
+  [ 71] pusharglistnoret 2 ...................... <tPartList, "sh">
+  [ 73] objcall 406 ............................. tPartList.add("sh")
+  [ 76] pushcons 3 .............................. <"snowwar.human.parts.sh">
+  [ 78] getlocal 1 .............................. <tPartList>
+  [ 80] pusharglistnoret 2 ...................... <"snowwar.human.parts.sh", tPartList>
+  [ 82] extcall 896 ............................. setVariable("snowwar.human.parts.sh", tPartList)
+  [ 85] pushint8 1 .............................. <1>
+  [ 87] pusharglistnoret 1 ...................... <1>
+  [ 89] extcall 24 .............................. return 1
+  [ 91] ret ..................................... exit
+  [ 92] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 39 .............................. <VOID>
+  [  4] setprop 489 ............................. pObjectCache = VOID
+  [  7] pushint8 1 .............................. <1>
+  [  9] pusharglistnoret 1 ...................... <1>
+  [ 11] extcall 24 .............................. return 1
+  [ 13] ret ..................................... exit
+  [ 14] ret
+end
+
+on Refresh me, tTopic, tdata
+  [  0] getparam 1 .............................. <tTopic>
+  [  2] pushsymb 114 ............................ <#gameend>
+  [  4] eq ...................................... <tTopic = #gameend>
+  [  5] jmpifz [ 51] ............................ if tTopic = #gameend then / else
+  [  8] pushsymb 52 ............................. <#session>
+  [ 10] pusharglist 1 ........................... <#session>
+  [ 12] extcall 51 .............................. <getObject(#session)>
+  [ 14] pushcons 4 .............................. <"user_game_index">
+  [ 16] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 18] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 21] jmpifz [ 48] ............................ if getObject(#session).exists("user_game_index") then
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pusharglist 1 ........................... <me>
+  [ 28] objcall 30 .............................. <me.getGameSystem()>
+  [ 30] pushsymb 52 ............................. <#session>
+  [ 32] pusharglist 1 ........................... <#session>
+  [ 34] extcall 51 .............................. <getObject(#session)>
+  [ 36] pushcons 4 .............................. <"user_game_index">
+  [ 38] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 40] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [ 42] pushsymb 114 ............................ <#gameend>
+  [ 44] pusharglistnoret 3 ...................... <me.getGameSystem(), getObject(#session).GET("user_game_index"), #gameend>
+  [ 46] objcall 4 ............................... me.getGameSystem().executeGameObjectEvent(getObject(#session).GET("user_game_index"), #gameend)
+  [ 48] jmp [258]
+  [ 51] getparam 1 .............................. <tTopic>
+  [ 53] pushsymb 490 ............................ <#update_game_object>
+  [ 56] eq ...................................... <tTopic = #update_game_object>
+  [ 57] jmpifz [ 76] ............................ if tTopic = #update_game_object then / else
+  [ 60] getparam 0 .............................. <me>
+  [ 62] getparam 2 .............................. <tdata>
+  [ 64] pusharglist 2 ........................... <me, tdata>
+  [ 66] objcall 485 ............................. <me.updateGameObject(tdata)>
+  [ 69] pusharglistnoret 1 ...................... <me.updateGameObject(tdata)>
+  [ 71] extcall 24 .............................. return me.updateGameObject(tdata)
+  [ 73] jmp [258]
+  [ 76] getparam 1 .............................. <tTopic>
+  [ 78] pushsymb 491 ............................ <#verify_game_object_id_list>
+  [ 81] eq ...................................... <tTopic = #verify_game_object_id_list>
+  [ 82] jmpifz [101] ............................ if tTopic = #verify_game_object_id_list then / else
+  [ 85] getparam 0 .............................. <me>
+  [ 87] getparam 2 .............................. <tdata>
+  [ 89] pusharglist 2 ........................... <me, tdata>
+  [ 91] objcall 487 ............................. <me.verifyGameObjectList(tdata)>
+  [ 94] pusharglistnoret 1 ...................... <me.verifyGameObjectList(tdata)>
+  [ 96] extcall 24 .............................. return me.verifyGameObjectList(tdata)
+  [ 98] jmp [258]
+  [101] getparam 1 .............................. <tTopic>
+  [103] pushsymb 492 ............................ <#snowwar_event_0>
+  [106] nteq .................................... <tTopic <> #snowwar_event_0>
+  [107] jmpifz [258] ............................ if tTopic <> #snowwar_event_0 then
+  [110] getparam 1 .............................. <tTopic>
+  [112] pushsymb 493 ............................ <#create_game_object>
+  [115] eq ...................................... <tTopic = #create_game_object>
+  [116] jmpifz [135] ............................ if tTopic = #create_game_object then / else
+  [119] getparam 0 .............................. <me>
+  [121] getparam 2 .............................. <tdata>
+  [123] pusharglist 2 ........................... <me, tdata>
+  [125] objcall 484 ............................. <me.createGameObject(tdata)>
+  [128] pusharglistnoret 1 ...................... <me.createGameObject(tdata)>
+  [130] extcall 24 .............................. return me.createGameObject(tdata)
+  [132] jmp [258]
+  [135] getparam 1 .............................. <tTopic>
+  [137] pushsymb 494 ............................ <#snowwar_event_1>
+  [140] nteq .................................... <tTopic <> #snowwar_event_1>
+  [141] jmpifz [258] ............................ if tTopic <> #snowwar_event_1 then
+  [144] getparam 1 .............................. <tTopic>
+  [146] pushsymb 495 ............................ <#remove_game_object>
+  [149] eq ...................................... <tTopic = #remove_game_object>
+  [150] jmpifz [176] ............................ if tTopic = #remove_game_object then / else
+  [153] getparam 0 .............................. <me>
+  [155] getparam 2 .............................. <tdata>
+  [157] pushsymb 429 ............................ <#id>
+  [160] pusharglist 2 ........................... <tdata, #id>
+  [162] objcall 29 .............................. <tdata[#id]>
+  [164] pusharglist 2 ........................... <me, tdata[#id]>
+  [166] objcall 486 ............................. <me.removeGameObject(tdata[#id])>
+  [169] pusharglistnoret 1 ...................... <me.removeGameObject(tdata[#id])>
+  [171] extcall 24 .............................. return me.removeGameObject(tdata[#id])
+  [173] jmp [257]
+  [176] getparam 1 .............................. <tTopic>
+  [178] pushsymb 496 ............................ <#snowwar_event_8>
+  [181] eq ...................................... <tTopic = #snowwar_event_8>
+  [182] jmpifz [207] ............................ if tTopic = #snowwar_event_8 then / else
+  [185] pushcons 5 .............................. <"LS-throw">
+  [187] pusharglistnoret 1 ...................... <"LS-throw">
+  [189] extcall 88 .............................. playSound("LS-throw")
+  [191] getparam 0 .............................. <me>
+  [193] getparam 2 .............................. <tdata>
+  [195] pusharglist 2 ........................... <me, tdata>
+  [197] objcall 488 ............................. <me.createSnowballGameObject(tdata)>
+  [200] pusharglistnoret 1 ...................... <me.createSnowballGameObject(tdata)>
+  [202] extcall 24 .............................. return me.createSnowballGameObject(tdata)
+  [204] jmp [257]
+  [207] getparam 1 .............................. <tTopic>
+  [209] pushsymb 497 ............................ <#world_ready>
+  [212] eq ...................................... <tTopic = #world_ready>
+  [213] jmpifz [230] ............................ if tTopic = #world_ready then / else
+  [216] getparam 0 .............................. <me>
+  [218] pusharglist 1 ........................... <me>
+  [220] objcall 483 ............................. <me.createStoredObjects()>
+  [223] pusharglistnoret 1 ...................... <me.createStoredObjects()>
+  [225] extcall 24 .............................. return me.createStoredObjects()
+  [227] jmp [257]
+  [230] getparam 0 .............................. <me>
+  [232] pushcons 6 .............................. <"Undefined event!">
+  [234] getparam 1 .............................. <tTopic>
+  [236] joinpadstr .............................. <"Undefined event!" && tTopic>
+  [237] pushcons 7 .............................. <"for">
+  [239] joinpadstr .............................. <"Undefined event!" && tTopic && "for">
+  [240] getparam 0 .............................. <me>
+  [242] getobjprop 466 .......................... <me.pID>
+  [245] joinpadstr .............................. <"Undefined event!" && tTopic && "for" && me.pID>
+  [246] pushsymb 286 ............................ <#Refresh>
+  [249] pusharglist 3 ........................... <me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh>
+  [251] extcall 122 ............................. <error(me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh)>
+  [253] pusharglistnoret 1 ...................... <error(me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh)>
+  [255] extcall 24 .............................. return error(me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh)
+  [257] ret ..................................... exit
+  [258] ret
+end
+
+on createStoredObjects me
+  [  0] getprop 489 ............................. <pObjectCache>
+  [  3] pusharglist 0 ........................... <>
+  [  5] extcall 39 .............................. <VOID>
+  [  7] eq ...................................... <pObjectCache = VOID>
+  [  8] jmpifz [ 17] ............................ if pObjectCache = VOID then
+  [ 11] pushint8 1 .............................. <1>
+  [ 13] pusharglistnoret 1 ...................... <1>
+  [ 15] extcall 24 .............................. return 1
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] setlocal 0
+  [ 21] getlocal 0
+  [ 23] getprop 489 ............................. <pObjectCache>
+  [ 26] pusharglist 1 ........................... <pObjectCache>
+  [ 28] extcall 28 .............................. <count(pObjectCache)>
+  [ 30] lteq
+  [ 31] jmpifz [ 63] ............................ repeat with i = 1 to count(pObjectCache)
+  [ 34] getprop 489 ............................. <pObjectCache>
+  [ 37] getlocal 0 .............................. <i>
+  [ 39] pusharglist 2 ........................... <pObjectCache, i>
+  [ 41] extcall 29 .............................. <getAt(pObjectCache, i)>
+  [ 43] setlocal 1 .............................. tDataObject = getAt(pObjectCache, i)
+  [ 45] getparam 0 .............................. <me>
+  [ 47] getlocal 1 .............................. <tDataObject>
+  [ 49] pusharglistnoret 2 ...................... <me, tDataObject>
+  [ 51] objcall 484 ............................. me.createGameObject(tDataObject)
+  [ 54] pushint8 1
+  [ 56] getlocal 0
+  [ 58] add
+  [ 59] setlocal 0
+  [ 61] endrepeat [ 21]
+  [ 63] pusharglist 0 ........................... <>
+  [ 65] extcall 39 .............................. <VOID>
+  [ 67] setprop 489 ............................. pObjectCache = VOID
+  [ 70] ret ..................................... exit
+  [ 71] ret
+end
+
+on createGameObject me, tDataObject
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tGameSystem>
+  [ 10] pusharglist 1 ........................... <tGameSystem>
+  [ 12] objcall 499 ............................. <tGameSystem.getWorldReady()>
+  [ 15] pushzero ................................ <0>
+  [ 16] eq ...................................... <tGameSystem.getWorldReady() = 0>
+  [ 17] jmpifz [ 53] ............................ if tGameSystem.getWorldReady() = 0 then
+  [ 20] getprop 489 ............................. <pObjectCache>
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] extcall 39 .............................. <VOID>
+  [ 27] eq ...................................... <pObjectCache = VOID>
+  [ 28] jmpifz [ 37] ............................ if pObjectCache = VOID then
+  [ 31] pusharglist 0 ........................... <[]>
+  [ 33] pushlist ................................ <[]>
+  [ 34] setprop 489 ............................. pObjectCache = []
+  [ 37] getprop 489 ............................. <pObjectCache>
+  [ 40] getparam 1 .............................. <tDataObject>
+  [ 42] pusharglistnoret 2 ...................... <pObjectCache, tDataObject>
+  [ 44] objcall 406 ............................. pObjectCache.add(tDataObject)
+  [ 47] pushint8 1 .............................. <1>
+  [ 49] pusharglistnoret 1 ...................... <1>
+  [ 51] extcall 24 .............................. return 1
+  [ 53] getlocal 0 .............................. <tGameSystem>
+  [ 55] getparam 1 .............................. <tDataObject>
+  [ 57] pushsymb 429 ............................ <#id>
+  [ 60] pusharglist 2 ........................... <tDataObject, #id>
+  [ 62] objcall 29 .............................. <tDataObject[#id]>
+  [ 64] getparam 1 .............................. <tDataObject>
+  [ 66] pushsymb 500 ............................ <#str_type>
+  [ 69] pusharglist 2 ........................... <tDataObject, #str_type>
+  [ 71] objcall 29 .............................. <tDataObject[#str_type]>
+  [ 73] getparam 1 .............................. <tDataObject>
+  [ 75] pushsymb 38 ............................. <#objectDataStruct>
+  [ 77] pusharglist 2 ........................... <tDataObject, #objectDataStruct>
+  [ 79] objcall 29 .............................. <tDataObject[#objectDataStruct]>
+  [ 81] pusharglistnoret 4 ...................... <tGameSystem, tDataObject[#id], tDataObject[#str_type], tDataObject[#objectDataStruct]>
+  [ 83] objcall 484 ............................. tGameSystem.createGameObject(tDataObject[#id], tDataObject[#str_type], tDataObject[#objectDataStruct])
+  [ 86] getlocal 0 .............................. <tGameSystem>
+  [ 88] getparam 1 .............................. <tDataObject>
+  [ 90] pushsymb 429 ............................ <#id>
+  [ 93] pusharglist 2 ........................... <tDataObject, #id>
+  [ 95] objcall 29 .............................. <tDataObject[#id]>
+  [ 97] pusharglist 2 ........................... <tGameSystem, tDataObject[#id]>
+  [ 99] objcall 178 ............................. <tGameSystem.getGameObject(tDataObject[#id])>
+  [101] setlocal 1 .............................. tGameObject = tGameSystem.getGameObject(tDataObject[#id])
+  [103] getlocal 1 .............................. <tGameObject>
+  [105] pushzero ................................ <0>
+  [106] eq ...................................... <tGameObject = 0>
+  [107] jmpifz [135] ............................ if tGameObject = 0 then
+  [110] getparam 0 .............................. <me>
+  [112] pushcons 8 .............................. <"Unable to create game object:">
+  [114] getparam 1 .............................. <tDataObject>
+  [116] pushsymb 429 ............................ <#id>
+  [119] pusharglist 2 ........................... <tDataObject, #id>
+  [121] objcall 29 .............................. <tDataObject[#id]>
+  [123] joinpadstr .............................. <"Unable to create game object:" && tDataObject[#id]>
+  [124] pushsymb 484 ............................ <#createGameObject>
+  [127] pusharglist 3 ........................... <me, "Unable to create game object:" && tDataObject[#id], #createGameObject>
+  [129] extcall 122 ............................. <error(me, "Unable to create game object:" && tDataObject[#id], #createGameObject)>
+  [131] pusharglistnoret 1 ...................... <error(me, "Unable to create game object:" && tDataObject[#id], #createGameObject)>
+  [133] extcall 24 .............................. return error(me, "Unable to create game object:" && tDataObject[#id], #createGameObject)
+  [135] getlocal 1 .............................. <tGameObject>
+  [137] getparam 1 .............................. <tDataObject>
+  [139] pusharglistnoret 2 ...................... <tGameObject, tDataObject>
+  [141] objcall 37 .............................. tGameObject.setGameObjectProperty(tDataObject)
+  [143] getlocal 1 .............................. <tGameObject>
+  [145] getparam 1 .............................. <tDataObject>
+  [147] pusharglistnoret 2 ...................... <tGameObject, tDataObject>
+  [149] objcall 2 ............................... tGameObject.define(tDataObject)
+  [151] pushint8 1 .............................. <1>
+  [153] pusharglistnoret 1 ...................... <1>
+  [155] extcall 24 .............................. return 1
+  [157] ret ..................................... exit
+  [158] ret
+end
+
+on updateGameObject me, tDataObject
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tGameSystem>
+  [ 10] getparam 1 .............................. <tDataObject>
+  [ 12] pushsymb 429 ............................ <#id>
+  [ 15] pusharglist 2 ........................... <tDataObject, #id>
+  [ 17] objcall 29 .............................. <tDataObject[#id]>
+  [ 19] pusharglist 2 ........................... <tGameSystem, tDataObject[#id]>
+  [ 21] objcall 178 ............................. <tGameSystem.getGameObject(tDataObject[#id])>
+  [ 23] setlocal 1 .............................. tGameObject = tGameSystem.getGameObject(tDataObject[#id])
+  [ 25] getlocal 1 .............................. <tGameObject>
+  [ 27] pushzero ................................ <0>
+  [ 28] eq ...................................... <tGameObject = 0>
+  [ 29] jmpifz [ 57] ............................ if tGameObject = 0 then
+  [ 32] getparam 0 .............................. <me>
+  [ 34] pushcons 9 .............................. <"Game object not found:">
+  [ 36] getparam 1 .............................. <tDataObject>
+  [ 38] pushsymb 429 ............................ <#id>
+  [ 41] pusharglist 2 ........................... <tDataObject, #id>
+  [ 43] objcall 29 .............................. <tDataObject[#id]>
+  [ 45] joinpadstr .............................. <"Game object not found:" && tDataObject[#id]>
+  [ 46] pushsymb 485 ............................ <#updateGameObject>
+  [ 49] pusharglist 3 ........................... <me, "Game object not found:" && tDataObject[#id], #updateGameObject>
+  [ 51] extcall 122 ............................. <error(me, "Game object not found:" && tDataObject[#id], #updateGameObject)>
+  [ 53] pusharglistnoret 1 ...................... <error(me, "Game object not found:" && tDataObject[#id], #updateGameObject)>
+  [ 55] extcall 24 .............................. return error(me, "Game object not found:" && tDataObject[#id], #updateGameObject)
+  [ 57] getlocal 1 .............................. <tGameObject>
+  [ 59] getobjprop 57 ........................... <tGameObject.pGameObjectSyncValues>
+  [ 61] setlocal 2 .............................. tOldValues = tGameObject.pGameObjectSyncValues
+  [ 63] getparam 1 .............................. <tDataObject>
+  [ 65] pushsymb 38 ............................. <#objectDataStruct>
+  [ 67] pusharglist 2 ........................... <tDataObject, #objectDataStruct>
+  [ 69] objcall 29 .............................. <tDataObject[#objectDataStruct]>
+  [ 71] setlocal 3 .............................. tNewValues = tDataObject[#objectDataStruct]
+  [ 73] pushint8 1 .............................. <1>
+  [ 75] setlocal 4
+  [ 77] getlocal 4
+  [ 79] getlocal 3 .............................. <tNewValues>
+  [ 81] getobjprop 28 ........................... <tNewValues.count>
+  [ 83] lteq
+  [ 84] jmpifz [170] ............................ repeat with i = 1 to tNewValues.count
+  [ 87] getlocal 3 .............................. <tNewValues>
+  [ 89] getlocal 4 .............................. <i>
+  [ 91] pusharglist 2 ........................... <tNewValues, i>
+  [ 93] objcall 501 ............................. <tNewValues.getPropAt(i)>
+  [ 96] setlocal 5 .............................. tKey = tNewValues.getPropAt(i)
+  [ 98] getlocal 2 .............................. <tOldValues>
+  [100] getlocal 5 .............................. <tKey>
+  [102] pusharglist 2 ........................... <tOldValues, tKey>
+  [104] objcall 29 .............................. <tOldValues[tKey]>
+  [106] getlocal 3 .............................. <tNewValues>
+  [108] getlocal 5 .............................. <tKey>
+  [110] pusharglist 2 ........................... <tNewValues, tKey>
+  [112] objcall 29 .............................. <tNewValues[tKey]>
+  [114] nteq .................................... <tOldValues[tKey] <> tNewValues[tKey]>
+  [115] jmpifz [161] ............................ if tOldValues[tKey] <> tNewValues[tKey] then
+  [118] pushcons 10 ............................. <"** Obj">
+  [120] getparam 1 .............................. <tDataObject>
+  [122] pushsymb 429 ............................ <#id>
+  [125] pusharglist 2 ........................... <tDataObject, #id>
+  [127] objcall 29 .............................. <tDataObject[#id]>
+  [129] joinpadstr .............................. <"** Obj" && tDataObject[#id]>
+  [130] pushcons 11 ............................. <"NOT IN SYNC:">
+  [132] joinpadstr .............................. <"** Obj" && tDataObject[#id] && "NOT IN SYNC:">
+  [133] getlocal 5 .............................. <tKey>
+  [135] joinpadstr .............................. <"** Obj" && tDataObject[#id] && "NOT IN SYNC:" && tKey>
+  [136] getlocal 2 .............................. <tOldValues>
+  [138] getlocal 5 .............................. <tKey>
+  [140] pusharglist 2 ........................... <tOldValues, tKey>
+  [142] objcall 29 .............................. <tOldValues[tKey]>
+  [144] joinpadstr .............................. <"** Obj" && tDataObject[#id] && "NOT IN SYNC:" && tKey && tOldValues[tKey]>
+  [145] pushcons 12 ............................. <", server says:">
+  [147] joinstr ................................. <"** Obj" && tDataObject[#id] && "NOT IN SYNC:" && tKey && tOldValues[tKey] & ", server says:">
+  [148] getlocal 3 .............................. <tNewValues>
+  [150] getlocal 5 .............................. <tKey>
+  [152] pusharglist 2 ........................... <tNewValues, tKey>
+  [154] objcall 29 .............................. <tNewValues[tKey]>
+  [156] joinpadstr .............................. <"** Obj" && tDataObject[#id] && "NOT IN SYNC:" && tKey && tOldValues[tKey] & ", server says:" && tNewValues[tKey]>
+  [157] pusharglistnoret 1 ...................... <"** Obj" && tDataObject[#id] && "NOT IN SYNC:" && tKey && tOldValues[tKey] & ", server says:" && tNewValues[tKey]>
+  [159] extcall 69 .............................. put "** Obj" && tDataObject[#id] && "NOT IN SYNC:" && tKey && tOldValues[tKey] & ", server says:" && tNewValues[tKey]
+  [161] pushint8 1
+  [163] getlocal 4
+  [165] add
+  [166] setlocal 4
+  [168] endrepeat [ 77]
+  [170] getlocal 0 .............................. <tGameSystem>
+  [172] getparam 1 .............................. <tDataObject>
+  [174] pushsymb 429 ............................ <#id>
+  [177] pusharglist 2 ........................... <tDataObject, #id>
+  [179] objcall 29 .............................. <tDataObject[#id]>
+  [181] getparam 1 .............................. <tDataObject>
+  [183] pushsymb 38 ............................. <#objectDataStruct>
+  [185] pusharglist 2 ........................... <tDataObject, #objectDataStruct>
+  [187] objcall 29 .............................. <tDataObject[#objectDataStruct]>
+  [189] pusharglistnoret 3 ...................... <tGameSystem, tDataObject[#id], tDataObject[#objectDataStruct]>
+  [191] objcall 485 ............................. tGameSystem.updateGameObject(tDataObject[#id], tDataObject[#objectDataStruct])
+  [194] getlocal 1 .............................. <tGameObject>
+  [196] getparam 1 .............................. <tDataObject>
+  [198] pusharglist 2 ........................... <tGameObject, tDataObject>
+  [200] objcall 2 ............................... <tGameObject.define(tDataObject)>
+  [202] pusharglistnoret 1 ...................... <tGameObject.define(tDataObject)>
+  [204] extcall 24 .............................. return tGameObject.define(tDataObject)
+  [206] ret ..................................... exit
+  [207] ret
+end
+
+on removeGameObject me, tObjectId
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tGameSystem>
+  [ 10] getparam 1 .............................. <tObjectId>
+  [ 12] pusharglist 2 ........................... <tGameSystem, tObjectId>
+  [ 14] objcall 486 ............................. <tGameSystem.removeGameObject(tObjectId)>
+  [ 17] pusharglistnoret 1 ...................... <tGameSystem.removeGameObject(tObjectId)>
+  [ 19] extcall 24 .............................. return tGameSystem.removeGameObject(tObjectId)
+  [ 21] ret ..................................... exit
+  [ 22] ret
+end
+
+on verifyGameObjectList me, tObjectIdList
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tGameSystem>
+  [ 10] pushsymb 506 ............................ <#all>
+  [ 13] pusharglist 2 ........................... <tGameSystem, #all>
+  [ 15] objcall 177 ............................. <tGameSystem.getGameObjectIdsOfType(#all)>
+  [ 17] setlocal 1 .............................. tAllGameObjectIds = tGameSystem.getGameObjectIdsOfType(#all)
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] setlocal 2
+  [ 23] getlocal 2
+  [ 25] getlocal 1 .............................. <tAllGameObjectIds>
+  [ 27] pusharglist 1 ........................... <tAllGameObjectIds>
+  [ 29] extcall 28 .............................. <count(tAllGameObjectIds)>
+  [ 31] lteq
+  [ 32] jmpifz [ 78] ............................ repeat with i = 1 to count(tAllGameObjectIds)
+  [ 35] getlocal 1 .............................. <tAllGameObjectIds>
+  [ 37] getlocal 2 .............................. <i>
+  [ 39] pusharglist 2 ........................... <tAllGameObjectIds, i>
+  [ 41] extcall 29 .............................. <getAt(tAllGameObjectIds, i)>
+  [ 43] setlocal 3 .............................. tObjectId = getAt(tAllGameObjectIds, i)
+  [ 45] getparam 1 .............................. <tObjectIdList>
+  [ 47] getlocal 3 .............................. <tObjectId>
+  [ 49] pusharglist 2 ........................... <tObjectIdList, tObjectId>
+  [ 51] objcall 507 ............................. <tObjectIdList.getPos(tObjectId)>
+  [ 54] pushint8 1 .............................. <1>
+  [ 56] lt ...................................... <tObjectIdList.getPos(tObjectId) < 1>
+  [ 57] jmpifz [ 69] ............................ if tObjectIdList.getPos(tObjectId) < 1 then
+  [ 60] getlocal 0 .............................. <tGameSystem>
+  [ 62] getlocal 3 .............................. <tObjectId>
+  [ 64] pusharglistnoret 2 ...................... <tGameSystem, tObjectId>
+  [ 66] objcall 486 ............................. tGameSystem.removeGameObject(tObjectId)
+  [ 69] pushint8 1
+  [ 71] getlocal 2
+  [ 73] add
+  [ 74] setlocal 2
+  [ 76] endrepeat [ 23]
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] pusharglistnoret 1 ...................... <1>
+  [ 82] extcall 24 .............................. return 1
+  [ 84] ret ..................................... exit
+  [ 85] ret
+end
+
+on createSnowballGameObject me, tdata
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tGameSystem>
+  [ 10] getparam 1 .............................. <tdata>
+  [ 12] getobjprop 180 .......................... <tdata.int_thrower_id>
+  [ 14] pusharglist 1 ........................... <tdata.int_thrower_id>
+  [ 16] extcall 179 ............................. <string(tdata.int_thrower_id)>
+  [ 18] pusharglist 2 ........................... <tGameSystem, string(tdata.int_thrower_id)>
+  [ 20] objcall 178 ............................. <tGameSystem.getGameObject(string(tdata.int_thrower_id))>
+  [ 22] setlocal 1 .............................. tThrowerObject = tGameSystem.getGameObject(string(tdata.int_thrower_id))
+  [ 24] getlocal 1 .............................. <tThrowerObject>
+  [ 26] pusharglist 1 ........................... <tThrowerObject>
+  [ 28] objcall 125 ............................. <tThrowerObject.getLocation()>
+  [ 30] setlocal 2 .............................. tThrowerLoc = tThrowerObject.getLocation()
+  [ 32] pusharglist 0 ........................... <[:]>
+  [ 34] pushproplist ............................ <[:]>
+  [ 35] setlocal 3 .............................. tGameObjectStruct = [:]
+  [ 37] getlocal 3 .............................. <tGameObjectStruct>
+  [ 39] pushsymb 247 ............................ <#type>
+  [ 41] pushint8 1 .............................. <1>
+  [ 43] pusharglistnoret 3 ...................... <tGameObjectStruct, #type, 1>
+  [ 45] objcall 311 ............................. tGameObjectStruct.addProp(#type, 1)
+  [ 48] getlocal 3 .............................. <tGameObjectStruct>
+  [ 50] pushsymb 510 ............................ <#int_id>
+  [ 53] getparam 1 .............................. <tdata>
+  [ 55] getobjprop 510 .......................... <tdata.int_id>
+  [ 58] pusharglistnoret 3 ...................... <tGameObjectStruct, #int_id, tdata.int_id>
+  [ 60] objcall 311 ............................. tGameObjectStruct.addProp(#int_id, tdata.int_id)
+  [ 63] getlocal 3 .............................. <tGameObjectStruct>
+  [ 65] pushsymb 429 ............................ <#id>
+  [ 68] getparam 1 .............................. <tdata>
+  [ 70] getobjprop 429 .......................... <tdata.id>
+  [ 73] pusharglistnoret 3 ...................... <tGameObjectStruct, #id, tdata.id>
+  [ 75] objcall 311 ............................. tGameObjectStruct.addProp(#id, tdata.id)
+  [ 78] getlocal 3 .............................. <tGameObjectStruct>
+  [ 80] pushsymb 82 ............................. <#x>
+  [ 82] getlocal 2 .............................. <tThrowerLoc>
+  [ 84] getobjprop 82 ........................... <tThrowerLoc.x>
+  [ 86] pusharglistnoret 3 ...................... <tGameObjectStruct, #x, tThrowerLoc.x>
+  [ 88] objcall 311 ............................. tGameObjectStruct.addProp(#x, tThrowerLoc.x)
+  [ 91] getlocal 3 .............................. <tGameObjectStruct>
+  [ 93] pushsymb 83 ............................. <#y>
+  [ 95] getlocal 2 .............................. <tThrowerLoc>
+  [ 97] getobjprop 83 ........................... <tThrowerLoc.y>
+  [ 99] pusharglistnoret 3 ...................... <tGameObjectStruct, #y, tThrowerLoc.y>
+  [101] objcall 311 ............................. tGameObjectStruct.addProp(#y, tThrowerLoc.y)
+  [104] getlocal 3 .............................. <tGameObjectStruct>
+  [106] pushsymb 131 ............................ <#z>
+  [108] getlocal 2 .............................. <tThrowerLoc>
+  [110] getobjprop 131 .......................... <tThrowerLoc.z>
+  [112] pusharglistnoret 3 ...................... <tGameObjectStruct, #z, tThrowerLoc.z>
+  [114] objcall 311 ............................. tGameObjectStruct.addProp(#z, tThrowerLoc.z)
+  [117] getlocal 3 .............................. <tGameObjectStruct>
+  [119] pushsymb 511 ............................ <#movement_direction>
+  [122] pushzero ................................ <0>
+  [123] pusharglistnoret 3 ...................... <tGameObjectStruct, #movement_direction, 0>
+  [125] objcall 311 ............................. tGameObjectStruct.addProp(#movement_direction, 0)
+  [128] getlocal 3 .............................. <tGameObjectStruct>
+  [130] pushsymb 79 ............................. <#trajectory>
+  [132] getparam 1 .............................. <tdata>
+  [134] getobjprop 79 ........................... <tdata.trajectory>
+  [136] pusharglistnoret 3 ...................... <tGameObjectStruct, #trajectory, tdata.trajectory>
+  [138] objcall 311 ............................. tGameObjectStruct.addProp(#trajectory, tdata.trajectory)
+  [141] getlocal 3 .............................. <tGameObjectStruct>
+  [143] pushsymb 512 ............................ <#time_to_live>
+  [146] pushzero ................................ <0>
+  [147] pusharglistnoret 3 ...................... <tGameObjectStruct, #time_to_live, 0>
+  [149] objcall 311 ............................. tGameObjectStruct.addProp(#time_to_live, 0)
+  [152] getlocal 3 .............................. <tGameObjectStruct>
+  [154] pushsymb 180 ............................ <#int_thrower_id>
+  [156] getparam 1 .............................. <tdata>
+  [158] getobjprop 180 .......................... <tdata.int_thrower_id>
+  [160] pusharglistnoret 3 ...................... <tGameObjectStruct, #int_thrower_id, tdata.int_thrower_id>
+  [162] objcall 311 ............................. tGameObjectStruct.addProp(#int_thrower_id, tdata.int_thrower_id)
+  [165] getlocal 3 .............................. <tGameObjectStruct>
+  [167] pushsymb 513 ............................ <#parabola_offset>
+  [170] pushzero ................................ <0>
+  [171] pusharglistnoret 3 ...................... <tGameObjectStruct, #parabola_offset, 0>
+  [173] objcall 311 ............................. tGameObjectStruct.addProp(#parabola_offset, 0)
+  [176] getlocal 0 .............................. <tGameSystem>
+  [178] getparam 1 .............................. <tdata>
+  [180] pushsymb 429 ............................ <#id>
+  [183] pusharglist 2 ........................... <tdata, #id>
+  [185] objcall 29 .............................. <tdata[#id]>
+  [187] pushcons 13 ............................. <"snowball">
+  [189] getlocal 3 .............................. <tGameObjectStruct>
+  [191] pusharglist 4 ........................... <tGameSystem, tdata[#id], "snowball", tGameObjectStruct>
+  [193] objcall 484 ............................. <tGameSystem.createGameObject(tdata[#id], "snowball", tGameObjectStruct)>
+  [196] setlocal 4 .............................. tObject = tGameSystem.createGameObject(tdata[#id], "snowball", tGameObjectStruct)
+  [198] getlocal 4 .............................. <tObject>
+  [200] pushzero ................................ <0>
+  [201] eq ...................................... <tObject = 0>
+  [202] jmpifz [220] ............................ if tObject = 0 then
+  [205] getparam 0 .............................. <me>
+  [207] pushcons 14 ............................. <"Cannot create snowball object!">
+  [209] pushsymb 488 ............................ <#createSnowballGameObject>
+  [212] pusharglist 3 ........................... <me, "Cannot create snowball object!", #createSnowballGameObject>
+  [214] extcall 122 ............................. <error(me, "Cannot create snowball object!", #createSnowballGameObject)>
+  [216] pusharglistnoret 1 ...................... <error(me, "Cannot create snowball object!", #createSnowballGameObject)>
+  [218] extcall 24 .............................. return error(me, "Cannot create snowball object!", #createSnowballGameObject)
+  [220] getlocal 4 .............................. <tObject>
+  [222] getlocal 3 .............................. <tGameObjectStruct>
+  [224] pusharglistnoret 2 ...................... <tObject, tGameObjectStruct>
+  [226] objcall 2 ............................... tObject.define(tGameObjectStruct)
+  [228] getlocal 4 .............................. <tObject>
+  [230] getlocal 3 .............................. <tGameObjectStruct>
+  [232] getparam 1 .............................. <tdata>
+  [234] getobjprop 215 .......................... <tdata.targetX>
+  [236] getparam 1 .............................. <tdata>
+  [238] getobjprop 216 .......................... <tdata.targetY>
+  [240] pusharglistnoret 4 ...................... <tObject, tGameObjectStruct, tdata.targetX, tdata.targetY>
+  [242] objcall 514 ............................. tObject.calculateFlightPath(tGameObjectStruct, tdata.targetX, tdata.targetY)
+  [245] pushint8 1 .............................. <1>
+  [247] pusharglistnoret 1 ...................... <1>
+  [249] extcall 24 .............................. return 1
+  [251] ret ..................................... exit
+  [252] ret
+end

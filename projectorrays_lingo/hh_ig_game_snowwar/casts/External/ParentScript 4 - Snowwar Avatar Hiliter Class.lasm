@@ -1,0 +1,268 @@
+property pNameSpriteNum, pBottomSpriteNum, pNameFieldMemName
+
+on display me, tName, tScore, tTeamId, tloc, tOwnPlayer
+  [  0] getparam 1 .............................. <tName>
+  [  2] pusharglist 1 ........................... <tName>
+  [  4] extcall 233 ............................. <stringp(tName)>
+  [  6] not ..................................... <not stringp(tName)>
+  [  7] jmpifz [ 24] ............................ if not stringp(tName) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 0 .............................. <"String expected by hiliter.">
+  [ 14] pushsymb 230 ............................ <#display>
+  [ 16] pusharglist 3 ........................... <me, "String expected by hiliter.", #display>
+  [ 18] extcall 122 ............................. <error(me, "String expected by hiliter.", #display)>
+  [ 20] pusharglistnoret 1 ...................... <error(me, "String expected by hiliter.", #display)>
+  [ 22] extcall 24 .............................. return error(me, "String expected by hiliter.", #display)
+  [ 24] pushcons 1 .............................. <"sw_hiliter1_">
+  [ 26] getparam 1 .............................. <tName>
+  [ 28] joinstr ................................. <"sw_hiliter1_" & tName>
+  [ 29] getparam 3 .............................. <tTeamId>
+  [ 31] joinstr ................................. <"sw_hiliter1_" & tName & tTeamId>
+  [ 32] pusharglist 1 ........................... <"sw_hiliter1_" & tName & tTeamId>
+  [ 34] extcall 234 ............................. <reserveSprite("sw_hiliter1_" & tName & tTeamId)>
+  [ 36] setprop 239 ............................. pNameSpriteNum = reserveSprite("sw_hiliter1_" & tName & tTeamId)
+  [ 38] pushcons 2 .............................. <"sw_hiliter2_">
+  [ 40] getparam 1 .............................. <tName>
+  [ 42] joinstr ................................. <"sw_hiliter2_" & tName>
+  [ 43] getparam 3 .............................. <tTeamId>
+  [ 45] joinstr ................................. <"sw_hiliter2_" & tName & tTeamId>
+  [ 46] pusharglist 1 ........................... <"sw_hiliter2_" & tName & tTeamId>
+  [ 48] extcall 234 ............................. <reserveSprite("sw_hiliter2_" & tName & tTeamId)>
+  [ 50] setprop 240 ............................. pBottomSpriteNum = reserveSprite("sw_hiliter2_" & tName & tTeamId)
+  [ 52] getprop 239 ............................. <pNameSpriteNum>
+  [ 54] pushzero ................................ <0>
+  [ 55] eq ...................................... <pNameSpriteNum = 0>
+  [ 56] getprop 240 ............................. <pBottomSpriteNum>
+  [ 58] pushzero ................................ <0>
+  [ 59] eq ...................................... <pBottomSpriteNum = 0>
+  [ 60] or ...................................... <(pNameSpriteNum = 0) or (pBottomSpriteNum = 0)>
+  [ 61] jmpifz [ 69] ............................ if (pNameSpriteNum = 0) or (pBottomSpriteNum = 0) then
+  [ 64] pushzero ................................ <0>
+  [ 65] pusharglistnoret 1 ...................... <0>
+  [ 67] extcall 24 .............................. return 0
+  [ 69] pushcons 3 .............................. <"gs_mouseover_player">
+  [ 71] pusharglist 1 ........................... <"gs_mouseover_player">
+  [ 73] extcall 235 ............................. <getText("gs_mouseover_player")>
+  [ 75] setlocal 0 .............................. tText = getText("gs_mouseover_player")
+  [ 77] getlocal 0 .............................. <tText>
+  [ 79] pushcons 4 .............................. <"\\x">
+  [ 81] getparam 1 .............................. <tName>
+  [ 83] pusharglist 3 ........................... <tText, "\\x", tName>
+  [ 85] extcall 236 ............................. <replaceChunks(tText, "\\x", tName)>
+  [ 87] setlocal 0 .............................. tText = replaceChunks(tText, "\\x", tName)
+  [ 89] getlocal 0 .............................. <tText>
+  [ 91] pushcons 5 .............................. <"\\r">
+  [ 93] pushcons 6 .............................. <RETURN>
+  [ 95] pusharglist 3 ........................... <tText, "\\r", RETURN>
+  [ 97] extcall 236 ............................. <replaceChunks(tText, "\\r", RETURN)>
+  [ 99] setlocal 0 .............................. tText = replaceChunks(tText, "\\r", RETURN)
+  [101] getlocal 0 .............................. <tText>
+  [103] pushcons 7 .............................. <"\\y">
+  [105] getparam 2 .............................. <tScore>
+  [107] pusharglist 3 ........................... <tText, "\\y", tScore>
+  [109] extcall 236 ............................. <replaceChunks(tText, "\\y", tScore)>
+  [111] setlocal 0 .............................. tText = replaceChunks(tText, "\\y", tScore)
+  [113] getparam 0 .............................. <me>
+  [115] getlocal 0 .............................. <tText>
+  [117] getparam 3 .............................. <tTeamId>
+  [119] pusharglist 3 ........................... <me, tText, tTeamId>
+  [121] objcall 232 ............................. <me.getNameFieldMember(tText, tTeamId)>
+  [123] setlocal 1 .............................. tmember = me.getNameFieldMember(tText, tTeamId)
+  [125] getprop 239 ............................. <pNameSpriteNum>
+  [127] pusharglist 1 ........................... <pNameSpriteNum>
+  [129] extcall 237 ............................. <sprite(pNameSpriteNum)>
+  [131] setlocal 2 .............................. tsprite = sprite(pNameSpriteNum)
+  [133] getlocal 1 .............................. <tmember>
+  [135] pushzero ................................ <0>
+  [136] nteq .................................... <tmember <> 0>
+  [137] jmpifz [146] ............................ if tmember <> 0 then
+  [140] getlocal 2 .............................. <tsprite>
+  [142] getlocal 1 .............................. <tmember>
+  [144] setobjprop 238 .......................... tsprite.member = tmember
+  [146] getlocal 2 .............................. <tsprite>
+  [148] pushint32 1000000 ....................... <1000000>
+  [153] setobjprop 201 .......................... tsprite.locZ = 1000000
+  [155] getlocal 2 .............................. <tsprite>
+  [157] getparam 4 .............................. <tloc>
+  [159] pushint8 1 .............................. <1>
+  [161] pusharglist 2 ........................... <tloc, 1>
+  [163] objcall 29 .............................. <tloc[1]>
+  [165] getlocal 1 .............................. <tmember>
+  [167] getobjprop 243 .......................... <tmember.width>
+  [169] pushint8 2 .............................. <2>
+  [171] div ..................................... <tmember.width / 2>
+  [172] sub ..................................... <tloc[1] - (tmember.width / 2)>
+  [173] getparam 4 .............................. <tloc>
+  [175] pushint8 2 .............................. <2>
+  [177] pusharglist 2 ........................... <tloc, 2>
+  [179] objcall 29 .............................. <tloc[2]>
+  [181] pushint8 10 ............................. <10>
+  [183] add ..................................... <tloc[2] + 10>
+  [184] pusharglist 2 ........................... <tloc[1] - (tmember.width / 2), tloc[2] + 10>
+  [186] extcall 241 ............................. <point(tloc[1] - (tmember.width / 2), tloc[2] + 10)>
+  [188] setobjprop 244 .......................... tsprite.loc = point(tloc[1] - (tmember.width / 2), tloc[2] + 10)
+  [190] getlocal 2 .............................. <tsprite>
+  [192] pushint8 36 ............................. <36>
+  [194] setobjprop 245 .......................... tsprite.ink = 36
+  [196] getparam 5 .............................. <tOwnPlayer>
+  [198] not ..................................... <not tOwnPlayer>
+  [199] jmpifz [286] ............................ if not tOwnPlayer then
+  [202] pushcons 8 .............................. <"sw_avatar_hilite_team_">
+  [204] getparam 3 .............................. <tTeamId>
+  [206] joinstr ................................. <"sw_avatar_hilite_team_" & tTeamId>
+  [207] pusharglist 1 ........................... <"sw_avatar_hilite_team_" & tTeamId>
+  [209] extcall 246 ............................. <getmemnum("sw_avatar_hilite_team_" & tTeamId)>
+  [211] pusharglist 1 ........................... <getmemnum("sw_avatar_hilite_team_" & tTeamId)>
+  [213] extcall 238 ............................. <member(getmemnum("sw_avatar_hilite_team_" & tTeamId))>
+  [215] setlocal 1 .............................. tmember = member(getmemnum("sw_avatar_hilite_team_" & tTeamId))
+  [217] getprop 240 ............................. <pBottomSpriteNum>
+  [219] pusharglist 1 ........................... <pBottomSpriteNum>
+  [221] extcall 237 ............................. <sprite(pBottomSpriteNum)>
+  [223] setlocal 2 .............................. tsprite = sprite(pBottomSpriteNum)
+  [225] getlocal 1 .............................. <tmember>
+  [227] getobjprop 247 .......................... <tmember.type>
+  [229] pushsymb 248 ............................ <#bitmap>
+  [231] eq ...................................... <tmember.type = #bitmap>
+  [232] jmpifz [241] ............................ if tmember.type = #bitmap then
+  [235] getlocal 2 .............................. <tsprite>
+  [237] getlocal 1 .............................. <tmember>
+  [239] setobjprop 238 .......................... tsprite.member = tmember
+  [241] getlocal 2 .............................. <tsprite>
+  [243] getparam 4 .............................. <tloc>
+  [245] pushint8 3 .............................. <3>
+  [247] pusharglist 2 ........................... <tloc, 3>
+  [249] objcall 29 .............................. <tloc[3]>
+  [251] pushint8 1 .............................. <1>
+  [253] sub ..................................... <tloc[3] - 1>
+  [254] setobjprop 201 .......................... tsprite.locZ = tloc[3] - 1
+  [256] getlocal 2 .............................. <tsprite>
+  [258] getparam 4 .............................. <tloc>
+  [260] pushint8 1 .............................. <1>
+  [262] pusharglist 2 ........................... <tloc, 1>
+  [264] objcall 29 .............................. <tloc[1]>
+  [266] getparam 4 .............................. <tloc>
+  [268] pushint8 2 .............................. <2>
+  [270] pusharglist 2 ........................... <tloc, 2>
+  [272] objcall 29 .............................. <tloc[2]>
+  [274] pusharglist 2 ........................... <tloc[1], tloc[2]>
+  [276] extcall 241 ............................. <point(tloc[1], tloc[2])>
+  [278] setobjprop 244 .......................... tsprite.loc = point(tloc[1], tloc[2])
+  [280] getlocal 2 .............................. <tsprite>
+  [282] pushint8 36 ............................. <36>
+  [284] setobjprop 245 .......................... tsprite.ink = 36
+  [286] pushint8 1 .............................. <1>
+  [288] pusharglistnoret 1 ...................... <1>
+  [290] extcall 24 .............................. return 1
+  [292] ret
+end
+
+on hide me
+  [  0] getprop 257 ............................. <pNameFieldMemName>
+  [  3] pusharglist 1 ........................... <pNameFieldMemName>
+  [  5] extcall 256 ............................. <memberExists(pNameFieldMemName)>
+  [  8] jmpifz [ 19] ............................ if memberExists(pNameFieldMemName) then
+  [ 11] getprop 257 ............................. <pNameFieldMemName>
+  [ 14] pusharglistnoret 1 ...................... <pNameFieldMemName>
+  [ 16] extcall 258 ............................. removeMember(pNameFieldMemName)
+  [ 19] getprop 239 ............................. <pNameSpriteNum>
+  [ 21] pushzero ................................ <0>
+  [ 22] gt ...................................... <pNameSpriteNum > 0>
+  [ 23] jmpifz [ 33] ............................ if pNameSpriteNum > 0 then
+  [ 26] getprop 239 ............................. <pNameSpriteNum>
+  [ 28] pusharglistnoret 1 ...................... <pNameSpriteNum>
+  [ 30] extcall 259 ............................. releaseSprite(pNameSpriteNum)
+  [ 33] getprop 240 ............................. <pBottomSpriteNum>
+  [ 35] pushzero ................................ <0>
+  [ 36] gt ...................................... <pBottomSpriteNum > 0>
+  [ 37] jmpifz [ 47] ............................ if pBottomSpriteNum > 0 then
+  [ 40] getprop 240 ............................. <pBottomSpriteNum>
+  [ 42] pusharglistnoret 1 ...................... <pBottomSpriteNum>
+  [ 44] extcall 259 ............................. releaseSprite(pBottomSpriteNum)
+  [ 47] pusharglist 0 ........................... <>
+  [ 49] extcall 39 .............................. <VOID>
+  [ 51] setprop 239 ............................. pNameSpriteNum = VOID
+  [ 53] pusharglist 0 ........................... <>
+  [ 55] extcall 39 .............................. <VOID>
+  [ 57] setprop 240 ............................. pBottomSpriteNum = VOID
+  [ 59] pushzero ................................ <0>
+  [ 60] pusharglistnoret 1 ...................... <0>
+  [ 62] extcall 24 .............................. return 0
+  [ 64] ret ..................................... exit
+  [ 65] ret
+end
+
+on getNameFieldMember me, tText, tTeamId
+  [  0] pushcons 9 .............................. <"____sw_hilite_field">
+  [  2] setprop 257 ............................. pNameFieldMemName = "____sw_hilite_field"
+  [  5] getprop 257 ............................. <pNameFieldMemName>
+  [  8] pusharglist 1 ........................... <pNameFieldMemName>
+  [ 10] extcall 256 ............................. <memberExists(pNameFieldMemName)>
+  [ 13] not ..................................... <not memberExists(pNameFieldMemName)>
+  [ 14] jmpifz [ 37] ............................ if not memberExists(pNameFieldMemName) then / else
+  [ 17] getprop 257 ............................. <pNameFieldMemName>
+  [ 20] pushsymb 261 ............................ <#text>
+  [ 23] pusharglist 2 ........................... <pNameFieldMemName, #text>
+  [ 25] extcall 260 ............................. <createMember(pNameFieldMemName, #text)>
+  [ 28] pusharglist 1 ........................... <createMember(pNameFieldMemName, #text)>
+  [ 30] extcall 238 ............................. <member(createMember(pNameFieldMemName, #text))>
+  [ 32] setlocal 0 .............................. tNameFieldMem = member(createMember(pNameFieldMemName, #text))
+  [ 34] jmp [ 47]
+  [ 37] getprop 257 ............................. <pNameFieldMemName>
+  [ 40] pusharglist 1 ........................... <pNameFieldMemName>
+  [ 42] extcall 262 ............................. <getMember(pNameFieldMemName)>
+  [ 45] setlocal 0 .............................. tNameFieldMem = getMember(pNameFieldMemName)
+  [ 47] getlocal 0 .............................. <tNameFieldMem>
+  [ 49] getobjprop 247 .......................... <tNameFieldMem.type>
+  [ 51] pushsymb 263 ............................ <#empty>
+  [ 54] eq ...................................... <tNameFieldMem.type = #empty>
+  [ 55] jmpifz [ 63] ............................ if tNameFieldMem.type = #empty then
+  [ 58] pushzero ................................ <0>
+  [ 59] pusharglistnoret 1 ...................... <0>
+  [ 61] extcall 24 .............................. return 0
+  [ 63] pushcons 10 ............................. <"snowwar.teamcolors.team">
+  [ 65] getparam 2 .............................. <tTeamId>
+  [ 67] joinstr ................................. <"snowwar.teamcolors.team" & tTeamId>
+  [ 68] pusharglist 1 ........................... <"snowwar.teamcolors.team" & tTeamId>
+  [ 70] extcall 265 ............................. <getVariable("snowwar.teamcolors.team" & tTeamId)>
+  [ 73] pusharglist 1 ........................... <getVariable("snowwar.teamcolors.team" & tTeamId)>
+  [ 75] extcall 179 ............................. <string(getVariable("snowwar.teamcolors.team" & tTeamId))>
+  [ 77] pusharglist 1 ........................... <string(getVariable("snowwar.teamcolors.team" & tTeamId))>
+  [ 79] extcall 264 ............................. <rgb(string(getVariable("snowwar.teamcolors.team" & tTeamId)))>
+  [ 82] setlocal 1 .............................. tTeamColor = rgb(string(getVariable("snowwar.teamcolors.team" & tTeamId)))
+  [ 84] pushcons 11 ............................. <"struct.font.bold">
+  [ 86] pusharglist 1 ........................... <"struct.font.bold">
+  [ 88] extcall 266 ............................. <getStructVariable("struct.font.bold")>
+  [ 91] setlocal 2 .............................. tFontStruct = getStructVariable("struct.font.bold")
+  [ 93] getlocal 0 .............................. <tNameFieldMem>
+  [ 95] getlocal 1 .............................. <tTeamColor>
+  [ 97] setobjprop 267 .......................... tNameFieldMem.color = tTeamColor
+  [100] getlocal 0 .............................. <tNameFieldMem>
+  [102] getlocal 2 .............................. <tFontStruct>
+  [104] pushsymb 268 ............................ <#fontSize>
+  [107] pusharglist 2 ........................... <tFontStruct, #fontSize>
+  [109] objcall 29 .............................. <tFontStruct[#fontSize]>
+  [111] setobjprop 268 .......................... tNameFieldMem.fontSize = tFontStruct[#fontSize]
+  [114] getlocal 0 .............................. <tNameFieldMem>
+  [116] pushsymb 269 ............................ <#center>
+  [119] setobjprop 270 .......................... tNameFieldMem.alignment = #center
+  [122] getlocal 0 .............................. <tNameFieldMem>
+  [124] getlocal 2 .............................. <tFontStruct>
+  [126] pushsymb 271 ............................ <#fontStyle>
+  [129] pusharglist 2 ........................... <tFontStruct, #fontStyle>
+  [131] objcall 29 .............................. <tFontStruct[#fontStyle]>
+  [133] setobjprop 271 .......................... tNameFieldMem.fontStyle = tFontStruct[#fontStyle]
+  [136] getlocal 0 .............................. <tNameFieldMem>
+  [138] getlocal 2 .............................. <tFontStruct>
+  [140] pushsymb 272 ............................ <#font>
+  [143] pusharglist 2 ........................... <tFontStruct, #font>
+  [145] objcall 29 .............................. <tFontStruct[#font]>
+  [147] setobjprop 272 .......................... tNameFieldMem.font = tFontStruct[#font]
+  [150] getlocal 0 .............................. <tNameFieldMem>
+  [152] getparam 1 .............................. <tText>
+  [154] setobjprop 261 .......................... tNameFieldMem.text = tText
+  [157] getlocal 0 .............................. <tNameFieldMem>
+  [159] pusharglistnoret 1 ...................... <tNameFieldMem>
+  [161] extcall 24 .............................. return tNameFieldMem
+  [163] ret ..................................... exit
+  [164] ret
+end

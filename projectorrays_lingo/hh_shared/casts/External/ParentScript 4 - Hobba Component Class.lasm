@@ -1,0 +1,712 @@
+property pCryDataBase
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 243 ............................. pCryDataBase = [:]
+  [  5] pushsymb 244 ............................ <#sendCallForHelp>
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 1 ........................... <me>
+  [ 11] objcall 56 .............................. <me.getID()>
+  [ 13] pushsymb 241 ............................ <#send_cryForHelp>
+  [ 15] pusharglistnoret 3 ...................... <#sendCallForHelp, me.getID(), #send_cryForHelp>
+  [ 17] extcall 104 ............................. registerMessage(#sendCallForHelp, me.getID(), #send_cryForHelp)
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] pusharglistnoret 1 ...................... <1>
+  [ 23] extcall 7 ............................... return 1
+  [ 25] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 243 ............................. pCryDataBase = [:]
+  [  5] pushsymb 244 ............................ <#sendCallForHelp>
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 1 ........................... <me>
+  [ 11] objcall 56 .............................. <me.getID()>
+  [ 13] pusharglistnoret 2 ...................... <#sendCallForHelp, me.getID()>
+  [ 15] extcall 116 ............................. unregisterMessage(#sendCallForHelp, me.getID())
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] pusharglistnoret 1 ...................... <1>
+  [ 21] extcall 7 ............................... return 1
+  [ 23] ret
+end
+
+on getPendingCFHs me
+  [  0] pushcons 0 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 55 .............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 210 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 10] setlocal 0 .............................. tConnection = getConnection(getVariable("connection.info.id"))
+  [ 12] getlocal 0 .............................. <tConnection>
+  [ 14] not ..................................... <not tConnection>
+  [ 15] jmpifz [ 30] ............................ if not tConnection then
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushcons 1 .............................. <"Connection not found.">
+  [ 22] pushsymb 245 ............................ <#showDialog>
+  [ 24] pushsymb 171 ............................ <#major>
+  [ 26] pusharglistnoret 4 ...................... <me, "Connection not found.", #showDialog, #major>
+  [ 28] extcall 170 ............................. error(me, "Connection not found.", #showDialog, #major)
+  [ 30] getlocal 0 .............................. <tConnection>
+  [ 32] pushcons 2 .............................. <"GET_PENDING_CALLS_FOR_HELP">
+  [ 34] pusharglistnoret 2 ...................... <tConnection, "GET_PENDING_CALLS_FOR_HELP">
+  [ 36] objcall 211 ............................. tConnection.send("GET_PENDING_CALLS_FOR_HELP")
+  [ 38] ret
+end
+
+on receive_cryforhelp me, tMsg
+  [  0] getprop 243 ............................. <pCryDataBase>
+  [  2] getparam 1 .............................. <tMsg>
+  [  4] pushsymb 12 ............................. <#cry_id>
+  [  6] pusharglist 2 ........................... <tMsg, #cry_id>
+  [  8] objcall 30 .............................. <tMsg[#cry_id]>
+  [ 10] getparam 1 .............................. <tMsg>
+  [ 12] pusharglistnoret 3 ...................... <pCryDataBase, tMsg[#cry_id], tMsg>
+  [ 14] objcall 14 .............................. pCryDataBase[tMsg[#cry_id]] = tMsg
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <me>
+  [ 20] objcall 247 ............................. <me.getInterface()>
+  [ 22] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 24] objcall 63 .............................. me.getInterface().ShowAlert()
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pusharglist 1 ........................... <me>
+  [ 30] objcall 247 ............................. <me.getInterface()>
+  [ 32] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 34] objcall 71 .............................. me.getInterface().updateCryWnd()
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] pusharglistnoret 1 ...................... <1>
+  [ 40] extcall 7 ............................... return 1
+  [ 42] ret
+end
+
+on receive_pickedCry me, tMsg
+  [  0] getprop 243 ............................. <pCryDataBase>
+  [  2] getparam 1 .............................. <tMsg>
+  [  4] pushsymb 12 ............................. <#cry_id>
+  [  6] pusharglist 2 ........................... <tMsg, #cry_id>
+  [  8] objcall 30 .............................. <tMsg[#cry_id]>
+  [ 10] pusharglist 2 ........................... <pCryDataBase, tMsg[#cry_id]>
+  [ 12] objcall 30 .............................. <pCryDataBase[tMsg[#cry_id]]>
+  [ 14] pusharglist 1 ........................... <pCryDataBase[tMsg[#cry_id]]>
+  [ 16] extcall 137 ............................. <voidp(pCryDataBase[tMsg[#cry_id]])>
+  [ 18] jmpifz [ 26] ............................ if voidp(pCryDataBase[tMsg[#cry_id]]) then
+  [ 21] pushzero ................................ <0>
+  [ 22] pusharglistnoret 1 ...................... <0>
+  [ 24] extcall 7 ............................... return 0
+  [ 26] getprop 243 ............................. <pCryDataBase>
+  [ 28] getparam 1 .............................. <tMsg>
+  [ 30] pushsymb 12 ............................. <#cry_id>
+  [ 32] pusharglist 2 ........................... <tMsg, #cry_id>
+  [ 34] objcall 30 .............................. <tMsg[#cry_id]>
+  [ 36] pusharglist 2 ........................... <pCryDataBase, tMsg[#cry_id]>
+  [ 38] objcall 30 .............................. <pCryDataBase[tMsg[#cry_id]]>
+  [ 40] getparam 1 .............................. <tMsg>
+  [ 42] pushsymb 11 ............................. <#picker>
+  [ 44] pusharglist 2 ........................... <tMsg, #picker>
+  [ 46] objcall 30 .............................. <tMsg[#picker]>
+  [ 48] setobjprop 11 ........................... pCryDataBase[tMsg[#cry_id]].picker = tMsg[#picker]
+  [ 50] getprop 243 ............................. <pCryDataBase>
+  [ 52] getparam 1 .............................. <tMsg>
+  [ 54] pushsymb 12 ............................. <#cry_id>
+  [ 56] pusharglist 2 ........................... <tMsg, #cry_id>
+  [ 58] objcall 30 .............................. <tMsg[#cry_id]>
+  [ 60] pusharglist 2 ........................... <pCryDataBase, tMsg[#cry_id]>
+  [ 62] objcall 30 .............................. <pCryDataBase[tMsg[#cry_id]]>
+  [ 64] pushsymb 44 ............................. <#block>
+  [ 66] getparam 1 .............................. <tMsg>
+  [ 68] pushsymb 44 ............................. <#block>
+  [ 70] pusharglist 2 ........................... <tMsg, #block>
+  [ 72] objcall 30 .............................. <tMsg[#block]>
+  [ 74] pusharglistnoret 3 ...................... <pCryDataBase[tMsg[#cry_id]], #block, tMsg[#block]>
+  [ 76] objcall 53 .............................. pCryDataBase[tMsg[#cry_id]].setaProp(#block, tMsg[#block])
+  [ 78] getparam 0 .............................. <me>
+  [ 80] pusharglist 1 ........................... <me>
+  [ 82] objcall 247 ............................. <me.getInterface()>
+  [ 84] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 86] objcall 71 .............................. me.getInterface().updateCryWnd()
+  [ 88] pushint8 1 .............................. <1>
+  [ 90] pusharglistnoret 1 ...................... <1>
+  [ 92] extcall 7 ............................... return 1
+  [ 94] ret
+end
+
+on deleteCry me, tID
+  [  0] getprop 243 ............................. <pCryDataBase>
+  [  2] getparam 1 .............................. <tID>
+  [  4] pusharglistnoret 2 ...................... <pCryDataBase, tID>
+  [  6] objcall 248 ............................. pCryDataBase.deleteProp(tID)
+  [  8] getprop 243 ............................. <pCryDataBase>
+  [ 10] getobjprop 143 .......................... <pCryDataBase.count>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <pCryDataBase.count = 0>
+  [ 14] jmpifz [ 27] ............................ if pCryDataBase.count = 0 then
+  [ 17] getparam 0 .............................. <me>
+  [ 19] pusharglist 1 ........................... <me>
+  [ 21] objcall 247 ............................. <me.getInterface()>
+  [ 23] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 25] objcall 66 .............................. me.getInterface().hideAlert()
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pusharglist 1 ........................... <me>
+  [ 31] objcall 247 ............................. <me.getInterface()>
+  [ 33] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 35] objcall 71 .............................. me.getInterface().updateCryWnd()
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] pusharglistnoret 1 ...................... <1>
+  [ 41] extcall 7 ............................... return 1
+  [ 43] ret
+end
+
+on send_changeCfhType me, tCryID, tCategoryNum
+  [  0] pushcons 0 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 55 .............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 249 ............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 10] not ..................................... <not connectionExists(getVariable("connection.info.id"))>
+  [ 11] jmpifz [ 19] ............................ if not connectionExists(getVariable("connection.info.id")) then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 7 ............................... return 0
+  [ 19] getparam 2 .............................. <tCategoryNum>
+  [ 21] pushint8 2 .............................. <2>
+  [ 23] eq ...................................... <tCategoryNum = 2>
+  [ 24] jmpifz [ 47] ............................ if tCategoryNum = 2 then / else
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] setlocal 0 .............................. tNewCategory = 1
+  [ 31] pushsymb 50 ............................. <#alert>
+  [ 33] pushsymb 19 ............................. <#Msg>
+  [ 35] pushcons 3 .............................. <"hobba_sent_to_moderators">
+  [ 37] pusharglist 2 ........................... <[#Msg: "hobba_sent_to_moderators"]>
+  [ 39] pushproplist ............................ <[#Msg: "hobba_sent_to_moderators"]>
+  [ 40] pusharglistnoret 2 ...................... <#alert, [#Msg: "hobba_sent_to_moderators"]>
+  [ 42] extcall 49 .............................. executeMessage(#alert, [#Msg: "hobba_sent_to_moderators"])
+  [ 44] jmp [ 94]
+  [ 47] getparam 2 .............................. <tCategoryNum>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] eq ...................................... <tCategoryNum = 1>
+  [ 52] jmpifz [ 75] ............................ if tCategoryNum = 1 then / else
+  [ 55] pushint8 2 .............................. <2>
+  [ 57] setlocal 0 .............................. tNewCategory = 2
+  [ 59] pushsymb 50 ............................. <#alert>
+  [ 61] pushsymb 19 ............................. <#Msg>
+  [ 63] pushcons 4 .............................. <"hobba_sent_to_helpers">
+  [ 65] pusharglist 2 ........................... <[#Msg: "hobba_sent_to_helpers"]>
+  [ 67] pushproplist ............................ <[#Msg: "hobba_sent_to_helpers"]>
+  [ 68] pusharglistnoret 2 ...................... <#alert, [#Msg: "hobba_sent_to_helpers"]>
+  [ 70] extcall 49 .............................. executeMessage(#alert, [#Msg: "hobba_sent_to_helpers"])
+  [ 72] jmp [ 94]
+  [ 75] getparam 0 .............................. <me>
+  [ 77] pushcons 5 .............................. <"Original category number illegal:">
+  [ 79] getparam 2 .............................. <tCategoryNum>
+  [ 81] joinpadstr .............................. <"Original category number illegal:" && tCategoryNum>
+  [ 82] pushsymb 226 ............................ <#send_changeCfhType>
+  [ 84] pushsymb 171 ............................ <#major>
+  [ 86] pusharglist 4 ........................... <me, "Original category number illegal:" && tCategoryNum, #send_changeCfhType, #major>
+  [ 88] extcall 170 ............................. <error(me, "Original category number illegal:" && tCategoryNum, #send_changeCfhType, #major)>
+  [ 90] pusharglistnoret 1 ...................... <error(me, "Original category number illegal:" && tCategoryNum, #send_changeCfhType, #major)>
+  [ 92] extcall 7 ............................... return error(me, "Original category number illegal:" && tCategoryNum, #send_changeCfhType, #major)
+  [ 94] pushcons 0 .............................. <"connection.info.id">
+  [ 96] pusharglist 1 ........................... <"connection.info.id">
+  [ 98] extcall 55 .............................. <getVariable("connection.info.id")>
+  [100] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [102] extcall 210 ............................. <getConnection(getVariable("connection.info.id"))>
+  [104] pushcons 6 .............................. <"CHANGECALLCATEGORY">
+  [106] pushsymb 33 ............................. <#string>
+  [108] getparam 1 .............................. <tCryID>
+  [110] pushsymb 162 ............................ <#integer>
+  [112] getlocal 0 .............................. <tNewCategory>
+  [114] pusharglist 4 ........................... <[#string: tCryID, #integer: tNewCategory]>
+  [116] pushproplist ............................ <[#string: tCryID, #integer: tNewCategory]>
+  [117] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.info.id")), "CHANGECALLCATEGORY", [#string: tCryID, #integer: tNewCategory]>
+  [119] objcall 211 ............................. getConnection(getVariable("connection.info.id")).send("CHANGECALLCATEGORY", [#string: tCryID, #integer: tNewCategory])
+  [121] pushint8 1 .............................. <1>
+  [123] pusharglistnoret 1 ...................... <1>
+  [125] extcall 7 ............................... return 1
+  [127] ret
+end
+
+on send_cryPick me, tCryID, tGoHelp
+  [  0] pushcons 0 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 55 .............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 249 ............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 10] not ..................................... <not connectionExists(getVariable("connection.info.id"))>
+  [ 11] jmpifz [ 19] ............................ if not connectionExists(getVariable("connection.info.id")) then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 7 ............................... return 0
+  [ 19] pushcons 0 .............................. <"connection.info.id">
+  [ 21] pusharglist 1 ........................... <"connection.info.id">
+  [ 23] extcall 55 .............................. <getVariable("connection.info.id")>
+  [ 25] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 27] extcall 210 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 29] pushcons 7 .............................. <"PICK_CRYFORHELP">
+  [ 31] pushsymb 33 ............................. <#string>
+  [ 33] getparam 1 .............................. <tCryID>
+  [ 35] pushsymb 162 ............................ <#integer>
+  [ 37] pushzero ................................ <0>
+  [ 38] pusharglist 4 ........................... <[#string: tCryID, #integer: 0]>
+  [ 40] pushproplist ............................ <[#string: tCryID, #integer: 0]>
+  [ 41] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.info.id")), "PICK_CRYFORHELP", [#string: tCryID, #integer: 0]>
+  [ 43] objcall 211 ............................. getConnection(getVariable("connection.info.id")).send("PICK_CRYFORHELP", [#string: tCryID, #integer: 0])
+  [ 45] getparam 2 .............................. <tGoHelp>
+  [ 47] jmpifz [528] ............................ if tGoHelp then
+  [ 50] getprop 243 ............................. <pCryDataBase>
+  [ 52] getparam 1 .............................. <tCryID>
+  [ 54] pusharglist 2 ........................... <pCryDataBase, tCryID>
+  [ 56] objcall 30 .............................. <pCryDataBase[tCryID]>
+  [ 58] pusharglist 1 ........................... <pCryDataBase[tCryID]>
+  [ 60] objcall 252 ............................. <pCryDataBase[tCryID].duplicate()>
+  [ 62] setlocal 0 .............................. tdata = pCryDataBase[tCryID].duplicate()
+  [ 64] getlocal 0 .............................. <tdata>
+  [ 66] pusharglist 1 ........................... <tdata>
+  [ 68] extcall 137 ............................. <voidp(tdata)>
+  [ 70] jmpifz [ 78] ............................ if voidp(tdata) then
+  [ 73] pushzero ................................ <0>
+  [ 74] pusharglistnoret 1 ...................... <0>
+  [ 76] extcall 7 ............................... return 0
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] setlocal 1 .............................. tOk = 1
+  [ 82] getlocal 0 .............................. <tdata>
+  [ 84] pushsymb 11 ............................. <#picker>
+  [ 86] pusharglist 2 ........................... <tdata, #picker>
+  [ 88] objcall 30 .............................. <tdata[#picker]>
+  [ 90] getobjprop 112 .......................... <tdata[#picker].ilk>
+  [ 92] pushsymb 33 ............................. <#string>
+  [ 94] eq ...................................... <tdata[#picker].ilk = #string>
+  [ 95] getlocal 1 .............................. <tOk>
+  [ 97] and ..................................... <(tdata[#picker].ilk = #string) and tOk>
+  [ 98] setlocal 1 .............................. tOk = (tdata[#picker].ilk = #string) and tOk
+  [100] getlocal 0 .............................. <tdata>
+  [102] pushsymb 21 ............................. <#url_id>
+  [104] pusharglist 2 ........................... <tdata, #url_id>
+  [106] objcall 30 .............................. <tdata[#url_id]>
+  [108] getobjprop 112 .......................... <tdata[#url_id].ilk>
+  [110] pushsymb 33 ............................. <#string>
+  [112] eq ...................................... <tdata[#url_id].ilk = #string>
+  [113] getlocal 1 .............................. <tOk>
+  [115] and ..................................... <(tdata[#url_id].ilk = #string) and tOk>
+  [116] setlocal 1 .............................. tOk = (tdata[#url_id].ilk = #string) and tOk
+  [118] getlocal 0 .............................. <tdata>
+  [120] pushsymb 22 ............................. <#roomname>
+  [122] pusharglist 2 ........................... <tdata, #roomname>
+  [124] objcall 30 .............................. <tdata[#roomname]>
+  [126] getobjprop 112 .......................... <tdata[#roomname].ilk>
+  [128] pushsymb 33 ............................. <#string>
+  [130] eq ...................................... <tdata[#roomname].ilk = #string>
+  [131] getlocal 1 .............................. <tOk>
+  [133] and ..................................... <(tdata[#roomname].ilk = #string) and tOk>
+  [134] setlocal 1 .............................. tOk = (tdata[#roomname].ilk = #string) and tOk
+  [136] getlocal 0 .............................. <tdata>
+  [138] pushsymb 12 ............................. <#cry_id>
+  [140] pusharglist 2 ........................... <tdata, #cry_id>
+  [142] objcall 30 .............................. <tdata[#cry_id]>
+  [144] getobjprop 112 .......................... <tdata[#cry_id].ilk>
+  [146] pushsymb 33 ............................. <#string>
+  [148] eq ...................................... <tdata[#cry_id].ilk = #string>
+  [149] getlocal 1 .............................. <tOk>
+  [151] and ..................................... <(tdata[#cry_id].ilk = #string) and tOk>
+  [152] setlocal 1 .............................. tOk = (tdata[#cry_id].ilk = #string) and tOk
+  [154] getlocal 0 .............................. <tdata>
+  [156] pushsymb 23 ............................. <#type>
+  [158] pusharglist 2 ........................... <tdata, #type>
+  [160] objcall 30 .............................. <tdata[#type]>
+  [162] getobjprop 112 .......................... <tdata[#type].ilk>
+  [164] pushsymb 253 ............................ <#symbol>
+  [166] eq ...................................... <tdata[#type].ilk = #symbol>
+  [167] getlocal 1 .............................. <tOk>
+  [169] and ..................................... <(tdata[#type].ilk = #symbol) and tOk>
+  [170] setlocal 1 .............................. tOk = (tdata[#type].ilk = #symbol) and tOk
+  [172] getlocal 0 .............................. <tdata>
+  [174] pushsymb 19 ............................. <#Msg>
+  [176] pusharglist 2 ........................... <tdata, #Msg>
+  [178] objcall 30 .............................. <tdata[#Msg]>
+  [180] getobjprop 112 .......................... <tdata[#Msg].ilk>
+  [182] pushsymb 33 ............................. <#string>
+  [184] eq ...................................... <tdata[#Msg].ilk = #string>
+  [185] getlocal 1 .............................. <tOk>
+  [187] and ..................................... <(tdata[#Msg].ilk = #string) and tOk>
+  [188] setlocal 1 .............................. tOk = (tdata[#Msg].ilk = #string) and tOk
+  [190] getlocal 1 .............................. <tOk>
+  [192] not ..................................... <not tOk>
+  [193] jmpifz [212] ............................ if not tOk then
+  [196] getparam 0 .............................. <me>
+  [198] pushcons 8 .............................. <"Invalid or missing data in saved help cry!">
+  [200] pushsymb 224 ............................ <#send_cryPick>
+  [202] pushsymb 171 ............................ <#major>
+  [204] pusharglist 4 ........................... <me, "Invalid or missing data in saved help cry!", #send_cryPick, #major>
+  [206] extcall 170 ............................. <error(me, "Invalid or missing data in saved help cry!", #send_cryPick, #major)>
+  [208] pusharglistnoret 1 ...................... <error(me, "Invalid or missing data in saved help cry!", #send_cryPick, #major)>
+  [210] extcall 7 ............................... return error(me, "Invalid or missing data in saved help cry!", #send_cryPick, #major)
+  [212] getlocal 0 .............................. <tdata>
+  [214] pushsymb 29 ............................. <#room_id>
+  [216] pusharglist 2 ........................... <tdata, #room_id>
+  [218] objcall 30 .............................. <tdata[#room_id]>
+  [220] pushzero ................................ <0>
+  [221] eq ...................................... <tdata[#room_id] = 0>
+  [222] jmpifz [244] ............................ if tdata[#room_id] = 0 then / else
+  [225] getlocal 0 .............................. <tdata>
+  [227] pushsymb 254 ............................ <#id>
+  [229] getlocal 0 .............................. <tdata>
+  [231] pushsymb 22 ............................. <#roomname>
+  [233] pusharglist 2 ........................... <tdata, #roomname>
+  [235] objcall 30 .............................. <tdata[#roomname]>
+  [237] pusharglistnoret 3 ...................... <tdata, #id, tdata[#roomname]>
+  [239] objcall 14 .............................. tdata[#id] = tdata[#roomname]
+  [241] jmp [264]
+  [244] getlocal 0 .............................. <tdata>
+  [246] pushsymb 254 ............................ <#id>
+  [248] getlocal 0 .............................. <tdata>
+  [250] pushsymb 29 ............................. <#room_id>
+  [252] pusharglist 2 ........................... <tdata, #room_id>
+  [254] objcall 30 .............................. <tdata[#room_id]>
+  [256] pusharglist 1 ........................... <tdata[#room_id]>
+  [258] extcall 33 .............................. <string(tdata[#room_id])>
+  [260] pusharglistnoret 3 ...................... <tdata, #id, string(tdata[#room_id])>
+  [262] objcall 14 .............................. tdata[#id] = string(tdata[#room_id])
+  [264] getlocal 0 .............................. <tdata>
+  [266] pushsymb 161 ............................ <#name>
+  [268] getlocal 0 .............................. <tdata>
+  [270] pushsymb 22 ............................. <#roomname>
+  [272] pusharglist 2 ........................... <tdata, #roomname>
+  [274] objcall 30 .............................. <tdata[#roomname]>
+  [276] pusharglistnoret 3 ...................... <tdata, #name, tdata[#roomname]>
+  [278] objcall 14 .............................. tdata[#name] = tdata[#roomname]
+  [280] getlocal 0 .............................. <tdata>
+  [282] pushsymb 23 ............................. <#type>
+  [284] pusharglist 2 ........................... <tdata, #type>
+  [286] objcall 30 .............................. <tdata[#type]>
+  [288] pushsymb 31 ............................. <#private>
+  [290] eq ...................................... <tdata[#type] = #private>
+  [291] jmpifz [358] ............................ if tdata[#type] = #private then / else
+  [294] getlocal 0 .............................. <tdata>
+  [296] pushsymb 255 ............................ <#nodeType>
+  [298] pushint8 2 .............................. <2>
+  [300] pusharglistnoret 3 ...................... <tdata, #nodeType, 2>
+  [302] objcall 14 .............................. tdata[#nodeType] = 2
+  [304] getlocal 0 .............................. <tdata>
+  [306] pushsymb 256 ............................ <#flatId>
+  [309] getlocal 0 .............................. <tdata>
+  [311] pushsymb 254 ............................ <#id>
+  [313] pusharglist 2 ........................... <tdata, #id>
+  [315] objcall 30 .............................. <tdata[#id]>
+  [317] pusharglistnoret 3 ...................... <tdata, #flatId, tdata[#id]>
+  [319] objcall 14 .............................. tdata[#flatId] = tdata[#id]
+  [321] getlocal 0 .............................. <tdata>
+  [323] pushsymb 254 ............................ <#id>
+  [325] pushcons 9 .............................. <"f_">
+  [327] getlocal 0 .............................. <tdata>
+  [329] pushsymb 254 ............................ <#id>
+  [331] pusharglist 2 ........................... <tdata, #id>
+  [333] objcall 30 .............................. <tdata[#id]>
+  [335] joinstr ................................. <"f_" & tdata[#id]>
+  [336] pusharglistnoret 3 ...................... <tdata, #id, "f_" & tdata[#id]>
+  [338] objcall 14 .............................. tdata[#id] = "f_" & tdata[#id]
+  [340] getlocal 0 .............................. <tdata>
+  [342] pushsymb 26 ............................. <#casts>
+  [344] pushcons 10 ............................. <"room.cast.private">
+  [346] pusharglist 1 ........................... <"room.cast.private">
+  [348] extcall 257 ............................. <getVariableValue("room.cast.private")>
+  [351] pusharglistnoret 3 ...................... <tdata, #casts, getVariableValue("room.cast.private")>
+  [353] objcall 14 .............................. tdata[#casts] = getVariableValue("room.cast.private")
+  [355] jmp [490]
+  [358] getlocal 0 .............................. <tdata>
+  [360] pushsymb 255 ............................ <#nodeType>
+  [362] pushint8 1 .............................. <1>
+  [364] pusharglistnoret 3 ...................... <tdata, #nodeType, 1>
+  [366] objcall 14 .............................. tdata[#nodeType] = 1
+  [368] getlocal 0 .............................. <tdata>
+  [370] pushsymb 258 ............................ <#unitStrId>
+  [373] getlocal 0 .............................. <tdata>
+  [375] pushsymb 22 ............................. <#roomname>
+  [377] pusharglist 2 ........................... <tdata, #roomname>
+  [379] objcall 30 .............................. <tdata[#roomname]>
+  [381] pusharglistnoret 3 ...................... <tdata, #unitStrId, tdata[#roomname]>
+  [383] objcall 14 .............................. tdata[#unitStrId] = tdata[#roomname]
+  [385] getlocal 0 .............................. <tdata>
+  [387] pushsymb 26 ............................. <#casts>
+  [389] pusharglist 2 ........................... <tdata, #casts>
+  [391] objcall 30 .............................. <tdata[#casts]>
+  [393] pusharglist 1 ........................... <tdata[#casts]>
+  [395] extcall 112 ............................. <ilk(tdata[#casts])>
+  [397] pushsymb 33 ............................. <#string>
+  [399] eq ...................................... <ilk(tdata[#casts]) = #string>
+  [400] jmpifz [490] ............................ if ilk(tdata[#casts]) = #string then
+  [403] getlocal 0 .............................. <tdata>
+  [405] pushsymb 26 ............................. <#casts>
+  [407] pusharglist 2 ........................... <tdata, #casts>
+  [409] objcall 30 .............................. <tdata[#casts]>
+  [411] setlocal 2 .............................. tCasts = tdata[#casts]
+  [413] getlocal 0 .............................. <tdata>
+  [415] pushsymb 26 ............................. <#casts>
+  [417] pusharglist 0 ........................... <[]>
+  [419] pushlist ................................ <[]>
+  [420] pusharglistnoret 3 ...................... <tdata, #casts, []>
+  [422] objcall 14 .............................. tdata[#casts] = []
+  [424] getmovieprop 259 ........................ <the itemDelimiter>
+  [427] setlocal 3 .............................. tDelim = the itemDelimiter
+  [429] pushcons 11 ............................. <",">
+  [431] setmovieprop 259 ........................ the itemDelimiter = ","
+  [434] pushint8 1 .............................. <1>
+  [436] setlocal 4
+  [438] getlocal 4
+  [440] getlocal 2 .............................. <tCasts>
+  [442] pushsymb 260 ............................ <#item>
+  [445] pusharglist 2 ........................... <tCasts, #item>
+  [447] objcall 143 ............................. <tCasts.item.count>
+  [449] lteq
+  [450] jmpifz [485] ............................ repeat with c = 1 to tCasts.item.count
+  [453] getlocal 0 .............................. <tdata>
+  [455] pushsymb 26 ............................. <#casts>
+  [457] pusharglist 2 ........................... <tdata, #casts>
+  [459] objcall 30 .............................. <tdata[#casts]>
+  [461] getlocal 2 .............................. <tCasts>
+  [463] pushsymb 260 ............................ <#item>
+  [466] getlocal 4 .............................. <c>
+  [468] pusharglist 3 ........................... <tCasts, #item, c>
+  [470] objcall 165 ............................. <tCasts.item[c]>
+  [472] pusharglistnoret 2 ...................... <tdata[#casts], tCasts.item[c]>
+  [474] objcall 198 ............................. tdata[#casts].add(tCasts.item[c])
+  [476] pushint8 1
+  [478] getlocal 4
+  [480] add
+  [481] setlocal 4
+  [483] endrepeat [438]
+  [485] getlocal 3 .............................. <tDelim>
+  [487] setmovieprop 259 ........................ the itemDelimiter = tDelim
+  [490] pushsymb 261 ............................ <#pickAndGoCFH>
+  [493] getlocal 0 .............................. <tdata>
+  [495] pushsymb 18 ............................. <#sender>
+  [497] pusharglist 2 ........................... <tdata, #sender>
+  [499] objcall 30 .............................. <tdata[#sender]>
+  [501] pusharglistnoret 2 ...................... <#pickAndGoCFH, tdata[#sender]>
+  [503] extcall 49 .............................. executeMessage(#pickAndGoCFH, tdata[#sender])
+  [505] pushcons 0 .............................. <"connection.info.id">
+  [507] pusharglist 1 ........................... <"connection.info.id">
+  [509] extcall 55 .............................. <getVariable("connection.info.id")>
+  [511] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [513] extcall 210 ............................. <getConnection(getVariable("connection.info.id"))>
+  [515] pushcons 12 ............................. <"FOLLOW_CRYFORHELP">
+  [517] pushsymb 33 ............................. <#string>
+  [519] getparam 1 .............................. <tCryID>
+  [521] pusharglist 2 ........................... <[#string: tCryID]>
+  [523] pushproplist ............................ <[#string: tCryID]>
+  [524] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.info.id")), "FOLLOW_CRYFORHELP", [#string: tCryID]>
+  [526] objcall 211 ............................. getConnection(getVariable("connection.info.id")).send("FOLLOW_CRYFORHELP", [#string: tCryID])
+  [528] pushint8 1 .............................. <1>
+  [530] pusharglistnoret 1 ...................... <1>
+  [532] extcall 7 ............................... return 1
+  [534] ret
+end
+
+on send_blockCfh me, tCryID
+  [  0] pushcons 0 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 55 .............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 249 ............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 10] not ..................................... <not connectionExists(getVariable("connection.info.id"))>
+  [ 11] jmpifz [ 19] ............................ if not connectionExists(getVariable("connection.info.id")) then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 7 ............................... return 0
+  [ 19] pushcons 0 .............................. <"connection.info.id">
+  [ 21] pusharglist 1 ........................... <"connection.info.id">
+  [ 23] extcall 55 .............................. <getVariable("connection.info.id")>
+  [ 25] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 27] extcall 210 ............................. <getConnection(getVariable("connection.info.id"))>
+  [ 29] pushcons 7 .............................. <"PICK_CRYFORHELP">
+  [ 31] pushsymb 33 ............................. <#string>
+  [ 33] getparam 1 .............................. <tCryID>
+  [ 35] pushsymb 162 ............................ <#integer>
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] pusharglist 4 ........................... <[#string: tCryID, #integer: 1]>
+  [ 41] pushproplist ............................ <[#string: tCryID, #integer: 1]>
+  [ 42] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.info.id")), "PICK_CRYFORHELP", [#string: tCryID, #integer: 1]>
+  [ 44] objcall 211 ............................. getConnection(getVariable("connection.info.id")).send("PICK_CRYFORHELP", [#string: tCryID, #integer: 1])
+  [ 46] ret
+end
+
+on send_cryForHelp me, tMsg, ttype
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] pushcons 13 ............................. <"/">
+  [  4] pusharglist 0 ........................... <>
+  [  6] extcall 269 ............................. <SPACE>
+  [  9] pusharglist 3 ........................... <tMsg, "/", SPACE>
+  [ 11] extcall 268 ............................. <replaceChars(tMsg, "/", SPACE)>
+  [ 14] setparam 1 .............................. tMsg = replaceChars(tMsg, "/", SPACE)
+  [ 16] getparam 1 .............................. <tMsg>
+  [ 18] pushcons 14 ............................. <RETURN>
+  [ 20] pushcons 15 ............................. <"<br>">
+  [ 22] pusharglist 3 ........................... <tMsg, RETURN, "<br>">
+  [ 24] extcall 20 .............................. <replaceChunks(tMsg, RETURN, "<br>")>
+  [ 26] setparam 1 .............................. tMsg = replaceChunks(tMsg, RETURN, "<br>")
+  [ 28] getparam 1 .............................. <tMsg>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglist 2 ........................... <tMsg, 1>
+  [ 34] extcall 48 .............................. <convertSpecialChars(tMsg, 1)>
+  [ 36] setparam 1 .............................. tMsg = convertSpecialChars(tMsg, 1)
+  [ 38] getparam 2 .............................. <ttype>
+  [ 40] pushsymb 270 ............................ <#habbo_helpers>
+  [ 43] eq ...................................... <ttype = #habbo_helpers>
+  [ 44] jmpifz [ 54] ............................ if ttype = #habbo_helpers then / else
+  [ 47] pushint8 2 .............................. <2>
+  [ 49] setlocal 0 .............................. tSendType = 2
+  [ 51] jmp [ 86]
+  [ 54] getparam 2 .............................. <ttype>
+  [ 56] pushsymb 271 ............................ <#emergency>
+  [ 59] eq ...................................... <ttype = #emergency>
+  [ 60] jmpifz [ 70] ............................ if ttype = #emergency then / else
+  [ 63] pushint8 1 .............................. <1>
+  [ 65] setlocal 0 .............................. tSendType = 1
+  [ 67] jmp [ 86]
+  [ 70] getparam 0 .............................. <me>
+  [ 72] pushcons 16 ............................. <"Illegal type for CFH!">
+  [ 74] pushsymb 241 ............................ <#send_cryForHelp>
+  [ 76] pushsymb 171 ............................ <#major>
+  [ 78] pusharglist 4 ........................... <me, "Illegal type for CFH!", #send_cryForHelp, #major>
+  [ 80] extcall 170 ............................. <error(me, "Illegal type for CFH!", #send_cryForHelp, #major)>
+  [ 82] pusharglistnoret 1 ...................... <error(me, "Illegal type for CFH!", #send_cryForHelp, #major)>
+  [ 84] extcall 7 ............................... return error(me, "Illegal type for CFH!", #send_cryForHelp, #major)
+  [ 86] pushsymb 33 ............................. <#string>
+  [ 88] getparam 1 .............................. <tMsg>
+  [ 90] pushsymb 162 ............................ <#integer>
+  [ 92] getlocal 0 .............................. <tSendType>
+  [ 94] pusharglist 4 ........................... <[#string: tMsg, #integer: tSendType]>
+  [ 96] pushproplist ............................ <[#string: tMsg, #integer: tSendType]>
+  [ 97] setlocal 1 .............................. tPropList = [#string: tMsg, #integer: tSendType]
+  [ 99] pushcons 17 ............................. <"connection.room.id">
+  [101] pusharglist 1 ........................... <"connection.room.id">
+  [103] extcall 55 .............................. <getVariable("connection.room.id")>
+  [105] pusharglist 1 ........................... <getVariable("connection.room.id")>
+  [107] extcall 249 ............................. <connectionExists(getVariable("connection.room.id"))>
+  [109] jmpifz [137] ............................ if connectionExists(getVariable("connection.room.id")) then / else
+  [112] pushcons 17 ............................. <"connection.room.id">
+  [114] pusharglist 1 ........................... <"connection.room.id">
+  [116] extcall 55 .............................. <getVariable("connection.room.id")>
+  [118] pusharglist 1 ........................... <getVariable("connection.room.id")>
+  [120] extcall 210 ............................. <getConnection(getVariable("connection.room.id"))>
+  [122] pushcons 18 ............................. <"CALL_FOR_HELP">
+  [124] getlocal 1 .............................. <tPropList>
+  [126] pusharglist 3 ........................... <getConnection(getVariable("connection.room.id")), "CALL_FOR_HELP", tPropList>
+  [128] objcall 211 ............................. <getConnection(getVariable("connection.room.id")).send("CALL_FOR_HELP", tPropList)>
+  [130] pusharglistnoret 1 ...................... <getConnection(getVariable("connection.room.id")).send("CALL_FOR_HELP", tPropList)>
+  [132] extcall 7 ............................... return getConnection(getVariable("connection.room.id")).send("CALL_FOR_HELP", tPropList)
+  [134] jmp [153]
+  [137] getparam 0 .............................. <me>
+  [139] pushcons 19 ............................. <"Failed to access room connection!">
+  [141] pushsymb 241 ............................ <#send_cryForHelp>
+  [143] pushsymb 171 ............................ <#major>
+  [145] pusharglist 4 ........................... <me, "Failed to access room connection!", #send_cryForHelp, #major>
+  [147] extcall 170 ............................. <error(me, "Failed to access room connection!", #send_cryForHelp, #major)>
+  [149] pusharglistnoret 1 ...................... <error(me, "Failed to access room connection!", #send_cryForHelp, #major)>
+  [151] extcall 7 ............................... return error(me, "Failed to access room connection!", #send_cryForHelp, #major)
+  [153] ret
+end
+
+on send_CfhReply me, tCryID, tMsg
+  [  0] pushcons 0 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 55 .............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 249 ............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 10] not ..................................... <not connectionExists(getVariable("connection.info.id"))>
+  [ 11] jmpifz [ 19] ............................ if not connectionExists(getVariable("connection.info.id")) then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 7 ............................... return 0
+  [ 19] pushzero ................................ <0>
+  [ 20] setlocal 0 .............................. tCharsCounted = 0
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] setlocal 1
+  [ 26] getlocal 1
+  [ 28] getparam 2 .............................. <tMsg>
+  [ 30] pushsymb 163 ............................ <#char>
+  [ 32] pusharglist 2 ........................... <tMsg, #char>
+  [ 34] objcall 143 ............................. <tMsg.char.count>
+  [ 36] lteq
+  [ 37] jmpifz [105] ............................ repeat with i = 1 to tMsg.char.count
+  [ 40] getlocal 0 .............................. <tCharsCounted>
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] add ..................................... <tCharsCounted + 1>
+  [ 45] setlocal 0 .............................. tCharsCounted = tCharsCounted + 1
+  [ 47] getlocal 0 .............................. <tCharsCounted>
+  [ 49] pushint8 45 ............................. <45>
+  [ 51] gt ...................................... <tCharsCounted > 45>
+  [ 52] getparam 2 .............................. <tMsg>
+  [ 54] pushsymb 163 ............................ <#char>
+  [ 56] getlocal 1 .............................. <i>
+  [ 58] pusharglist 3 ........................... <tMsg, #char, i>
+  [ 60] objcall 165 ............................. <tMsg.char[i]>
+  [ 62] pusharglist 0 ........................... <>
+  [ 64] extcall 269 ............................. <SPACE>
+  [ 67] eq ...................................... <tMsg.char[i] = SPACE>
+  [ 68] and ..................................... <(tCharsCounted > 45) and (tMsg.char[i] = SPACE)>
+  [ 69] jmpifz [ 96] ............................ if (tCharsCounted > 45) and (tMsg.char[i] = SPACE) then
+  [ 72] pushcons 15 ............................. <"<br>">
+  [ 74] pushint8 2 .............................. <2>
+  [ 76] pushchunkvarref 4 ....................... <tMsg>
+  [ 78] pushsymb 163 ............................ <#char>
+  [ 80] getlocal 1 .............................. <i>
+  [ 82] pusharglist 3 ........................... <tMsg, #char, i>
+  [ 84] objcall 274 ............................. <tMsg.char[i]>
+  [ 87] swap
+  [ 88] pusharglistnoret 2 ...................... <tMsg.char[i], "<br>">
+  [ 90] objcall 275 ............................. put "<br>" into tMsg.char[i]
+  [ 93] pushzero ................................ <0>
+  [ 94] setlocal 0 .............................. tCharsCounted = 0
+  [ 96] pushint8 1
+  [ 98] getlocal 1
+  [100] add
+  [101] setlocal 1
+  [103] endrepeat [ 26]
+  [105] getparam 2 .............................. <tMsg>
+  [107] pushcons 14 ............................. <RETURN>
+  [109] pushcons 15 ............................. <"<br>">
+  [111] pusharglist 3 ........................... <tMsg, RETURN, "<br>">
+  [113] extcall 20 .............................. <replaceChunks(tMsg, RETURN, "<br>")>
+  [115] setparam 2 .............................. tMsg = replaceChunks(tMsg, RETURN, "<br>")
+  [117] getparam 2 .............................. <tMsg>
+  [119] pushint8 1 .............................. <1>
+  [121] pusharglist 2 ........................... <tMsg, 1>
+  [123] extcall 48 .............................. <convertSpecialChars(tMsg, 1)>
+  [125] setparam 2 .............................. tMsg = convertSpecialChars(tMsg, 1)
+  [127] pushcons 0 .............................. <"connection.info.id">
+  [129] pusharglist 1 ........................... <"connection.info.id">
+  [131] extcall 55 .............................. <getVariable("connection.info.id")>
+  [133] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [135] extcall 210 ............................. <getConnection(getVariable("connection.info.id"))>
+  [137] pushcons 20 ............................. <"MESSAGETOCALLER">
+  [139] pushsymb 33 ............................. <#string>
+  [141] getparam 1 .............................. <tCryID>
+  [143] pushsymb 33 ............................. <#string>
+  [145] getparam 2 .............................. <tMsg>
+  [147] pusharglist 4 ........................... <[#string: tCryID, #string: tMsg]>
+  [149] pushproplist ............................ <[#string: tCryID, #string: tMsg]>
+  [150] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.info.id")), "MESSAGETOCALLER", [#string: tCryID, #string: tMsg]>
+  [152] objcall 211 ............................. getConnection(getVariable("connection.info.id")).send("MESSAGETOCALLER", [#string: tCryID, #string: tMsg])
+  [154] pushint8 1 .............................. <1>
+  [156] pusharglistnoret 1 ...................... <1>
+  [158] extcall 7 ............................... return 1
+  [160] ret
+end
+
+on getCryDataBase me
+  [  0] getprop 243 ............................. <pCryDataBase>
+  [  2] pusharglistnoret 1 ...................... <pCryDataBase>
+  [  4] extcall 7 ............................... return pCryDataBase
+  [  6] ret
+end
+
+on clearCryDataBase me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 243 ............................. pCryDataBase = [:]
+  [  5] pushint8 1 .............................. <1>
+  [  7] pusharglistnoret 1 ...................... <1>
+  [  9] extcall 7 ............................... return 1
+  [ 11] ret
+end

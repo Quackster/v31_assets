@@ -1,0 +1,313 @@
+property pWindowID, pTimeOutID, pActivateID
+
+on construct me
+  [  0] pushcons 0 .............................. <"External Link">
+  [  2] pusharglist 0 ........................... <>
+  [  4] extcall 301 ............................. <getUniqueID()>
+  [  7] joinpadstr .............................. <"External Link" && getUniqueID()>
+  [  8] setprop 285 ............................. pWindowID = "External Link" && getUniqueID()
+  [ 11] pusharglist 0 ........................... <>
+  [ 13] extcall 301 ............................. <getUniqueID()>
+  [ 16] setprop 284 ............................. pTimeOutID = getUniqueID()
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] extcall 301 ............................. <getUniqueID()>
+  [ 24] setprop 641 ............................. pActivateID = getUniqueID()
+  [ 27] pushsymb 220 ............................ <#externalLinkClick>
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pusharglist 1 ........................... <me>
+  [ 33] objcall 56 .............................. <me.getID()>
+  [ 35] pushsymb 640 ............................ <#notifyExternalLinkClick>
+  [ 38] pusharglistnoret 3 ...................... <#externalLinkClick, me.getID(), #notifyExternalLinkClick>
+  [ 40] extcall 104 ............................. registerMessage(#externalLinkClick, me.getID(), #notifyExternalLinkClick)
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] pusharglistnoret 1 ...................... <1>
+  [ 46] extcall 7 ............................... return 1
+  [ 48] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 633 ............................. me.removeTooltipWindow()
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglistnoret 1 ...................... <me>
+  [ 11] objcall 634 ............................. me.removeWindowTimeout()
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglistnoret 1 ...................... <me>
+  [ 18] objcall 637 ............................. me.removeActivateTimeout()
+  [ 21] pushsymb 220 ............................ <#externalLinkClick>
+  [ 23] pusharglistnoret 1 ...................... <#externalLinkClick>
+  [ 25] extcall 116 ............................. unregisterMessage(#externalLinkClick)
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] pusharglistnoret 1 ...................... <1>
+  [ 31] extcall 7 ............................... return 1
+  [ 33] ret
+end
+
+on removeTooltipWindow me
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pusharglist 1 ........................... <pWindowID>
+  [  5] extcall 110 ............................. <windowExists(pWindowID)>
+  [  7] jmpifz [ 17] ............................ if windowExists(pWindowID) then
+  [ 10] getprop 285 ............................. <pWindowID>
+  [ 13] pusharglistnoret 1 ...................... <pWindowID>
+  [ 15] extcall 111 ............................. removeWindow(pWindowID)
+  [ 17] ret
+end
+
+on removeWindowTimeout me
+  [  0] getprop 284 ............................. <pTimeOutID>
+  [  3] pusharglist 1 ........................... <pTimeOutID>
+  [  5] extcall 291 ............................. <timeoutExists(pTimeOutID)>
+  [  8] jmpifz [ 19] ............................ if timeoutExists(pTimeOutID) then
+  [ 11] getprop 284 ............................. <pTimeOutID>
+  [ 14] pusharglistnoret 1 ...................... <pTimeOutID>
+  [ 16] extcall 292 ............................. removeTimeout(pTimeOutID)
+  [ 19] ret
+end
+
+on createWindowTimeout me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 634 ............................. me.removeWindowTimeout()
+  [  7] pushcons 1 .............................. <"external_link_win_timeout">
+  [  9] pushint16 2000 .......................... <2000>
+  [ 12] pusharglist 2 ........................... <"external_link_win_timeout", 2000>
+  [ 14] extcall 55 .............................. <getVariable("external_link_win_timeout", 2000)>
+  [ 16] pusharglist 1 ........................... <getVariable("external_link_win_timeout", 2000)>
+  [ 18] extcall 162 ............................. <integer(getVariable("external_link_win_timeout", 2000))>
+  [ 20] setlocal 0 .............................. tTimeoutTime = integer(getVariable("external_link_win_timeout", 2000))
+  [ 22] getprop 284 ............................. <pTimeOutID>
+  [ 25] getlocal 0 .............................. <tTimeoutTime>
+  [ 27] pushsymb 633 ............................ <#removeTooltipWindow>
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pusharglist 1 ........................... <me>
+  [ 34] objcall 56 .............................. <me.getID()>
+  [ 36] pusharglist 0 ........................... <>
+  [ 38] extcall 93 .............................. <VOID>
+  [ 40] pushint8 1 .............................. <1>
+  [ 42] pusharglistnoret 6 ...................... <pTimeOutID, tTimeoutTime, #removeTooltipWindow, me.getID(), VOID, 1>
+  [ 44] extcall 290 ............................. createTimeout(pTimeOutID, tTimeoutTime, #removeTooltipWindow, me.getID(), VOID, 1)
+  [ 47] ret
+end
+
+on createActivateTimeout me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 637 ............................. me.removeActivateTimeout()
+  [  7] pushcons 2 .............................. <"external_link_win_activate_timeout">
+  [  9] pushint16 500 ........................... <500>
+  [ 12] pusharglist 2 ........................... <"external_link_win_activate_timeout", 500>
+  [ 14] extcall 55 .............................. <getVariable("external_link_win_activate_timeout", 500)>
+  [ 16] pusharglist 1 ........................... <getVariable("external_link_win_activate_timeout", 500)>
+  [ 18] extcall 162 ............................. <integer(getVariable("external_link_win_activate_timeout", 500))>
+  [ 20] setlocal 0 .............................. tTimeoutTime = integer(getVariable("external_link_win_activate_timeout", 500))
+  [ 22] getprop 641 ............................. <pActivateID>
+  [ 25] getlocal 0 .............................. <tTimeoutTime>
+  [ 27] pushsymb 638 ............................ <#activateToolTip>
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pusharglist 1 ........................... <me>
+  [ 34] objcall 56 .............................. <me.getID()>
+  [ 36] pusharglist 0 ........................... <>
+  [ 38] extcall 93 .............................. <VOID>
+  [ 40] pushint8 1 .............................. <1>
+  [ 42] pusharglistnoret 6 ...................... <pActivateID, tTimeoutTime, #activateToolTip, me.getID(), VOID, 1>
+  [ 44] extcall 290 ............................. createTimeout(pActivateID, tTimeoutTime, #activateToolTip, me.getID(), VOID, 1)
+  [ 47] ret
+end
+
+on removeActivateTimeout me
+  [  0] getprop 641 ............................. <pActivateID>
+  [  3] pusharglist 1 ........................... <pActivateID>
+  [  5] extcall 291 ............................. <timeoutExists(pActivateID)>
+  [  8] jmpifz [ 19] ............................ if timeoutExists(pActivateID) then
+  [ 11] getprop 641 ............................. <pActivateID>
+  [ 14] pusharglistnoret 1 ...................... <pActivateID>
+  [ 16] extcall 292 ............................. removeTimeout(pActivateID)
+  [ 19] ret
+end
+
+on activateToolTip me
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pusharglist 1 ........................... <pWindowID>
+  [  5] extcall 141 ............................. <getWindow(pWindowID)>
+  [  7] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [  9] getlocal 0 .............................. <tWndObj>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tWndObj = 0>
+  [ 13] jmpifz [ 21] ............................ if tWndObj = 0 then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 7 ............................... return 0
+  [ 21] getprop 285 ............................. <pWindowID>
+  [ 24] pusharglistnoret 1 ...................... <pWindowID>
+  [ 26] extcall 643 ............................. activateWindowObj(pWindowID)
+  [ 29] ret
+end
+
+on createTooltipWindow me
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pushcons 3 .............................. <"tooltip_external_link.window">
+  [  5] pusharglistnoret 2 ...................... <pWindowID, "tooltip_external_link.window">
+  [  7] extcall 144 ............................. createWindow(pWindowID, "tooltip_external_link.window")
+  [  9] getprop 285 ............................. <pWindowID>
+  [ 12] pusharglist 1 ........................... <pWindowID>
+  [ 14] extcall 141 ............................. <getWindow(pWindowID)>
+  [ 16] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [ 18] getlocal 0 .............................. <tWndObj>
+  [ 20] pushzero ................................ <0>
+  [ 21] eq ...................................... <tWndObj = 0>
+  [ 22] jmpifz [ 30] ............................ if tWndObj = 0 then
+  [ 25] pushzero ................................ <0>
+  [ 26] pusharglistnoret 1 ...................... <0>
+  [ 28] extcall 7 ............................... return 0
+  [ 30] getlocal 0 .............................. <tWndObj>
+  [ 32] pushsymb 283 ............................ <#eventProc>
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglist 1 ........................... <me>
+  [ 39] objcall 56 .............................. <me.getID()>
+  [ 41] pushsymb 128 ............................ <#mouseUp>
+  [ 43] pusharglistnoret 4 ...................... <tWndObj, #eventProc, me.getID(), #mouseUp>
+  [ 45] objcall 129 ............................. tWndObj.registerProcedure(#eventProc, me.getID(), #mouseUp)
+  [ 47] ret
+end
+
+on notifyExternalLinkClick me, tClickLocation
+  [  0] getparam 1 .............................. <tClickLocation>
+  [  2] pusharglist 1 ........................... <tClickLocation>
+  [  4] extcall 137 ............................. <voidp(tClickLocation)>
+  [  6] jmpifz [ 14] ............................ if voidp(tClickLocation) then
+  [  9] pushzero ................................ <0>
+  [ 10] pusharglistnoret 1 ...................... <0>
+  [ 12] extcall 7 ............................... return 0
+  [ 14] getparam 1 .............................. <tClickLocation>
+  [ 16] pusharglist 1 ........................... <tClickLocation>
+  [ 18] extcall 112 ............................. <ilk(tClickLocation)>
+  [ 20] pushsymb 124 ............................ <#point>
+  [ 22] nteq .................................... <ilk(tClickLocation) <> #point>
+  [ 23] jmpifz [ 31] ............................ if ilk(tClickLocation) <> #point then
+  [ 26] pushzero ................................ <0>
+  [ 27] pusharglistnoret 1 ...................... <0>
+  [ 29] extcall 7 ............................... return 0
+  [ 31] getprop 285 ............................. <pWindowID>
+  [ 34] pusharglist 1 ........................... <pWindowID>
+  [ 36] extcall 110 ............................. <windowExists(pWindowID)>
+  [ 38] not ..................................... <not windowExists(pWindowID)>
+  [ 39] jmpifz [ 49] ............................ if not windowExists(pWindowID) then
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pusharglistnoret 1 ...................... <me>
+  [ 46] objcall 639 ............................. me.createTooltipWindow()
+  [ 49] getprop 285 ............................. <pWindowID>
+  [ 52] pusharglist 1 ........................... <pWindowID>
+  [ 54] extcall 141 ............................. <getWindow(pWindowID)>
+  [ 56] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [ 58] getlocal 0 .............................. <tWndObj>
+  [ 60] pushzero ................................ <0>
+  [ 61] eq ...................................... <tWndObj = 0>
+  [ 62] jmpifz [ 70] ............................ if tWndObj = 0 then
+  [ 65] pushzero ................................ <0>
+  [ 66] pusharglistnoret 1 ...................... <0>
+  [ 68] extcall 7 ............................... return 0
+  [ 70] getlocal 0 .............................. <tWndObj>
+  [ 72] pushsymb 644 ............................ <#width>
+  [ 75] pusharglist 2 ........................... <tWndObj, #width>
+  [ 77] objcall 306 ............................. <tWndObj.getProperty(#width)>
+  [ 80] setlocal 1 .............................. tWndWidth = tWndObj.getProperty(#width)
+  [ 82] getlocal 0 .............................. <tWndObj>
+  [ 84] pushsymb 645 ............................ <#height>
+  [ 87] pusharglist 2 ........................... <tWndObj, #height>
+  [ 89] objcall 306 ............................. <tWndObj.getProperty(#height)>
+  [ 92] setlocal 2 .............................. tWndHeight = tWndObj.getProperty(#height)
+  [ 94] pushcons 4 .............................. <"external_link_win_offset_h">
+  [ 96] pusharglist 1 ........................... <"external_link_win_offset_h">
+  [ 98] extcall 55 .............................. <getVariable("external_link_win_offset_h")>
+  [100] setlocal 3 .............................. tMarginH = getVariable("external_link_win_offset_h")
+  [102] pushcons 5 .............................. <"external_link_win_offset_v">
+  [104] pusharglist 1 ........................... <"external_link_win_offset_v">
+  [106] extcall 55 .............................. <getVariable("external_link_win_offset_v")>
+  [108] setlocal 4 .............................. tMarginV = getVariable("external_link_win_offset_v")
+  [110] pusharglist 0 ........................... <>
+  [112] thebuiltin 404 .......................... <the stageRight>
+  [115] pusharglist 0 ........................... <>
+  [117] thebuiltin 405 .......................... <the stageLeft>
+  [120] sub ..................................... <the stageRight - the stageLeft>
+  [121] setlocal 5 .............................. tScreenWidth = the stageRight - the stageLeft
+  [123] getparam 1 .............................. <tClickLocation>
+  [125] pushint8 1 .............................. <1>
+  [127] pusharglist 2 ........................... <tClickLocation, 1>
+  [129] objcall 30 .............................. <tClickLocation[1]>
+  [131] getlocal 3 .............................. <tMarginH>
+  [133] add ..................................... <tClickLocation[1] + tMarginH>
+  [134] setlocal 6 .............................. tOpenLocH = tClickLocation[1] + tMarginH
+  [136] getlocal 6 .............................. <tOpenLocH>
+  [138] getlocal 1 .............................. <tWndWidth>
+  [140] add ..................................... <tOpenLocH + tWndWidth>
+  [141] getlocal 5 .............................. <tScreenWidth>
+  [143] gt ...................................... <(tOpenLocH + tWndWidth) > tScreenWidth>
+  [144] jmpifz [163] ............................ if (tOpenLocH + tWndWidth) > tScreenWidth then
+  [147] getparam 1 .............................. <tClickLocation>
+  [149] pushint8 1 .............................. <1>
+  [151] pusharglist 2 ........................... <tClickLocation, 1>
+  [153] objcall 30 .............................. <tClickLocation[1]>
+  [155] getlocal 3 .............................. <tMarginH>
+  [157] sub ..................................... <tClickLocation[1] - tMarginH>
+  [158] getlocal 1 .............................. <tWndWidth>
+  [160] sub ..................................... <tClickLocation[1] - tMarginH - tWndWidth>
+  [161] setlocal 6 .............................. tOpenLocH = tClickLocation[1] - tMarginH - tWndWidth
+  [163] getparam 1 .............................. <tClickLocation>
+  [165] pushint8 2 .............................. <2>
+  [167] pusharglist 2 ........................... <tClickLocation, 2>
+  [169] objcall 30 .............................. <tClickLocation[2]>
+  [171] getlocal 4 .............................. <tMarginV>
+  [173] sub ..................................... <tClickLocation[2] - tMarginV>
+  [174] getlocal 2 .............................. <tWndHeight>
+  [176] sub ..................................... <tClickLocation[2] - tMarginV - tWndHeight>
+  [177] setlocal 7 .............................. tOpenLocV = tClickLocation[2] - tMarginV - tWndHeight
+  [179] getlocal 7 .............................. <tOpenLocV>
+  [181] getlocal 4 .............................. <tMarginV>
+  [183] sub ..................................... <tOpenLocV - tMarginV>
+  [184] pushzero ................................ <0>
+  [185] lt ...................................... <(tOpenLocV - tMarginV) < 0>
+  [186] jmpifz [202] ............................ if (tOpenLocV - tMarginV) < 0 then
+  [189] getparam 1 .............................. <tClickLocation>
+  [191] pushint8 2 .............................. <2>
+  [193] pusharglist 2 ........................... <tClickLocation, 2>
+  [195] objcall 30 .............................. <tClickLocation[2]>
+  [197] getlocal 4 .............................. <tMarginV>
+  [199] add ..................................... <tClickLocation[2] + tMarginV>
+  [200] setlocal 7 .............................. tOpenLocV = tClickLocation[2] + tMarginV
+  [202] getlocal 0 .............................. <tWndObj>
+  [204] getlocal 6 .............................. <tOpenLocH>
+  [206] getlocal 7 .............................. <tOpenLocV>
+  [208] pusharglistnoret 3 ...................... <tWndObj, tOpenLocH, tOpenLocV>
+  [210] objcall 315 ............................. tWndObj.moveTo(tOpenLocH, tOpenLocV)
+  [213] getparam 0 .............................. <me>
+  [215] pusharglistnoret 1 ...................... <me>
+  [217] objcall 635 ............................. me.createWindowTimeout()
+  [220] getparam 0 .............................. <me>
+  [222] pusharglistnoret 1 ...................... <me>
+  [224] objcall 636 ............................. me.createActivateTimeout()
+  [227] ret
+end
+
+on eventProc me, tEvent, tElemID, tParam
+  [  0] getprop 285 ............................. <pWindowID>
+  [  3] pusharglist 1 ........................... <pWindowID>
+  [  5] extcall 141 ............................. <getWindow(pWindowID)>
+  [  7] setlocal 0 .............................. tWndObj = getWindow(pWindowID)
+  [  9] getlocal 0 .............................. <tWndObj>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tWndObj = 0>
+  [ 13] jmpifz [ 21] ............................ if tWndObj = 0 then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 7 ............................... return 0
+  [ 21] getparam 1 .............................. <tEvent>
+  [ 23] pushsymb 128 ............................ <#mouseUp>
+  [ 25] eq ...................................... <tEvent = #mouseUp>
+  [ 26] jmpifz [ 36] ............................ if tEvent = #mouseUp then
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pusharglistnoret 1 ...................... <me>
+  [ 33] objcall 633 ............................. me.removeTooltipWindow()
+  [ 36] ret
+end

@@ -1,0 +1,986 @@
+property pBottomBarId, pMaxHealth, pMaxHealthBarHeight, pOrigHealthBarLoc, pLastHealth, pLastBallcount, pMaxBallcount, pBallCountAnimTimer, pBallCreateAnimTimer
+
+on construct me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 843 ............................. pBallCountAnimTimer = 0
+  [  4] pushzero ................................ <0>
+  [  5] setprop 842 ............................. pBallCreateAnimTimer = 0
+  [  8] pushcons 0 .............................. <"RoomBarID">
+  [ 10] setprop 841 ............................. pBottomBarId = "RoomBarID"
+  [ 13] pushsymb 837 ............................ <#roomReady>
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <me>
+  [ 20] objcall 414 ............................. <me.getID()>
+  [ 23] pushsymb 834 ............................ <#replaceRoomBar>
+  [ 26] pusharglistnoret 3 ...................... <#roomReady, me.getID(), #replaceRoomBar>
+  [ 28] extcall 454 ............................. registerMessage(#roomReady, me.getID(), #replaceRoomBar)
+  [ 31] pushsymb 838 ............................ <#updateInfostandAvatar>
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pusharglist 1 ........................... <me>
+  [ 38] objcall 414 ............................. <me.getID()>
+  [ 41] pushsymb 835 ............................ <#updateRoomBarFigure>
+  [ 44] pusharglistnoret 3 ...................... <#updateInfostandAvatar, me.getID(), #updateRoomBarFigure>
+  [ 46] extcall 454 ............................. registerMessage(#updateInfostandAvatar, me.getID(), #updateRoomBarFigure)
+  [ 49] pushcons 1 .............................. <"snowwar.health.maximum">
+  [ 51] pusharglist 1 ........................... <"snowwar.health.maximum">
+  [ 53] extcall 23 .............................. <getIntVariable("snowwar.health.maximum")>
+  [ 55] setprop 840 ............................. pMaxHealth = getIntVariable("snowwar.health.maximum")
+  [ 58] pushcons 2 .............................. <"snowwar.snowball.maximum">
+  [ 60] pusharglist 1 ........................... <"snowwar.snowball.maximum">
+  [ 62] extcall 23 .............................. <getIntVariable("snowwar.snowball.maximum")>
+  [ 64] setprop 813 ............................. pMaxBallcount = getIntVariable("snowwar.snowball.maximum")
+  [ 67] getprop 840 ............................. <pMaxHealth>
+  [ 70] setprop 839 ............................. pLastHealth = pMaxHealth
+  [ 73] pushint8 1 .............................. <1>
+  [ 75] pusharglistnoret 1 ...................... <1>
+  [ 77] extcall 24 .............................. return 1
+  [ 79] ret ..................................... exit
+  [ 80] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 837 ............................ <#roomReady>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 414 ............................. <me.getID()>
+  [ 10] pusharglistnoret 2 ...................... <#roomReady, me.getID()>
+  [ 12] extcall 456 ............................. unregisterMessage(#roomReady, me.getID())
+  [ 15] pushsymb 838 ............................ <#updateInfostandAvatar>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pusharglist 1 ........................... <me>
+  [ 22] objcall 414 ............................. <me.getID()>
+  [ 25] pusharglistnoret 2 ...................... <#updateInfostandAvatar, me.getID()>
+  [ 27] extcall 456 ............................. unregisterMessage(#updateInfostandAvatar, me.getID())
+  [ 30] getprop 841 ............................. <pBottomBarId>
+  [ 33] pusharglistnoret 1 ...................... <pBottomBarId>
+  [ 35] extcall 768 ............................. removeWindow(pBottomBarId)
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] pusharglistnoret 1 ...................... <1>
+  [ 42] extcall 24 .............................. return 1
+  [ 44] ret ..................................... exit
+  [ 45] ret
+end
+
+on Refresh me, tTopic, tdata
+  [  0] getparam 1 .............................. <tTopic>
+  [  2] pushsymb 661 ............................ <#gamestart>
+  [  5] eq ...................................... <tTopic = #gamestart>
+  [  6] jmpifz [ 26] ............................ if tTopic = #gamestart then / else
+  [  9] getparam 0 .............................. <me>
+  [ 11] getprop 844 ............................. <pLastBallcount>
+  [ 14] pusharglist 2 ........................... <me, pLastBallcount>
+  [ 16] objcall 829 ............................. <me.updateBallCount(pLastBallcount)>
+  [ 19] pusharglistnoret 1 ...................... <me.updateBallCount(pLastBallcount)>
+  [ 21] extcall 24 .............................. return me.updateBallCount(pLastBallcount)
+  [ 23] jmp [188]
+  [ 26] getparam 1 .............................. <tTopic>
+  [ 28] pushsymb 114 ............................ <#gameend>
+  [ 30] eq ...................................... <tTopic = #gameend>
+  [ 31] jmpifz [ 50] ............................ if tTopic = #gameend then / else
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pushcons 3 .............................. <"_off">
+  [ 38] pusharglist 2 ........................... <me, "_off">
+  [ 40] objcall 832 ............................. <me.setCreateButtonState("_off")>
+  [ 43] pusharglistnoret 1 ...................... <me.setCreateButtonState("_off")>
+  [ 45] extcall 24 .............................. return me.setCreateButtonState("_off")
+  [ 47] jmp [188]
+  [ 50] getparam 1 .............................. <tTopic>
+  [ 52] pushsymb 93 ............................. <#update_game_visuals>
+  [ 54] eq ...................................... <tTopic = #update_game_visuals>
+  [ 55] jmpifz [ 72] ............................ if tTopic = #update_game_visuals then / else
+  [ 58] getparam 0 .............................. <me>
+  [ 60] pusharglist 1 ........................... <me>
+  [ 62] objcall 827 ............................. <me.updateGameVisuals()>
+  [ 65] pusharglistnoret 1 ...................... <me.updateGameVisuals()>
+  [ 67] extcall 24 .............................. return me.updateGameVisuals()
+  [ 69] jmp [188]
+  [ 72] getparam 1 .............................. <tTopic>
+  [ 74] pushsymb 56 ............................. <#statusbar_health_update>
+  [ 76] eq ...................................... <tTopic = #statusbar_health_update>
+  [ 77] jmpifz [ 96] ............................ if tTopic = #statusbar_health_update then / else
+  [ 80] getparam 0 .............................. <me>
+  [ 82] getparam 2 .............................. <tdata>
+  [ 84] pusharglist 2 ........................... <me, tdata>
+  [ 86] objcall 828 ............................. <me.updateHealth(tdata)>
+  [ 89] pusharglistnoret 1 ...................... <me.updateHealth(tdata)>
+  [ 91] extcall 24 .............................. return me.updateHealth(tdata)
+  [ 93] jmp [188]
+  [ 96] getparam 1 .............................. <tTopic>
+  [ 98] pushsymb 61 ............................. <#statusbar_ballcount_update>
+  [100] eq ...................................... <tTopic = #statusbar_ballcount_update>
+  [101] jmpifz [120] ............................ if tTopic = #statusbar_ballcount_update then / else
+  [104] getparam 0 .............................. <me>
+  [106] getparam 2 .............................. <tdata>
+  [108] pusharglist 2 ........................... <me, tdata>
+  [110] objcall 829 ............................. <me.updateBallCount(tdata)>
+  [113] pusharglistnoret 1 ...................... <me.updateBallCount(tdata)>
+  [115] extcall 24 .............................. return me.updateBallCount(tdata)
+  [117] jmp [188]
+  [120] getparam 1 .............................. <tTopic>
+  [122] pushsymb 104 ............................ <#statusbar_createball_started>
+  [124] eq ...................................... <tTopic = #statusbar_createball_started>
+  [125] jmpifz [142] ............................ if tTopic = #statusbar_createball_started then / else
+  [128] getparam 0 .............................. <me>
+  [130] pusharglist 1 ........................... <me>
+  [132] objcall 831 ............................. <me.animateBallCreateStarted()>
+  [135] pusharglistnoret 1 ...................... <me.animateBallCreateStarted()>
+  [137] extcall 24 .............................. return me.animateBallCreateStarted()
+  [139] jmp [188]
+  [142] getparam 1 .............................. <tTopic>
+  [144] pushsymb 96 ............................. <#statusbar_createball_stopped>
+  [146] eq ...................................... <tTopic = #statusbar_createball_stopped>
+  [147] jmpifz [167] ............................ if tTopic = #statusbar_createball_stopped then / else
+  [150] getparam 0 .............................. <me>
+  [152] getprop 844 ............................. <pLastBallcount>
+  [155] pusharglist 2 ........................... <me, pLastBallcount>
+  [157] objcall 829 ............................. <me.updateBallCount(pLastBallcount)>
+  [160] pusharglistnoret 1 ...................... <me.updateBallCount(pLastBallcount)>
+  [162] extcall 24 .............................. return me.updateBallCount(pLastBallcount)
+  [164] jmp [188]
+  [167] getparam 1 .............................. <tTopic>
+  [169] pushsymb 107 ............................ <#statusbar_disable_buttons>
+  [171] eq ...................................... <tTopic = #statusbar_disable_buttons>
+  [172] jmpifz [188] ............................ if tTopic = #statusbar_disable_buttons then
+  [175] getparam 0 .............................. <me>
+  [177] pushcons 3 .............................. <"_off">
+  [179] pusharglist 2 ........................... <me, "_off">
+  [181] objcall 832 ............................. <me.setCreateButtonState("_off")>
+  [184] pusharglistnoret 1 ...................... <me.setCreateButtonState("_off")>
+  [186] extcall 24 .............................. return me.setCreateButtonState("_off")
+  [188] pushint8 1 .............................. <1>
+  [190] pusharglistnoret 1 ...................... <1>
+  [192] extcall 24 .............................. return 1
+  [194] ret ..................................... exit
+  [195] ret
+end
+
+on update me
+  [  0] getprop 843 ............................. <pBallCountAnimTimer>
+  [  3] pushzero ................................ <0>
+  [  4] gt ...................................... <pBallCountAnimTimer > 0>
+  [  5] jmpifz [ 15] ............................ if pBallCountAnimTimer > 0 then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] objcall 830 ............................. me.animateBallCountFlashing()
+  [ 15] getprop 842 ............................. <pBallCreateAnimTimer>
+  [ 18] pushzero ................................ <0>
+  [ 19] gt ...................................... <pBallCreateAnimTimer > 0>
+  [ 20] jmpifz [ 30] ............................ if pBallCreateAnimTimer > 0 then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pusharglistnoret 1 ...................... <me>
+  [ 27] objcall 831 ............................. me.animateBallCreateStarted()
+  [ 30] ret ..................................... exit
+  [ 31] ret
+end
+
+on updateGameVisuals me
+  [  0] pushsymb 52 ............................. <#session>
+  [  2] pusharglist 1 ........................... <#session>
+  [  4] extcall 51 .............................. <getObject(#session)>
+  [  6] pushcons 4 .............................. <"user_game_index">
+  [  8] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 10] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 13] not ..................................... <not getObject(#session).exists("user_game_index")>
+  [ 14] jmpifz [ 22] ............................ if not getObject(#session).exists("user_game_index") then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] pushsymb 52 ............................. <#session>
+  [ 24] pusharglist 1 ........................... <#session>
+  [ 26] extcall 51 .............................. <getObject(#session)>
+  [ 28] pushcons 4 .............................. <"user_game_index">
+  [ 30] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 32] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [ 34] setlocal 0 .............................. tObjectId = getObject(#session).GET("user_game_index")
+  [ 36] getparam 0 .............................. <me>
+  [ 38] pusharglist 1 ........................... <me>
+  [ 40] objcall 30 .............................. <me.getGameSystem()>
+  [ 42] getlocal 0 .............................. <tObjectId>
+  [ 44] pushsymb 58 ............................. <#hit_points>
+  [ 46] pusharglist 3 ........................... <me.getGameSystem(), tObjectId, #hit_points>
+  [ 48] objcall 49 .............................. <me.getGameSystem().getGameObjectProperty(tObjectId, #hit_points)>
+  [ 50] setlocal 1 .............................. tHealth = me.getGameSystem().getGameObjectProperty(tObjectId, #hit_points)
+  [ 52] getparam 0 .............................. <me>
+  [ 54] pusharglist 1 ........................... <me>
+  [ 56] objcall 30 .............................. <me.getGameSystem()>
+  [ 58] getlocal 0 .............................. <tObjectId>
+  [ 60] pushsymb 62 ............................. <#snowball_count>
+  [ 62] pusharglist 3 ........................... <me.getGameSystem(), tObjectId, #snowball_count>
+  [ 64] objcall 49 .............................. <me.getGameSystem().getGameObjectProperty(tObjectId, #snowball_count)>
+  [ 66] setlocal 2 .............................. tBallCount = me.getGameSystem().getGameObjectProperty(tObjectId, #snowball_count)
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getlocal 1 .............................. <tHealth>
+  [ 72] pusharglistnoret 2 ...................... <me, tHealth>
+  [ 74] objcall 828 ............................. me.updateHealth(tHealth)
+  [ 77] getparam 0 .............................. <me>
+  [ 79] getlocal 2 .............................. <tBallCount>
+  [ 81] pusharglistnoret 2 ...................... <me, tBallCount>
+  [ 83] objcall 829 ............................. me.updateBallCount(tBallCount)
+  [ 86] pushint8 1 .............................. <1>
+  [ 88] pusharglistnoret 1 ...................... <1>
+  [ 90] extcall 24 .............................. return 1
+  [ 92] ret ..................................... exit
+  [ 93] ret
+end
+
+on updateHealth me, tValue
+  [  0] getprop 840 ............................. <pMaxHealth>
+  [  3] pusharglist 0 ........................... <>
+  [  5] extcall 39 .............................. <VOID>
+  [  7] eq ...................................... <pMaxHealth = VOID>
+  [  8] jmpifz [ 16] ............................ if pMaxHealth = VOID then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 24 .............................. return 0
+  [ 16] getparam 1 .............................. <tValue>
+  [ 18] setprop 839 ............................. pLastHealth = tValue
+  [ 21] getprop 841 ............................. <pBottomBarId>
+  [ 24] pusharglist 1 ........................... <pBottomBarId>
+  [ 26] extcall 749 ............................. <getWindow(pBottomBarId)>
+  [ 29] setlocal 0 .............................. tWndObj = getWindow(pBottomBarId)
+  [ 31] getlocal 0 .............................. <tWndObj>
+  [ 33] pushzero ................................ <0>
+  [ 34] eq ...................................... <tWndObj = 0>
+  [ 35] jmpifz [ 43] ............................ if tWndObj = 0 then
+  [ 38] pushzero ................................ <0>
+  [ 39] pusharglistnoret 1 ...................... <0>
+  [ 41] extcall 24 .............................. return 0
+  [ 43] getlocal 0 .............................. <tWndObj>
+  [ 45] pushcons 5 .............................. <"snowwar_bar_hit_points">
+  [ 47] pusharglist 2 ........................... <tWndObj, "snowwar_bar_hit_points">
+  [ 49] objcall 750 ............................. <tWndObj.getElement("snowwar_bar_hit_points")>
+  [ 52] setlocal 1 .............................. tElem = tWndObj.getElement("snowwar_bar_hit_points")
+  [ 54] getlocal 1 .............................. <tElem>
+  [ 56] pushzero ................................ <0>
+  [ 57] eq ...................................... <tElem = 0>
+  [ 58] jmpifz [ 66] ............................ if tElem = 0 then
+  [ 61] pushzero ................................ <0>
+  [ 62] pusharglistnoret 1 ...................... <0>
+  [ 64] extcall 24 .............................. return 0
+  [ 66] getprop 847 ............................. <pOrigHealthBarLoc>
+  [ 69] pusharglist 0 ........................... <>
+  [ 71] extcall 39 .............................. <VOID>
+  [ 73] eq ...................................... <pOrigHealthBarLoc = VOID>
+  [ 74] jmpifz [104] ............................ if pOrigHealthBarLoc = VOID then
+  [ 77] getlocal 1 .............................. <tElem>
+  [ 79] pushsymb 389 ............................ <#locH>
+  [ 82] pusharglist 2 ........................... <tElem, #locH>
+  [ 84] objcall 544 ............................. <tElem.getProperty(#locH)>
+  [ 87] getlocal 1 .............................. <tElem>
+  [ 89] pushsymb 390 ............................ <#locV>
+  [ 92] pusharglist 2 ........................... <tElem, #locV>
+  [ 94] objcall 544 ............................. <tElem.getProperty(#locV)>
+  [ 97] pusharglist 2 ........................... <tElem.getProperty(#locH), tElem.getProperty(#locV)>
+  [ 99] extcall 241 ............................. <point(tElem.getProperty(#locH), tElem.getProperty(#locV))>
+  [101] setprop 847 ............................. pOrigHealthBarLoc = point(tElem.getProperty(#locH), tElem.getProperty(#locV))
+  [104] getparam 1 .............................. <tValue>
+  [106] pushzero ................................ <0>
+  [107] mul ..................................... <tValue * 0>
+  [108] getprop 840 ............................. <pMaxHealth>
+  [111] div ..................................... <tValue * 0 / pMaxHealth>
+  [112] setlocal 2 .............................. tPercent = tValue * 0 / pMaxHealth
+  [114] getlocal 2 .............................. <tPercent>
+  [116] pushcons 6 .............................. <0.69999999999999996>
+  [118] gt ...................................... <tPercent > 0.69999999999999996>
+  [119] jmpifz [129] ............................ if tPercent > 0.69999999999999996 then / else
+  [122] pushcons 7 .............................. <"ui_healthbar_green">
+  [124] setlocal 3 .............................. tmember = "ui_healthbar_green"
+  [126] jmp [148]
+  [129] getlocal 2 .............................. <tPercent>
+  [131] pushcons 8 .............................. <0.29999999999999999>
+  [133] gt ...................................... <tPercent > 0.29999999999999999>
+  [134] jmpifz [144] ............................ if tPercent > 0.29999999999999999 then / else
+  [137] pushcons 9 .............................. <"ui_healthbar_yellow">
+  [139] setlocal 3 .............................. tmember = "ui_healthbar_yellow"
+  [141] jmp [148]
+  [144] pushcons 10 ............................. <"ui_healthbar_red">
+  [146] setlocal 3 .............................. tmember = "ui_healthbar_red"
+  [148] getlocal 1 .............................. <tElem>
+  [150] pushsymb 238 ............................ <#member>
+  [152] pusharglist 2 ........................... <tElem, #member>
+  [154] objcall 544 ............................. <tElem.getProperty(#member)>
+  [157] getlocal 3 .............................. <tmember>
+  [159] nteq .................................... <tElem.getProperty(#member) <> tmember>
+  [160] jmpifz [182] ............................ if tElem.getProperty(#member) <> tmember then
+  [163] getlocal 1 .............................. <tElem>
+  [165] pushsymb 238 ............................ <#member>
+  [167] getlocal 3 .............................. <tmember>
+  [169] pusharglist 1 ........................... <tmember>
+  [171] extcall 246 ............................. <getmemnum(tmember)>
+  [173] pusharglist 1 ........................... <getmemnum(tmember)>
+  [175] extcall 238 ............................. <member(getmemnum(tmember))>
+  [177] pusharglistnoret 3 ...................... <tElem, #member, member(getmemnum(tmember))>
+  [179] objcall 766 ............................. tElem.setProperty(#member, member(getmemnum(tmember)))
+  [182] getlocal 1 .............................. <tElem>
+  [184] pushsymb 383 ............................ <#height>
+  [187] pusharglist 2 ........................... <tElem, #height>
+  [189] objcall 544 ............................. <tElem.getProperty(#height)>
+  [192] setlocal 4 .............................. tElemHeight = tElem.getProperty(#height)
+  [194] getlocal 1 .............................. <tElem>
+  [196] pushsymb 390 ............................ <#locV>
+  [199] pusharglist 2 ........................... <tElem, #locV>
+  [201] objcall 544 ............................. <tElem.getProperty(#locV)>
+  [204] setlocal 5 .............................. tElemLocV = tElem.getProperty(#locV)
+  [206] getparam 1 .............................. <tValue>
+  [208] getprop 840 ............................. <pMaxHealth>
+  [211] eq ...................................... <tValue = pMaxHealth>
+  [212] jmpifz [220] ............................ if tValue = pMaxHealth then
+  [215] getlocal 4 .............................. <tElemHeight>
+  [217] setprop 848 ............................. pMaxHealthBarHeight = tElemHeight
+  [220] getlocal 2 .............................. <tPercent>
+  [222] getprop 848 ............................. <pMaxHealthBarHeight>
+  [225] mul ..................................... <tPercent * pMaxHealthBarHeight>
+  [226] getlocal 4 .............................. <tElemHeight>
+  [228] sub ..................................... <(tPercent * pMaxHealthBarHeight) - tElemHeight>
+  [229] pusharglist 1 ........................... <(tPercent * pMaxHealthBarHeight) - tElemHeight>
+  [231] extcall 75 .............................. <integer((tPercent * pMaxHealthBarHeight) - tElemHeight)>
+  [233] setlocal 6 .............................. tHeightAdjust = integer((tPercent * pMaxHealthBarHeight) - tElemHeight)
+  [235] getprop 848 ............................. <pMaxHealthBarHeight>
+  [238] getlocal 4 .............................. <tElemHeight>
+  [240] sub ..................................... <pMaxHealthBarHeight - tElemHeight>
+  [241] getlocal 6 .............................. <tHeightAdjust>
+  [243] add ..................................... <pMaxHealthBarHeight - tElemHeight + tHeightAdjust>
+  [244] setlocal 7 .............................. tTotalAdjust = pMaxHealthBarHeight - tElemHeight + tHeightAdjust
+  [246] getlocal 1 .............................. <tElem>
+  [248] pushzero ................................ <0>
+  [249] getlocal 6 .............................. <tHeightAdjust>
+  [251] pusharglistnoret 3 ...................... <tElem, 0, tHeightAdjust>
+  [253] objcall 849 ............................. tElem.resizeBy(0, tHeightAdjust)
+  [256] getlocal 1 .............................. <tElem>
+  [258] getprop 847 ............................. <pOrigHealthBarLoc>
+  [261] getobjprop 389 .......................... <pOrigHealthBarLoc.locH>
+  [264] getprop 847 ............................. <pOrigHealthBarLoc>
+  [267] getobjprop 390 .......................... <pOrigHealthBarLoc.locV>
+  [270] getlocal 7 .............................. <tTotalAdjust>
+  [272] add ..................................... <pOrigHealthBarLoc.locV + tTotalAdjust>
+  [273] pusharglistnoret 3 ...................... <tElem, pOrigHealthBarLoc.locH, pOrigHealthBarLoc.locV + tTotalAdjust>
+  [275] objcall 763 ............................. tElem.moveTo(pOrigHealthBarLoc.locH, pOrigHealthBarLoc.locV + tTotalAdjust)
+  [278] pushint8 1 .............................. <1>
+  [280] pusharglistnoret 1 ...................... <1>
+  [282] extcall 24 .............................. return 1
+  [284] ret ..................................... exit
+  [285] ret
+end
+
+on updateBallCount me, tValue
+  [  0] getprop 813 ............................. <pMaxBallcount>
+  [  3] pusharglist 0 ........................... <>
+  [  5] extcall 39 .............................. <VOID>
+  [  7] eq ...................................... <pMaxBallcount = VOID>
+  [  8] jmpifz [ 16] ............................ if pMaxBallcount = VOID then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 24 .............................. return 0
+  [ 16] getparam 1 .............................. <tValue>
+  [ 18] setprop 844 ............................. pLastBallcount = tValue
+  [ 21] getprop 841 ............................. <pBottomBarId>
+  [ 24] pusharglist 1 ........................... <pBottomBarId>
+  [ 26] extcall 749 ............................. <getWindow(pBottomBarId)>
+  [ 29] setlocal 0 .............................. tWndObj = getWindow(pBottomBarId)
+  [ 31] getlocal 0 .............................. <tWndObj>
+  [ 33] pushzero ................................ <0>
+  [ 34] eq ...................................... <tWndObj = 0>
+  [ 35] jmpifz [ 43] ............................ if tWndObj = 0 then
+  [ 38] pushzero ................................ <0>
+  [ 39] pusharglistnoret 1 ...................... <0>
+  [ 41] extcall 24 .............................. return 0
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] setlocal 1
+  [ 47] getlocal 1
+  [ 49] getprop 813 ............................. <pMaxBallcount>
+  [ 52] lteq
+  [ 53] jmpifz [101] ............................ repeat with tBallNum = 1 to pMaxBallcount
+  [ 56] getlocal 0 .............................. <tWndObj>
+  [ 58] pushcons 11 ............................. <"snowball_">
+  [ 60] getlocal 1 .............................. <tBallNum>
+  [ 62] joinstr ................................. <"snowball_" & tBallNum>
+  [ 63] pusharglist 2 ........................... <tWndObj, "snowball_" & tBallNum>
+  [ 65] objcall 750 ............................. <tWndObj.getElement("snowball_" & tBallNum)>
+  [ 68] setlocal 2 .............................. tElem = tWndObj.getElement("snowball_" & tBallNum)
+  [ 70] getlocal 2 .............................. <tElem>
+  [ 72] pushzero ................................ <0>
+  [ 73] nteq .................................... <tElem <> 0>
+  [ 74] jmpifz [ 92] ............................ if tElem <> 0 then
+  [ 77] getlocal 2 .............................. <tElem>
+  [ 79] pushsymb 415 ............................ <#visible>
+  [ 82] getlocal 1 .............................. <tBallNum>
+  [ 84] getparam 1 .............................. <tValue>
+  [ 86] lteq .................................... <tBallNum <= tValue>
+  [ 87] pusharglistnoret 3 ...................... <tElem, #visible, tBallNum <= tValue>
+  [ 89] objcall 766 ............................. tElem.setProperty(#visible, tBallNum <= tValue)
+  [ 92] pushint8 1
+  [ 94] getlocal 1
+  [ 96] add
+  [ 97] setlocal 1
+  [ 99] endrepeat [ 47]
+  [101] getparam 1 .............................. <tValue>
+  [103] getprop 813 ............................. <pMaxBallcount>
+  [106] eq ...................................... <tValue = pMaxBallcount>
+  [107] jmpifz [126] ............................ if tValue = pMaxBallcount then / else
+  [110] getparam 0 .............................. <me>
+  [112] pushcons 3 .............................. <"_off">
+  [114] pusharglist 2 ........................... <me, "_off">
+  [116] objcall 832 ............................. <me.setCreateButtonState("_off")>
+  [119] pusharglistnoret 1 ...................... <me.setCreateButtonState("_off")>
+  [121] extcall 24 .............................. return me.setCreateButtonState("_off")
+  [123] jmp [174]
+  [126] getparam 1 .............................. <tValue>
+  [128] pushzero ................................ <0>
+  [129] eq ...................................... <tValue = 0>
+  [130] jmpifz [161] ............................ if tValue = 0 then / else
+  [133] getprop 839 ............................. <pLastHealth>
+  [136] pushzero ................................ <0>
+  [137] eq ...................................... <pLastHealth = 0>
+  [138] jmpifz [147] ............................ if pLastHealth = 0 then
+  [141] pushint8 1 .............................. <1>
+  [143] pusharglistnoret 1 ...................... <1>
+  [145] extcall 24 .............................. return 1
+  [147] getparam 0 .............................. <me>
+  [149] pusharglist 1 ........................... <me>
+  [151] objcall 830 ............................. <me.animateBallCountFlashing()>
+  [154] pusharglistnoret 1 ...................... <me.animateBallCountFlashing()>
+  [156] extcall 24 .............................. return me.animateBallCountFlashing()
+  [158] jmp [174]
+  [161] getparam 0 .............................. <me>
+  [163] pushcons 12 ............................. <EMPTY>
+  [165] pusharglist 2 ........................... <me, EMPTY>
+  [167] objcall 832 ............................. <me.setCreateButtonState(EMPTY)>
+  [170] pusharglistnoret 1 ...................... <me.setCreateButtonState(EMPTY)>
+  [172] extcall 24 .............................. return me.setCreateButtonState(EMPTY)
+  [174] ret ..................................... exit
+  [175] ret
+end
+
+on animateBallCountFlashing me
+  [  0] getprop 843 ............................. <pBallCountAnimTimer>
+  [  3] pushzero ................................ <0>
+  [  4] eq ...................................... <pBallCountAnimTimer = 0>
+  [  5] jmpifz [ 28] ............................ if pBallCountAnimTimer = 0 then / else
+  [  8] pushint8 1 .............................. <1>
+  [ 10] setprop 843 ............................. pBallCountAnimTimer = 1
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pusharglist 1 ........................... <me>
+  [ 17] objcall 414 ............................. <me.getID()>
+  [ 20] pusharglistnoret 1 ...................... <me.getID()>
+  [ 22] extcall 856 ............................. receiveUpdate(me.getID())
+  [ 25] jmp [ 65]
+  [ 28] getprop 843 ............................. <pBallCountAnimTimer>
+  [ 31] pushint8 50 ............................. <50>
+  [ 33] gteq .................................... <pBallCountAnimTimer >= 50>
+  [ 34] jmpifz [ 56] ............................ if pBallCountAnimTimer >= 50 then / else
+  [ 37] getparam 0 .............................. <me>
+  [ 39] pusharglist 1 ........................... <me>
+  [ 41] objcall 414 ............................. <me.getID()>
+  [ 44] pusharglistnoret 1 ...................... <me.getID()>
+  [ 46] extcall 857 ............................. removeUpdate(me.getID())
+  [ 49] pushzero ................................ <0>
+  [ 50] setprop 843 ............................. pBallCountAnimTimer = 0
+  [ 53] jmp [ 65]
+  [ 56] getprop 843 ............................. <pBallCountAnimTimer>
+  [ 59] pushint8 1 .............................. <1>
+  [ 61] add ..................................... <pBallCountAnimTimer + 1>
+  [ 62] setprop 843 ............................. pBallCountAnimTimer = pBallCountAnimTimer + 1
+  [ 65] getprop 841 ............................. <pBottomBarId>
+  [ 68] pusharglist 1 ........................... <pBottomBarId>
+  [ 70] extcall 749 ............................. <getWindow(pBottomBarId)>
+  [ 73] setlocal 0 .............................. tWndObj = getWindow(pBottomBarId)
+  [ 75] getlocal 0 .............................. <tWndObj>
+  [ 77] pushzero ................................ <0>
+  [ 78] eq ...................................... <tWndObj = 0>
+  [ 79] jmpifz [ 87] ............................ if tWndObj = 0 then
+  [ 82] pushzero ................................ <0>
+  [ 83] pusharglistnoret 1 ...................... <0>
+  [ 85] extcall 24 .............................. return 0
+  [ 87] pushint8 1 .............................. <1>
+  [ 89] getprop 843 ............................. <pBallCountAnimTimer>
+  [ 92] pushint8 4 .............................. <4>
+  [ 94] div ..................................... <pBallCountAnimTimer / 4>
+  [ 95] pushint8 2 .............................. <2>
+  [ 97] mod ..................................... <pBallCountAnimTimer / 4 mod 2>
+  [ 98] add ..................................... <1 + (pBallCountAnimTimer / 4 mod 2)>
+  [ 99] setlocal 1 .............................. tMemNum = 1 + (pBallCountAnimTimer / 4 mod 2)
+  [101] pushcons 13 ............................. <"ui_snowball_slots">
+  [103] pushcons 14 ............................. <"ui_snowball_slots_hilite">
+  [105] pusharglist 2 ........................... <["ui_snowball_slots", "ui_snowball_slots_hilite"]>
+  [107] pushlist ................................ <["ui_snowball_slots", "ui_snowball_slots_hilite"]>
+  [108] getlocal 1 .............................. <tMemNum>
+  [110] pusharglist 2 ........................... <["ui_snowball_slots", "ui_snowball_slots_hilite"], tMemNum>
+  [112] objcall 29 .............................. <["ui_snowball_slots", "ui_snowball_slots_hilite"][tMemNum]>
+  [114] setlocal 2 .............................. tMemName = ["ui_snowball_slots", "ui_snowball_slots_hilite"][tMemNum]
+  [116] getlocal 0 .............................. <tWndObj>
+  [118] pushcons 15 ............................. <"int_alapalkki_balls_bg">
+  [120] pusharglist 2 ........................... <tWndObj, "int_alapalkki_balls_bg">
+  [122] objcall 750 ............................. <tWndObj.getElement("int_alapalkki_balls_bg")>
+  [125] setlocal 3 .............................. tElem = tWndObj.getElement("int_alapalkki_balls_bg")
+  [127] getlocal 3 .............................. <tElem>
+  [129] pushzero ................................ <0>
+  [130] eq ...................................... <tElem = 0>
+  [131] jmpifz [139] ............................ if tElem = 0 then
+  [134] pushzero ................................ <0>
+  [135] pusharglistnoret 1 ...................... <0>
+  [137] extcall 24 .............................. return 0
+  [139] getlocal 3 .............................. <tElem>
+  [141] pushsymb 238 ............................ <#member>
+  [143] pusharglist 2 ........................... <tElem, #member>
+  [145] objcall 544 ............................. <tElem.getProperty(#member)>
+  [148] getobjprop 50 ........................... <tElem.getProperty(#member).name>
+  [150] getlocal 2 .............................. <tMemName>
+  [152] eq ...................................... <tElem.getProperty(#member).name = tMemName>
+  [153] jmpifz [162] ............................ if tElem.getProperty(#member).name = tMemName then
+  [156] pushint8 1 .............................. <1>
+  [158] pusharglistnoret 1 ...................... <1>
+  [160] extcall 24 .............................. return 1
+  [162] getlocal 3 .............................. <tElem>
+  [164] pushsymb 238 ............................ <#member>
+  [166] getlocal 2 .............................. <tMemName>
+  [168] pusharglist 1 ........................... <tMemName>
+  [170] extcall 246 ............................. <getmemnum(tMemName)>
+  [172] pusharglist 1 ........................... <getmemnum(tMemName)>
+  [174] extcall 238 ............................. <member(getmemnum(tMemName))>
+  [176] pusharglistnoret 3 ...................... <tElem, #member, member(getmemnum(tMemName))>
+  [178] objcall 766 ............................. tElem.setProperty(#member, member(getmemnum(tMemName)))
+  [181] pushcons 12 ............................. <EMPTY>
+  [183] pushcons 16 ............................. <"_hilite">
+  [185] pusharglist 2 ........................... <[EMPTY, "_hilite"]>
+  [187] pushlist ................................ <[EMPTY, "_hilite"]>
+  [188] getlocal 1 .............................. <tMemNum>
+  [190] pusharglist 2 ........................... <[EMPTY, "_hilite"], tMemNum>
+  [192] objcall 29 .............................. <[EMPTY, "_hilite"][tMemNum]>
+  [194] setlocal 2 .............................. tMemName = [EMPTY, "_hilite"][tMemNum]
+  [196] getparam 0 .............................. <me>
+  [198] getlocal 2 .............................. <tMemName>
+  [200] pusharglistnoret 2 ...................... <me, tMemName>
+  [202] objcall 832 ............................. me.setCreateButtonState(tMemName)
+  [205] pushint8 1 .............................. <1>
+  [207] pusharglistnoret 1 ...................... <1>
+  [209] extcall 24 .............................. return 1
+  [211] ret ..................................... exit
+  [212] ret
+end
+
+on animateBallCreateStarted me
+  [  0] getprop 842 ............................. <pBallCreateAnimTimer>
+  [  3] pushzero ................................ <0>
+  [  4] eq ...................................... <pBallCreateAnimTimer = 0>
+  [  5] jmpifz [ 37] ............................ if pBallCreateAnimTimer = 0 then / else
+  [  8] pushint8 1 .............................. <1>
+  [ 10] setprop 842 ............................. pBallCreateAnimTimer = 1
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pushcons 17 ............................. <"_pressed">
+  [ 17] pusharglistnoret 2 ...................... <me, "_pressed">
+  [ 19] objcall 832 ............................. me.setCreateButtonState("_pressed")
+  [ 22] getparam 0 .............................. <me>
+  [ 24] pusharglist 1 ........................... <me>
+  [ 26] objcall 414 ............................. <me.getID()>
+  [ 29] pusharglistnoret 1 ...................... <me.getID()>
+  [ 31] extcall 856 ............................. receiveUpdate(me.getID())
+  [ 34] jmp [ 83]
+  [ 37] getprop 842 ............................. <pBallCreateAnimTimer>
+  [ 40] pushint8 3 .............................. <3>
+  [ 42] gteq .................................... <pBallCreateAnimTimer >= 3>
+  [ 43] jmpifz [ 74] ............................ if pBallCreateAnimTimer >= 3 then / else
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pusharglist 1 ........................... <me>
+  [ 50] objcall 414 ............................. <me.getID()>
+  [ 53] pusharglistnoret 1 ...................... <me.getID()>
+  [ 55] extcall 857 ............................. removeUpdate(me.getID())
+  [ 58] getparam 0 .............................. <me>
+  [ 60] pushcons 3 .............................. <"_off">
+  [ 62] pusharglistnoret 2 ...................... <me, "_off">
+  [ 64] objcall 832 ............................. me.setCreateButtonState("_off")
+  [ 67] pushzero ................................ <0>
+  [ 68] setprop 842 ............................. pBallCreateAnimTimer = 0
+  [ 71] jmp [ 83]
+  [ 74] getprop 842 ............................. <pBallCreateAnimTimer>
+  [ 77] pushint8 1 .............................. <1>
+  [ 79] add ..................................... <pBallCreateAnimTimer + 1>
+  [ 80] setprop 842 ............................. pBallCreateAnimTimer = pBallCreateAnimTimer + 1
+  [ 83] ret ..................................... exit
+  [ 84] ret
+end
+
+on setCreateButtonState me, tstate
+  [  0] getprop 841 ............................. <pBottomBarId>
+  [  3] pusharglist 1 ........................... <pBottomBarId>
+  [  5] extcall 749 ............................. <getWindow(pBottomBarId)>
+  [  8] setlocal 0 .............................. tWndObj = getWindow(pBottomBarId)
+  [ 10] getlocal 0 .............................. <tWndObj>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tWndObj = 0>
+  [ 14] jmpifz [ 22] ............................ if tWndObj = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] getlocal 0 .............................. <tWndObj>
+  [ 24] pushcons 18 ............................. <"snowwar_button_create">
+  [ 26] pusharglist 2 ........................... <tWndObj, "snowwar_button_create">
+  [ 28] objcall 750 ............................. <tWndObj.getElement("snowwar_button_create")>
+  [ 31] setlocal 1 .............................. tElem = tWndObj.getElement("snowwar_button_create")
+  [ 33] getlocal 1 .............................. <tElem>
+  [ 35] pushzero ................................ <0>
+  [ 36] eq ...................................... <tElem = 0>
+  [ 37] jmpifz [ 45] ............................ if tElem = 0 then
+  [ 40] pushzero ................................ <0>
+  [ 41] pusharglistnoret 1 ...................... <0>
+  [ 43] extcall 24 .............................. return 0
+  [ 45] pushcons 19 ............................. <"ui_makesnowballgreen">
+  [ 47] getparam 1 .............................. <tstate>
+  [ 49] joinstr ................................. <"ui_makesnowballgreen" & tstate>
+  [ 50] setlocal 2 .............................. tMemName = "ui_makesnowballgreen" & tstate
+  [ 52] getlocal 1 .............................. <tElem>
+  [ 54] pushsymb 238 ............................ <#member>
+  [ 56] pusharglist 2 ........................... <tElem, #member>
+  [ 58] objcall 544 ............................. <tElem.getProperty(#member)>
+  [ 61] getobjprop 50 ........................... <tElem.getProperty(#member).name>
+  [ 63] getlocal 2 .............................. <tMemName>
+  [ 65] eq ...................................... <tElem.getProperty(#member).name = tMemName>
+  [ 66] jmpifz [ 75] ............................ if tElem.getProperty(#member).name = tMemName then
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] pusharglistnoret 1 ...................... <1>
+  [ 73] extcall 24 .............................. return 1
+  [ 75] getlocal 2 .............................. <tMemName>
+  [ 77] pusharglist 1 ........................... <tMemName>
+  [ 79] extcall 246 ............................. <getmemnum(tMemName)>
+  [ 81] setlocal 3 .............................. tMemNum = getmemnum(tMemName)
+  [ 83] getlocal 3 .............................. <tMemNum>
+  [ 85] pushzero ................................ <0>
+  [ 86] eq ...................................... <tMemNum = 0>
+  [ 87] jmpifz [ 95] ............................ if tMemNum = 0 then
+  [ 90] pushzero ................................ <0>
+  [ 91] pusharglistnoret 1 ...................... <0>
+  [ 93] extcall 24 .............................. return 0
+  [ 95] getlocal 1 .............................. <tElem>
+  [ 97] pushsymb 237 ............................ <#sprite>
+  [ 99] pusharglist 2 ........................... <tElem, #sprite>
+  [101] objcall 544 ............................. <tElem.getProperty(#sprite)>
+  [104] setlocal 4 .............................. tsprite = tElem.getProperty(#sprite)
+  [106] getlocal 4 .............................. <tsprite>
+  [108] pushzero ................................ <0>
+  [109] nteq .................................... <tsprite <> 0>
+  [110] jmpifz [141] ............................ if tsprite <> 0 then
+  [113] getparam 1 .............................. <tstate>
+  [115] pushcons 3 .............................. <"_off">
+  [117] eq ...................................... <tstate = "_off">
+  [118] jmpifz [132] ............................ if tstate = "_off" then / else
+  [121] getlocal 4 .............................. <tsprite>
+  [123] pushzero ................................ <0>
+  [124] pusharglistnoret 2 ...................... <tsprite, 0>
+  [126] objcall 477 ............................. tsprite.setcursor(0)
+  [129] jmp [141]
+  [132] getlocal 4 .............................. <tsprite>
+  [134] pushcons 20 ............................. <"cursor.finger">
+  [136] pusharglistnoret 2 ...................... <tsprite, "cursor.finger">
+  [138] objcall 477 ............................. tsprite.setcursor("cursor.finger")
+  [141] getlocal 1 .............................. <tElem>
+  [143] pushsymb 238 ............................ <#member>
+  [145] getlocal 3 .............................. <tMemNum>
+  [147] pusharglist 1 ........................... <tMemNum>
+  [149] extcall 238 ............................. <member(tMemNum)>
+  [151] pusharglistnoret 3 ...................... <tElem, #member, member(tMemNum)>
+  [153] objcall 766 ............................. tElem.setProperty(#member, member(tMemNum))
+  [156] pushint8 1 .............................. <1>
+  [158] pusharglistnoret 1 ...................... <1>
+  [160] extcall 24 .............................. return 1
+  [162] ret ..................................... exit
+  [163] ret
+end
+
+on updateSoundIcon me
+  [  0] getprop 841 ............................. <pBottomBarId>
+  [  3] pusharglist 1 ........................... <pBottomBarId>
+  [  5] extcall 749 ............................. <getWindow(pBottomBarId)>
+  [  8] setlocal 0 .............................. tWndObj = getWindow(pBottomBarId)
+  [ 10] getlocal 0 .............................. <tWndObj>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tWndObj = 0>
+  [ 14] jmpifz [ 22] ............................ if tWndObj = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] getlocal 0 .............................. <tWndObj>
+  [ 24] pushcons 21 ............................. <"gs_int_sound_image">
+  [ 26] pusharglist 2 ........................... <tWndObj, "gs_int_sound_image">
+  [ 28] objcall 750 ............................. <tWndObj.getElement("gs_int_sound_image")>
+  [ 31] setlocal 1 .............................. tElem = tWndObj.getElement("gs_int_sound_image")
+  [ 33] getlocal 1 .............................. <tElem>
+  [ 35] pushzero ................................ <0>
+  [ 36] eq ...................................... <tElem = 0>
+  [ 37] jmpifz [ 45] ............................ if tElem = 0 then
+  [ 40] pushzero ................................ <0>
+  [ 41] pusharglistnoret 1 ...................... <0>
+  [ 43] extcall 24 .............................. return 0
+  [ 45] pusharglist 0 ........................... <>
+  [ 47] extcall 860 ............................. <getSoundState()>
+  [ 50] jmpifz [ 60] ............................ if getSoundState() then / else
+  [ 53] pushcons 22 ............................. <"sw_soundon">
+  [ 55] setlocal 2 .............................. tMemName = "sw_soundon"
+  [ 57] jmp [ 64]
+  [ 60] pushcons 23 ............................. <"sw_soundoff">
+  [ 62] setlocal 2 .............................. tMemName = "sw_soundoff"
+  [ 64] getlocal 2 .............................. <tMemName>
+  [ 66] pusharglist 1 ........................... <tMemName>
+  [ 68] extcall 246 ............................. <getmemnum(tMemName)>
+  [ 70] pusharglist 1 ........................... <getmemnum(tMemName)>
+  [ 72] extcall 238 ............................. <member(getmemnum(tMemName))>
+  [ 74] setlocal 3 .............................. tmember = member(getmemnum(tMemName))
+  [ 76] getlocal 3 .............................. <tmember>
+  [ 78] getobjprop 247 .......................... <tmember.type>
+  [ 80] pushsymb 248 ............................ <#bitmap>
+  [ 82] eq ...................................... <tmember.type = #bitmap>
+  [ 83] jmpifz [ 98] ............................ if tmember.type = #bitmap then
+  [ 86] getlocal 1 .............................. <tElem>
+  [ 88] getlocal 3 .............................. <tmember>
+  [ 90] getobjprop 384 .......................... <tmember.image>
+  [ 93] pusharglistnoret 2 ...................... <tElem, tmember.image>
+  [ 95] objcall 861 ............................. tElem.feedImage(tmember.image)
+  [ 98] pushint8 1 .............................. <1>
+  [100] pusharglistnoret 1 ...................... <1>
+  [102] extcall 24 .............................. return 1
+  [104] ret ..................................... exit
+  [105] ret
+end
+
+on replaceRoomBar me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] pusharglist 1 ........................... <me.getGameSystem()>
+  [  8] objcall 317 ............................. <me.getGameSystem().getSpectatorModeFlag()>
+  [ 11] setlocal 0 .............................. tSpectator = me.getGameSystem().getSpectatorModeFlag()
+  [ 13] getlocal 0 .............................. <tSpectator>
+  [ 15] jmpifz [ 24] ............................ if tSpectator then
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 24 .............................. return 1
+  [ 24] getprop 841 ............................. <pBottomBarId>
+  [ 27] pusharglistnoret 1 ...................... <pBottomBarId>
+  [ 29] extcall 768 ............................. removeWindow(pBottomBarId)
+  [ 32] getprop 841 ............................. <pBottomBarId>
+  [ 35] pushcons 24 ............................. <"empty.window">
+  [ 37] pushzero ................................ <0>
+  [ 38] pushint16 471 ........................... <471>
+  [ 41] pusharglistnoret 4 ...................... <pBottomBarId, "empty.window", 0, 471>
+  [ 43] extcall 760 ............................. createWindow(pBottomBarId, "empty.window", 0, 471)
+  [ 46] getprop 841 ............................. <pBottomBarId>
+  [ 49] pusharglist 1 ........................... <pBottomBarId>
+  [ 51] extcall 749 ............................. <getWindow(pBottomBarId)>
+  [ 54] setlocal 1 .............................. tWndObj = getWindow(pBottomBarId)
+  [ 56] getlocal 1 .............................. <tWndObj>
+  [ 58] pushzero ................................ <0>
+  [ 59] eq ...................................... <tWndObj = 0>
+  [ 60] jmpifz [ 68] ............................ if tWndObj = 0 then
+  [ 63] pushzero ................................ <0>
+  [ 64] pusharglistnoret 1 ...................... <0>
+  [ 66] extcall 24 .............................. return 0
+  [ 68] getlocal 1 .............................. <tWndObj>
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] pusharglistnoret 2 ...................... <tWndObj, 1>
+  [ 74] objcall 764 ............................. tWndObj.lock(1)
+  [ 77] getlocal 1 .............................. <tWndObj>
+  [ 79] pusharglistnoret 1 ...................... <tWndObj>
+  [ 81] objcall 862 ............................. tWndObj.unmerge()
+  [ 84] pushcons 25 ............................. <"sw_ui.window">
+  [ 86] setlocal 2 .............................. tLayout = "sw_ui.window"
+  [ 88] getlocal 1 .............................. <tWndObj>
+  [ 90] getlocal 2 .............................. <tLayout>
+  [ 92] pusharglist 2 ........................... <tWndObj, tLayout>
+  [ 94] objcall 765 ............................. <tWndObj.merge(tLayout)>
+  [ 97] not ..................................... <not tWndObj.merge(tLayout)>
+  [ 98] jmpifz [106] ............................ if not tWndObj.merge(tLayout) then
+  [101] pushzero ................................ <0>
+  [102] pusharglistnoret 1 ...................... <0>
+  [104] extcall 24 .............................. return 0
+  [106] getparam 0 .............................. <me>
+  [108] pusharglistnoret 1 ...................... <me>
+  [110] objcall 835 ............................. me.updateRoomBarFigure()
+  [113] getlocal 1 .............................. <tWndObj>
+  [115] getparam 0 .............................. <me>
+  [117] pusharglist 1 ........................... <me>
+  [119] objcall 414 ............................. <me.getID()>
+  [122] pusharglistnoret 2 ...................... <tWndObj, me.getID()>
+  [124] objcall 863 ............................. tWndObj.registerClient(me.getID())
+  [127] getlocal 1 .............................. <tWndObj>
+  [129] pushsymb 836 ............................ <#eventProcRoomBar>
+  [132] getparam 0 .............................. <me>
+  [134] pusharglist 1 ........................... <me>
+  [136] objcall 414 ............................. <me.getID()>
+  [139] pushsymb 550 ............................ <#mouseUp>
+  [142] pusharglistnoret 4 ...................... <tWndObj, #eventProcRoomBar, me.getID(), #mouseUp>
+  [144] objcall 327 ............................. tWndObj.registerProcedure(#eventProcRoomBar, me.getID(), #mouseUp)
+  [147] getlocal 1 .............................. <tWndObj>
+  [149] pushsymb 836 ............................ <#eventProcRoomBar>
+  [152] getparam 0 .............................. <me>
+  [154] pusharglist 1 ........................... <me>
+  [156] objcall 414 ............................. <me.getID()>
+  [159] pushsymb 864 ............................ <#keyDown>
+  [162] pusharglistnoret 4 ...................... <tWndObj, #eventProcRoomBar, me.getID(), #keyDown>
+  [164] objcall 327 ............................. tWndObj.registerProcedure(#eventProcRoomBar, me.getID(), #keyDown)
+  [167] getlocal 1 .............................. <tWndObj>
+  [169] pushsymb 836 ............................ <#eventProcRoomBar>
+  [172] getparam 0 .............................. <me>
+  [174] pusharglist 1 ........................... <me>
+  [176] objcall 414 ............................. <me.getID()>
+  [179] pushsymb 326 ............................ <#mouseEnter>
+  [182] pusharglistnoret 4 ...................... <tWndObj, #eventProcRoomBar, me.getID(), #mouseEnter>
+  [184] objcall 327 ............................. tWndObj.registerProcedure(#eventProcRoomBar, me.getID(), #mouseEnter)
+  [187] getlocal 1 .............................. <tWndObj>
+  [189] pushsymb 836 ............................ <#eventProcRoomBar>
+  [192] getparam 0 .............................. <me>
+  [194] pusharglist 1 ........................... <me>
+  [196] objcall 414 ............................. <me.getID()>
+  [199] pushsymb 328 ............................ <#mouseLeave>
+  [202] pusharglistnoret 4 ...................... <tWndObj, #eventProcRoomBar, me.getID(), #mouseLeave>
+  [204] objcall 327 ............................. tWndObj.registerProcedure(#eventProcRoomBar, me.getID(), #mouseLeave)
+  [207] getparam 0 .............................. <me>
+  [209] pusharglistnoret 1 ...................... <me>
+  [211] objcall 833 ............................. me.updateSoundIcon()
+  [214] getparam 0 .............................. <me>
+  [216] pushcons 3 .............................. <"_off">
+  [218] pusharglistnoret 2 ...................... <me, "_off">
+  [220] objcall 832 ............................. me.setCreateButtonState("_off")
+  [223] pushint8 1 .............................. <1>
+  [225] pusharglistnoret 1 ...................... <1>
+  [227] extcall 24 .............................. return 1
+  [229] ret ..................................... exit
+  [230] ret
+end
+
+on updateRoomBarFigure me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] pusharglist 1 ........................... <me.getGameSystem()>
+  [  8] objcall 317 ............................. <me.getGameSystem().getSpectatorModeFlag()>
+  [ 11] setlocal 0 .............................. tSpectator = me.getGameSystem().getSpectatorModeFlag()
+  [ 13] getlocal 0 .............................. <tSpectator>
+  [ 15] not ..................................... <not tSpectator>
+  [ 16] pushcons 26 ............................. <"Figure_Preview">
+  [ 18] pusharglist 1 ........................... <"Figure_Preview">
+  [ 20] extcall 867 ............................. <objectExists("Figure_Preview")>
+  [ 23] and ..................................... <not tSpectator and objectExists("Figure_Preview")>
+  [ 24] jmpifz [ 46] ............................ if not tSpectator and objectExists("Figure_Preview") then
+  [ 27] pushcons 26 ............................. <"Figure_Preview">
+  [ 29] pusharglist 1 ........................... <"Figure_Preview">
+  [ 31] extcall 51 .............................. <getObject("Figure_Preview")>
+  [ 33] getprop 841 ............................. <pBottomBarId>
+  [ 36] pushcons 27 ............................. <"ownhabbo_icon_image">
+  [ 38] pushsymb 868 ............................ <#head>
+  [ 41] pusharglistnoret 4 ...................... <getObject("Figure_Preview"), pBottomBarId, "ownhabbo_icon_image", #head>
+  [ 43] objcall 869 ............................. getObject("Figure_Preview").createHumanPartPreview(pBottomBarId, "ownhabbo_icon_image", #head)
+  [ 46] ret ..................................... exit
+  [ 47] ret
+end
+
+on eventProcRoomBar me, tEvent, tSprID, tParam
+  [  0] getparam 1 .............................. <tEvent>
+  [  2] pushsymb 550 ............................ <#mouseUp>
+  [  5] eq ...................................... <tEvent = #mouseUp>
+  [  6] jmpifz [100] ............................ if tEvent = #mouseUp then
+  [  9] getparam 2 .............................. <tSprID>
+  [ 11] pushcons 18 ............................. <"snowwar_button_create">
+  [ 13] eq ...................................... <tSprID = "snowwar_button_create">
+  [ 14] jmpifz [ 70] ............................ if tSprID = "snowwar_button_create" then / else
+  [ 17] pushsymb 52 ............................. <#session>
+  [ 19] pusharglist 1 ........................... <#session>
+  [ 21] extcall 51 .............................. <getObject(#session)>
+  [ 23] pushcons 4 .............................. <"user_game_index">
+  [ 25] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 27] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 30] not ..................................... <not getObject(#session).exists("user_game_index")>
+  [ 31] jmpifz [ 39] ............................ if not getObject(#session).exists("user_game_index") then
+  [ 34] pushzero ................................ <0>
+  [ 35] pusharglistnoret 1 ...................... <0>
+  [ 37] extcall 24 .............................. return 0
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pusharglist 1 ........................... <me>
+  [ 43] objcall 30 .............................. <me.getGameSystem()>
+  [ 45] pushsymb 52 ............................. <#session>
+  [ 47] pusharglist 1 ........................... <#session>
+  [ 49] extcall 51 .............................. <getObject(#session)>
+  [ 51] pushcons 4 .............................. <"user_game_index">
+  [ 53] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 55] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [ 57] pushsymb 84 ............................. <#send_create_snowball>
+  [ 59] pusharglist 3 ........................... <me.getGameSystem(), getObject(#session).GET("user_game_index"), #send_create_snowball>
+  [ 61] objcall 4 ............................... <me.getGameSystem().executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_create_snowball)>
+  [ 63] pusharglistnoret 1 ...................... <me.getGameSystem().executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_create_snowball)>
+  [ 65] extcall 24 .............................. return me.getGameSystem().executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_create_snowball)
+  [ 67] jmp [100]
+  [ 70] getparam 2 .............................. <tSprID>
+  [ 72] pushcons 21 ............................. <"gs_int_sound_image">
+  [ 74] eq ...................................... <tSprID = "gs_int_sound_image">
+  [ 75] jmpifz [100] ............................ if tSprID = "gs_int_sound_image" then
+  [ 78] pusharglist 0 ........................... <>
+  [ 80] extcall 860 ............................. <getSoundState()>
+  [ 83] not ..................................... <not getSoundState()>
+  [ 84] pusharglistnoret 1 ...................... <not getSoundState()>
+  [ 86] extcall 870 ............................. setSoundState(not getSoundState())
+  [ 89] getparam 0 .............................. <me>
+  [ 91] pusharglist 1 ........................... <me>
+  [ 93] objcall 833 ............................. <me.updateSoundIcon()>
+  [ 96] pusharglistnoret 1 ...................... <me.updateSoundIcon()>
+  [ 98] extcall 24 .............................. return me.updateSoundIcon()
+  [100] getparam 2 .............................. <tSprID>
+  [102] pushcons 28 ............................. <"game_rules_image">
+  [104] eq ...................................... <tSprID = "game_rules_image">
+  [105] jmpifz [195] ............................ if tSprID = "game_rules_image" then
+  [108] getparam 1 .............................. <tEvent>
+  [110] peek 0 .................................. case tEvent of
+  [112] pushsymb 550 ............................ <#mouseUp>
+  [115] eq
+  [116] jmpifz [136] ............................ (case) #mouseUp:
+  [119] pop 1
+  [121] pushsymb 904 ............................ <#ig_show_game_rules>
+  [124] pusharglist 1 ........................... <#ig_show_game_rules>
+  [126] extcall 521 ............................. <executeMessage(#ig_show_game_rules)>
+  [129] pusharglistnoret 1 ...................... <executeMessage(#ig_show_game_rules)>
+  [131] extcall 24 .............................. return executeMessage(#ig_show_game_rules)
+  [133] jmp [193]
+  [136] peek 0
+  [138] pushsymb 326 ............................ <#mouseEnter>
+  [141] eq
+  [142] jmpifz [168] ............................ (case) #mouseEnter:
+  [145] pop 1
+  [147] pushsymb 905 ............................ <#setRollOverInfo>
+  [150] pushcons 29 ............................. <"interface_icon_game_rules">
+  [152] pusharglist 1 ........................... <"interface_icon_game_rules">
+  [154] extcall 235 ............................. <getText("interface_icon_game_rules")>
+  [156] pusharglist 2 ........................... <#setRollOverInfo, getText("interface_icon_game_rules")>
+  [158] extcall 521 ............................. <executeMessage(#setRollOverInfo, getText("interface_icon_game_rules"))>
+  [161] pusharglistnoret 1 ...................... <executeMessage(#setRollOverInfo, getText("interface_icon_game_rules"))>
+  [163] extcall 24 .............................. return executeMessage(#setRollOverInfo, getText("interface_icon_game_rules"))
+  [165] jmp [193]
+  [168] peek 0
+  [170] pushsymb 328 ............................ <#mouseLeave>
+  [173] eq
+  [174] jmpifz [193] ............................ (case) #mouseLeave:
+  [177] pop 1
+  [179] pushsymb 905 ............................ <#setRollOverInfo>
+  [182] pushcons 12 ............................. <EMPTY>
+  [184] pusharglist 2 ........................... <#setRollOverInfo, EMPTY>
+  [186] extcall 521 ............................. <executeMessage(#setRollOverInfo, EMPTY)>
+  [189] pusharglistnoret 1 ...................... <executeMessage(#setRollOverInfo, EMPTY)>
+  [191] extcall 24 .............................. return executeMessage(#setRollOverInfo, EMPTY)
+  [193] pop 1 ................................... end case
+  [195] pushcons 30 ............................. <"RoomBarProgram">
+  [197] pusharglist 1 ........................... <"RoomBarProgram">
+  [199] extcall 51 .............................. <getObject("RoomBarProgram")>
+  [201] setlocal 0 .............................. tRoomInt = getObject("RoomBarProgram")
+  [203] getlocal 0 .............................. <tRoomInt>
+  [205] pushzero ................................ <0>
+  [206] eq ...................................... <tRoomInt = 0>
+  [207] jmpifz [215] ............................ if tRoomInt = 0 then
+  [210] pushzero ................................ <0>
+  [211] pusharglistnoret 1 ...................... <0>
+  [213] extcall 24 .............................. return 0
+  [215] getlocal 0 .............................. <tRoomInt>
+  [217] getparam 1 .............................. <tEvent>
+  [219] getparam 2 .............................. <tSprID>
+  [221] getparam 3 .............................. <tParam>
+  [223] pusharglist 4 ........................... <tRoomInt, tEvent, tSprID, tParam>
+  [225] objcall 836 ............................. <tRoomInt.eventProcRoomBar(tEvent, tSprID, tParam)>
+  [228] pusharglistnoret 1 ...................... <tRoomInt.eventProcRoomBar(tEvent, tSprID, tParam)>
+  [230] extcall 24 .............................. return tRoomInt.eventProcRoomBar(tEvent, tSprID, tParam)
+  [232] ret ..................................... exit
+  [233] ret
+end

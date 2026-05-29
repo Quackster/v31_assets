@@ -1,0 +1,815 @@
+property pThreadList, pVarMngrObj, pIndexField, pObjBaseCls
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 797 ............................. pThreadList = [:]
+  [  6] pushsymb 704 ............................ <#temp>
+  [  9] pushcons 0 .............................. <"variable.manager.class">
+  [ 11] pusharglist 1 ........................... <"variable.manager.class">
+  [ 13] extcall 175 ............................. <getClassVariable("variable.manager.class")>
+  [ 15] pusharglist 2 ........................... <#temp, getClassVariable("variable.manager.class")>
+  [ 17] extcall 108 ............................. <createObject(#temp, getClassVariable("variable.manager.class"))>
+  [ 19] setprop 798 ............................. pVarMngrObj = createObject(#temp, getClassVariable("variable.manager.class"))
+  [ 22] pushcons 1 .............................. <"thread.index.field">
+  [ 24] pusharglist 1 ........................... <"thread.index.field">
+  [ 26] extcall 399 ............................. <getVariable("thread.index.field")>
+  [ 29] setprop 799 ............................. pIndexField = getVariable("thread.index.field")
+  [ 32] pushcons 2 .............................. <"Object Base Class">
+  [ 34] pusharglist 1 ........................... <"Object Base Class">
+  [ 36] extcall 54 .............................. <getmemnum("Object Base Class")>
+  [ 38] pusharglist 1 ........................... <getmemnum("Object Base Class")>
+  [ 40] extcall 84 .............................. <script(getmemnum("Object Base Class"))>
+  [ 42] setprop 800 ............................. pObjBaseCls = script(getmemnum("Object Base Class"))
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] pusharglistnoret 1 ...................... <1>
+  [ 49] extcall 26 .............................. return 1
+  [ 51] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 181 ............................. me.closeAll()
+  [  6] pushzero ................................ <0>
+  [  7] setprop 798 ............................. pVarMngrObj = 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setprop 799 ............................. pIndexField = 0
+  [ 14] pushzero ................................ <0>
+  [ 15] setprop 800 ............................. pObjBaseCls = 0
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 26 .............................. return 1
+  [ 24] ret
+end
+
+on create me, tID, tInitField
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 2 .............................. <tInitField>
+  [  4] getparam 1 .............................. <tID>
+  [  6] pusharglist 3 ........................... <me, tInitField, tID>
+  [  8] objcall 169 ............................. <me.initThread(tInitField, tID)>
+  [ 10] pusharglistnoret 1 ...................... <me.initThread(tInitField, tID)>
+  [ 12] extcall 26 .............................. return me.initThread(tInitField, tID)
+  [ 14] ret
+end
+
+on Remove me, tID
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tID>
+  [  4] pusharglist 2 ........................... <me, tID>
+  [  6] objcall 171 ............................. <me.closeThread(tID)>
+  [  8] pusharglistnoret 1 ...................... <me.closeThread(tID)>
+  [ 10] extcall 26 .............................. return me.closeThread(tID)
+  [ 12] ret
+end
+
+on GET me, tID
+  [  0] getprop 797 ............................. <pThreadList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pThreadList, tID>
+  [  7] objcall 32 .............................. <pThreadList.getaProp(tID)>
+  [  9] setlocal 0 .............................. tThreadObj = pThreadList.getaProp(tID)
+  [ 11] getlocal 0 .............................. <tThreadObj>
+  [ 13] pusharglist 1 ........................... <tThreadObj>
+  [ 15] extcall 21 .............................. <voidp(tThreadObj)>
+  [ 17] jmpifz [ 28] ............................ if voidp(tThreadObj) then / else
+  [ 20] pushzero ................................ <0>
+  [ 21] pusharglistnoret 1 ...................... <0>
+  [ 23] extcall 26 .............................. return 0
+  [ 25] jmp [ 34]
+  [ 28] getlocal 0 .............................. <tThreadObj>
+  [ 30] pusharglistnoret 1 ...................... <tThreadObj>
+  [ 32] extcall 26 .............................. return tThreadObj
+  [ 34] ret
+end
+
+on exists me, tID
+  [  0] getprop 797 ............................. <pThreadList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pThreadList, tID>
+  [  7] objcall 32 .............................. <pThreadList.getaProp(tID)>
+  [  9] pusharglist 1 ........................... <pThreadList.getaProp(tID)>
+  [ 11] extcall 21 .............................. <voidp(pThreadList.getaProp(tID))>
+  [ 13] not ..................................... <not voidp(pThreadList.getaProp(tID))>
+  [ 14] pusharglistnoret 1 ...................... <not voidp(pThreadList.getaProp(tID))>
+  [ 16] extcall 26 .............................. return not voidp(pThreadList.getaProp(tID))
+  [ 18] ret
+end
+
+on initThread me, tCastNumOrMemName, tID
+  [  0] pushcons 3 .............................. <"Thread Manager::initThread">
+  [  2] pusharglistnoret 1 ...................... <"Thread Manager::initThread">
+  [  4] extcall 69 .............................. startProfilingTask("Thread Manager::initThread")
+  [  6] getparam 1 .............................. <tCastNumOrMemName>
+  [  8] pusharglist 1 ........................... <tCastNumOrMemName>
+  [ 10] extcall 39 .............................. <stringp(tCastNumOrMemName)>
+  [ 12] jmpifz [ 74] ............................ if stringp(tCastNumOrMemName) then / else
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 90 .............................. <getResourceManager()>
+  [ 19] getparam 1 .............................. <tCastNumOrMemName>
+  [ 21] pusharglist 2 ........................... <getResourceManager(), tCastNumOrMemName>
+  [ 23] objcall 54 .............................. <getResourceManager().getmemnum(tCastNumOrMemName)>
+  [ 25] setlocal 0 .............................. tMemNum = getResourceManager().getmemnum(tCastNumOrMemName)
+  [ 27] getlocal 0 .............................. <tMemNum>
+  [ 29] pushzero ................................ <0>
+  [ 30] eq ...................................... <tMemNum = 0>
+  [ 31] jmpifz [ 56] ............................ if tMemNum = 0 then / else
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pushcons 4 .............................. <"Thread index field not found:">
+  [ 38] getparam 1 .............................. <tCastNumOrMemName>
+  [ 40] joinpadstr .............................. <"Thread index field not found:" && tCastNumOrMemName>
+  [ 41] pushsymb 169 ............................ <#initThread>
+  [ 43] pushsymb 41 ............................. <#major>
+  [ 45] pusharglist 4 ........................... <me, "Thread index field not found:" && tCastNumOrMemName, #initThread, #major>
+  [ 47] extcall 40 .............................. <error(me, "Thread index field not found:" && tCastNumOrMemName, #initThread, #major)>
+  [ 49] pusharglistnoret 1 ...................... <error(me, "Thread index field not found:" && tCastNumOrMemName, #initThread, #major)>
+  [ 51] extcall 26 .............................. return error(me, "Thread index field not found:" && tCastNumOrMemName, #initThread, #major)
+  [ 53] jmp [ 71]
+  [ 56] getparam 1 .............................. <tCastNumOrMemName>
+  [ 58] setlocal 1 .............................. tThreadField = tCastNumOrMemName
+  [ 60] getlocal 0 .............................. <tMemNum>
+  [ 62] pusharglist 1 ........................... <tMemNum>
+  [ 64] extcall 43 .............................. <member(tMemNum)>
+  [ 66] getobjprop 802 .......................... <member(tMemNum).castLibNum>
+  [ 69] setlocal 2 .............................. tCastNum = member(tMemNum).castLibNum
+  [ 71] jmp [303]
+  [ 74] getparam 1 .............................. <tCastNumOrMemName>
+  [ 76] pusharglist 1 ........................... <tCastNumOrMemName>
+  [ 78] extcall 48 .............................. <symbolp(tCastNumOrMemName)>
+  [ 80] jmpifz [204] ............................ if symbolp(tCastNumOrMemName) then / else
+  [ 83] getprop 799 ............................. <pIndexField>
+  [ 86] setlocal 1 .............................. tThreadField = pIndexField
+  [ 88] pushint8 4 .............................. <4>
+  [ 90] get 8 ................................... <the number of castLibs>
+  [ 92] pushint8 1 .............................. <1>
+  [ 94] gt ...................................... <the number of castLibs > 1>
+  [ 95] jmpifz [201] ............................ if the number of castLibs > 1 then
+  [ 98] pushint8 2 .............................. <2>
+  [100] setlocal 3
+  [102] getlocal 3
+  [104] pushint8 4 .............................. <4>
+  [106] get 8 ................................... <the number of castLibs>
+  [108] lteq
+  [109] jmpifz [201] ............................ repeat with i = 2 to the number of castLibs
+  [112] getlocal 1 .............................. <tThreadField>
+  [114] getlocal 3 .............................. <i>
+  [116] pusharglist 2 ........................... <tThreadField, i>
+  [118] extcall 43 .............................. <member(tThreadField, i)>
+  [120] getobjprop 705 .......................... <member(tThreadField, i).number>
+  [123] pushzero ................................ <0>
+  [124] gt ...................................... <member(tThreadField, i).number > 0>
+  [125] jmpifz [192] ............................ if member(tThreadField, i).number > 0 then
+  [128] getprop 798 ............................. <pVarMngrObj>
+  [131] pusharglistnoret 1 ...................... <pVarMngrObj>
+  [133] objcall 803 ............................. pVarMngrObj.clear()
+  [136] getprop 798 ............................. <pVarMngrObj>
+  [139] getlocal 1 .............................. <tThreadField>
+  [141] getlocal 3 .............................. <i>
+  [143] pusharglist 2 ........................... <tThreadField, i>
+  [145] extcall 43 .............................. <member(tThreadField, i)>
+  [147] getobjprop 705 .......................... <member(tThreadField, i).number>
+  [150] pusharglistnoret 2 ...................... <pVarMngrObj, member(tThreadField, i).number>
+  [152] objcall 290 ............................. pVarMngrObj.dump(member(tThreadField, i).number)
+  [155] getprop 798 ............................. <pVarMngrObj>
+  [158] pushcons 5 .............................. <"thread.id">
+  [160] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [162] objcall 104 ............................. <pVarMngrObj.GET("thread.id")>
+  [164] pusharglist 1 ........................... <pVarMngrObj.GET("thread.id")>
+  [166] extcall 616 ............................. <symbol(pVarMngrObj.GET("thread.id"))>
+  [169] getparam 1 .............................. <tCastNumOrMemName>
+  [171] eq ...................................... <symbol(pVarMngrObj.GET("thread.id")) = tCastNumOrMemName>
+  [172] jmpifz [192] ............................ if symbol(pVarMngrObj.GET("thread.id")) = tCastNumOrMemName then
+  [175] getparam 0 .............................. <me>
+  [177] getlocal 3 .............................. <i>
+  [179] getparam 2 .............................. <tID>
+  [181] pusharglist 3 ........................... <me, i, tID>
+  [183] objcall 169 ............................. <me.initThread(i, tID)>
+  [185] pusharglistnoret 1 ...................... <me.initThread(i, tID)>
+  [187] extcall 26 .............................. return me.initThread(i, tID)
+  [189] jmp [201] ............................... exit repeat
+  [192] pushint8 1
+  [194] getlocal 3
+  [196] add
+  [197] setlocal 3
+  [199] endrepeat [102]
+  [201] jmp [303]
+  [204] getparam 1 .............................. <tCastNumOrMemName>
+  [206] pusharglist 1 ........................... <tCastNumOrMemName>
+  [208] extcall 752 ............................. <integerp(tCastNumOrMemName)>
+  [211] not ..................................... <not integerp(tCastNumOrMemName)>
+  [212] jmpifz [237] ............................ if not integerp(tCastNumOrMemName) then / else
+  [215] getparam 0 .............................. <me>
+  [217] pushcons 6 .............................. <"Cast number expected:">
+  [219] getparam 1 .............................. <tCastNumOrMemName>
+  [221] joinpadstr .............................. <"Cast number expected:" && tCastNumOrMemName>
+  [222] pushsymb 169 ............................ <#initThread>
+  [224] pushsymb 41 ............................. <#major>
+  [226] pusharglist 4 ........................... <me, "Cast number expected:" && tCastNumOrMemName, #initThread, #major>
+  [228] extcall 40 .............................. <error(me, "Cast number expected:" && tCastNumOrMemName, #initThread, #major)>
+  [230] pusharglistnoret 1 ...................... <error(me, "Cast number expected:" && tCastNumOrMemName, #initThread, #major)>
+  [232] extcall 26 .............................. return error(me, "Cast number expected:" && tCastNumOrMemName, #initThread, #major)
+  [234] jmp [272]
+  [237] getparam 1 .............................. <tCastNumOrMemName>
+  [239] pushint8 1 .............................. <1>
+  [241] lt ...................................... <tCastNumOrMemName < 1>
+  [242] getparam 1 .............................. <tCastNumOrMemName>
+  [244] pushint8 4 .............................. <4>
+  [246] get 8 ................................... <the number of castLibs>
+  [248] gt ...................................... <tCastNumOrMemName > the number of castLibs>
+  [249] or ...................................... <(tCastNumOrMemName < 1) or (tCastNumOrMemName > the number of castLibs)>
+  [250] jmpifz [272] ............................ if (tCastNumOrMemName < 1) or (tCastNumOrMemName > the number of castLibs) then
+  [253] getparam 0 .............................. <me>
+  [255] pushcons 7 .............................. <"Cast doesn't exist:">
+  [257] getparam 1 .............................. <tCastNumOrMemName>
+  [259] joinpadstr .............................. <"Cast doesn't exist:" && tCastNumOrMemName>
+  [260] pushsymb 169 ............................ <#initThread>
+  [262] pushsymb 41 ............................. <#major>
+  [264] pusharglist 4 ........................... <me, "Cast doesn't exist:" && tCastNumOrMemName, #initThread, #major>
+  [266] extcall 40 .............................. <error(me, "Cast doesn't exist:" && tCastNumOrMemName, #initThread, #major)>
+  [268] pusharglistnoret 1 ...................... <error(me, "Cast doesn't exist:" && tCastNumOrMemName, #initThread, #major)>
+  [270] extcall 26 .............................. return error(me, "Cast doesn't exist:" && tCastNumOrMemName, #initThread, #major)
+  [272] getprop 799 ............................. <pIndexField>
+  [275] setlocal 1 .............................. tThreadField = pIndexField
+  [277] getparam 1 .............................. <tCastNumOrMemName>
+  [279] setlocal 2 .............................. tCastNum = tCastNumOrMemName
+  [281] getlocal 1 .............................. <tThreadField>
+  [283] getlocal 2 .............................. <tCastNum>
+  [285] pusharglist 2 ........................... <tThreadField, tCastNum>
+  [287] extcall 43 .............................. <member(tThreadField, tCastNum)>
+  [289] getobjprop 705 .......................... <member(tThreadField, tCastNum).number>
+  [292] pushint8 1 .............................. <1>
+  [294] lt ...................................... <member(tThreadField, tCastNum).number < 1>
+  [295] jmpifz [303] ............................ if member(tThreadField, tCastNum).number < 1 then
+  [298] pushzero ................................ <0>
+  [299] pusharglistnoret 1 ...................... <0>
+  [301] extcall 26 .............................. return 0
+  [303] getprop 798 ............................. <pVarMngrObj>
+  [306] pusharglistnoret 1 ...................... <pVarMngrObj>
+  [308] objcall 803 ............................. pVarMngrObj.clear()
+  [311] getprop 798 ............................. <pVarMngrObj>
+  [314] getlocal 1 .............................. <tThreadField>
+  [316] getlocal 2 .............................. <tCastNum>
+  [318] pusharglist 2 ........................... <tThreadField, tCastNum>
+  [320] extcall 43 .............................. <member(tThreadField, tCastNum)>
+  [322] getobjprop 705 .......................... <member(tThreadField, tCastNum).number>
+  [325] pusharglistnoret 2 ...................... <pVarMngrObj, member(tThreadField, tCastNum).number>
+  [327] objcall 290 ............................. pVarMngrObj.dump(member(tThreadField, tCastNum).number)
+  [330] getparam 2 .............................. <tID>
+  [332] pusharglist 1 ........................... <tID>
+  [334] extcall 48 .............................. <symbolp(tID)>
+  [336] jmpifz [346] ............................ if symbolp(tID) then / else
+  [339] getparam 2 .............................. <tID>
+  [341] setlocal 4 .............................. tThreadID = tID
+  [343] jmp [362]
+  [346] getprop 798 ............................. <pVarMngrObj>
+  [349] pushcons 5 .............................. <"thread.id">
+  [351] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [353] objcall 104 ............................. <pVarMngrObj.GET("thread.id")>
+  [355] pusharglist 1 ........................... <pVarMngrObj.GET("thread.id")>
+  [357] extcall 616 ............................. <symbol(pVarMngrObj.GET("thread.id"))>
+  [360] setlocal 4 .............................. tThreadID = symbol(pVarMngrObj.GET("thread.id"))
+  [362] getlocal 4 .............................. <tThreadID>
+  [364] pusharglist 1 ........................... <tThreadID>
+  [366] extcall 48 .............................. <symbolp(tThreadID)>
+  [368] not ..................................... <not symbolp(tThreadID)>
+  [369] jmpifz [391] ............................ if not symbolp(tThreadID) then
+  [372] getparam 0 .............................. <me>
+  [374] pushcons 8 .............................. <"Invalid thread ID:">
+  [376] getlocal 4 .............................. <tThreadID>
+  [378] joinpadstr .............................. <"Invalid thread ID:" && tThreadID>
+  [379] pushsymb 169 ............................ <#initThread>
+  [381] pushsymb 41 ............................. <#major>
+  [383] pusharglist 4 ........................... <me, "Invalid thread ID:" && tThreadID, #initThread, #major>
+  [385] extcall 40 .............................. <error(me, "Invalid thread ID:" && tThreadID, #initThread, #major)>
+  [387] pusharglistnoret 1 ...................... <error(me, "Invalid thread ID:" && tThreadID, #initThread, #major)>
+  [389] extcall 26 .............................. return error(me, "Invalid thread ID:" && tThreadID, #initThread, #major)
+  [391] pushzero ................................ <0>
+  [392] setlocal 5 .............................. tMultipleDef = 0
+  [394] getprop 798 ............................. <pVarMngrObj>
+  [397] pushcons 5 .............................. <"thread.id">
+  [399] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [401] objcall 104 ............................. <pVarMngrObj.GET("thread.id")>
+  [403] pusharglist 1 ........................... <pVarMngrObj.GET("thread.id")>
+  [405] extcall 127 ............................. <value(pVarMngrObj.GET("thread.id"))>
+  [407] pusharglist 1 ........................... <value(pVarMngrObj.GET("thread.id"))>
+  [409] extcall 55 .............................. <listp(value(pVarMngrObj.GET("thread.id")))>
+  [411] jmpifz [433] ............................ if listp(value(pVarMngrObj.GET("thread.id"))) then / else
+  [414] getprop 798 ............................. <pVarMngrObj>
+  [417] pushcons 5 .............................. <"thread.id">
+  [419] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [421] objcall 411 ............................. <pVarMngrObj.GetValue("thread.id")>
+  [424] setlocal 6 .............................. tThreadKeys = pVarMngrObj.GetValue("thread.id")
+  [426] pushint8 1 .............................. <1>
+  [428] setlocal 5 .............................. tMultipleDef = 1
+  [430] jmp [447]
+  [433] getprop 798 ............................. <pVarMngrObj>
+  [436] pushcons 5 .............................. <"thread.id">
+  [438] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [440] objcall 104 ............................. <pVarMngrObj.GET("thread.id")>
+  [442] pusharglist 1 ........................... <[pVarMngrObj.GET("thread.id")]>
+  [444] pushlist ................................ <[pVarMngrObj.GET("thread.id")]>
+  [445] setlocal 6 .............................. tThreadKeys = [pVarMngrObj.GET("thread.id")]
+  [447] getlocal 6 .............................. <tThreadKeys>
+  [449] peek 0
+  [451] pusharglist 1
+  [453] extcall 23
+  [455] pushint8 1
+  [457] peek 0
+  [459] peek 2
+  [461] lteq
+  [462] jmpifz [714] ............................ repeat with tThreadKey in tThreadKeys
+  [465] peek 2
+  [467] peek 1
+  [469] pusharglist 2
+  [471] extcall 56
+  [473] setlocal 7
+  [475] getlocal 7 .............................. <tThreadKey>
+  [477] pusharglist 1 ........................... <tThreadKey>
+  [479] extcall 616 ............................. <symbol(tThreadKey)>
+  [482] setlocal 4 .............................. tThreadID = symbol(tThreadKey)
+  [484] getparam 0 .............................. <me>
+  [486] getlocal 4 .............................. <tThreadID>
+  [488] pusharglist 2 ........................... <me, tThreadID>
+  [490] objcall 102 ............................. <me.exists(tThreadID)>
+  [492] not ..................................... <not me.exists(tThreadID)>
+  [493] jmpifz [709] ............................ if not me.exists(tThreadID) then
+  [496] pushsymb 704 ............................ <#temp>
+  [499] pushcons 9 .............................. <"thread.instance.class">
+  [501] pusharglist 1 ........................... <"thread.instance.class">
+  [503] extcall 175 ............................. <getClassVariable("thread.instance.class")>
+  [505] pusharglist 2 ........................... <#temp, getClassVariable("thread.instance.class")>
+  [507] extcall 108 ............................. <createObject(#temp, getClassVariable("thread.instance.class"))>
+  [509] setlocal 8 .............................. tThreadObj = createObject(#temp, getClassVariable("thread.instance.class"))
+  [511] getlocal 8 .............................. <tThreadObj>
+  [513] getlocal 4 .............................. <tThreadID>
+  [515] pusharglistnoret 2 ...................... <tThreadObj, tThreadID>
+  [517] objcall 3 ............................... tThreadObj.setID(tThreadID)
+  [519] pushsymb 804 ............................ <#interface>
+  [522] pushsymb 805 ............................ <#component>
+  [525] pushsymb 707 ............................ <#handler>
+  [528] pusharglist 3 ........................... <[#interface, #component, #handler]>
+  [530] pushlist ................................ <[#interface, #component, #handler]>
+  [531] peek 0
+  [533] pusharglist 1
+  [535] extcall 23
+  [537] pushint8 1
+  [539] peek 0
+  [541] peek 2
+  [543] lteq
+  [544] jmpifz [696] ............................ repeat with tModule in [#interface, #component, #handler]
+  [547] peek 2
+  [549] peek 1
+  [551] pusharglist 2
+  [553] extcall 56
+  [555] setlocal 9
+  [557] getlocal 7 .............................. <tThreadKey>
+  [559] pushcons 10 ............................. <"_">
+  [561] joinstr ................................. <tThreadKey & "_">
+  [562] getlocal 9 .............................. <tModule>
+  [564] joinstr ................................. <tThreadKey & "_" & tModule>
+  [565] pusharglist 1 ........................... <tThreadKey & "_" & tModule>
+  [567] extcall 616 ............................. <symbol(tThreadKey & "_" & tModule)>
+  [570] setlocal 10 ............................. tSymbol = symbol(tThreadKey & "_" & tModule)
+  [572] pushcons 11 ............................. <EMPTY>
+  [574] setlocal 11 ............................. tPreIndex = EMPTY
+  [576] getlocal 5 .............................. <tMultipleDef>
+  [578] jmpifz [588] ............................ if tMultipleDef then
+  [581] getlocal 7 .............................. <tThreadKey>
+  [583] pushcons 12 ............................. <".">
+  [585] joinstr ................................. <tThreadKey & ".">
+  [586] setlocal 11 ............................. tPreIndex = tThreadKey & "."
+  [588] getprop 798 ............................. <pVarMngrObj>
+  [591] getlocal 11 ............................. <tPreIndex>
+  [593] getlocal 9 .............................. <tModule>
+  [595] joinstr ................................. <tPreIndex & tModule>
+  [596] pushcons 13 ............................. <".class">
+  [598] joinstr ................................. <tPreIndex & tModule & ".class">
+  [599] pusharglist 2 ........................... <pVarMngrObj, tPreIndex & tModule & ".class">
+  [601] objcall 102 ............................. <pVarMngrObj.exists(tPreIndex & tModule & ".class")>
+  [603] jmpifz [691] ............................ if pVarMngrObj.exists(tPreIndex & tModule & ".class") then
+  [606] getprop 798 ............................. <pVarMngrObj>
+  [609] getlocal 11 ............................. <tPreIndex>
+  [611] getlocal 9 .............................. <tModule>
+  [613] joinstr ................................. <tPreIndex & tModule>
+  [614] pushcons 13 ............................. <".class">
+  [616] joinstr ................................. <tPreIndex & tModule & ".class">
+  [617] pusharglist 2 ........................... <pVarMngrObj, tPreIndex & tModule & ".class">
+  [619] objcall 104 ............................. <pVarMngrObj.GET(tPreIndex & tModule & ".class")>
+  [621] setlocal 12 ............................. tClass = pVarMngrObj.GET(tPreIndex & tModule & ".class")
+  [623] getlocal 12 ............................. <tClass>
+  [625] pushsymb 316 ............................ <#char>
+  [628] pushint8 1 .............................. <1>
+  [630] pusharglist 3 ........................... <tClass, #char, 1>
+  [632] objcall 315 ............................. <tClass.char[1]>
+  [635] pushcons 14 ............................. <"[">
+  [637] eq ...................................... <tClass.char[1] = "[">
+  [638] jmpifz [649] ............................ if tClass.char[1] = "[" then
+  [641] getlocal 12 ............................. <tClass>
+  [643] pusharglist 1 ........................... <tClass>
+  [645] extcall 127 ............................. <value(tClass)>
+  [647] setlocal 12 ............................. tClass = value(tClass)
+  [649] getlocal 12 ............................. <tClass>
+  [651] pusharglist 1 ........................... <tClass>
+  [653] extcall 55 .............................. <listp(tClass)>
+  [655] not ..................................... <not listp(tClass)>
+  [656] jmpifz [666] ............................ if not listp(tClass) then
+  [659] getlocal 12 ............................. <tClass>
+  [661] pusharglist 1 ........................... <[tClass]>
+  [663] pushlist ................................ <[tClass]>
+  [664] setlocal 12 ............................. tClass = [tClass]
+  [666] getparam 0 .............................. <me>
+  [668] getlocal 10 ............................. <tSymbol>
+  [670] getlocal 12 ............................. <tClass>
+  [672] getlocal 8 .............................. <tThreadObj>
+  [674] pusharglist 4 ........................... <me, tSymbol, tClass, tThreadObj>
+  [676] objcall 796 ............................. <me.buildThreadObj(tSymbol, tClass, tThreadObj)>
+  [679] setlocal 13 ............................. tObject = me.buildThreadObj(tSymbol, tClass, tThreadObj)
+  [681] getlocal 8 .............................. <tThreadObj>
+  [683] getlocal 9 .............................. <tModule>
+  [685] getlocal 13 ............................. <tObject>
+  [687] pusharglistnoret 3 ...................... <tThreadObj, tModule, tObject>
+  [689] objcall 141 ............................. tThreadObj.setaProp(tModule, tObject)
+  [691] pushint8 1
+  [693] add
+  [694] endrepeat [539]
+  [696] pop 3
+  [698] getprop 797 ............................. <pThreadList>
+  [701] getlocal 4 .............................. <tThreadID>
+  [703] getlocal 8 .............................. <tThreadObj>
+  [705] pusharglistnoret 3 ...................... <pThreadList, tThreadID, tThreadObj>
+  [707] extcall 141 ............................. setaProp(pThreadList, tThreadID, tThreadObj)
+  [709] pushint8 1
+  [711] add
+  [712] endrepeat [457]
+  [714] pop 3
+  [716] pushcons 3 .............................. <"Thread Manager::initThread">
+  [718] pusharglistnoret 1 ...................... <"Thread Manager::initThread">
+  [720] extcall 69 .............................. startProfilingTask("Thread Manager::initThread")
+  [722] pushint8 1 .............................. <1>
+  [724] pusharglistnoret 1 ...................... <1>
+  [726] extcall 26 .............................. return 1
+  [728] ret
+end
+
+on initAll me
+  [  0] pushint8 4 .............................. <4>
+  [  2] get 8 ................................... <the number of castLibs>
+  [  4] setlocal 0
+  [  6] getlocal 0
+  [  8] pushint8 1 .............................. <1>
+  [ 10] gteq
+  [ 11] jmpifz [ 31] ............................ repeat with i = the number of castLibs down to 1
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getlocal 0 .............................. <i>
+  [ 18] pusharglistnoret 2 ...................... <me, i>
+  [ 20] objcall 169 ............................. me.initThread(i)
+  [ 22] pushint8 -1
+  [ 24] getlocal 0
+  [ 26] add
+  [ 27] setlocal 0
+  [ 29] endrepeat [  6]
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] pusharglistnoret 1 ...................... <1>
+  [ 35] extcall 26 .............................. return 1
+  [ 37] ret
+end
+
+on closeThread me, tCastNumOrID
+  [  0] getprop 798 ............................. <pVarMngrObj>
+  [  3] pusharglistnoret 1 ...................... <pVarMngrObj>
+  [  5] objcall 803 ............................. pVarMngrObj.clear()
+  [  8] getparam 1 .............................. <tCastNumOrID>
+  [ 10] pusharglist 1 ........................... <tCastNumOrID>
+  [ 12] extcall 752 ............................. <integerp(tCastNumOrID)>
+  [ 15] jmpifz [115] ............................ if integerp(tCastNumOrID) then / else
+  [ 18] getprop 799 ............................. <pIndexField>
+  [ 21] getparam 1 .............................. <tCastNumOrID>
+  [ 23] pusharglist 2 ........................... <pIndexField, tCastNumOrID>
+  [ 25] extcall 43 .............................. <member(pIndexField, tCastNumOrID)>
+  [ 27] getobjprop 705 .......................... <member(pIndexField, tCastNumOrID).number>
+  [ 30] pushzero ................................ <0>
+  [ 31] gt ...................................... <member(pIndexField, tCastNumOrID).number > 0>
+  [ 32] jmpifz [107] ............................ if member(pIndexField, tCastNumOrID).number > 0 then / else
+  [ 35] getprop 798 ............................. <pVarMngrObj>
+  [ 38] getprop 799 ............................. <pIndexField>
+  [ 41] getparam 1 .............................. <tCastNumOrID>
+  [ 43] pusharglist 2 ........................... <pIndexField, tCastNumOrID>
+  [ 45] extcall 43 .............................. <member(pIndexField, tCastNumOrID)>
+  [ 47] getobjprop 705 .......................... <member(pIndexField, tCastNumOrID).number>
+  [ 50] pusharglistnoret 2 ...................... <pVarMngrObj, member(pIndexField, tCastNumOrID).number>
+  [ 52] objcall 290 ............................. pVarMngrObj.dump(member(pIndexField, tCastNumOrID).number)
+  [ 55] getprop 798 ............................. <pVarMngrObj>
+  [ 58] pushcons 5 .............................. <"thread.id">
+  [ 60] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [ 62] objcall 104 ............................. <pVarMngrObj.GET("thread.id")>
+  [ 64] pusharglist 1 ........................... <pVarMngrObj.GET("thread.id")>
+  [ 66] extcall 127 ............................. <value(pVarMngrObj.GET("thread.id"))>
+  [ 68] pusharglist 1 ........................... <value(pVarMngrObj.GET("thread.id"))>
+  [ 70] extcall 55 .............................. <listp(value(pVarMngrObj.GET("thread.id")))>
+  [ 72] jmpifz [ 90] ............................ if listp(value(pVarMngrObj.GET("thread.id"))) then / else
+  [ 75] getprop 798 ............................. <pVarMngrObj>
+  [ 78] pushcons 5 .............................. <"thread.id">
+  [ 80] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [ 82] objcall 411 ............................. <pVarMngrObj.GetValue("thread.id")>
+  [ 85] setlocal 0 .............................. tThreadKeys = pVarMngrObj.GetValue("thread.id")
+  [ 87] jmp [104]
+  [ 90] getprop 798 ............................. <pVarMngrObj>
+  [ 93] pushcons 5 .............................. <"thread.id">
+  [ 95] pusharglist 2 ........................... <pVarMngrObj, "thread.id">
+  [ 97] objcall 104 ............................. <pVarMngrObj.GET("thread.id")>
+  [ 99] pusharglist 1 ........................... <[pVarMngrObj.GET("thread.id")]>
+  [101] pushlist ................................ <[pVarMngrObj.GET("thread.id")]>
+  [102] setlocal 0 .............................. tThreadKeys = [pVarMngrObj.GET("thread.id")]
+  [104] jmp [112]
+  [107] pushzero ................................ <0>
+  [108] pusharglistnoret 1 ...................... <0>
+  [110] extcall 26 .............................. return 0
+  [112] jmp [153]
+  [115] getparam 1 .............................. <tCastNumOrID>
+  [117] pusharglist 1 ........................... <tCastNumOrID>
+  [119] extcall 48 .............................. <symbolp(tCastNumOrID)>
+  [121] jmpifz [134] ............................ if symbolp(tCastNumOrID) then / else
+  [124] getparam 1 .............................. <tCastNumOrID>
+  [126] pusharglist 1 ........................... <[tCastNumOrID]>
+  [128] pushlist ................................ <[tCastNumOrID]>
+  [129] setlocal 0 .............................. tThreadKeys = [tCastNumOrID]
+  [131] jmp [153]
+  [134] getparam 0 .............................. <me>
+  [136] pushcons 15 ............................. <"Invalid argument:">
+  [138] getparam 1 .............................. <tCastNumOrID>
+  [140] joinpadstr .............................. <"Invalid argument:" && tCastNumOrID>
+  [141] pushsymb 171 ............................ <#closeThread>
+  [143] pushsymb 41 ............................. <#major>
+  [145] pusharglist 4 ........................... <me, "Invalid argument:" && tCastNumOrID, #closeThread, #major>
+  [147] extcall 40 .............................. <error(me, "Invalid argument:" && tCastNumOrID, #closeThread, #major)>
+  [149] pusharglistnoret 1 ...................... <error(me, "Invalid argument:" && tCastNumOrID, #closeThread, #major)>
+  [151] extcall 26 .............................. return error(me, "Invalid argument:" && tCastNumOrID, #closeThread, #major)
+  [153] getlocal 0 .............................. <tThreadKeys>
+  [155] peek 0
+  [157] pusharglist 1
+  [159] extcall 23
+  [161] pushint8 1
+  [163] peek 0
+  [165] peek 2
+  [167] lteq
+  [168] jmpifz [323] ............................ repeat with tID in tThreadKeys
+  [171] peek 2
+  [173] peek 1
+  [175] pusharglist 2
+  [177] extcall 56
+  [179] setlocal 1
+  [181] getprop 797 ............................. <pThreadList>
+  [184] getlocal 1 .............................. <tID>
+  [186] pusharglist 2 ........................... <pThreadList, tID>
+  [188] objcall 56 .............................. <pThreadList[tID]>
+  [190] setlocal 2 .............................. tThread = pThreadList[tID]
+  [192] getlocal 2 .............................. <tThread>
+  [194] pusharglist 1 ........................... <tThread>
+  [196] extcall 21 .............................. <voidp(tThread)>
+  [198] jmpifz [221] ............................ if voidp(tThread) then
+  [201] getparam 0 .............................. <me>
+  [203] pushcons 16 ............................. <"Thread not found:">
+  [205] getlocal 1 .............................. <tID>
+  [207] joinpadstr .............................. <"Thread not found:" && tID>
+  [208] pushsymb 171 ............................ <#closeThread>
+  [210] pushsymb 718 ............................ <#minor>
+  [213] pusharglist 4 ........................... <me, "Thread not found:" && tID, #closeThread, #minor>
+  [215] extcall 40 .............................. <error(me, "Thread not found:" && tID, #closeThread, #minor)>
+  [217] pusharglistnoret 1 ...................... <error(me, "Thread not found:" && tID, #closeThread, #minor)>
+  [219] extcall 26 .............................. return error(me, "Thread not found:" && tID, #closeThread, #minor)
+  [221] pusharglist 0 ........................... <>
+  [223] extcall 107 ............................. <getObjectManager()>
+  [225] setlocal 3 .............................. tObjMgr = getObjectManager()
+  [227] getlocal 2 .............................. <tThread>
+  [229] getobjprop 804 .......................... <tThread.interface>
+  [232] pusharglist 1 ........................... <tThread.interface>
+  [234] extcall 126 ............................. <objectp(tThread.interface)>
+  [236] jmpifz [254] ............................ if objectp(tThread.interface) then
+  [239] getlocal 3 .............................. <tObjMgr>
+  [241] getlocal 2 .............................. <tThread>
+  [243] getchainedprop 804 ...................... <tThread.interface>
+  [246] pusharglist 1 ........................... <tThread.interface>
+  [248] objcall 2 ............................... <tThread.interface.getID()>
+  [250] pusharglistnoret 2 ...................... <tObjMgr, tThread.interface.getID()>
+  [252] objcall 138 ............................. tObjMgr.Remove(tThread.interface.getID())
+  [254] getlocal 2 .............................. <tThread>
+  [256] getobjprop 805 .......................... <tThread.component>
+  [259] pusharglist 1 ........................... <tThread.component>
+  [261] extcall 126 ............................. <objectp(tThread.component)>
+  [263] jmpifz [281] ............................ if objectp(tThread.component) then
+  [266] getlocal 3 .............................. <tObjMgr>
+  [268] getlocal 2 .............................. <tThread>
+  [270] getchainedprop 805 ...................... <tThread.component>
+  [273] pusharglist 1 ........................... <tThread.component>
+  [275] objcall 2 ............................... <tThread.component.getID()>
+  [277] pusharglistnoret 2 ...................... <tObjMgr, tThread.component.getID()>
+  [279] objcall 138 ............................. tObjMgr.Remove(tThread.component.getID())
+  [281] getlocal 2 .............................. <tThread>
+  [283] getobjprop 707 .......................... <tThread.handler>
+  [286] pusharglist 1 ........................... <tThread.handler>
+  [288] extcall 126 ............................. <objectp(tThread.handler)>
+  [290] jmpifz [308] ............................ if objectp(tThread.handler) then
+  [293] getlocal 3 .............................. <tObjMgr>
+  [295] getlocal 2 .............................. <tThread>
+  [297] getchainedprop 707 ...................... <tThread.handler>
+  [300] pusharglist 1 ........................... <tThread.handler>
+  [302] objcall 2 ............................... <tThread.handler.getID()>
+  [304] pusharglistnoret 2 ...................... <tObjMgr, tThread.handler.getID()>
+  [306] objcall 138 ............................. tObjMgr.Remove(tThread.handler.getID())
+  [308] getprop 797 ............................. <pThreadList>
+  [311] getlocal 1 .............................. <tID>
+  [313] pusharglistnoret 2 ...................... <pThreadList, tID>
+  [315] objcall 706 ............................. pThreadList.deleteProp(tID)
+  [318] pushint8 1
+  [320] add
+  [321] endrepeat [163]
+  [323] pop 3
+  [325] pushint8 1 .............................. <1>
+  [327] pusharglistnoret 1 ...................... <1>
+  [329] extcall 26 .............................. return 1
+  [331] ret
+end
+
+on closeAll me
+  [  0] getprop 797 ............................. <pThreadList>
+  [  3] getobjprop 23 ........................... <pThreadList.count>
+  [  5] setlocal 0
+  [  7] getlocal 0
+  [  9] pushint8 1 .............................. <1>
+  [ 11] gteq
+  [ 12] jmpifz [ 39] ............................ repeat with i = pThreadList.count down to 1
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getprop 797 ............................. <pThreadList>
+  [ 20] getlocal 0 .............................. <i>
+  [ 22] pusharglist 2 ........................... <pThreadList, i>
+  [ 24] objcall 24 .............................. <pThreadList.getPropAt(i)>
+  [ 26] pusharglistnoret 2 ...................... <me, pThreadList.getPropAt(i)>
+  [ 28] objcall 171 ............................. me.closeThread(pThreadList.getPropAt(i))
+  [ 30] pushint8 -1
+  [ 32] getlocal 0
+  [ 34] add
+  [ 35] setlocal 0
+  [ 37] endrepeat [  7]
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] pusharglistnoret 1 ...................... <1>
+  [ 43] extcall 26 .............................. return 1
+  [ 45] ret
+end
+
+on print me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getprop 797 ............................. <pThreadList>
+  [  9] getobjprop 23 ........................... <pThreadList.count>
+  [ 11] lteq
+  [ 12] jmpifz [ 38] ............................ repeat with i = 1 to pThreadList.count
+  [ 15] getprop 797 ............................. <pThreadList>
+  [ 18] getlocal 0 .............................. <i>
+  [ 20] pusharglist 2 ........................... <pThreadList, i>
+  [ 22] objcall 24 .............................. <pThreadList.getPropAt(i)>
+  [ 24] pusharglistnoret 1 ...................... <pThreadList.getPropAt(i)>
+  [ 26] extcall 690 ............................. put pThreadList.getPropAt(i)
+  [ 29] pushint8 1
+  [ 31] getlocal 0
+  [ 33] add
+  [ 34] setlocal 0
+  [ 36] endrepeat [  4]
+  [ 38] ret
+end
+
+on buildThreadObj me, tID, tClassList, tThreadObj
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 33 .............................. <VOID>
+  [  4] setlocal 0 .............................. tObject = VOID
+  [  6] pusharglist 0 ........................... <>
+  [  8] extcall 33 .............................. <VOID>
+  [ 10] setlocal 1 .............................. tTemp = VOID
+  [ 12] getprop 800 ............................. <pObjBaseCls>
+  [ 15] pusharglist 1 ........................... <pObjBaseCls>
+  [ 17] objcall 129 ............................. <pObjBaseCls.new()>
+  [ 19] setlocal 2 .............................. tBase = pObjBaseCls.new()
+  [ 21] getlocal 2 .............................. <tBase>
+  [ 23] pusharglistnoret 1 ...................... <tBase>
+  [ 25] objcall 130 ............................. tBase.construct()
+  [ 27] getlocal 2 .............................. <tBase>
+  [ 29] pushsymb 709 ............................ <#ancestor>
+  [ 32] getparam 3 .............................. <tThreadObj>
+  [ 34] pusharglistnoret 3 ...................... <tBase, #ancestor, tThreadObj>
+  [ 36] objcall 25 .............................. tBase[#ancestor] = tThreadObj
+  [ 38] getlocal 2 .............................. <tBase>
+  [ 40] getparam 1 .............................. <tID>
+  [ 42] pusharglistnoret 2 ...................... <tBase, tID>
+  [ 44] objcall 3 ............................... tBase.setID(tID)
+  [ 46] pusharglist 0 ........................... <>
+  [ 48] extcall 90 .............................. <getResourceManager()>
+  [ 50] setlocal 3 .............................. tResMgr = getResourceManager()
+  [ 52] pusharglist 0 ........................... <>
+  [ 54] extcall 107 ............................. <getObjectManager()>
+  [ 56] setlocal 4 .............................. tObjMgr = getObjectManager()
+  [ 58] getlocal 4 .............................. <tObjMgr>
+  [ 60] getparam 1 .............................. <tID>
+  [ 62] getlocal 2 .............................. <tBase>
+  [ 64] pusharglistnoret 3 ...................... <tObjMgr, tID, tBase>
+  [ 66] objcall 111 ............................. tObjMgr.registerObject(tID, tBase)
+  [ 68] getparam 2 .............................. <tClassList>
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] getlocal 2 .............................. <tBase>
+  [ 74] pusharglistnoret 3 ...................... <tClassList, 1, tBase>
+  [ 76] objcall 573 ............................. tClassList.addAt(1, tBase)
+  [ 79] getparam 2 .............................. <tClassList>
+  [ 81] peek 0
+  [ 83] pusharglist 1
+  [ 85] extcall 23
+  [ 87] pushint8 1
+  [ 89] peek 0
+  [ 91] peek 2
+  [ 93] lteq
+  [ 94] jmpifz [244] ............................ repeat with tClass in tClassList
+  [ 97] peek 2
+  [ 99] peek 1
+  [101] pusharglist 2
+  [103] extcall 56
+  [105] setlocal 5
+  [107] getlocal 5 .............................. <tClass>
+  [109] pusharglist 1 ........................... <tClass>
+  [111] extcall 126 ............................. <objectp(tClass)>
+  [113] jmpifz [126] ............................ if objectp(tClass) then / else
+  [116] getlocal 5 .............................. <tClass>
+  [118] setlocal 0 .............................. tObject = tClass
+  [120] pushzero ................................ <0>
+  [121] setlocal 6 .............................. tInitFlag = 0
+  [123] jmp [195]
+  [126] getlocal 3 .............................. <tResMgr>
+  [128] getlocal 5 .............................. <tClass>
+  [130] pusharglist 2 ........................... <tResMgr, tClass>
+  [132] objcall 54 .............................. <tResMgr.getmemnum(tClass)>
+  [134] setlocal 7 .............................. tMemNum = tResMgr.getmemnum(tClass)
+  [136] getlocal 7 .............................. <tMemNum>
+  [138] pushint8 1 .............................. <1>
+  [140] lt ...................................... <tMemNum < 1>
+  [141] jmpifz [172] ............................ if tMemNum < 1 then
+  [144] getlocal 4 .............................. <tObjMgr>
+  [146] getparam 1 .............................. <tID>
+  [148] pusharglistnoret 2 ...................... <tObjMgr, tID>
+  [150] objcall 112 ............................. tObjMgr.unregisterObject(tID)
+  [152] getparam 0 .............................. <me>
+  [154] pushcons 17 ............................. <"Script not found:">
+  [156] getlocal 7 .............................. <tMemNum>
+  [158] joinpadstr .............................. <"Script not found:" && tMemNum>
+  [159] pushsymb 796 ............................ <#buildThreadObj>
+  [162] pushsymb 41 ............................. <#major>
+  [164] pusharglist 4 ........................... <me, "Script not found:" && tMemNum, #buildThreadObj, #major>
+  [166] extcall 40 .............................. <error(me, "Script not found:" && tMemNum, #buildThreadObj, #major)>
+  [168] pusharglistnoret 1 ...................... <error(me, "Script not found:" && tMemNum, #buildThreadObj, #major)>
+  [170] extcall 26 .............................. return error(me, "Script not found:" && tMemNum, #buildThreadObj, #major)
+  [172] getlocal 7 .............................. <tMemNum>
+  [174] pusharglist 1 ........................... <tMemNum>
+  [176] extcall 84 .............................. <script(tMemNum)>
+  [178] pusharglist 1 ........................... <script(tMemNum)>
+  [180] objcall 129 ............................. <script(tMemNum).new()>
+  [182] setlocal 0 .............................. tObject = script(tMemNum).new()
+  [184] getlocal 0 .............................. <tObject>
+  [186] pushsymb 130 ............................ <#construct>
+  [188] pusharglist 2 ........................... <tObject, #construct>
+  [190] objcall 707 ............................. <tObject.handler(#construct)>
+  [193] setlocal 6 .............................. tInitFlag = tObject.handler(#construct)
+  [195] getlocal 0 .............................. <tObject>
+  [197] pushsymb 709 ............................ <#ancestor>
+  [200] getlocal 1 .............................. <tTemp>
+  [202] pusharglistnoret 3 ...................... <tObject, #ancestor, tTemp>
+  [204] objcall 25 .............................. tObject[#ancestor] = tTemp
+  [206] getlocal 0 .............................. <tObject>
+  [208] setlocal 1 .............................. tTemp = tObject
+  [210] getlocal 4 .............................. <tObjMgr>
+  [212] getparam 1 .............................. <tID>
+  [214] pusharglistnoret 2 ...................... <tObjMgr, tID>
+  [216] objcall 112 ............................. tObjMgr.unregisterObject(tID)
+  [218] getlocal 4 .............................. <tObjMgr>
+  [220] getparam 1 .............................. <tID>
+  [222] getlocal 0 .............................. <tObject>
+  [224] pusharglistnoret 3 ...................... <tObjMgr, tID, tObject>
+  [226] objcall 111 ............................. tObjMgr.registerObject(tID, tObject)
+  [228] getlocal 6 .............................. <tInitFlag>
+  [230] jmpifz [239] ............................ if tInitFlag then
+  [233] getlocal 0 .............................. <tObject>
+  [235] pusharglistnoret 1 ...................... <tObject>
+  [237] objcall 130 ............................. tObject.construct()
+  [239] pushint8 1
+  [241] add
+  [242] endrepeat [ 89]
+  [244] pop 3
+  [246] getlocal 0 .............................. <tObject>
+  [248] pusharglistnoret 1 ...................... <tObject>
+  [250] extcall 26 .............................. return tObject
+  [252] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

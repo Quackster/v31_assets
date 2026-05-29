@@ -1,0 +1,1209 @@
+property pFontData, pTextMem, pNeedFill, pTextRenderMode, pUnderliningDisabled, pDontProfile
+
+on prepare me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] setobjprop 1716 ......................... me.pOffX = 0
+  [  6] getparam 0 .............................. <me>
+  [  8] pushzero ................................ <0>
+  [  9] setobjprop 1717 ......................... me.pOffY = 0
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushsymb 1696 ........................... <#pProps>
+  [ 19] pushsymb 44 ............................. <#width>
+  [ 21] pusharglist 3 ........................... <me, #pProps, #width>
+  [ 23] objcall 315 ............................. <me.pProps[#width]>
+  [ 26] setobjprop 1718 ......................... me.pOwnW = me.pProps[#width]
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pushsymb 1696 ........................... <#pProps>
+  [ 36] pushsymb 45 ............................. <#height>
+  [ 38] pusharglist 3 ........................... <me, #pProps, #height>
+  [ 40] objcall 315 ............................. <me.pProps[#height]>
+  [ 43] setobjprop 1719 ......................... me.pOwnH = me.pProps[#height]
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pusharglist 0 ........................... <[]>
+  [ 50] pushlist ................................ <[]>
+  [ 51] setobjprop 1720 ......................... me.pScrolls = []
+  [ 54] getparam 0 .............................. <me>
+  [ 56] pushsymb 1696 ........................... <#pProps>
+  [ 59] pushsymb 1667 ........................... <#style>
+  [ 62] pusharglist 3 ........................... <me, #pProps, #style>
+  [ 64] objcall 315 ............................. <me.pProps[#style]>
+  [ 67] pushsymb 1144 ........................... <#unique>
+  [ 70] eq ...................................... <me.pProps[#style] = #unique>
+  [ 71] jmpifz [ 89] ............................ if me.pProps[#style] = #unique then / else
+  [ 74] getparam 0 .............................. <me>
+  [ 76] pushzero ................................ <0>
+  [ 77] setobjprop 1722 ......................... me.pOwnX = 0
+  [ 80] getparam 0 .............................. <me>
+  [ 82] pushzero ................................ <0>
+  [ 83] setobjprop 1723 ......................... me.pOwnY = 0
+  [ 86] jmp [125]
+  [ 89] getparam 0 .............................. <me>
+  [ 91] getparam 0 .............................. <me>
+  [ 93] pushsymb 1696 ........................... <#pProps>
+  [ 96] pushsymb 550 ............................ <#locH>
+  [ 99] pusharglist 3 ........................... <me, #pProps, #locH>
+  [101] objcall 315 ............................. <me.pProps[#locH]>
+  [104] setobjprop 1722 ......................... me.pOwnX = me.pProps[#locH]
+  [107] getparam 0 .............................. <me>
+  [109] getparam 0 .............................. <me>
+  [111] pushsymb 1696 ........................... <#pProps>
+  [114] pushsymb 551 ............................ <#locV>
+  [117] pusharglist 3 ........................... <me, #pProps, #locV>
+  [119] objcall 315 ............................. <me.pProps[#locV]>
+  [122] setobjprop 1723 ......................... me.pOwnY = me.pProps[#locV]
+  [125] pusharglist 0 ........................... <[:]>
+  [127] pushproplist ............................ <[:]>
+  [128] setprop 1731 ............................ pFontData = [:]
+  [131] getprop 1731 ............................ <pFontData>
+  [134] pushsymb 643 ............................ <#color>
+  [137] getparam 0 .............................. <me>
+  [139] pushsymb 1696 ........................... <#pProps>
+  [142] pushsymb 1486 ........................... <#txtColor>
+  [145] pusharglist 3 ........................... <me, #pProps, #txtColor>
+  [147] objcall 315 ............................. <me.pProps[#txtColor]>
+  [150] pusharglistnoret 3 ...................... <pFontData, #color, me.pProps[#txtColor]>
+  [152] objcall 25 .............................. pFontData[#color] = me.pProps[#txtColor]
+  [154] getprop 1731 ............................ <pFontData>
+  [157] pushsymb 1488 ........................... <#bgColor>
+  [160] getparam 0 .............................. <me>
+  [162] pushsymb 1696 ........................... <#pProps>
+  [165] pushsymb 1487 ........................... <#txtBgColor>
+  [168] pusharglist 3 ........................... <me, #pProps, #txtBgColor>
+  [170] objcall 315 ............................. <me.pProps[#txtBgColor]>
+  [173] pusharglistnoret 3 ...................... <pFontData, #bgColor, me.pProps[#txtBgColor]>
+  [175] objcall 25 .............................. pFontData[#bgColor] = me.pProps[#txtBgColor]
+  [177] getprop 1731 ............................ <pFontData>
+  [180] pushsymb 561 ............................ <#key>
+  [183] getparam 0 .............................. <me>
+  [185] pushsymb 1696 ........................... <#pProps>
+  [188] pushsymb 561 ............................ <#key>
+  [191] pusharglist 3 ........................... <me, #pProps, #key>
+  [193] objcall 315 ............................. <me.pProps[#key]>
+  [196] pusharglistnoret 3 ...................... <pFontData, #key, me.pProps[#key]>
+  [198] objcall 25 .............................. pFontData[#key] = me.pProps[#key]
+  [200] getprop 1731 ............................ <pFontData>
+  [203] pushsymb 638 ............................ <#wordWrap>
+  [206] getparam 0 .............................. <me>
+  [208] pushsymb 1696 ........................... <#pProps>
+  [211] pushsymb 638 ............................ <#wordWrap>
+  [214] pusharglist 3 ........................... <me, #pProps, #wordWrap>
+  [216] objcall 315 ............................. <me.pProps[#wordWrap]>
+  [219] pusharglistnoret 3 ...................... <pFontData, #wordWrap, me.pProps[#wordWrap]>
+  [221] objcall 25 .............................. pFontData[#wordWrap] = me.pProps[#wordWrap]
+  [223] getprop 1731 ............................ <pFontData>
+  [226] pushsymb 517 ............................ <#alignment>
+  [229] getparam 0 .............................. <me>
+  [231] pushsymb 1696 ........................... <#pProps>
+  [234] pushsymb 517 ............................ <#alignment>
+  [237] pusharglist 3 ........................... <me, #pProps, #alignment>
+  [239] objcall 315 ............................. <me.pProps[#alignment]>
+  [242] pusharglist 1 ........................... <me.pProps[#alignment]>
+  [244] extcall 616 ............................. <symbol(me.pProps[#alignment])>
+  [247] pusharglistnoret 3 ...................... <pFontData, #alignment, symbol(me.pProps[#alignment])>
+  [249] objcall 25 .............................. pFontData[#alignment] = symbol(me.pProps[#alignment])
+  [251] getprop 1731 ............................ <pFontData>
+  [254] pushsymb 640 ............................ <#font>
+  [257] getparam 0 .............................. <me>
+  [259] pushsymb 1696 ........................... <#pProps>
+  [262] pushsymb 640 ............................ <#font>
+  [265] pusharglist 3 ........................... <me, #pProps, #font>
+  [267] objcall 315 ............................. <me.pProps[#font]>
+  [270] pusharglistnoret 3 ...................... <pFontData, #font, me.pProps[#font]>
+  [272] objcall 25 .............................. pFontData[#font] = me.pProps[#font]
+  [274] getprop 1731 ............................ <pFontData>
+  [277] pushsymb 642 ............................ <#fontSize>
+  [280] getparam 0 .............................. <me>
+  [282] pushsymb 1696 ........................... <#pProps>
+  [285] pushsymb 642 ............................ <#fontSize>
+  [288] pusharglist 3 ........................... <me, #pProps, #fontSize>
+  [290] objcall 315 ............................. <me.pProps[#fontSize]>
+  [293] pusharglistnoret 3 ...................... <pFontData, #fontSize, me.pProps[#fontSize]>
+  [295] objcall 25 .............................. pFontData[#fontSize] = me.pProps[#fontSize]
+  [297] getprop 1731 ............................ <pFontData>
+  [300] pushsymb 641 ............................ <#fontStyle>
+  [303] getparam 0 .............................. <me>
+  [305] pushsymb 1696 ........................... <#pProps>
+  [308] pushsymb 641 ............................ <#fontStyle>
+  [311] pusharglist 3 ........................... <me, #pProps, #fontStyle>
+  [313] objcall 315 ............................. <me.pProps[#fontStyle]>
+  [316] pusharglistnoret 3 ...................... <pFontData, #fontStyle, me.pProps[#fontStyle]>
+  [318] objcall 25 .............................. pFontData[#fontStyle] = me.pProps[#fontStyle]
+  [320] getparam 0 .............................. <me>
+  [322] pushsymb 1696 ........................... <#pProps>
+  [325] pushsymb 522 ............................ <#fixedLineSpace>
+  [328] pusharglist 3 ........................... <me, #pProps, #fixedLineSpace>
+  [330] objcall 315 ............................. <me.pProps[#fixedLineSpace]>
+  [333] pusharglist 1 ........................... <me.pProps[#fixedLineSpace]>
+  [335] extcall 752 ............................. <integerp(me.pProps[#fixedLineSpace])>
+  [338] jmpifz [426] ............................ if integerp(me.pProps[#fixedLineSpace]) then / else
+  [341] getparam 0 .............................. <me>
+  [343] pushsymb 1696 ........................... <#pProps>
+  [346] pushsymb 522 ............................ <#fixedLineSpace>
+  [349] pusharglist 3 ........................... <me, #pProps, #fixedLineSpace>
+  [351] objcall 315 ............................. <me.pProps[#fixedLineSpace]>
+  [354] getparam 0 .............................. <me>
+  [356] pushsymb 1696 ........................... <#pProps>
+  [359] pushsymb 642 ............................ <#fontSize>
+  [362] pusharglist 3 ........................... <me, #pProps, #fontSize>
+  [364] objcall 315 ............................. <me.pProps[#fontSize]>
+  [367] eq ...................................... <me.pProps[#fixedLineSpace] = me.pProps[#fontSize]>
+  [368] jmpifz [400] ............................ if me.pProps[#fixedLineSpace] = me.pProps[#fontSize] then
+  [371] getparam 0 .............................. <me>
+  [373] pushsymb 1696 ........................... <#pProps>
+  [376] pushsymb 522 ............................ <#fixedLineSpace>
+  [379] getparam 0 .............................. <me>
+  [381] pushsymb 1696 ........................... <#pProps>
+  [384] pushsymb 522 ............................ <#fixedLineSpace>
+  [387] pusharglist 3 ........................... <me, #pProps, #fixedLineSpace>
+  [389] objcall 315 ............................. <me.pProps[#fixedLineSpace]>
+  [392] pushint8 1 .............................. <1>
+  [394] add ..................................... <me.pProps[#fixedLineSpace] + 1>
+  [395] pusharglistnoret 4 ...................... <me, #pProps, #fixedLineSpace, me.pProps[#fixedLineSpace] + 1>
+  [397] objcall 1044 ............................ me.pProps[#fixedLineSpace] = me.pProps[#fixedLineSpace] + 1
+  [400] getprop 1731 ............................ <pFontData>
+  [403] pushsymb 522 ............................ <#fixedLineSpace>
+  [406] getparam 0 .............................. <me>
+  [408] pushsymb 1696 ........................... <#pProps>
+  [411] pushsymb 522 ............................ <#fixedLineSpace>
+  [414] pusharglist 3 ........................... <me, #pProps, #fixedLineSpace>
+  [416] objcall 315 ............................. <me.pProps[#fixedLineSpace]>
+  [419] pusharglistnoret 3 ...................... <pFontData, #fixedLineSpace, me.pProps[#fixedLineSpace]>
+  [421] objcall 25 .............................. pFontData[#fixedLineSpace] = me.pProps[#fixedLineSpace]
+  [423] jmp [452]
+  [426] getprop 1731 ............................ <pFontData>
+  [429] pushsymb 522 ............................ <#fixedLineSpace>
+  [432] getparam 0 .............................. <me>
+  [434] pushsymb 1696 ........................... <#pProps>
+  [437] pushsymb 642 ............................ <#fontSize>
+  [440] pusharglist 3 ........................... <me, #pProps, #fontSize>
+  [442] objcall 315 ............................. <me.pProps[#fontSize]>
+  [445] pushint8 1 .............................. <1>
+  [447] add ..................................... <me.pProps[#fontSize] + 1>
+  [448] pusharglistnoret 3 ...................... <pFontData, #fixedLineSpace, me.pProps[#fontSize] + 1>
+  [450] objcall 25 .............................. pFontData[#fixedLineSpace] = me.pProps[#fontSize] + 1
+  [452] getprop 1731 ............................ <pFontData>
+  [455] pushsymb 561 ............................ <#key>
+  [458] pusharglist 2 ........................... <pFontData, #key>
+  [460] objcall 56 .............................. <pFontData[#key]>
+  [462] pusharglist 1 ........................... <pFontData[#key]>
+  [464] extcall 21 .............................. <voidp(pFontData[#key])>
+  [466] jmpifz [481] ............................ if voidp(pFontData[#key]) then
+  [469] getprop 1731 ............................ <pFontData>
+  [472] pushsymb 561 ............................ <#key>
+  [475] pushcons 0 .............................. <EMPTY>
+  [477] pusharglistnoret 3 ...................... <pFontData, #key, EMPTY>
+  [479] objcall 25 .............................. pFontData[#key] = EMPTY
+  [481] getprop 1731 ............................ <pFontData>
+  [484] pushsymb 1488 ........................... <#bgColor>
+  [487] pusharglist 2 ........................... <pFontData, #bgColor>
+  [489] objcall 56 .............................. <pFontData[#bgColor]>
+  [491] pushint16 255 ........................... <255>
+  [494] pushint16 255 ........................... <255>
+  [497] pushint16 255 ........................... <255>
+  [500] pusharglist 3 ........................... <255, 255, 255>
+  [502] extcall 622 ............................. <rgb(255, 255, 255)>
+  [505] nteq .................................... <pFontData[#bgColor] <> rgb(255, 255, 255)>
+  [506] jmpifz [517] ............................ if pFontData[#bgColor] <> rgb(255, 255, 255) then / else
+  [509] pushint8 1 .............................. <1>
+  [511] setprop 1732 ............................ pNeedFill = 1
+  [514] jmp [521]
+  [517] pushzero ................................ <0>
+  [518] setprop 1732 ............................ pNeedFill = 0
+  [521] pushcons 1 .............................. <"text.render.compatibility.mode">
+  [523] pusharglist 1 ........................... <"text.render.compatibility.mode">
+  [525] extcall 405 ............................. <variableExists("text.render.compatibility.mode")>
+  [528] jmpifz [544] ............................ if variableExists("text.render.compatibility.mode") then / else
+  [531] pushcons 1 .............................. <"text.render.compatibility.mode">
+  [533] pusharglist 1 ........................... <"text.render.compatibility.mode">
+  [535] extcall 399 ............................. <getVariable("text.render.compatibility.mode")>
+  [538] setprop 1733 ............................ pTextRenderMode = getVariable("text.render.compatibility.mode")
+  [541] jmp [549]
+  [544] pushint8 1 .............................. <1>
+  [546] setprop 1733 ............................ pTextRenderMode = 1
+  [549] pushcons 2 .............................. <"text.underlining.disabled">
+  [551] pusharglist 1 ........................... <"text.underlining.disabled">
+  [553] extcall 405 ............................. <variableExists("text.underlining.disabled")>
+  [556] jmpifz [572] ............................ if variableExists("text.underlining.disabled") then / else
+  [559] pushcons 2 .............................. <"text.underlining.disabled">
+  [561] pusharglist 1 ........................... <"text.underlining.disabled">
+  [563] extcall 399 ............................. <getVariable("text.underlining.disabled")>
+  [566] setprop 1734 ............................ pUnderliningDisabled = getVariable("text.underlining.disabled")
+  [569] jmp [576]
+  [572] pushzero ................................ <0>
+  [573] setprop 1734 ............................ pUnderliningDisabled = 0
+  [576] getparam 0 .............................. <me>
+  [578] getprop 1731 ............................ <pFontData>
+  [581] pusharglistnoret 2 ...................... <me, pFontData>
+  [583] objcall 1729 ............................ me.initResources(pFontData)
+  [586] getparam 0 .............................. <me>
+  [588] pusharglistnoret 1 ...................... <me>
+  [590] objcall 1480 ............................ me.setProfiling()
+  [593] getparam 0 .............................. <me>
+  [595] pusharglist 1 ........................... <me>
+  [597] objcall 1730 ............................ <me.createImgFromTxt()>
+  [600] pusharglistnoret 1 ...................... <me.createImgFromTxt()>
+  [602] extcall 26 .............................. return me.createImgFromTxt()
+  [604] ret
+end
+
+on setProfiling
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] pusharglist 1 ........................... <pDontProfile>
+  [  5] extcall 21 .............................. <voidp(pDontProfile)>
+  [  7] jmpifz [ 43] ............................ if voidp(pDontProfile) then
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] setprop 701 ............................. pDontProfile = 1
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 107 ............................. <getObjectManager()>
+  [ 19] pushsymb 407 ............................ <#variable_manager>
+  [ 22] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [ 24] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 26] jmpifz [ 43] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 29] pushcons 3 .............................. <"profile.fields.enabled">
+  [ 31] pusharglist 1 ........................... <"profile.fields.enabled">
+  [ 33] extcall 405 ............................. <variableExists("profile.fields.enabled")>
+  [ 36] jmpifz [ 43] ............................ if variableExists("profile.fields.enabled") then
+  [ 39] pushzero ................................ <0>
+  [ 40] setprop 701 ............................. pDontProfile = 0
+  [ 43] ret
+end
+
+on setText me, tText
+  [  0] getparam 1 .............................. <tText>
+  [  2] pusharglist 1 ........................... <tText>
+  [  4] extcall 639 ............................. <string(tText)>
+  [  7] setparam 1 .............................. tText = string(tText)
+  [  9] getprop 1731 ............................ <pFontData>
+  [ 12] pushsymb 560 ............................ <#text>
+  [ 15] getparam 1 .............................. <tText>
+  [ 17] pusharglistnoret 3 ...................... <pFontData, #text, tText>
+  [ 19] objcall 25 .............................. pFontData[#text] = tText
+  [ 21] getparam 0 .............................. <me>
+  [ 23] getobjprop 1722 ......................... <me.pOwnX>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getobjprop 1723 ......................... <me.pOwnY>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] getobjprop 1722 ......................... <me.pOwnX>
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getobjprop 1718 ......................... <me.pOwnW>
+  [ 41] add ..................................... <me.pOwnX + me.pOwnW>
+  [ 42] getparam 0 .............................. <me>
+  [ 44] getobjprop 1723 ......................... <me.pOwnY>
+  [ 47] getparam 0 .............................. <me>
+  [ 49] getobjprop 1719 ......................... <me.pOwnH>
+  [ 52] add ..................................... <me.pOwnY + me.pOwnH>
+  [ 53] pusharglist 4 ........................... <me.pOwnX, me.pOwnY, me.pOwnX + me.pOwnW, me.pOwnY + me.pOwnH>
+  [ 55] extcall 601 ............................. <rect(me.pOwnX, me.pOwnY, me.pOwnX + me.pOwnW, me.pOwnY + me.pOwnH)>
+  [ 58] setlocal 0 .............................. tRect = rect(me.pOwnX, me.pOwnY, me.pOwnX + me.pOwnW, me.pOwnY + me.pOwnH)
+  [ 60] getparam 0 .............................. <me>
+  [ 62] getchainedprop 510 ...................... <me.pBuffer>
+  [ 65] getchainedprop 546 ...................... <me.pBuffer.image>
+  [ 68] getlocal 0 .............................. <tRect>
+  [ 70] pushint16 255 ........................... <255>
+  [ 73] pushint16 255 ........................... <255>
+  [ 76] pushint16 255 ........................... <255>
+  [ 79] pusharglist 3 ........................... <255, 255, 255>
+  [ 81] extcall 622 ............................. <rgb(255, 255, 255)>
+  [ 84] pusharglistnoret 3 ...................... <me.pBuffer.image, tRect, rgb(255, 255, 255)>
+  [ 86] objcall 1724 ............................ me.pBuffer.image.fill(tRect, rgb(255, 255, 255))
+  [ 89] getparam 0 .............................. <me>
+  [ 91] pusharglistnoret 1 ...................... <me>
+  [ 93] objcall 1730 ............................ me.createImgFromTxt()
+  [ 96] getparam 0 .............................. <me>
+  [ 98] pusharglistnoret 1 ...................... <me>
+  [100] objcall 492 ............................. me.render()
+  [103] getparam 0 .............................. <me>
+  [105] pusharglistnoret 1 ...................... <me>
+  [107] objcall 1707 ............................ me.registerScroll()
+  [110] pushint8 1 .............................. <1>
+  [112] pusharglistnoret 1 ...................... <1>
+  [114] extcall 26 .............................. return 1
+  [116] ret
+end
+
+on getText me
+  [  0] getprop 1731 ............................ <pFontData>
+  [  3] pushsymb 560 ............................ <#text>
+  [  6] pusharglist 2 ........................... <pFontData, #text>
+  [  8] objcall 56 .............................. <pFontData[#text]>
+  [ 10] pusharglistnoret 1 ...................... <pFontData[#text]>
+  [ 12] extcall 26 .............................. return pFontData[#text]
+  [ 14] ret
+end
+
+on setFont me, tStruct
+  [  0] getprop 1731 ............................ <pFontData>
+  [  3] getparam 1 .............................. <tStruct>
+  [  5] pushsymb 640 ............................ <#font>
+  [  8] pusharglist 2 ........................... <tStruct, #font>
+  [ 10] objcall 32 .............................. <tStruct.getaProp(#font)>
+  [ 12] setobjprop 640 .......................... pFontData.font = tStruct.getaProp(#font)
+  [ 15] getprop 1731 ............................ <pFontData>
+  [ 18] getparam 1 .............................. <tStruct>
+  [ 20] pushsymb 641 ............................ <#fontStyle>
+  [ 23] pusharglist 2 ........................... <tStruct, #fontStyle>
+  [ 25] objcall 32 .............................. <tStruct.getaProp(#fontStyle)>
+  [ 27] setobjprop 641 .......................... pFontData.fontStyle = tStruct.getaProp(#fontStyle)
+  [ 30] getprop 1731 ............................ <pFontData>
+  [ 33] getparam 1 .............................. <tStruct>
+  [ 35] pushsymb 642 ............................ <#fontSize>
+  [ 38] pusharglist 2 ........................... <tStruct, #fontSize>
+  [ 40] objcall 32 .............................. <tStruct.getaProp(#fontSize)>
+  [ 42] setobjprop 642 .......................... pFontData.fontSize = tStruct.getaProp(#fontSize)
+  [ 45] getprop 1731 ............................ <pFontData>
+  [ 48] getparam 1 .............................. <tStruct>
+  [ 50] pushsymb 643 ............................ <#color>
+  [ 53] pusharglist 2 ........................... <tStruct, #color>
+  [ 55] objcall 32 .............................. <tStruct.getaProp(#color)>
+  [ 57] setobjprop 643 .......................... pFontData.color = tStruct.getaProp(#color)
+  [ 60] getprop 1731 ............................ <pFontData>
+  [ 63] getparam 1 .............................. <tStruct>
+  [ 65] pushsymb 1600 ........................... <#lineHeight>
+  [ 68] pusharglist 2 ........................... <tStruct, #lineHeight>
+  [ 70] objcall 32 .............................. <tStruct.getaProp(#lineHeight)>
+  [ 72] setobjprop 522 .......................... pFontData.fixedLineSpace = tStruct.getaProp(#lineHeight)
+  [ 75] getparam 0 .............................. <me>
+  [ 77] getobjprop 1722 ......................... <me.pOwnX>
+  [ 80] getparam 0 .............................. <me>
+  [ 82] getobjprop 1723 ......................... <me.pOwnY>
+  [ 85] getparam 0 .............................. <me>
+  [ 87] getobjprop 1722 ......................... <me.pOwnX>
+  [ 90] getparam 0 .............................. <me>
+  [ 92] getobjprop 1718 ......................... <me.pOwnW>
+  [ 95] add ..................................... <me.pOwnX + me.pOwnW>
+  [ 96] getparam 0 .............................. <me>
+  [ 98] getobjprop 1723 ......................... <me.pOwnY>
+  [101] getparam 0 .............................. <me>
+  [103] getobjprop 1719 ......................... <me.pOwnH>
+  [106] add ..................................... <me.pOwnY + me.pOwnH>
+  [107] pusharglist 4 ........................... <me.pOwnX, me.pOwnY, me.pOwnX + me.pOwnW, me.pOwnY + me.pOwnH>
+  [109] extcall 601 ............................. <rect(me.pOwnX, me.pOwnY, me.pOwnX + me.pOwnW, me.pOwnY + me.pOwnH)>
+  [112] setlocal 0 .............................. tRect = rect(me.pOwnX, me.pOwnY, me.pOwnX + me.pOwnW, me.pOwnY + me.pOwnH)
+  [114] getparam 0 .............................. <me>
+  [116] getchainedprop 510 ...................... <me.pBuffer>
+  [119] getchainedprop 546 ...................... <me.pBuffer.image>
+  [122] getlocal 0 .............................. <tRect>
+  [124] pushint16 255 ........................... <255>
+  [127] pushint16 255 ........................... <255>
+  [130] pushint16 255 ........................... <255>
+  [133] pusharglist 3 ........................... <255, 255, 255>
+  [135] extcall 622 ............................. <rgb(255, 255, 255)>
+  [138] pusharglistnoret 3 ...................... <me.pBuffer.image, tRect, rgb(255, 255, 255)>
+  [140] objcall 1724 ............................ me.pBuffer.image.fill(tRect, rgb(255, 255, 255))
+  [143] getparam 0 .............................. <me>
+  [145] pusharglistnoret 1 ...................... <me>
+  [147] objcall 1730 ............................ me.createImgFromTxt()
+  [150] getparam 0 .............................. <me>
+  [152] pusharglistnoret 1 ...................... <me>
+  [154] objcall 492 ............................. me.render()
+  [157] getparam 0 .............................. <me>
+  [159] pusharglistnoret 1 ...................... <me>
+  [161] objcall 1707 ............................ me.registerScroll()
+  [164] pushint8 1 .............................. <1>
+  [166] pusharglistnoret 1 ...................... <1>
+  [168] extcall 26 .............................. return 1
+  [170] ret
+end
+
+on getFont me
+  [  0] pushcons 4 .............................. <"struct.font.empty">
+  [  2] pusharglist 1 ........................... <"struct.font.empty">
+  [  4] extcall 403 ............................. <getStructVariable("struct.font.empty")>
+  [  7] setlocal 0 .............................. tStruct = getStructVariable("struct.font.empty")
+  [  9] getlocal 0 .............................. <tStruct>
+  [ 11] pushsymb 640 ............................ <#font>
+  [ 14] getprop 1731 ............................ <pFontData>
+  [ 17] getobjprop 640 .......................... <pFontData.font>
+  [ 20] pusharglistnoret 3 ...................... <tStruct, #font, pFontData.font>
+  [ 22] objcall 141 ............................. tStruct.setaProp(#font, pFontData.font)
+  [ 24] getlocal 0 .............................. <tStruct>
+  [ 26] pushsymb 641 ............................ <#fontStyle>
+  [ 29] getprop 1731 ............................ <pFontData>
+  [ 32] getobjprop 641 .......................... <pFontData.fontStyle>
+  [ 35] pusharglistnoret 3 ...................... <tStruct, #fontStyle, pFontData.fontStyle>
+  [ 37] objcall 141 ............................. tStruct.setaProp(#fontStyle, pFontData.fontStyle)
+  [ 39] getlocal 0 .............................. <tStruct>
+  [ 41] pushsymb 642 ............................ <#fontSize>
+  [ 44] getprop 1731 ............................ <pFontData>
+  [ 47] getobjprop 642 .......................... <pFontData.fontSize>
+  [ 50] pusharglistnoret 3 ...................... <tStruct, #fontSize, pFontData.fontSize>
+  [ 52] objcall 141 ............................. tStruct.setaProp(#fontSize, pFontData.fontSize)
+  [ 54] getlocal 0 .............................. <tStruct>
+  [ 56] pushsymb 643 ............................ <#color>
+  [ 59] getprop 1731 ............................ <pFontData>
+  [ 62] getobjprop 643 .......................... <pFontData.color>
+  [ 65] pusharglistnoret 3 ...................... <tStruct, #color, pFontData.color>
+  [ 67] objcall 141 ............................. tStruct.setaProp(#color, pFontData.color)
+  [ 69] getlocal 0 .............................. <tStruct>
+  [ 71] pushsymb 1600 ........................... <#lineHeight>
+  [ 74] getprop 1731 ............................ <pFontData>
+  [ 77] getobjprop 522 .......................... <pFontData.fixedLineSpace>
+  [ 80] pusharglistnoret 3 ...................... <tStruct, #lineHeight, pFontData.fixedLineSpace>
+  [ 82] objcall 141 ............................. tStruct.setaProp(#lineHeight, pFontData.fixedLineSpace)
+  [ 84] getlocal 0 .............................. <tStruct>
+  [ 86] pusharglistnoret 1 ...................... <tStruct>
+  [ 88] extcall 26 .............................. return tStruct
+  [ 90] ret
+end
+
+on registerScroll me, tID
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 1720 ......................... <me.pScrolls>
+  [  5] pusharglist 1 ........................... <me.pScrolls>
+  [  7] extcall 21 .............................. <voidp(me.pScrolls)>
+  [  9] jmpifz [ 19] ............................ if voidp(me.pScrolls) then
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pusharglistnoret 1 ...................... <me>
+  [ 16] objcall 480 ............................. me.prepare()
+  [ 19] getparam 1 .............................. <tID>
+  [ 21] pusharglist 1 ........................... <tID>
+  [ 23] extcall 21 .............................. <voidp(tID)>
+  [ 25] not ..................................... <not voidp(tID)>
+  [ 26] jmpifz [ 60] ............................ if not voidp(tID) then / else
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getchainedprop 1720 ..................... <me.pScrolls>
+  [ 34] getparam 1 .............................. <tID>
+  [ 36] pusharglist 2 ........................... <me.pScrolls, tID>
+  [ 38] objcall 563 ............................. <me.pScrolls.getPos(tID)>
+  [ 41] pushzero ................................ <0>
+  [ 42] eq ...................................... <me.pScrolls.getPos(tID) = 0>
+  [ 43] jmpifz [ 57] ............................ if me.pScrolls.getPos(tID) = 0 then
+  [ 46] getparam 0 .............................. <me>
+  [ 48] getchainedprop 1720 ..................... <me.pScrolls>
+  [ 51] getparam 1 .............................. <tID>
+  [ 53] pusharglistnoret 2 ...................... <me.pScrolls, tID>
+  [ 55] objcall 135 ............................. me.pScrolls.add(tID)
+  [ 57] jmp [ 79]
+  [ 60] getparam 0 .............................. <me>
+  [ 62] pushsymb 1720 ........................... <#pScrolls>
+  [ 65] pusharglist 2 ........................... <me, #pScrolls>
+  [ 67] objcall 23 .............................. <me.pScrolls.count>
+  [ 69] pushzero ................................ <0>
+  [ 70] eq ...................................... <me.pScrolls.count = 0>
+  [ 71] jmpifz [ 79] ............................ if me.pScrolls.count = 0 then
+  [ 74] pushzero ................................ <0>
+  [ 75] pusharglistnoret 1 ...................... <0>
+  [ 77] extcall 26 .............................. return 0
+  [ 79] getparam 0 .............................. <me>
+  [ 81] getobjprop 1716 ......................... <me.pOffX>
+  [ 84] getparam 0 .............................. <me>
+  [ 86] getobjprop 1717 ......................... <me.pOffY>
+  [ 89] getparam 0 .............................. <me>
+  [ 91] getobjprop 1716 ......................... <me.pOffX>
+  [ 94] getparam 0 .............................. <me>
+  [ 96] getobjprop 1718 ......................... <me.pOwnW>
+  [ 99] add ..................................... <me.pOffX + me.pOwnW>
+  [100] getparam 0 .............................. <me>
+  [102] getobjprop 1717 ......................... <me.pOffY>
+  [105] getparam 0 .............................. <me>
+  [107] getobjprop 1719 ......................... <me.pOwnH>
+  [110] add ..................................... <me.pOffY + me.pOwnH>
+  [111] pusharglist 4 ........................... <me.pOffX, me.pOffY, me.pOffX + me.pOwnW, me.pOffY + me.pOwnH>
+  [113] extcall 601 ............................. <rect(me.pOffX, me.pOffY, me.pOffX + me.pOwnW, me.pOffY + me.pOwnH)>
+  [116] setlocal 0 .............................. tSourceRect = rect(me.pOffX, me.pOffY, me.pOffX + me.pOwnW, me.pOffY + me.pOwnH)
+  [118] pusharglist 0 ........................... <[]>
+  [120] pushlist ................................ <[]>
+  [121] setlocal 1 .............................. tScrollList = []
+  [123] pusharglist 0 ........................... <>
+  [125] extcall 349 ............................. <getWindowManager()>
+  [128] getparam 0 .............................. <me>
+  [130] getobjprop 1695 ......................... <me.pMotherId>
+  [133] pusharglist 2 ........................... <getWindowManager(), me.pMotherId>
+  [135] objcall 104 ............................. <getWindowManager().GET(me.pMotherId)>
+  [137] setlocal 2 .............................. tWndObj = getWindowManager().GET(me.pMotherId)
+  [139] getparam 0 .............................. <me>
+  [141] getobjprop 1720 ......................... <me.pScrolls>
+  [144] peek 0
+  [146] pusharglist 1
+  [148] extcall 23
+  [150] pushint8 1
+  [152] peek 0
+  [154] peek 2
+  [156] lteq
+  [157] jmpifz [190] ............................ repeat with tScrollId in me.pScrolls
+  [160] peek 2
+  [162] peek 1
+  [164] pusharglist 2
+  [166] extcall 56
+  [168] setlocal 3
+  [170] getlocal 1 .............................. <tScrollList>
+  [172] getlocal 2 .............................. <tWndObj>
+  [174] getlocal 3 .............................. <tScrollId>
+  [176] pusharglist 2 ........................... <tWndObj, tScrollId>
+  [178] objcall 1164 ............................ <tWndObj.getElement(tScrollId)>
+  [181] pusharglistnoret 2 ...................... <tScrollList, tWndObj.getElement(tScrollId)>
+  [183] objcall 135 ............................. tScrollList.add(tWndObj.getElement(tScrollId))
+  [185] pushint8 1
+  [187] add
+  [188] endrepeat [152]
+  [190] pop 3
+  [192] getparam 0 .............................. <me>
+  [194] pusharglistnoret 1 ...................... <me>
+  [196] objcall 1730 ............................ me.createImgFromTxt()
+  [199] pushsymb 481 ............................ <#updateData>
+  [202] getlocal 1 .............................. <tScrollList>
+  [204] getlocal 0 .............................. <tSourceRect>
+  [206] getparam 0 .............................. <me>
+  [208] getchainedprop 542 ...................... <me.pimage>
+  [211] getobjprop 601 .......................... <me.pimage.rect>
+  [214] pusharglistnoret 4 ...................... <#updateData, tScrollList, tSourceRect, me.pimage.rect>
+  [216] extcall 71 .............................. call(#updateData, tScrollList, tSourceRect, me.pimage.rect)
+  [218] ret
+end
+
+on initResources me, tFontProps
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 90 .............................. <getResourceManager()>
+  [  4] pushcons 5 .............................. <"visual window text">
+  [  6] pusharglist 2 ........................... <getResourceManager(), "visual window text">
+  [  8] objcall 54 .............................. <getResourceManager().getmemnum("visual window text")>
+  [ 10] setlocal 0 .............................. tMemNum = getResourceManager().getmemnum("visual window text")
+  [ 12] getlocal 0 .............................. <tMemNum>
+  [ 14] pushzero ................................ <0>
+  [ 15] eq ...................................... <tMemNum = 0>
+  [ 16] jmpifz [ 55] ............................ if tMemNum = 0 then / else
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] extcall 90 .............................. <getResourceManager()>
+  [ 23] pushcons 5 .............................. <"visual window text">
+  [ 25] pushsymb 560 ............................ <#text>
+  [ 28] pusharglist 3 ........................... <getResourceManager(), "visual window text", #text>
+  [ 30] objcall 184 ............................. <getResourceManager().createMember("visual window text", #text)>
+  [ 32] setlocal 0 .............................. tMemNum = getResourceManager().createMember("visual window text", #text)
+  [ 34] getlocal 0 .............................. <tMemNum>
+  [ 36] pusharglist 1 ........................... <tMemNum>
+  [ 38] extcall 43 .............................. <member(tMemNum)>
+  [ 40] setprop 1736 ............................ pTextMem = member(tMemNum)
+  [ 43] getprop 1736 ............................ <pTextMem>
+  [ 46] pushsymb 1281 ........................... <#adjust>
+  [ 49] setobjprop 1000 ......................... pTextMem.boxType = #adjust
+  [ 52] jmp [ 64]
+  [ 55] getlocal 0 .............................. <tMemNum>
+  [ 57] pusharglist 1 ........................... <tMemNum>
+  [ 59] extcall 43 .............................. <member(tMemNum)>
+  [ 61] setprop 1736 ............................ pTextMem = member(tMemNum)
+  [ 64] pushsymb 1737 ........................... <#invalidateCrapFixRegion>
+  [ 67] pusharglistnoret 1 ...................... <#invalidateCrapFixRegion>
+  [ 69] extcall 384 ............................. executeMessage(#invalidateCrapFixRegion)
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglistnoret 1 ...................... <1>
+  [ 76] extcall 26 .............................. return 1
+  [ 78] ret
+end
+
+on createImgFromTxt me
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] not ..................................... <not pDontProfile>
+  [  4] jmpifz [ 13] ............................ if not pDontProfile then
+  [  7] pushcons 6 .............................. <"Text Wrapper::createImgFromTxt">
+  [  9] pusharglistnoret 1 ...................... <"Text Wrapper::createImgFromTxt">
+  [ 11] extcall 69 .............................. startProfilingTask("Text Wrapper::createImgFromTxt")
+  [ 13] getprop 1736 ............................ <pTextMem>
+  [ 16] pushzero ................................ <0>
+  [ 17] pushzero ................................ <0>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getobjprop 1718 ......................... <me.pOwnW>
+  [ 23] getparam 0 .............................. <me>
+  [ 25] getobjprop 1719 ......................... <me.pOwnH>
+  [ 28] pusharglist 4 ........................... <0, 0, me.pOwnW, me.pOwnH>
+  [ 30] extcall 601 ............................. <rect(0, 0, me.pOwnW, me.pOwnH)>
+  [ 33] setobjprop 601 .......................... pTextMem.rect = rect(0, 0, me.pOwnW, me.pOwnH)
+  [ 36] getprop 1731 ............................ <pFontData>
+  [ 39] pushsymb 641 ............................ <#fontStyle>
+  [ 42] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [ 44] objcall 56 .............................. <pFontData[#fontStyle]>
+  [ 46] pusharglist 1 ........................... <pFontData[#fontStyle]>
+  [ 48] extcall 55 .............................. <listp(pFontData[#fontStyle])>
+  [ 50] not ..................................... <not listp(pFontData[#fontStyle])>
+  [ 51] jmpifz [153] ............................ if not listp(pFontData[#fontStyle]) then
+  [ 54] pusharglist 0 ........................... <[]>
+  [ 56] pushlist ................................ <[]>
+  [ 57] setlocal 0 .............................. tList = []
+  [ 59] getmovieprop 311 ........................ <the itemDelimiter>
+  [ 62] setlocal 1 .............................. tDelim = the itemDelimiter
+  [ 64] pushcons 7 .............................. <",">
+  [ 66] setmovieprop 311 ........................ the itemDelimiter = ","
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] setlocal 2
+  [ 73] getlocal 2
+  [ 75] getprop 1731 ............................ <pFontData>
+  [ 78] pushsymb 641 ............................ <#fontStyle>
+  [ 81] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [ 83] objcall 56 .............................. <pFontData[#fontStyle]>
+  [ 85] pushsymb 312 ............................ <#item>
+  [ 88] pusharglist 2 ........................... <pFontData[#fontStyle], #item>
+  [ 90] objcall 23 .............................. <pFontData[#fontStyle].item.count>
+  [ 92] lteq
+  [ 93] jmpifz [136] ............................ repeat with i = 1 to pFontData[#fontStyle].item.count
+  [ 96] getlocal 0 .............................. <tList>
+  [ 98] getprop 1731 ............................ <pFontData>
+  [101] pushsymb 641 ............................ <#fontStyle>
+  [104] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [106] objcall 56 .............................. <pFontData[#fontStyle]>
+  [108] pushsymb 312 ............................ <#item>
+  [111] getlocal 2 .............................. <i>
+  [113] pusharglist 3 ........................... <pFontData[#fontStyle], #item, i>
+  [115] objcall 315 ............................. <pFontData[#fontStyle].item[i]>
+  [118] pusharglist 1 ........................... <pFontData[#fontStyle].item[i]>
+  [120] extcall 616 ............................. <symbol(pFontData[#fontStyle].item[i])>
+  [123] pusharglistnoret 2 ...................... <tList, symbol(pFontData[#fontStyle].item[i])>
+  [125] objcall 135 ............................. tList.add(symbol(pFontData[#fontStyle].item[i]))
+  [127] pushint8 1
+  [129] getlocal 2
+  [131] add
+  [132] setlocal 2
+  [134] endrepeat [ 73]
+  [136] getlocal 1 .............................. <tDelim>
+  [138] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [141] getprop 1731 ............................ <pFontData>
+  [144] pushsymb 641 ............................ <#fontStyle>
+  [147] getlocal 0 .............................. <tList>
+  [149] pusharglistnoret 3 ...................... <pFontData, #fontStyle, tList>
+  [151] objcall 25 .............................. pFontData[#fontStyle] = tList
+  [153] getprop 1734 ............................ <pUnderliningDisabled>
+  [156] jmpifz [252] ............................ if pUnderliningDisabled then
+  [159] getprop 1731 ............................ <pFontData>
+  [162] pushsymb 641 ............................ <#fontStyle>
+  [165] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [167] objcall 56 .............................. <pFontData[#fontStyle]>
+  [169] pusharglist 1 ........................... <pFontData[#fontStyle]>
+  [171] extcall 55 .............................. <listp(pFontData[#fontStyle])>
+  [173] jmpifz [252] ............................ if listp(pFontData[#fontStyle]) then
+  [176] getprop 1731 ............................ <pFontData>
+  [179] pushsymb 641 ............................ <#fontStyle>
+  [182] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [184] objcall 56 .............................. <pFontData[#fontStyle]>
+  [186] pushsymb 1739 ........................... <#underline>
+  [189] pusharglist 2 ........................... <pFontData[#fontStyle], #underline>
+  [191] objcall 563 ............................. <pFontData[#fontStyle].getPos(#underline)>
+  [194] pushzero ................................ <0>
+  [195] nteq .................................... <pFontData[#fontStyle].getPos(#underline) <> 0>
+  [196] jmpifz [252] ............................ if pFontData[#fontStyle].getPos(#underline) <> 0 then
+  [199] getprop 1731 ............................ <pFontData>
+  [202] pushsymb 641 ............................ <#fontStyle>
+  [205] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [207] objcall 56 .............................. <pFontData[#fontStyle]>
+  [209] pushsymb 1739 ........................... <#underline>
+  [212] pusharglistnoret 2 ...................... <pFontData[#fontStyle], #underline>
+  [214] objcall 574 ............................. pFontData[#fontStyle].deleteOne(#underline)
+  [217] getprop 1731 ............................ <pFontData>
+  [220] pushsymb 641 ............................ <#fontStyle>
+  [223] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [225] objcall 56 .............................. <pFontData[#fontStyle]>
+  [227] getobjprop 23 ........................... <pFontData[#fontStyle].count>
+  [229] pushzero ................................ <0>
+  [230] eq ...................................... <pFontData[#fontStyle].count = 0>
+  [231] jmpifz [252] ............................ if pFontData[#fontStyle].count = 0 then
+  [234] getprop 1731 ............................ <pFontData>
+  [237] pushsymb 641 ............................ <#fontStyle>
+  [240] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [242] objcall 56 .............................. <pFontData[#fontStyle]>
+  [244] pushsymb 1740 ........................... <#plain>
+  [247] pusharglistnoret 2 ...................... <pFontData[#fontStyle], #plain>
+  [249] objcall 711 ............................. pFontData[#fontStyle].append(#plain)
+  [252] getprop 1731 ............................ <pFontData>
+  [255] pushsymb 560 ............................ <#text>
+  [258] pusharglist 2 ........................... <pFontData, #text>
+  [260] objcall 56 .............................. <pFontData[#text]>
+  [262] pusharglist 1 ........................... <pFontData[#text]>
+  [264] extcall 21 .............................. <voidp(pFontData[#text])>
+  [266] not ..................................... <not voidp(pFontData[#text])>
+  [267] jmpifz [303] ............................ if not voidp(pFontData[#text]) then / else
+  [270] getprop 1736 ............................ <pTextMem>
+  [273] getprop 1731 ............................ <pFontData>
+  [276] pushsymb 560 ............................ <#text>
+  [279] pusharglist 2 ........................... <pFontData, #text>
+  [281] objcall 56 .............................. <pFontData[#text]>
+  [283] setobjprop 560 .......................... pTextMem.text = pFontData[#text]
+  [286] getprop 1731 ............................ <pFontData>
+  [289] pushsymb 560 ............................ <#text>
+  [292] pusharglist 0 ........................... <>
+  [294] extcall 33 .............................. <VOID>
+  [296] pusharglistnoret 3 ...................... <pFontData, #text, VOID>
+  [298] objcall 25 .............................. pFontData[#text] = VOID
+  [300] jmp [515]
+  [303] getprop 1731 ............................ <pFontData>
+  [306] pushsymb 561 ............................ <#key>
+  [309] pusharglist 2 ........................... <pFontData, #key>
+  [311] objcall 56 .............................. <pFontData[#key]>
+  [313] pushcons 0 .............................. <EMPTY>
+  [315] eq ...................................... <pFontData[#key] = EMPTY>
+  [316] jmpifz [330] ............................ if pFontData[#key] = EMPTY then / else
+  [319] getprop 1736 ............................ <pTextMem>
+  [322] pushcons 0 .............................. <EMPTY>
+  [324] setobjprop 560 .......................... pTextMem.text = EMPTY
+  [327] jmp [515]
+  [330] getprop 1731 ............................ <pFontData>
+  [333] pushsymb 561 ............................ <#key>
+  [336] pusharglist 2 ........................... <pFontData, #key>
+  [338] objcall 56 .............................. <pFontData[#key]>
+  [340] pushsymb 316 ............................ <#char>
+  [343] pushint8 1 .............................. <1>
+  [345] pusharglist 3 ........................... <pFontData[#key], #char, 1>
+  [347] objcall 315 ............................. <pFontData[#key].char[1]>
+  [350] pushcons 8 .............................. <"%">
+  [352] eq ...................................... <pFontData[#key].char[1] = "%">
+  [353] jmpifz [428] ............................ if pFontData[#key].char[1] = "%" then / else
+  [356] getprop 1731 ............................ <pFontData>
+  [359] pushsymb 561 ............................ <#key>
+  [362] pusharglist 2 ........................... <pFontData, #key>
+  [364] objcall 56 .............................. <pFontData[#key]>
+  [366] pushsymb 316 ............................ <#char>
+  [369] pushint8 2 .............................. <2>
+  [371] getprop 1731 ............................ <pFontData>
+  [374] pushsymb 561 ............................ <#key>
+  [377] pusharglist 2 ........................... <pFontData, #key>
+  [379] objcall 56 .............................. <pFontData[#key]>
+  [381] pusharglist 1 ........................... <pFontData[#key]>
+  [383] extcall 318 ............................. <length(pFontData[#key])>
+  [386] pusharglist 4 ........................... <pFontData[#key], #char, 2, length(pFontData[#key])>
+  [388] objcall 315 ............................. <pFontData[#key].char[2..length(pFontData[#key])]>
+  [391] pusharglist 1 ........................... <pFontData[#key].char[2..length(pFontData[#key])]>
+  [393] extcall 616 ............................. <symbol(pFontData[#key].char[2..length(pFontData[#key])])>
+  [396] setlocal 3 .............................. tKey = symbol(pFontData[#key].char[2..length(pFontData[#key])])
+  [398] getprop 1736 ............................ <pTextMem>
+  [401] getparam 0 .............................. <me>
+  [403] getobjprop 1695 ......................... <me.pMotherId>
+  [406] pusharglist 1 ........................... <me.pMotherId>
+  [408] extcall 60 .............................. <getObject(me.pMotherId)>
+  [410] getlocal 3 .............................. <tKey>
+  [412] pusharglist 2 ........................... <getObject(me.pMotherId), tKey>
+  [414] objcall 487 ............................. <getObject(me.pMotherId).getProperty(tKey)>
+  [417] pusharglist 1 ........................... <getObject(me.pMotherId).getProperty(tKey)>
+  [419] extcall 639 ............................. <string(getObject(me.pMotherId).getProperty(tKey))>
+  [422] setobjprop 560 .......................... pTextMem.text = string(getObject(me.pMotherId).getProperty(tKey))
+  [425] jmp [515]
+  [428] getprop 1731 ............................ <pFontData>
+  [431] pushsymb 561 ............................ <#key>
+  [434] pusharglist 2 ........................... <pFontData, #key>
+  [436] objcall 56 .............................. <pFontData[#key]>
+  [438] pusharglist 1 ........................... <pFontData[#key]>
+  [440] extcall 285 ............................. <textExists(pFontData[#key])>
+  [443] jmpifz [474] ............................ if textExists(pFontData[#key]) then / else
+  [446] getprop 1736 ............................ <pTextMem>
+  [449] pusharglist 0 ........................... <>
+  [451] extcall 280 ............................. <getTextManager()>
+  [454] getprop 1731 ............................ <pFontData>
+  [457] pushsymb 561 ............................ <#key>
+  [460] pusharglist 2 ........................... <pFontData, #key>
+  [462] objcall 56 .............................. <pFontData[#key]>
+  [464] pusharglist 2 ........................... <getTextManager(), pFontData[#key]>
+  [466] objcall 104 ............................. <getTextManager().GET(pFontData[#key])>
+  [468] setobjprop 560 .......................... pTextMem.text = getTextManager().GET(pFontData[#key])
+  [471] jmp [515]
+  [474] getparam 0 .............................. <me>
+  [476] pushcons 9 .............................. <"Text not found:">
+  [478] getprop 1731 ............................ <pFontData>
+  [481] pushsymb 561 ............................ <#key>
+  [484] pusharglist 2 ........................... <pFontData, #key>
+  [486] objcall 56 .............................. <pFontData[#key]>
+  [488] joinpadstr .............................. <"Text not found:" && pFontData[#key]>
+  [489] pushsymb 1730 ........................... <#createImgFromTxt>
+  [492] pushsymb 718 ............................ <#minor>
+  [495] pusharglistnoret 4 ...................... <me, "Text not found:" && pFontData[#key], #createImgFromTxt, #minor>
+  [497] extcall 40 .............................. error(me, "Text not found:" && pFontData[#key], #createImgFromTxt, #minor)
+  [499] getprop 1736 ............................ <pTextMem>
+  [502] getprop 1731 ............................ <pFontData>
+  [505] pushsymb 561 ............................ <#key>
+  [508] pusharglist 2 ........................... <pFontData, #key>
+  [510] objcall 56 .............................. <pFontData[#key]>
+  [512] setobjprop 560 .......................... pTextMem.text = pFontData[#key]
+  [515] getprop 1731 ............................ <pFontData>
+  [518] pushsymb 560 ............................ <#text>
+  [521] getprop 1736 ............................ <pTextMem>
+  [524] getobjprop 560 .......................... <pTextMem.text>
+  [527] pusharglistnoret 3 ...................... <pFontData, #text, pTextMem.text>
+  [529] objcall 25 .............................. pFontData[#text] = pTextMem.text
+  [531] getprop 1736 ............................ <pTextMem>
+  [534] getobjprop 641 .......................... <pTextMem.fontStyle>
+  [537] getprop 1731 ............................ <pFontData>
+  [540] pushsymb 641 ............................ <#fontStyle>
+  [543] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [545] objcall 56 .............................. <pFontData[#fontStyle]>
+  [547] nteq .................................... <pTextMem.fontStyle <> pFontData[#fontStyle]>
+  [548] jmpifz [567] ............................ if pTextMem.fontStyle <> pFontData[#fontStyle] then
+  [551] getprop 1736 ............................ <pTextMem>
+  [554] getprop 1731 ............................ <pFontData>
+  [557] pushsymb 641 ............................ <#fontStyle>
+  [560] pusharglist 2 ........................... <pFontData, #fontStyle>
+  [562] objcall 56 .............................. <pFontData[#fontStyle]>
+  [564] setobjprop 641 .......................... pTextMem.fontStyle = pFontData[#fontStyle]
+  [567] getprop 1736 ............................ <pTextMem>
+  [570] getobjprop 638 .......................... <pTextMem.wordWrap>
+  [573] getprop 1731 ............................ <pFontData>
+  [576] pushsymb 638 ............................ <#wordWrap>
+  [579] pusharglist 2 ........................... <pFontData, #wordWrap>
+  [581] objcall 56 .............................. <pFontData[#wordWrap]>
+  [583] nteq .................................... <pTextMem.wordWrap <> pFontData[#wordWrap]>
+  [584] jmpifz [603] ............................ if pTextMem.wordWrap <> pFontData[#wordWrap] then
+  [587] getprop 1736 ............................ <pTextMem>
+  [590] getprop 1731 ............................ <pFontData>
+  [593] pushsymb 638 ............................ <#wordWrap>
+  [596] pusharglist 2 ........................... <pFontData, #wordWrap>
+  [598] objcall 56 .............................. <pFontData[#wordWrap]>
+  [600] setobjprop 638 .......................... pTextMem.wordWrap = pFontData[#wordWrap]
+  [603] getprop 1736 ............................ <pTextMem>
+  [606] getobjprop 517 .......................... <pTextMem.alignment>
+  [609] getprop 1731 ............................ <pFontData>
+  [612] pushsymb 517 ............................ <#alignment>
+  [615] pusharglist 2 ........................... <pFontData, #alignment>
+  [617] objcall 56 .............................. <pFontData[#alignment]>
+  [619] nteq .................................... <pTextMem.alignment <> pFontData[#alignment]>
+  [620] jmpifz [639] ............................ if pTextMem.alignment <> pFontData[#alignment] then
+  [623] getprop 1736 ............................ <pTextMem>
+  [626] getprop 1731 ............................ <pFontData>
+  [629] pushsymb 517 ............................ <#alignment>
+  [632] pusharglist 2 ........................... <pFontData, #alignment>
+  [634] objcall 56 .............................. <pFontData[#alignment]>
+  [636] setobjprop 517 .......................... pTextMem.alignment = pFontData[#alignment]
+  [639] getprop 1736 ............................ <pTextMem>
+  [642] getobjprop 640 .......................... <pTextMem.font>
+  [645] getprop 1731 ............................ <pFontData>
+  [648] pushsymb 640 ............................ <#font>
+  [651] pusharglist 2 ........................... <pFontData, #font>
+  [653] objcall 56 .............................. <pFontData[#font]>
+  [655] nteq .................................... <pTextMem.font <> pFontData[#font]>
+  [656] jmpifz [675] ............................ if pTextMem.font <> pFontData[#font] then
+  [659] getprop 1736 ............................ <pTextMem>
+  [662] getprop 1731 ............................ <pFontData>
+  [665] pushsymb 640 ............................ <#font>
+  [668] pusharglist 2 ........................... <pFontData, #font>
+  [670] objcall 56 .............................. <pFontData[#font]>
+  [672] setobjprop 640 .......................... pTextMem.font = pFontData[#font]
+  [675] getprop 1736 ............................ <pTextMem>
+  [678] getobjprop 642 .......................... <pTextMem.fontSize>
+  [681] getprop 1731 ............................ <pFontData>
+  [684] pushsymb 642 ............................ <#fontSize>
+  [687] pusharglist 2 ........................... <pFontData, #fontSize>
+  [689] objcall 56 .............................. <pFontData[#fontSize]>
+  [691] nteq .................................... <pTextMem.fontSize <> pFontData[#fontSize]>
+  [692] jmpifz [711] ............................ if pTextMem.fontSize <> pFontData[#fontSize] then
+  [695] getprop 1736 ............................ <pTextMem>
+  [698] getprop 1731 ............................ <pFontData>
+  [701] pushsymb 642 ............................ <#fontSize>
+  [704] pusharglist 2 ........................... <pFontData, #fontSize>
+  [706] objcall 56 .............................. <pFontData[#fontSize]>
+  [708] setobjprop 642 .......................... pTextMem.fontSize = pFontData[#fontSize]
+  [711] getprop 1736 ............................ <pTextMem>
+  [714] getobjprop 522 .......................... <pTextMem.fixedLineSpace>
+  [717] getprop 1731 ............................ <pFontData>
+  [720] pushsymb 522 ............................ <#fixedLineSpace>
+  [723] pusharglist 2 ........................... <pFontData, #fixedLineSpace>
+  [725] objcall 56 .............................. <pFontData[#fixedLineSpace]>
+  [727] nteq .................................... <pTextMem.fixedLineSpace <> pFontData[#fixedLineSpace]>
+  [728] jmpifz [747] ............................ if pTextMem.fixedLineSpace <> pFontData[#fixedLineSpace] then
+  [731] getprop 1736 ............................ <pTextMem>
+  [734] getprop 1731 ............................ <pFontData>
+  [737] pushsymb 522 ............................ <#fixedLineSpace>
+  [740] pusharglist 2 ........................... <pFontData, #fixedLineSpace>
+  [742] objcall 56 .............................. <pFontData[#fixedLineSpace]>
+  [744] setobjprop 522 .......................... pTextMem.fixedLineSpace = pFontData[#fixedLineSpace]
+  [747] getparam 0 .............................. <me>
+  [749] getobjprop 1692 ......................... <me.pScaleH>
+  [752] pushsymb 552 ............................ <#center>
+  [755] eq ...................................... <me.pScaleH = #center>
+  [756] jmpifz [896] ............................ if me.pScaleH = #center then / else
+  [759] getprop 1736 ............................ <pTextMem>
+  [762] getprop 1736 ............................ <pTextMem>
+  [765] pushsymb 316 ............................ <#char>
+  [768] pusharglist 2 ........................... <pTextMem, #char>
+  [770] objcall 23 .............................. <pTextMem.char.count>
+  [772] pusharglist 2 ........................... <pTextMem, pTextMem.char.count>
+  [774] objcall 646 ............................. <pTextMem.charPosToLoc(pTextMem.char.count)>
+  [777] getobjprop 550 .......................... <pTextMem.charPosToLoc(pTextMem.char.count).locH>
+  [780] pushint8 16 ............................. <16>
+  [782] add ..................................... <pTextMem.charPosToLoc(pTextMem.char.count).locH + 16>
+  [783] setlocal 4 .............................. tWidth = pTextMem.charPosToLoc(pTextMem.char.count).locH + 16
+  [785] getparam 0 .............................. <me>
+  [787] pushsymb 1696 ........................... <#pProps>
+  [790] pushsymb 1667 ........................... <#style>
+  [793] pusharglist 3 ........................... <me, #pProps, #style>
+  [795] objcall 315 ............................. <me.pProps[#style]>
+  [798] pushsymb 1144 ........................... <#unique>
+  [801] eq ...................................... <me.pProps[#style] = #unique>
+  [802] jmpifz [844] ............................ if me.pProps[#style] = #unique then / else
+  [805] getparam 0 .............................. <me>
+  [807] getparam 0 .............................. <me>
+  [809] getobjprop 512 .......................... <me.pLocX>
+  [812] getparam 0 .............................. <me>
+  [814] getobjprop 543 .......................... <me.pwidth>
+  [817] getlocal 4 .............................. <tWidth>
+  [819] sub ..................................... <me.pwidth - tWidth>
+  [820] pushint8 2 .............................. <2>
+  [822] div ..................................... <(me.pwidth - tWidth) / 2>
+  [823] add ..................................... <me.pLocX + ((me.pwidth - tWidth) / 2)>
+  [824] setobjprop 512 .......................... me.pLocX = me.pLocX + ((me.pwidth - tWidth) / 2)
+  [827] getparam 0 .............................. <me>
+  [829] getlocal 4 .............................. <tWidth>
+  [831] setobjprop 543 .......................... me.pwidth = tWidth
+  [834] getparam 0 .............................. <me>
+  [836] getlocal 4 .............................. <tWidth>
+  [838] setobjprop 1718 ......................... me.pOwnW = tWidth
+  [841] jmp [873]
+  [844] getparam 0 .............................. <me>
+  [846] getparam 0 .............................. <me>
+  [848] getobjprop 1722 ......................... <me.pOwnX>
+  [851] getparam 0 .............................. <me>
+  [853] getobjprop 1718 ......................... <me.pOwnW>
+  [856] getlocal 4 .............................. <tWidth>
+  [858] sub ..................................... <me.pOwnW - tWidth>
+  [859] pushint8 2 .............................. <2>
+  [861] div ..................................... <(me.pOwnW - tWidth) / 2>
+  [862] add ..................................... <me.pOwnX + ((me.pOwnW - tWidth) / 2)>
+  [863] setobjprop 1722 ......................... me.pOwnX = me.pOwnX + ((me.pOwnW - tWidth) / 2)
+  [866] getparam 0 .............................. <me>
+  [868] getlocal 4 .............................. <tWidth>
+  [870] setobjprop 1718 ......................... me.pOwnW = tWidth
+  [873] getprop 1736 ............................ <pTextMem>
+  [876] pushzero ................................ <0>
+  [877] pushzero ................................ <0>
+  [878] getlocal 4 .............................. <tWidth>
+  [880] getprop 1736 ............................ <pTextMem>
+  [883] getobjprop 45 ........................... <pTextMem.height>
+  [885] pusharglist 4 ........................... <0, 0, tWidth, pTextMem.height>
+  [887] extcall 601 ............................. <rect(0, 0, tWidth, pTextMem.height)>
+  [890] setobjprop 601 .......................... pTextMem.rect = rect(0, 0, tWidth, pTextMem.height)
+  [893] jmp [955]
+  [896] getparam 0 .............................. <me>
+  [898] pushsymb 1696 ........................... <#pProps>
+  [901] pushsymb 1667 ........................... <#style>
+  [904] pusharglist 3 ........................... <me, #pProps, #style>
+  [906] objcall 315 ............................. <me.pProps[#style]>
+  [909] pushsymb 1144 ........................... <#unique>
+  [912] eq ...................................... <me.pProps[#style] = #unique>
+  [913] jmpifz [942] ............................ if me.pProps[#style] = #unique then / else
+  [916] getparam 0 .............................. <me>
+  [918] getprop 1736 ............................ <pTextMem>
+  [921] getchainedprop 546 ...................... <pTextMem.image>
+  [924] getobjprop 44 ........................... <pTextMem.image.width>
+  [926] setobjprop 543 .......................... me.pwidth = pTextMem.image.width
+  [929] getparam 0 .............................. <me>
+  [931] getparam 0 .............................. <me>
+  [933] getobjprop 543 .......................... <me.pwidth>
+  [936] setobjprop 1718 ......................... me.pOwnW = me.pwidth
+  [939] jmp [955]
+  [942] getparam 0 .............................. <me>
+  [944] getprop 1736 ............................ <pTextMem>
+  [947] getchainedprop 546 ...................... <pTextMem.image>
+  [950] getobjprop 44 ........................... <pTextMem.image.width>
+  [952] setobjprop 1718 ......................... me.pOwnW = pTextMem.image.width
+  [955] getprop 1733 ............................ <pTextRenderMode>
+  [958] pushint8 2 .............................. <2>
+  [960] eq ...................................... <pTextRenderMode = 2>
+  [961] jmpifz [1015] ........................... if pTextRenderMode = 2 then
+  [964] getprop 1736 ............................ <pTextMem>
+  [967] getobjprop 44 ........................... <pTextMem.width>
+  [969] getprop 1736 ............................ <pTextMem>
+  [972] getobjprop 45 ........................... <pTextMem.height>
+  [974] pushint8 8 .............................. <8>
+  [976] pusharglist 3 ........................... <pTextMem.width, pTextMem.height, 8>
+  [978] extcall 546 ............................. <image(pTextMem.width, pTextMem.height, 8)>
+  [981] setlocal 5 .............................. tFakeAlpha = image(pTextMem.width, pTextMem.height, 8)
+  [983] getlocal 5 .............................. <tFakeAlpha>
+  [985] getprop 1736 ............................ <pTextMem>
+  [988] getobjprop 546 .......................... <pTextMem.image>
+  [991] getprop 1736 ............................ <pTextMem>
+  [994] getobjprop 601 .......................... <pTextMem.rect>
+  [997] getlocal 5 .............................. <tFakeAlpha>
+  [999] getobjprop 601 .......................... <tFakeAlpha.rect>
+  [1002] pushsymb 606 ........................... <#ink>
+  [1005] pushint8 8 ............................. <8>
+  [1007] pusharglist 2 .......................... <[#ink: 8]>
+  [1009] pushproplist ........................... <[#ink: 8]>
+  [1010] pusharglistnoret 5 ..................... <tFakeAlpha, pTextMem.image, pTextMem.rect, tFakeAlpha.rect, [#ink: 8]>
+  [1012] objcall 602 ............................ tFakeAlpha.copyPixels(pTextMem.image, pTextMem.rect, tFakeAlpha.rect, [#ink: 8])
+  [1015] getprop 1733 ........................... <pTextRenderMode>
+  [1018] pushint8 1 ............................. <1>
+  [1020] eq ..................................... <pTextRenderMode = 1>
+  [1021] jmpifz [1099] .......................... if pTextRenderMode = 1 then / else
+  [1024] getprop 1736 ........................... <pTextMem>
+  [1027] getobjprop 1488 ........................ <pTextMem.bgColor>
+  [1030] getprop 1731 ........................... <pFontData>
+  [1033] pushsymb 1488 .......................... <#bgColor>
+  [1036] pusharglist 2 .......................... <pFontData, #bgColor>
+  [1038] objcall 56 ............................. <pFontData[#bgColor]>
+  [1040] nteq ................................... <pTextMem.bgColor <> pFontData[#bgColor]>
+  [1041] jmpifz [1060] .......................... if pTextMem.bgColor <> pFontData[#bgColor] then
+  [1044] getprop 1736 ........................... <pTextMem>
+  [1047] getprop 1731 ........................... <pFontData>
+  [1050] pushsymb 1488 .......................... <#bgColor>
+  [1053] pusharglist 2 .......................... <pFontData, #bgColor>
+  [1055] objcall 56 ............................. <pFontData[#bgColor]>
+  [1057] setobjprop 1488 ........................ pTextMem.bgColor = pFontData[#bgColor]
+  [1060] getprop 1736 ........................... <pTextMem>
+  [1063] getobjprop 643 ......................... <pTextMem.color>
+  [1066] getprop 1731 ........................... <pFontData>
+  [1069] pushsymb 643 ........................... <#color>
+  [1072] pusharglist 2 .......................... <pFontData, #color>
+  [1074] objcall 56 ............................. <pFontData[#color]>
+  [1076] nteq ................................... <pTextMem.color <> pFontData[#color]>
+  [1077] jmpifz [1096] .......................... if pTextMem.color <> pFontData[#color] then
+  [1080] getprop 1736 ........................... <pTextMem>
+  [1083] getprop 1731 ........................... <pFontData>
+  [1086] pushsymb 643 ........................... <#color>
+  [1089] pusharglist 2 .......................... <pFontData, #color>
+  [1091] objcall 56 ............................. <pFontData[#color]>
+  [1093] setobjprop 643 ......................... pTextMem.color = pFontData[#color]
+  [1096] jmp [1161]
+  [1099] getprop 1733 ........................... <pTextRenderMode>
+  [1102] pushint8 2 ............................. <2>
+  [1104] eq ..................................... <pTextRenderMode = 2>
+  [1105] jmpifz [1161] .......................... if pTextRenderMode = 2 then
+  [1108] getprop 1736 ........................... <pTextMem>
+  [1111] getobjprop 44 .......................... <pTextMem.width>
+  [1113] getprop 1736 ........................... <pTextMem>
+  [1116] getobjprop 45 .......................... <pTextMem.height>
+  [1118] pushint8 32 ............................ <32>
+  [1120] pusharglist 3 .......................... <pTextMem.width, pTextMem.height, 32>
+  [1122] extcall 546 ............................ <image(pTextMem.width, pTextMem.height, 32)>
+  [1125] setlocal 6 ............................. tFakeSrc = image(pTextMem.width, pTextMem.height, 32)
+  [1127] getlocal 6 ............................. <tFakeSrc>
+  [1129] getlocal 6 ............................. <tFakeSrc>
+  [1131] getobjprop 601 ......................... <tFakeSrc.rect>
+  [1134] pushsymb 643 ........................... <#color>
+  [1137] getprop 1731 ........................... <pFontData>
+  [1140] pushsymb 643 ........................... <#color>
+  [1143] pusharglist 2 .......................... <pFontData, #color>
+  [1145] objcall 56 ............................. <pFontData[#color]>
+  [1147] pushsymb 1741 .......................... <#shape>
+  [1150] pushsymb 601 ........................... <#rect>
+  [1153] pusharglist 4 .......................... <[#color: pFontData[#color], #shape: #rect]>
+  [1155] pushproplist ........................... <[#color: pFontData[#color], #shape: #rect]>
+  [1156] pusharglistnoret 3 ..................... <tFakeSrc, tFakeSrc.rect, [#color: pFontData[#color], #shape: #rect]>
+  [1158] objcall 1724 ........................... tFakeSrc.fill(tFakeSrc.rect, [#color: pFontData[#color], #shape: #rect])
+  [1161] getparam 0 ............................. <me>
+  [1163] pushsymb 1720 .......................... <#pScrolls>
+  [1166] pusharglist 2 .......................... <me, #pScrolls>
+  [1168] objcall 23 ............................. <me.pScrolls.count>
+  [1170] pushzero ............................... <0>
+  [1171] gt ..................................... <me.pScrolls.count > 0>
+  [1172] jmpifz [1188] .......................... if me.pScrolls.count > 0 then / else
+  [1175] getprop 1736 ........................... <pTextMem>
+  [1178] getchainedprop 601 ..................... <pTextMem.rect>
+  [1181] getobjprop 45 .......................... <pTextMem.rect.height>
+  [1183] setlocal 7 ............................. tHeight = pTextMem.rect.height
+  [1185] jmp [1195]
+  [1188] getparam 0 ............................. <me>
+  [1190] getobjprop 1719 ........................ <me.pOwnH>
+  [1193] setlocal 7 ............................. tHeight = me.pOwnH
+  [1195] getparam 0 ............................. <me>
+  [1197] getparam 0 ............................. <me>
+  [1199] getobjprop 1718 ........................ <me.pOwnW>
+  [1202] getlocal 7 ............................. <tHeight>
+  [1204] getparam 0 ............................. <me>
+  [1206] getobjprop 1697 ........................ <me.pDepth>
+  [1209] getparam 0 ............................. <me>
+  [1211] getobjprop 537 ......................... <me.pPalette>
+  [1214] pusharglist 4 .......................... <me.pOwnW, tHeight, me.pDepth, me.pPalette>
+  [1216] extcall 546 ............................ <image(me.pOwnW, tHeight, me.pDepth, me.pPalette)>
+  [1219] setobjprop 542 ......................... me.pimage = image(me.pOwnW, tHeight, me.pDepth, me.pPalette)
+  [1222] getparam 0 ............................. <me>
+  [1224] getobjprop 542 ......................... <me.pimage>
+  [1227] pusharglist 0 .......................... <>
+  [1229] extcall 33 ............................. <VOID>
+  [1231] eq ..................................... <me.pimage = VOID>
+  [1232] jmpifz [1240] .......................... if me.pimage = VOID then
+  [1235] pushzero ............................... <0>
+  [1236] pusharglistnoret 1 ..................... <0>
+  [1238] extcall 26 ............................. return 0
+  [1240] getprop 1736 ........................... <pTextMem>
+  [1243] pusharglist 0 .......................... <>
+  [1245] extcall 33 ............................. <VOID>
+  [1247] eq ..................................... <pTextMem = VOID>
+  [1248] jmpifz [1256] .......................... if pTextMem = VOID then
+  [1251] pushzero ............................... <0>
+  [1252] pusharglistnoret 1 ..................... <0>
+  [1254] extcall 26 ............................. return 0
+  [1256] getparam 0 ............................. <me>
+  [1258] getobjprop 542 ......................... <me.pimage>
+  [1261] pusharglist 1 .......................... <me.pimage>
+  [1263] extcall 21 ............................. <voidp(me.pimage)>
+  [1265] jmpifz [1273] .......................... if voidp(me.pimage) then
+  [1268] pushzero ............................... <0>
+  [1269] pusharglistnoret 1 ..................... <0>
+  [1271] extcall 26 ............................. return 0
+  [1273] getprop 1736 ........................... <pTextMem>
+  [1276] pusharglist 1 .......................... <pTextMem>
+  [1278] extcall 21 ............................. <voidp(pTextMem)>
+  [1280] jmpifz [1288] .......................... if voidp(pTextMem) then
+  [1283] pushzero ............................... <0>
+  [1284] pusharglistnoret 1 ..................... <0>
+  [1286] extcall 26 ............................. return 0
+  [1288] getprop 1732 ........................... <pNeedFill>
+  [1291] jmpifz [1325] .......................... if pNeedFill then
+  [1294] getparam 0 ............................. <me>
+  [1296] getchainedprop 542 ..................... <me.pimage>
+  [1299] getparam 0 ............................. <me>
+  [1301] getchainedprop 542 ..................... <me.pimage>
+  [1304] getobjprop 601 ......................... <me.pimage.rect>
+  [1307] getparam 0 ............................. <me>
+  [1309] pushsymb 1731 .......................... <#pFontData>
+  [1312] pushsymb 1488 .......................... <#bgColor>
+  [1315] pusharglist 3 .......................... <me, #pFontData, #bgColor>
+  [1317] objcall 315 ............................ <me.pFontData[#bgColor]>
+  [1320] pusharglistnoret 3 ..................... <me.pimage, me.pimage.rect, me.pFontData[#bgColor]>
+  [1322] objcall 1724 ........................... me.pimage.fill(me.pimage.rect, me.pFontData[#bgColor])
+  [1325] getprop 1733 ........................... <pTextRenderMode>
+  [1328] pushint8 1 ............................. <1>
+  [1330] eq ..................................... <pTextRenderMode = 1>
+  [1331] jmpifz [1377] .......................... if pTextRenderMode = 1 then / else
+  [1334] getparam 0 ............................. <me>
+  [1336] getchainedprop 542 ..................... <me.pimage>
+  [1339] getprop 1736 ........................... <pTextMem>
+  [1342] getobjprop 546 ......................... <pTextMem.image>
+  [1345] getparam 0 ............................. <me>
+  [1347] getchainedprop 542 ..................... <me.pimage>
+  [1350] getobjprop 601 ......................... <me.pimage.rect>
+  [1353] getparam 0 ............................. <me>
+  [1355] getchainedprop 542 ..................... <me.pimage>
+  [1358] getobjprop 601 ......................... <me.pimage.rect>
+  [1361] pushsymb 606 ........................... <#ink>
+  [1364] pushint8 8 ............................. <8>
+  [1366] pusharglist 2 .......................... <[#ink: 8]>
+  [1368] pushproplist ........................... <[#ink: 8]>
+  [1369] pusharglistnoret 5 ..................... <me.pimage, pTextMem.image, me.pimage.rect, me.pimage.rect, [#ink: 8]>
+  [1371] objcall 602 ............................ me.pimage.copyPixels(pTextMem.image, me.pimage.rect, me.pimage.rect, [#ink: 8])
+  [1374] jmp [1422]
+  [1377] getprop 1733 ........................... <pTextRenderMode>
+  [1380] pushint8 2 ............................. <2>
+  [1382] eq ..................................... <pTextRenderMode = 2>
+  [1383] jmpifz [1422] .......................... if pTextRenderMode = 2 then
+  [1386] getparam 0 ............................. <me>
+  [1388] getchainedprop 542 ..................... <me.pimage>
+  [1391] getlocal 6 ............................. <tFakeSrc>
+  [1393] getparam 0 ............................. <me>
+  [1395] getchainedprop 542 ..................... <me.pimage>
+  [1398] getobjprop 601 ......................... <me.pimage.rect>
+  [1401] getparam 0 ............................. <me>
+  [1403] getchainedprop 542 ..................... <me.pimage>
+  [1406] getobjprop 601 ......................... <me.pimage.rect>
+  [1409] pushsymb 603 ........................... <#maskImage>
+  [1412] getlocal 5 ............................. <tFakeAlpha>
+  [1414] pusharglist 2 .......................... <[#maskImage: tFakeAlpha]>
+  [1416] pushproplist ........................... <[#maskImage: tFakeAlpha]>
+  [1417] pusharglistnoret 5 ..................... <me.pimage, tFakeSrc, me.pimage.rect, me.pimage.rect, [#maskImage: tFakeAlpha]>
+  [1419] objcall 602 ............................ me.pimage.copyPixels(tFakeSrc, me.pimage.rect, me.pimage.rect, [#maskImage: tFakeAlpha])
+  [1422] pushsymb 1737 .......................... <#invalidateCrapFixRegion>
+  [1425] pusharglistnoret 1 ..................... <#invalidateCrapFixRegion>
+  [1427] extcall 384 ............................ executeMessage(#invalidateCrapFixRegion)
+  [1430] getprop 701 ............................ <pDontProfile>
+  [1433] not .................................... <not pDontProfile>
+  [1434] jmpifz [1443] .......................... if not pDontProfile then
+  [1437] pushcons 6 ............................. <"Text Wrapper::createImgFromTxt">
+  [1439] pusharglistnoret 1 ..................... <"Text Wrapper::createImgFromTxt">
+  [1441] extcall 72 ............................. finishProfilingTask("Text Wrapper::createImgFromTxt")
+  [1443] pushint8 1 ............................. <1>
+  [1445] pusharglistnoret 1 ..................... <1>
+  [1447] extcall 26 ............................. return 1
+  [1449] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

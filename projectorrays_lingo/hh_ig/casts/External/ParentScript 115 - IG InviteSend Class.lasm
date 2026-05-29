@@ -1,0 +1,247 @@
+property pUserList, pUserListFilter, pExcludeList, pTicketsLeft
+
+on construct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 47 .............................. <VOID>
+  [  4] setprop 1240 ............................ pUserList = VOID
+  [  7] pusharglist 0 ........................... <[]>
+  [  9] pushlist ................................ <[]>
+  [ 10] setprop 1241 ............................ pExcludeList = []
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] setprop 1242 ............................ pUserListFilter = 1
+  [ 18] pushzero ................................ <0>
+  [ 19] setprop 1243 ............................ pTicketsLeft = 0
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] pusharglistnoret 1 ...................... <1>
+  [ 26] extcall 38 .............................. return 1
+  [ 28] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 470 ...................... <me.ancestor>
+  [  5] pusharglist 1 ........................... <me.ancestor>
+  [  7] objcall 1 ............................... <me.ancestor.deconstruct()>
+  [  9] pusharglistnoret 1 ...................... <me.ancestor.deconstruct()>
+  [ 11] extcall 38 .............................. return me.ancestor.deconstruct()
+  [ 13] ret
+end
+
+on getUserList me
+  [  0] getprop 1240 ............................ <pUserList>
+  [  3] pusharglist 0 ........................... <>
+  [  5] extcall 47 .............................. <VOID>
+  [  7] eq ...................................... <pUserList = VOID>
+  [  8] jmpifz [ 28] ............................ if pUserList = VOID then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pusharglist 1 ........................... <me>
+  [ 15] objcall 100 ............................. <me.getHandler()>
+  [ 17] getprop 1242 ............................ <pUserListFilter>
+  [ 20] pusharglist 2 ........................... <me.getHandler(), pUserListFilter>
+  [ 22] objcall 129 ............................. <me.getHandler().send_LIST_POSSIBLE_INVITEES(pUserListFilter)>
+  [ 24] pusharglistnoret 1 ...................... <me.getHandler().send_LIST_POSSIBLE_INVITEES(pUserListFilter)>
+  [ 26] extcall 38 .............................. return me.getHandler().send_LIST_POSSIBLE_INVITEES(pUserListFilter)
+  [ 28] getprop 1240 ............................ <pUserList>
+  [ 31] pusharglistnoret 1 ...................... <pUserList>
+  [ 33] extcall 38 .............................. return pUserList
+  [ 35] ret
+end
+
+on changeUserListFilter me, tFilter
+  [  0] getparam 1 .............................. <tFilter>
+  [  2] pusharglist 0 ........................... <>
+  [  4] extcall 47 .............................. <VOID>
+  [  6] eq ...................................... <tFilter = VOID>
+  [  7] jmpifz [ 15] ............................ if tFilter = VOID then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 38 .............................. return 0
+  [ 15] getparam 1 .............................. <tFilter>
+  [ 17] getprop 1242 ............................ <pUserListFilter>
+  [ 20] eq ...................................... <tFilter = pUserListFilter>
+  [ 21] jmpifz [ 30] ............................ if tFilter = pUserListFilter then
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] pusharglistnoret 1 ...................... <1>
+  [ 28] extcall 38 .............................. return 1
+  [ 30] getparam 1 .............................. <tFilter>
+  [ 32] setprop 1242 ............................ pUserListFilter = tFilter
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglist 1 ........................... <me>
+  [ 39] objcall 100 ............................. <me.getHandler()>
+  [ 41] getprop 1242 ............................ <pUserListFilter>
+  [ 44] pusharglist 2 ........................... <me.getHandler(), pUserListFilter>
+  [ 46] objcall 129 ............................. <me.getHandler().send_LIST_POSSIBLE_INVITEES(pUserListFilter)>
+  [ 48] pusharglistnoret 1 ...................... <me.getHandler().send_LIST_POSSIBLE_INVITEES(pUserListFilter)>
+  [ 50] extcall 38 .............................. return me.getHandler().send_LIST_POSSIBLE_INVITEES(pUserListFilter)
+  [ 52] ret
+end
+
+on getUserListFilter me
+  [  0] getprop 1242 ............................ <pUserListFilter>
+  [  3] pusharglistnoret 1 ...................... <pUserListFilter>
+  [  5] extcall 38 .............................. return pUserListFilter
+  [  7] ret
+end
+
+on sendInviteToListIndex me, tIndex, tMessage
+  [  0] getparam 1 .............................. <tIndex>
+  [  2] pusharglist 0 ........................... <>
+  [  4] extcall 47 .............................. <VOID>
+  [  6] eq ...................................... <tIndex = VOID>
+  [  7] jmpifz [ 15] ............................ if tIndex = VOID then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 38 .............................. return 0
+  [ 15] getprop 1240 ............................ <pUserList>
+  [ 18] pusharglist 0 ........................... <>
+  [ 20] extcall 47 .............................. <VOID>
+  [ 22] eq ...................................... <pUserList = VOID>
+  [ 23] jmpifz [ 31] ............................ if pUserList = VOID then
+  [ 26] pushzero ................................ <0>
+  [ 27] pusharglistnoret 1 ...................... <0>
+  [ 29] extcall 38 .............................. return 0
+  [ 31] getprop 1240 ............................ <pUserList>
+  [ 34] getobjprop 180 .......................... <pUserList.count>
+  [ 36] getparam 1 .............................. <tIndex>
+  [ 38] lt ...................................... <pUserList.count < tIndex>
+  [ 39] jmpifz [ 47] ............................ if pUserList.count < tIndex then
+  [ 42] pushzero ................................ <0>
+  [ 43] pusharglistnoret 1 ...................... <0>
+  [ 45] extcall 38 .............................. return 0
+  [ 47] getprop 1240 ............................ <pUserList>
+  [ 50] getparam 1 .............................. <tIndex>
+  [ 52] pusharglist 2 ........................... <pUserList, tIndex>
+  [ 54] objcall 181 ............................. <pUserList[tIndex]>
+  [ 56] setlocal 0 .............................. tUserName = pUserList[tIndex]
+  [ 58] getparam 0 .............................. <me>
+  [ 60] pusharglist 1 ........................... <me>
+  [ 62] objcall 100 ............................. <me.getHandler()>
+  [ 64] getlocal 0 .............................. <tUserName>
+  [ 66] getparam 2 .............................. <tMessage>
+  [ 68] pusharglistnoret 3 ...................... <me.getHandler(), tUserName, tMessage>
+  [ 70] objcall 130 ............................. me.getHandler().send_INVITE_USER(tUserName, tMessage)
+  [ 72] getparam 0 .............................. <me>
+  [ 74] getchainedprop 1241 ..................... <me.pExcludeList>
+  [ 77] getlocal 0 .............................. <tUserName>
+  [ 79] pusharglistnoret 2 ...................... <me.pExcludeList, tUserName>
+  [ 81] objcall 224 ............................. me.pExcludeList.append(tUserName)
+  [ 83] pushint8 1 .............................. <1>
+  [ 85] pusharglistnoret 1 ...................... <1>
+  [ 87] extcall 38 .............................. return 1
+  [ 89] ret
+end
+
+on sendInviteToName me, tUserName, tMessage
+  [  0] getparam 1 .............................. <tUserName>
+  [  2] pushcons 0 .............................. <EMPTY>
+  [  4] eq ...................................... <tUserName = EMPTY>
+  [  5] jmpifz [ 13] ............................ if tUserName = EMPTY then
+  [  8] pushzero ................................ <0>
+  [  9] pusharglistnoret 1 ...................... <0>
+  [ 11] extcall 38 .............................. return 0
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pusharglist 1 ........................... <me>
+  [ 17] objcall 100 ............................. <me.getHandler()>
+  [ 19] getparam 1 .............................. <tUserName>
+  [ 21] getparam 2 .............................. <tMessage>
+  [ 23] pusharglistnoret 3 ...................... <me.getHandler(), tUserName, tMessage>
+  [ 25] objcall 130 ............................. me.getHandler().send_INVITE_USER(tUserName, tMessage)
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getchainedprop 1241 ..................... <me.pExcludeList>
+  [ 32] getparam 1 .............................. <tUserName>
+  [ 34] pusharglistnoret 2 ...................... <me.pExcludeList, tUserName>
+  [ 36] objcall 224 ............................. me.pExcludeList.append(tUserName)
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] pusharglistnoret 1 ...................... <1>
+  [ 42] extcall 38 .............................. return 1
+  [ 44] ret
+end
+
+on excludeListIndex me, tIndex
+  [  0] getparam 1 .............................. <tIndex>
+  [  2] pusharglist 0 ........................... <>
+  [  4] extcall 47 .............................. <VOID>
+  [  6] eq ...................................... <tIndex = VOID>
+  [  7] jmpifz [ 15] ............................ if tIndex = VOID then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 38 .............................. return 0
+  [ 15] getprop 1240 ............................ <pUserList>
+  [ 18] pusharglist 0 ........................... <>
+  [ 20] extcall 47 .............................. <VOID>
+  [ 22] eq ...................................... <pUserList = VOID>
+  [ 23] jmpifz [ 31] ............................ if pUserList = VOID then
+  [ 26] pushzero ................................ <0>
+  [ 27] pusharglistnoret 1 ...................... <0>
+  [ 29] extcall 38 .............................. return 0
+  [ 31] getprop 1240 ............................ <pUserList>
+  [ 34] getobjprop 180 .......................... <pUserList.count>
+  [ 36] getparam 1 .............................. <tIndex>
+  [ 38] lt ...................................... <pUserList.count < tIndex>
+  [ 39] jmpifz [ 47] ............................ if pUserList.count < tIndex then
+  [ 42] pushzero ................................ <0>
+  [ 43] pusharglistnoret 1 ...................... <0>
+  [ 45] extcall 38 .............................. return 0
+  [ 47] getprop 1240 ............................ <pUserList>
+  [ 50] getparam 1 .............................. <tIndex>
+  [ 52] pusharglist 2 ........................... <pUserList, tIndex>
+  [ 54] objcall 181 ............................. <pUserList[tIndex]>
+  [ 56] setlocal 0 .............................. tUserName = pUserList[tIndex]
+  [ 58] getparam 0 .............................. <me>
+  [ 60] getchainedprop 1241 ..................... <me.pExcludeList>
+  [ 63] getlocal 0 .............................. <tUserName>
+  [ 65] pusharglistnoret 2 ...................... <me.pExcludeList, tUserName>
+  [ 67] objcall 224 ............................. me.pExcludeList.append(tUserName)
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] pusharglistnoret 1 ...................... <1>
+  [ 73] extcall 38 .............................. return 1
+  [ 75] ret
+end
+
+on saveInviteTicketCount me, tNum
+  [  0] getparam 1 .............................. <tNum>
+  [  2] setprop 1243 ............................ pTicketsLeft = tNum
+  [  5] pushint8 1 .............................. <1>
+  [  7] pusharglistnoret 1 ...................... <1>
+  [  9] extcall 38 .............................. return 1
+  [ 11] ret
+end
+
+on getInviteTicketCount me
+  [  0] getprop 1243 ............................ <pTicketsLeft>
+  [  3] pusharglistnoret 1 ...................... <pTicketsLeft>
+  [  5] extcall 38 .............................. return pTicketsLeft
+  [  7] ret
+end
+
+on showInviteResponse me, tdata
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 38 .............................. return 1
+  [  6] ret
+end
+
+on saveInviteData me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 1245 ........................... <#list_type>
+  [  5] pusharglist 2 ........................... <tdata, #list_type>
+  [  7] objcall 256 ............................. <tdata.getaProp(#list_type)>
+  [ 10] setprop 1242 ............................ pUserListFilter = tdata.getaProp(#list_type)
+  [ 13] getparam 1 .............................. <tdata>
+  [ 15] pushsymb 1246 ........................... <#invitee_list>
+  [ 18] pusharglist 2 ........................... <tdata, #invitee_list>
+  [ 20] objcall 256 ............................. <tdata.getaProp(#invitee_list)>
+  [ 23] setprop 1240 ............................ pUserList = tdata.getaProp(#invitee_list)
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] pusharglistnoret 1 ...................... <1>
+  [ 30] extcall 38 .............................. return 1
+  [ 32] ret
+end
+
+on update me
+  [  0] ret
+end
+
+on render me
+  [  0] ret
+end

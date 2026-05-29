@@ -1,0 +1,736 @@
+property pAnimCounter, pAnimList, pCurrentFrame, pCurtainsLocZ, pSplashs, pArrowCursor, pBalloonRightMargin
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 251 ............................. pSplashs = [:]
+  [  5] pushcons 0 .............................. <"thread.pelle">
+  [  7] pusharglistnoret 1 ...................... <"thread.pelle">
+  [  9] extcall 252 ............................. initThread("thread.pelle")
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] pusharglistnoret 2 ...................... <me, 1>
+  [ 17] objcall 208 ............................. me.regMsgList(1)
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] pusharglistnoret 1 ...................... <1>
+  [ 23] extcall 28 .............................. return 1
+  [ 25] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] pusharglistnoret 2 ...................... <me, 0>
+  [  5] objcall 208 ............................. me.regMsgList(0)
+  [  7] pushsymb 255 ............................ <#pellehyppy>
+  [  9] pusharglistnoret 1 ...................... <#pellehyppy>
+  [ 11] extcall 254 ............................. closeThread(#pellehyppy)
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pusharglist 1 ........................... <me>
+  [ 17] objcall 41 .............................. <me.getID()>
+  [ 19] pusharglistnoret 1 ...................... <me.getID()>
+  [ 21] extcall 256 ............................. removeUpdate(me.getID())
+  [ 24] pushsymb 257 ............................ <#waterripples>
+  [ 27] pusharglist 1 ........................... <#waterripples>
+  [ 29] extcall 24 .............................. <objectExists(#waterripples)>
+  [ 31] jmpifz [ 41] ............................ if objectExists(#waterripples) then
+  [ 34] pushsymb 257 ............................ <#waterripples>
+  [ 37] pusharglistnoret 1 ...................... <#waterripples>
+  [ 39] extcall 31 .............................. removeObject(#waterripples)
+  [ 41] pushsymb 307 ............................ <#poolliftdoor>
+  [ 44] pusharglist 1 ........................... <#poolliftdoor>
+  [ 46] extcall 24 .............................. <objectExists(#poolliftdoor)>
+  [ 48] jmpifz [ 58] ............................ if objectExists(#poolliftdoor) then
+  [ 51] pushsymb 307 ............................ <#poolliftdoor>
+  [ 54] pusharglistnoret 1 ...................... <#poolliftdoor>
+  [ 56] extcall 31 .............................. removeObject(#poolliftdoor)
+  [ 58] pushsymb 196 ............................ <#pool_fuse_screen>
+  [ 60] pusharglist 1 ........................... <#pool_fuse_screen>
+  [ 62] extcall 24 .............................. <objectExists(#pool_fuse_screen)>
+  [ 64] jmpifz [ 73] ............................ if objectExists(#pool_fuse_screen) then
+  [ 67] pushsymb 196 ............................ <#pool_fuse_screen>
+  [ 69] pusharglistnoret 1 ...................... <#pool_fuse_screen>
+  [ 71] extcall 31 .............................. removeObject(#pool_fuse_screen)
+  [ 73] pusharglist 0 ........................... <[:]>
+  [ 75] pushproplist ............................ <[:]>
+  [ 76] setprop 251 ............................. pSplashs = [:]
+  [ 78] pushsymb 308 ............................ <#pool_bigSplash>
+  [ 81] pusharglist 1 ........................... <#pool_bigSplash>
+  [ 83] extcall 24 .............................. <objectExists(#pool_bigSplash)>
+  [ 85] jmpifz [ 95] ............................ if objectExists(#pool_bigSplash) then
+  [ 88] pushsymb 308 ............................ <#pool_bigSplash>
+  [ 91] pusharglistnoret 1 ...................... <#pool_bigSplash>
+  [ 93] extcall 31 .............................. removeObject(#pool_bigSplash)
+  [ 95] getparam 0 .............................. <me>
+  [ 97] pusharglist 1 ........................... <me>
+  [ 99] objcall 248 ............................. <me.removeArrowCursor()>
+  [101] pusharglistnoret 1 ...................... <me.removeArrowCursor()>
+  [103] extcall 28 .............................. return me.removeArrowCursor()
+  [105] ret
+end
+
+on prepare me
+  [  0] pushsymb 196 ............................ <#pool_fuse_screen>
+  [  2] pushcons 1 .............................. <"FUSE screen Class">
+  [  4] pusharglistnoret 2 ...................... <#pool_fuse_screen, "FUSE screen Class">
+  [  6] extcall 25 .............................. createObject(#pool_fuse_screen, "FUSE screen Class")
+  [  8] pusharglist 0 ........................... <[:]>
+  [ 10] pushproplist ............................ <[:]>
+  [ 11] setprop 251 ............................. pSplashs = [:]
+  [ 13] pushzero ................................ <0>
+  [ 14] setlocal 0
+  [ 16] getlocal 0
+  [ 18] pushint8 2 .............................. <2>
+  [ 20] lteq
+  [ 21] jmpifz [157] ............................ repeat with f = 0 to 2
+  [ 24] pusharglist 0 ........................... <[:]>
+  [ 26] pushproplist ............................ <[:]>
+  [ 27] setlocal 1 .............................. tProps = [:]
+  [ 29] getprop 251 ............................. <pSplashs>
+  [ 31] pushcons 2 .............................. <"Splash">
+  [ 33] getlocal 0 .............................. <f>
+  [ 35] joinstr ................................. <"Splash" & f>
+  [ 36] pushsymb 261 ............................ <#temp>
+  [ 39] pushcons 3 .............................. <"AnimSprite Class">
+  [ 41] pusharglist 2 ........................... <#temp, "AnimSprite Class">
+  [ 43] extcall 25 .............................. <createObject(#temp, "AnimSprite Class")>
+  [ 45] pusharglistnoret 3 ...................... <pSplashs, "Splash" & f, createObject(#temp, "AnimSprite Class")>
+  [ 47] objcall 262 ............................. pSplashs.addProp("Splash" & f, createObject(#temp, "AnimSprite Class"))
+  [ 50] getlocal 1 .............................. <tProps>
+  [ 52] pushsymb 263 ............................ <#visible>
+  [ 55] pushzero ................................ <0>
+  [ 56] pusharglistnoret 3 ...................... <tProps, #visible, 0>
+  [ 58] objcall 53 .............................. tProps[#visible] = 0
+  [ 60] getlocal 1 .............................. <tProps>
+  [ 62] pushsymb 264 ............................ <#AnimFrames>
+  [ 65] pushint8 10 ............................. <10>
+  [ 67] pusharglistnoret 3 ...................... <tProps, #AnimFrames, 10>
+  [ 69] objcall 53 .............................. tProps[#AnimFrames] = 10
+  [ 71] getlocal 1 .............................. <tProps>
+  [ 73] pushsymb 265 ............................ <#startFrame>
+  [ 76] pushzero ................................ <0>
+  [ 77] pusharglistnoret 3 ...................... <tProps, #startFrame, 0>
+  [ 79] objcall 53 .............................. tProps[#startFrame] = 0
+  [ 81] getlocal 1 .............................. <tProps>
+  [ 83] pushsymb 266 ............................ <#MemberName>
+  [ 86] pushcons 4 .............................. <"splash_">
+  [ 88] pusharglistnoret 3 ...................... <tProps, #MemberName, "splash_">
+  [ 90] objcall 53 .............................. tProps[#MemberName] = "splash_"
+  [ 92] getlocal 1 .............................. <tProps>
+  [ 94] pushsymb 267 ............................ <#id>
+  [ 97] pushcons 2 .............................. <"Splash">
+  [ 99] getlocal 0 .............................. <f>
+  [101] joinstr ................................. <"Splash" & f>
+  [102] pusharglistnoret 3 ...................... <tProps, #id, "Splash" & f>
+  [104] objcall 53 .............................. tProps[#id] = "Splash" & f
+  [106] getlocal 1 .............................. <tProps>
+  [108] pushsymb 326 ............................ <#loc>
+  [111] pusharglist 0 ........................... <>
+  [113] thebuiltin 415 .......................... <the stageRight>
+  [116] pushint16 1000 .......................... <1000>
+  [119] add ..................................... <the stageRight + 1000>
+  [120] pushzero ................................ <0>
+  [121] pusharglist 2 ........................... <the stageRight + 1000, 0>
+  [123] extcall 353 ............................. <point(the stageRight + 1000, 0)>
+  [126] pusharglistnoret 3 ...................... <tProps, #loc, point(the stageRight + 1000, 0)>
+  [128] objcall 53 .............................. tProps[#loc] = point(the stageRight + 1000, 0)
+  [130] getprop 251 ............................. <pSplashs>
+  [132] pushcons 2 .............................. <"Splash">
+  [134] getlocal 0 .............................. <f>
+  [136] joinstr ................................. <"Splash" & f>
+  [137] pusharglist 2 ........................... <pSplashs, "Splash" & f>
+  [139] objcall 52 .............................. <pSplashs["Splash" & f]>
+  [141] getlocal 1 .............................. <tProps>
+  [143] pusharglistnoret 2 ...................... <pSplashs["Splash" & f], tProps>
+  [145] objcall 268 ............................. pSplashs["Splash" & f].setData(tProps)
+  [148] pushint8 1
+  [150] getlocal 0
+  [152] add
+  [153] setlocal 0
+  [155] endrepeat [ 16]
+  [157] pushsymb 257 ............................ <#waterripples>
+  [160] pusharglist 1 ........................... <#waterripples>
+  [162] extcall 24 .............................. <objectExists(#waterripples)>
+  [164] not ..................................... <not objectExists(#waterripples)>
+  [165] jmpifz [177] ............................ if not objectExists(#waterripples) then
+  [168] pushsymb 257 ............................ <#waterripples>
+  [171] pushcons 5 .............................. <"Water Ripple Effects Class">
+  [173] pusharglistnoret 2 ...................... <#waterripples, "Water Ripple Effects Class">
+  [175] extcall 25 .............................. createObject(#waterripples, "Water Ripple Effects Class")
+  [177] pushsymb 307 ............................ <#poolliftdoor>
+  [180] pusharglist 1 ........................... <#poolliftdoor>
+  [182] extcall 24 .............................. <objectExists(#poolliftdoor)>
+  [184] not ..................................... <not objectExists(#poolliftdoor)>
+  [185] jmpifz [197] ............................ if not objectExists(#poolliftdoor) then
+  [188] pushsymb 307 ............................ <#poolliftdoor>
+  [191] pushcons 6 .............................. <"Elevator Door Class">
+  [193] pusharglistnoret 2 ...................... <#poolliftdoor, "Elevator Door Class">
+  [195] extcall 25 .............................. createObject(#poolliftdoor, "Elevator Door Class")
+  [197] pushsymb 257 ............................ <#waterripples>
+  [200] pusharglist 1 ........................... <#waterripples>
+  [202] extcall 24 .............................. <objectExists(#waterripples)>
+  [204] jmpifz [220] ............................ if objectExists(#waterripples) then
+  [207] pushsymb 257 ............................ <#waterripples>
+  [210] pusharglist 1 ........................... <#waterripples>
+  [212] extcall 26 .............................. <getObject(#waterripples)>
+  [214] pushcons 7 .............................. <"vesi2">
+  [216] pusharglistnoret 2 ...................... <getObject(#waterripples), "vesi2">
+  [218] objcall 144 ............................. getObject(#waterripples).Init("vesi2")
+  [220] pushcons 8 .............................. <"pool_clickarea">
+  [222] pushcons 9 .............................. <"floor">
+  [224] pushcons 10 ............................. <"hiliter">
+  [226] pushcons 7 .............................. <"vesi2">
+  [228] pushcons 11 ............................. <"portaat1">
+  [230] pushcons 12 ............................. <"portaat3">
+  [232] pusharglist 6 ........................... <["pool_clickarea", "floor", "hiliter", "vesi2", "portaat1", "portaat3"]>
+  [234] pushlist ................................ <["pool_clickarea", "floor", "hiliter", "vesi2", "portaat1", "portaat3"]>
+  [235] peek 0
+  [237] pusharglist 1
+  [239] extcall 269
+  [242] pushint8 1
+  [244] peek 0
+  [246] peek 2
+  [248] lteq
+  [249] jmpifz [307] ............................ repeat with tID in ["pool_clickarea", "floor", "hiliter", "vesi2", "portaat1", "portaat3"]
+  [252] peek 2
+  [254] peek 1
+  [256] pusharglist 2
+  [258] extcall 52
+  [260] setlocal 2
+  [262] pushsymb 146 ............................ <#room>
+  [264] pusharglist 1 ........................... <#room>
+  [266] extcall 145 ............................. <getThread(#room)>
+  [268] pusharglist 1 ........................... <getThread(#room)>
+  [270] objcall 166 ............................. <getThread(#room).getInterface()>
+  [272] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [274] objcall 258 ............................. <getThread(#room).getInterface().getRoomVisualizer()>
+  [277] getlocal 2 .............................. <tID>
+  [279] pusharglist 2 ........................... <getThread(#room).getInterface().getRoomVisualizer(), tID>
+  [281] objcall 259 ............................. <getThread(#room).getInterface().getRoomVisualizer().getSprById(tID)>
+  [284] setlocal 3 .............................. tSpr = getThread(#room).getInterface().getRoomVisualizer().getSprById(tID)
+  [286] getlocal 3 .............................. <tSpr>
+  [288] pushsymb 249 ............................ <#poolTeleport>
+  [290] getparam 0 .............................. <me>
+  [292] pusharglist 1 ........................... <me>
+  [294] objcall 41 .............................. <me.getID()>
+  [296] pushsymb 45 ............................. <#mouseDown>
+  [298] pusharglistnoret 4 ...................... <tSpr, #poolTeleport, me.getID(), #mouseDown>
+  [300] extcall 44 .............................. registerProcedure(tSpr, #poolTeleport, me.getID(), #mouseDown)
+  [302] pushint8 1
+  [304] add
+  [305] endrepeat [244]
+  [307] pop 3
+  [309] pushzero ................................ <0>
+  [310] setprop 270 ............................. pArrowCursor = 0
+  [313] pushsymb 146 ............................ <#room>
+  [315] pusharglist 1 ........................... <#room>
+  [317] extcall 271 ............................. <threadExists(#room)>
+  [320] jmpifz [337] ............................ if threadExists(#room) then
+  [323] pushsymb 146 ............................ <#room>
+  [325] pusharglist 1 ........................... <#room>
+  [327] extcall 145 ............................. <getThread(#room)>
+  [329] pusharglist 1 ........................... <getThread(#room)>
+  [331] objcall 166 ............................. <getThread(#room).getInterface()>
+  [333] pusharglistnoret 1 ...................... <getThread(#room).getInterface()>
+  [335] objcall 10 .............................. getThread(#room).getInterface().hideRoomBar()
+  [337] pushsymb 255 ............................ <#pellehyppy>
+  [339] pusharglist 1 ........................... <#pellehyppy>
+  [341] extcall 145 ............................. <getThread(#pellehyppy)>
+  [343] pusharglist 1 ........................... <getThread(#pellehyppy)>
+  [345] objcall 166 ............................. <getThread(#pellehyppy).getInterface()>
+  [347] pusharglistnoret 1 ...................... <getThread(#pellehyppy).getInterface()>
+  [349] objcall 9 ............................... getThread(#pellehyppy).getInterface().showRoomBar()
+  [351] getparam 0 .............................. <me>
+  [353] pusharglist 1 ........................... <me>
+  [355] objcall 41 .............................. <me.getID()>
+  [357] pusharglistnoret 1 ...................... <me.getID()>
+  [359] extcall 272 ............................. receiveUpdate(me.getID())
+  [362] pushint8 1 .............................. <1>
+  [364] pusharglistnoret 1 ...................... <1>
+  [366] extcall 28 .............................. return 1
+  [368] ret
+end
+
+on showprogram me, tMsg
+  [  0] pushsymb 146 ............................ <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 145 ............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 147 ............................. <getThread(#room).getComponent()>
+  [ 10] getobjprop 309 .......................... <getThread(#room).getComponent().pActiveFlag>
+  [ 13] not ..................................... <not getThread(#room).getComponent().pActiveFlag>
+  [ 14] jmpifz [ 22] ............................ if not getThread(#room).getComponent().pActiveFlag then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 28 .............................. return 0
+  [ 22] getparam 1 .............................. <tMsg>
+  [ 24] pusharglist 1 ........................... <tMsg>
+  [ 26] extcall 37 .............................. <voidp(tMsg)>
+  [ 28] jmpifz [ 36] ............................ if voidp(tMsg) then
+  [ 31] pushzero ................................ <0>
+  [ 32] pusharglistnoret 1 ...................... <0>
+  [ 34] extcall 28 .............................. return 0
+  [ 36] getparam 1 .............................. <tMsg>
+  [ 38] pushsymb 276 ............................ <#show_dest>
+  [ 41] pusharglist 2 ........................... <tMsg, #show_dest>
+  [ 43] objcall 52 .............................. <tMsg[#show_dest]>
+  [ 45] setlocal 0 .............................. tDst = tMsg[#show_dest]
+  [ 47] getparam 1 .............................. <tMsg>
+  [ 49] pushsymb 277 ............................ <#show_command>
+  [ 52] pusharglist 2 ........................... <tMsg, #show_command>
+  [ 54] objcall 52 .............................. <tMsg[#show_command]>
+  [ 56] setlocal 1 .............................. tCmd = tMsg[#show_command]
+  [ 58] getparam 1 .............................. <tMsg>
+  [ 60] pushsymb 278 ............................ <#show_params>
+  [ 63] pusharglist 2 ........................... <tMsg, #show_params>
+  [ 65] objcall 52 .............................. <tMsg[#show_params]>
+  [ 67] setlocal 2 .............................. tPrm = tMsg[#show_params]
+  [ 69] getlocal 0 .............................. <tDst>
+  [ 71] pushcons 13 ............................. <"cam">
+  [ 73] containsstr ............................. <tDst contains "cam">
+  [ 74] jmpifz [114] ............................ if tDst contains "cam" then
+  [ 77] pushsymb 196 ............................ <#pool_fuse_screen>
+  [ 79] pusharglist 1 ........................... <#pool_fuse_screen>
+  [ 81] extcall 24 .............................. <objectExists(#pool_fuse_screen)>
+  [ 83] not ..................................... <not objectExists(#pool_fuse_screen)>
+  [ 84] jmpifz [ 92] ............................ if not objectExists(#pool_fuse_screen) then
+  [ 87] pushzero ................................ <0>
+  [ 88] pusharglistnoret 1 ...................... <0>
+  [ 90] extcall 28 .............................. return 0
+  [ 92] pushcons 14 ............................. <"fuseShow_">
+  [ 94] getlocal 1 .............................. <tCmd>
+  [ 96] joinstr ................................. <"fuseShow_" & tCmd>
+  [ 97] pusharglist 1 ........................... <"fuseShow_" & tCmd>
+  [ 99] extcall 310 ............................. <symbol("fuseShow_" & tCmd)>
+  [102] pushsymb 196 ............................ <#pool_fuse_screen>
+  [104] pusharglist 1 ........................... <#pool_fuse_screen>
+  [106] extcall 26 .............................. <getObject(#pool_fuse_screen)>
+  [108] getlocal 2 .............................. <tPrm>
+  [110] pusharglistnoret 3 ...................... <symbol("fuseShow_" & tCmd), getObject(#pool_fuse_screen), tPrm>
+  [112] extcall 191 ............................. call(symbol("fuseShow_" & tCmd), getObject(#pool_fuse_screen), tPrm)
+  [114] ret
+end
+
+on handle_pool_bigsplash_data me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 684 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pushcons 15 ............................. <"BIGSPLASH">
+  [  9] setlocal 1 .............................. tDest = "BIGSPLASH"
+  [ 11] getprop 251 ............................. <pSplashs>
+  [ 13] getlocal 1 .............................. <tDest>
+  [ 15] pusharglist 2 ........................... <pSplashs, tDest>
+  [ 17] objcall 52 .............................. <pSplashs[tDest]>
+  [ 19] pusharglist 1 ........................... <pSplashs[tDest]>
+  [ 21] extcall 37 .............................. <voidp(pSplashs[tDest])>
+  [ 23] not ..................................... <not voidp(pSplashs[tDest])>
+  [ 24] jmpifz [ 42] ............................ if not voidp(pSplashs[tDest]) then
+  [ 27] pushsymb 284 ............................ <#Activate>
+  [ 30] getprop 251 ............................. <pSplashs>
+  [ 32] getlocal 1 .............................. <tDest>
+  [ 34] pusharglist 2 ........................... <pSplashs, tDest>
+  [ 36] objcall 52 .............................. <pSplashs[tDest]>
+  [ 38] pusharglistnoret 2 ...................... <#Activate, pSplashs[tDest]>
+  [ 40] extcall 191 ............................. call(#Activate, pSplashs[tDest])
+  [ 42] ret
+end
+
+on handle_pool_elevator me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 684 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] getlocal 0 .............................. <tConn>
+  [  9] pusharglist 1 ........................... <tConn>
+  [ 11] objcall 686 ............................. <tConn.GetIntFrom()>
+  [ 14] setlocal 1 .............................. tstate = tConn.GetIntFrom()
+  [ 16] getlocal 1 .............................. <tstate>
+  [ 18] peek 0 .................................. case tstate of
+  [ 20] pushzero ................................ <0>
+  [ 21] eq
+  [ 22] jmpifz [ 37] ............................ (case) 0:
+  [ 25] pushcons 16 ............................. <"towerdoor_0">
+  [ 27] pusharglist 1 ........................... <"towerdoor_0">
+  [ 29] extcall 282 ............................. <getMember("towerdoor_0")>
+  [ 32] setlocal 2 .............................. tmember = getMember("towerdoor_0")
+  [ 34] jmp [ 46] ............................... (case) otherwise:
+  [ 37] pushcons 17 ............................. <"towerdoor_2">
+  [ 39] pusharglist 1 ........................... <"towerdoor_2">
+  [ 41] extcall 282 ............................. <getMember("towerdoor_2")>
+  [ 44] setlocal 2 .............................. tmember = getMember("towerdoor_2")
+  [ 46] pop 1 ................................... end case
+  [ 48] pushsymb 146 ............................ <#room>
+  [ 50] pusharglist 1 ........................... <#room>
+  [ 52] extcall 145 ............................. <getThread(#room)>
+  [ 54] pusharglist 1 ........................... <getThread(#room)>
+  [ 56] objcall 166 ............................. <getThread(#room).getInterface()>
+  [ 58] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [ 60] objcall 258 ............................. <getThread(#room).getInterface().getRoomVisualizer()>
+  [ 63] setlocal 3 .............................. tVisObj = getThread(#room).getInterface().getRoomVisualizer()
+  [ 65] getlocal 3 .............................. <tVisObj>
+  [ 67] pushzero ................................ <0>
+  [ 68] eq ...................................... <tVisObj = 0>
+  [ 69] jmpifz [ 77] ............................ if tVisObj = 0 then
+  [ 72] pushzero ................................ <0>
+  [ 73] pusharglistnoret 1 ...................... <0>
+  [ 75] extcall 28 .............................. return 0
+  [ 77] getlocal 3 .............................. <tVisObj>
+  [ 79] pushcons 18 ............................. <"lift_door">
+  [ 81] pusharglist 2 ........................... <tVisObj, "lift_door">
+  [ 83] objcall 259 ............................. <tVisObj.getSprById("lift_door")>
+  [ 86] getlocal 2 .............................. <tmember>
+  [ 88] pusharglistnoret 2 ...................... <tVisObj.getSprById("lift_door"), tmember>
+  [ 90] objcall 133 ............................. tVisObj.getSprById("lift_door").setMember(tmember)
+  [ 92] ret
+end
+
+on handle_pool_stair_splash me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 684 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pushcons 2 .............................. <"Splash">
+  [  9] getlocal 0 .............................. <tConn>
+  [ 11] pusharglist 1 ........................... <tConn>
+  [ 13] objcall 686 ............................. <tConn.GetIntFrom()>
+  [ 16] joinstr ................................. <"Splash" & tConn.GetIntFrom()>
+  [ 17] setlocal 1 .............................. tDest = "Splash" & tConn.GetIntFrom()
+  [ 19] getprop 251 ............................. <pSplashs>
+  [ 21] getlocal 1 .............................. <tDest>
+  [ 23] pusharglist 2 ........................... <pSplashs, tDest>
+  [ 25] objcall 52 .............................. <pSplashs[tDest]>
+  [ 27] pusharglist 1 ........................... <pSplashs[tDest]>
+  [ 29] extcall 37 .............................. <voidp(pSplashs[tDest])>
+  [ 31] not ..................................... <not voidp(pSplashs[tDest])>
+  [ 32] jmpifz [ 50] ............................ if not voidp(pSplashs[tDest]) then
+  [ 35] pushsymb 284 ............................ <#Activate>
+  [ 38] getprop 251 ............................. <pSplashs>
+  [ 40] getlocal 1 .............................. <tDest>
+  [ 42] pusharglist 2 ........................... <pSplashs, tDest>
+  [ 44] objcall 52 .............................. <pSplashs[tDest]>
+  [ 46] pusharglistnoret 2 ...................... <#Activate, pSplashs[tDest]>
+  [ 48] extcall 191 ............................. call(#Activate, pSplashs[tDest])
+  [ 50] ret
+end
+
+on update me
+  [  0] getprop 251 ............................. <pSplashs>
+  [  2] getobjprop 269 .......................... <pSplashs.count>
+  [  5] pushzero ................................ <0>
+  [  6] gt ...................................... <pSplashs.count > 0>
+  [  7] jmpifz [ 19] ............................ if pSplashs.count > 0 then
+  [ 10] pushsymb 285 ............................ <#updateSplashs>
+  [ 13] getprop 251 ............................. <pSplashs>
+  [ 15] pusharglistnoret 2 ...................... <#updateSplashs, pSplashs>
+  [ 17] extcall 191 ............................. call(#updateSplashs, pSplashs)
+  [ 19] getprop 270 ............................. <pArrowCursor>
+  [ 22] pusharglist 0 ........................... <>
+  [ 24] thebuiltin 286 .......................... <the mouseH>
+  [ 27] pushint8 25 ............................. <25>
+  [ 29] lt ...................................... <the mouseH < 25>
+  [ 30] or ...................................... <pArrowCursor or (the mouseH < 25)>
+  [ 31] jmpifz [ 40] ............................ if pArrowCursor or (the mouseH < 25) then
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pusharglistnoret 1 ...................... <me>
+  [ 38] objcall 247 ............................. me.poolArrows()
+  [ 40] ret
+end
+
+on poolArrows me
+  [  0] pushzero ................................ <0>
+  [  1] pushint8 13 ............................. <13>
+  [  3] pusharglist 2 ........................... <[0, 13]>
+  [  5] pushlist ................................ <[0, 13]>
+  [  6] setlocal 0 .............................. tStartPos = [0, 13]
+  [  8] pushsymb 146 ............................ <#room>
+  [ 10] pusharglist 1 ........................... <#room>
+  [ 12] extcall 145 ............................. <getThread(#room)>
+  [ 14] pusharglist 1 ........................... <getThread(#room)>
+  [ 16] objcall 166 ............................. <getThread(#room).getInterface()>
+  [ 18] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [ 20] objcall 287 ............................. <getThread(#room).getInterface().getGeometry()>
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] thebuiltin 286 .......................... <the mouseH>
+  [ 28] pusharglist 0 ........................... <>
+  [ 30] thebuiltin 288 .......................... <the mouseV>
+  [ 33] pusharglist 3 ........................... <getThread(#room).getInterface().getGeometry(), the mouseH, the mouseV>
+  [ 35] objcall 289 ............................. <getThread(#room).getInterface().getGeometry().getWorldCoordinate(the mouseH, the mouseV)>
+  [ 38] setlocal 1 .............................. tloc = getThread(#room).getInterface().getGeometry().getWorldCoordinate(the mouseH, the mouseV)
+  [ 40] getlocal 1 .............................. <tloc>
+  [ 42] getobjprop 78 ........................... <tloc.ilk>
+  [ 44] pushsymb 290 ............................ <#list>
+  [ 47] nteq .................................... <tloc.ilk <> #list>
+  [ 48] jmpifz [ 61] ............................ if tloc.ilk <> #list then
+  [ 51] getparam 0 .............................. <me>
+  [ 53] pusharglist 1 ........................... <me>
+  [ 55] objcall 248 ............................. <me.removeArrowCursor()>
+  [ 57] pusharglistnoret 1 ...................... <me.removeArrowCursor()>
+  [ 59] extcall 28 .............................. return me.removeArrowCursor()
+  [ 61] getlocal 0 .............................. <tStartPos>
+  [ 63] pushint8 1 .............................. <1>
+  [ 65] pusharglist 2 ........................... <tStartPos, 1>
+  [ 67] objcall 52 .............................. <tStartPos[1]>
+  [ 69] getlocal 1 .............................. <tloc>
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] pusharglist 2 ........................... <tloc, 1>
+  [ 75] objcall 52 .............................. <tloc[1]>
+  [ 77] sub ..................................... <tStartPos[1] - tloc[1]>
+  [ 78] getlocal 0 .............................. <tStartPos>
+  [ 80] pushint8 2 .............................. <2>
+  [ 82] pusharglist 2 ........................... <tStartPos, 2>
+  [ 84] objcall 52 .............................. <tStartPos[2]>
+  [ 86] getlocal 1 .............................. <tloc>
+  [ 88] pushint8 2 .............................. <2>
+  [ 90] pusharglist 2 ........................... <tloc, 2>
+  [ 92] objcall 52 .............................. <tloc[2]>
+  [ 94] sub ..................................... <tStartPos[2] - tloc[2]>
+  [ 95] eq ...................................... <(tStartPos[1] - tloc[1]) = (tStartPos[2] - tloc[2])>
+  [ 96] jmpifz [135] ............................ if (tStartPos[1] - tloc[1]) = (tStartPos[2] - tloc[2]) then / else
+  [ 99] pushint8 1 .............................. <1>
+  [101] setprop 270 ............................. pArrowCursor = 1
+  [104] pushcons 19 ............................. <"cursor_arrow_l">
+  [106] pusharglist 1 ........................... <"cursor_arrow_l">
+  [108] extcall 115 ............................. <getmemnum("cursor_arrow_l")>
+  [110] pusharglist 1 ........................... <getmemnum("cursor_arrow_l")>
+  [112] extcall 114 ............................. <member(getmemnum("cursor_arrow_l"))>
+  [114] pushcons 20 ............................. <"cursor_arrow_l_mask">
+  [116] pusharglist 1 ........................... <"cursor_arrow_l_mask">
+  [118] extcall 115 ............................. <getmemnum("cursor_arrow_l_mask")>
+  [120] pusharglist 1 ........................... <getmemnum("cursor_arrow_l_mask")>
+  [122] extcall 114 ............................. <member(getmemnum("cursor_arrow_l_mask"))>
+  [124] pusharglist 2 ........................... <[member(getmemnum("cursor_arrow_l")), member(getmemnum("cursor_arrow_l_mask"))]>
+  [126] pushlist ................................ <[member(getmemnum("cursor_arrow_l")), member(getmemnum("cursor_arrow_l_mask"))]>
+  [127] pusharglistnoret 1 ...................... <[member(getmemnum("cursor_arrow_l")), member(getmemnum("cursor_arrow_l_mask"))]>
+  [129] extcall 291 ............................. cursor([member(getmemnum("cursor_arrow_l")), member(getmemnum("cursor_arrow_l_mask"))])
+  [132] jmp [141]
+  [135] getparam 0 .............................. <me>
+  [137] pusharglistnoret 1 ...................... <me>
+  [139] objcall 248 ............................. me.removeArrowCursor()
+  [141] ret
+end
+
+on removeArrowCursor me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 270 ............................. pArrowCursor = 0
+  [  4] pushint8 1 .............................. <1>
+  [  6] inv ..................................... <-1>
+  [  7] pusharglistnoret 1 ...................... <-1>
+  [  9] extcall 291 ............................. cursor(-1)
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] pusharglistnoret 1 ...................... <1>
+  [ 16] extcall 28 .............................. return 1
+  [ 18] ret
+end
+
+on poolTeleport me, tEvent, tSprID, tParam
+  [  0] pushsymb 33 ............................. <#session>
+  [  2] pusharglist 1 ........................... <#session>
+  [  4] extcall 26 .............................. <getObject(#session)>
+  [  6] pushcons 21 ............................. <"user_index">
+  [  8] pusharglist 2 ........................... <getObject(#session), "user_index">
+  [ 10] objcall 34 .............................. <getObject(#session).GET("user_index")>
+  [ 12] setlocal 0 .............................. tMyIndex = getObject(#session).GET("user_index")
+  [ 14] pushsymb 146 ............................ <#room>
+  [ 16] pusharglist 1 ........................... <#room>
+  [ 18] extcall 145 ............................. <getThread(#room)>
+  [ 20] pusharglist 1 ........................... <getThread(#room)>
+  [ 22] objcall 147 ............................. <getThread(#room).getComponent()>
+  [ 24] getlocal 0 .............................. <tMyIndex>
+  [ 26] pusharglist 2 ........................... <getThread(#room).getComponent(), tMyIndex>
+  [ 28] objcall 318 ............................. <getThread(#room).getComponent().userObjectExists(tMyIndex)>
+  [ 31] not ..................................... <not getThread(#room).getComponent().userObjectExists(tMyIndex)>
+  [ 32] jmpifz [ 40] ............................ if not getThread(#room).getComponent().userObjectExists(tMyIndex) then
+  [ 35] pushzero ................................ <0>
+  [ 36] pusharglistnoret 1 ...................... <0>
+  [ 38] extcall 28 .............................. return 0
+  [ 40] pushsymb 146 ............................ <#room>
+  [ 42] pusharglist 1 ........................... <#room>
+  [ 44] extcall 145 ............................. <getThread(#room)>
+  [ 46] pusharglist 1 ........................... <getThread(#room)>
+  [ 48] objcall 147 ............................. <getThread(#room).getComponent()>
+  [ 50] getlocal 0 .............................. <tMyIndex>
+  [ 52] pusharglist 2 ........................... <getThread(#room).getComponent(), tMyIndex>
+  [ 54] objcall 190 ............................. <getThread(#room).getComponent().getUserObject(tMyIndex)>
+  [ 56] pusharglist 1 ........................... <getThread(#room).getComponent().getUserObject(tMyIndex)>
+  [ 58] objcall 294 ............................. <getThread(#room).getComponent().getUserObject(tMyIndex).getLocation()>
+  [ 61] setlocal 1 .............................. tloc = getThread(#room).getComponent().getUserObject(tMyIndex).getLocation()
+  [ 63] pushsymb 146 ............................ <#room>
+  [ 65] pusharglist 1 ........................... <#room>
+  [ 67] extcall 145 ............................. <getThread(#room)>
+  [ 69] pusharglist 1 ........................... <getThread(#room)>
+  [ 71] objcall 166 ............................. <getThread(#room).getInterface()>
+  [ 73] getparam 1 .............................. <tEvent>
+  [ 75] pushcons 9 .............................. <"floor">
+  [ 77] getparam 3 .............................. <tParam>
+  [ 79] pusharglistnoret 4 ...................... <getThread(#room).getInterface(), tEvent, "floor", tParam>
+  [ 81] objcall 295 ............................. getThread(#room).getInterface().eventProcRoom(tEvent, "floor", tParam)
+  [ 84] getparam 2 .............................. <tSprID>
+  [ 86] pushcons 8 .............................. <"pool_clickarea">
+  [ 88] containsstr ............................. <tSprID contains "pool_clickarea">
+  [ 89] not ..................................... <not (tSprID contains "pool_clickarea")>
+  [ 90] getlocal 1 .............................. <tloc>
+  [ 92] pushint8 3 .............................. <3>
+  [ 94] pusharglist 2 ........................... <tloc, 3>
+  [ 96] objcall 52 .............................. <tloc[3]>
+  [ 98] pushint8 7 .............................. <7>
+  [100] lt ...................................... <tloc[3] < 7>
+  [101] and ..................................... <not (tSprID contains "pool_clickarea") and (tloc[3] < 7)>
+  [102] jmpifz [195] ............................ if not (tSprID contains "pool_clickarea") and (tloc[3] < 7) then / else
+  [105] getlocal 1 .............................. <tloc>
+  [107] pushint8 2 .............................. <2>
+  [109] pusharglist 2 ........................... <tloc, 2>
+  [111] objcall 52 .............................. <tloc[2]>
+  [113] pushint8 11 ............................. <11>
+  [115] gt ...................................... <tloc[2] > 11>
+  [116] getlocal 1 .............................. <tloc>
+  [118] pushint8 1 .............................. <1>
+  [120] pusharglist 2 ........................... <tloc, 1>
+  [122] objcall 52 .............................. <tloc[1]>
+  [124] pushint8 20 ............................. <20>
+  [126] lt ...................................... <tloc[1] < 20>
+  [127] and ..................................... <(tloc[2] > 11) and (tloc[1] < 20)>
+  [128] jmpifz [163] ............................ if (tloc[2] > 11) and (tloc[1] < 20) then / else
+  [131] pushcons 22 ............................. <"connection.room.id">
+  [133] pusharglist 1 ........................... <"connection.room.id">
+  [135] extcall 88 .............................. <getVariable("connection.room.id")>
+  [137] pusharglist 1 ........................... <getVariable("connection.room.id")>
+  [139] extcall 87 .............................. <getConnection(getVariable("connection.room.id"))>
+  [141] pushcons 23 ............................. <"MOVE">
+  [143] pushsymb 296 ............................ <#short>
+  [146] pushint8 17 ............................. <17>
+  [148] pushsymb 296 ............................ <#short>
+  [151] pushint8 22 ............................. <22>
+  [153] pusharglist 4 ........................... <[#short: 17, #short: 22]>
+  [155] pushproplist ............................ <[#short: 17, #short: 22]>
+  [156] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.room.id")), "MOVE", [#short: 17, #short: 22]>
+  [158] objcall 89 .............................. getConnection(getVariable("connection.room.id")).send("MOVE", [#short: 17, #short: 22])
+  [160] jmp [192]
+  [163] pushcons 22 ............................. <"connection.room.id">
+  [165] pusharglist 1 ........................... <"connection.room.id">
+  [167] extcall 88 .............................. <getVariable("connection.room.id")>
+  [169] pusharglist 1 ........................... <getVariable("connection.room.id")>
+  [171] extcall 87 .............................. <getConnection(getVariable("connection.room.id"))>
+  [173] pushcons 23 ............................. <"MOVE">
+  [175] pushsymb 296 ............................ <#short>
+  [178] pushint8 31 ............................. <31>
+  [180] pushsymb 296 ............................ <#short>
+  [183] pushint8 11 ............................. <11>
+  [185] pusharglist 4 ........................... <[#short: 31, #short: 11]>
+  [187] pushproplist ............................ <[#short: 31, #short: 11]>
+  [188] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.room.id")), "MOVE", [#short: 31, #short: 11]>
+  [190] objcall 89 .............................. getConnection(getVariable("connection.room.id")).send("MOVE", [#short: 31, #short: 11])
+  [192] jmp [290]
+  [195] getparam 2 .............................. <tSprID>
+  [197] pushcons 8 .............................. <"pool_clickarea">
+  [199] containsstr ............................. <tSprID contains "pool_clickarea">
+  [200] getlocal 1 .............................. <tloc>
+  [202] pushint8 3 .............................. <3>
+  [204] pusharglist 2 ........................... <tloc, 3>
+  [206] objcall 52 .............................. <tloc[3]>
+  [208] pushint8 7 .............................. <7>
+  [210] eq ...................................... <tloc[3] = 7>
+  [211] and ..................................... <(tSprID contains "pool_clickarea") and (tloc[3] = 7)>
+  [212] jmpifz [290] ............................ if (tSprID contains "pool_clickarea") and (tloc[3] = 7) then
+  [215] getlocal 1 .............................. <tloc>
+  [217] pushint8 2 .............................. <2>
+  [219] pusharglist 2 ........................... <tloc, 2>
+  [221] objcall 52 .............................. <tloc[2]>
+  [223] pushint8 11 ............................. <11>
+  [225] gt ...................................... <tloc[2] > 11>
+  [226] jmpifz [261] ............................ if tloc[2] > 11 then / else
+  [229] pushcons 22 ............................. <"connection.room.id">
+  [231] pusharglist 1 ........................... <"connection.room.id">
+  [233] extcall 88 .............................. <getVariable("connection.room.id")>
+  [235] pusharglist 1 ........................... <getVariable("connection.room.id")>
+  [237] extcall 87 .............................. <getConnection(getVariable("connection.room.id"))>
+  [239] pushcons 23 ............................. <"MOVE">
+  [241] pushsymb 296 ............................ <#short>
+  [244] pushint8 17 ............................. <17>
+  [246] pushsymb 296 ............................ <#short>
+  [249] pushint8 21 ............................. <21>
+  [251] pusharglist 4 ........................... <[#short: 17, #short: 21]>
+  [253] pushproplist ............................ <[#short: 17, #short: 21]>
+  [254] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.room.id")), "MOVE", [#short: 17, #short: 21]>
+  [256] objcall 89 .............................. getConnection(getVariable("connection.room.id")).send("MOVE", [#short: 17, #short: 21])
+  [258] jmp [290]
+  [261] pushcons 22 ............................. <"connection.room.id">
+  [263] pusharglist 1 ........................... <"connection.room.id">
+  [265] extcall 88 .............................. <getVariable("connection.room.id")>
+  [267] pusharglist 1 ........................... <getVariable("connection.room.id")>
+  [269] extcall 87 .............................. <getConnection(getVariable("connection.room.id"))>
+  [271] pushcons 23 ............................. <"MOVE">
+  [273] pushsymb 296 ............................ <#short>
+  [276] pushint8 31 ............................. <31>
+  [278] pushsymb 296 ............................ <#short>
+  [281] pushint8 10 ............................. <10>
+  [283] pusharglist 4 ........................... <[#short: 31, #short: 10]>
+  [285] pushproplist ............................ <[#short: 31, #short: 10]>
+  [286] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.room.id")), "MOVE", [#short: 31, #short: 10]>
+  [288] objcall 89 .............................. getConnection(getVariable("connection.room.id")).send("MOVE", [#short: 31, #short: 10])
+  [290] ret
+end
+
+on regMsgList me, tBool
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tMsgs = [:]
+  [  5] getlocal 0 .............................. <tMsgs>
+  [  7] pushint16 500 ........................... <500>
+  [ 10] pushsymb 689 ............................ <#handle_pool_bigsplash_data>
+  [ 13] pusharglistnoret 3 ...................... <tMsgs, 500, #handle_pool_bigsplash_data>
+  [ 15] objcall 214 ............................. tMsgs.setaProp(500, #handle_pool_bigsplash_data)
+  [ 17] getlocal 0 .............................. <tMsgs>
+  [ 19] pushint16 502 ........................... <502>
+  [ 22] pushsymb 682 ............................ <#handle_pool_elevator>
+  [ 25] pusharglistnoret 3 ...................... <tMsgs, 502, #handle_pool_elevator>
+  [ 27] objcall 214 ............................. tMsgs.setaProp(502, #handle_pool_elevator)
+  [ 29] getlocal 0 .............................. <tMsgs>
+  [ 31] pushint16 505 ........................... <505>
+  [ 34] pushsymb 690 ............................ <#handle_pool_stair_splash>
+  [ 37] pusharglistnoret 3 ...................... <tMsgs, 505, #handle_pool_stair_splash>
+  [ 39] objcall 214 ............................. tMsgs.setaProp(505, #handle_pool_stair_splash)
+  [ 41] pusharglist 0 ........................... <[:]>
+  [ 43] pushproplist ............................ <[:]>
+  [ 44] setlocal 1 .............................. tCmds = [:]
+  [ 46] getparam 1 .............................. <tBool>
+  [ 48] jmpifz [ 90] ............................ if tBool then / else
+  [ 51] pushcons 24 ............................. <"connection.info.id">
+  [ 53] pusharglist 1 ........................... <"connection.info.id">
+  [ 55] extcall 88 .............................. <getVariable("connection.info.id")>
+  [ 57] getparam 0 .............................. <me>
+  [ 59] pusharglist 1 ........................... <me>
+  [ 61] objcall 41 .............................. <me.getID()>
+  [ 63] getlocal 0 .............................. <tMsgs>
+  [ 65] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tMsgs>
+  [ 67] extcall 215 ............................. registerListener(getVariable("connection.info.id"), me.getID(), tMsgs)
+  [ 69] pushcons 24 ............................. <"connection.info.id">
+  [ 71] pusharglist 1 ........................... <"connection.info.id">
+  [ 73] extcall 88 .............................. <getVariable("connection.info.id")>
+  [ 75] getparam 0 .............................. <me>
+  [ 77] pusharglist 1 ........................... <me>
+  [ 79] objcall 41 .............................. <me.getID()>
+  [ 81] getlocal 1 .............................. <tCmds>
+  [ 83] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tCmds>
+  [ 85] extcall 216 ............................. registerCommands(getVariable("connection.info.id"), me.getID(), tCmds)
+  [ 87] jmp [126]
+  [ 90] pushcons 24 ............................. <"connection.info.id">
+  [ 92] pusharglist 1 ........................... <"connection.info.id">
+  [ 94] extcall 88 .............................. <getVariable("connection.info.id")>
+  [ 96] getparam 0 .............................. <me>
+  [ 98] pusharglist 1 ........................... <me>
+  [100] objcall 41 .............................. <me.getID()>
+  [102] getlocal 0 .............................. <tMsgs>
+  [104] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tMsgs>
+  [106] extcall 217 ............................. unregisterListener(getVariable("connection.info.id"), me.getID(), tMsgs)
+  [108] pushcons 24 ............................. <"connection.info.id">
+  [110] pusharglist 1 ........................... <"connection.info.id">
+  [112] extcall 88 .............................. <getVariable("connection.info.id")>
+  [114] getparam 0 .............................. <me>
+  [116] pusharglist 1 ........................... <me>
+  [118] objcall 41 .............................. <me.getID()>
+  [120] getlocal 1 .............................. <tCmds>
+  [122] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tCmds>
+  [124] extcall 218 ............................. unregisterCommands(getVariable("connection.info.id"), me.getID(), tCmds)
+  [126] pushint8 1 .............................. <1>
+  [128] pusharglistnoret 1 ...................... <1>
+  [130] extcall 28 .............................. return 1
+  [132] ret
+end

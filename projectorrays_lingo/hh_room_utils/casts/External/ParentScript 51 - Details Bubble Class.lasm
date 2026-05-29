@@ -1,0 +1,369 @@
+property pWndObj, pTargetRect, pPreferSide
+
+on construct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 117 ............................. <VOID>
+  [  4] setprop 1405 ............................ pWndObj = VOID
+  [  7] pushint8 1 .............................. <1>
+  [  9] pusharglistnoret 1 ...................... <1>
+  [ 11] extcall 50 .............................. return 1
+  [ 13] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 1402 ............................ me.destroy()
+  [  7] pushint8 1 .............................. <1>
+  [  9] pusharglistnoret 1 ...................... <1>
+  [ 11] extcall 50 .............................. return 1
+  [ 13] ret
+end
+
+on createWithContent me, tWindow, tTargetRect, tPreferSide
+  [  0] getparam 1 .............................. <tWindow>
+  [  2] pusharglist 1 ........................... <tWindow>
+  [  4] extcall 265 ............................. <stringp(tWindow)>
+  [  7] not ..................................... <not stringp(tWindow)>
+  [  8] jmpifz [ 28] ............................ if not stringp(tWindow) then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushcons 0 .............................. <"Invalid window content!">
+  [ 15] pushsymb 230 ............................ <#createWithContent>
+  [ 17] pushsymb 390 ............................ <#minor>
+  [ 20] pusharglist 4 ........................... <me, "Invalid window content!", #createWithContent, #minor>
+  [ 22] extcall 122 ............................. <error(me, "Invalid window content!", #createWithContent, #minor)>
+  [ 24] pusharglistnoret 1 ...................... <error(me, "Invalid window content!", #createWithContent, #minor)>
+  [ 26] extcall 50 .............................. return error(me, "Invalid window content!", #createWithContent, #minor)
+  [ 28] getparam 2 .............................. <tTargetRect>
+  [ 30] pusharglist 1 ........................... <tTargetRect>
+  [ 32] extcall 145 ............................. <ilk(tTargetRect)>
+  [ 34] pushsymb 39 ............................. <#rect>
+  [ 36] eq ...................................... <ilk(tTargetRect) = #rect>
+  [ 37] not ..................................... <not (ilk(tTargetRect) = #rect)>
+  [ 38] jmpifz [ 58] ............................ if not (ilk(tTargetRect) = #rect) then
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pushcons 1 .............................. <"Invalid target rect!">
+  [ 45] pushsymb 230 ............................ <#createWithContent>
+  [ 47] pushsymb 390 ............................ <#minor>
+  [ 50] pusharglist 4 ........................... <me, "Invalid target rect!", #createWithContent, #minor>
+  [ 52] extcall 122 ............................. <error(me, "Invalid target rect!", #createWithContent, #minor)>
+  [ 54] pusharglistnoret 1 ...................... <error(me, "Invalid target rect!", #createWithContent, #minor)>
+  [ 56] extcall 50 .............................. return error(me, "Invalid target rect!", #createWithContent, #minor)
+  [ 58] getparam 3 .............................. <tPreferSide>
+  [ 60] pusharglist 1 ........................... <tPreferSide>
+  [ 62] extcall 54 .............................. <voidp(tPreferSide)>
+  [ 64] jmpifz [ 71] ............................ if voidp(tPreferSide) then
+  [ 67] pushsymb 229 ............................ <#right>
+  [ 69] setparam 3 .............................. tPreferSide = #right
+  [ 71] getparam 3 .............................. <tPreferSide>
+  [ 73] pushsymb 229 ............................ <#right>
+  [ 75] eq ...................................... <tPreferSide = #right>
+  [ 76] getparam 3 .............................. <tPreferSide>
+  [ 78] pushsymb 696 ............................ <#left>
+  [ 81] eq ...................................... <tPreferSide = #left>
+  [ 82] or ...................................... <(tPreferSide = #right) or (tPreferSide = #left)>
+  [ 83] not ..................................... <not ((tPreferSide = #right) or (tPreferSide = #left))>
+  [ 84] jmpifz [100] ............................ if not ((tPreferSide = #right) or (tPreferSide = #left)) then
+  [ 87] getparam 0 .............................. <me>
+  [ 89] pushcons 2 .............................. <"Invalid side, must be #left or #right">
+  [ 91] pushsymb 230 ............................ <#createWithContent>
+  [ 93] pushsymb 390 ............................ <#minor>
+  [ 96] pusharglistnoret 4 ...................... <me, "Invalid side, must be #left or #right", #createWithContent, #minor>
+  [ 98] extcall 122 ............................. error(me, "Invalid side, must be #left or #right", #createWithContent, #minor)
+  [100] getparam 2 .............................. <tTargetRect>
+  [102] setprop 1406 ............................ pTargetRect = tTargetRect
+  [105] getparam 3 .............................. <tPreferSide>
+  [107] setprop 1407 ............................ pPreferSide = tPreferSide
+  [110] pushcons 3 .............................. <"Details bubble">
+  [112] pusharglist 0 ........................... <>
+  [114] extcall 769 ............................. <getUniqueID()>
+  [117] joinpadstr .............................. <"Details bubble" && getUniqueID()>
+  [118] setlocal 0 .............................. tWindowName = "Details bubble" && getUniqueID()
+  [120] getlocal 0 .............................. <tWindowName>
+  [122] pushcons 4 .............................. <"details_generic.window">
+  [124] pusharglist 2 ........................... <tWindowName, "details_generic.window">
+  [126] extcall 85 .............................. <createWindow(tWindowName, "details_generic.window")>
+  [128] not ..................................... <not createWindow(tWindowName, "details_generic.window")>
+  [129] jmpifz [149] ............................ if not createWindow(tWindowName, "details_generic.window") then
+  [132] getparam 0 .............................. <me>
+  [134] pushcons 5 .............................. <"Could not create window">
+  [136] pushsymb 230 ............................ <#createWithContent>
+  [138] pushsymb 390 ............................ <#minor>
+  [141] pusharglist 4 ........................... <me, "Could not create window", #createWithContent, #minor>
+  [143] extcall 122 ............................. <error(me, "Could not create window", #createWithContent, #minor)>
+  [145] pusharglistnoret 1 ...................... <error(me, "Could not create window", #createWithContent, #minor)>
+  [147] extcall 50 .............................. return error(me, "Could not create window", #createWithContent, #minor)
+  [149] getlocal 0 .............................. <tWindowName>
+  [151] pusharglist 1 ........................... <tWindowName>
+  [153] extcall 86 .............................. <getWindow(tWindowName)>
+  [155] setprop 1405 ............................ pWndObj = getWindow(tWindowName)
+  [158] getprop 1405 ............................ <pWndObj>
+  [161] getparam 1 .............................. <tWindow>
+  [163] pusharglistnoret 2 ...................... <pWndObj, tWindow>
+  [165] objcall 87 .............................. pWndObj.merge(tWindow)
+  [167] getparam 0 .............................. <me>
+  [169] getparam 2 .............................. <tTargetRect>
+  [171] getparam 3 .............................. <tPreferSide>
+  [173] pusharglistnoret 3 ...................... <me, tTargetRect, tPreferSide>
+  [175] objcall 1403 ............................ me.shapeAndPosition(tTargetRect, tPreferSide)
+  [178] ret
+end
+
+on updateBubble me
+  [  0] getparam 0 .............................. <me>
+  [  2] getprop 1406 ............................ <pTargetRect>
+  [  5] getprop 1407 ............................ <pPreferSide>
+  [  8] pusharglistnoret 3 ...................... <me, pTargetRect, pPreferSide>
+  [ 10] objcall 1403 ............................ me.shapeAndPosition(pTargetRect, pPreferSide)
+  [ 13] ret
+end
+
+on destroy me
+  [  0] getprop 1405 ............................ <pWndObj>
+  [  3] pusharglist 1 ........................... <pWndObj>
+  [  5] extcall 232 ............................. <objectp(pWndObj)>
+  [  7] jmpifz [ 34] ............................ if objectp(pWndObj) then
+  [ 10] getprop 1405 ............................ <pWndObj>
+  [ 13] pusharglist 1 ........................... <pWndObj>
+  [ 15] objcall 88 .............................. <pWndObj.getID()>
+  [ 17] setlocal 0 .............................. tWindowName = pWndObj.getID()
+  [ 19] getlocal 0 .............................. <tWindowName>
+  [ 21] pusharglist 1 ........................... <tWindowName>
+  [ 23] extcall 71 .............................. <windowExists(tWindowName)>
+  [ 25] jmpifz [ 34] ............................ if windowExists(tWindowName) then
+  [ 28] getlocal 0 .............................. <tWindowName>
+  [ 30] pusharglistnoret 1 ...................... <tWindowName>
+  [ 32] extcall 128 ............................. removeWindow(tWindowName)
+  [ 34] ret
+end
+
+on getWindowObj me
+  [  0] getprop 1405 ............................ <pWndObj>
+  [  3] pusharglistnoret 1 ...................... <pWndObj>
+  [  5] extcall 50 .............................. return pWndObj
+  [  7] ret
+end
+
+on shapeAndPosition me, atargetRect, aPreferSide
+  [  0] getprop 1405 ............................ <pWndObj>
+  [  3] pushsymb 94 ............................. <#width>
+  [  5] pusharglist 2 ........................... <pWndObj, #width>
+  [  7] objcall 95 .............................. <pWndObj.getProperty(#width)>
+  [  9] setlocal 0 .............................. tWidth = pWndObj.getProperty(#width)
+  [ 11] getprop 1405 ............................ <pWndObj>
+  [ 14] pushsymb 96 ............................. <#height>
+  [ 16] pusharglist 2 ........................... <pWndObj, #height>
+  [ 18] objcall 95 .............................. <pWndObj.getProperty(#height)>
+  [ 20] setlocal 1 .............................. tHeight = pWndObj.getProperty(#height)
+  [ 22] getparam 0 .............................. <me>
+  [ 24] getparam 1 .............................. <atargetRect>
+  [ 26] getparam 2 .............................. <aPreferSide>
+  [ 28] pusharglist 3 ........................... <me, atargetRect, aPreferSide>
+  [ 30] objcall 1404 ............................ <me.getLockPos(atargetRect, aPreferSide)>
+  [ 33] setlocal 2 .............................. tLockPos = me.getLockPos(atargetRect, aPreferSide)
+  [ 35] getparam 2 .............................. <aPreferSide>
+  [ 37] peek 0 .................................. case aPreferSide of
+  [ 39] pushsymb 696 ............................ <#left>
+  [ 42] eq
+  [ 43] jmpifz [ 79] ............................ (case) #left:
+  [ 46] getlocal 2 .............................. <tLockPos>
+  [ 48] getobjprop 308 .......................... <tLockPos.locH>
+  [ 51] getlocal 0 .............................. <tWidth>
+  [ 53] sub ..................................... <tLockPos.locH - tWidth>
+  [ 54] pushzero ................................ <0>
+  [ 55] lt ...................................... <(tLockPos.locH - tWidth) < 0>
+  [ 56] jmpifz [ 76] ............................ if (tLockPos.locH - tWidth) < 0 then
+  [ 59] pushsymb 229 ............................ <#right>
+  [ 61] setparam 2 .............................. aPreferSide = #right
+  [ 63] getparam 0 .............................. <me>
+  [ 65] getparam 1 .............................. <atargetRect>
+  [ 67] getparam 2 .............................. <aPreferSide>
+  [ 69] pusharglist 3 ........................... <me, atargetRect, aPreferSide>
+  [ 71] objcall 1404 ............................ <me.getLockPos(atargetRect, aPreferSide)>
+  [ 74] setlocal 2 .............................. tLockPos = me.getLockPos(atargetRect, aPreferSide)
+  [ 76] jmp [124]
+  [ 79] peek 0
+  [ 81] pushsymb 229 ............................ <#right>
+  [ 83] eq
+  [ 84] jmpifz [124] ............................ (case) #right:
+  [ 87] getmovieprop 644 ........................ <the stage>
+  [ 90] getchainedprop 175 ...................... <(the stage).image>
+  [ 92] getobjprop 94 ........................... <(the stage).image.width>
+  [ 94] getlocal 2 .............................. <tLockPos>
+  [ 96] getobjprop 308 .......................... <tLockPos.locH>
+  [ 99] sub ..................................... <(the stage).image.width - tLockPos.locH>
+  [100] getlocal 0 .............................. <tWidth>
+  [102] lt ...................................... <((the stage).image.width - tLockPos.locH) < tWidth>
+  [103] jmpifz [124] ............................ if ((the stage).image.width - tLockPos.locH) < tWidth then
+  [106] pushsymb 696 ............................ <#left>
+  [109] setparam 2 .............................. aPreferSide = #left
+  [111] getparam 0 .............................. <me>
+  [113] getparam 1 .............................. <atargetRect>
+  [115] getparam 2 .............................. <aPreferSide>
+  [117] pusharglist 3 ........................... <me, atargetRect, aPreferSide>
+  [119] objcall 1404 ............................ <me.getLockPos(atargetRect, aPreferSide)>
+  [122] setlocal 2 .............................. tLockPos = me.getLockPos(atargetRect, aPreferSide)
+  [124] pop 1 ................................... end case
+  [126] getparam 2 .............................. <aPreferSide>
+  [128] pushsymb 696 ............................ <#left>
+  [131] eq ...................................... <aPreferSide = #left>
+  [132] jmpifz [148] ............................ if aPreferSide = #left then
+  [135] getlocal 2 .............................. <tLockPos>
+  [137] getlocal 2 .............................. <tLockPos>
+  [139] getobjprop 308 .......................... <tLockPos.locH>
+  [142] getlocal 0 .............................. <tWidth>
+  [144] sub ..................................... <tLockPos.locH - tWidth>
+  [145] setobjprop 308 .......................... tLockPos.locH = tLockPos.locH - tWidth
+  [148] getlocal 2 .............................. <tLockPos>
+  [150] getobjprop 343 .......................... <tLockPos.locV>
+  [153] pushint8 12 ............................. <12>
+  [155] sub ..................................... <tLockPos.locV - 12>
+  [156] setlocal 3 .............................. tVerticalPos = tLockPos.locV - 12
+  [158] getlocal 3 .............................. <tVerticalPos>
+  [160] pushzero ................................ <0>
+  [161] lt ...................................... <tVerticalPos < 0>
+  [162] jmpifz [168] ............................ if tVerticalPos < 0 then
+  [165] pushzero ................................ <0>
+  [166] setlocal 3 .............................. tVerticalPos = 0
+  [168] getlocal 3 .............................. <tVerticalPos>
+  [170] getlocal 1 .............................. <tHeight>
+  [172] add ..................................... <tVerticalPos + tHeight>
+  [173] getmovieprop 644 ........................ <the stage>
+  [176] getchainedprop 175 ...................... <(the stage).image>
+  [178] getobjprop 96 ........................... <(the stage).image.height>
+  [180] gt ...................................... <(tVerticalPos + tHeight) > (the stage).image.height>
+  [181] jmpifz [196] ............................ if (tVerticalPos + tHeight) > (the stage).image.height then
+  [184] getmovieprop 644 ........................ <the stage>
+  [187] getchainedprop 175 ...................... <(the stage).image>
+  [189] getobjprop 96 ........................... <(the stage).image.height>
+  [191] getlocal 1 .............................. <tHeight>
+  [193] sub ..................................... <(the stage).image.height - tHeight>
+  [194] setlocal 3 .............................. tVerticalPos = (the stage).image.height - tHeight
+  [196] getparam 2 .............................. <aPreferSide>
+  [198] peek 0 .................................. case aPreferSide of
+  [200] pushsymb 696 ............................ <#left>
+  [203] eq
+  [204] jmpifz [249] ............................ (case) #left:
+  [207] getprop 1405 ............................ <pWndObj>
+  [210] pushcons 6 .............................. <"details.info.arrow.left">
+  [212] pusharglist 2 ........................... <pWndObj, "details.info.arrow.left">
+  [214] objcall 91 .............................. <pWndObj.getElement("details.info.arrow.left")>
+  [216] pusharglistnoret 1 ...................... <pWndObj.getElement("details.info.arrow.left")>
+  [218] objcall 316 ............................. pWndObj.getElement("details.info.arrow.left").hide()
+  [221] getprop 1405 ............................ <pWndObj>
+  [224] pushcons 7 .............................. <"details.info.arrow.right">
+  [226] pusharglist 2 ........................... <pWndObj, "details.info.arrow.right">
+  [228] objcall 91 .............................. <pWndObj.getElement("details.info.arrow.right")>
+  [230] pusharglistnoret 1 ...................... <pWndObj.getElement("details.info.arrow.right")>
+  [232] objcall 315 ............................. pWndObj.getElement("details.info.arrow.right").show()
+  [235] getprop 1405 ............................ <pWndObj>
+  [238] pushcons 7 .............................. <"details.info.arrow.right">
+  [240] pusharglist 2 ........................... <pWndObj, "details.info.arrow.right">
+  [242] objcall 91 .............................. <pWndObj.getElement("details.info.arrow.right")>
+  [244] setlocal 4 .............................. tArrowElement = pWndObj.getElement("details.info.arrow.right")
+  [246] jmp [296]
+  [249] peek 0
+  [251] pushsymb 229 ............................ <#right>
+  [253] eq
+  [254] jmpifz [296] ............................ (case) #right:
+  [257] getprop 1405 ............................ <pWndObj>
+  [260] pushcons 6 .............................. <"details.info.arrow.left">
+  [262] pusharglist 2 ........................... <pWndObj, "details.info.arrow.left">
+  [264] objcall 91 .............................. <pWndObj.getElement("details.info.arrow.left")>
+  [266] pusharglistnoret 1 ...................... <pWndObj.getElement("details.info.arrow.left")>
+  [268] objcall 315 ............................. pWndObj.getElement("details.info.arrow.left").show()
+  [271] getprop 1405 ............................ <pWndObj>
+  [274] pushcons 7 .............................. <"details.info.arrow.right">
+  [276] pusharglist 2 ........................... <pWndObj, "details.info.arrow.right">
+  [278] objcall 91 .............................. <pWndObj.getElement("details.info.arrow.right")>
+  [280] pusharglistnoret 1 ...................... <pWndObj.getElement("details.info.arrow.right")>
+  [282] objcall 316 ............................. pWndObj.getElement("details.info.arrow.right").hide()
+  [285] getprop 1405 ............................ <pWndObj>
+  [288] pushcons 6 .............................. <"details.info.arrow.left">
+  [290] pusharglist 2 ........................... <pWndObj, "details.info.arrow.left">
+  [292] objcall 91 .............................. <pWndObj.getElement("details.info.arrow.left")>
+  [294] setlocal 4 .............................. tArrowElement = pWndObj.getElement("details.info.arrow.left")
+  [296] pop 1 ................................... end case
+  [298] getlocal 2 .............................. <tLockPos>
+  [300] getobjprop 343 .......................... <tLockPos.locV>
+  [303] getlocal 4 .............................. <tArrowElement>
+  [305] pushsymb 96 ............................. <#height>
+  [307] pusharglist 2 ........................... <tArrowElement, #height>
+  [309] objcall 95 .............................. <tArrowElement.getProperty(#height)>
+  [311] pushint8 2 .............................. <2>
+  [313] div ..................................... <tArrowElement.getProperty(#height) / 2>
+  [314] sub ..................................... <tLockPos.locV - (tArrowElement.getProperty(#height) / 2)>
+  [315] getlocal 3 .............................. <tVerticalPos>
+  [317] sub ..................................... <tLockPos.locV - (tArrowElement.getProperty(#height) / 2) - tVerticalPos>
+  [318] setlocal 5 .............................. tArrowPos = tLockPos.locV - (tArrowElement.getProperty(#height) / 2) - tVerticalPos
+  [320] getlocal 5 .............................. <tArrowPos>
+  [322] pushint8 3 .............................. <3>
+  [324] lt ...................................... <tArrowPos < 3>
+  [325] jmpifz [332] ............................ if tArrowPos < 3 then
+  [328] pushint8 3 .............................. <3>
+  [330] setlocal 5 .............................. tArrowPos = 3
+  [332] getlocal 5 .............................. <tArrowPos>
+  [334] getlocal 1 .............................. <tHeight>
+  [336] pushint8 14 ............................. <14>
+  [338] sub ..................................... <tHeight - 14>
+  [339] gt ...................................... <tArrowPos > (tHeight - 14)>
+  [340] jmpifz [350] ............................ if tArrowPos > (tHeight - 14) then
+  [343] getlocal 1 .............................. <tHeight>
+  [345] pushint8 14 ............................. <14>
+  [347] sub ..................................... <tHeight - 14>
+  [348] setlocal 5 .............................. tArrowPos = tHeight - 14
+  [350] getlocal 4 .............................. <tArrowElement>
+  [352] pushsymb 1064 ........................... <#locY>
+  [355] getlocal 5 .............................. <tArrowPos>
+  [357] pusharglistnoret 3 ...................... <tArrowElement, #locY, tArrowPos>
+  [359] objcall 80 .............................. tArrowElement.setProperty(#locY, tArrowPos)
+  [361] getprop 1405 ............................ <pWndObj>
+  [364] getlocal 2 .............................. <tLockPos>
+  [366] getobjprop 308 .......................... <tLockPos.locH>
+  [369] getlocal 3 .............................. <tVerticalPos>
+  [371] pusharglistnoret 3 ...................... <pWndObj, tLockPos.locH, tVerticalPos>
+  [373] objcall 398 ............................. pWndObj.moveTo(tLockPos.locH, tVerticalPos)
+  [376] ret
+end
+
+on getLockPos me, atargetRect, aPreferSide
+  [  0] getparam 2 .............................. <aPreferSide>
+  [  2] peek 0 .................................. case aPreferSide of
+  [  4] pushsymb 696 ............................ <#left>
+  [  7] eq
+  [  8] jmpifz [ 40] ............................ (case) #left:
+  [ 11] getparam 1 .............................. <atargetRect>
+  [ 13] getobjprop 696 .......................... <atargetRect.left>
+  [ 16] getparam 1 .............................. <atargetRect>
+  [ 18] getobjprop 697 .......................... <atargetRect.top>
+  [ 21] getparam 1 .............................. <atargetRect>
+  [ 23] getobjprop 1416 ......................... <atargetRect.bottom>
+  [ 26] add ..................................... <atargetRect.top + atargetRect.bottom>
+  [ 27] pushint8 2 .............................. <2>
+  [ 29] div ..................................... <(atargetRect.top + atargetRect.bottom) / 2>
+  [ 30] pusharglist 2 ........................... <atargetRect.left, (atargetRect.top + atargetRect.bottom) / 2>
+  [ 32] extcall 331 ............................. <point(atargetRect.left, (atargetRect.top + atargetRect.bottom) / 2)>
+  [ 35] setlocal 0 .............................. tLockPos = point(atargetRect.left, (atargetRect.top + atargetRect.bottom) / 2)
+  [ 37] jmp [ 73]
+  [ 40] peek 0
+  [ 42] pushsymb 229 ............................ <#right>
+  [ 44] eq
+  [ 45] jmpifz [ 73] ............................ (case) #right:
+  [ 48] getparam 1 .............................. <atargetRect>
+  [ 50] getobjprop 229 .......................... <atargetRect.right>
+  [ 52] getparam 1 .............................. <atargetRect>
+  [ 54] getobjprop 697 .......................... <atargetRect.top>
+  [ 57] getparam 1 .............................. <atargetRect>
+  [ 59] getobjprop 1416 ......................... <atargetRect.bottom>
+  [ 62] add ..................................... <atargetRect.top + atargetRect.bottom>
+  [ 63] pushint8 2 .............................. <2>
+  [ 65] div ..................................... <(atargetRect.top + atargetRect.bottom) / 2>
+  [ 66] pusharglist 2 ........................... <atargetRect.right, (atargetRect.top + atargetRect.bottom) / 2>
+  [ 68] extcall 331 ............................. <point(atargetRect.right, (atargetRect.top + atargetRect.bottom) / 2)>
+  [ 71] setlocal 0 .............................. tLockPos = point(atargetRect.right, (atargetRect.top + atargetRect.bottom) / 2)
+  [ 73] pop 1 ................................... end case
+  [ 75] getlocal 0 .............................. <tLockPos>
+  [ 77] pusharglistnoret 1 ...................... <tLockPos>
+  [ 79] extcall 50 .............................. return tLockPos
+  [ 81] ret
+end

@@ -1,0 +1,891 @@
+property pTeamCount, pTeamScoreCache, pOwnScoreWindowId, pTeamScoreWindowId, pTimeWindowId, pTimeOutID, pBuffer, pTimerEndTime, pTimerDurationSec, pCountdownObjId
+
+on construct me
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setprop 733 ............................. pTeamScoreCache = []
+  [  6] pushcons 0 .............................. <"game_win_own_score">
+  [  8] setprop 734 ............................. pOwnScoreWindowId = "game_win_own_score"
+  [ 11] pushcons 1 .............................. <"game_win_team_score">
+  [ 13] setprop 735 ............................. pTeamScoreWindowId = "game_win_team_score"
+  [ 16] pushcons 2 .............................. <"game_win_time">
+  [ 18] setprop 736 ............................. pTimeWindowId = "game_win_time"
+  [ 21] pushcons 3 .............................. <"game_score_updateGameTimeout">
+  [ 23] setprop 737 ............................. pTimeOutID = "game_score_updateGameTimeout"
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] pusharglistnoret 1 ...................... <1>
+  [ 30] extcall 24 .............................. return 1
+  [ 32] ret ..................................... exit
+  [ 33] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 732 ............................. me.removeGameScoreWindows()
+  [  7] pushint8 1 .............................. <1>
+  [  9] pusharglistnoret 1 ...................... <1>
+  [ 11] extcall 24 .............................. return 1
+  [ 13] ret ..................................... exit
+  [ 14] ret
+end
+
+on Refresh me, tTopic, tdata
+  [  0] getparam 1 .............................. <tTopic>
+  [  2] pushsymb 457 ............................ <#set_number_of_teams>
+  [  5] eq ...................................... <tTopic = #set_number_of_teams>
+  [  6] jmpifz [ 25] ............................ if tTopic = #set_number_of_teams then / else
+  [  9] getparam 0 .............................. <me>
+  [ 11] getparam 2 .............................. <tdata>
+  [ 13] pusharglist 2 ........................... <me, tdata>
+  [ 15] objcall 721 ............................. <me.setTeamNumber(tdata)>
+  [ 18] pusharglistnoret 1 ...................... <me.setTeamNumber(tdata)>
+  [ 20] extcall 24 .............................. return me.setTeamNumber(tdata)
+  [ 22] jmp [187]
+  [ 25] getparam 1 .............................. <tTopic>
+  [ 27] pushsymb 225 ............................ <#team_score_updated>
+  [ 29] eq ...................................... <tTopic = #team_score_updated>
+  [ 30] jmpifz [ 49] ............................ if tTopic = #team_score_updated then / else
+  [ 33] getparam 0 .............................. <me>
+  [ 35] getparam 2 .............................. <tdata>
+  [ 37] pusharglist 2 ........................... <me, tdata>
+  [ 39] objcall 728 ............................. <me.updateTeamScores(tdata)>
+  [ 42] pusharglistnoret 1 ...................... <me.updateTeamScores(tdata)>
+  [ 44] extcall 24 .............................. return me.updateTeamScores(tdata)
+  [ 46] jmp [187]
+  [ 49] getparam 1 .............................. <tTopic>
+  [ 51] pushsymb 228 ............................ <#personal_score_updated>
+  [ 53] eq ...................................... <tTopic = #personal_score_updated>
+  [ 54] jmpifz [ 73] ............................ if tTopic = #personal_score_updated then / else
+  [ 57] getparam 0 .............................. <me>
+  [ 59] getparam 2 .............................. <tdata>
+  [ 61] pusharglist 2 ........................... <me, tdata>
+  [ 63] objcall 726 ............................. <me.renderPersonalScores(tdata)>
+  [ 66] pusharglistnoret 1 ...................... <me.renderPersonalScores(tdata)>
+  [ 68] extcall 24 .............................. return me.renderPersonalScores(tdata)
+  [ 70] jmp [187]
+  [ 73] getparam 1 .............................. <tTopic>
+  [ 75] pushsymb 93 ............................. <#update_game_visuals>
+  [ 77] eq ...................................... <tTopic = #update_game_visuals>
+  [ 78] jmpifz [111] ............................ if tTopic = #update_game_visuals then / else
+  [ 81] getparam 0 .............................. <me>
+  [ 83] pusharglistnoret 1 ...................... <me>
+  [ 85] objcall 727 ............................. me.cacheTeamScores()
+  [ 88] getparam 0 .............................. <me>
+  [ 90] getparam 0 .............................. <me>
+  [ 92] pusharglist 1 ........................... <me>
+  [ 94] objcall 722 ............................. <me.getOwnScore()>
+  [ 97] pusharglistnoret 2 ...................... <me, me.getOwnScore()>
+  [ 99] objcall 726 ............................. me.renderPersonalScores(me.getOwnScore())
+  [102] pushint8 1 .............................. <1>
+  [104] pusharglistnoret 1 ...................... <1>
+  [106] extcall 24 .............................. return 1
+  [108] jmp [187]
+  [111] getparam 1 .............................. <tTopic>
+  [113] pushsymb 661 ............................ <#gamestart>
+  [116] eq ...................................... <tTopic = #gamestart>
+  [117] jmpifz [168] ............................ if tTopic = #gamestart then / else
+  [120] getparam 0 .............................. <me>
+  [122] getparam 2 .............................. <tdata>
+  [124] pushsymb 660 ............................ <#time_until_game_end>
+  [127] pusharglist 2 ........................... <tdata, #time_until_game_end>
+  [129] objcall 29 .............................. <tdata[#time_until_game_end]>
+  [131] getparam 2 .............................. <tdata>
+  [133] pushsymb 660 ............................ <#time_until_game_end>
+  [136] pusharglist 2 ........................... <tdata, #time_until_game_end>
+  [138] objcall 29 .............................. <tdata[#time_until_game_end]>
+  [140] getparam 2 .............................. <tdata>
+  [142] pushsymb 660 ............................ <#time_until_game_end>
+  [145] pusharglist 2 ........................... <tdata, #time_until_game_end>
+  [147] objcall 29 .............................. <tdata[#time_until_game_end]>
+  [149] pusharglistnoret 4 ...................... <me, tdata[#time_until_game_end], tdata[#time_until_game_end], tdata[#time_until_game_end]>
+  [151] objcall 723 ............................. me.startGameTimer(tdata[#time_until_game_end], tdata[#time_until_game_end], tdata[#time_until_game_end])
+  [154] getparam 0 .............................. <me>
+  [156] pusharglist 1 ........................... <me>
+  [158] objcall 730 ............................. <me.showGameScoreWindows()>
+  [161] pusharglistnoret 1 ...................... <me.showGameScoreWindows()>
+  [163] extcall 24 .............................. return me.showGameScoreWindows()
+  [165] jmp [187]
+  [168] getparam 1 .............................. <tTopic>
+  [170] pushsymb 114 ............................ <#gameend>
+  [172] eq ...................................... <tTopic = #gameend>
+  [173] jmpifz [187] ............................ if tTopic = #gameend then
+  [176] getparam 0 .............................. <me>
+  [178] pusharglist 1 ........................... <me>
+  [180] objcall 732 ............................. <me.removeGameScoreWindows()>
+  [183] pusharglistnoret 1 ...................... <me.removeGameScoreWindows()>
+  [185] extcall 24 .............................. return me.removeGameScoreWindows()
+  [187] pushint8 1 .............................. <1>
+  [189] pusharglistnoret 1 ...................... <1>
+  [191] extcall 24 .............................. return 1
+  [193] ret ..................................... exit
+  [194] ret
+end
+
+on setTeamNumber me, tTeamNum
+  [  0] getparam 1 .............................. <tTeamNum>
+  [  2] setprop 738 ............................. pTeamCount = tTeamNum
+  [  5] pusharglist 0 ........................... <[]>
+  [  7] pushlist ................................ <[]>
+  [  8] setprop 733 ............................. pTeamScoreCache = []
+  [ 11] getprop 733 ............................. <pTeamScoreCache>
+  [ 14] getprop 738 ............................. <pTeamCount>
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 3 ...................... <pTeamScoreCache, pTeamCount, 0>
+  [ 20] objcall 214 ............................. pTeamScoreCache[pTeamCount] = 0
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] pusharglistnoret 1 ...................... <1>
+  [ 26] extcall 24 .............................. return 1
+  [ 28] ret ..................................... exit
+  [ 29] ret
+end
+
+on getOwnScore me
+  [  0] pushsymb 52 ............................. <#session>
+  [  2] pusharglist 1 ........................... <#session>
+  [  4] extcall 51 .............................. <getObject(#session)>
+  [  6] pushcons 4 .............................. <"user_game_index">
+  [  8] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 10] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 13] not ..................................... <not getObject(#session).exists("user_game_index")>
+  [ 14] jmpifz [ 22] ............................ if not getObject(#session).exists("user_game_index") then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] pushsymb 52 ............................. <#session>
+  [ 24] pusharglist 1 ........................... <#session>
+  [ 26] extcall 51 .............................. <getObject(#session)>
+  [ 28] pushcons 4 .............................. <"user_game_index">
+  [ 30] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 32] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [ 34] setlocal 0 .............................. tObjectId = getObject(#session).GET("user_game_index")
+  [ 36] getparam 0 .............................. <me>
+  [ 38] pusharglist 1 ........................... <me>
+  [ 40] objcall 30 .............................. <me.getGameSystem()>
+  [ 42] getlocal 0 .............................. <tObjectId>
+  [ 44] pushsymb 224 ............................ <#score>
+  [ 46] pusharglist 3 ........................... <me.getGameSystem(), tObjectId, #score>
+  [ 48] objcall 49 .............................. <me.getGameSystem().getGameObjectProperty(tObjectId, #score)>
+  [ 50] setlocal 1 .............................. tScore = me.getGameSystem().getGameObjectProperty(tObjectId, #score)
+  [ 52] getlocal 1 .............................. <tScore>
+  [ 54] pusharglistnoret 1 ...................... <tScore>
+  [ 56] extcall 24 .............................. return tScore
+  [ 58] ret ..................................... exit
+  [ 59] ret
+end
+
+on startGameTimer me, tTimeUntilNextState, tStateDuration, tTimeUntilGameEnd
+  [  0] getparam 1 .............................. <tTimeUntilNextState>
+  [  2] pushzero ................................ <0>
+  [  3] lteq .................................... <tTimeUntilNextState <= 0>
+  [  4] jmpifz [ 12] ............................ if tTimeUntilNextState <= 0 then
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 24 .............................. return 0
+  [ 12] getmovieprop 342 ........................ <the milliSeconds>
+  [ 15] getparam 1 .............................. <tTimeUntilNextState>
+  [ 17] pushint16 1000 .......................... <1000>
+  [ 20] mul ..................................... <tTimeUntilNextState * 1000>
+  [ 21] add ..................................... <the milliSeconds + (tTimeUntilNextState * 1000)>
+  [ 22] setprop 739 ............................. pTimerEndTime = the milliSeconds + (tTimeUntilNextState * 1000)
+  [ 25] getparam 2 .............................. <tStateDuration>
+  [ 27] setprop 740 ............................. pTimerDurationSec = tStateDuration
+  [ 30] getprop 737 ............................. <pTimeOutID>
+  [ 33] pusharglist 1 ........................... <pTimeOutID>
+  [ 35] extcall 741 ............................. <timeoutExists(pTimeOutID)>
+  [ 38] jmpifz [ 49] ............................ if timeoutExists(pTimeOutID) then
+  [ 41] getprop 737 ............................. <pTimeOutID>
+  [ 44] pusharglistnoret 1 ...................... <pTimeOutID>
+  [ 46] extcall 742 ............................. removeTimeout(pTimeOutID)
+  [ 49] getprop 737 ............................. <pTimeOutID>
+  [ 52] pushint16 1000 .......................... <1000>
+  [ 55] pushsymb 725 ............................ <#renderGameTimer>
+  [ 58] getparam 0 .............................. <me>
+  [ 60] pusharglist 1 ........................... <me>
+  [ 62] objcall 414 ............................. <me.getID()>
+  [ 65] getprop 739 ............................. <pTimerEndTime>
+  [ 68] getparam 3 .............................. <tTimeUntilGameEnd>
+  [ 70] pusharglistnoret 6 ...................... <pTimeOutID, 1000, #renderGameTimer, me.getID(), pTimerEndTime, tTimeUntilGameEnd>
+  [ 72] extcall 743 ............................. createTimeout(pTimeOutID, 1000, #renderGameTimer, me.getID(), pTimerEndTime, tTimeUntilGameEnd)
+  [ 75] getparam 0 .............................. <me>
+  [ 77] getprop 739 ............................. <pTimerEndTime>
+  [ 80] pusharglist 2 ........................... <me, pTimerEndTime>
+  [ 82] objcall 725 ............................. <me.renderGameTimer(pTimerEndTime)>
+  [ 85] pusharglistnoret 1 ...................... <me.renderGameTimer(pTimerEndTime)>
+  [ 87] extcall 24 .............................. return me.renderGameTimer(pTimerEndTime)
+  [ 89] ret ..................................... exit
+  [ 90] ret
+end
+
+on convertToMinSec me, tTime
+  [  0] getparam 1 .............................. <tTime>
+  [  2] pushint32 60000 ......................... <60000>
+  [  7] div ..................................... <tTime / 60000>
+  [  8] setlocal 0 .............................. tMin = tTime / 60000
+  [ 10] getparam 1 .............................. <tTime>
+  [ 12] pushint32 60000 ......................... <60000>
+  [ 17] mod ..................................... <tTime mod 60000>
+  [ 18] pushint16 1000 .......................... <1000>
+  [ 21] div ..................................... <tTime mod 60000 / 1000>
+  [ 22] setlocal 1 .............................. tSec = tTime mod 60000 / 1000
+  [ 24] getlocal 1 .............................. <tSec>
+  [ 26] pushint8 10 ............................. <10>
+  [ 28] lt ...................................... <tSec < 10>
+  [ 29] jmpifz [ 39] ............................ if tSec < 10 then
+  [ 32] pushcons 5 .............................. <"0">
+  [ 34] getlocal 1 .............................. <tSec>
+  [ 36] joinstr ................................. <"0" & tSec>
+  [ 37] setlocal 1 .............................. tSec = "0" & tSec
+  [ 39] getlocal 0 .............................. <tMin>
+  [ 41] getlocal 1 .............................. <tSec>
+  [ 43] pusharglist 2 ........................... <[tMin, tSec]>
+  [ 45] pushlist ................................ <[tMin, tSec]>
+  [ 46] pusharglistnoret 1 ...................... <[tMin, tSec]>
+  [ 48] extcall 24 .............................. return [tMin, tSec]
+  [ 50] ret ..................................... exit
+  [ 51] ret
+end
+
+on renderGameTimer me, tEndTime
+  [  0] getprop 736 ............................. <pTimeWindowId>
+  [  3] pusharglist 1 ........................... <pTimeWindowId>
+  [  5] extcall 749 ............................. <getWindow(pTimeWindowId)>
+  [  8] setlocal 0 .............................. tWndObj = getWindow(pTimeWindowId)
+  [ 10] getlocal 0 .............................. <tWndObj>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tWndObj = 0>
+  [ 14] jmpifz [ 22] ............................ if tWndObj = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] getlocal 0 .............................. <tWndObj>
+  [ 24] pushcons 6 .............................. <"snowwar_sd_timeleft">
+  [ 26] pusharglist 2 ........................... <tWndObj, "snowwar_sd_timeleft">
+  [ 28] objcall 750 ............................. <tWndObj.getElement("snowwar_sd_timeleft")>
+  [ 31] setlocal 1 .............................. tElem = tWndObj.getElement("snowwar_sd_timeleft")
+  [ 33] getlocal 1 .............................. <tElem>
+  [ 35] pushzero ................................ <0>
+  [ 36] eq ...................................... <tElem = 0>
+  [ 37] jmpifz [ 45] ............................ if tElem = 0 then
+  [ 40] pushzero ................................ <0>
+  [ 41] pusharglistnoret 1 ...................... <0>
+  [ 43] extcall 24 .............................. return 0
+  [ 45] getparam 1 .............................. <tEndTime>
+  [ 47] getmovieprop 342 ........................ <the milliSeconds>
+  [ 50] lt ...................................... <tEndTime < the milliSeconds>
+  [ 51] jmpifz [ 59] ............................ if tEndTime < the milliSeconds then
+  [ 54] pushzero ................................ <0>
+  [ 55] pusharglistnoret 1 ...................... <0>
+  [ 57] extcall 24 .............................. return 0
+  [ 59] getparam 0 .............................. <me>
+  [ 61] getparam 1 .............................. <tEndTime>
+  [ 63] getmovieprop 342 ........................ <the milliSeconds>
+  [ 66] sub ..................................... <tEndTime - the milliSeconds>
+  [ 67] pusharglist 2 ........................... <me, tEndTime - the milliSeconds>
+  [ 69] objcall 724 ............................. <me.convertToMinSec(tEndTime - the milliSeconds)>
+  [ 72] setlocal 2 .............................. tTime = me.convertToMinSec(tEndTime - the milliSeconds)
+  [ 74] getlocal 2 .............................. <tTime>
+  [ 76] pushint8 1 .............................. <1>
+  [ 78] pusharglist 2 ........................... <tTime, 1>
+  [ 80] objcall 29 .............................. <tTime[1]>
+  [ 82] pushcons 7 .............................. <":">
+  [ 84] joinstr ................................. <tTime[1] & ":">
+  [ 85] getlocal 2 .............................. <tTime>
+  [ 87] pushint8 2 .............................. <2>
+  [ 89] pusharglist 2 ........................... <tTime, 2>
+  [ 91] objcall 29 .............................. <tTime[2]>
+  [ 93] joinstr ................................. <tTime[1] & ":" & tTime[2]>
+  [ 94] setlocal 3 .............................. tTimeStr = tTime[1] & ":" & tTime[2]
+  [ 96] getlocal 1 .............................. <tElem>
+  [ 98] getlocal 3 .............................. <tTimeStr>
+  [100] pusharglistnoret 2 ...................... <tElem, tTimeStr>
+  [102] objcall 751 ............................. tElem.setText(tTimeStr)
+  [105] getlocal 0 .............................. <tWndObj>
+  [107] pushcons 8 .............................. <"snowwar_timeleft">
+  [109] pusharglist 2 ........................... <tWndObj, "snowwar_timeleft">
+  [111] objcall 750 ............................. <tWndObj.getElement("snowwar_timeleft")>
+  [114] setlocal 1 .............................. tElem = tWndObj.getElement("snowwar_timeleft")
+  [116] getlocal 1 .............................. <tElem>
+  [118] pushzero ................................ <0>
+  [119] eq ...................................... <tElem = 0>
+  [120] jmpifz [128] ............................ if tElem = 0 then
+  [123] pushzero ................................ <0>
+  [124] pusharglistnoret 1 ...................... <0>
+  [126] extcall 24 .............................. return 0
+  [128] getlocal 1 .............................. <tElem>
+  [130] getlocal 3 .............................. <tTimeStr>
+  [132] pusharglistnoret 2 ...................... <tElem, tTimeStr>
+  [134] objcall 751 ............................. tElem.setText(tTimeStr)
+  [137] pushint8 1 .............................. <1>
+  [139] pusharglistnoret 1 ...................... <1>
+  [141] extcall 24 .............................. return 1
+  [143] ret ..................................... exit
+  [144] ret
+end
+
+on renderPersonalScores me, tdata
+  [  0] getprop 734 ............................. <pOwnScoreWindowId>
+  [  3] pusharglist 1 ........................... <pOwnScoreWindowId>
+  [  5] extcall 749 ............................. <getWindow(pOwnScoreWindowId)>
+  [  8] setlocal 0 .............................. tWndObj = getWindow(pOwnScoreWindowId)
+  [ 10] getlocal 0 .............................. <tWndObj>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tWndObj = 0>
+  [ 14] jmpifz [ 22] ............................ if tWndObj = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] getparam 1 .............................. <tdata>
+  [ 24] pusharglist 1 ........................... <tdata>
+  [ 26] extcall 756 ............................. <integerp(tdata)>
+  [ 29] not ..................................... <not integerp(tdata)>
+  [ 30] jmpifz [ 38] ............................ if not integerp(tdata) then
+  [ 33] pushzero ................................ <0>
+  [ 34] pusharglistnoret 1 ...................... <0>
+  [ 36] extcall 24 .............................. return 0
+  [ 38] getlocal 0 .............................. <tWndObj>
+  [ 40] pushcons 9 .............................. <"snowwar_score_sd_self">
+  [ 42] pusharglist 2 ........................... <tWndObj, "snowwar_score_sd_self">
+  [ 44] objcall 750 ............................. <tWndObj.getElement("snowwar_score_sd_self")>
+  [ 47] setlocal 1 .............................. tElem = tWndObj.getElement("snowwar_score_sd_self")
+  [ 49] getlocal 1 .............................. <tElem>
+  [ 51] pushzero ................................ <0>
+  [ 52] eq ...................................... <tElem = 0>
+  [ 53] jmpifz [ 61] ............................ if tElem = 0 then
+  [ 56] pushzero ................................ <0>
+  [ 57] pusharglistnoret 1 ...................... <0>
+  [ 59] extcall 24 .............................. return 0
+  [ 61] getlocal 1 .............................. <tElem>
+  [ 63] getparam 1 .............................. <tdata>
+  [ 65] pusharglistnoret 2 ...................... <tElem, tdata>
+  [ 67] objcall 751 ............................. tElem.setText(tdata)
+  [ 70] getlocal 0 .............................. <tWndObj>
+  [ 72] pushcons 10 ............................. <"snowwar_score_self">
+  [ 74] pusharglist 2 ........................... <tWndObj, "snowwar_score_self">
+  [ 76] objcall 750 ............................. <tWndObj.getElement("snowwar_score_self")>
+  [ 79] setlocal 1 .............................. tElem = tWndObj.getElement("snowwar_score_self")
+  [ 81] getlocal 1 .............................. <tElem>
+  [ 83] pushzero ................................ <0>
+  [ 84] eq ...................................... <tElem = 0>
+  [ 85] jmpifz [ 93] ............................ if tElem = 0 then
+  [ 88] pushzero ................................ <0>
+  [ 89] pusharglistnoret 1 ...................... <0>
+  [ 91] extcall 24 .............................. return 0
+  [ 93] getlocal 1 .............................. <tElem>
+  [ 95] getparam 1 .............................. <tdata>
+  [ 97] pusharglistnoret 2 ...................... <tElem, tdata>
+  [ 99] objcall 751 ............................. tElem.setText(tdata)
+  [102] pushint8 1 .............................. <1>
+  [104] pusharglistnoret 1 ...................... <1>
+  [106] extcall 24 .............................. return 1
+  [108] ret ..................................... exit
+  [109] ret
+end
+
+on cacheTeamScores me
+  [  0] getprop 738 ............................. <pTeamCount>
+  [  3] pushint8 1 .............................. <1>
+  [  5] lt ...................................... <pTeamCount < 1>
+  [  6] jmpifz [ 24] ............................ if pTeamCount < 1 then
+  [  9] getparam 0 .............................. <me>
+  [ 11] pushcons 11 ............................. <"Team count has not been set!">
+  [ 13] pushsymb 727 ............................ <#cacheTeamScores>
+  [ 16] pusharglist 3 ........................... <me, "Team count has not been set!", #cacheTeamScores>
+  [ 18] extcall 122 ............................. <error(me, "Team count has not been set!", #cacheTeamScores)>
+  [ 20] pusharglistnoret 1 ...................... <error(me, "Team count has not been set!", #cacheTeamScores)>
+  [ 22] extcall 24 .............................. return error(me, "Team count has not been set!", #cacheTeamScores)
+  [ 24] pusharglist 0 ........................... <[]>
+  [ 26] pushlist ................................ <[]>
+  [ 27] setprop 733 ............................. pTeamScoreCache = []
+  [ 30] getprop 733 ............................. <pTeamScoreCache>
+  [ 33] getprop 738 ............................. <pTeamCount>
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 3 ...................... <pTeamScoreCache, pTeamCount, 0>
+  [ 39] objcall 214 ............................. pTeamScoreCache[pTeamCount] = 0
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pusharglist 1 ........................... <me>
+  [ 45] objcall 30 .............................. <me.getGameSystem()>
+  [ 47] setlocal 0 .............................. tGameSystem = me.getGameSystem()
+  [ 49] getlocal 0 .............................. <tGameSystem>
+  [ 51] pushcons 12 ............................. <"avatar">
+  [ 53] pusharglist 2 ........................... <tGameSystem, "avatar">
+  [ 55] objcall 177 ............................. <tGameSystem.getGameObjectIdsOfType("avatar")>
+  [ 57] setlocal 1 .............................. tIDList = tGameSystem.getGameObjectIdsOfType("avatar")
+  [ 59] pushint8 1 .............................. <1>
+  [ 61] setlocal 2
+  [ 63] getlocal 2
+  [ 65] getlocal 1 .............................. <tIDList>
+  [ 67] pusharglist 1 ........................... <tIDList>
+  [ 69] extcall 28 .............................. <count(tIDList)>
+  [ 71] lteq
+  [ 72] jmpifz [155] ............................ repeat with i = 1 to count(tIDList)
+  [ 75] getlocal 1 .............................. <tIDList>
+  [ 77] getlocal 2 .............................. <i>
+  [ 79] pusharglist 2 ........................... <tIDList, i>
+  [ 81] extcall 29 .............................. <getAt(tIDList, i)>
+  [ 83] setlocal 3 .............................. tID = getAt(tIDList, i)
+  [ 85] getlocal 0 .............................. <tGameSystem>
+  [ 87] getlocal 3 .............................. <tID>
+  [ 89] pusharglist 2 ........................... <tGameSystem, tID>
+  [ 91] objcall 178 ............................. <tGameSystem.getGameObject(tID)>
+  [ 93] setlocal 4 .............................. tObject = tGameSystem.getGameObject(tID)
+  [ 95] getlocal 4 .............................. <tObject>
+  [ 97] pushzero ................................ <0>
+  [ 98] nteq .................................... <tObject <> 0>
+  [ 99] jmpifz [146] ............................ if tObject <> 0 then
+  [102] getlocal 4 .............................. <tObject>
+  [104] pushcons 13 ............................. <"team_id">
+  [106] pusharglist 2 ........................... <tObject, "team_id">
+  [108] objcall 49 .............................. <tObject.getGameObjectProperty("team_id")>
+  [110] pushint8 1 .............................. <1>
+  [112] add ..................................... <tObject.getGameObjectProperty("team_id") + 1>
+  [113] setlocal 5 .............................. tTeamId = tObject.getGameObjectProperty("team_id") + 1
+  [115] getlocal 4 .............................. <tObject>
+  [117] pushcons 14 ............................. <"score">
+  [119] pusharglist 2 ........................... <tObject, "score">
+  [121] objcall 49 .............................. <tObject.getGameObjectProperty("score")>
+  [123] setlocal 6 .............................. tScore = tObject.getGameObjectProperty("score")
+  [125] getprop 733 ............................. <pTeamScoreCache>
+  [128] getlocal 5 .............................. <tTeamId>
+  [130] getprop 733 ............................. <pTeamScoreCache>
+  [133] getlocal 5 .............................. <tTeamId>
+  [135] pusharglist 2 ........................... <pTeamScoreCache, tTeamId>
+  [137] objcall 29 .............................. <pTeamScoreCache[tTeamId]>
+  [139] getlocal 6 .............................. <tScore>
+  [141] add ..................................... <pTeamScoreCache[tTeamId] + tScore>
+  [142] pusharglistnoret 3 ...................... <pTeamScoreCache, tTeamId, pTeamScoreCache[tTeamId] + tScore>
+  [144] objcall 214 ............................. pTeamScoreCache[tTeamId] = pTeamScoreCache[tTeamId] + tScore
+  [146] pushint8 1
+  [148] getlocal 2
+  [150] add
+  [151] setlocal 2
+  [153] endrepeat [ 63]
+  [155] getparam 0 .............................. <me>
+  [157] pusharglist 1 ........................... <me>
+  [159] objcall 729 ............................. <me.renderTeamScores()>
+  [162] pusharglistnoret 1 ...................... <me.renderTeamScores()>
+  [164] extcall 24 .............................. return me.renderTeamScores()
+  [166] ret ..................................... exit
+  [167] ret
+end
+
+on updateTeamScores me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pusharglist 1 ........................... <tdata>
+  [  4] extcall 560 ............................. <listp(tdata)>
+  [  7] not ..................................... <not listp(tdata)>
+  [  8] jmpifz [ 16] ............................ if not listp(tdata) then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 24 .............................. return 0
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] setlocal 0
+  [ 20] getlocal 0
+  [ 22] getparam 1 .............................. <tdata>
+  [ 24] pusharglist 1 ........................... <tdata>
+  [ 26] extcall 28 .............................. <count(tdata)>
+  [ 28] lteq
+  [ 29] jmpifz [112] ............................ repeat with i = 1 to count(tdata)
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] getlocal 0 .............................. <i>
+  [ 36] pusharglist 2 ........................... <tdata, i>
+  [ 38] extcall 29 .............................. <getAt(tdata, i)>
+  [ 40] setlocal 1 .............................. tTeam = getAt(tdata, i)
+  [ 42] getlocal 1 .............................. <tTeam>
+  [ 44] pushsymb 226 ............................ <#team_id>
+  [ 46] pusharglist 2 ........................... <tTeam, #team_id>
+  [ 48] objcall 29 .............................. <tTeam[#team_id]>
+  [ 50] pushint8 1 .............................. <1>
+  [ 52] add ..................................... <tTeam[#team_id] + 1>
+  [ 53] setlocal 2 .............................. tTeamId = tTeam[#team_id] + 1
+  [ 55] getprop 733 ............................. <pTeamScoreCache>
+  [ 58] getobjprop 28 ........................... <pTeamScoreCache.count>
+  [ 60] getlocal 2 .............................. <tTeamId>
+  [ 62] lt ...................................... <pTeamScoreCache.count < tTeamId>
+  [ 63] jmpifz [ 76] ............................ if pTeamScoreCache.count < tTeamId then
+  [ 66] getprop 733 ............................. <pTeamScoreCache>
+  [ 69] getlocal 2 .............................. <tTeamId>
+  [ 71] pushzero ................................ <0>
+  [ 72] pusharglistnoret 3 ...................... <pTeamScoreCache, tTeamId, 0>
+  [ 74] objcall 214 ............................. pTeamScoreCache[tTeamId] = 0
+  [ 76] getprop 733 ............................. <pTeamScoreCache>
+  [ 79] getlocal 2 .............................. <tTeamId>
+  [ 81] getprop 733 ............................. <pTeamScoreCache>
+  [ 84] getlocal 2 .............................. <tTeamId>
+  [ 86] pusharglist 2 ........................... <pTeamScoreCache, tTeamId>
+  [ 88] objcall 29 .............................. <pTeamScoreCache[tTeamId]>
+  [ 90] getlocal 1 .............................. <tTeam>
+  [ 92] pushsymb 227 ............................ <#score_add>
+  [ 94] pusharglist 2 ........................... <tTeam, #score_add>
+  [ 96] objcall 29 .............................. <tTeam[#score_add]>
+  [ 98] add ..................................... <pTeamScoreCache[tTeamId] + tTeam[#score_add]>
+  [ 99] pusharglistnoret 3 ...................... <pTeamScoreCache, tTeamId, pTeamScoreCache[tTeamId] + tTeam[#score_add]>
+  [101] objcall 214 ............................. pTeamScoreCache[tTeamId] = pTeamScoreCache[tTeamId] + tTeam[#score_add]
+  [103] pushint8 1
+  [105] getlocal 0
+  [107] add
+  [108] setlocal 0
+  [110] endrepeat [ 20]
+  [112] getparam 0 .............................. <me>
+  [114] pusharglist 1 ........................... <me>
+  [116] objcall 729 ............................. <me.renderTeamScores()>
+  [119] pusharglistnoret 1 ...................... <me.renderTeamScores()>
+  [121] extcall 24 .............................. return me.renderTeamScores()
+  [123] ret ..................................... exit
+  [124] ret
+end
+
+on renderTeamScores me
+  [  0] getprop 735 ............................. <pTeamScoreWindowId>
+  [  3] pusharglist 1 ........................... <pTeamScoreWindowId>
+  [  5] extcall 749 ............................. <getWindow(pTeamScoreWindowId)>
+  [  8] setlocal 0 .............................. tWndObj = getWindow(pTeamScoreWindowId)
+  [ 10] getlocal 0 .............................. <tWndObj>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tWndObj = 0>
+  [ 14] jmpifz [ 22] ............................ if tWndObj = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] getprop 733 ............................. <pTeamScoreCache>
+  [ 25] pusharglist 1 ........................... <pTeamScoreCache>
+  [ 27] extcall 560 ............................. <listp(pTeamScoreCache)>
+  [ 30] not ..................................... <not listp(pTeamScoreCache)>
+  [ 31] jmpifz [ 39] ............................ if not listp(pTeamScoreCache) then
+  [ 34] pushzero ................................ <0>
+  [ 35] pusharglistnoret 1 ...................... <0>
+  [ 37] extcall 24 .............................. return 0
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] setlocal 1
+  [ 43] getlocal 1
+  [ 45] getprop 733 ............................. <pTeamScoreCache>
+  [ 48] getobjprop 28 ........................... <pTeamScoreCache.count>
+  [ 50] lteq
+  [ 51] jmpifz [139] ............................ repeat with tTeamId = 1 to pTeamScoreCache.count
+  [ 54] getprop 733 ............................. <pTeamScoreCache>
+  [ 57] getlocal 1 .............................. <tTeamId>
+  [ 59] pusharglist 2 ........................... <pTeamScoreCache, tTeamId>
+  [ 61] objcall 29 .............................. <pTeamScoreCache[tTeamId]>
+  [ 63] pusharglist 1 ........................... <pTeamScoreCache[tTeamId]>
+  [ 65] extcall 179 ............................. <string(pTeamScoreCache[tTeamId])>
+  [ 67] setlocal 2 .............................. tTeamScore = string(pTeamScoreCache[tTeamId])
+  [ 69] getlocal 0 .............................. <tWndObj>
+  [ 71] pushcons 15 ............................. <"snowwar_score_sd_team">
+  [ 73] getlocal 1 .............................. <tTeamId>
+  [ 75] joinstr ................................. <"snowwar_score_sd_team" & tTeamId>
+  [ 76] pusharglist 2 ........................... <tWndObj, "snowwar_score_sd_team" & tTeamId>
+  [ 78] objcall 750 ............................. <tWndObj.getElement("snowwar_score_sd_team" & tTeamId)>
+  [ 81] setlocal 3 .............................. tElem = tWndObj.getElement("snowwar_score_sd_team" & tTeamId)
+  [ 83] getlocal 3 .............................. <tElem>
+  [ 85] pushzero ................................ <0>
+  [ 86] nteq .................................... <tElem <> 0>
+  [ 87] jmpifz [130] ............................ if tElem <> 0 then
+  [ 90] getlocal 2 .............................. <tTeamScore>
+  [ 92] getlocal 3 .............................. <tElem>
+  [ 94] pusharglist 1 ........................... <tElem>
+  [ 96] objcall 235 ............................. <tElem.getText()>
+  [ 98] nteq .................................... <tTeamScore <> tElem.getText()>
+  [ 99] jmpifz [130] ............................ if tTeamScore <> tElem.getText() then
+  [102] getlocal 3 .............................. <tElem>
+  [104] getlocal 2 .............................. <tTeamScore>
+  [106] pusharglistnoret 2 ...................... <tElem, tTeamScore>
+  [108] objcall 751 ............................. tElem.setText(tTeamScore)
+  [111] getlocal 0 .............................. <tWndObj>
+  [113] pushcons 16 ............................. <"snowwar_score_team">
+  [115] getlocal 1 .............................. <tTeamId>
+  [117] joinstr ................................. <"snowwar_score_team" & tTeamId>
+  [118] pusharglist 2 ........................... <tWndObj, "snowwar_score_team" & tTeamId>
+  [120] objcall 750 ............................. <tWndObj.getElement("snowwar_score_team" & tTeamId)>
+  [123] getlocal 2 .............................. <tTeamScore>
+  [125] pusharglistnoret 2 ...................... <tWndObj.getElement("snowwar_score_team" & tTeamId), tTeamScore>
+  [127] objcall 751 ............................. tWndObj.getElement("snowwar_score_team" & tTeamId).setText(tTeamScore)
+  [130] pushint8 1
+  [132] getlocal 1
+  [134] add
+  [135] setlocal 1
+  [137] endrepeat [ 43]
+  [139] pushint8 1 .............................. <1>
+  [141] pusharglistnoret 1 ...................... <1>
+  [143] extcall 24 .............................. return 1
+  [145] ret ..................................... exit
+  [146] ret
+end
+
+on showGameScoreWindows me
+  [  0] getprop 735 ............................. <pTeamScoreWindowId>
+  [  3] pusharglist 1 ........................... <pTeamScoreWindowId>
+  [  5] extcall 759 ............................. <windowExists(pTeamScoreWindowId)>
+  [  8] not ..................................... <not windowExists(pTeamScoreWindowId)>
+  [  9] jmpifz [168] ............................ if not windowExists(pTeamScoreWindowId) then
+  [ 12] getprop 735 ............................. <pTeamScoreWindowId>
+  [ 15] pushcons 17 ............................. <"team_stats.window">
+  [ 17] pusharglist 2 ........................... <pTeamScoreWindowId, "team_stats.window">
+  [ 19] extcall 760 ............................. <createWindow(pTeamScoreWindowId, "team_stats.window")>
+  [ 22] jmpifz [153] ............................ if createWindow(pTeamScoreWindowId, "team_stats.window") then / else
+  [ 25] getprop 735 ............................. <pTeamScoreWindowId>
+  [ 28] pusharglist 1 ........................... <pTeamScoreWindowId>
+  [ 30] extcall 749 ............................. <getWindow(pTeamScoreWindowId)>
+  [ 33] setlocal 0 .............................. tWndObj = getWindow(pTeamScoreWindowId)
+  [ 35] gettoplevelprop 761 ..................... <_movie>
+  [ 38] getchainedprop 762 ...................... <_movie.stage>
+  [ 41] getchainedprop 276 ...................... <_movie.stage.rect>
+  [ 44] getobjprop 243 .......................... <_movie.stage.rect.width>
+  [ 46] pushint8 54 ............................. <54>
+  [ 48] sub ..................................... <_movie.stage.rect.width - 54>
+  [ 49] setlocal 1 .............................. tLocH = _movie.stage.rect.width - 54
+  [ 51] getparam 0 .............................. <me>
+  [ 53] pusharglist 1 ........................... <me>
+  [ 55] objcall 30 .............................. <me.getGameSystem()>
+  [ 57] pusharglist 1 ........................... <me.getGameSystem()>
+  [ 59] objcall 317 ............................. <me.getGameSystem().getSpectatorModeFlag()>
+  [ 62] jmpifz [ 82] ............................ if me.getGameSystem().getSpectatorModeFlag() then / else
+  [ 65] getlocal 0 .............................. <tWndObj>
+  [ 67] getlocal 1 .............................. <tLocH>
+  [ 69] pushint8 30 ............................. <30>
+  [ 71] sub ..................................... <tLocH - 30>
+  [ 72] pushint8 40 ............................. <40>
+  [ 74] pusharglistnoret 3 ...................... <tWndObj, tLocH - 30, 40>
+  [ 76] objcall 763 ............................. tWndObj.moveTo(tLocH - 30, 40)
+  [ 79] jmp [ 93]
+  [ 82] getlocal 0 .............................. <tWndObj>
+  [ 84] getlocal 1 .............................. <tLocH>
+  [ 86] pushint8 70 ............................. <70>
+  [ 88] pusharglistnoret 3 ...................... <tWndObj, tLocH, 70>
+  [ 90] objcall 763 ............................. tWndObj.moveTo(tLocH, 70)
+  [ 93] getlocal 0 .............................. <tWndObj>
+  [ 95] pusharglistnoret 1 ...................... <tWndObj>
+  [ 97] objcall 764 ............................. tWndObj.lock()
+  [100] pushint8 1 .............................. <1>
+  [102] setlocal 2
+  [104] getlocal 2
+  [106] pushint8 4 .............................. <4>
+  [108] lteq
+  [109] jmpifz [143] ............................ repeat with tTeamId = 1 to 4
+  [112] getparam 0 .............................. <me>
+  [114] getlocal 2 .............................. <tTeamId>
+  [116] getlocal 2 .............................. <tTeamId>
+  [118] getprop 738 ............................. <pTeamCount>
+  [121] lteq .................................... <tTeamId <= pTeamCount>
+  [122] getprop 738 ............................. <pTeamCount>
+  [125] pushint8 1 .............................. <1>
+  [127] gt ...................................... <pTeamCount > 1>
+  [128] and ..................................... <(tTeamId <= pTeamCount) and (pTeamCount > 1)>
+  [129] pusharglistnoret 3 ...................... <me, tTeamId, (tTeamId <= pTeamCount) and (pTeamCount > 1)>
+  [131] objcall 731 ............................. me.setTeamScoreVisible(tTeamId, (tTeamId <= pTeamCount) and (pTeamCount > 1))
+  [134] pushint8 1
+  [136] getlocal 2
+  [138] add
+  [139] setlocal 2
+  [141] endrepeat [104]
+  [143] getparam 0 .............................. <me>
+  [145] pusharglistnoret 1 ...................... <me>
+  [147] objcall 729 ............................. me.renderTeamScores()
+  [150] jmp [168]
+  [153] getparam 0 .............................. <me>
+  [155] pushcons 18 ............................. <"Cannot open team score window.">
+  [157] pushsymb 730 ............................ <#showGameScoreWindows>
+  [160] pusharglist 3 ........................... <me, "Cannot open team score window.", #showGameScoreWindows>
+  [162] extcall 122 ............................. <error(me, "Cannot open team score window.", #showGameScoreWindows)>
+  [164] pusharglistnoret 1 ...................... <error(me, "Cannot open team score window.", #showGameScoreWindows)>
+  [166] extcall 24 .............................. return error(me, "Cannot open team score window.", #showGameScoreWindows)
+  [168] getprop 734 ............................. <pOwnScoreWindowId>
+  [171] pusharglist 1 ........................... <pOwnScoreWindowId>
+  [173] extcall 759 ............................. <windowExists(pOwnScoreWindowId)>
+  [176] not ..................................... <not windowExists(pOwnScoreWindowId)>
+  [177] getparam 0 .............................. <me>
+  [179] pusharglist 1 ........................... <me>
+  [181] objcall 30 .............................. <me.getGameSystem()>
+  [183] pusharglist 1 ........................... <me.getGameSystem()>
+  [185] objcall 317 ............................. <me.getGameSystem().getSpectatorModeFlag()>
+  [188] not ..................................... <not me.getGameSystem().getSpectatorModeFlag()>
+  [189] and ..................................... <not windowExists(pOwnScoreWindowId) and not me.getGameSystem().getSpectatorModeFlag()>
+  [190] jmpifz [282] ............................ if not windowExists(pOwnScoreWindowId) and not me.getGameSystem().getSpectatorModeFlag() then
+  [193] getprop 734 ............................. <pOwnScoreWindowId>
+  [196] pushcons 19 ............................. <"personal_stats.window">
+  [198] pusharglist 2 ........................... <pOwnScoreWindowId, "personal_stats.window">
+  [200] extcall 760 ............................. <createWindow(pOwnScoreWindowId, "personal_stats.window")>
+  [203] jmpifz [267] ............................ if createWindow(pOwnScoreWindowId, "personal_stats.window") then / else
+  [206] getprop 734 ............................. <pOwnScoreWindowId>
+  [209] pusharglist 1 ........................... <pOwnScoreWindowId>
+  [211] extcall 749 ............................. <getWindow(pOwnScoreWindowId)>
+  [214] setlocal 0 .............................. tWndObj = getWindow(pOwnScoreWindowId)
+  [216] gettoplevelprop 761 ..................... <_movie>
+  [219] getchainedprop 762 ...................... <_movie.stage>
+  [222] getchainedprop 276 ...................... <_movie.stage.rect>
+  [225] getobjprop 243 .......................... <_movie.stage.rect.width>
+  [227] pushint8 54 ............................. <54>
+  [229] sub ..................................... <_movie.stage.rect.width - 54>
+  [230] setlocal 1 .............................. tLocH = _movie.stage.rect.width - 54
+  [232] getlocal 0 .............................. <tWndObj>
+  [234] getlocal 1 .............................. <tLocH>
+  [236] pushint8 10 ............................. <10>
+  [238] pusharglistnoret 3 ...................... <tWndObj, tLocH, 10>
+  [240] objcall 763 ............................. tWndObj.moveTo(tLocH, 10)
+  [243] getlocal 0 .............................. <tWndObj>
+  [245] pusharglistnoret 1 ...................... <tWndObj>
+  [247] objcall 764 ............................. tWndObj.lock()
+  [250] getparam 0 .............................. <me>
+  [252] getparam 0 .............................. <me>
+  [254] pusharglist 1 ........................... <me>
+  [256] objcall 722 ............................. <me.getOwnScore()>
+  [259] pusharglistnoret 2 ...................... <me, me.getOwnScore()>
+  [261] objcall 726 ............................. me.renderPersonalScores(me.getOwnScore())
+  [264] jmp [282]
+  [267] getparam 0 .............................. <me>
+  [269] pushcons 20 ............................. <"Cannot open personal score window.">
+  [271] pushsymb 730 ............................ <#showGameScoreWindows>
+  [274] pusharglist 3 ........................... <me, "Cannot open personal score window.", #showGameScoreWindows>
+  [276] extcall 122 ............................. <error(me, "Cannot open personal score window.", #showGameScoreWindows)>
+  [278] pusharglistnoret 1 ...................... <error(me, "Cannot open personal score window.", #showGameScoreWindows)>
+  [280] extcall 24 .............................. return error(me, "Cannot open personal score window.", #showGameScoreWindows)
+  [282] getprop 736 ............................. <pTimeWindowId>
+  [285] pusharglist 1 ........................... <pTimeWindowId>
+  [287] extcall 759 ............................. <windowExists(pTimeWindowId)>
+  [290] not ..................................... <not windowExists(pTimeWindowId)>
+  [291] jmpifz [381] ............................ if not windowExists(pTimeWindowId) then
+  [294] getprop 736 ............................. <pTimeWindowId>
+  [297] pushcons 21 ............................. <"sw_timeleft.window">
+  [299] pusharglist 2 ........................... <pTimeWindowId, "sw_timeleft.window">
+  [301] extcall 760 ............................. <createWindow(pTimeWindowId, "sw_timeleft.window")>
+  [304] jmpifz [366] ............................ if createWindow(pTimeWindowId, "sw_timeleft.window") then / else
+  [307] getprop 736 ............................. <pTimeWindowId>
+  [310] pusharglist 1 ........................... <pTimeWindowId>
+  [312] extcall 749 ............................. <getWindow(pTimeWindowId)>
+  [315] setlocal 0 .............................. tWndObj = getWindow(pTimeWindowId)
+  [317] getparam 0 .............................. <me>
+  [319] pusharglist 1 ........................... <me>
+  [321] objcall 30 .............................. <me.getGameSystem()>
+  [323] pusharglist 1 ........................... <me.getGameSystem()>
+  [325] objcall 317 ............................. <me.getGameSystem().getSpectatorModeFlag()>
+  [328] jmpifz [345] ............................ if me.getGameSystem().getSpectatorModeFlag() then / else
+  [331] getlocal 0 .............................. <tWndObj>
+  [333] pushint8 26 ............................. <26>
+  [335] pushint8 36 ............................. <36>
+  [337] pusharglistnoret 3 ...................... <tWndObj, 26, 36>
+  [339] objcall 763 ............................. tWndObj.moveTo(26, 36)
+  [342] jmp [356]
+  [345] getlocal 0 .............................. <tWndObj>
+  [347] pushint8 10 ............................. <10>
+  [349] pushint8 15 ............................. <15>
+  [351] pusharglistnoret 3 ...................... <tWndObj, 10, 15>
+  [353] objcall 763 ............................. tWndObj.moveTo(10, 15)
+  [356] getlocal 0 .............................. <tWndObj>
+  [358] pusharglistnoret 1 ...................... <tWndObj>
+  [360] objcall 764 ............................. tWndObj.lock()
+  [363] jmp [381]
+  [366] getparam 0 .............................. <me>
+  [368] pushcons 22 ............................. <"Cannot open timeleft window.">
+  [370] pushsymb 730 ............................ <#showGameScoreWindows>
+  [373] pusharglist 3 ........................... <me, "Cannot open timeleft window.", #showGameScoreWindows>
+  [375] extcall 122 ............................. <error(me, "Cannot open timeleft window.", #showGameScoreWindows)>
+  [377] pusharglistnoret 1 ...................... <error(me, "Cannot open timeleft window.", #showGameScoreWindows)>
+  [379] extcall 24 .............................. return error(me, "Cannot open timeleft window.", #showGameScoreWindows)
+  [381] pushint8 1 .............................. <1>
+  [383] pusharglistnoret 1 ...................... <1>
+  [385] extcall 24 .............................. return 1
+  [387] ret ..................................... exit
+  [388] ret
+end
+
+on setTeamScoreVisible me, tTeamId, tstate
+  [  0] getprop 735 ............................. <pTeamScoreWindowId>
+  [  3] pusharglist 1 ........................... <pTeamScoreWindowId>
+  [  5] extcall 749 ............................. <getWindow(pTeamScoreWindowId)>
+  [  8] setlocal 0 .............................. tWndObj = getWindow(pTeamScoreWindowId)
+  [ 10] getlocal 0 .............................. <tWndObj>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tWndObj = 0>
+  [ 14] jmpifz [ 22] ............................ if tWndObj = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] getlocal 0 .............................. <tWndObj>
+  [ 24] pushcons 23 ............................. <"snowwar_scorebg_team">
+  [ 26] getparam 1 .............................. <tTeamId>
+  [ 28] joinstr ................................. <"snowwar_scorebg_team" & tTeamId>
+  [ 29] pusharglist 2 ........................... <tWndObj, "snowwar_scorebg_team" & tTeamId>
+  [ 31] objcall 750 ............................. <tWndObj.getElement("snowwar_scorebg_team" & tTeamId)>
+  [ 34] setlocal 1 .............................. tElement = tWndObj.getElement("snowwar_scorebg_team" & tTeamId)
+  [ 36] getlocal 1 .............................. <tElement>
+  [ 38] pushzero ................................ <0>
+  [ 39] nteq .................................... <tElement <> 0>
+  [ 40] jmpifz [ 55] ............................ if tElement <> 0 then
+  [ 43] getlocal 1 .............................. <tElement>
+  [ 45] pushsymb 415 ............................ <#visible>
+  [ 48] getparam 2 .............................. <tstate>
+  [ 50] pusharglistnoret 3 ...................... <tElement, #visible, tstate>
+  [ 52] objcall 766 ............................. tElement.setProperty(#visible, tstate)
+  [ 55] getlocal 0 .............................. <tWndObj>
+  [ 57] pushcons 15 ............................. <"snowwar_score_sd_team">
+  [ 59] getparam 1 .............................. <tTeamId>
+  [ 61] joinstr ................................. <"snowwar_score_sd_team" & tTeamId>
+  [ 62] pusharglist 2 ........................... <tWndObj, "snowwar_score_sd_team" & tTeamId>
+  [ 64] objcall 750 ............................. <tWndObj.getElement("snowwar_score_sd_team" & tTeamId)>
+  [ 67] setlocal 1 .............................. tElement = tWndObj.getElement("snowwar_score_sd_team" & tTeamId)
+  [ 69] getlocal 1 .............................. <tElement>
+  [ 71] pushzero ................................ <0>
+  [ 72] nteq .................................... <tElement <> 0>
+  [ 73] jmpifz [ 88] ............................ if tElement <> 0 then
+  [ 76] getlocal 1 .............................. <tElement>
+  [ 78] pushsymb 415 ............................ <#visible>
+  [ 81] getparam 2 .............................. <tstate>
+  [ 83] pusharglistnoret 3 ...................... <tElement, #visible, tstate>
+  [ 85] objcall 766 ............................. tElement.setProperty(#visible, tstate)
+  [ 88] getlocal 0 .............................. <tWndObj>
+  [ 90] pushcons 16 ............................. <"snowwar_score_team">
+  [ 92] getparam 1 .............................. <tTeamId>
+  [ 94] joinstr ................................. <"snowwar_score_team" & tTeamId>
+  [ 95] pusharglist 2 ........................... <tWndObj, "snowwar_score_team" & tTeamId>
+  [ 97] objcall 750 ............................. <tWndObj.getElement("snowwar_score_team" & tTeamId)>
+  [100] setlocal 1 .............................. tElement = tWndObj.getElement("snowwar_score_team" & tTeamId)
+  [102] getlocal 1 .............................. <tElement>
+  [104] pushzero ................................ <0>
+  [105] nteq .................................... <tElement <> 0>
+  [106] jmpifz [121] ............................ if tElement <> 0 then
+  [109] getlocal 1 .............................. <tElement>
+  [111] pushsymb 415 ............................ <#visible>
+  [114] getparam 2 .............................. <tstate>
+  [116] pusharglistnoret 3 ...................... <tElement, #visible, tstate>
+  [118] objcall 766 ............................. tElement.setProperty(#visible, tstate)
+  [121] pushint8 1 .............................. <1>
+  [123] pusharglistnoret 1 ...................... <1>
+  [125] extcall 24 .............................. return 1
+  [127] ret ..................................... exit
+  [128] ret
+end
+
+on removeGameScoreWindows me
+  [  0] getprop 735 ............................. <pTeamScoreWindowId>
+  [  3] pusharglist 1 ........................... <pTeamScoreWindowId>
+  [  5] extcall 759 ............................. <windowExists(pTeamScoreWindowId)>
+  [  8] jmpifz [ 19] ............................ if windowExists(pTeamScoreWindowId) then
+  [ 11] getprop 735 ............................. <pTeamScoreWindowId>
+  [ 14] pusharglistnoret 1 ...................... <pTeamScoreWindowId>
+  [ 16] extcall 768 ............................. removeWindow(pTeamScoreWindowId)
+  [ 19] getprop 734 ............................. <pOwnScoreWindowId>
+  [ 22] pusharglist 1 ........................... <pOwnScoreWindowId>
+  [ 24] extcall 759 ............................. <windowExists(pOwnScoreWindowId)>
+  [ 27] jmpifz [ 38] ............................ if windowExists(pOwnScoreWindowId) then
+  [ 30] getprop 734 ............................. <pOwnScoreWindowId>
+  [ 33] pusharglistnoret 1 ...................... <pOwnScoreWindowId>
+  [ 35] extcall 768 ............................. removeWindow(pOwnScoreWindowId)
+  [ 38] getprop 736 ............................. <pTimeWindowId>
+  [ 41] pusharglist 1 ........................... <pTimeWindowId>
+  [ 43] extcall 759 ............................. <windowExists(pTimeWindowId)>
+  [ 46] jmpifz [ 57] ............................ if windowExists(pTimeWindowId) then
+  [ 49] getprop 736 ............................. <pTimeWindowId>
+  [ 52] pusharglistnoret 1 ...................... <pTimeWindowId>
+  [ 54] extcall 768 ............................. removeWindow(pTimeWindowId)
+  [ 57] getprop 737 ............................. <pTimeOutID>
+  [ 60] pusharglist 1 ........................... <pTimeOutID>
+  [ 62] extcall 741 ............................. <timeoutExists(pTimeOutID)>
+  [ 65] jmpifz [ 76] ............................ if timeoutExists(pTimeOutID) then
+  [ 68] getprop 737 ............................. <pTimeOutID>
+  [ 71] pusharglistnoret 1 ...................... <pTimeOutID>
+  [ 73] extcall 742 ............................. removeTimeout(pTimeOutID)
+  [ 76] pushint8 1 .............................. <1>
+  [ 78] pusharglistnoret 1 ...................... <1>
+  [ 80] extcall 24 .............................. return 1
+  [ 82] ret ..................................... exit
+  [ 83] ret
+end

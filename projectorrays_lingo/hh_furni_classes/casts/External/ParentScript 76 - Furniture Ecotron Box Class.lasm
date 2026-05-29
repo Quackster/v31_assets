@@ -1,0 +1,101 @@
+property pDate, pCardObj
+
+on prepare me, tdata
+  [  0] pushcons 0 .............................. <"PackageCardObj">
+  [  2] setprop 3 ............................... pCardObj = "PackageCardObj"
+  [  4] getparam 1 .............................. <tdata>
+  [  6] pushsymb 4 .............................. <#stuffdata>
+  [  8] pusharglist 2 ........................... <tdata, #stuffdata>
+  [ 10] objcall 5 ............................... <tdata[#stuffdata]>
+  [ 12] setlocal 0 .............................. tDate = tdata[#stuffdata]
+  [ 14] getlocal 0 .............................. <tDate>
+  [ 16] pushcons 1 .............................. <"-">
+  [ 18] pushint8 3 .............................. <3>
+  [ 20] pusharglist 3 ........................... <tDate, "-", 3>
+  [ 22] extcall 6 ............................... <explode(tDate, "-", 3)>
+  [ 24] setlocal 1 .............................. tDateItems = explode(tDate, "-", 3)
+  [ 26] pushcons 2 .............................. <EMPTY>
+  [ 28] setprop 621 ............................. pDate = EMPTY
+  [ 31] pushsymb 9 .............................. <#dateFormatter>
+  [ 33] pusharglist 1 ........................... <#dateFormatter>
+  [ 35] extcall 8 ............................... <objectExists(#dateFormatter)>
+  [ 37] getlocal 1 .............................. <tDateItems>
+  [ 39] getobjprop 86 ........................... <tDateItems.count>
+  [ 41] pushint8 3 .............................. <3>
+  [ 43] eq ...................................... <tDateItems.count = 3>
+  [ 44] and ..................................... <objectExists(#dateFormatter) and (tDateItems.count = 3)>
+  [ 45] jmpifz [ 85] ............................ if objectExists(#dateFormatter) and (tDateItems.count = 3) then
+  [ 48] pushsymb 9 .............................. <#dateFormatter>
+  [ 50] pusharglist 1 ........................... <#dateFormatter>
+  [ 52] extcall 10 .............................. <getObject(#dateFormatter)>
+  [ 54] getlocal 1 .............................. <tDateItems>
+  [ 56] pushint8 3 .............................. <3>
+  [ 58] pusharglist 2 ........................... <tDateItems, 3>
+  [ 60] objcall 5 ............................... <tDateItems[3]>
+  [ 62] getlocal 1 .............................. <tDateItems>
+  [ 64] pushint8 2 .............................. <2>
+  [ 66] pusharglist 2 ........................... <tDateItems, 2>
+  [ 68] objcall 5 ............................... <tDateItems[2]>
+  [ 70] getlocal 1 .............................. <tDateItems>
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglist 2 ........................... <tDateItems, 1>
+  [ 76] objcall 5 ............................... <tDateItems[1]>
+  [ 78] pusharglist 4 ........................... <getObject(#dateFormatter), tDateItems[3], tDateItems[2], tDateItems[1]>
+  [ 80] objcall 11 .............................. <getObject(#dateFormatter).getLocalDate(tDateItems[3], tDateItems[2], tDateItems[1])>
+  [ 82] setprop 621 ............................. pDate = getObject(#dateFormatter).getLocalDate(tDateItems[3], tDateItems[2], tDateItems[1])
+  [ 85] pushint8 1 .............................. <1>
+  [ 87] pusharglistnoret 1 ...................... <1>
+  [ 89] extcall 12 .............................. return 1
+  [ 91] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] jmpifz [ 13] ............................ if the doubleClick then
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglistnoret 1 ...................... <me>
+  [ 11] objcall 2 ............................... me.showCard()
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] pusharglistnoret 1 ...................... <1>
+  [ 17] extcall 12 .............................. return 1
+  [ 19] ret
+end
+
+on showCard me
+  [  0] getprop 3 ............................... <pCardObj>
+  [  2] pusharglist 1 ........................... <pCardObj>
+  [  4] extcall 8 ............................... <objectExists(pCardObj)>
+  [  6] jmpifz [ 15] ............................ if objectExists(pCardObj) then
+  [  9] getprop 3 ............................... <pCardObj>
+  [ 11] pusharglistnoret 1 ...................... <pCardObj>
+  [ 13] extcall 18 .............................. removeObject(pCardObj)
+  [ 15] getprop 3 ............................... <pCardObj>
+  [ 17] pushcons 3 .............................. <"Ecotron Box Card Class">
+  [ 19] pusharglistnoret 2 ...................... <pCardObj, "Ecotron Box Card Class">
+  [ 21] extcall 19 .............................. createObject(pCardObj, "Ecotron Box Card Class")
+  [ 23] getprop 3 ............................... <pCardObj>
+  [ 25] pusharglist 1 ........................... <pCardObj>
+  [ 27] extcall 10 .............................. <getObject(pCardObj)>
+  [ 29] pushsymb 20 ............................. <#id>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pusharglist 1 ........................... <me>
+  [ 35] objcall 21 .............................. <me.getID()>
+  [ 37] pushsymb 915 ............................ <#date>
+  [ 40] getprop 621 ............................. <pDate>
+  [ 43] pushsymb 27 ............................. <#loc>
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pushsymb 28 ............................. <#pSprList>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] pusharglist 3 ........................... <me, #pSprList, 1>
+  [ 53] objcall 29 .............................. <me.pSprList[1]>
+  [ 55] getobjprop 27 ........................... <me.pSprList[1].loc>
+  [ 57] pusharglist 6 ........................... <[#id: me.getID(), #date: pDate, #loc: me.pSprList[1].loc]>
+  [ 59] pushproplist ............................ <[#id: me.getID(), #date: pDate, #loc: me.pSprList[1].loc]>
+  [ 60] pusharglistnoret 2 ...................... <getObject(pCardObj), [#id: me.getID(), #date: pDate, #loc: me.pSprList[1].loc]>
+  [ 62] objcall 25 .............................. getObject(pCardObj).define([#id: me.getID(), #date: pDate, #loc: me.pSprList[1].loc])
+  [ 64] pushint8 1 .............................. <1>
+  [ 66] pusharglistnoret 1 ...................... <1>
+  [ 68] extcall 12 .............................. return 1
+  [ 70] ret
+end

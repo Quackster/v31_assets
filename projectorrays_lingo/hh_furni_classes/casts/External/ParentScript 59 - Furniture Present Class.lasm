@@ -1,0 +1,105 @@
+property pMessage, pCardObj
+
+on prepare me, tdata
+  [  0] pushcons 0 .............................. <"PackageCardObj">
+  [  2] setprop 3 ............................... pCardObj = "PackageCardObj"
+  [  4] getparam 1 .............................. <tdata>
+  [  6] pushsymb 4 .............................. <#stuffdata>
+  [  8] pusharglist 2 ........................... <tdata, #stuffdata>
+  [ 10] objcall 5 ............................... <tdata[#stuffdata]>
+  [ 12] setparam 1 .............................. tdata = tdata[#stuffdata]
+  [ 14] getparam 1 .............................. <tdata>
+  [ 16] pusharglist 1 ........................... <tdata>
+  [ 18] extcall 107 ............................. <voidp(tdata)>
+  [ 20] not ..................................... <not voidp(tdata)>
+  [ 21] jmpifz [ 94] ............................ if not voidp(tdata) then
+  [ 24] getparam 1 .............................. <tdata>
+  [ 26] pushsymb 189 ............................ <#char>
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] pusharglist 3 ........................... <tdata, #char, 1>
+  [ 32] objcall 133 ............................. <tdata.char[1]>
+  [ 34] pushcons 1 .............................. <"!">
+  [ 36] eq ...................................... <tdata.char[1] = "!">
+  [ 37] jmpifz [ 62] ............................ if tdata.char[1] = "!" then / else
+  [ 40] getparam 1 .............................. <tdata>
+  [ 42] pushsymb 189 ............................ <#char>
+  [ 44] pushint8 2 .............................. <2>
+  [ 46] getparam 1 .............................. <tdata>
+  [ 48] pusharglist 1 ........................... <tdata>
+  [ 50] extcall 267 ............................. <length(tdata)>
+  [ 53] pusharglist 4 ........................... <tdata, #char, 2, length(tdata)>
+  [ 55] objcall 133 ............................. <tdata.char[2..length(tdata)]>
+  [ 57] setprop 26 .............................. pMessage = tdata.char[2..length(tdata)]
+  [ 59] jmp [ 94]
+  [ 62] getmovieprop 131 ........................ <the itemDelimiter>
+  [ 64] setlocal 0 .............................. tDelim = the itemDelimiter
+  [ 66] pushcons 2 .............................. <":">
+  [ 68] setmovieprop 131 ........................ the itemDelimiter = ":"
+  [ 70] getparam 1 .............................. <tdata>
+  [ 72] pushsymb 132 ............................ <#item>
+  [ 74] pushint8 4 .............................. <4>
+  [ 76] getparam 1 .............................. <tdata>
+  [ 78] pushsymb 132 ............................ <#item>
+  [ 80] pusharglist 2 ........................... <tdata, #item>
+  [ 82] objcall 86 .............................. <tdata.item.count>
+  [ 84] pusharglist 4 ........................... <tdata, #item, 4, tdata.item.count>
+  [ 86] objcall 133 ............................. <tdata.item[4..tdata.item.count]>
+  [ 88] setprop 26 .............................. pMessage = tdata.item[4..tdata.item.count]
+  [ 90] getlocal 0 .............................. <tDelim>
+  [ 92] setmovieprop 131 ........................ the itemDelimiter = tDelim
+  [ 94] pushint8 1 .............................. <1>
+  [ 96] pusharglistnoret 1 ...................... <1>
+  [ 98] extcall 12 .............................. return 1
+  [100] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] jmpifz [ 13] ............................ if the doubleClick then
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglistnoret 1 ...................... <me>
+  [ 11] objcall 2 ............................... me.showCard()
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] pusharglistnoret 1 ...................... <1>
+  [ 17] extcall 12 .............................. return 1
+  [ 19] ret
+end
+
+on showCard me
+  [  0] getprop 3 ............................... <pCardObj>
+  [  2] pusharglist 1 ........................... <pCardObj>
+  [  4] extcall 8 ............................... <objectExists(pCardObj)>
+  [  6] jmpifz [ 15] ............................ if objectExists(pCardObj) then
+  [  9] getprop 3 ............................... <pCardObj>
+  [ 11] pusharglistnoret 1 ...................... <pCardObj>
+  [ 13] extcall 18 .............................. removeObject(pCardObj)
+  [ 15] getprop 3 ............................... <pCardObj>
+  [ 17] pushcons 3 .............................. <"Package Card Class">
+  [ 19] pusharglistnoret 2 ...................... <pCardObj, "Package Card Class">
+  [ 21] extcall 19 .............................. createObject(pCardObj, "Package Card Class")
+  [ 23] getprop 3 ............................... <pCardObj>
+  [ 25] pusharglist 1 ........................... <pCardObj>
+  [ 27] extcall 10 .............................. <getObject(pCardObj)>
+  [ 29] pushsymb 20 ............................. <#id>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pusharglist 1 ........................... <me>
+  [ 35] objcall 21 .............................. <me.getID()>
+  [ 37] pushsymb 22 ............................. <#Msg>
+  [ 39] getprop 26 .............................. <pMessage>
+  [ 41] pushsymb 27 ............................. <#loc>
+  [ 43] getparam 0 .............................. <me>
+  [ 45] pushsymb 28 ............................. <#pSprList>
+  [ 47] pushint8 1 .............................. <1>
+  [ 49] pusharglist 3 ........................... <me, #pSprList, 1>
+  [ 51] objcall 29 .............................. <me.pSprList[1]>
+  [ 53] getobjprop 27 ........................... <me.pSprList[1].loc>
+  [ 55] pusharglist 6 ........................... <[#id: me.getID(), #Msg: pMessage, #loc: me.pSprList[1].loc]>
+  [ 57] pushproplist ............................ <[#id: me.getID(), #Msg: pMessage, #loc: me.pSprList[1].loc]>
+  [ 58] pusharglistnoret 2 ...................... <getObject(pCardObj), [#id: me.getID(), #Msg: pMessage, #loc: me.pSprList[1].loc]>
+  [ 60] objcall 25 .............................. getObject(pCardObj).define([#id: me.getID(), #Msg: pMessage, #loc: me.pSprList[1].loc])
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] pusharglistnoret 1 ...................... <1>
+  [ 66] extcall 12 .............................. return 1
+  [ 68] ret
+end

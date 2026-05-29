@@ -1,0 +1,95 @@
+property pUiObjectID, pPrice
+
+on construct me
+  [  0] pushcons 0 .............................. <"Credit Furni Redeem">
+  [  2] setprop 522 ............................. pUiObjectID = "Credit Furni Redeem"
+  [  5] pushsymb 30 ............................. <#construct>
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 1 ........................... <[me]>
+  [ 11] pushlist ................................ <[me]>
+  [ 12] pusharglist 2 ........................... <#construct, [me]>
+  [ 14] extcall 334 ............................. <callAncestor(#construct, [me])>
+  [ 17] pusharglistnoret 1 ...................... <callAncestor(#construct, [me])>
+  [ 19] extcall 12 .............................. return callAncestor(#construct, [me])
+  [ 21] ret
+end
+
+on deconstruct me
+  [  0] getprop 522 ............................. <pUiObjectID>
+  [  3] pusharglist 1 ........................... <pUiObjectID>
+  [  5] extcall 8 ............................... <objectExists(pUiObjectID)>
+  [  7] jmpifz [ 17] ............................ if objectExists(pUiObjectID) then
+  [ 10] getprop 522 ............................. <pUiObjectID>
+  [ 13] pusharglistnoret 1 ...................... <pUiObjectID>
+  [ 15] extcall 18 .............................. removeObject(pUiObjectID)
+  [ 17] pushsymb 31 ............................. <#deconstruct>
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pusharglist 1 ........................... <[me]>
+  [ 23] pushlist ................................ <[me]>
+  [ 24] pusharglistnoret 2 ...................... <#deconstruct, [me]>
+  [ 26] extcall 334 ............................. callAncestor(#deconstruct, [me])
+  [ 29] ret
+end
+
+on prepare me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 4 .............................. <#stuffdata>
+  [  4] pusharglist 2 ........................... <tdata, #stuffdata>
+  [  6] objcall 5 ............................... <tdata[#stuffdata]>
+  [  8] setprop 509 ............................. pPrice = tdata[#stuffdata]
+  [ 11] pushint8 1 .............................. <1>
+  [ 13] pusharglistnoret 1 ...................... <1>
+  [ 15] extcall 12 .............................. return 1
+  [ 17] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] pushsymb 73 ............................. <#session>
+  [  6] pusharglist 1 ........................... <#session>
+  [  8] extcall 10 .............................. <getObject(#session)>
+  [ 10] pushcons 1 .............................. <"room_owner">
+  [ 12] pusharglist 2 ........................... <getObject(#session), "room_owner">
+  [ 14] objcall 74 .............................. <getObject(#session).GET("room_owner")>
+  [ 16] and ..................................... <the doubleClick and getObject(#session).GET("room_owner")>
+  [ 17] jmpifz [ 27] ............................ if the doubleClick and getObject(#session).GET("room_owner") then
+  [ 20] getparam 0 .............................. <me>
+  [ 22] pusharglistnoret 1 ...................... <me>
+  [ 24] objcall 521 ............................. me.showRedeemInterface()
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] pusharglistnoret 1 ...................... <1>
+  [ 31] extcall 12 .............................. return 1
+  [ 33] ret
+end
+
+on showRedeemInterface me
+  [  0] getprop 522 ............................. <pUiObjectID>
+  [  3] pusharglist 1 ........................... <pUiObjectID>
+  [  5] extcall 8 ............................... <objectExists(pUiObjectID)>
+  [  7] jmpifz [ 16] ............................ if objectExists(pUiObjectID) then
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] pusharglistnoret 1 ...................... <1>
+  [ 14] extcall 12 .............................. return 1
+  [ 16] getprop 522 ............................. <pUiObjectID>
+  [ 19] pushcons 2 .............................. <"Credit Redeem Confirmation Class">
+  [ 21] pusharglistnoret 2 ...................... <pUiObjectID, "Credit Redeem Confirmation Class">
+  [ 23] extcall 19 .............................. createObject(pUiObjectID, "Credit Redeem Confirmation Class")
+  [ 25] getprop 522 ............................. <pUiObjectID>
+  [ 28] pusharglist 1 ........................... <pUiObjectID>
+  [ 30] extcall 8 ............................... <objectExists(pUiObjectID)>
+  [ 32] jmpifz [ 56] ............................ if objectExists(pUiObjectID) then
+  [ 35] getprop 522 ............................. <pUiObjectID>
+  [ 38] pusharglist 1 ........................... <pUiObjectID>
+  [ 40] extcall 10 .............................. <getObject(pUiObjectID)>
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pusharglist 1 ........................... <me>
+  [ 46] objcall 21 .............................. <me.getID()>
+  [ 48] getprop 509 ............................. <pPrice>
+  [ 51] pusharglistnoret 3 ...................... <getObject(pUiObjectID), me.getID(), pPrice>
+  [ 53] objcall 504 ............................. getObject(pUiObjectID).Init(me.getID(), pPrice)
+  [ 56] pushint8 1 .............................. <1>
+  [ 58] pusharglistnoret 1 ...................... <1>
+  [ 60] extcall 12 .............................. return 1
+  [ 62] ret
+end

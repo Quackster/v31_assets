@@ -1,0 +1,137 @@
+on construct me
+  [  0] pushsymb 61 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 60 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 62 .............................. <getThread(#room).getComponent()>
+  [ 10] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 12] objcall 185 ............................. <getThread(#room).getComponent().getClassContainer()>
+  [ 14] pushcons 0 .............................. <"hububar">
+  [ 16] pushcons 1 .............................. <"Passive Object Class">
+  [ 18] pushcons 2 .............................. <"Hububar Class">
+  [ 20] pusharglist 2 ........................... <["Passive Object Class", "Hububar Class"]>
+  [ 22] pushlist ................................ <["Passive Object Class", "Hububar Class"]>
+  [ 23] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getClassContainer(), "hububar", ["Passive Object Class", "Hububar Class"]>
+  [ 25] objcall 186 ............................. getThread(#room).getComponent().getClassContainer().set("hububar", ["Passive Object Class", "Hububar Class"])
+  [ 27] pushcons 3 .............................. <"hubu.index">
+  [ 29] pusharglistnoret 1 ...................... <"hubu.index">
+  [ 31] extcall 147 ............................. initThread("hubu.index")
+  [ 33] pushint8 1 .............................. <1>
+  [ 35] pusharglistnoret 1 ...................... <1>
+  [ 37] extcall 6 ............................... return 1
+  [ 39] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 149 ............................ <#hubu>
+  [  2] pusharglistnoret 1 ...................... <#hubu>
+  [  4] extcall 148 ............................. closeThread(#hubu)
+  [  6] pushint8 1 .............................. <1>
+  [  8] pusharglistnoret 1 ...................... <1>
+  [ 10] extcall 6 ............................... return 1
+  [ 12] ret
+end
+
+on prepare me
+  [  0] pushsymb 61 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 60 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 11 .............................. <getThread(#room).getInterface()>
+  [ 10] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [ 12] objcall 150 ............................. <getThread(#room).getInterface().getRoomVisualizer()>
+  [ 14] setlocal 0 .............................. tRoomVis = getThread(#room).getInterface().getRoomVisualizer()
+  [ 16] pushcons 4 .............................. <"goawaybus">
+  [ 18] pusharglist 1 ........................... <["goawaybus"]>
+  [ 20] pushlist ................................ <["goawaybus"]>
+  [ 21] peek 0
+  [ 23] pusharglist 1
+  [ 25] extcall 33
+  [ 27] pushint8 1
+  [ 29] peek 0
+  [ 31] peek 2
+  [ 33] lteq
+  [ 34] jmpifz [ 78] ............................ repeat with tID in ["goawaybus"]
+  [ 37] peek 2
+  [ 39] peek 1
+  [ 41] pusharglist 2
+  [ 43] extcall 73
+  [ 45] setlocal 1
+  [ 47] getlocal 0 .............................. <tRoomVis>
+  [ 49] getlocal 1 .............................. <tID>
+  [ 51] pusharglist 2 ........................... <tRoomVis, tID>
+  [ 53] objcall 151 ............................. <tRoomVis.getSprById(tID)>
+  [ 55] setlocal 2 .............................. tsprite = tRoomVis.getSprById(tID)
+  [ 57] getlocal 2 .............................. <tsprite>
+  [ 59] pushsymb 184 ............................ <#busTeleport>
+  [ 61] getparam 0 .............................. <me>
+  [ 63] pusharglist 1 ........................... <me>
+  [ 65] objcall 42 .............................. <me.getID()>
+  [ 67] pushsymb 152 ............................ <#mouseDown>
+  [ 69] pusharglistnoret 4 ...................... <tsprite, #busTeleport, me.getID(), #mouseDown>
+  [ 71] extcall 97 .............................. registerProcedure(tsprite, #busTeleport, me.getID(), #mouseDown)
+  [ 73] pushint8 1
+  [ 75] add
+  [ 76] endrepeat [ 29]
+  [ 78] pop 3
+  [ 80] ret
+end
+
+on showprogram me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] pusharglist 1 ........................... <tMsg>
+  [  4] extcall 187 ............................. <voidp(tMsg)>
+  [  6] jmpifz [ 14] ............................ if voidp(tMsg) then
+  [  9] pushzero ................................ <0>
+  [ 10] pusharglistnoret 1 ...................... <0>
+  [ 12] extcall 6 ............................... return 0
+  [ 14] getparam 1 .............................. <tMsg>
+  [ 16] pushsymb 188 ............................ <#show_dest>
+  [ 18] pusharglist 2 ........................... <tMsg, #show_dest>
+  [ 20] objcall 73 .............................. <tMsg[#show_dest]>
+  [ 22] setlocal 0 .............................. tDst = tMsg[#show_dest]
+  [ 24] getparam 1 .............................. <tMsg>
+  [ 26] pushsymb 189 ............................ <#show_command>
+  [ 28] pusharglist 2 ........................... <tMsg, #show_command>
+  [ 30] objcall 73 .............................. <tMsg[#show_command]>
+  [ 32] setlocal 1 .............................. tCmd = tMsg[#show_command]
+  [ 34] getparam 1 .............................. <tMsg>
+  [ 36] pushsymb 190 ............................ <#show_params>
+  [ 38] pusharglist 2 ........................... <tMsg, #show_params>
+  [ 40] objcall 73 .............................. <tMsg[#show_params]>
+  [ 42] setlocal 2 .............................. tPar = tMsg[#show_params]
+  [ 44] ret
+end
+
+on busTeleport me, tEvent, tSprID, tParm
+  [  0] pushsymb 61 ............................. <#room>
+  [  2] pusharglist 1 ........................... <#room>
+  [  4] extcall 60 .............................. <getThread(#room)>
+  [  6] pusharglist 1 ........................... <getThread(#room)>
+  [  8] objcall 62 .............................. <getThread(#room).getComponent()>
+  [ 10] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 12] objcall 67 .............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 14] setlocal 0 .............................. tConnection = getThread(#room).getComponent().getRoomConnection()
+  [ 16] getlocal 0 .............................. <tConnection>
+  [ 18] pushzero ................................ <0>
+  [ 19] eq ...................................... <tConnection = 0>
+  [ 20] jmpifz [ 28] ............................ if tConnection = 0 then
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 6 ............................... return 0
+  [ 28] getparam 2 .............................. <tSprID>
+  [ 30] peek 0 .................................. case tSprID of
+  [ 32] pushcons 4 .............................. <"goawaybus">
+  [ 34] eq
+  [ 35] jmpifz [ 52] ............................ (case) "goawaybus":
+  [ 38] getlocal 0 .............................. <tConnection>
+  [ 40] pushcons 5 .............................. <"CHANGEWORLD">
+  [ 42] pushsymb 31 ............................. <#integer>
+  [ 44] pushzero ................................ <0>
+  [ 45] pusharglist 2 ........................... <[#integer: 0]>
+  [ 47] pushproplist ............................ <[#integer: 0]>
+  [ 48] pusharglistnoret 3 ...................... <tConnection, "CHANGEWORLD", [#integer: 0]>
+  [ 50] objcall 69 .............................. tConnection.send("CHANGEWORLD", [#integer: 0])
+  [ 52] pop 1
+  [ 54] ret
+end

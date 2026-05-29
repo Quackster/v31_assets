@@ -1,0 +1,773 @@
+property pOwnX, pOwnY, pOwnW, pOwnH, pOffX, pOffY, pScrolls, pUpdateLock
+
+on prepare me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 1716 ............................ pOffX = 0
+  [  4] pushzero ................................ <0>
+  [  5] setprop 1717 ............................ pOffY = 0
+  [  8] getparam 0 .............................. <me>
+  [ 10] pushsymb 1696 ........................... <#pProps>
+  [ 13] pushsymb 44 ............................. <#width>
+  [ 15] pusharglist 3 ........................... <me, #pProps, #width>
+  [ 17] objcall 315 ............................. <me.pProps[#width]>
+  [ 20] setprop 1718 ............................ pOwnW = me.pProps[#width]
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushsymb 1696 ........................... <#pProps>
+  [ 28] pushsymb 45 ............................. <#height>
+  [ 30] pusharglist 3 ........................... <me, #pProps, #height>
+  [ 32] objcall 315 ............................. <me.pProps[#height]>
+  [ 35] setprop 1719 ............................ pOwnH = me.pProps[#height]
+  [ 38] pusharglist 0 ........................... <[]>
+  [ 40] pushlist ................................ <[]>
+  [ 41] setprop 1720 ............................ pScrolls = []
+  [ 44] pushzero ................................ <0>
+  [ 45] setprop 1721 ............................ pUpdateLock = 0
+  [ 48] getparam 0 .............................. <me>
+  [ 50] pushint8 6 .............................. <6>
+  [ 52] get 7 ................................... <the colorDepth>
+  [ 54] setobjprop 1697 ......................... me.pDepth = the colorDepth
+  [ 57] getparam 0 .............................. <me>
+  [ 59] getparam 0 .............................. <me>
+  [ 61] getobjprop 543 .......................... <me.pwidth>
+  [ 64] getparam 0 .............................. <me>
+  [ 66] getobjprop 549 .......................... <me.pheight>
+  [ 69] getparam 0 .............................. <me>
+  [ 71] getobjprop 1697 ......................... <me.pDepth>
+  [ 74] pusharglist 3 ........................... <me.pwidth, me.pheight, me.pDepth>
+  [ 76] extcall 546 ............................. <image(me.pwidth, me.pheight, me.pDepth)>
+  [ 79] setobjprop 542 .......................... me.pimage = image(me.pwidth, me.pheight, me.pDepth)
+  [ 82] getparam 0 .............................. <me>
+  [ 84] pushsymb 1696 ........................... <#pProps>
+  [ 87] pushsymb 1667 ........................... <#style>
+  [ 90] pusharglist 3 ........................... <me, #pProps, #style>
+  [ 92] objcall 315 ............................. <me.pProps[#style]>
+  [ 95] pushsymb 1144 ........................... <#unique>
+  [ 98] eq ...................................... <me.pProps[#style] = #unique>
+  [ 99] jmpifz [113] ............................ if me.pProps[#style] = #unique then / else
+  [102] pushzero ................................ <0>
+  [103] setprop 1722 ............................ pOwnX = 0
+  [106] pushzero ................................ <0>
+  [107] setprop 1723 ............................ pOwnY = 0
+  [110] jmp [145]
+  [113] getparam 0 .............................. <me>
+  [115] pushsymb 1696 ........................... <#pProps>
+  [118] pushsymb 550 ............................ <#locH>
+  [121] pusharglist 3 ........................... <me, #pProps, #locH>
+  [123] objcall 315 ............................. <me.pProps[#locH]>
+  [126] setprop 1722 ............................ pOwnX = me.pProps[#locH]
+  [129] getparam 0 .............................. <me>
+  [131] pushsymb 1696 ........................... <#pProps>
+  [134] pushsymb 551 ............................ <#locV>
+  [137] pusharglist 3 ........................... <me, #pProps, #locV>
+  [139] objcall 315 ............................. <me.pProps[#locV]>
+  [142] setprop 1723 ............................ pOwnY = me.pProps[#locV]
+  [145] getparam 0 .............................. <me>
+  [147] pushsymb 1696 ........................... <#pProps>
+  [150] pushsymb 495 ............................ <#flipH>
+  [153] pusharglist 3 ........................... <me, #pProps, #flipH>
+  [155] objcall 315 ............................. <me.pProps[#flipH]>
+  [158] jmpifz [168] ............................ if me.pProps[#flipH] then
+  [161] getparam 0 .............................. <me>
+  [163] pusharglistnoret 1 ...................... <me>
+  [165] objcall 495 ............................. me.flipH()
+  [168] getparam 0 .............................. <me>
+  [170] pushsymb 1696 ........................... <#pProps>
+  [173] pushsymb 496 ............................ <#flipV>
+  [176] pusharglist 3 ........................... <me, #pProps, #flipV>
+  [178] objcall 315 ............................. <me.pProps[#flipV]>
+  [181] jmpifz [191] ............................ if me.pProps[#flipV] then
+  [184] getparam 0 .............................. <me>
+  [186] pusharglistnoret 1 ...................... <me>
+  [188] objcall 496 ............................. me.flipV()
+  [191] pushint8 1 .............................. <1>
+  [193] pusharglistnoret 1 ...................... <1>
+  [195] extcall 26 .............................. return 1
+  [197] ret
+end
+
+on feedImage me, tImage
+  [  0] getparam 1 .............................. <tImage>
+  [  2] pusharglist 1 ........................... <tImage>
+  [  4] extcall 499 ............................. <ilk(tImage)>
+  [  7] pushsymb 546 ............................ <#image>
+  [ 10] eq ...................................... <ilk(tImage) = #image>
+  [ 11] not ..................................... <not (ilk(tImage) = #image)>
+  [ 12] jmpifz [ 36] ............................ if not (ilk(tImage) = #image) then
+  [ 15] getparam 0 .............................. <me>
+  [ 17] pushcons 0 .............................. <"Image object expected!">
+  [ 19] getparam 1 .............................. <tImage>
+  [ 21] joinpadstr .............................. <"Image object expected!" && tImage>
+  [ 22] pushsymb 1704 ........................... <#feedImage>
+  [ 25] pushsymb 718 ............................ <#minor>
+  [ 28] pusharglist 4 ........................... <me, "Image object expected!" && tImage, #feedImage, #minor>
+  [ 30] extcall 40 .............................. <error(me, "Image object expected!" && tImage, #feedImage, #minor)>
+  [ 32] pusharglistnoret 1 ...................... <error(me, "Image object expected!" && tImage, #feedImage, #minor)>
+  [ 34] extcall 26 .............................. return error(me, "Image object expected!" && tImage, #feedImage, #minor)
+  [ 36] getprop 1722 ............................ <pOwnX>
+  [ 39] getprop 1723 ............................ <pOwnY>
+  [ 42] getprop 1722 ............................ <pOwnX>
+  [ 45] getprop 1718 ............................ <pOwnW>
+  [ 48] add ..................................... <pOwnX + pOwnW>
+  [ 49] getprop 1723 ............................ <pOwnY>
+  [ 52] getprop 1719 ............................ <pOwnH>
+  [ 55] add ..................................... <pOwnY + pOwnH>
+  [ 56] pusharglist 4 ........................... <pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH>
+  [ 58] extcall 601 ............................. <rect(pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH)>
+  [ 61] setlocal 0 .............................. tTargetRect = rect(pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH)
+  [ 63] getparam 0 .............................. <me>
+  [ 65] getchainedprop 510 ...................... <me.pBuffer>
+  [ 68] getchainedprop 546 ...................... <me.pBuffer.image>
+  [ 71] getlocal 0 .............................. <tTargetRect>
+  [ 73] getparam 0 .............................. <me>
+  [ 75] pushsymb 1696 ........................... <#pProps>
+  [ 78] pushsymb 1488 ........................... <#bgColor>
+  [ 81] pusharglist 3 ........................... <me, #pProps, #bgColor>
+  [ 83] objcall 315 ............................. <me.pProps[#bgColor]>
+  [ 86] pusharglistnoret 3 ...................... <me.pBuffer.image, tTargetRect, me.pProps[#bgColor]>
+  [ 88] objcall 1724 ............................ me.pBuffer.image.fill(tTargetRect, me.pProps[#bgColor])
+  [ 91] getparam 0 .............................. <me>
+  [ 93] getparam 1 .............................. <tImage>
+  [ 95] setobjprop 542 .......................... me.pimage = tImage
+  [ 98] getparam 0 .............................. <me>
+  [100] pusharglistnoret 1 ...................... <me>
+  [102] objcall 492 ............................. me.render()
+  [105] pushint8 1 .............................. <1>
+  [107] setprop 1721 ............................ pUpdateLock = 1
+  [110] getparam 0 .............................. <me>
+  [112] pusharglistnoret 1 ...................... <me>
+  [114] objcall 1707 ............................ me.registerScroll()
+  [117] pushzero ................................ <0>
+  [118] setprop 1721 ............................ pUpdateLock = 0
+  [121] pushint8 1 .............................. <1>
+  [123] pusharglistnoret 1 ...................... <1>
+  [125] extcall 26 .............................. return 1
+  [127] ret
+end
+
+on clearImage me
+  [  0] getprop 1722 ............................ <pOwnX>
+  [  3] getprop 1723 ............................ <pOwnY>
+  [  6] getprop 1722 ............................ <pOwnX>
+  [  9] getprop 1718 ............................ <pOwnW>
+  [ 12] add ..................................... <pOwnX + pOwnW>
+  [ 13] getprop 1723 ............................ <pOwnY>
+  [ 16] getprop 1719 ............................ <pOwnH>
+  [ 19] add ..................................... <pOwnY + pOwnH>
+  [ 20] pusharglist 4 ........................... <pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH>
+  [ 22] extcall 601 ............................. <rect(pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH)>
+  [ 25] setlocal 0 .............................. tTargetRect = rect(pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH)
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getchainedprop 510 ...................... <me.pBuffer>
+  [ 32] getchainedprop 546 ...................... <me.pBuffer.image>
+  [ 35] getlocal 0 .............................. <tTargetRect>
+  [ 37] getparam 0 .............................. <me>
+  [ 39] pushsymb 1696 ........................... <#pProps>
+  [ 42] pushsymb 1488 ........................... <#bgColor>
+  [ 45] pusharglist 3 ........................... <me, #pProps, #bgColor>
+  [ 47] objcall 315 ............................. <me.pProps[#bgColor]>
+  [ 50] pusharglist 3 ........................... <me.pBuffer.image, tTargetRect, me.pProps[#bgColor]>
+  [ 52] objcall 1724 ............................ <me.pBuffer.image.fill(tTargetRect, me.pProps[#bgColor])>
+  [ 55] pusharglistnoret 1 ...................... <me.pBuffer.image.fill(tTargetRect, me.pProps[#bgColor])>
+  [ 57] extcall 26 .............................. return me.pBuffer.image.fill(tTargetRect, me.pProps[#bgColor])
+  [ 59] ret
+end
+
+on clearBuffer me
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 542 ...................... <me.pimage>
+  [  5] getparam 0 .............................. <me>
+  [  7] getchainedprop 542 ...................... <me.pimage>
+  [ 10] getobjprop 601 .......................... <me.pimage.rect>
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pushsymb 1696 ........................... <#pProps>
+  [ 18] pushsymb 1488 ........................... <#bgColor>
+  [ 21] pusharglist 3 ........................... <me, #pProps, #bgColor>
+  [ 23] objcall 315 ............................. <me.pProps[#bgColor]>
+  [ 26] pusharglist 3 ........................... <me.pimage, me.pimage.rect, me.pProps[#bgColor]>
+  [ 28] objcall 1724 ............................ <me.pimage.fill(me.pimage.rect, me.pProps[#bgColor])>
+  [ 31] pusharglistnoret 1 ...................... <me.pimage.fill(me.pimage.rect, me.pProps[#bgColor])>
+  [ 33] extcall 26 .............................. return me.pimage.fill(me.pimage.rect, me.pProps[#bgColor])
+  [ 35] ret
+end
+
+on registerScroll me, tID
+  [  0] getprop 1720 ............................ <pScrolls>
+  [  3] pusharglist 1 ........................... <pScrolls>
+  [  5] extcall 21 .............................. <voidp(pScrolls)>
+  [  7] jmpifz [ 17] ............................ if voidp(pScrolls) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pusharglistnoret 1 ...................... <me>
+  [ 14] objcall 480 ............................. me.prepare()
+  [ 17] getparam 1 .............................. <tID>
+  [ 19] pusharglist 1 ........................... <tID>
+  [ 21] extcall 21 .............................. <voidp(tID)>
+  [ 23] not ..................................... <not voidp(tID)>
+  [ 24] jmpifz [ 54] ............................ if not voidp(tID) then / else
+  [ 27] getprop 1720 ............................ <pScrolls>
+  [ 30] getparam 1 .............................. <tID>
+  [ 32] pusharglist 2 ........................... <pScrolls, tID>
+  [ 34] objcall 563 ............................. <pScrolls.getPos(tID)>
+  [ 37] pushzero ................................ <0>
+  [ 38] eq ...................................... <pScrolls.getPos(tID) = 0>
+  [ 39] jmpifz [ 51] ............................ if pScrolls.getPos(tID) = 0 then
+  [ 42] getprop 1720 ............................ <pScrolls>
+  [ 45] getparam 1 .............................. <tID>
+  [ 47] pusharglistnoret 2 ...................... <pScrolls, tID>
+  [ 49] objcall 135 ............................. pScrolls.add(tID)
+  [ 51] jmp [ 69]
+  [ 54] getprop 1720 ............................ <pScrolls>
+  [ 57] getobjprop 23 ........................... <pScrolls.count>
+  [ 59] pushzero ................................ <0>
+  [ 60] eq ...................................... <pScrolls.count = 0>
+  [ 61] jmpifz [ 69] ............................ if pScrolls.count = 0 then
+  [ 64] pushzero ................................ <0>
+  [ 65] pusharglistnoret 1 ...................... <0>
+  [ 67] extcall 26 .............................. return 0
+  [ 69] getprop 1716 ............................ <pOffX>
+  [ 72] getprop 1717 ............................ <pOffY>
+  [ 75] getprop 1716 ............................ <pOffX>
+  [ 78] getprop 1718 ............................ <pOwnW>
+  [ 81] add ..................................... <pOffX + pOwnW>
+  [ 82] getprop 1717 ............................ <pOffY>
+  [ 85] getprop 1719 ............................ <pOwnH>
+  [ 88] add ..................................... <pOffY + pOwnH>
+  [ 89] pusharglist 4 ........................... <pOffX, pOffY, pOffX + pOwnW, pOffY + pOwnH>
+  [ 91] extcall 601 ............................. <rect(pOffX, pOffY, pOffX + pOwnW, pOffY + pOwnH)>
+  [ 94] setlocal 0 .............................. tSourceRect = rect(pOffX, pOffY, pOffX + pOwnW, pOffY + pOwnH)
+  [ 96] pusharglist 0 ........................... <[]>
+  [ 98] pushlist ................................ <[]>
+  [ 99] setlocal 1 .............................. tScrollList = []
+  [101] pusharglist 0 ........................... <>
+  [103] extcall 349 ............................. <getWindowManager()>
+  [106] getparam 0 .............................. <me>
+  [108] getobjprop 1695 ......................... <me.pMotherId>
+  [111] pusharglist 2 ........................... <getWindowManager(), me.pMotherId>
+  [113] objcall 104 ............................. <getWindowManager().GET(me.pMotherId)>
+  [115] setlocal 2 .............................. tWndObj = getWindowManager().GET(me.pMotherId)
+  [117] getprop 1720 ............................ <pScrolls>
+  [120] peek 0
+  [122] pusharglist 1
+  [124] extcall 23
+  [126] pushint8 1
+  [128] peek 0
+  [130] peek 2
+  [132] lteq
+  [133] jmpifz [166] ............................ repeat with tScrollId in pScrolls
+  [136] peek 2
+  [138] peek 1
+  [140] pusharglist 2
+  [142] extcall 56
+  [144] setlocal 3
+  [146] getlocal 1 .............................. <tScrollList>
+  [148] getlocal 2 .............................. <tWndObj>
+  [150] getlocal 3 .............................. <tScrollId>
+  [152] pusharglist 2 ........................... <tWndObj, tScrollId>
+  [154] objcall 1164 ............................ <tWndObj.getElement(tScrollId)>
+  [157] pusharglistnoret 2 ...................... <tScrollList, tWndObj.getElement(tScrollId)>
+  [159] objcall 135 ............................. tScrollList.add(tWndObj.getElement(tScrollId))
+  [161] pushint8 1
+  [163] add
+  [164] endrepeat [128]
+  [166] pop 3
+  [168] pushsymb 481 ............................ <#updateData>
+  [171] getlocal 1 .............................. <tScrollList>
+  [173] getlocal 0 .............................. <tSourceRect>
+  [175] getparam 0 .............................. <me>
+  [177] getchainedprop 542 ...................... <me.pimage>
+  [180] getobjprop 601 .......................... <me.pimage.rect>
+  [183] pusharglistnoret 4 ...................... <#updateData, tScrollList, tSourceRect, me.pimage.rect>
+  [185] extcall 71 .............................. call(#updateData, tScrollList, tSourceRect, me.pimage.rect)
+  [187] ret
+end
+
+on adjustOffsetTo me, tX, tY
+  [  0] getparam 1 .............................. <tX>
+  [  2] setprop 1716 ............................ pOffX = tX
+  [  5] getparam 2 .............................. <tY>
+  [  7] setprop 1717 ............................ pOffY = tY
+  [ 10] getprop 1721 ............................ <pUpdateLock>
+  [ 13] not ..................................... <not pUpdateLock>
+  [ 14] jmpifz [ 31] ............................ if not pUpdateLock then
+  [ 17] getparam 0 .............................. <me>
+  [ 19] pusharglistnoret 1 ...................... <me>
+  [ 21] objcall 1705 ............................ me.clearImage()
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pusharglistnoret 1 ...................... <me>
+  [ 28] objcall 492 ............................. me.render()
+  [ 31] ret
+end
+
+on adjustOffsetBy me, tOffX, tOffY
+  [  0] getprop 1716 ............................ <pOffX>
+  [  3] getparam 1 .............................. <tOffX>
+  [  5] add ..................................... <pOffX + tOffX>
+  [  6] setprop 1716 ............................ pOffX = pOffX + tOffX
+  [  9] getprop 1717 ............................ <pOffY>
+  [ 12] getparam 2 .............................. <tOffY>
+  [ 14] add ..................................... <pOffY + tOffY>
+  [ 15] setprop 1717 ............................ pOffY = pOffY + tOffY
+  [ 18] getprop 1721 ............................ <pUpdateLock>
+  [ 21] not ..................................... <not pUpdateLock>
+  [ 22] jmpifz [ 39] ............................ if not pUpdateLock then
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pusharglistnoret 1 ...................... <me>
+  [ 29] objcall 1705 ............................ me.clearImage()
+  [ 32] getparam 0 .............................. <me>
+  [ 34] pusharglistnoret 1 ...................... <me>
+  [ 36] objcall 492 ............................. me.render()
+  [ 39] ret
+end
+
+on adjustXOffsetTo me, tX
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tX>
+  [  4] getprop 1717 ............................ <pOffY>
+  [  7] pusharglistnoret 3 ...................... <me, tX, pOffY>
+  [  9] objcall 1708 ............................ me.adjustOffsetTo(tX, pOffY)
+  [ 12] ret
+end
+
+on adjustYOffsetTo me, tY
+  [  0] getparam 0 .............................. <me>
+  [  2] getprop 1716 ............................ <pOffX>
+  [  5] getparam 1 .............................. <tY>
+  [  7] pusharglistnoret 3 ...................... <me, pOffX, tY>
+  [  9] objcall 1708 ............................ me.adjustOffsetTo(pOffX, tY)
+  [ 12] ret
+end
+
+on setOffsetX me, tX
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tX>
+  [  4] getprop 1717 ............................ <pOffY>
+  [  7] pusharglistnoret 3 ...................... <me, tX, pOffY>
+  [  9] objcall 1708 ............................ me.adjustOffsetTo(tX, pOffY)
+  [ 12] ret
+end
+
+on setOffsetY me, tY
+  [  0] getparam 0 .............................. <me>
+  [  2] getprop 1716 ............................ <pOffX>
+  [  5] getparam 1 .............................. <tY>
+  [  7] pusharglistnoret 3 ...................... <me, pOffX, tY>
+  [  9] objcall 1708 ............................ me.adjustOffsetTo(pOffX, tY)
+  [ 12] ret
+end
+
+on getOffsetX me
+  [  0] getprop 1716 ............................ <pOffX>
+  [  3] pusharglistnoret 1 ...................... <pOffX>
+  [  5] extcall 26 .............................. return pOffX
+  [  7] ret
+end
+
+on getOffsetY me
+  [  0] getprop 1717 ............................ <pOffY>
+  [  3] pusharglistnoret 1 ...................... <pOffY>
+  [  5] extcall 26 .............................. return pOffY
+  [  7] ret
+end
+
+on resizeBy me, tOffH, tOffV, tForcedTag
+  [  0] getparam 1 .............................. <tOffH>
+  [  2] pushzero ................................ <0>
+  [  3] nteq .................................... <tOffH <> 0>
+  [  4] getparam 2 .............................. <tOffV>
+  [  6] pushzero ................................ <0>
+  [  7] nteq .................................... <tOffV <> 0>
+  [  8] or ...................................... <(tOffH <> 0) or (tOffV <> 0)>
+  [  9] jmpifz [591] ............................ if (tOffH <> 0) or (tOffV <> 0) then
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushsymb 1696 ........................... <#pProps>
+  [ 17] pushsymb 1667 ........................... <#style>
+  [ 20] pusharglist 3 ........................... <me, #pProps, #style>
+  [ 22] objcall 315 ............................. <me.pProps[#style]>
+  [ 25] pushsymb 1144 ........................... <#unique>
+  [ 28] eq ...................................... <me.pProps[#style] = #unique>
+  [ 29] jmpifz [356] ............................ if me.pProps[#style] = #unique then / else
+  [ 32] getparam 0 .............................. <me>
+  [ 34] getobjprop 1692 ......................... <me.pScaleH>
+  [ 37] peek 0 .................................. case me.pScaleH of
+  [ 39] pushsymb 1495 ........................... <#move>
+  [ 42] eq
+  [ 43] jmpifz [ 59] ............................ (case) #move:
+  [ 46] getparam 0 .............................. <me>
+  [ 48] getparam 1 .............................. <tOffH>
+  [ 50] pushzero ................................ <0>
+  [ 51] pusharglistnoret 3 ...................... <me, tOffH, 0>
+  [ 53] objcall 1134 ............................ me.moveBy(tOffH, 0)
+  [ 56] jmp [136]
+  [ 59] peek 0
+  [ 61] pushsymb 1498 ........................... <#scale>
+  [ 64] eq
+  [ 65] jmpifz [ 84] ............................ (case) #scale:
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getparam 0 .............................. <me>
+  [ 72] getobjprop 543 .......................... <me.pwidth>
+  [ 75] getparam 1 .............................. <tOffH>
+  [ 77] add ..................................... <me.pwidth + tOffH>
+  [ 78] setobjprop 543 .......................... me.pwidth = me.pwidth + tOffH
+  [ 81] jmp [136]
+  [ 84] peek 0
+  [ 86] pushsymb 552 ............................ <#center>
+  [ 89] eq
+  [ 90] jmpifz [109] ............................ (case) #center:
+  [ 93] getparam 0 .............................. <me>
+  [ 95] getparam 1 .............................. <tOffH>
+  [ 97] pushint8 2 .............................. <2>
+  [ 99] div ..................................... <tOffH / 2>
+  [100] pushzero ................................ <0>
+  [101] pusharglistnoret 3 ...................... <me, tOffH / 2, 0>
+  [103] objcall 1134 ............................ me.moveBy(tOffH / 2, 0)
+  [106] jmp [136]
+  [109] peek 0
+  [111] pushsymb 1492 ........................... <#fixed>
+  [114] eq
+  [115] jmpifz [136] ............................ (case) #fixed:
+  [118] getparam 3 .............................. <tForcedTag>
+  [120] jmpifz [136] ............................ if tForcedTag then
+  [123] getparam 0 .............................. <me>
+  [125] getparam 0 .............................. <me>
+  [127] getobjprop 543 .......................... <me.pwidth>
+  [130] getparam 1 .............................. <tOffH>
+  [132] add ..................................... <me.pwidth + tOffH>
+  [133] setobjprop 543 .......................... me.pwidth = me.pwidth + tOffH
+  [136] pop 1 ................................... end case
+  [138] getparam 0 .............................. <me>
+  [140] getobjprop 1693 ......................... <me.pScaleV>
+  [143] peek 0 .................................. case me.pScaleV of
+  [145] pushsymb 1495 ........................... <#move>
+  [148] eq
+  [149] jmpifz [165] ............................ (case) #move:
+  [152] getparam 0 .............................. <me>
+  [154] pushzero ................................ <0>
+  [155] getparam 2 .............................. <tOffV>
+  [157] pusharglistnoret 3 ...................... <me, 0, tOffV>
+  [159] objcall 1134 ............................ me.moveBy(0, tOffV)
+  [162] jmp [242]
+  [165] peek 0
+  [167] pushsymb 1498 ........................... <#scale>
+  [170] eq
+  [171] jmpifz [190] ............................ (case) #scale:
+  [174] getparam 0 .............................. <me>
+  [176] getparam 0 .............................. <me>
+  [178] getobjprop 549 .......................... <me.pheight>
+  [181] getparam 2 .............................. <tOffV>
+  [183] add ..................................... <me.pheight + tOffV>
+  [184] setobjprop 549 .......................... me.pheight = me.pheight + tOffV
+  [187] jmp [242]
+  [190] peek 0
+  [192] pushsymb 552 ............................ <#center>
+  [195] eq
+  [196] jmpifz [215] ............................ (case) #center:
+  [199] getparam 0 .............................. <me>
+  [201] pushzero ................................ <0>
+  [202] getparam 2 .............................. <tOffV>
+  [204] pushint8 2 .............................. <2>
+  [206] div ..................................... <tOffV / 2>
+  [207] pusharglistnoret 3 ...................... <me, 0, tOffV / 2>
+  [209] objcall 1134 ............................ me.moveBy(0, tOffV / 2)
+  [212] jmp [242]
+  [215] peek 0
+  [217] pushsymb 1492 ........................... <#fixed>
+  [220] eq
+  [221] jmpifz [242] ............................ (case) #fixed:
+  [224] getparam 3 .............................. <tForcedTag>
+  [226] jmpifz [242] ............................ if tForcedTag then
+  [229] getparam 0 .............................. <me>
+  [231] getparam 0 .............................. <me>
+  [233] getobjprop 549 .......................... <me.pheight>
+  [236] getparam 2 .............................. <tOffV>
+  [238] add ..................................... <me.pheight + tOffV>
+  [239] setobjprop 549 .......................... me.pheight = me.pheight + tOffV
+  [242] pop 1 ................................... end case
+  [244] getparam 0 .............................. <me>
+  [246] getobjprop 543 .......................... <me.pwidth>
+  [249] pushint8 1 .............................. <1>
+  [251] lt ...................................... <me.pwidth < 1>
+  [252] jmpifz [262] ............................ if me.pwidth < 1 then
+  [255] getparam 0 .............................. <me>
+  [257] pushint8 1 .............................. <1>
+  [259] setobjprop 543 .......................... me.pwidth = 1
+  [262] getparam 0 .............................. <me>
+  [264] getobjprop 549 .......................... <me.pheight>
+  [267] pushint8 1 .............................. <1>
+  [269] lt ...................................... <me.pheight < 1>
+  [270] jmpifz [280] ............................ if me.pheight < 1 then
+  [273] getparam 0 .............................. <me>
+  [275] pushint8 1 .............................. <1>
+  [277] setobjprop 549 .......................... me.pheight = 1
+  [280] getparam 0 .............................. <me>
+  [282] getobjprop 543 .......................... <me.pwidth>
+  [285] setprop 1718 ............................ pOwnW = me.pwidth
+  [288] getparam 0 .............................. <me>
+  [290] getobjprop 549 .......................... <me.pheight>
+  [293] setprop 1719 ............................ pOwnH = me.pheight
+  [296] getparam 0 .............................. <me>
+  [298] getchainedprop 510 ...................... <me.pBuffer>
+  [301] getprop 1718 ............................ <pOwnW>
+  [304] getprop 1719 ............................ <pOwnH>
+  [307] getparam 0 .............................. <me>
+  [309] getobjprop 1697 ......................... <me.pDepth>
+  [312] pusharglist 3 ........................... <pOwnW, pOwnH, me.pDepth>
+  [314] extcall 546 ............................. <image(pOwnW, pOwnH, me.pDepth)>
+  [317] setobjprop 546 .......................... me.pBuffer.image = image(pOwnW, pOwnH, me.pDepth)
+  [320] getparam 0 .............................. <me>
+  [322] getchainedprop 510 ...................... <me.pBuffer>
+  [325] pushzero ................................ <0>
+  [326] pushzero ................................ <0>
+  [327] pusharglist 2 ........................... <0, 0>
+  [329] extcall 554 ............................. <point(0, 0)>
+  [332] setobjprop 545 .......................... me.pBuffer.regPoint = point(0, 0)
+  [335] getparam 0 .............................. <me>
+  [337] getchainedprop 36 ....................... <me.pSprite>
+  [339] getprop 1718 ............................ <pOwnW>
+  [342] setobjprop 44 ........................... me.pSprite.width = pOwnW
+  [344] getparam 0 .............................. <me>
+  [346] getchainedprop 36 ....................... <me.pSprite>
+  [348] getprop 1719 ............................ <pOwnH>
+  [351] setobjprop 45 ........................... me.pSprite.height = pOwnH
+  [353] jmp [577]
+  [356] getparam 0 .............................. <me>
+  [358] getobjprop 1692 ......................... <me.pScaleH>
+  [361] peek 0 .................................. case me.pScaleH of
+  [363] pushsymb 1495 ........................... <#move>
+  [366] eq
+  [367] jmpifz [382] ............................ (case) #move:
+  [370] getprop 1722 ............................ <pOwnX>
+  [373] getparam 1 .............................. <tOffH>
+  [375] add ..................................... <pOwnX + tOffH>
+  [376] setprop 1722 ............................ pOwnX = pOwnX + tOffH
+  [379] jmp [465]
+  [382] peek 0
+  [384] pushsymb 1498 ........................... <#scale>
+  [387] eq
+  [388] jmpifz [403] ............................ (case) #scale:
+  [391] getprop 1718 ............................ <pOwnW>
+  [394] getparam 1 .............................. <tOffH>
+  [396] add ..................................... <pOwnW + tOffH>
+  [397] setprop 1718 ............................ pOwnW = pOwnW + tOffH
+  [400] jmp [465]
+  [403] peek 0
+  [405] pushsymb 552 ............................ <#center>
+  [408] eq
+  [409] jmpifz [427] ............................ (case) #center:
+  [412] getprop 1722 ............................ <pOwnX>
+  [415] getparam 1 .............................. <tOffH>
+  [417] pushint8 2 .............................. <2>
+  [419] div ..................................... <tOffH / 2>
+  [420] add ..................................... <pOwnX + (tOffH / 2)>
+  [421] setprop 1722 ............................ pOwnX = pOwnX + (tOffH / 2)
+  [424] jmp [465]
+  [427] peek 0
+  [429] pushsymb 1492 ........................... <#fixed>
+  [432] eq
+  [433] jmpifz [465] ............................ (case) #fixed:
+  [436] getparam 3 .............................. <tForcedTag>
+  [438] jmpifz [465] ............................ if tForcedTag then
+  [441] getparam 0 .............................. <me>
+  [443] getchainedprop 36 ....................... <me.pSprite>
+  [445] getparam 0 .............................. <me>
+  [447] getchainedprop 36 ....................... <me.pSprite>
+  [449] getobjprop 44 ........................... <me.pSprite.width>
+  [451] getparam 1 .............................. <tOffH>
+  [453] add ..................................... <me.pSprite.width + tOffH>
+  [454] setobjprop 44 ........................... me.pSprite.width = me.pSprite.width + tOffH
+  [456] getparam 0 .............................. <me>
+  [458] getchainedprop 36 ....................... <me.pSprite>
+  [460] getobjprop 44 ........................... <me.pSprite.width>
+  [462] setprop 1718 ............................ pOwnW = me.pSprite.width
+  [465] pop 1 ................................... end case
+  [467] getparam 0 .............................. <me>
+  [469] getobjprop 1693 ......................... <me.pScaleV>
+  [472] peek 0 .................................. case me.pScaleV of
+  [474] pushsymb 1495 ........................... <#move>
+  [477] eq
+  [478] jmpifz [493] ............................ (case) #move:
+  [481] getprop 1723 ............................ <pOwnY>
+  [484] getparam 2 .............................. <tOffV>
+  [486] add ..................................... <pOwnY + tOffV>
+  [487] setprop 1723 ............................ pOwnY = pOwnY + tOffV
+  [490] jmp [575]
+  [493] peek 0
+  [495] pushsymb 1498 ........................... <#scale>
+  [498] eq
+  [499] jmpifz [514] ............................ (case) #scale:
+  [502] getprop 1719 ............................ <pOwnH>
+  [505] getparam 2 .............................. <tOffV>
+  [507] add ..................................... <pOwnH + tOffV>
+  [508] setprop 1719 ............................ pOwnH = pOwnH + tOffV
+  [511] jmp [575]
+  [514] peek 0
+  [516] pushsymb 552 ............................ <#center>
+  [519] eq
+  [520] jmpifz [538] ............................ (case) #center:
+  [523] getprop 1723 ............................ <pOwnY>
+  [526] getparam 2 .............................. <tOffV>
+  [528] pushint8 2 .............................. <2>
+  [530] div ..................................... <tOffV / 2>
+  [531] add ..................................... <pOwnY + (tOffV / 2)>
+  [532] setprop 1723 ............................ pOwnY = pOwnY + (tOffV / 2)
+  [535] jmp [575]
+  [538] peek 0
+  [540] pushsymb 1492 ........................... <#fixed>
+  [543] eq
+  [544] jmpifz [575] ............................ (case) #fixed:
+  [547] getparam 3 .............................. <tForcedTag>
+  [549] jmpifz [575] ............................ if tForcedTag then
+  [552] getparam 0 .............................. <me>
+  [554] getchainedprop 36 ....................... <me.pSprite>
+  [556] getparam 0 .............................. <me>
+  [558] getchainedprop 36 ....................... <me.pSprite>
+  [560] getobjprop 45 ........................... <me.pSprite.height>
+  [562] getparam 2 .............................. <tOffV>
+  [564] add ..................................... <me.pSprite.height + tOffV>
+  [565] setobjprop 45 ........................... me.pSprite.height = me.pSprite.height + tOffV
+  [567] getparam 0 .............................. <me>
+  [569] getchainedprop 36 ....................... <me.pSprite>
+  [571] getobjprop 45 ........................... <me.pSprite.height>
+  [573] setlocal 0 .............................. pOwnV = me.pSprite.height
+  [575] pop 1 ................................... end case
+  [577] getparam 0 .............................. <me>
+  [579] pusharglistnoret 1 ...................... <me>
+  [581] objcall 1707 ............................ me.registerScroll()
+  [584] getparam 0 .............................. <me>
+  [586] pusharglistnoret 1 ...................... <me>
+  [588] objcall 492 ............................. me.render()
+  [591] ret
+end
+
+on render me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 1558 ......................... <me.pVisible>
+  [  5] not ..................................... <not me.pVisible>
+  [  6] jmpifz [ 13] ............................ if not me.pVisible then
+  [  9] pusharglistnoret 0 ...................... <>
+  [ 11] extcall 26 .............................. return 
+  [ 13] getprop 1722 ............................ <pOwnX>
+  [ 16] getprop 1723 ............................ <pOwnY>
+  [ 19] getprop 1722 ............................ <pOwnX>
+  [ 22] getprop 1718 ............................ <pOwnW>
+  [ 25] add ..................................... <pOwnX + pOwnW>
+  [ 26] getprop 1723 ............................ <pOwnY>
+  [ 29] getprop 1719 ............................ <pOwnH>
+  [ 32] add ..................................... <pOwnY + pOwnH>
+  [ 33] pusharglist 4 ........................... <pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH>
+  [ 35] extcall 601 ............................. <rect(pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH)>
+  [ 38] setlocal 0 .............................. tTargetRect = rect(pOwnX, pOwnY, pOwnX + pOwnW, pOwnY + pOwnH)
+  [ 40] getprop 1716 ............................ <pOffX>
+  [ 43] getprop 1717 ............................ <pOffY>
+  [ 46] getprop 1716 ............................ <pOffX>
+  [ 49] getprop 1718 ............................ <pOwnW>
+  [ 52] add ..................................... <pOffX + pOwnW>
+  [ 53] getprop 1717 ............................ <pOffY>
+  [ 56] getprop 1719 ............................ <pOwnH>
+  [ 59] add ..................................... <pOffY + pOwnH>
+  [ 60] pusharglist 4 ........................... <pOffX, pOffY, pOffX + pOwnW, pOffY + pOwnH>
+  [ 62] extcall 601 ............................. <rect(pOffX, pOffY, pOffX + pOwnW, pOffY + pOwnH)>
+  [ 65] setlocal 1 .............................. tSourceRect = rect(pOffX, pOffY, pOffX + pOwnW, pOffY + pOwnH)
+  [ 67] getparam 0 .............................. <me>
+  [ 69] getchainedprop 510 ...................... <me.pBuffer>
+  [ 72] getchainedprop 546 ...................... <me.pBuffer.image>
+  [ 75] getparam 0 .............................. <me>
+  [ 77] getobjprop 542 .......................... <me.pimage>
+  [ 80] getlocal 0 .............................. <tTargetRect>
+  [ 82] getlocal 1 .............................. <tSourceRect>
+  [ 84] getparam 0 .............................. <me>
+  [ 86] getobjprop 1698 ......................... <me.pParams>
+  [ 89] pusharglistnoret 5 ...................... <me.pBuffer.image, me.pimage, tTargetRect, tSourceRect, me.pParams>
+  [ 91] objcall 602 ............................. me.pBuffer.image.copyPixels(me.pimage, tTargetRect, tSourceRect, me.pParams)
+  [ 94] ret
+end
+
+on mouseDown me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 1592 ......................... <the mouseH>
+  [  5] getparam 0 .............................. <me>
+  [  7] getchainedprop 36 ....................... <me.pSprite>
+  [  9] getobjprop 550 .......................... <me.pSprite.locH>
+  [ 12] sub ..................................... <the mouseH - me.pSprite.locH>
+  [ 13] getprop 1722 ............................ <pOwnX>
+  [ 16] add ..................................... <the mouseH - me.pSprite.locH + pOwnX>
+  [ 17] getprop 1716 ............................ <pOffX>
+  [ 20] add ..................................... <the mouseH - me.pSprite.locH + pOwnX + pOffX>
+  [ 21] pusharglist 0 ........................... <>
+  [ 23] thebuiltin 596 .......................... <the mouseV>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getchainedprop 36 ....................... <me.pSprite>
+  [ 30] getobjprop 551 .......................... <me.pSprite.locV>
+  [ 33] sub ..................................... <the mouseV - me.pSprite.locV>
+  [ 34] getprop 1723 ............................ <pOwnY>
+  [ 37] add ..................................... <the mouseV - me.pSprite.locV + pOwnY>
+  [ 38] getprop 1717 ............................ <pOffY>
+  [ 41] add ..................................... <the mouseV - me.pSprite.locV + pOwnY + pOffY>
+  [ 42] pusharglist 2 ........................... <the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY>
+  [ 44] extcall 554 ............................. <point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)>
+  [ 47] pusharglistnoret 1 ...................... <point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)>
+  [ 49] extcall 26 .............................. return point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)
+  [ 51] ret
+end
+
+on mouseUp me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 1592 ......................... <the mouseH>
+  [  5] getparam 0 .............................. <me>
+  [  7] getchainedprop 36 ....................... <me.pSprite>
+  [  9] getobjprop 550 .......................... <me.pSprite.locH>
+  [ 12] sub ..................................... <the mouseH - me.pSprite.locH>
+  [ 13] getprop 1722 ............................ <pOwnX>
+  [ 16] add ..................................... <the mouseH - me.pSprite.locH + pOwnX>
+  [ 17] getprop 1716 ............................ <pOffX>
+  [ 20] add ..................................... <the mouseH - me.pSprite.locH + pOwnX + pOffX>
+  [ 21] pusharglist 0 ........................... <>
+  [ 23] thebuiltin 596 .......................... <the mouseV>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getchainedprop 36 ....................... <me.pSprite>
+  [ 30] getobjprop 551 .......................... <me.pSprite.locV>
+  [ 33] sub ..................................... <the mouseV - me.pSprite.locV>
+  [ 34] getprop 1723 ............................ <pOwnY>
+  [ 37] add ..................................... <the mouseV - me.pSprite.locV + pOwnY>
+  [ 38] getprop 1717 ............................ <pOffY>
+  [ 41] add ..................................... <the mouseV - me.pSprite.locV + pOwnY + pOffY>
+  [ 42] pusharglist 2 ........................... <the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY>
+  [ 44] extcall 554 ............................. <point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)>
+  [ 47] pusharglistnoret 1 ...................... <point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)>
+  [ 49] extcall 26 .............................. return point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)
+  [ 51] ret
+end
+
+on mouseWithin me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 1592 ......................... <the mouseH>
+  [  5] getparam 0 .............................. <me>
+  [  7] getchainedprop 36 ....................... <me.pSprite>
+  [  9] getobjprop 550 .......................... <me.pSprite.locH>
+  [ 12] sub ..................................... <the mouseH - me.pSprite.locH>
+  [ 13] getprop 1722 ............................ <pOwnX>
+  [ 16] add ..................................... <the mouseH - me.pSprite.locH + pOwnX>
+  [ 17] getprop 1716 ............................ <pOffX>
+  [ 20] add ..................................... <the mouseH - me.pSprite.locH + pOwnX + pOffX>
+  [ 21] pusharglist 0 ........................... <>
+  [ 23] thebuiltin 596 .......................... <the mouseV>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getchainedprop 36 ....................... <me.pSprite>
+  [ 30] getobjprop 551 .......................... <me.pSprite.locV>
+  [ 33] sub ..................................... <the mouseV - me.pSprite.locV>
+  [ 34] getprop 1723 ............................ <pOwnY>
+  [ 37] add ..................................... <the mouseV - me.pSprite.locV + pOwnY>
+  [ 38] getprop 1717 ............................ <pOffY>
+  [ 41] add ..................................... <the mouseV - me.pSprite.locV + pOwnY + pOffY>
+  [ 42] pusharglist 2 ........................... <the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY>
+  [ 44] extcall 554 ............................. <point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)>
+  [ 47] pusharglistnoret 1 ...................... <point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)>
+  [ 49] extcall 26 .............................. return point(the mouseH - me.pSprite.locH + pOwnX + pOffX, the mouseV - me.pSprite.locV + pOwnY + pOffY)
+  [ 51] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

@@ -1,0 +1,34 @@
+property pEngine
+
+on construct me
+  [  0] pushcons 0 .............................. <"Snowwar Engine">
+  [  2] pushcons 1 .............................. <"Snowwar Arena Class">
+  [  4] pusharglist 2 ........................... <"Snowwar Engine", "Snowwar Arena Class">
+  [  6] extcall 203 ............................. <createObject("Snowwar Engine", "Snowwar Arena Class")>
+  [  8] setprop 874 ............................. pEngine = createObject("Snowwar Engine", "Snowwar Arena Class")
+  [ 11] pushint8 1 .............................. <1>
+  [ 13] pusharglistnoret 1 ...................... <1>
+  [ 15] extcall 24 .............................. return 1
+  [ 17] ret ..................................... exit
+  [ 18] ret
+end
+
+on deconstruct me
+  [  0] pushcons 0 .............................. <"Snowwar Engine">
+  [  2] pusharglist 1 ........................... <"Snowwar Engine">
+  [  4] extcall 875 ............................. <removeObject("Snowwar Engine")>
+  [  7] pusharglistnoret 1 ...................... <removeObject("Snowwar Engine")>
+  [  9] extcall 24 .............................. return removeObject("Snowwar Engine")
+  [ 11] ret ..................................... exit
+  [ 12] ret
+end
+
+on prepare me
+  [  0] getprop 874 ............................. <pEngine>
+  [  3] pusharglist 1 ........................... <pEngine>
+  [  5] objcall 283 ............................. <pEngine.prepare()>
+  [  8] pusharglistnoret 1 ...................... <pEngine.prepare()>
+  [ 10] extcall 24 .............................. return pEngine.prepare()
+  [ 12] ret ..................................... exit
+  [ 13] ret
+end

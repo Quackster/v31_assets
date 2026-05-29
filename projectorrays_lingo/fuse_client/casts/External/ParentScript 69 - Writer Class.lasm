@@ -1,0 +1,1016 @@
+property pMember, pDefRect, pTxtRect, pFntStru, pTextRenderMode, pUnderliningDisabled, pDontProfile
+
+on construct me
+  [  0] pushzero ................................ <0>
+  [  1] pushzero ................................ <0>
+  [  2] pushint16 480 ........................... <480>
+  [  5] pushint16 480 ........................... <480>
+  [  8] pusharglist 4 ........................... <0, 0, 480, 480>
+  [ 10] extcall 601 ............................. <rect(0, 0, 480, 480)>
+  [ 13] setprop 1878 ............................ pDefRect = rect(0, 0, 480, 480)
+  [ 16] pusharglist 0 ........................... <>
+  [ 18] extcall 33 .............................. <VOID>
+  [ 20] setprop 1879 ............................ pTxtRect = VOID
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] extcall 33 .............................. <VOID>
+  [ 27] setprop 1880 ............................ pFntStru = VOID
+  [ 30] pusharglist 0 ........................... <>
+  [ 32] extcall 90 .............................. <getResourceManager()>
+  [ 34] pushcons 0 .............................. <"writer_">
+  [ 36] pusharglist 0 ........................... <>
+  [ 38] extcall 440 ............................. <getUniqueID()>
+  [ 41] joinstr ................................. <"writer_" & getUniqueID()>
+  [ 42] pushsymb 560 ............................ <#text>
+  [ 45] pusharglist 3 ........................... <getResourceManager(), "writer_" & getUniqueID(), #text>
+  [ 47] objcall 184 ............................. <getResourceManager().createMember("writer_" & getUniqueID(), #text)>
+  [ 49] pusharglist 1 ........................... <getResourceManager().createMember("writer_" & getUniqueID(), #text)>
+  [ 51] extcall 43 .............................. <member(getResourceManager().createMember("writer_" & getUniqueID(), #text))>
+  [ 53] setprop 1747 ............................ pMember = member(getResourceManager().createMember("writer_" & getUniqueID(), #text))
+  [ 56] pushcons 1 .............................. <"text.render.compatibility.mode">
+  [ 58] pusharglist 1 ........................... <"text.render.compatibility.mode">
+  [ 60] extcall 405 ............................. <variableExists("text.render.compatibility.mode")>
+  [ 63] jmpifz [ 79] ............................ if variableExists("text.render.compatibility.mode") then / else
+  [ 66] pushcons 1 .............................. <"text.render.compatibility.mode">
+  [ 68] pusharglist 1 ........................... <"text.render.compatibility.mode">
+  [ 70] extcall 399 ............................. <getVariable("text.render.compatibility.mode")>
+  [ 73] setprop 1733 ............................ pTextRenderMode = getVariable("text.render.compatibility.mode")
+  [ 76] jmp [ 84]
+  [ 79] pushint8 1 .............................. <1>
+  [ 81] setprop 1733 ............................ pTextRenderMode = 1
+  [ 84] pushcons 2 .............................. <"text.underlining.disabled">
+  [ 86] pusharglist 1 ........................... <"text.underlining.disabled">
+  [ 88] extcall 405 ............................. <variableExists("text.underlining.disabled")>
+  [ 91] jmpifz [107] ............................ if variableExists("text.underlining.disabled") then / else
+  [ 94] pushcons 2 .............................. <"text.underlining.disabled">
+  [ 96] pusharglist 1 ........................... <"text.underlining.disabled">
+  [ 98] extcall 399 ............................. <getVariable("text.underlining.disabled")>
+  [101] setprop 1734 ............................ pUnderliningDisabled = getVariable("text.underlining.disabled")
+  [104] jmp [111]
+  [107] pushzero ................................ <0>
+  [108] setprop 1734 ............................ pUnderliningDisabled = 0
+  [111] getparam 0 .............................. <me>
+  [113] pusharglistnoret 1 ...................... <me>
+  [115] objcall 1480 ............................ me.setProfiling()
+  [118] getprop 1747 ............................ <pMember>
+  [121] getobjprop 705 .......................... <pMember.number>
+  [124] pushzero ................................ <0>
+  [125] eq ...................................... <pMember.number = 0>
+  [126] jmpifz [137] ............................ if pMember.number = 0 then / else
+  [129] pushzero ................................ <0>
+  [130] pusharglistnoret 1 ...................... <0>
+  [132] extcall 26 .............................. return 0
+  [134] jmp [159]
+  [137] getprop 1747 ............................ <pMember>
+  [140] pushsymb 511 ............................ <#left>
+  [143] setobjprop 517 .......................... pMember.alignment = #left
+  [146] getprop 1747 ............................ <pMember>
+  [149] pushzero ................................ <0>
+  [150] setobjprop 638 .......................... pMember.wordWrap = 0
+  [153] pushint8 1 .............................. <1>
+  [155] pusharglistnoret 1 ...................... <1>
+  [157] extcall 26 .............................. return 1
+  [159] ret
+end
+
+on setProfiling
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] pusharglist 1 ........................... <pDontProfile>
+  [  5] extcall 21 .............................. <voidp(pDontProfile)>
+  [  7] jmpifz [ 43] ............................ if voidp(pDontProfile) then
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] setprop 701 ............................. pDontProfile = 1
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 107 ............................. <getObjectManager()>
+  [ 19] pushsymb 407 ............................ <#variable_manager>
+  [ 22] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [ 24] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 26] jmpifz [ 43] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 29] pushcons 3 .............................. <"profile.fields.enabled">
+  [ 31] pusharglist 1 ........................... <"profile.fields.enabled">
+  [ 33] extcall 405 ............................. <variableExists("profile.fields.enabled")>
+  [ 36] jmpifz [ 43] ............................ if variableExists("profile.fields.enabled") then
+  [ 39] pushzero ................................ <0>
+  [ 40] setprop 701 ............................. pDontProfile = 0
+  [ 43] ret
+end
+
+on deconstruct me
+  [  0] getprop 1747 ............................ <pMember>
+  [  3] pushsymb 43 ............................. <#member>
+  [  5] pusharglist 2 ........................... <pMember, #member>
+  [  7] extcall 499 ............................. <ilk(pMember, #member)>
+  [ 10] jmpifz [ 34] ............................ if ilk(pMember, #member) then
+  [ 13] pusharglist 0 ........................... <>
+  [ 15] extcall 90 .............................. <getResourceManager()>
+  [ 17] getprop 1747 ............................ <pMember>
+  [ 20] getobjprop 722 .......................... <pMember.name>
+  [ 23] pusharglistnoret 2 ...................... <getResourceManager(), pMember.name>
+  [ 25] objcall 185 ............................. getResourceManager().removeMember(pMember.name)
+  [ 27] pusharglist 0 ........................... <>
+  [ 29] extcall 33 .............................. <VOID>
+  [ 31] setprop 1747 ............................ pMember = VOID
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] pusharglistnoret 1 ...................... <1>
+  [ 38] extcall 26 .............................. return 1
+  [ 40] ret
+end
+
+on define me, tMetrics
+  [  0] getparam 1 .............................. <tMetrics>
+  [  2] pushsymb 500 ............................ <#propList>
+  [  5] pusharglist 2 ........................... <tMetrics, #propList>
+  [  7] extcall 499 ............................. <ilk(tMetrics, #propList)>
+  [ 10] not ..................................... <not ilk(tMetrics, #propList)>
+  [ 11] jmpifz [ 19] ............................ if not ilk(tMetrics, #propList) then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 26 .............................. return 0
+  [ 19] getprop 701 ............................. <pDontProfile>
+  [ 22] not ..................................... <not pDontProfile>
+  [ 23] jmpifz [ 32] ............................ if not pDontProfile then
+  [ 26] pushcons 4 .............................. <"Writer::define">
+  [ 28] pusharglistnoret 1 ...................... <"Writer::define">
+  [ 30] extcall 69 .............................. startProfilingTask("Writer::define")
+  [ 32] getparam 1 .............................. <tMetrics>
+  [ 34] pushsymb 640 ............................ <#font>
+  [ 37] pusharglist 2 ........................... <tMetrics, #font>
+  [ 39] objcall 56 .............................. <tMetrics[#font]>
+  [ 41] pusharglist 1 ........................... <tMetrics[#font]>
+  [ 43] extcall 39 .............................. <stringp(tMetrics[#font])>
+  [ 45] jmpifz [ 74] ............................ if stringp(tMetrics[#font]) then
+  [ 48] getprop 1747 ............................ <pMember>
+  [ 51] getobjprop 640 .......................... <pMember.font>
+  [ 54] getparam 1 .............................. <tMetrics>
+  [ 56] getobjprop 640 .......................... <tMetrics.font>
+  [ 59] nteq .................................... <pMember.font <> tMetrics.font>
+  [ 60] jmpifz [ 74] ............................ if pMember.font <> tMetrics.font then
+  [ 63] getprop 1747 ............................ <pMember>
+  [ 66] getparam 1 .............................. <tMetrics>
+  [ 68] getobjprop 640 .......................... <tMetrics.font>
+  [ 71] setobjprop 640 .......................... pMember.font = tMetrics.font
+  [ 74] getparam 1 .............................. <tMetrics>
+  [ 76] pushsymb 641 ............................ <#fontStyle>
+  [ 79] pusharglist 2 ........................... <tMetrics, #fontStyle>
+  [ 81] objcall 56 .............................. <tMetrics[#fontStyle]>
+  [ 83] pusharglist 1 ........................... <tMetrics[#fontStyle]>
+  [ 85] extcall 55 .............................. <listp(tMetrics[#fontStyle])>
+  [ 87] jmpifz [116] ............................ if listp(tMetrics[#fontStyle]) then
+  [ 90] getprop 1747 ............................ <pMember>
+  [ 93] getobjprop 641 .......................... <pMember.fontStyle>
+  [ 96] getparam 1 .............................. <tMetrics>
+  [ 98] getobjprop 641 .......................... <tMetrics.fontStyle>
+  [101] nteq .................................... <pMember.fontStyle <> tMetrics.fontStyle>
+  [102] jmpifz [116] ............................ if pMember.fontStyle <> tMetrics.fontStyle then
+  [105] getprop 1747 ............................ <pMember>
+  [108] getparam 1 .............................. <tMetrics>
+  [110] getobjprop 641 .......................... <tMetrics.fontStyle>
+  [113] setobjprop 641 .......................... pMember.fontStyle = tMetrics.fontStyle
+  [116] getparam 1 .............................. <tMetrics>
+  [118] pushsymb 517 ............................ <#alignment>
+  [121] pusharglist 2 ........................... <tMetrics, #alignment>
+  [123] objcall 56 .............................. <tMetrics[#alignment]>
+  [125] pusharglist 1 ........................... <tMetrics[#alignment]>
+  [127] extcall 48 .............................. <symbolp(tMetrics[#alignment])>
+  [129] jmpifz [158] ............................ if symbolp(tMetrics[#alignment]) then
+  [132] getprop 1747 ............................ <pMember>
+  [135] getobjprop 517 .......................... <pMember.alignment>
+  [138] getparam 1 .............................. <tMetrics>
+  [140] getobjprop 517 .......................... <tMetrics.alignment>
+  [143] nteq .................................... <pMember.alignment <> tMetrics.alignment>
+  [144] jmpifz [158] ............................ if pMember.alignment <> tMetrics.alignment then
+  [147] getprop 1747 ............................ <pMember>
+  [150] getparam 1 .............................. <tMetrics>
+  [152] getobjprop 517 .......................... <tMetrics.alignment>
+  [155] setobjprop 517 .......................... pMember.alignment = tMetrics.alignment
+  [158] getparam 1 .............................. <tMetrics>
+  [160] pushsymb 643 ............................ <#color>
+  [163] pusharglist 2 ........................... <tMetrics, #color>
+  [165] objcall 56 .............................. <tMetrics[#color]>
+  [167] pushsymb 643 ............................ <#color>
+  [170] pusharglist 2 ........................... <tMetrics[#color], #color>
+  [172] extcall 499 ............................. <ilk(tMetrics[#color], #color)>
+  [175] jmpifz [204] ............................ if ilk(tMetrics[#color], #color) then
+  [178] getprop 1747 ............................ <pMember>
+  [181] getobjprop 643 .......................... <pMember.color>
+  [184] getparam 1 .............................. <tMetrics>
+  [186] getobjprop 643 .......................... <tMetrics.color>
+  [189] nteq .................................... <pMember.color <> tMetrics.color>
+  [190] jmpifz [204] ............................ if pMember.color <> tMetrics.color then
+  [193] getprop 1747 ............................ <pMember>
+  [196] getparam 1 .............................. <tMetrics>
+  [198] getobjprop 643 .......................... <tMetrics.color>
+  [201] setobjprop 643 .......................... pMember.color = tMetrics.color
+  [204] getparam 1 .............................. <tMetrics>
+  [206] pushsymb 1488 ........................... <#bgColor>
+  [209] pusharglist 2 ........................... <tMetrics, #bgColor>
+  [211] objcall 56 .............................. <tMetrics[#bgColor]>
+  [213] pushsymb 643 ............................ <#color>
+  [216] pusharglist 2 ........................... <tMetrics[#bgColor], #color>
+  [218] extcall 499 ............................. <ilk(tMetrics[#bgColor], #color)>
+  [221] jmpifz [250] ............................ if ilk(tMetrics[#bgColor], #color) then
+  [224] getprop 1747 ............................ <pMember>
+  [227] getobjprop 1488 ......................... <pMember.bgColor>
+  [230] getparam 1 .............................. <tMetrics>
+  [232] getobjprop 1488 ......................... <tMetrics.bgColor>
+  [235] nteq .................................... <pMember.bgColor <> tMetrics.bgColor>
+  [236] jmpifz [250] ............................ if pMember.bgColor <> tMetrics.bgColor then
+  [239] getprop 1747 ............................ <pMember>
+  [242] getparam 1 .............................. <tMetrics>
+  [244] getobjprop 1488 ......................... <tMetrics.bgColor>
+  [247] setobjprop 1488 ......................... pMember.bgColor = tMetrics.bgColor
+  [250] getparam 1 .............................. <tMetrics>
+  [252] pushsymb 638 ............................ <#wordWrap>
+  [255] pusharglist 2 ........................... <tMetrics, #wordWrap>
+  [257] objcall 56 .............................. <tMetrics[#wordWrap]>
+  [259] pusharglist 1 ........................... <tMetrics[#wordWrap]>
+  [261] extcall 752 ............................. <integerp(tMetrics[#wordWrap])>
+  [264] jmpifz [293] ............................ if integerp(tMetrics[#wordWrap]) then
+  [267] getprop 1747 ............................ <pMember>
+  [270] getobjprop 638 .......................... <pMember.wordWrap>
+  [273] getparam 1 .............................. <tMetrics>
+  [275] getobjprop 638 .......................... <tMetrics.wordWrap>
+  [278] nteq .................................... <pMember.wordWrap <> tMetrics.wordWrap>
+  [279] jmpifz [293] ............................ if pMember.wordWrap <> tMetrics.wordWrap then
+  [282] getprop 1747 ............................ <pMember>
+  [285] getparam 1 .............................. <tMetrics>
+  [287] getobjprop 638 .......................... <tMetrics.wordWrap>
+  [290] setobjprop 638 .......................... pMember.wordWrap = tMetrics.wordWrap
+  [293] getparam 1 .............................. <tMetrics>
+  [295] pushsymb 1881 ........................... <#antialias>
+  [298] pusharglist 2 ........................... <tMetrics, #antialias>
+  [300] objcall 56 .............................. <tMetrics[#antialias]>
+  [302] pusharglist 1 ........................... <tMetrics[#antialias]>
+  [304] extcall 752 ............................. <integerp(tMetrics[#antialias])>
+  [307] jmpifz [336] ............................ if integerp(tMetrics[#antialias]) then
+  [310] getprop 1747 ............................ <pMember>
+  [313] getobjprop 1881 ......................... <pMember.antialias>
+  [316] getparam 1 .............................. <tMetrics>
+  [318] getobjprop 1881 ......................... <tMetrics.antialias>
+  [321] nteq .................................... <pMember.antialias <> tMetrics.antialias>
+  [322] jmpifz [336] ............................ if pMember.antialias <> tMetrics.antialias then
+  [325] getprop 1747 ............................ <pMember>
+  [328] getparam 1 .............................. <tMetrics>
+  [330] getobjprop 1881 ......................... <tMetrics.antialias>
+  [333] setobjprop 1881 ......................... pMember.antialias = tMetrics.antialias
+  [336] getparam 1 .............................. <tMetrics>
+  [338] pushsymb 642 ............................ <#fontSize>
+  [341] pusharglist 2 ........................... <tMetrics, #fontSize>
+  [343] objcall 56 .............................. <tMetrics[#fontSize]>
+  [345] pusharglist 1 ........................... <tMetrics[#fontSize]>
+  [347] extcall 752 ............................. <integerp(tMetrics[#fontSize])>
+  [350] jmpifz [379] ............................ if integerp(tMetrics[#fontSize]) then
+  [353] getprop 1747 ............................ <pMember>
+  [356] getobjprop 642 .......................... <pMember.fontSize>
+  [359] getparam 1 .............................. <tMetrics>
+  [361] getobjprop 642 .......................... <tMetrics.fontSize>
+  [364] nteq .................................... <pMember.fontSize <> tMetrics.fontSize>
+  [365] jmpifz [379] ............................ if pMember.fontSize <> tMetrics.fontSize then
+  [368] getprop 1747 ............................ <pMember>
+  [371] getparam 1 .............................. <tMetrics>
+  [373] getobjprop 642 .......................... <tMetrics.fontSize>
+  [376] setobjprop 642 .......................... pMember.fontSize = tMetrics.fontSize
+  [379] getparam 1 .............................. <tMetrics>
+  [381] pushsymb 1000 ........................... <#boxType>
+  [384] pusharglist 2 ........................... <tMetrics, #boxType>
+  [386] objcall 56 .............................. <tMetrics[#boxType]>
+  [388] pusharglist 1 ........................... <tMetrics[#boxType]>
+  [390] extcall 752 ............................. <integerp(tMetrics[#boxType])>
+  [393] jmpifz [422] ............................ if integerp(tMetrics[#boxType]) then
+  [396] getprop 1747 ............................ <pMember>
+  [399] getobjprop 1000 ......................... <pMember.boxType>
+  [402] getparam 1 .............................. <tMetrics>
+  [404] getobjprop 1000 ......................... <tMetrics.boxType>
+  [407] nteq .................................... <pMember.boxType <> tMetrics.boxType>
+  [408] jmpifz [422] ............................ if pMember.boxType <> tMetrics.boxType then
+  [411] getprop 1747 ............................ <pMember>
+  [414] getparam 1 .............................. <tMetrics>
+  [416] getobjprop 1000 ......................... <tMetrics.boxType>
+  [419] setobjprop 1000 ......................... pMember.boxType = tMetrics.boxType
+  [422] getparam 1 .............................. <tMetrics>
+  [424] pushsymb 601 ............................ <#rect>
+  [427] pusharglist 2 ........................... <tMetrics, #rect>
+  [429] objcall 56 .............................. <tMetrics[#rect]>
+  [431] pushsymb 601 ............................ <#rect>
+  [434] pusharglist 2 ........................... <tMetrics[#rect], #rect>
+  [436] extcall 499 ............................. <ilk(tMetrics[#rect], #rect)>
+  [439] jmpifz [469] ............................ if ilk(tMetrics[#rect], #rect) then
+  [442] getprop 1747 ............................ <pMember>
+  [445] getobjprop 44 ........................... <pMember.width>
+  [447] getparam 1 .............................. <tMetrics>
+  [449] getchainedprop 601 ...................... <tMetrics.rect>
+  [452] getobjprop 44 ........................... <tMetrics.rect.width>
+  [454] nteq .................................... <pMember.width <> tMetrics.rect.width>
+  [455] jmpifz [469] ............................ if pMember.width <> tMetrics.rect.width then
+  [458] getprop 1747 ............................ <pMember>
+  [461] getparam 1 .............................. <tMetrics>
+  [463] getobjprop 601 .......................... <tMetrics.rect>
+  [466] setobjprop 601 .......................... pMember.rect = tMetrics.rect
+  [469] getprop 1747 ............................ <pMember>
+  [472] getobjprop 522 .......................... <pMember.fixedLineSpace>
+  [475] getprop 1747 ............................ <pMember>
+  [478] getobjprop 642 .......................... <pMember.fontSize>
+  [481] nteq .................................... <pMember.fixedLineSpace <> pMember.fontSize>
+  [482] jmpifz [497] ............................ if pMember.fixedLineSpace <> pMember.fontSize then
+  [485] getprop 1747 ............................ <pMember>
+  [488] getprop 1747 ............................ <pMember>
+  [491] getobjprop 642 .......................... <pMember.fontSize>
+  [494] setobjprop 522 .......................... pMember.fixedLineSpace = pMember.fontSize
+  [497] getparam 1 .............................. <tMetrics>
+  [499] pushsymb 522 ............................ <#fixedLineSpace>
+  [502] pusharglist 2 ........................... <tMetrics, #fixedLineSpace>
+  [504] objcall 56 .............................. <tMetrics[#fixedLineSpace]>
+  [506] pusharglist 1 ........................... <tMetrics[#fixedLineSpace]>
+  [508] extcall 752 ............................. <integerp(tMetrics[#fixedLineSpace])>
+  [511] jmpifz [548] ............................ if integerp(tMetrics[#fixedLineSpace]) then
+  [514] getparam 1 .............................. <tMetrics>
+  [516] getobjprop 522 .......................... <tMetrics.fixedLineSpace>
+  [519] getprop 1747 ............................ <pMember>
+  [522] getobjprop 642 .......................... <pMember.fontSize>
+  [525] sub ..................................... <tMetrics.fixedLineSpace - pMember.fontSize>
+  [526] setlocal 0 .............................. tTopSpacing = tMetrics.fixedLineSpace - pMember.fontSize
+  [528] getprop 1747 ............................ <pMember>
+  [531] getobjprop 1882 ......................... <pMember.topSpacing>
+  [534] getlocal 0 .............................. <tTopSpacing>
+  [536] nteq .................................... <pMember.topSpacing <> tTopSpacing>
+  [537] jmpifz [548] ............................ if pMember.topSpacing <> tTopSpacing then
+  [540] getprop 1747 ............................ <pMember>
+  [543] getlocal 0 .............................. <tTopSpacing>
+  [545] setobjprop 1882 ......................... pMember.topSpacing = tTopSpacing
+  [548] pushsymb 1737 ........................... <#invalidateCrapFixRegion>
+  [551] pusharglistnoret 1 ...................... <#invalidateCrapFixRegion>
+  [553] extcall 384 ............................. executeMessage(#invalidateCrapFixRegion)
+  [556] getparam 1 .............................. <tMetrics>
+  [558] pushsymb 601 ............................ <#rect>
+  [561] pusharglist 2 ........................... <tMetrics, #rect>
+  [563] objcall 56 .............................. <tMetrics[#rect]>
+  [565] setprop 1879 ............................ pTxtRect = tMetrics[#rect]
+  [568] getprop 701 ............................. <pDontProfile>
+  [571] not ..................................... <not pDontProfile>
+  [572] jmpifz [581] ............................ if not pDontProfile then
+  [575] pushcons 4 .............................. <"Writer::define">
+  [577] pusharglistnoret 1 ...................... <"Writer::define">
+  [579] extcall 72 .............................. finishProfilingTask("Writer::define")
+  [581] pushint8 1 .............................. <1>
+  [583] pusharglistnoret 1 ...................... <1>
+  [585] extcall 26 .............................. return 1
+  [587] ret
+end
+
+on render me, tText, tRect
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] not ..................................... <not pDontProfile>
+  [  4] jmpifz [ 13] ............................ if not pDontProfile then
+  [  7] pushcons 5 .............................. <"Writer::render">
+  [  9] pusharglistnoret 1 ...................... <"Writer::render">
+  [ 11] extcall 69 .............................. startProfilingTask("Writer::render")
+  [ 13] getparam 1 .............................. <tText>
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] extcall 33 .............................. <VOID>
+  [ 19] eq ...................................... <tText = VOID>
+  [ 20] jmpifz [ 27] ............................ if tText = VOID then
+  [ 23] pushcons 6 .............................. <EMPTY>
+  [ 25] setparam 1 .............................. tText = EMPTY
+  [ 27] getprop 1747 ............................ <pMember>
+  [ 30] getparam 1 .............................. <tText>
+  [ 32] setobjprop 560 .......................... pMember.text = tText
+  [ 35] getparam 2 .............................. <tRect>
+  [ 37] getobjprop 499 .......................... <tRect.ilk>
+  [ 40] pushsymb 601 ............................ <#rect>
+  [ 43] eq ...................................... <tRect.ilk = #rect>
+  [ 44] jmpifz [ 71] ............................ if tRect.ilk = #rect then / else
+  [ 47] getprop 1747 ............................ <pMember>
+  [ 50] getobjprop 44 ........................... <pMember.width>
+  [ 52] getparam 2 .............................. <tRect>
+  [ 54] getobjprop 44 ........................... <tRect.width>
+  [ 56] nteq .................................... <pMember.width <> tRect.width>
+  [ 57] jmpifz [ 68] ............................ if pMember.width <> tRect.width then
+  [ 60] getprop 1747 ............................ <pMember>
+  [ 63] getparam 2 .............................. <tRect>
+  [ 65] setobjprop 601 .......................... pMember.rect = tRect
+  [ 68] jmp [301]
+  [ 71] getprop 1879 ............................ <pTxtRect>
+  [ 74] pusharglist 1 ........................... <pTxtRect>
+  [ 76] extcall 21 .............................. <voidp(pTxtRect)>
+  [ 78] jmpifz [278] ............................ if voidp(pTxtRect) then / else
+  [ 81] getprop 1747 ............................ <pMember>
+  [ 84] getobjprop 517 .......................... <pMember.alignment>
+  [ 87] setlocal 0 .............................. tAlignment = pMember.alignment
+  [ 89] getprop 1747 ............................ <pMember>
+  [ 92] pushsymb 511 ............................ <#left>
+  [ 95] setobjprop 517 .......................... pMember.alignment = #left
+  [ 98] getprop 1747 ............................ <pMember>
+  [101] getprop 1878 ............................ <pDefRect>
+  [104] setobjprop 601 .......................... pMember.rect = pDefRect
+  [107] getparam 1 .............................. <tText>
+  [109] pushsymb 644 ............................ <#line>
+  [112] pushint8 1 .............................. <1>
+  [114] pusharglist 3 ........................... <tText, #line, 1>
+  [116] objcall 315 ............................. <tText.line[1]>
+  [119] pusharglist 1 ........................... <tText.line[1]>
+  [121] extcall 318 ............................. <length(tText.line[1])>
+  [124] setlocal 1 .............................. tTotal = length(tText.line[1])
+  [126] getprop 1747 ............................ <pMember>
+  [129] getlocal 1 .............................. <tTotal>
+  [131] pusharglist 2 ........................... <pMember, tTotal>
+  [133] objcall 646 ............................. <pMember.charPosToLoc(tTotal)>
+  [136] getobjprop 550 .......................... <pMember.charPosToLoc(tTotal).locH>
+  [139] setlocal 2 .............................. tWidth = pMember.charPosToLoc(tTotal).locH
+  [141] getparam 1 .............................. <tText>
+  [143] pushsymb 644 ............................ <#line>
+  [146] pusharglist 2 ........................... <tText, #line>
+  [148] objcall 23 .............................. <tText.line.count>
+  [150] pushint8 1 .............................. <1>
+  [152] gt ...................................... <tText.line.count > 1>
+  [153] jmpifz [236] ............................ if tText.line.count > 1 then
+  [156] pushint8 2 .............................. <2>
+  [158] setlocal 3
+  [160] getlocal 3
+  [162] getparam 1 .............................. <tText>
+  [164] pushsymb 644 ............................ <#line>
+  [167] pusharglist 2 ........................... <tText, #line>
+  [169] objcall 23 .............................. <tText.line.count>
+  [171] lteq
+  [172] jmpifz [236] ............................ repeat with i = 2 to tText.line.count
+  [175] getlocal 1 .............................. <tTotal>
+  [177] getparam 1 .............................. <tText>
+  [179] pushsymb 644 ............................ <#line>
+  [182] getlocal 3 .............................. <i>
+  [184] pusharglist 3 ........................... <tText, #line, i>
+  [186] objcall 315 ............................. <tText.line[i]>
+  [189] pusharglist 1 ........................... <tText.line[i]>
+  [191] extcall 318 ............................. <length(tText.line[i])>
+  [194] add ..................................... <tTotal + length(tText.line[i])>
+  [195] pushint8 1 .............................. <1>
+  [197] add ..................................... <tTotal + length(tText.line[i]) + 1>
+  [198] setlocal 1 .............................. tTotal = tTotal + length(tText.line[i]) + 1
+  [200] getprop 1747 ............................ <pMember>
+  [203] getlocal 1 .............................. <tTotal>
+  [205] pusharglist 2 ........................... <pMember, tTotal>
+  [207] objcall 646 ............................. <pMember.charPosToLoc(tTotal)>
+  [210] getobjprop 550 .......................... <pMember.charPosToLoc(tTotal).locH>
+  [213] setlocal 4 .............................. tNext = pMember.charPosToLoc(tTotal).locH
+  [215] getlocal 4 .............................. <tNext>
+  [217] getlocal 2 .............................. <tWidth>
+  [219] gt ...................................... <tNext > tWidth>
+  [220] jmpifz [227] ............................ if tNext > tWidth then
+  [223] getlocal 4 .............................. <tNext>
+  [225] setlocal 2 .............................. tWidth = tNext
+  [227] pushint8 1
+  [229] getlocal 3
+  [231] add
+  [232] setlocal 3
+  [234] endrepeat [160]
+  [236] getlocal 2 .............................. <tWidth>
+  [238] getprop 1747 ............................ <pMember>
+  [241] getobjprop 642 .......................... <pMember.fontSize>
+  [244] add ..................................... <tWidth + pMember.fontSize>
+  [245] setlocal 2 .............................. tWidth = tWidth + pMember.fontSize
+  [247] getprop 1747 ............................ <pMember>
+  [250] pushzero ................................ <0>
+  [251] pushzero ................................ <0>
+  [252] getlocal 2 .............................. <tWidth>
+  [254] getprop 1747 ............................ <pMember>
+  [257] getobjprop 45 ........................... <pMember.height>
+  [259] pusharglist 4 ........................... <0, 0, tWidth, pMember.height>
+  [261] extcall 601 ............................. <rect(0, 0, tWidth, pMember.height)>
+  [264] setobjprop 601 .......................... pMember.rect = rect(0, 0, tWidth, pMember.height)
+  [267] getprop 1747 ............................ <pMember>
+  [270] getlocal 0 .............................. <tAlignment>
+  [272] setobjprop 517 .......................... pMember.alignment = tAlignment
+  [275] jmp [301]
+  [278] getprop 1747 ............................ <pMember>
+  [281] getobjprop 44 ........................... <pMember.width>
+  [283] getprop 1879 ............................ <pTxtRect>
+  [286] getobjprop 44 ........................... <pTxtRect.width>
+  [288] nteq .................................... <pMember.width <> pTxtRect.width>
+  [289] jmpifz [301] ............................ if pMember.width <> pTxtRect.width then
+  [292] getprop 1747 ............................ <pMember>
+  [295] getprop 1879 ............................ <pTxtRect>
+  [298] setobjprop 601 .......................... pMember.rect = pTxtRect
+  [301] pushsymb 1737 ........................... <#invalidateCrapFixRegion>
+  [304] pusharglistnoret 1 ...................... <#invalidateCrapFixRegion>
+  [306] extcall 384 ............................. executeMessage(#invalidateCrapFixRegion)
+  [309] getprop 1733 ............................ <pTextRenderMode>
+  [312] pushint8 1 .............................. <1>
+  [314] eq ...................................... <pTextRenderMode = 1>
+  [315] jmpifz [329] ............................ if pTextRenderMode = 1 then / else
+  [318] getprop 1747 ............................ <pMember>
+  [321] getobjprop 546 .......................... <pMember.image>
+  [324] setlocal 5 .............................. tImage = pMember.image
+  [326] jmp [363]
+  [329] getprop 1733 ............................ <pTextRenderMode>
+  [332] pushint8 2 .............................. <2>
+  [334] eq ...................................... <pTextRenderMode = 2>
+  [335] jmpifz [350] ............................ if pTextRenderMode = 2 then / else
+  [338] getparam 0 .............................. <me>
+  [340] pusharglist 1 ........................... <me>
+  [342] objcall 1877 ............................ <me.fakeAlphaRender()>
+  [345] setlocal 5 .............................. tImage = me.fakeAlphaRender()
+  [347] jmp [363]
+  [350] pushint8 1 .............................. <1>
+  [352] pushint8 1 .............................. <1>
+  [354] pushint8 32 ............................. <32>
+  [356] pusharglist 3 ........................... <1, 1, 32>
+  [358] extcall 546 ............................. <image(1, 1, 32)>
+  [361] setlocal 5 .............................. tImage = image(1, 1, 32)
+  [363] getprop 701 ............................. <pDontProfile>
+  [366] not ..................................... <not pDontProfile>
+  [367] jmpifz [376] ............................ if not pDontProfile then
+  [370] pushcons 5 .............................. <"Writer::render">
+  [372] pusharglistnoret 1 ...................... <"Writer::render">
+  [374] extcall 72 .............................. finishProfilingTask("Writer::render")
+  [376] getlocal 5 .............................. <tImage>
+  [378] pusharglistnoret 1 ...................... <tImage>
+  [380] extcall 26 .............................. return tImage
+  [382] ret
+end
+
+on renderHTML me, tHtml, tRect
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] not ..................................... <not pDontProfile>
+  [  4] jmpifz [ 13] ............................ if not pDontProfile then
+  [  7] pushcons 7 .............................. <"Writer::renderHTML">
+  [  9] pusharglistnoret 1 ...................... <"Writer::renderHTML">
+  [ 11] extcall 69 .............................. startProfilingTask("Writer::renderHTML")
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pusharglist 1 ........................... <me>
+  [ 17] objcall 1728 ............................ <me.getFont()>
+  [ 20] setlocal 0 .............................. tFont = me.getFont()
+  [ 22] getprop 1747 ............................ <pMember>
+  [ 25] getparam 1 .............................. <tHtml>
+  [ 27] setobjprop 1886 ......................... pMember.html = tHtml
+  [ 30] getparam 2 .............................. <tRect>
+  [ 32] getobjprop 499 .......................... <tRect.ilk>
+  [ 35] pushsymb 601 ............................ <#rect>
+  [ 38] eq ...................................... <tRect.ilk = #rect>
+  [ 39] jmpifz [ 66] ............................ if tRect.ilk = #rect then / else
+  [ 42] getprop 1747 ............................ <pMember>
+  [ 45] getobjprop 44 ........................... <pMember.width>
+  [ 47] getparam 2 .............................. <tRect>
+  [ 49] getobjprop 44 ........................... <tRect.width>
+  [ 51] nteq .................................... <pMember.width <> tRect.width>
+  [ 52] jmpifz [ 63] ............................ if pMember.width <> tRect.width then
+  [ 55] getprop 1747 ............................ <pMember>
+  [ 58] getparam 2 .............................. <tRect>
+  [ 60] setobjprop 601 .......................... pMember.rect = tRect
+  [ 63] jmp [312]
+  [ 66] getprop 1879 ............................ <pTxtRect>
+  [ 69] pusharglist 1 ........................... <pTxtRect>
+  [ 71] extcall 21 .............................. <voidp(pTxtRect)>
+  [ 73] jmpifz [289] ............................ if voidp(pTxtRect) then / else
+  [ 76] getprop 1747 ............................ <pMember>
+  [ 79] getobjprop 517 .......................... <pMember.alignment>
+  [ 82] setlocal 1 .............................. tAlignment = pMember.alignment
+  [ 84] getprop 1747 ............................ <pMember>
+  [ 87] pushsymb 511 ............................ <#left>
+  [ 90] setobjprop 517 .......................... pMember.alignment = #left
+  [ 93] getprop 1747 ............................ <pMember>
+  [ 96] getprop 1878 ............................ <pDefRect>
+  [ 99] setobjprop 601 .......................... pMember.rect = pDefRect
+  [102] getprop 1747 ............................ <pMember>
+  [105] getchainedprop 560 ...................... <pMember.text>
+  [108] pushsymb 644 ............................ <#line>
+  [111] pushint8 1 .............................. <1>
+  [113] pusharglist 3 ........................... <pMember.text, #line, 1>
+  [115] objcall 315 ............................. <pMember.text.line[1]>
+  [118] pusharglist 1 ........................... <pMember.text.line[1]>
+  [120] extcall 318 ............................. <length(pMember.text.line[1])>
+  [123] setlocal 2 .............................. tTotal = length(pMember.text.line[1])
+  [125] getprop 1747 ............................ <pMember>
+  [128] getlocal 2 .............................. <tTotal>
+  [130] pusharglist 2 ........................... <pMember, tTotal>
+  [132] objcall 646 ............................. <pMember.charPosToLoc(tTotal)>
+  [135] getobjprop 550 .......................... <pMember.charPosToLoc(tTotal).locH>
+  [138] setlocal 3 .............................. tWidth = pMember.charPosToLoc(tTotal).locH
+  [140] getprop 1747 ............................ <pMember>
+  [143] getchainedprop 560 ...................... <pMember.text>
+  [146] pushsymb 644 ............................ <#line>
+  [149] pusharglist 2 ........................... <pMember.text, #line>
+  [151] objcall 23 .............................. <pMember.text.line.count>
+  [153] pushint8 1 .............................. <1>
+  [155] gt ...................................... <pMember.text.line.count > 1>
+  [156] jmpifz [247] ............................ if pMember.text.line.count > 1 then
+  [159] pushint8 2 .............................. <2>
+  [161] setlocal 4
+  [163] getlocal 4
+  [165] getprop 1747 ............................ <pMember>
+  [168] getchainedprop 560 ...................... <pMember.text>
+  [171] pushsymb 644 ............................ <#line>
+  [174] pusharglist 2 ........................... <pMember.text, #line>
+  [176] objcall 23 .............................. <pMember.text.line.count>
+  [178] lteq
+  [179] jmpifz [247] ............................ repeat with i = 2 to pMember.text.line.count
+  [182] getlocal 2 .............................. <tTotal>
+  [184] getprop 1747 ............................ <pMember>
+  [187] getchainedprop 560 ...................... <pMember.text>
+  [190] pushsymb 644 ............................ <#line>
+  [193] getlocal 4 .............................. <i>
+  [195] pusharglist 3 ........................... <pMember.text, #line, i>
+  [197] objcall 315 ............................. <pMember.text.line[i]>
+  [200] pusharglist 1 ........................... <pMember.text.line[i]>
+  [202] extcall 318 ............................. <length(pMember.text.line[i])>
+  [205] add ..................................... <tTotal + length(pMember.text.line[i])>
+  [206] pushint8 1 .............................. <1>
+  [208] add ..................................... <tTotal + length(pMember.text.line[i]) + 1>
+  [209] setlocal 2 .............................. tTotal = tTotal + length(pMember.text.line[i]) + 1
+  [211] getprop 1747 ............................ <pMember>
+  [214] getlocal 2 .............................. <tTotal>
+  [216] pusharglist 2 ........................... <pMember, tTotal>
+  [218] objcall 646 ............................. <pMember.charPosToLoc(tTotal)>
+  [221] getobjprop 550 .......................... <pMember.charPosToLoc(tTotal).locH>
+  [224] setlocal 5 .............................. tNext = pMember.charPosToLoc(tTotal).locH
+  [226] getlocal 5 .............................. <tNext>
+  [228] getlocal 3 .............................. <tWidth>
+  [230] gt ...................................... <tNext > tWidth>
+  [231] jmpifz [238] ............................ if tNext > tWidth then
+  [234] getlocal 5 .............................. <tNext>
+  [236] setlocal 3 .............................. tWidth = tNext
+  [238] pushint8 1
+  [240] getlocal 4
+  [242] add
+  [243] setlocal 4
+  [245] endrepeat [163]
+  [247] getlocal 3 .............................. <tWidth>
+  [249] getprop 1747 ............................ <pMember>
+  [252] getobjprop 642 .......................... <pMember.fontSize>
+  [255] add ..................................... <tWidth + pMember.fontSize>
+  [256] setlocal 3 .............................. tWidth = tWidth + pMember.fontSize
+  [258] getprop 1747 ............................ <pMember>
+  [261] pushzero ................................ <0>
+  [262] pushzero ................................ <0>
+  [263] getlocal 3 .............................. <tWidth>
+  [265] getprop 1747 ............................ <pMember>
+  [268] getobjprop 45 ........................... <pMember.height>
+  [270] pusharglist 4 ........................... <0, 0, tWidth, pMember.height>
+  [272] extcall 601 ............................. <rect(0, 0, tWidth, pMember.height)>
+  [275] setobjprop 601 .......................... pMember.rect = rect(0, 0, tWidth, pMember.height)
+  [278] getprop 1747 ............................ <pMember>
+  [281] getlocal 1 .............................. <tAlignment>
+  [283] setobjprop 517 .......................... pMember.alignment = tAlignment
+  [286] jmp [312]
+  [289] getprop 1747 ............................ <pMember>
+  [292] getobjprop 44 ........................... <pMember.width>
+  [294] getprop 1879 ............................ <pTxtRect>
+  [297] getobjprop 44 ........................... <pTxtRect.width>
+  [299] nteq .................................... <pMember.width <> pTxtRect.width>
+  [300] jmpifz [312] ............................ if pMember.width <> pTxtRect.width then
+  [303] getprop 1747 ............................ <pMember>
+  [306] getprop 1879 ............................ <pTxtRect>
+  [309] setobjprop 601 .......................... pMember.rect = pTxtRect
+  [312] getparam 0 .............................. <me>
+  [314] getlocal 0 .............................. <tFont>
+  [316] pusharglistnoret 2 ...................... <me, tFont>
+  [318] objcall 1218 ............................ me.setFont(tFont)
+  [321] getprop 1733 ............................ <pTextRenderMode>
+  [324] pushint8 1 .............................. <1>
+  [326] eq ...................................... <pTextRenderMode = 1>
+  [327] jmpifz [341] ............................ if pTextRenderMode = 1 then / else
+  [330] getprop 1747 ............................ <pMember>
+  [333] getobjprop 546 .......................... <pMember.image>
+  [336] setlocal 6 .............................. tImage = pMember.image
+  [338] jmp [375]
+  [341] getprop 1733 ............................ <pTextRenderMode>
+  [344] pushint8 2 .............................. <2>
+  [346] eq ...................................... <pTextRenderMode = 2>
+  [347] jmpifz [362] ............................ if pTextRenderMode = 2 then / else
+  [350] getparam 0 .............................. <me>
+  [352] pusharglist 1 ........................... <me>
+  [354] objcall 1877 ............................ <me.fakeAlphaRender()>
+  [357] setlocal 6 .............................. tImage = me.fakeAlphaRender()
+  [359] jmp [375]
+  [362] pushint8 1 .............................. <1>
+  [364] pushint8 1 .............................. <1>
+  [366] pushint8 32 ............................. <32>
+  [368] pusharglist 3 ........................... <1, 1, 32>
+  [370] extcall 546 ............................. <image(1, 1, 32)>
+  [373] setlocal 6 .............................. tImage = image(1, 1, 32)
+  [375] getprop 701 ............................. <pDontProfile>
+  [378] not ..................................... <not pDontProfile>
+  [379] jmpifz [388] ............................ if not pDontProfile then
+  [382] pushcons 7 .............................. <"Writer::renderHTML">
+  [384] pusharglistnoret 1 ...................... <"Writer::renderHTML">
+  [386] extcall 72 .............................. finishProfilingTask("Writer::renderHTML")
+  [388] getlocal 6 .............................. <tImage>
+  [390] pusharglistnoret 1 ...................... <tImage>
+  [392] extcall 26 .............................. return tImage
+  [394] ret
+end
+
+on setFont me, tStruct
+  [  0] getprop 701 ............................. <pDontProfile>
+  [  3] not ..................................... <not pDontProfile>
+  [  4] jmpifz [ 13] ............................ if not pDontProfile then
+  [  7] pushcons 8 .............................. <"Writer::setFont">
+  [  9] pusharglistnoret 1 ...................... <"Writer::setFont">
+  [ 11] extcall 69 .............................. startProfilingTask("Writer::setFont")
+  [ 13] getparam 1 .............................. <tStruct>
+  [ 15] getobjprop 499 .......................... <tStruct.ilk>
+  [ 18] pushsymb 1217 ........................... <#struct>
+  [ 21] nteq .................................... <tStruct.ilk <> #struct>
+  [ 22] jmpifz [ 42] ............................ if tStruct.ilk <> #struct then
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pushcons 9 .............................. <"Font struct expected!">
+  [ 29] pushsymb 1218 ........................... <#setFont>
+  [ 32] pushsymb 41 ............................. <#major>
+  [ 34] pusharglist 4 ........................... <me, "Font struct expected!", #setFont, #major>
+  [ 36] extcall 40 .............................. <error(me, "Font struct expected!", #setFont, #major)>
+  [ 38] pusharglistnoret 1 ...................... <error(me, "Font struct expected!", #setFont, #major)>
+  [ 40] extcall 26 .............................. return error(me, "Font struct expected!", #setFont, #major)
+  [ 42] getprop 1747 ............................ <pMember>
+  [ 45] getobjprop 640 .......................... <pMember.font>
+  [ 48] getparam 1 .............................. <tStruct>
+  [ 50] pushsymb 640 ............................ <#font>
+  [ 53] pusharglist 2 ........................... <tStruct, #font>
+  [ 55] objcall 32 .............................. <tStruct.getaProp(#font)>
+  [ 57] nteq .................................... <pMember.font <> tStruct.getaProp(#font)>
+  [ 58] jmpifz [ 76] ............................ if pMember.font <> tStruct.getaProp(#font) then
+  [ 61] getprop 1747 ............................ <pMember>
+  [ 64] getparam 1 .............................. <tStruct>
+  [ 66] pushsymb 640 ............................ <#font>
+  [ 69] pusharglist 2 ........................... <tStruct, #font>
+  [ 71] objcall 32 .............................. <tStruct.getaProp(#font)>
+  [ 73] setobjprop 640 .......................... pMember.font = tStruct.getaProp(#font)
+  [ 76] getprop 1747 ............................ <pMember>
+  [ 79] getobjprop 642 .......................... <pMember.fontSize>
+  [ 82] getparam 1 .............................. <tStruct>
+  [ 84] pushsymb 642 ............................ <#fontSize>
+  [ 87] pusharglist 2 ........................... <tStruct, #fontSize>
+  [ 89] objcall 32 .............................. <tStruct.getaProp(#fontSize)>
+  [ 91] nteq .................................... <pMember.fontSize <> tStruct.getaProp(#fontSize)>
+  [ 92] jmpifz [110] ............................ if pMember.fontSize <> tStruct.getaProp(#fontSize) then
+  [ 95] getprop 1747 ............................ <pMember>
+  [ 98] getparam 1 .............................. <tStruct>
+  [100] pushsymb 642 ............................ <#fontSize>
+  [103] pusharglist 2 ........................... <tStruct, #fontSize>
+  [105] objcall 32 .............................. <tStruct.getaProp(#fontSize)>
+  [107] setobjprop 642 .......................... pMember.fontSize = tStruct.getaProp(#fontSize)
+  [110] getprop 1747 ............................ <pMember>
+  [113] getobjprop 641 .......................... <pMember.fontStyle>
+  [116] getparam 1 .............................. <tStruct>
+  [118] pushsymb 641 ............................ <#fontStyle>
+  [121] pusharglist 2 ........................... <tStruct, #fontStyle>
+  [123] objcall 32 .............................. <tStruct.getaProp(#fontStyle)>
+  [125] nteq .................................... <pMember.fontStyle <> tStruct.getaProp(#fontStyle)>
+  [126] jmpifz [144] ............................ if pMember.fontStyle <> tStruct.getaProp(#fontStyle) then
+  [129] getprop 1747 ............................ <pMember>
+  [132] getparam 1 .............................. <tStruct>
+  [134] pushsymb 641 ............................ <#fontStyle>
+  [137] pusharglist 2 ........................... <tStruct, #fontStyle>
+  [139] objcall 32 .............................. <tStruct.getaProp(#fontStyle)>
+  [141] setobjprop 641 .......................... pMember.fontStyle = tStruct.getaProp(#fontStyle)
+  [144] getprop 1747 ............................ <pMember>
+  [147] getobjprop 643 .......................... <pMember.color>
+  [150] getparam 1 .............................. <tStruct>
+  [152] pushsymb 643 ............................ <#color>
+  [155] pusharglist 2 ........................... <tStruct, #color>
+  [157] objcall 32 .............................. <tStruct.getaProp(#color)>
+  [159] nteq .................................... <pMember.color <> tStruct.getaProp(#color)>
+  [160] jmpifz [178] ............................ if pMember.color <> tStruct.getaProp(#color) then
+  [163] getprop 1747 ............................ <pMember>
+  [166] getparam 1 .............................. <tStruct>
+  [168] pushsymb 643 ............................ <#color>
+  [171] pusharglist 2 ........................... <tStruct, #color>
+  [173] objcall 32 .............................. <tStruct.getaProp(#color)>
+  [175] setobjprop 643 .......................... pMember.color = tStruct.getaProp(#color)
+  [178] getprop 1747 ............................ <pMember>
+  [181] getobjprop 522 .......................... <pMember.fixedLineSpace>
+  [184] getprop 1747 ............................ <pMember>
+  [187] getobjprop 642 .......................... <pMember.fontSize>
+  [190] nteq .................................... <pMember.fixedLineSpace <> pMember.fontSize>
+  [191] jmpifz [206] ............................ if pMember.fixedLineSpace <> pMember.fontSize then
+  [194] getprop 1747 ............................ <pMember>
+  [197] getprop 1747 ............................ <pMember>
+  [200] getobjprop 642 .......................... <pMember.fontSize>
+  [203] setobjprop 522 .......................... pMember.fixedLineSpace = pMember.fontSize
+  [206] getprop 1747 ............................ <pMember>
+  [209] getobjprop 642 .......................... <pMember.fontSize>
+  [212] getprop 1747 ............................ <pMember>
+  [215] getobjprop 1882 ......................... <pMember.topSpacing>
+  [218] add ..................................... <pMember.fontSize + pMember.topSpacing>
+  [219] setlocal 0 .............................. tLineHeight = pMember.fontSize + pMember.topSpacing
+  [221] getlocal 0 .............................. <tLineHeight>
+  [223] getparam 1 .............................. <tStruct>
+  [225] pushsymb 1600 ........................... <#lineHeight>
+  [228] pusharglist 2 ........................... <tStruct, #lineHeight>
+  [230] objcall 32 .............................. <tStruct.getaProp(#lineHeight)>
+  [232] nteq .................................... <tLineHeight <> tStruct.getaProp(#lineHeight)>
+  [233] jmpifz [258] ............................ if tLineHeight <> tStruct.getaProp(#lineHeight) then
+  [236] getprop 1747 ............................ <pMember>
+  [239] getparam 1 .............................. <tStruct>
+  [241] pushsymb 1600 ........................... <#lineHeight>
+  [244] pusharglist 2 ........................... <tStruct, #lineHeight>
+  [246] objcall 32 .............................. <tStruct.getaProp(#lineHeight)>
+  [248] getprop 1747 ............................ <pMember>
+  [251] getobjprop 642 .......................... <pMember.fontSize>
+  [254] sub ..................................... <tStruct.getaProp(#lineHeight) - pMember.fontSize>
+  [255] setobjprop 1882 ......................... pMember.topSpacing = tStruct.getaProp(#lineHeight) - pMember.fontSize
+  [258] pushsymb 1737 ........................... <#invalidateCrapFixRegion>
+  [261] pusharglistnoret 1 ...................... <#invalidateCrapFixRegion>
+  [263] extcall 384 ............................. executeMessage(#invalidateCrapFixRegion)
+  [266] getprop 701 ............................. <pDontProfile>
+  [269] not ..................................... <not pDontProfile>
+  [270] jmpifz [279] ............................ if not pDontProfile then
+  [273] pushcons 8 .............................. <"Writer::setFont">
+  [275] pusharglistnoret 1 ...................... <"Writer::setFont">
+  [277] extcall 72 .............................. finishProfilingTask("Writer::setFont")
+  [279] pushint8 1 .............................. <1>
+  [281] pusharglistnoret 1 ...................... <1>
+  [283] extcall 26 .............................. return 1
+  [285] ret
+end
+
+on getFont me
+  [  0] getprop 1880 ............................ <pFntStru>
+  [  3] pusharglist 1 ........................... <pFntStru>
+  [  5] extcall 21 .............................. <voidp(pFntStru)>
+  [  7] jmpifz [ 20] ............................ if voidp(pFntStru) then
+  [ 10] pushcons 10 ............................. <"struct.font.empty">
+  [ 12] pusharglist 1 ........................... <"struct.font.empty">
+  [ 14] extcall 403 ............................. <getStructVariable("struct.font.empty")>
+  [ 17] setprop 1880 ............................ pFntStru = getStructVariable("struct.font.empty")
+  [ 20] getprop 1880 ............................ <pFntStru>
+  [ 23] pushsymb 640 ............................ <#font>
+  [ 26] getprop 1747 ............................ <pMember>
+  [ 29] getobjprop 640 .......................... <pMember.font>
+  [ 32] pusharglistnoret 3 ...................... <pFntStru, #font, pMember.font>
+  [ 34] objcall 141 ............................. pFntStru.setaProp(#font, pMember.font)
+  [ 36] getprop 1880 ............................ <pFntStru>
+  [ 39] pushsymb 641 ............................ <#fontStyle>
+  [ 42] getprop 1747 ............................ <pMember>
+  [ 45] getobjprop 641 .......................... <pMember.fontStyle>
+  [ 48] pusharglistnoret 3 ...................... <pFntStru, #fontStyle, pMember.fontStyle>
+  [ 50] objcall 141 ............................. pFntStru.setaProp(#fontStyle, pMember.fontStyle)
+  [ 52] getprop 1880 ............................ <pFntStru>
+  [ 55] pushsymb 642 ............................ <#fontSize>
+  [ 58] getprop 1747 ............................ <pMember>
+  [ 61] getobjprop 642 .......................... <pMember.fontSize>
+  [ 64] pusharglistnoret 3 ...................... <pFntStru, #fontSize, pMember.fontSize>
+  [ 66] objcall 141 ............................. pFntStru.setaProp(#fontSize, pMember.fontSize)
+  [ 68] getprop 1880 ............................ <pFntStru>
+  [ 71] pushsymb 643 ............................ <#color>
+  [ 74] getprop 1747 ............................ <pMember>
+  [ 77] getobjprop 643 .......................... <pMember.color>
+  [ 80] pusharglistnoret 3 ...................... <pFntStru, #color, pMember.color>
+  [ 82] objcall 141 ............................. pFntStru.setaProp(#color, pMember.color)
+  [ 84] getprop 1747 ............................ <pMember>
+  [ 87] getobjprop 642 .......................... <pMember.fontSize>
+  [ 90] getprop 1747 ............................ <pMember>
+  [ 93] getobjprop 1882 ......................... <pMember.topSpacing>
+  [ 96] add ..................................... <pMember.fontSize + pMember.topSpacing>
+  [ 97] setlocal 0 .............................. tLineHeight = pMember.fontSize + pMember.topSpacing
+  [ 99] getprop 1880 ............................ <pFntStru>
+  [102] pushsymb 1600 ........................... <#lineHeight>
+  [105] getlocal 0 .............................. <tLineHeight>
+  [107] pusharglistnoret 3 ...................... <pFntStru, #lineHeight, tLineHeight>
+  [109] objcall 141 ............................. pFntStru.setaProp(#lineHeight, tLineHeight)
+  [111] getprop 1880 ............................ <pFntStru>
+  [114] pusharglistnoret 1 ...................... <pFntStru>
+  [116] extcall 26 .............................. return pFntStru
+  [118] ret
+end
+
+on setProperty me, tKey, tValue
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tProps = [:]
+  [  5] getlocal 0 .............................. <tProps>
+  [  7] getparam 1 .............................. <tKey>
+  [  9] getparam 2 .............................. <tValue>
+  [ 11] pusharglistnoret 3 ...................... <tProps, tKey, tValue>
+  [ 13] objcall 141 ............................. tProps.setaProp(tKey, tValue)
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getlocal 0 .............................. <tProps>
+  [ 19] pusharglist 2 ........................... <me, tProps>
+  [ 21] objcall 479 ............................. <me.define(tProps)>
+  [ 24] pusharglistnoret 1 ...................... <me.define(tProps)>
+  [ 26] extcall 26 .............................. return me.define(tProps)
+  [ 28] ret
+end
+
+on fakeAlphaRender me
+  [  0] getprop 1747 ............................ <pMember>
+  [  3] getobjprop 643 .......................... <pMember.color>
+  [  6] setlocal 0 .............................. tColorWas = pMember.color
+  [  8] getprop 1747 ............................ <pMember>
+  [ 11] getobjprop 1488 ......................... <pMember.bgColor>
+  [ 14] setlocal 1 .............................. tBgColorWas = pMember.bgColor
+  [ 16] getprop 1734 ............................ <pUnderliningDisabled>
+  [ 19] jmpifz [ 66] ............................ if pUnderliningDisabled then
+  [ 22] getprop 1747 ............................ <pMember>
+  [ 25] getobjprop 641 .......................... <pMember.fontStyle>
+  [ 28] pusharglist 1 ........................... <pMember.fontStyle>
+  [ 30] extcall 55 .............................. <listp(pMember.fontStyle)>
+  [ 32] jmpifz [ 66] ............................ if listp(pMember.fontStyle) then
+  [ 35] getprop 1747 ............................ <pMember>
+  [ 38] getchainedprop 641 ...................... <pMember.fontStyle>
+  [ 41] pushsymb 1739 ........................... <#underline>
+  [ 44] pusharglist 2 ........................... <pMember.fontStyle, #underline>
+  [ 46] objcall 563 ............................. <pMember.fontStyle.getPos(#underline)>
+  [ 49] pushzero ................................ <0>
+  [ 50] nteq .................................... <pMember.fontStyle.getPos(#underline) <> 0>
+  [ 51] jmpifz [ 66] ............................ if pMember.fontStyle.getPos(#underline) <> 0 then
+  [ 54] getprop 1747 ............................ <pMember>
+  [ 57] pushsymb 1740 ........................... <#plain>
+  [ 60] pusharglist 1 ........................... <[#plain]>
+  [ 62] pushlist ................................ <[#plain]>
+  [ 63] setobjprop 641 .......................... pMember.fontStyle = [#plain]
+  [ 66] getprop 1747 ............................ <pMember>
+  [ 69] pushzero ................................ <0>
+  [ 70] pushzero ................................ <0>
+  [ 71] pushzero ................................ <0>
+  [ 72] pusharglist 3 ........................... <0, 0, 0>
+  [ 74] extcall 622 ............................. <rgb(0, 0, 0)>
+  [ 77] setobjprop 643 .......................... pMember.color = rgb(0, 0, 0)
+  [ 80] getprop 1747 ............................ <pMember>
+  [ 83] pushint16 255 ........................... <255>
+  [ 86] pushint16 255 ........................... <255>
+  [ 89] pushint16 255 ........................... <255>
+  [ 92] pusharglist 3 ........................... <255, 255, 255>
+  [ 94] extcall 622 ............................. <rgb(255, 255, 255)>
+  [ 97] setobjprop 1488 ......................... pMember.bgColor = rgb(255, 255, 255)
+  [100] getprop 1747 ............................ <pMember>
+  [103] getobjprop 44 ........................... <pMember.width>
+  [105] getprop 1747 ............................ <pMember>
+  [108] getobjprop 45 ........................... <pMember.height>
+  [110] pushint8 8 .............................. <8>
+  [112] pusharglist 3 ........................... <pMember.width, pMember.height, 8>
+  [114] extcall 546 ............................. <image(pMember.width, pMember.height, 8)>
+  [117] setlocal 2 .............................. tFakeAlpha = image(pMember.width, pMember.height, 8)
+  [119] getlocal 2 .............................. <tFakeAlpha>
+  [121] getprop 1747 ............................ <pMember>
+  [124] getobjprop 546 .......................... <pMember.image>
+  [127] getprop 1747 ............................ <pMember>
+  [130] getobjprop 601 .......................... <pMember.rect>
+  [133] getlocal 2 .............................. <tFakeAlpha>
+  [135] getobjprop 601 .......................... <tFakeAlpha.rect>
+  [138] pushsymb 606 ............................ <#ink>
+  [141] pushint8 8 .............................. <8>
+  [143] pusharglist 2 ........................... <[#ink: 8]>
+  [145] pushproplist ............................ <[#ink: 8]>
+  [146] pusharglistnoret 5 ...................... <tFakeAlpha, pMember.image, pMember.rect, tFakeAlpha.rect, [#ink: 8]>
+  [148] objcall 602 ............................. tFakeAlpha.copyPixels(pMember.image, pMember.rect, tFakeAlpha.rect, [#ink: 8])
+  [151] getprop 1747 ............................ <pMember>
+  [154] getobjprop 44 ........................... <pMember.width>
+  [156] getprop 1747 ............................ <pMember>
+  [159] getobjprop 45 ........................... <pMember.height>
+  [161] pushint8 32 ............................. <32>
+  [163] pusharglist 3 ........................... <pMember.width, pMember.height, 32>
+  [165] extcall 546 ............................. <image(pMember.width, pMember.height, 32)>
+  [168] setlocal 3 .............................. tFakeSrc = image(pMember.width, pMember.height, 32)
+  [170] getlocal 3 .............................. <tFakeSrc>
+  [172] getlocal 3 .............................. <tFakeSrc>
+  [174] getobjprop 601 .......................... <tFakeSrc.rect>
+  [177] pushsymb 643 ............................ <#color>
+  [180] getlocal 0 .............................. <tColorWas>
+  [182] pushsymb 1741 ........................... <#shape>
+  [185] pushsymb 601 ............................ <#rect>
+  [188] pusharglist 4 ........................... <[#color: tColorWas, #shape: #rect]>
+  [190] pushproplist ............................ <[#color: tColorWas, #shape: #rect]>
+  [191] pusharglistnoret 3 ...................... <tFakeSrc, tFakeSrc.rect, [#color: tColorWas, #shape: #rect]>
+  [193] objcall 1724 ............................ tFakeSrc.fill(tFakeSrc.rect, [#color: tColorWas, #shape: #rect])
+  [196] getprop 1747 ............................ <pMember>
+  [199] getobjprop 44 ........................... <pMember.width>
+  [201] getprop 1747 ............................ <pMember>
+  [204] getobjprop 45 ........................... <pMember.height>
+  [206] pushint8 32 ............................. <32>
+  [208] pusharglist 3 ........................... <pMember.width, pMember.height, 32>
+  [210] extcall 546 ............................. <image(pMember.width, pMember.height, 32)>
+  [213] setlocal 4 .............................. tOut = image(pMember.width, pMember.height, 32)
+  [215] getlocal 4 .............................. <tOut>
+  [217] getlocal 3 .............................. <tFakeSrc>
+  [219] getlocal 4 .............................. <tOut>
+  [221] getobjprop 601 .......................... <tOut.rect>
+  [224] getlocal 4 .............................. <tOut>
+  [226] getobjprop 601 .......................... <tOut.rect>
+  [229] pushsymb 603 ............................ <#maskImage>
+  [232] getlocal 2 .............................. <tFakeAlpha>
+  [234] pusharglist 2 ........................... <[#maskImage: tFakeAlpha]>
+  [236] pushproplist ............................ <[#maskImage: tFakeAlpha]>
+  [237] pusharglistnoret 5 ...................... <tOut, tFakeSrc, tOut.rect, tOut.rect, [#maskImage: tFakeAlpha]>
+  [239] objcall 602 ............................. tOut.copyPixels(tFakeSrc, tOut.rect, tOut.rect, [#maskImage: tFakeAlpha])
+  [242] getlocal 4 .............................. <tOut>
+  [244] pushint8 1 .............................. <1>
+  [246] setobjprop 1889 ......................... tOut.useAlpha = 1
+  [249] getlocal 4 .............................. <tOut>
+  [251] getlocal 2 .............................. <tFakeAlpha>
+  [253] pusharglistnoret 2 ...................... <tOut, tFakeAlpha>
+  [255] objcall 1890 ............................ tOut.setAlpha(tFakeAlpha)
+  [258] getprop 1747 ............................ <pMember>
+  [261] getlocal 0 .............................. <tColorWas>
+  [263] setobjprop 643 .......................... pMember.color = tColorWas
+  [266] getprop 1747 ............................ <pMember>
+  [269] getlocal 1 .............................. <tBgColorWas>
+  [271] setobjprop 1488 ......................... pMember.bgColor = tBgColorWas
+  [274] getlocal 4 .............................. <tOut>
+  [276] pusharglistnoret 1 ...................... <tOut>
+  [278] extcall 26 .............................. return tOut
+  [280] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

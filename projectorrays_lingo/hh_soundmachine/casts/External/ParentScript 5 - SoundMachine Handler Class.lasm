@@ -1,0 +1,829 @@
+on construct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] pusharglist 2 ........................... <me, 1>
+  [  6] objcall 587 ............................. <me.regMsgList(1)>
+  [  9] pusharglistnoret 1 ...................... <me.regMsgList(1)>
+  [ 11] extcall 142 ............................. return me.regMsgList(1)
+  [ 13] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] pusharglist 2 ........................... <me, 0>
+  [  5] objcall 587 ............................. <me.regMsgList(0)>
+  [  8] pusharglistnoret 1 ...................... <me.regMsgList(0)>
+  [ 10] extcall 142 ............................. return me.regMsgList(0)
+  [ 12] ret
+end
+
+on handle_song_info me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 338 ...................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 10] setlocal 0 .............................. tSongID = tMsg.connection.GetIntFrom()
+  [ 12] getparam 1 .............................. <tMsg>
+  [ 14] getchainedprop 338 ...................... <tMsg.connection>
+  [ 17] pusharglist 1 ........................... <tMsg.connection>
+  [ 19] objcall 340 ............................. <tMsg.connection.GetStrFrom()>
+  [ 22] setlocal 1 .............................. tName = tMsg.connection.GetStrFrom()
+  [ 24] getlocal 1 .............................. <tName>
+  [ 26] pushzero ................................ <0>
+  [ 27] pusharglist 2 ........................... <tName, 0>
+  [ 29] extcall 341 ............................. <convertSpecialChars(tName, 0)>
+  [ 32] setlocal 1 .............................. tName = convertSpecialChars(tName, 0)
+  [ 34] pusharglist 0 ........................... <[]>
+  [ 36] pushlist ................................ <[]>
+  [ 37] setlocal 2 .............................. tdata = []
+  [ 39] getparam 1 .............................. <tMsg>
+  [ 41] getchainedprop 338 ...................... <tMsg.connection>
+  [ 44] pusharglist 1 ........................... <tMsg.connection>
+  [ 46] objcall 340 ............................. <tMsg.connection.GetStrFrom()>
+  [ 49] setlocal 3 .............................. tStr = tMsg.connection.GetStrFrom()
+  [ 51] getmovieprop 404 ........................ <the itemDelimiter>
+  [ 54] setlocal 4 .............................. tDelim = the itemDelimiter
+  [ 56] pushcons 0 .............................. <":">
+  [ 58] setmovieprop 404 ........................ the itemDelimiter = ":"
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] setlocal 5
+  [ 65] getlocal 5
+  [ 67] getlocal 3 .............................. <tStr>
+  [ 69] pushsymb 406 ............................ <#item>
+  [ 72] pusharglist 2 ........................... <tStr, #item>
+  [ 74] objcall 200 ............................. <tStr.item.count>
+  [ 76] pushint8 2 .............................. <2>
+  [ 78] div ..................................... <tStr.item.count / 2>
+  [ 79] lteq
+  [ 80] jmpifz [344] ............................ repeat with i = 1 to tStr.item.count / 2
+  [ 83] getlocal 3 .............................. <tStr>
+  [ 85] pushsymb 406 ............................ <#item>
+  [ 88] pushint8 1 .............................. <1>
+  [ 90] getlocal 5 .............................. <i>
+  [ 92] pushint8 1 .............................. <1>
+  [ 94] sub ..................................... <i - 1>
+  [ 95] pushint8 2 .............................. <2>
+  [ 97] mul ..................................... <(i - 1) * 2>
+  [ 98] add ..................................... <1 + ((i - 1) * 2)>
+  [ 99] pusharglist 3 ........................... <tStr, #item, 1 + ((i - 1) * 2)>
+  [101] objcall 327 ............................. <tStr.item[1 + ((i - 1) * 2)]>
+  [104] setlocal 6 .............................. tChannelNumber = tStr.item[1 + ((i - 1) * 2)]
+  [106] getlocal 3 .............................. <tStr>
+  [108] pushsymb 406 ............................ <#item>
+  [111] pushint8 2 .............................. <2>
+  [113] getlocal 5 .............................. <i>
+  [115] pushint8 1 .............................. <1>
+  [117] sub ..................................... <i - 1>
+  [118] pushint8 2 .............................. <2>
+  [120] mul ..................................... <(i - 1) * 2>
+  [121] add ..................................... <2 + ((i - 1) * 2)>
+  [122] pusharglist 3 ........................... <tStr, #item, 2 + ((i - 1) * 2)>
+  [124] objcall 327 ............................. <tStr.item[2 + ((i - 1) * 2)]>
+  [127] setlocal 7 .............................. tChannelData = tStr.item[2 + ((i - 1) * 2)]
+  [129] getlocal 6 .............................. <tChannelNumber>
+  [131] pusharglist 1 ........................... <tChannelNumber>
+  [133] extcall 556 ............................. <value(tChannelNumber)>
+  [136] pusharglist 1 ........................... <value(tChannelNumber)>
+  [138] extcall 401 ............................. <ilk(value(tChannelNumber))>
+  [141] pushsymb 363 ............................ <#integer>
+  [144] eq ...................................... <ilk(value(tChannelNumber)) = #integer>
+  [145] jmpifz [329] ............................ if ilk(value(tChannelNumber)) = #integer then
+  [148] getlocal 6 .............................. <tChannelNumber>
+  [150] pusharglist 1 ........................... <tChannelNumber>
+  [152] extcall 556 ............................. <value(tChannelNumber)>
+  [155] setlocal 6 .............................. tChannelNumber = value(tChannelNumber)
+  [157] getlocal 6 .............................. <tChannelNumber>
+  [159] getlocal 2 .............................. <tdata>
+  [161] getobjprop 200 .......................... <tdata.count>
+  [163] pushint8 1 .............................. <1>
+  [165] add ..................................... <tdata.count + 1>
+  [166] eq ...................................... <tChannelNumber = (tdata.count + 1)>
+  [167] jmpifz [329] ............................ if tChannelNumber = (tdata.count + 1) then
+  [170] getlocal 2 .............................. <tdata>
+  [172] getlocal 6 .............................. <tChannelNumber>
+  [174] pusharglist 0 ........................... <[]>
+  [176] pushlist ................................ <[]>
+  [177] pusharglistnoret 3 ...................... <tdata, tChannelNumber, []>
+  [179] objcall 287 ............................. tdata[tChannelNumber] = []
+  [182] pushcons 1 .............................. <";">
+  [184] setmovieprop 404 ........................ the itemDelimiter = ";"
+  [187] pushint8 1 .............................. <1>
+  [189] setlocal 8
+  [191] getlocal 8
+  [193] getlocal 7 .............................. <tChannelData>
+  [195] pushsymb 406 ............................ <#item>
+  [198] pusharglist 2 ........................... <tChannelData, #item>
+  [200] objcall 200 ............................. <tChannelData.item.count>
+  [202] lteq
+  [203] jmpifz [329] ............................ repeat with j = 1 to tChannelData.item.count
+  [206] getlocal 7 .............................. <tChannelData>
+  [208] pushsymb 406 ............................ <#item>
+  [211] getlocal 8 .............................. <j>
+  [213] pusharglist 3 ........................... <tChannelData, #item, j>
+  [215] objcall 327 ............................. <tChannelData.item[j]>
+  [218] setlocal 9 .............................. tSample = tChannelData.item[j]
+  [220] pushcons 2 .............................. <",">
+  [222] setmovieprop 404 ........................ the itemDelimiter = ","
+  [225] getlocal 9 .............................. <tSample>
+  [227] pushsymb 406 ............................ <#item>
+  [230] pusharglist 2 ........................... <tSample, #item>
+  [232] objcall 200 ............................. <tSample.item.count>
+  [234] pushint8 2 .............................. <2>
+  [236] gteq .................................... <tSample.item.count >= 2>
+  [237] jmpifz [315] ............................ if tSample.item.count >= 2 then
+  [240] getlocal 9 .............................. <tSample>
+  [242] pushsymb 406 ............................ <#item>
+  [245] pushint8 1 .............................. <1>
+  [247] pusharglist 3 ........................... <tSample, #item, 1>
+  [249] objcall 327 ............................. <tSample.item[1]>
+  [252] pusharglist 1 ........................... <tSample.item[1]>
+  [254] extcall 556 ............................. <value(tSample.item[1])>
+  [257] setlocal 10 ............................. tID = value(tSample.item[1])
+  [259] getlocal 9 .............................. <tSample>
+  [261] pushsymb 406 ............................ <#item>
+  [264] pushint8 2 .............................. <2>
+  [266] pusharglist 3 ........................... <tSample, #item, 2>
+  [268] objcall 327 ............................. <tSample.item[2]>
+  [271] pusharglist 1 ........................... <tSample.item[2]>
+  [273] extcall 556 ............................. <value(tSample.item[2])>
+  [276] setlocal 11 ............................. tCount = value(tSample.item[2])
+  [278] getlocal 2 .............................. <tdata>
+  [280] getlocal 6 .............................. <tChannelNumber>
+  [282] pusharglist 2 ........................... <tdata, tChannelNumber>
+  [284] objcall 202 ............................. <tdata[tChannelNumber]>
+  [286] getlocal 2 .............................. <tdata>
+  [288] getlocal 6 .............................. <tChannelNumber>
+  [290] pusharglist 2 ........................... <tdata, tChannelNumber>
+  [292] objcall 202 ............................. <tdata[tChannelNumber]>
+  [294] getobjprop 200 .......................... <tdata[tChannelNumber].count>
+  [296] pushint8 1 .............................. <1>
+  [298] add ..................................... <tdata[tChannelNumber].count + 1>
+  [299] pushsymb 203 ............................ <#id>
+  [301] getlocal 10 ............................. <tID>
+  [303] pushsymb 208 ............................ <#length>
+  [305] getlocal 11 ............................. <tCount>
+  [307] pusharglist 4 ........................... <[#id: tID, #length: tCount]>
+  [309] pushproplist ............................ <[#id: tID, #length: tCount]>
+  [310] pusharglistnoret 3 ...................... <tdata[tChannelNumber], tdata[tChannelNumber].count + 1, [#id: tID, #length: tCount]>
+  [312] objcall 287 ............................. tdata[tChannelNumber][tdata[tChannelNumber].count + 1] = [#id: tID, #length: tCount]
+  [315] pushcons 1 .............................. <";">
+  [317] setmovieprop 404 ........................ the itemDelimiter = ";"
+  [320] pushint8 1
+  [322] getlocal 8
+  [324] add
+  [325] setlocal 8
+  [327] endrepeat [191]
+  [329] pushcons 0 .............................. <":">
+  [331] setmovieprop 404 ........................ the itemDelimiter = ":"
+  [334] pushint8 1
+  [336] getlocal 5
+  [338] add
+  [339] setlocal 5
+  [341] endrepeat [ 65]
+  [344] getlocal 4 .............................. <tDelim>
+  [346] setmovieprop 404 ........................ the itemDelimiter = tDelim
+  [349] getparam 0 .............................. <me>
+  [351] pusharglist 1 ........................... <me>
+  [353] objcall 217 ............................. <me.getComponent()>
+  [355] getlocal 2 .............................. <tdata>
+  [357] getlocal 0 .............................. <tSongID>
+  [359] getlocal 1 .............................. <tName>
+  [361] pusharglistnoret 4 ...................... <me.getComponent(), tdata, tSongID, tName>
+  [363] objcall 90 .............................. me.getComponent().parseSongData(tdata, tSongID, tName)
+  [365] ret
+end
+
+on handle_machine_sound_packages me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 338 .......................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] extcall 201 ............................. <voidp(tMsg.connection)>
+  [  9] jmpifz [ 17] ............................ if voidp(tMsg.connection) then
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 1 ...................... <0>
+  [ 15] extcall 142 ............................. return 0
+  [ 17] getparam 1 .............................. <tMsg>
+  [ 19] getchainedprop 338 ...................... <tMsg.connection>
+  [ 22] pusharglist 1 ........................... <tMsg.connection>
+  [ 24] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 27] setlocal 0 .............................. tSlotCount = tMsg.connection.GetIntFrom()
+  [ 29] getparam 1 .............................. <tMsg>
+  [ 31] getchainedprop 338 ...................... <tMsg.connection>
+  [ 34] pusharglist 1 ........................... <tMsg.connection>
+  [ 36] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 39] setlocal 1 .............................. tFilledSlots = tMsg.connection.GetIntFrom()
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pusharglist 1 ........................... <me>
+  [ 45] objcall 217 ............................. <me.getComponent()>
+  [ 47] pusharglistnoret 1 ...................... <me.getComponent()>
+  [ 49] objcall 68 .............................. me.getComponent().clearSoundSets()
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] setlocal 2
+  [ 55] getlocal 2
+  [ 57] getlocal 1 .............................. <tFilledSlots>
+  [ 59] lteq
+  [ 60] jmpifz [171] ............................ repeat with i = 1 to tFilledSlots
+  [ 63] getparam 1 .............................. <tMsg>
+  [ 65] getchainedprop 338 ...................... <tMsg.connection>
+  [ 68] pusharglist 1 ........................... <tMsg.connection>
+  [ 70] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 73] setlocal 3 .............................. tSlotIndex = tMsg.connection.GetIntFrom()
+  [ 75] getparam 1 .............................. <tMsg>
+  [ 77] getchainedprop 338 ...................... <tMsg.connection>
+  [ 80] pusharglist 1 ........................... <tMsg.connection>
+  [ 82] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 85] setlocal 4 .............................. tID = tMsg.connection.GetIntFrom()
+  [ 87] pusharglist 0 ........................... <[]>
+  [ 89] pushlist ................................ <[]>
+  [ 90] setlocal 5 .............................. tSampleList = []
+  [ 92] getparam 1 .............................. <tMsg>
+  [ 94] getchainedprop 338 ...................... <tMsg.connection>
+  [ 97] pusharglist 1 ........................... <tMsg.connection>
+  [ 99] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [102] setlocal 6 .............................. tSampleCount = tMsg.connection.GetIntFrom()
+  [104] pushint8 1 .............................. <1>
+  [106] setlocal 7
+  [108] getlocal 7
+  [110] getlocal 6 .............................. <tSampleCount>
+  [112] lteq
+  [113] jmpifz [146] ............................ repeat with j = 1 to tSampleCount
+  [116] getparam 1 .............................. <tMsg>
+  [118] getchainedprop 338 ...................... <tMsg.connection>
+  [121] pusharglist 1 ........................... <tMsg.connection>
+  [123] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [126] setlocal 8 .............................. tSampleID = tMsg.connection.GetIntFrom()
+  [128] getlocal 5 .............................. <tSampleList>
+  [130] getlocal 8 .............................. <tSampleID>
+  [132] pusharglistnoret 2 ...................... <tSampleList, tSampleID>
+  [134] objcall 343 ............................. tSampleList.add(tSampleID)
+  [137] pushint8 1
+  [139] getlocal 7
+  [141] add
+  [142] setlocal 7
+  [144] endrepeat [108]
+  [146] getparam 0 .............................. <me>
+  [148] pusharglist 1 ........................... <me>
+  [150] objcall 217 ............................. <me.getComponent()>
+  [152] getlocal 3 .............................. <tSlotIndex>
+  [154] getlocal 4 .............................. <tID>
+  [156] getlocal 5 .............................. <tSampleList>
+  [158] pusharglistnoret 4 ...................... <me.getComponent(), tSlotIndex, tID, tSampleList>
+  [160] objcall 67 .............................. me.getComponent().updateSoundSet(tSlotIndex, tID, tSampleList)
+  [162] pushint8 1
+  [164] getlocal 2
+  [166] add
+  [167] setlocal 2
+  [169] endrepeat [ 55]
+  [171] getparam 0 .............................. <me>
+  [173] pusharglist 1 ........................... <me>
+  [175] objcall 217 ............................. <me.getComponent()>
+  [177] getlocal 1 .............................. <tFilledSlots>
+  [179] pusharglistnoret 2 ...................... <me.getComponent(), tFilledSlots>
+  [181] objcall 69 .............................. me.getComponent().setSoundSetCount(tFilledSlots)
+  [183] getparam 0 .............................. <me>
+  [185] pusharglist 1 ........................... <me>
+  [187] objcall 217 ............................. <me.getComponent()>
+  [189] pusharglistnoret 1 ...................... <me.getComponent()>
+  [191] objcall 71 .............................. me.getComponent().removeSoundSetInsertLock()
+  [193] pushint8 1 .............................. <1>
+  [195] pusharglistnoret 1 ...................... <1>
+  [197] extcall 142 ............................. return 1
+  [199] ret
+end
+
+on handle_user_sound_packages me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 338 .......................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] extcall 201 ............................. <voidp(tMsg.connection)>
+  [  9] jmpifz [ 17] ............................ if voidp(tMsg.connection) then
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 1 ...................... <0>
+  [ 15] extcall 142 ............................. return 0
+  [ 17] getparam 1 .............................. <tMsg>
+  [ 19] getchainedprop 338 ...................... <tMsg.connection>
+  [ 22] pusharglist 1 ........................... <tMsg.connection>
+  [ 24] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 27] setlocal 0 .............................. tCount = tMsg.connection.GetIntFrom()
+  [ 29] pusharglist 0 ........................... <[]>
+  [ 31] pushlist ................................ <[]>
+  [ 32] setlocal 1 .............................. tList = []
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] setlocal 2
+  [ 38] getlocal 2
+  [ 40] getlocal 0 .............................. <tCount>
+  [ 42] lteq
+  [ 43] jmpifz [ 76] ............................ repeat with i = 1 to tCount
+  [ 46] getparam 1 .............................. <tMsg>
+  [ 48] getchainedprop 338 ...................... <tMsg.connection>
+  [ 51] pusharglist 1 ........................... <tMsg.connection>
+  [ 53] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 56] setlocal 3 .............................. tID = tMsg.connection.GetIntFrom()
+  [ 58] getlocal 1 .............................. <tList>
+  [ 60] getlocal 3 .............................. <tID>
+  [ 62] pusharglistnoret 2 ...................... <tList, tID>
+  [ 64] objcall 593 ............................. tList.append(tID)
+  [ 67] pushint8 1
+  [ 69] getlocal 2
+  [ 71] add
+  [ 72] setlocal 2
+  [ 74] endrepeat [ 38]
+  [ 76] getparam 0 .............................. <me>
+  [ 78] pusharglist 1 ........................... <me>
+  [ 80] objcall 217 ............................. <me.getComponent()>
+  [ 82] getlocal 1 .............................. <tList>
+  [ 84] pusharglist 2 ........................... <me.getComponent(), tList>
+  [ 86] objcall 63 .............................. <me.getComponent().updateSetList(tList)>
+  [ 88] pusharglistnoret 1 ...................... <me.getComponent().updateSetList(tList)>
+  [ 90] extcall 142 ............................. return me.getComponent().updateSetList(tList)
+  [ 92] ret
+end
+
+on handle_invalid_song_name me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] pusharglist 1 ........................... <me.getComponent()>
+  [  8] objcall 59 .............................. <me.getComponent().handleInvalidSongName()>
+  [ 10] pusharglistnoret 1 ...................... <me.getComponent().handleInvalidSongName()>
+  [ 12] extcall 142 ............................. return me.getComponent().handleInvalidSongName()
+  [ 14] ret
+end
+
+on handle_song_list me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] getparam 1 .............................. <tMsg>
+  [  8] pusharglist 2 ........................... <me.getComponent(), tMsg>
+  [ 10] objcall 50 .............................. <me.getComponent().parseSongList(tMsg)>
+  [ 12] pusharglistnoret 1 ...................... <me.getComponent().parseSongList(tMsg)>
+  [ 14] extcall 142 ............................. return me.getComponent().parseSongList(tMsg)
+  [ 16] ret
+end
+
+on handle_play_list me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] getparam 1 .............................. <tMsg>
+  [  8] pusharglist 2 ........................... <me.getComponent(), tMsg>
+  [ 10] objcall 51 .............................. <me.getComponent().parsePlaylist(tMsg)>
+  [ 12] pusharglistnoret 1 ...................... <me.getComponent().parsePlaylist(tMsg)>
+  [ 14] extcall 142 ............................. return me.getComponent().parsePlaylist(tMsg)
+  [ 16] ret
+end
+
+on handle_song_missing_packages me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 338 ...................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 10] setlocal 0 .............................. tCount = tMsg.connection.GetIntFrom()
+  [ 12] pusharglist 0 ........................... <[]>
+  [ 14] pushlist ................................ <[]>
+  [ 15] setlocal 1 .............................. tList = []
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] setlocal 2
+  [ 21] getlocal 2
+  [ 23] getlocal 0 .............................. <tCount>
+  [ 25] lteq
+  [ 26] jmpifz [ 59] ............................ repeat with i = 1 to tCount
+  [ 29] getparam 1 .............................. <tMsg>
+  [ 31] getchainedprop 338 ...................... <tMsg.connection>
+  [ 34] pusharglist 1 ........................... <tMsg.connection>
+  [ 36] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 39] setlocal 3 .............................. tID = tMsg.connection.GetIntFrom()
+  [ 41] getlocal 1 .............................. <tList>
+  [ 43] getlocal 3 .............................. <tID>
+  [ 45] pusharglistnoret 2 ...................... <tList, tID>
+  [ 47] objcall 593 ............................. tList.append(tID)
+  [ 50] pushint8 1
+  [ 52] getlocal 2
+  [ 54] add
+  [ 55] setlocal 2
+  [ 57] endrepeat [ 21]
+  [ 59] getparam 0 .............................. <me>
+  [ 61] pusharglist 1 ........................... <me>
+  [ 63] objcall 217 ............................. <me.getComponent()>
+  [ 65] getlocal 1 .............................. <tList>
+  [ 67] pusharglist 2 ........................... <me.getComponent(), tList>
+  [ 69] objcall 57 .............................. <me.getComponent().handleMissingPackages(tList)>
+  [ 71] pusharglistnoret 1 ...................... <me.getComponent().handleMissingPackages(tList)>
+  [ 73] extcall 142 ............................. return me.getComponent().handleMissingPackages(tList)
+  [ 75] ret
+end
+
+on handle_play_list_invalid me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 338 ...................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 10] setlocal 0 .............................. tCount = tMsg.connection.GetIntFrom()
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pusharglist 1 ........................... <me>
+  [ 16] objcall 217 ............................. <me.getComponent()>
+  [ 18] getlocal 0 .............................. <tCount>
+  [ 20] pushcons 3 .............................. <"playlist">
+  [ 22] pusharglist 3 ........................... <me.getComponent(), tCount, "playlist">
+  [ 24] objcall 58 .............................. <me.getComponent().handleListFull(tCount, "playlist")>
+  [ 26] pusharglistnoret 1 ...................... <me.getComponent().handleListFull(tCount, "playlist")>
+  [ 28] extcall 142 ............................. return me.getComponent().handleListFull(tCount, "playlist")
+  [ 30] ret
+end
+
+on handle_song_list_full me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 338 ...................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 10] setlocal 0 .............................. tCount = tMsg.connection.GetIntFrom()
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pusharglist 1 ........................... <me>
+  [ 16] objcall 217 ............................. <me.getComponent()>
+  [ 18] getlocal 0 .............................. <tCount>
+  [ 20] pushcons 4 .............................. <"songlist">
+  [ 22] pusharglist 3 ........................... <me.getComponent(), tCount, "songlist">
+  [ 24] objcall 58 .............................. <me.getComponent().handleListFull(tCount, "songlist")>
+  [ 26] pusharglistnoret 1 ...................... <me.getComponent().handleListFull(tCount, "songlist")>
+  [ 28] extcall 142 ............................. return me.getComponent().handleListFull(tCount, "songlist")
+  [ 30] ret
+end
+
+on handle_new_song me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 338 ...................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 10] setlocal 0 .............................. tID = tMsg.connection.GetIntFrom()
+  [ 12] getparam 1 .............................. <tMsg>
+  [ 14] getchainedprop 338 ...................... <tMsg.connection>
+  [ 17] pusharglist 1 ........................... <tMsg.connection>
+  [ 19] objcall 340 ............................. <tMsg.connection.GetStrFrom()>
+  [ 22] setlocal 1 .............................. tName = tMsg.connection.GetStrFrom()
+  [ 24] getlocal 1 .............................. <tName>
+  [ 26] pushzero ................................ <0>
+  [ 27] pusharglist 2 ........................... <tName, 0>
+  [ 29] extcall 341 ............................. <convertSpecialChars(tName, 0)>
+  [ 32] setlocal 1 .............................. tName = convertSpecialChars(tName, 0)
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pusharglist 1 ........................... <me>
+  [ 38] objcall 217 ............................. <me.getComponent()>
+  [ 40] getlocal 0 .............................. <tID>
+  [ 42] getlocal 1 .............................. <tName>
+  [ 44] pusharglist 3 ........................... <me.getComponent(), tID, tName>
+  [ 46] objcall 78 .............................. <me.getComponent().updateEditorSong(tID, tName)>
+  [ 48] pusharglistnoret 1 ...................... <me.getComponent().updateEditorSong(tID, tName)>
+  [ 50] extcall 142 ............................. return me.getComponent().updateEditorSong(tID, tName)
+  [ 52] ret
+end
+
+on handle_user_song_disks me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] getparam 1 .............................. <tMsg>
+  [  8] pusharglist 2 ........................... <me.getComponent(), tMsg>
+  [ 10] objcall 53 .............................. <me.getComponent().parseUserDisks(tMsg)>
+  [ 12] pusharglistnoret 1 ...................... <me.getComponent().parseUserDisks(tMsg)>
+  [ 14] extcall 142 ............................. return me.getComponent().parseUserDisks(tMsg)
+  [ 16] ret
+end
+
+on handle_jukebox_disks me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] getparam 1 .............................. <tMsg>
+  [  8] pusharglist 2 ........................... <me.getComponent(), tMsg>
+  [ 10] objcall 54 .............................. <me.getComponent().parseJukeboxDisks(tMsg)>
+  [ 12] pusharglistnoret 1 ...................... <me.getComponent().parseJukeboxDisks(tMsg)>
+  [ 14] extcall 142 ............................. return me.getComponent().parseJukeboxDisks(tMsg)
+  [ 16] ret
+end
+
+on handle_jukebox_song_added me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 338 ...................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 10] setlocal 0 .............................. tID = tMsg.connection.GetIntFrom()
+  [ 12] getparam 1 .............................. <tMsg>
+  [ 14] getchainedprop 338 ...................... <tMsg.connection>
+  [ 17] pusharglist 1 ........................... <tMsg.connection>
+  [ 19] objcall 339 ............................. <tMsg.connection.GetIntFrom()>
+  [ 22] setlocal 1 .............................. tLength = tMsg.connection.GetIntFrom()
+  [ 24] getparam 1 .............................. <tMsg>
+  [ 26] getchainedprop 338 ...................... <tMsg.connection>
+  [ 29] pusharglist 1 ........................... <tMsg.connection>
+  [ 31] objcall 340 ............................. <tMsg.connection.GetStrFrom()>
+  [ 34] setlocal 2 .............................. tName = tMsg.connection.GetStrFrom()
+  [ 36] getparam 1 .............................. <tMsg>
+  [ 38] getchainedprop 338 ...................... <tMsg.connection>
+  [ 41] pusharglist 1 ........................... <tMsg.connection>
+  [ 43] objcall 340 ............................. <tMsg.connection.GetStrFrom()>
+  [ 46] setlocal 3 .............................. tAuthor = tMsg.connection.GetStrFrom()
+  [ 48] getlocal 2 .............................. <tName>
+  [ 50] pushzero ................................ <0>
+  [ 51] pusharglist 2 ........................... <tName, 0>
+  [ 53] extcall 341 ............................. <convertSpecialChars(tName, 0)>
+  [ 56] setlocal 2 .............................. tName = convertSpecialChars(tName, 0)
+  [ 58] getlocal 3 .............................. <tAuthor>
+  [ 60] pushzero ................................ <0>
+  [ 61] pusharglist 2 ........................... <tAuthor, 0>
+  [ 63] extcall 341 ............................. <convertSpecialChars(tAuthor, 0)>
+  [ 66] setlocal 3 .............................. tAuthor = convertSpecialChars(tAuthor, 0)
+  [ 68] getparam 0 .............................. <me>
+  [ 70] pusharglist 1 ........................... <me>
+  [ 72] objcall 217 ............................. <me.getComponent()>
+  [ 74] getlocal 0 .............................. <tID>
+  [ 76] getlocal 1 .............................. <tLength>
+  [ 78] getlocal 2 .............................. <tName>
+  [ 80] getlocal 3 .............................. <tAuthor>
+  [ 82] pusharglist 5 ........................... <me.getComponent(), tID, tLength, tName, tAuthor>
+  [ 84] objcall 55 .............................. <me.getComponent().insertPlaylistSong(tID, tLength, tName, tAuthor)>
+  [ 86] pusharglistnoret 1 ...................... <me.getComponent().insertPlaylistSong(tID, tLength, tName, tAuthor)>
+  [ 88] extcall 142 ............................. return me.getComponent().insertPlaylistSong(tID, tLength, tName, tAuthor)
+  [ 90] ret
+end
+
+on handle_song_locked me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] pusharglist 1 ........................... <me.getComponent()>
+  [  8] objcall 60 .............................. <me.getComponent().handleSongLocked()>
+  [ 10] pusharglistnoret 1 ...................... <me.getComponent().handleSongLocked()>
+  [ 12] extcall 142 ............................. return me.getComponent().handleSongLocked()
+  [ 14] ret
+end
+
+on handle_jukebox_playlist_full me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] pusharglist 1 ........................... <me.getComponent()>
+  [  8] objcall 61 .............................. <me.getComponent().handleJukeBoxPlaylistFull()>
+  [ 10] pusharglistnoret 1 ...................... <me.getComponent().handleJukeBoxPlaylistFull()>
+  [ 12] extcall 142 ............................. return me.getComponent().handleJukeBoxPlaylistFull()
+  [ 14] ret
+end
+
+on handle_invalid_song_length me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] pusharglist 1 ........................... <me.getComponent()>
+  [  8] objcall 62 .............................. <me.getComponent().handleInvalidSongLength()>
+  [ 10] pusharglistnoret 1 ...................... <me.getComponent().handleInvalidSongLength()>
+  [ 12] extcall 142 ............................. return me.getComponent().handleInvalidSongLength()
+  [ 14] ret
+end
+
+on handle_song_saved me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 217 ............................. <me.getComponent()>
+  [  6] pusharglist 0 ........................... <>
+  [  8] extcall 153 ............................. <VOID>
+  [ 10] pusharglist 0 ........................... <>
+  [ 12] extcall 153 ............................. <VOID>
+  [ 14] pusharglist 3 ........................... <me.getComponent(), VOID, VOID>
+  [ 16] objcall 78 .............................. <me.getComponent().updateEditorSong(VOID, VOID)>
+  [ 18] pusharglistnoret 1 ...................... <me.getComponent().updateEditorSong(VOID, VOID)>
+  [ 20] extcall 142 ............................. return me.getComponent().updateEditorSong(VOID, VOID)
+  [ 22] ret
+end
+
+on regMsgList me, tBool
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tMsgs = [:]
+  [  5] getlocal 0 .............................. <tMsgs>
+  [  7] pushint16 300 ........................... <300>
+  [ 10] pushsymb 570 ............................ <#handle_song_info>
+  [ 13] pusharglistnoret 3 ...................... <tMsgs, 300, #handle_song_info>
+  [ 15] objcall 594 ............................. tMsgs.setaProp(300, #handle_song_info)
+  [ 18] getlocal 0 .............................. <tMsgs>
+  [ 20] pushint16 301 ........................... <301>
+  [ 23] pushsymb 571 ............................ <#handle_machine_sound_packages>
+  [ 26] pusharglistnoret 3 ...................... <tMsgs, 301, #handle_machine_sound_packages>
+  [ 28] objcall 594 ............................. tMsgs.setaProp(301, #handle_machine_sound_packages)
+  [ 31] getlocal 0 .............................. <tMsgs>
+  [ 33] pushint16 302 ........................... <302>
+  [ 36] pushsymb 572 ............................ <#handle_user_sound_packages>
+  [ 39] pusharglistnoret 3 ...................... <tMsgs, 302, #handle_user_sound_packages>
+  [ 41] objcall 594 ............................. tMsgs.setaProp(302, #handle_user_sound_packages)
+  [ 44] getlocal 0 .............................. <tMsgs>
+  [ 46] pushint16 332 ........................... <332>
+  [ 49] pushsymb 573 ............................ <#handle_invalid_song_name>
+  [ 52] pusharglistnoret 3 ...................... <tMsgs, 332, #handle_invalid_song_name>
+  [ 54] objcall 594 ............................. tMsgs.setaProp(332, #handle_invalid_song_name)
+  [ 57] getlocal 0 .............................. <tMsgs>
+  [ 59] pushint16 322 ........................... <322>
+  [ 62] pushsymb 574 ............................ <#handle_song_list>
+  [ 65] pusharglistnoret 3 ...................... <tMsgs, 322, #handle_song_list>
+  [ 67] objcall 594 ............................. tMsgs.setaProp(322, #handle_song_list)
+  [ 70] getlocal 0 .............................. <tMsgs>
+  [ 72] pushint16 323 ........................... <323>
+  [ 75] pushsymb 575 ............................ <#handle_play_list>
+  [ 78] pusharglistnoret 3 ...................... <tMsgs, 323, #handle_play_list>
+  [ 80] objcall 594 ............................. tMsgs.setaProp(323, #handle_play_list)
+  [ 83] getlocal 0 .............................. <tMsgs>
+  [ 85] pushint16 324 ........................... <324>
+  [ 88] pushsymb 576 ............................ <#handle_song_missing_packages>
+  [ 91] pusharglistnoret 3 ...................... <tMsgs, 324, #handle_song_missing_packages>
+  [ 93] objcall 594 ............................. tMsgs.setaProp(324, #handle_song_missing_packages)
+  [ 96] getlocal 0 .............................. <tMsgs>
+  [ 98] pushint16 325 ........................... <325>
+  [101] pushsymb 577 ............................ <#handle_play_list_invalid>
+  [104] pusharglistnoret 3 ...................... <tMsgs, 325, #handle_play_list_invalid>
+  [106] objcall 594 ............................. tMsgs.setaProp(325, #handle_play_list_invalid)
+  [109] getlocal 0 .............................. <tMsgs>
+  [111] pushint16 326 ........................... <326>
+  [114] pushsymb 578 ............................ <#handle_song_list_full>
+  [117] pusharglistnoret 3 ...................... <tMsgs, 326, #handle_song_list_full>
+  [119] objcall 594 ............................. tMsgs.setaProp(326, #handle_song_list_full)
+  [122] getlocal 0 .............................. <tMsgs>
+  [124] pushint16 331 ........................... <331>
+  [127] pushsymb 579 ............................ <#handle_new_song>
+  [130] pusharglistnoret 3 ...................... <tMsgs, 331, #handle_new_song>
+  [132] objcall 594 ............................. tMsgs.setaProp(331, #handle_new_song)
+  [135] getlocal 0 .............................. <tMsgs>
+  [137] pushint16 333 ........................... <333>
+  [140] pushsymb 580 ............................ <#handle_user_song_disks>
+  [143] pusharglistnoret 3 ...................... <tMsgs, 333, #handle_user_song_disks>
+  [145] objcall 594 ............................. tMsgs.setaProp(333, #handle_user_song_disks)
+  [148] getlocal 0 .............................. <tMsgs>
+  [150] pushint16 334 ........................... <334>
+  [153] pushsymb 581 ............................ <#handle_jukebox_disks>
+  [156] pusharglistnoret 3 ...................... <tMsgs, 334, #handle_jukebox_disks>
+  [158] objcall 594 ............................. tMsgs.setaProp(334, #handle_jukebox_disks)
+  [161] getlocal 0 .............................. <tMsgs>
+  [163] pushint16 335 ........................... <335>
+  [166] pushsymb 582 ............................ <#handle_jukebox_song_added>
+  [169] pusharglistnoret 3 ...................... <tMsgs, 335, #handle_jukebox_song_added>
+  [171] objcall 594 ............................. tMsgs.setaProp(335, #handle_jukebox_song_added)
+  [174] getlocal 0 .............................. <tMsgs>
+  [176] pushint16 336 ........................... <336>
+  [179] pushsymb 583 ............................ <#handle_song_locked>
+  [182] pusharglistnoret 3 ...................... <tMsgs, 336, #handle_song_locked>
+  [184] objcall 594 ............................. tMsgs.setaProp(336, #handle_song_locked)
+  [187] getlocal 0 .............................. <tMsgs>
+  [189] pushint16 337 ........................... <337>
+  [192] pushsymb 584 ............................ <#handle_jukebox_playlist_full>
+  [195] pusharglistnoret 3 ...................... <tMsgs, 337, #handle_jukebox_playlist_full>
+  [197] objcall 594 ............................. tMsgs.setaProp(337, #handle_jukebox_playlist_full)
+  [200] getlocal 0 .............................. <tMsgs>
+  [202] pushint16 338 ........................... <338>
+  [205] pushsymb 585 ............................ <#handle_invalid_song_length>
+  [208] pusharglistnoret 3 ...................... <tMsgs, 338, #handle_invalid_song_length>
+  [210] objcall 594 ............................. tMsgs.setaProp(338, #handle_invalid_song_length)
+  [213] getlocal 0 .............................. <tMsgs>
+  [215] pushint16 339 ........................... <339>
+  [218] pushsymb 586 ............................ <#handle_song_saved>
+  [221] pusharglistnoret 3 ...................... <tMsgs, 339, #handle_song_saved>
+  [223] objcall 594 ............................. tMsgs.setaProp(339, #handle_song_saved)
+  [226] pusharglist 0 ........................... <[:]>
+  [228] pushproplist ............................ <[:]>
+  [229] setlocal 1 .............................. tCmds = [:]
+  [231] getlocal 1 .............................. <tCmds>
+  [233] pushcons 5 .............................. <"INSERT_SOUND_PACKAGE">
+  [235] pushint16 219 ........................... <219>
+  [238] pusharglistnoret 3 ...................... <tCmds, "INSERT_SOUND_PACKAGE", 219>
+  [240] objcall 594 ............................. tCmds.setaProp("INSERT_SOUND_PACKAGE", 219)
+  [243] getlocal 1 .............................. <tCmds>
+  [245] pushcons 6 .............................. <"EJECT_SOUND_PACKAGE">
+  [247] pushint16 220 ........................... <220>
+  [250] pusharglistnoret 3 ...................... <tCmds, "EJECT_SOUND_PACKAGE", 220>
+  [252] objcall 594 ............................. tCmds.setaProp("EJECT_SOUND_PACKAGE", 220)
+  [255] getlocal 1 .............................. <tCmds>
+  [257] pushcons 7 .............................. <"GET_SONG_INFO">
+  [259] pushint16 221 ........................... <221>
+  [262] pusharglistnoret 3 ...................... <tCmds, "GET_SONG_INFO", 221>
+  [264] objcall 594 ............................. tCmds.setaProp("GET_SONG_INFO", 221)
+  [267] getlocal 1 .............................. <tCmds>
+  [269] pushcons 8 .............................. <"NEW_SONG">
+  [271] pushint16 239 ........................... <239>
+  [274] pusharglistnoret 3 ...................... <tCmds, "NEW_SONG", 239>
+  [276] objcall 594 ............................. tCmds.setaProp("NEW_SONG", 239)
+  [279] getlocal 1 .............................. <tCmds>
+  [281] pushcons 9 .............................. <"SAVE_SONG_NEW">
+  [283] pushint16 240 ........................... <240>
+  [286] pusharglistnoret 3 ...................... <tCmds, "SAVE_SONG_NEW", 240>
+  [288] objcall 594 ............................. tCmds.setaProp("SAVE_SONG_NEW", 240)
+  [291] getlocal 1 .............................. <tCmds>
+  [293] pushcons 10 ............................. <"EDIT_SONG">
+  [295] pushint16 241 ........................... <241>
+  [298] pusharglistnoret 3 ...................... <tCmds, "EDIT_SONG", 241>
+  [300] objcall 594 ............................. tCmds.setaProp("EDIT_SONG", 241)
+  [303] getlocal 1 .............................. <tCmds>
+  [305] pushcons 11 ............................. <"SAVE_SONG_EDIT">
+  [307] pushint16 242 ........................... <242>
+  [310] pusharglistnoret 3 ...................... <tCmds, "SAVE_SONG_EDIT", 242>
+  [312] objcall 594 ............................. tCmds.setaProp("SAVE_SONG_EDIT", 242)
+  [315] getlocal 1 .............................. <tCmds>
+  [317] pushcons 12 ............................. <"BURN_SONG">
+  [319] pushint16 254 ........................... <254>
+  [322] pusharglistnoret 3 ...................... <tCmds, "BURN_SONG", 254>
+  [324] objcall 594 ............................. tCmds.setaProp("BURN_SONG", 254)
+  [327] getlocal 1 .............................. <tCmds>
+  [329] pushcons 13 ............................. <"SONG_EDIT_CLOSE">
+  [331] pushint16 246 ........................... <246>
+  [334] pusharglistnoret 3 ...................... <tCmds, "SONG_EDIT_CLOSE", 246>
+  [336] objcall 594 ............................. tCmds.setaProp("SONG_EDIT_CLOSE", 246)
+  [339] getlocal 1 .............................. <tCmds>
+  [341] pushcons 14 ............................. <"UPDATE_PLAY_LIST">
+  [343] pushint16 243 ........................... <243>
+  [346] pusharglistnoret 3 ...................... <tCmds, "UPDATE_PLAY_LIST", 243>
+  [348] objcall 594 ............................. tCmds.setaProp("UPDATE_PLAY_LIST", 243)
+  [351] getlocal 1 .............................. <tCmds>
+  [353] pushcons 15 ............................. <"GET_SONG_LIST">
+  [355] pushint16 244 ........................... <244>
+  [358] pusharglistnoret 3 ...................... <tCmds, "GET_SONG_LIST", 244>
+  [360] objcall 594 ............................. tCmds.setaProp("GET_SONG_LIST", 244)
+  [363] getlocal 1 .............................. <tCmds>
+  [365] pushcons 16 ............................. <"GET_PLAY_LIST">
+  [367] pushint16 245 ........................... <245>
+  [370] pusharglistnoret 3 ...................... <tCmds, "GET_PLAY_LIST", 245>
+  [372] objcall 594 ............................. tCmds.setaProp("GET_PLAY_LIST", 245)
+  [375] getlocal 1 .............................. <tCmds>
+  [377] pushcons 17 ............................. <"DELETE_SONG">
+  [379] pushint16 248 ........................... <248>
+  [382] pusharglistnoret 3 ...................... <tCmds, "DELETE_SONG", 248>
+  [384] objcall 594 ............................. tCmds.setaProp("DELETE_SONG", 248)
+  [387] getlocal 1 .............................. <tCmds>
+  [389] pushcons 18 ............................. <"ADD_JUKEBOX_DISC">
+  [391] pushint16 255 ........................... <255>
+  [394] pusharglistnoret 3 ...................... <tCmds, "ADD_JUKEBOX_DISC", 255>
+  [396] objcall 594 ............................. tCmds.setaProp("ADD_JUKEBOX_DISC", 255)
+  [399] getlocal 1 .............................. <tCmds>
+  [401] pushcons 19 ............................. <"REMOVE_JUKEBOX_DISC">
+  [403] pushint16 256 ........................... <256>
+  [406] pusharglistnoret 3 ...................... <tCmds, "REMOVE_JUKEBOX_DISC", 256>
+  [408] objcall 594 ............................. tCmds.setaProp("REMOVE_JUKEBOX_DISC", 256)
+  [411] getlocal 1 .............................. <tCmds>
+  [413] pushcons 20 ............................. <"JUKEBOX_PLAYLIST_ADD">
+  [415] pushint16 257 ........................... <257>
+  [418] pusharglistnoret 3 ...................... <tCmds, "JUKEBOX_PLAYLIST_ADD", 257>
+  [420] objcall 594 ............................. tCmds.setaProp("JUKEBOX_PLAYLIST_ADD", 257)
+  [423] getlocal 1 .............................. <tCmds>
+  [425] pushcons 21 ............................. <"GET_JUKEBOX_DISCS">
+  [427] pushint16 258 ........................... <258>
+  [430] pusharglistnoret 3 ...................... <tCmds, "GET_JUKEBOX_DISCS", 258>
+  [432] objcall 594 ............................. tCmds.setaProp("GET_JUKEBOX_DISCS", 258)
+  [435] getlocal 1 .............................. <tCmds>
+  [437] pushcons 22 ............................. <"GET_USER_SONG_DISCS">
+  [439] pushint16 259 ........................... <259>
+  [442] pusharglistnoret 3 ...................... <tCmds, "GET_USER_SONG_DISCS", 259>
+  [444] objcall 594 ............................. tCmds.setaProp("GET_USER_SONG_DISCS", 259)
+  [447] getlocal 1 .............................. <tCmds>
+  [449] pushcons 23 ............................. <"RESET_JUKEBOX">
+  [451] pushint16 260 ........................... <260>
+  [454] pusharglistnoret 3 ...................... <tCmds, "RESET_JUKEBOX", 260>
+  [456] objcall 594 ............................. tCmds.setaProp("RESET_JUKEBOX", 260)
+  [459] getparam 1 .............................. <tBool>
+  [461] jmpifz [507] ............................ if tBool then / else
+  [464] pushcons 24 ............................. <"connection.info.id">
+  [466] pusharglist 1 ........................... <"connection.info.id">
+  [468] extcall 596 ............................. <getVariable("connection.info.id")>
+  [471] getparam 0 .............................. <me>
+  [473] pusharglist 1 ........................... <me>
+  [475] objcall 132 ............................. <me.getID()>
+  [477] getlocal 0 .............................. <tMsgs>
+  [479] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tMsgs>
+  [481] extcall 595 ............................. registerListener(getVariable("connection.info.id"), me.getID(), tMsgs)
+  [484] pushcons 24 ............................. <"connection.info.id">
+  [486] pusharglist 1 ........................... <"connection.info.id">
+  [488] extcall 596 ............................. <getVariable("connection.info.id")>
+  [491] getparam 0 .............................. <me>
+  [493] pusharglist 1 ........................... <me>
+  [495] objcall 132 ............................. <me.getID()>
+  [497] getlocal 1 .............................. <tCmds>
+  [499] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tCmds>
+  [501] extcall 597 ............................. registerCommands(getVariable("connection.info.id"), me.getID(), tCmds)
+  [504] jmp [547]
+  [507] pushcons 24 ............................. <"connection.info.id">
+  [509] pusharglist 1 ........................... <"connection.info.id">
+  [511] extcall 596 ............................. <getVariable("connection.info.id")>
+  [514] getparam 0 .............................. <me>
+  [516] pusharglist 1 ........................... <me>
+  [518] objcall 132 ............................. <me.getID()>
+  [520] getlocal 0 .............................. <tMsgs>
+  [522] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tMsgs>
+  [524] extcall 598 ............................. unregisterListener(getVariable("connection.info.id"), me.getID(), tMsgs)
+  [527] pushcons 24 ............................. <"connection.info.id">
+  [529] pusharglist 1 ........................... <"connection.info.id">
+  [531] extcall 596 ............................. <getVariable("connection.info.id")>
+  [534] getparam 0 .............................. <me>
+  [536] pusharglist 1 ........................... <me>
+  [538] objcall 132 ............................. <me.getID()>
+  [540] getlocal 1 .............................. <tCmds>
+  [542] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tCmds>
+  [544] extcall 599 ............................. unregisterCommands(getVariable("connection.info.id"), me.getID(), tCmds)
+  [547] pushint8 1 .............................. <1>
+  [549] pusharglistnoret 1 ...................... <1>
+  [551] extcall 142 ............................. return 1
+  [553] ret
+end

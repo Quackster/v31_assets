@@ -1,0 +1,538 @@
+property pPlateID, pFrameCounter, pStarProps, pNumberOfStars
+
+on construct me
+  [  0] pushcons 0 .............................. <"trophyplate">
+  [  2] setprop 631 ............................. pPlateID = "trophyplate"
+  [  5] pusharglist 0 ........................... <[:]>
+  [  7] pushproplist ............................ <[:]>
+  [  8] setprop 632 ............................. pStarProps = [:]
+  [ 11] pushint8 3 .............................. <3>
+  [ 13] setprop 633 ............................. pNumberOfStars = 3
+  [ 16] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 457 ............................ <#leaveRoom>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 21 .............................. <me.getID()>
+  [  9] pusharglistnoret 2 ...................... <#leaveRoom, me.getID()>
+  [ 11] extcall 459 ............................. unregisterMessage(#leaveRoom, me.getID())
+  [ 14] pushsymb 458 ............................ <#changeRoom>
+  [ 17] getparam 0 .............................. <me>
+  [ 19] pusharglist 1 ........................... <me>
+  [ 21] objcall 21 .............................. <me.getID()>
+  [ 23] pusharglistnoret 2 ...................... <#changeRoom, me.getID()>
+  [ 25] extcall 459 ............................. unregisterMessage(#changeRoom, me.getID())
+  [ 28] getparam 0 .............................. <me>
+  [ 30] pusharglist 1 ........................... <me>
+  [ 32] objcall 21 .............................. <me.getID()>
+  [ 34] pusharglistnoret 1 ...................... <me.getID()>
+  [ 36] extcall 634 ............................. removeUpdate(me.getID())
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pusharglistnoret 1 ...................... <me>
+  [ 43] objcall 629 ............................. me.hideStars()
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] pusharglistnoret 1 ...................... <1>
+  [ 50] extcall 12 .............................. return 1
+  [ 52] ret
+end
+
+on hidePlate me
+  [  0] getprop 631 ............................. <pPlateID>
+  [  3] pusharglist 1 ........................... <pPlateID>
+  [  5] extcall 461 ............................. <windowExists(pPlateID)>
+  [  8] jmpifz [ 19] ............................ if windowExists(pPlateID) then
+  [ 11] getprop 631 ............................. <pPlateID>
+  [ 14] pusharglistnoret 1 ...................... <pPlateID>
+  [ 16] extcall 462 ............................. removeWindow(pPlateID)
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pusharglist 1 ........................... <me>
+  [ 23] objcall 21 .............................. <me.getID()>
+  [ 25] pusharglist 1 ........................... <me.getID()>
+  [ 27] extcall 18 .............................. <removeObject(me.getID())>
+  [ 29] pusharglistnoret 1 ...................... <removeObject(me.getID())>
+  [ 31] extcall 12 .............................. return removeObject(me.getID())
+  [ 33] ret
+end
+
+on show me, tName, tDate, tMsg, tWindowName
+  [  0] getprop 631 ............................. <pPlateID>
+  [  3] pusharglist 1 ........................... <pPlateID>
+  [  5] extcall 461 ............................. <windowExists(pPlateID)>
+  [  8] jmpifz [ 19] ............................ if windowExists(pPlateID) then
+  [ 11] getprop 631 ............................. <pPlateID>
+  [ 14] pusharglistnoret 1 ...................... <pPlateID>
+  [ 16] extcall 462 ............................. removeWindow(pPlateID)
+  [ 19] getprop 631 ............................. <pPlateID>
+  [ 22] getparam 4 .............................. <tWindowName>
+  [ 24] pusharglist 2 ........................... <pPlateID, tWindowName>
+  [ 26] extcall 480 ............................. <createWindow(pPlateID, tWindowName)>
+  [ 29] not ..................................... <not createWindow(pPlateID, tWindowName)>
+  [ 30] jmpifz [ 52] ............................ if not createWindow(pPlateID, tWindowName) then / else
+  [ 33] getparam 0 .............................. <me>
+  [ 35] pushcons 1 .............................. <"Failed to open trophy plate window!!!">
+  [ 37] pushsymb 239 ............................ <#show>
+  [ 39] pushsymb 195 ............................ <#major>
+  [ 41] pusharglist 4 ........................... <me, "Failed to open trophy plate window!!!", #show, #major>
+  [ 43] extcall 76 .............................. <error(me, "Failed to open trophy plate window!!!", #show, #major)>
+  [ 45] pusharglistnoret 1 ...................... <error(me, "Failed to open trophy plate window!!!", #show, #major)>
+  [ 47] extcall 12 .............................. return error(me, "Failed to open trophy plate window!!!", #show, #major)
+  [ 49] jmp [318]
+  [ 52] getprop 631 ............................. <pPlateID>
+  [ 55] pusharglist 1 ........................... <pPlateID>
+  [ 57] extcall 470 ............................. <getWindow(pPlateID)>
+  [ 60] setlocal 0 .............................. tWndObj = getWindow(pPlateID)
+  [ 62] getlocal 0 .............................. <tWndObj>
+  [ 64] pusharglistnoret 1 ...................... <tWndObj>
+  [ 66] objcall 514 ............................. tWndObj.center()
+  [ 69] pushcons 2 .............................. <"dedication_text_1">
+  [ 71] pushcons 3 .............................. <"dedication_text_2">
+  [ 73] pusharglist 2 ........................... <["dedication_text_1", "dedication_text_2"]>
+  [ 75] pushlist ................................ <["dedication_text_1", "dedication_text_2"]>
+  [ 76] peek 0
+  [ 78] pusharglist 1
+  [ 80] extcall 86
+  [ 82] pushint8 1
+  [ 84] peek 0
+  [ 86] peek 2
+  [ 88] lteq
+  [ 89] jmpifz [135] ............................ repeat with tElemID in ["dedication_text_1", "dedication_text_2"]
+  [ 92] peek 2
+  [ 94] peek 1
+  [ 96] pusharglist 2
+  [ 98] extcall 5
+  [100] setlocal 1
+  [102] getlocal 0 .............................. <tWndObj>
+  [104] getlocal 1 .............................. <tElemID>
+  [106] pusharglist 2 ........................... <tWndObj, tElemID>
+  [108] objcall 515 ............................. <tWndObj.elementExists(tElemID)>
+  [111] jmpifz [130] ............................ if tWndObj.elementExists(tElemID) then
+  [114] getlocal 0 .............................. <tWndObj>
+  [116] getlocal 1 .............................. <tElemID>
+  [118] pusharglist 2 ........................... <tWndObj, tElemID>
+  [120] objcall 471 ............................. <tWndObj.getElement(tElemID)>
+  [123] getparam 3 .............................. <tMsg>
+  [125] pusharglistnoret 2 ...................... <tWndObj.getElement(tElemID), tMsg>
+  [127] objcall 482 ............................. tWndObj.getElement(tElemID).setText(tMsg)
+  [130] pushint8 1
+  [132] add
+  [133] endrepeat [ 84]
+  [135] pop 3
+  [137] pushcons 4 .............................. <"plate_name_1">
+  [139] pushcons 5 .............................. <"plate_name_2">
+  [141] pusharglist 2 ........................... <["plate_name_1", "plate_name_2"]>
+  [143] pushlist ................................ <["plate_name_1", "plate_name_2"]>
+  [144] peek 0
+  [146] pusharglist 1
+  [148] extcall 86
+  [150] pushint8 1
+  [152] peek 0
+  [154] peek 2
+  [156] lteq
+  [157] jmpifz [203] ............................ repeat with tElemID in ["plate_name_1", "plate_name_2"]
+  [160] peek 2
+  [162] peek 1
+  [164] pusharglist 2
+  [166] extcall 5
+  [168] setlocal 1
+  [170] getlocal 0 .............................. <tWndObj>
+  [172] getlocal 1 .............................. <tElemID>
+  [174] pusharglist 2 ........................... <tWndObj, tElemID>
+  [176] objcall 515 ............................. <tWndObj.elementExists(tElemID)>
+  [179] jmpifz [198] ............................ if tWndObj.elementExists(tElemID) then
+  [182] getlocal 0 .............................. <tWndObj>
+  [184] getlocal 1 .............................. <tElemID>
+  [186] pusharglist 2 ........................... <tWndObj, tElemID>
+  [188] objcall 471 ............................. <tWndObj.getElement(tElemID)>
+  [191] getparam 1 .............................. <tName>
+  [193] pusharglistnoret 2 ...................... <tWndObj.getElement(tElemID), tName>
+  [195] objcall 482 ............................. tWndObj.getElement(tElemID).setText(tName)
+  [198] pushint8 1
+  [200] add
+  [201] endrepeat [152]
+  [203] pop 3
+  [205] pushcons 6 .............................. <"plate_date_1">
+  [207] pushcons 7 .............................. <"plate_date_2">
+  [209] pusharglist 2 ........................... <["plate_date_1", "plate_date_2"]>
+  [211] pushlist ................................ <["plate_date_1", "plate_date_2"]>
+  [212] peek 0
+  [214] pusharglist 1
+  [216] extcall 86
+  [218] pushint8 1
+  [220] peek 0
+  [222] peek 2
+  [224] lteq
+  [225] jmpifz [271] ............................ repeat with tElemID in ["plate_date_1", "plate_date_2"]
+  [228] peek 2
+  [230] peek 1
+  [232] pusharglist 2
+  [234] extcall 5
+  [236] setlocal 1
+  [238] getlocal 0 .............................. <tWndObj>
+  [240] getlocal 1 .............................. <tElemID>
+  [242] pusharglist 2 ........................... <tWndObj, tElemID>
+  [244] objcall 515 ............................. <tWndObj.elementExists(tElemID)>
+  [247] jmpifz [266] ............................ if tWndObj.elementExists(tElemID) then
+  [250] getlocal 0 .............................. <tWndObj>
+  [252] getlocal 1 .............................. <tElemID>
+  [254] pusharglist 2 ........................... <tWndObj, tElemID>
+  [256] objcall 471 ............................. <tWndObj.getElement(tElemID)>
+  [259] getparam 2 .............................. <tDate>
+  [261] pusharglistnoret 2 ...................... <tWndObj.getElement(tElemID), tDate>
+  [263] objcall 482 ............................. tWndObj.getElement(tElemID).setText(tDate)
+  [266] pushint8 1
+  [268] add
+  [269] endrepeat [220]
+  [271] pop 3
+  [273] pushsymb 457 ............................ <#leaveRoom>
+  [276] getparam 0 .............................. <me>
+  [278] pusharglist 1 ........................... <me>
+  [280] objcall 21 .............................. <me.getID()>
+  [282] pushsymb 627 ............................ <#hidePlate>
+  [285] pusharglistnoret 3 ...................... <#leaveRoom, me.getID(), #hidePlate>
+  [287] extcall 456 ............................. registerMessage(#leaveRoom, me.getID(), #hidePlate)
+  [290] pushsymb 458 ............................ <#changeRoom>
+  [293] getparam 0 .............................. <me>
+  [295] pusharglist 1 ........................... <me>
+  [297] objcall 21 .............................. <me.getID()>
+  [299] pushsymb 627 ............................ <#hidePlate>
+  [302] pusharglistnoret 3 ...................... <#changeRoom, me.getID(), #hidePlate>
+  [304] extcall 456 ............................. registerMessage(#changeRoom, me.getID(), #hidePlate)
+  [307] getparam 0 .............................. <me>
+  [309] pusharglist 1 ........................... <me>
+  [311] objcall 21 .............................. <me.getID()>
+  [313] pusharglistnoret 1 ...................... <me.getID()>
+  [315] extcall 635 ............................. receiveUpdate(me.getID())
+  [318] pushint8 1 .............................. <1>
+  [320] pusharglistnoret 1 ...................... <1>
+  [322] extcall 12 .............................. return 1
+  [324] ret
+end
+
+on showStars me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 632 ............................. pStarProps = [:]
+  [  6] pushint8 1 .............................. <1>
+  [  8] setlocal 0
+  [ 10] getlocal 0
+  [ 12] getprop 633 ............................. <pNumberOfStars>
+  [ 15] lteq
+  [ 16] jmpifz [132] ............................ repeat with f = 1 to pNumberOfStars
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pusharglist 1 ........................... <me>
+  [ 23] objcall 21 .............................. <me.getID()>
+  [ 25] pusharglist 1 ........................... <me.getID()>
+  [ 27] extcall 193 ............................. <reserveSprite(me.getID())>
+  [ 29] setlocal 1 .............................. tSprNum = reserveSprite(me.getID())
+  [ 31] getlocal 1 .............................. <tSprNum>
+  [ 33] pushzero ................................ <0>
+  [ 34] gt ...................................... <tSprNum > 0>
+  [ 35] jmpifz [123] ............................ if tSprNum > 0 then
+  [ 38] getprop 632 ............................. <pStarProps>
+  [ 41] getlocal 0 .............................. <f>
+  [ 43] pushcons 8 .............................. <"sprite">
+  [ 45] getlocal 1 .............................. <tSprNum>
+  [ 47] pushcons 9 .............................. <"frame">
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] pushcons 10 ............................. <"loc">
+  [ 53] pushint8 10 ............................. <10>
+  [ 55] inv ..................................... <-10>
+  [ 56] pushint8 10 ............................. <10>
+  [ 58] inv ..................................... <-10>
+  [ 59] pusharglist 2 ........................... <-10, -10>
+  [ 61] extcall 169 ............................. <point(-10, -10)>
+  [ 63] pusharglist 6 ........................... <["sprite": tSprNum, "frame": 1, "loc": point(-10, -10)]>
+  [ 65] pushproplist ............................ <["sprite": tSprNum, "frame": 1, "loc": point(-10, -10)]>
+  [ 66] pusharglistnoret 3 ...................... <pStarProps, f, ["sprite": tSprNum, "frame": 1, "loc": point(-10, -10)]>
+  [ 68] objcall 345 ............................. pStarProps.addProp(f, ["sprite": tSprNum, "frame": 1, "loc": point(-10, -10)])
+  [ 71] getlocal 1 .............................. <tSprNum>
+  [ 73] pusharglist 1 ........................... <tSprNum>
+  [ 75] extcall 126 ............................. <sprite(tSprNum)>
+  [ 77] pushint8 8 .............................. <8>
+  [ 79] setobjprop 166 .......................... sprite(tSprNum).ink = 8
+  [ 81] getlocal 1 .............................. <tSprNum>
+  [ 83] pusharglist 1 ........................... <tSprNum>
+  [ 85] extcall 126 ............................. <sprite(tSprNum)>
+  [ 87] getprop 631 ............................. <pPlateID>
+  [ 90] pusharglist 1 ........................... <pPlateID>
+  [ 92] extcall 470 ............................. <getWindow(pPlateID)>
+  [ 95] pushsymb 234 ............................ <#locZ>
+  [ 97] pusharglist 2 ........................... <getWindow(pPlateID), #locZ>
+  [ 99] objcall 286 ............................. <getWindow(pPlateID).getProperty(#locZ)>
+  [102] getprop 631 ............................. <pPlateID>
+  [105] pusharglist 1 ........................... <pPlateID>
+  [107] extcall 470 ............................. <getWindow(pPlateID)>
+  [110] pushsymb 637 ............................ <#spriteList>
+  [113] pusharglist 2 ........................... <getWindow(pPlateID), #spriteList>
+  [115] objcall 286 ............................. <getWindow(pPlateID).getProperty(#spriteList)>
+  [118] getobjprop 86 ........................... <getWindow(pPlateID).getProperty(#spriteList).count>
+  [120] add ..................................... <getWindow(pPlateID).getProperty(#locZ) + getWindow(pPlateID).getProperty(#spriteList).count>
+  [121] setobjprop 234 .......................... sprite(tSprNum).locZ = getWindow(pPlateID).getProperty(#locZ) + getWindow(pPlateID).getProperty(#spriteList).count
+  [123] pushint8 1
+  [125] getlocal 0
+  [127] add
+  [128] setlocal 0
+  [130] endrepeat [ 10]
+  [132] ret
+end
+
+on hideStars me
+  [  0] getprop 632 ............................. <pStarProps>
+  [  3] getobjprop 179 .......................... <pStarProps.ilk>
+  [  5] pushsymb 180 ............................ <#propList>
+  [  7] eq ...................................... <pStarProps.ilk = #propList>
+  [  8] jmpifz [ 91] ............................ if pStarProps.ilk = #propList then
+  [ 11] getprop 632 ............................. <pStarProps>
+  [ 14] getobjprop 86 ........................... <pStarProps.count>
+  [ 16] pushzero ................................ <0>
+  [ 17] gt ...................................... <pStarProps.count > 0>
+  [ 18] jmpifz [ 91] ............................ if pStarProps.count > 0 then
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] setlocal 0
+  [ 25] getlocal 0
+  [ 27] getprop 632 ............................. <pStarProps>
+  [ 30] getobjprop 86 ........................... <pStarProps.count>
+  [ 32] lteq
+  [ 33] jmpifz [ 91] ............................ repeat with f = 1 to pStarProps.count
+  [ 36] getprop 632 ............................. <pStarProps>
+  [ 39] getlocal 0 .............................. <f>
+  [ 41] pusharglist 2 ........................... <pStarProps, f>
+  [ 43] objcall 5 ............................... <pStarProps[f]>
+  [ 45] pushcons 8 .............................. <"sprite">
+  [ 47] pusharglist 2 ........................... <pStarProps[f], "sprite">
+  [ 49] objcall 5 ............................... <pStarProps[f]["sprite"]>
+  [ 51] pusharglist 1 ........................... <pStarProps[f]["sprite"]>
+  [ 53] extcall 107 ............................. <voidp(pStarProps[f]["sprite"])>
+  [ 55] not ..................................... <not voidp(pStarProps[f]["sprite"])>
+  [ 56] jmpifz [ 82] ............................ if not voidp(pStarProps[f]["sprite"]) then
+  [ 59] getprop 632 ............................. <pStarProps>
+  [ 62] getlocal 0 .............................. <f>
+  [ 64] pusharglist 2 ........................... <pStarProps, f>
+  [ 66] objcall 5 ............................... <pStarProps[f]>
+  [ 68] pushcons 8 .............................. <"sprite">
+  [ 70] pusharglist 2 ........................... <pStarProps[f], "sprite">
+  [ 72] objcall 5 ............................... <pStarProps[f]["sprite"]>
+  [ 74] setlocal 1 .............................. tSpr = pStarProps[f]["sprite"]
+  [ 76] getlocal 1 .............................. <tSpr>
+  [ 78] pusharglistnoret 1 ...................... <tSpr>
+  [ 80] extcall 87 .............................. releaseSprite(tSpr)
+  [ 82] pushint8 1
+  [ 84] getlocal 0
+  [ 86] add
+  [ 87] setlocal 0
+  [ 89] endrepeat [ 25]
+  [ 91] pusharglist 0 ........................... <[:]>
+  [ 93] pushproplist ............................ <[:]>
+  [ 94] setprop 632 ............................. pStarProps = [:]
+  [ 97] ret
+end
+
+on update me
+  [  0] getprop 631 ............................. <pPlateID>
+  [  3] pusharglist 1 ........................... <pPlateID>
+  [  5] extcall 461 ............................. <windowExists(pPlateID)>
+  [  8] jmpifz [138] ............................ if windowExists(pPlateID) then / else
+  [ 11] getprop 640 ............................. <pFrameCounter>
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] gt ...................................... <pFrameCounter > 1>
+  [ 17] jmpifz [126] ............................ if pFrameCounter > 1 then / else
+  [ 20] getprop 632 ............................. <pStarProps>
+  [ 23] getobjprop 86 ........................... <pStarProps.count>
+  [ 25] pushzero ................................ <0>
+  [ 26] eq ...................................... <pStarProps.count = 0>
+  [ 27] jmpifz [ 36] ............................ if pStarProps.count = 0 then
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pusharglistnoret 1 ...................... <me>
+  [ 34] localcall 4 ............................. showStars(me)
+  [ 36] getprop 631 ............................. <pPlateID>
+  [ 39] pusharglist 1 ........................... <pPlateID>
+  [ 41] extcall 470 ............................. <getWindow(pPlateID)>
+  [ 44] setlocal 0 .............................. tWndObj = getWindow(pPlateID)
+  [ 46] getlocal 0 .............................. <tWndObj>
+  [ 48] pushsymb 550 ............................ <#locX>
+  [ 51] pusharglist 2 ........................... <tWndObj, #locX>
+  [ 53] objcall 286 ............................. <tWndObj.getProperty(#locX)>
+  [ 56] pushint8 10 ............................. <10>
+  [ 58] add ..................................... <tWndObj.getProperty(#locX) + 10>
+  [ 59] setlocal 1 .............................. tminX = tWndObj.getProperty(#locX) + 10
+  [ 61] getlocal 0 .............................. <tWndObj>
+  [ 63] pushsymb 171 ............................ <#width>
+  [ 65] pusharglist 2 ........................... <tWndObj, #width>
+  [ 67] objcall 286 ............................. <tWndObj.getProperty(#width)>
+  [ 70] pushint8 10 ............................. <10>
+  [ 72] sub ..................................... <tWndObj.getProperty(#width) - 10>
+  [ 73] setlocal 2 .............................. tMaxX = tWndObj.getProperty(#width) - 10
+  [ 75] getlocal 0 .............................. <tWndObj>
+  [ 77] pushsymb 641 ............................ <#locY>
+  [ 80] pusharglist 2 ........................... <tWndObj, #locY>
+  [ 82] objcall 286 ............................. <tWndObj.getProperty(#locY)>
+  [ 85] pushint8 10 ............................. <10>
+  [ 87] add ..................................... <tWndObj.getProperty(#locY) + 10>
+  [ 88] setlocal 3 .............................. tMinY = tWndObj.getProperty(#locY) + 10
+  [ 90] getlocal 0 .............................. <tWndObj>
+  [ 92] pushsymb 172 ............................ <#height>
+  [ 94] pusharglist 2 ........................... <tWndObj, #height>
+  [ 96] objcall 286 ............................. <tWndObj.getProperty(#height)>
+  [ 99] pushint8 10 ............................. <10>
+  [101] sub ..................................... <tWndObj.getProperty(#height) - 10>
+  [102] setlocal 4 .............................. tMaxY = tWndObj.getProperty(#height) - 10
+  [104] getparam 0 .............................. <me>
+  [106] getlocal 1 .............................. <tminX>
+  [108] getlocal 2 .............................. <tMaxX>
+  [110] getlocal 3 .............................. <tMinY>
+  [112] getlocal 4 .............................. <tMaxY>
+  [114] pusharglistnoret 5 ...................... <me, tminX, tMaxX, tMinY, tMaxY>
+  [116] objcall 630 ............................. me.animateStars(tminX, tMaxX, tMinY, tMaxY)
+  [119] pushzero ................................ <0>
+  [120] setprop 640 ............................. pFrameCounter = 0
+  [123] jmp [135]
+  [126] getprop 640 ............................. <pFrameCounter>
+  [129] pushint8 1 .............................. <1>
+  [131] add ..................................... <pFrameCounter + 1>
+  [132] setprop 640 ............................. pFrameCounter = pFrameCounter + 1
+  [135] jmp [144]
+  [138] getparam 0 .............................. <me>
+  [140] pusharglistnoret 1 ...................... <me>
+  [142] objcall 31 .............................. me.deconstruct()
+  [144] ret
+end
+
+on animateStars me, tminX, tMaxX, tMinY, tMaxY
+  [  0] getprop 632 ............................. <pStarProps>
+  [  3] getobjprop 179 .......................... <pStarProps.ilk>
+  [  5] pushsymb 180 ............................ <#propList>
+  [  7] eq ...................................... <pStarProps.ilk = #propList>
+  [  8] jmpifz [274] ............................ if pStarProps.ilk = #propList then
+  [ 11] getprop 632 ............................. <pStarProps>
+  [ 14] getobjprop 86 ........................... <pStarProps.count>
+  [ 16] pushzero ................................ <0>
+  [ 17] gt ...................................... <pStarProps.count > 0>
+  [ 18] jmpifz [274] ............................ if pStarProps.count > 0 then
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] setlocal 0
+  [ 25] getlocal 0
+  [ 27] getprop 632 ............................. <pStarProps>
+  [ 30] getobjprop 86 ........................... <pStarProps.count>
+  [ 32] lteq
+  [ 33] jmpifz [274] ............................ repeat with f = 1 to pStarProps.count
+  [ 36] getprop 632 ............................. <pStarProps>
+  [ 39] getlocal 0 .............................. <f>
+  [ 41] pusharglist 2 ........................... <pStarProps, f>
+  [ 43] objcall 5 ............................... <pStarProps[f]>
+  [ 45] pushcons 8 .............................. <"sprite">
+  [ 47] pusharglist 2 ........................... <pStarProps[f], "sprite">
+  [ 49] objcall 5 ............................... <pStarProps[f]["sprite"]>
+  [ 51] pusharglist 1 ........................... <pStarProps[f]["sprite"]>
+  [ 53] extcall 126 ............................. <sprite(pStarProps[f]["sprite"])>
+  [ 55] setlocal 1 .............................. tSpr = sprite(pStarProps[f]["sprite"])
+  [ 57] getprop 632 ............................. <pStarProps>
+  [ 60] getlocal 0 .............................. <f>
+  [ 62] pusharglist 2 ........................... <pStarProps, f>
+  [ 64] objcall 5 ............................... <pStarProps[f]>
+  [ 66] pushcons 9 .............................. <"frame">
+  [ 68] pusharglist 2 ........................... <pStarProps[f], "frame">
+  [ 70] objcall 5 ............................... <pStarProps[f]["frame"]>
+  [ 72] setlocal 2 .............................. tFrame = pStarProps[f]["frame"]
+  [ 74] getlocal 2 .............................. <tFrame>
+  [ 76] pushint8 1 .............................. <1>
+  [ 78] eq ...................................... <tFrame = 1>
+  [ 79] jmpifz [139] ............................ if tFrame = 1 then
+  [ 82] getprop 632 ............................. <pStarProps>
+  [ 85] getlocal 0 .............................. <f>
+  [ 87] pusharglist 2 ........................... <pStarProps, f>
+  [ 89] objcall 5 ............................... <pStarProps[f]>
+  [ 91] pushcons 10 ............................. <"loc">
+  [ 93] getparam 1 .............................. <tminX>
+  [ 95] getparam 2 .............................. <tMaxX>
+  [ 97] pusharglist 1 ........................... <tMaxX>
+  [ 99] extcall 362 ............................. <random(tMaxX)>
+  [102] add ..................................... <tminX + random(tMaxX)>
+  [103] getparam 3 .............................. <tMinY>
+  [105] getparam 4 .............................. <tMaxY>
+  [107] pusharglist 1 ........................... <tMaxY>
+  [109] extcall 362 ............................. <random(tMaxY)>
+  [112] add ..................................... <tMinY + random(tMaxY)>
+  [113] pusharglist 2 ........................... <tminX + random(tMaxX), tMinY + random(tMaxY)>
+  [115] extcall 169 ............................. <point(tminX + random(tMaxX), tMinY + random(tMaxY))>
+  [117] pusharglistnoret 3 ...................... <pStarProps[f], "loc", point(tminX + random(tMaxX), tMinY + random(tMaxY))>
+  [119] objcall 109 ............................. pStarProps[f]["loc"] = point(tminX + random(tMaxX), tMinY + random(tMaxY))
+  [121] getlocal 1 .............................. <tSpr>
+  [123] pusharglist 1 ........................... <tSpr>
+  [125] extcall 126 ............................. <sprite(tSpr)>
+  [127] pushint8 40 ............................. <40>
+  [129] pushint8 40 ............................. <40>
+  [131] pusharglist 1 ........................... <40>
+  [133] extcall 362 ............................. <random(40)>
+  [136] add ..................................... <40 + random(40)>
+  [137] setobjprop 168 .......................... sprite(tSpr).blend = 40 + random(40)
+  [139] getlocal 2 .............................. <tFrame>
+  [141] pushint8 9 .............................. <9>
+  [143] gt ...................................... <tFrame > 9>
+  [144] jmpifz [189] ............................ if tFrame > 9 then
+  [147] getlocal 1 .............................. <tSpr>
+  [149] pusharglist 1 ........................... <tSpr>
+  [151] extcall 126 ............................. <sprite(tSpr)>
+  [153] pushzero ................................ <0>
+  [154] setobjprop 168 .......................... sprite(tSpr).blend = 0
+  [156] pushint8 10 ............................. <10>
+  [158] pusharglist 1 ........................... <10>
+  [160] extcall 362 ............................. <random(10)>
+  [163] pushint8 1 .............................. <1>
+  [165] eq ...................................... <random(10) = 1>
+  [166] jmpifz [186] ............................ if random(10) = 1 then
+  [169] getprop 632 ............................. <pStarProps>
+  [172] getlocal 0 .............................. <f>
+  [174] pusharglist 2 ........................... <pStarProps, f>
+  [176] objcall 5 ............................... <pStarProps[f]>
+  [178] pushcons 9 .............................. <"frame">
+  [180] pushint8 1 .............................. <1>
+  [182] pusharglistnoret 3 ...................... <pStarProps[f], "frame", 1>
+  [184] objcall 109 ............................. pStarProps[f]["frame"] = 1
+  [186] jmp [265] ............................... next repeat
+  [189] getlocal 1 .............................. <tSpr>
+  [191] pusharglist 1 ........................... <tSpr>
+  [193] extcall 126 ............................. <sprite(tSpr)>
+  [195] getprop 632 ............................. <pStarProps>
+  [198] getlocal 0 .............................. <f>
+  [200] pusharglist 2 ........................... <pStarProps, f>
+  [202] objcall 5 ............................... <pStarProps[f]>
+  [204] pushcons 10 ............................. <"loc">
+  [206] pusharglist 2 ........................... <pStarProps[f], "loc">
+  [208] objcall 5 ............................... <pStarProps[f]["loc"]>
+  [210] setobjprop 27 ........................... sprite(tSpr).loc = pStarProps[f]["loc"]
+  [212] pushcons 11 ............................. <"starblink">
+  [214] getlocal 2 .............................. <tFrame>
+  [216] joinstr ................................. <"starblink" & tFrame>
+  [217] pusharglist 1 ........................... <"starblink" & tFrame>
+  [219] extcall 130 ............................. <memberExists("starblink" & tFrame)>
+  [221] jmpifz [245] ............................ if memberExists("starblink" & tFrame) then
+  [224] getlocal 1 .............................. <tSpr>
+  [226] pusharglist 1 ........................... <tSpr>
+  [228] extcall 126 ............................. <sprite(tSpr)>
+  [230] pushcons 11 ............................. <"starblink">
+  [232] getlocal 2 .............................. <tFrame>
+  [234] joinstr ................................. <"starblink" & tFrame>
+  [235] pusharglist 1 ........................... <"starblink" & tFrame>
+  [237] extcall 178 ............................. <getmemnum("starblink" & tFrame)>
+  [239] pusharglist 1 ........................... <getmemnum("starblink" & tFrame)>
+  [241] extcall 127 ............................. <member(getmemnum("starblink" & tFrame))>
+  [243] setobjprop 127 .......................... sprite(tSpr).member = member(getmemnum("starblink" & tFrame))
+  [245] getprop 632 ............................. <pStarProps>
+  [248] getlocal 0 .............................. <f>
+  [250] pusharglist 2 ........................... <pStarProps, f>
+  [252] objcall 5 ............................... <pStarProps[f]>
+  [254] pushcons 9 .............................. <"frame">
+  [256] getlocal 2 .............................. <tFrame>
+  [258] pushint8 1 .............................. <1>
+  [260] add ..................................... <tFrame + 1>
+  [261] pusharglistnoret 3 ...................... <pStarProps[f], "frame", tFrame + 1>
+  [263] objcall 109 ............................. pStarProps[f]["frame"] = tFrame + 1
+  [265] pushint8 1
+  [267] getlocal 0
+  [269] add
+  [270] setlocal 0
+  [272] endrepeat [ 25]
+  [274] ret
+end

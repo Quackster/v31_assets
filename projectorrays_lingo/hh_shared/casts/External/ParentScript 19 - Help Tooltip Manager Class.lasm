@@ -1,0 +1,459 @@
+property pTipID, pTipWidth
+
+on construct me
+  [  0] pushcons 0 .............................. <"help_tooltip">
+  [  2] setprop 396 ............................. pTipID = "help_tooltip"
+  [  5] pushint16 150 ........................... <150>
+  [  8] setprop 397 ............................. pTipWidth = 150
+  [ 11] pushsymb 398 ............................ <#helptooltip>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 1 ........................... <me>
+  [ 18] objcall 56 .............................. <me.getID()>
+  [ 20] pushsymb 390 ............................ <#createHelpTooltip>
+  [ 23] pusharglistnoret 3 ...................... <#helptooltip, me.getID(), #createHelpTooltip>
+  [ 25] extcall 104 ............................. registerMessage(#helptooltip, me.getID(), #createHelpTooltip)
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] pusharglistnoret 1 ...................... <1>
+  [ 31] extcall 7 ............................... return 1
+  [ 33] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 399 ............................ <#tooltip>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <me>
+  [  7] objcall 56 .............................. <me.getID()>
+  [  9] pusharglistnoret 2 ...................... <#tooltip, me.getID()>
+  [ 11] extcall 116 ............................. unregisterMessage(#tooltip, me.getID())
+  [ 13] getprop 396 ............................. <pTipID>
+  [ 16] pusharglist 1 ........................... <pTipID>
+  [ 18] extcall 110 ............................. <windowExists(pTipID)>
+  [ 20] jmpifz [ 30] ............................ if windowExists(pTipID) then
+  [ 23] getprop 396 ............................. <pTipID>
+  [ 26] pusharglistnoret 1 ...................... <pTipID>
+  [ 28] extcall 111 ............................. removeWindow(pTipID)
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglistnoret 1 ...................... <1>
+  [ 34] extcall 7 ............................... return 1
+  [ 36] ret
+end
+
+on createHelpTooltip me, tParams
+  [  0] getparam 1 .............................. <tParams>
+  [  2] pusharglist 1 ........................... <tParams>
+  [  4] extcall 112 ............................. <ilk(tParams)>
+  [  6] pushsymb 337 ............................ <#propList>
+  [  9] nteq .................................... <ilk(tParams) <> #propList>
+  [ 10] jmpifz [ 30] ............................ if ilk(tParams) <> #propList then
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pushcons 1 .............................. <"Wrong param format">
+  [ 17] pushsymb 390 ............................ <#createHelpTooltip>
+  [ 20] pushsymb 171 ............................ <#major>
+  [ 22] pusharglist 4 ........................... <me, "Wrong param format", #createHelpTooltip, #major>
+  [ 24] extcall 170 ............................. <error(me, "Wrong param format", #createHelpTooltip, #major)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Wrong param format", #createHelpTooltip, #major)>
+  [ 28] extcall 7 ............................... return error(me, "Wrong param format", #createHelpTooltip, #major)
+  [ 30] getparam 1 .............................. <tParams>
+  [ 32] getobjprop 143 .......................... <tParams.count>
+  [ 34] pushint8 2 .............................. <2>
+  [ 36] lt ...................................... <tParams.count < 2>
+  [ 37] jmpifz [ 57] ............................ if tParams.count < 2 then
+  [ 40] getparam 0 .............................. <me>
+  [ 42] pushcons 2 .............................. <"Wrong param count">
+  [ 44] pushsymb 390 ............................ <#createHelpTooltip>
+  [ 47] pushsymb 171 ............................ <#major>
+  [ 49] pusharglist 4 ........................... <me, "Wrong param count", #createHelpTooltip, #major>
+  [ 51] extcall 170 ............................. <error(me, "Wrong param count", #createHelpTooltip, #major)>
+  [ 53] pusharglistnoret 1 ...................... <error(me, "Wrong param count", #createHelpTooltip, #major)>
+  [ 55] extcall 7 ............................... return error(me, "Wrong param count", #createHelpTooltip, #major)
+  [ 57] getparam 1 .............................. <tParams>
+  [ 59] pushsymb 19 ............................. <#Msg>
+  [ 61] pusharglist 2 ........................... <tParams, #Msg>
+  [ 63] extcall 165 ............................. <getProp(tParams, #Msg)>
+  [ 65] setlocal 0 .............................. tMsg = getProp(tParams, #Msg)
+  [ 67] getlocal 0 .............................. <tMsg>
+  [ 69] pusharglist 1 ........................... <tMsg>
+  [ 71] extcall 400 ............................. <textExists(tMsg)>
+  [ 74] jmpifz [ 85] ............................ if textExists(tMsg) then
+  [ 77] getlocal 0 .............................. <tMsg>
+  [ 79] pusharglist 1 ........................... <tMsg>
+  [ 81] extcall 90 .............................. <getText(tMsg)>
+  [ 83] setlocal 0 .............................. tMsg = getText(tMsg)
+  [ 85] getparam 1 .............................. <tParams>
+  [ 87] pushsymb 401 ............................ <#pos>
+  [ 90] pusharglist 2 ........................... <tParams, #pos>
+  [ 92] extcall 165 ............................. <getProp(tParams, #pos)>
+  [ 94] setlocal 1 .............................. tPos = getProp(tParams, #pos)
+  [ 96] getlocal 1 .............................. <tPos>
+  [ 98] pusharglist 1 ........................... <tPos>
+  [100] extcall 112 ............................. <ilk(tPos)>
+  [102] pushsymb 124 ............................ <#point>
+  [104] eq ...................................... <ilk(tPos) = #point>
+  [105] jmpifz [122] ............................ if ilk(tPos) = #point then / else
+  [108] getparam 0 .............................. <me>
+  [110] getlocal 0 .............................. <tMsg>
+  [112] getlocal 1 .............................. <tPos>
+  [114] pusharglistnoret 3 ...................... <me, tMsg, tPos>
+  [116] objcall 392 ............................. me.createTooltipToPoint(tMsg, tPos)
+  [119] jmp [146]
+  [122] getlocal 1 .............................. <tPos>
+  [124] pusharglist 1 ........................... <tPos>
+  [126] extcall 112 ............................. <ilk(tPos)>
+  [128] pushsymb 402 ............................ <#rect>
+  [131] eq ...................................... <ilk(tPos) = #rect>
+  [132] jmpifz [146] ............................ if ilk(tPos) = #rect then
+  [135] getparam 0 .............................. <me>
+  [137] getlocal 0 .............................. <tMsg>
+  [139] getlocal 1 .............................. <tPos>
+  [141] pusharglistnoret 3 ...................... <me, tMsg, tPos>
+  [143] objcall 391 ............................. me.createTooltipToRect(tMsg, tPos)
+  [146] ret
+end
+
+on createTooltipToRect me, tMsg, tRect
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] pusharglist 1 ........................... <tMsg>
+  [  4] extcall 137 ............................. <voidp(tMsg)>
+  [  6] jmpifz [ 14] ............................ if voidp(tMsg) then
+  [  9] pushzero ................................ <0>
+  [ 10] pusharglistnoret 1 ...................... <0>
+  [ 12] extcall 7 ............................... return 0
+  [ 14] getparam 2 .............................. <tRect>
+  [ 16] pusharglist 1 ........................... <tRect>
+  [ 18] extcall 137 ............................. <voidp(tRect)>
+  [ 20] jmpifz [ 28] ............................ if voidp(tRect) then
+  [ 23] pushzero ................................ <0>
+  [ 24] pusharglistnoret 1 ...................... <0>
+  [ 26] extcall 7 ............................... return 0
+  [ 28] getparam 2 .............................. <tRect>
+  [ 30] pusharglist 1 ........................... <tRect>
+  [ 32] extcall 112 ............................. <ilk(tRect)>
+  [ 34] pushsymb 402 ............................ <#rect>
+  [ 37] nteq .................................... <ilk(tRect) <> #rect>
+  [ 38] jmpifz [ 58] ............................ if ilk(tRect) <> #rect then
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pushcons 3 .............................. <"No rect">
+  [ 45] pushsymb 391 ............................ <#createTooltipToRect>
+  [ 48] pushsymb 171 ............................ <#major>
+  [ 50] pusharglist 4 ........................... <me, "No rect", #createTooltipToRect, #major>
+  [ 52] extcall 170 ............................. <error(me, "No rect", #createTooltipToRect, #major)>
+  [ 54] pusharglistnoret 1 ...................... <error(me, "No rect", #createTooltipToRect, #major)>
+  [ 56] extcall 7 ............................... return error(me, "No rect", #createTooltipToRect, #major)
+  [ 58] pushint8 7 .............................. <7>
+  [ 60] setlocal 0 .............................. tSpacing = 7
+  [ 62] pusharglist 0 ........................... <>
+  [ 64] thebuiltin 404 .......................... <the stageRight>
+  [ 67] pusharglist 0 ........................... <>
+  [ 69] thebuiltin 405 .......................... <the stageLeft>
+  [ 72] sub ..................................... <the stageRight - the stageLeft>
+  [ 73] setlocal 1 .............................. tStageWidth = the stageRight - the stageLeft
+  [ 75] getparam 0 .............................. <me>
+  [ 77] getparam 1 .............................. <tMsg>
+  [ 79] pushzero ................................ <0>
+  [ 80] pushzero ................................ <0>
+  [ 81] pusharglist 2 ........................... <0, 0>
+  [ 83] extcall 124 ............................. <point(0, 0)>
+  [ 85] pusharglist 3 ........................... <me, tMsg, point(0, 0)>
+  [ 87] objcall 392 ............................. <me.createTooltipToPoint(tMsg, point(0, 0))>
+  [ 90] not ..................................... <not me.createTooltipToPoint(tMsg, point(0, 0))>
+  [ 91] jmpifz [ 99] ............................ if not me.createTooltipToPoint(tMsg, point(0, 0)) then
+  [ 94] pushzero ................................ <0>
+  [ 95] pusharglistnoret 1 ...................... <0>
+  [ 97] extcall 7 ............................... return 0
+  [ 99] getprop 396 ............................. <pTipID>
+  [102] pusharglist 1 ........................... <pTipID>
+  [104] extcall 141 ............................. <getWindow(pTipID)>
+  [106] setlocal 2 .............................. tWndObj = getWindow(pTipID)
+  [108] getparam 2 .............................. <tRect>
+  [110] getobjprop 406 .......................... <tRect.top>
+  [113] getlocal 2 .............................. <tWndObj>
+  [115] getobjprop 407 .......................... <tWndObj.pheight>
+  [118] sub ..................................... <tRect.top - tWndObj.pheight>
+  [119] getlocal 0 .............................. <tSpacing>
+  [121] sub ..................................... <tRect.top - tWndObj.pheight - tSpacing>
+  [122] pushzero ................................ <0>
+  [123] gt ...................................... <(tRect.top - tWndObj.pheight - tSpacing) > 0>
+  [124] jmpifz [159] ............................ if (tRect.top - tWndObj.pheight - tSpacing) > 0 then / else
+  [127] getlocal 2 .............................. <tWndObj>
+  [129] getparam 2 .............................. <tRect>
+  [131] getobjprop 408 .......................... <tRect.left>
+  [134] getlocal 0 .............................. <tSpacing>
+  [136] add ..................................... <tRect.left + tSpacing>
+  [137] getparam 2 .............................. <tRect>
+  [139] getobjprop 406 .......................... <tRect.top>
+  [142] getlocal 2 .............................. <tWndObj>
+  [144] getobjprop 407 .......................... <tWndObj.pheight>
+  [147] sub ..................................... <tRect.top - tWndObj.pheight>
+  [148] getlocal 0 .............................. <tSpacing>
+  [150] sub ..................................... <tRect.top - tWndObj.pheight - tSpacing>
+  [151] pusharglistnoret 3 ...................... <tWndObj, tRect.left + tSpacing, tRect.top - tWndObj.pheight - tSpacing>
+  [153] objcall 315 ............................. tWndObj.moveTo(tRect.left + tSpacing, tRect.top - tWndObj.pheight - tSpacing)
+  [156] jmp [182]
+  [159] getlocal 2 .............................. <tWndObj>
+  [161] getparam 2 .............................. <tRect>
+  [163] getobjprop 408 .......................... <tRect.left>
+  [166] getlocal 0 .............................. <tSpacing>
+  [168] add ..................................... <tRect.left + tSpacing>
+  [169] getparam 2 .............................. <tRect>
+  [171] getobjprop 409 .......................... <tRect.bottom>
+  [174] getlocal 0 .............................. <tSpacing>
+  [176] add ..................................... <tRect.bottom + tSpacing>
+  [177] pusharglistnoret 3 ...................... <tWndObj, tRect.left + tSpacing, tRect.bottom + tSpacing>
+  [179] objcall 315 ............................. tWndObj.moveTo(tRect.left + tSpacing, tRect.bottom + tSpacing)
+  [182] getlocal 2 .............................. <tWndObj>
+  [184] getobjprop 410 .......................... <tWndObj.pLocX>
+  [187] getlocal 2 .............................. <tWndObj>
+  [189] getobjprop 411 .......................... <tWndObj.pwidth>
+  [192] add ..................................... <tWndObj.pLocX + tWndObj.pwidth>
+  [193] getlocal 1 .............................. <tStageWidth>
+  [195] gt ...................................... <(tWndObj.pLocX + tWndObj.pwidth) > tStageWidth>
+  [196] jmpifz [219] ............................ if (tWndObj.pLocX + tWndObj.pwidth) > tStageWidth then
+  [199] getlocal 2 .............................. <tWndObj>
+  [201] getlocal 1 .............................. <tStageWidth>
+  [203] getlocal 2 .............................. <tWndObj>
+  [205] getobjprop 411 .......................... <tWndObj.pwidth>
+  [208] sub ..................................... <tStageWidth - tWndObj.pwidth>
+  [209] getlocal 2 .............................. <tWndObj>
+  [211] getobjprop 412 .......................... <tWndObj.pLocY>
+  [214] pusharglistnoret 3 ...................... <tWndObj, tStageWidth - tWndObj.pwidth, tWndObj.pLocY>
+  [216] objcall 315 ............................. tWndObj.moveTo(tStageWidth - tWndObj.pwidth, tWndObj.pLocY)
+  [219] ret
+end
+
+on createTooltipToPoint me, tMsg, tloc
+  [  0] getparam 2 .............................. <tloc>
+  [  2] pusharglist 1 ........................... <tloc>
+  [  4] extcall 112 ............................. <ilk(tloc)>
+  [  6] pushsymb 124 ............................ <#point>
+  [  8] nteq .................................... <ilk(tloc) <> #point>
+  [  9] jmpifz [ 29] ............................ if ilk(tloc) <> #point then
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushcons 4 .............................. <"No point">
+  [ 16] pushsymb 392 ............................ <#createTooltipToPoint>
+  [ 19] pushsymb 171 ............................ <#major>
+  [ 21] pusharglist 4 ........................... <me, "No point", #createTooltipToPoint, #major>
+  [ 23] extcall 170 ............................. <error(me, "No point", #createTooltipToPoint, #major)>
+  [ 25] pusharglistnoret 1 ...................... <error(me, "No point", #createTooltipToPoint, #major)>
+  [ 27] extcall 7 ............................... return error(me, "No point", #createTooltipToPoint, #major)
+  [ 29] pushcons 5 .............................. <"help_tooltip.window">
+  [ 31] setlocal 0 .............................. tLayout = "help_tooltip.window"
+  [ 33] getprop 397 ............................. <pTipWidth>
+  [ 36] setlocal 1 .............................. tLineWidth = pTipWidth
+  [ 38] pushcons 6 .............................. <"struct.font.plain">
+  [ 40] pusharglist 1 ........................... <"struct.font.plain">
+  [ 42] extcall 416 ............................. <getStructVariable("struct.font.plain")>
+  [ 45] setlocal 2 .............................. tFontStruct = getStructVariable("struct.font.plain")
+  [ 47] pushcons 7 .............................. <"help_tooltip.txt">
+  [ 49] pusharglist 1 ........................... <"help_tooltip.txt">
+  [ 51] extcall 192 ............................. <memberExists("help_tooltip.txt")>
+  [ 53] not ..................................... <not memberExists("help_tooltip.txt")>
+  [ 54] jmpifz [ 76] ............................ if not memberExists("help_tooltip.txt") then / else
+  [ 57] pushcons 7 .............................. <"help_tooltip.txt">
+  [ 59] pushsymb 418 ............................ <#field>
+  [ 62] pusharglist 2 ........................... <"help_tooltip.txt", #field>
+  [ 64] extcall 417 ............................. <createMember("help_tooltip.txt", #field)>
+  [ 67] pusharglist 1 ........................... <createMember("help_tooltip.txt", #field)>
+  [ 69] extcall 160 ............................. <member(createMember("help_tooltip.txt", #field))>
+  [ 71] setlocal 3 .............................. tmember = member(createMember("help_tooltip.txt", #field))
+  [ 73] jmp [ 84]
+  [ 76] pushcons 7 .............................. <"help_tooltip.txt">
+  [ 78] pusharglist 1 ........................... <"help_tooltip.txt">
+  [ 80] extcall 160 ............................. <member("help_tooltip.txt")>
+  [ 82] setlocal 3 .............................. tmember = member("help_tooltip.txt")
+  [ 84] getlocal 3 .............................. <tmember>
+  [ 86] pushint8 1 .............................. <1>
+  [ 88] setobjprop 419 .......................... tmember.wordWrap = 1
+  [ 91] getlocal 3 .............................. <tmember>
+  [ 93] pushsymb 420 ............................ <#adjust>
+  [ 96] setobjprop 421 .......................... tmember.boxType = #adjust
+  [ 99] getlocal 3 .............................. <tmember>
+  [101] getlocal 2 .............................. <tFontStruct>
+  [103] pushsymb 422 ............................ <#font>
+  [106] pusharglist 2 ........................... <tFontStruct, #font>
+  [108] objcall 10 .............................. <tFontStruct.getaProp(#font)>
+  [110] setobjprop 422 .......................... tmember.font = tFontStruct.getaProp(#font)
+  [113] getlocal 3 .............................. <tmember>
+  [115] getlocal 2 .............................. <tFontStruct>
+  [117] pushsymb 423 ............................ <#fontSize>
+  [120] pusharglist 2 ........................... <tFontStruct, #fontSize>
+  [122] objcall 10 .............................. <tFontStruct.getaProp(#fontSize)>
+  [124] setobjprop 423 .......................... tmember.fontSize = tFontStruct.getaProp(#fontSize)
+  [127] getlocal 3 .............................. <tmember>
+  [129] getlocal 1 .............................. <tLineWidth>
+  [131] setobjprop 424 .......................... tmember.margin = tLineWidth
+  [134] getlocal 3 .............................. <tmember>
+  [136] getparam 1 .............................. <tMsg>
+  [138] pushcons 8 .............................. <" ">
+  [140] joinstr ................................. <tMsg & " ">
+  [141] setobjprop 339 .......................... tmember.text = tMsg & " "
+  [144] getlocal 3 .............................. <tmember>
+  [146] getlocal 2 .............................. <tFontStruct>
+  [148] pushsymb 423 ............................ <#fontSize>
+  [151] pusharglist 2 ........................... <tFontStruct, #fontSize>
+  [153] objcall 10 .............................. <tFontStruct.getaProp(#fontSize)>
+  [155] setobjprop 425 .......................... tmember.lineHeight = tFontStruct.getaProp(#fontSize)
+  [158] getlocal 3 .............................. <tmember>
+  [160] getobjprop 426 .......................... <tmember.lineCount>
+  [163] setlocal 4 .............................. tLineCount = tmember.lineCount
+  [165] pushint8 2 .............................. <2>
+  [167] pushint8 11 ............................. <11>
+  [169] mul ..................................... <2 * 11>
+  [170] getlocal 4 .............................. <tLineCount>
+  [172] getlocal 2 .............................. <tFontStruct>
+  [174] pushsymb 423 ............................ <#fontSize>
+  [177] pusharglist 2 ........................... <tFontStruct, #fontSize>
+  [179] objcall 10 .............................. <tFontStruct.getaProp(#fontSize)>
+  [181] mul ..................................... <tLineCount * tFontStruct.getaProp(#fontSize)>
+  [182] add ..................................... <(2 * 11) + (tLineCount * tFontStruct.getaProp(#fontSize))>
+  [183] setlocal 5 .............................. tHelpHeight = (2 * 11) + (tLineCount * tFontStruct.getaProp(#fontSize))
+  [185] getlocal 5 .............................. <tHelpHeight>
+  [187] pushint8 40 ............................. <40>
+  [189] lt ...................................... <tHelpHeight < 40>
+  [190] jmpifz [197] ............................ if tHelpHeight < 40 then
+  [193] pushint8 40 ............................. <40>
+  [195] setlocal 5 .............................. tHelpHeight = 40
+  [197] getprop 396 ............................. <pTipID>
+  [200] getlocal 0 .............................. <tLayout>
+  [202] getparam 2 .............................. <tloc>
+  [204] getobjprop 427 .......................... <tloc.locH>
+  [207] getparam 2 .............................. <tloc>
+  [209] getobjprop 428 .......................... <tloc.locV>
+  [212] pusharglist 4 ........................... <pTipID, tLayout, tloc.locH, tloc.locV>
+  [214] extcall 144 ............................. <createWindow(pTipID, tLayout, tloc.locH, tloc.locV)>
+  [216] not ..................................... <not createWindow(pTipID, tLayout, tloc.locH, tloc.locV)>
+  [217] jmpifz [225] ............................ if not createWindow(pTipID, tLayout, tloc.locH, tloc.locV) then
+  [220] pushzero ................................ <0>
+  [221] pusharglistnoret 1 ...................... <0>
+  [223] extcall 7 ............................... return 0
+  [225] getprop 396 ............................. <pTipID>
+  [228] pusharglist 1 ........................... <pTipID>
+  [230] extcall 141 ............................. <getWindow(pTipID)>
+  [232] setlocal 6 .............................. tWndObj = getWindow(pTipID)
+  [234] getlocal 6 .............................. <tWndObj>
+  [236] getlocal 1 .............................. <tLineWidth>
+  [238] pushint8 30 ............................. <30>
+  [240] add ..................................... <tLineWidth + 30>
+  [241] getlocal 5 .............................. <tHelpHeight>
+  [243] pusharglistnoret 3 ...................... <tWndObj, tLineWidth + 30, tHelpHeight>
+  [245] objcall 429 ............................. tWndObj.resizeTo(tLineWidth + 30, tHelpHeight)
+  [248] getlocal 6 .............................. <tWndObj>
+  [250] pushcons 9 .............................. <"tt_text">
+  [252] pusharglist 2 ........................... <tWndObj, "tt_text">
+  [254] objcall 154 ............................. <tWndObj.elementExists("tt_text")>
+  [256] jmpifz [273] ............................ if tWndObj.elementExists("tt_text") then
+  [259] getlocal 6 .............................. <tWndObj>
+  [261] pushcons 9 .............................. <"tt_text">
+  [263] pusharglist 2 ........................... <tWndObj, "tt_text">
+  [265] objcall 148 ............................. <tWndObj.getElement("tt_text")>
+  [267] getparam 1 .............................. <tMsg>
+  [269] pusharglistnoret 2 ...................... <tWndObj.getElement("tt_text"), tMsg>
+  [271] objcall 155 ............................. tWndObj.getElement("tt_text").setText(tMsg)
+  [273] getlocal 6 .............................. <tWndObj>
+  [275] getobjprop 430 .......................... <tWndObj.pSpriteList>
+  [278] peek 0
+  [280] pusharglist 1
+  [282] extcall 143
+  [284] pushint8 1
+  [286] peek 0
+  [288] peek 2
+  [290] lteq
+  [291] jmpifz [321] ............................ repeat with tSpr in tWndObj.pSpriteList
+  [294] peek 2
+  [296] peek 1
+  [298] pusharglist 2
+  [300] extcall 30
+  [302] setlocal 7
+  [304] getlocal 7 .............................. <tSpr>
+  [306] getlocal 7 .............................. <tSpr>
+  [308] getobjprop 126 .......................... <tSpr.locZ>
+  [310] pushint16 1000 .......................... <1000>
+  [313] add ..................................... <tSpr.locZ + 1000>
+  [314] setobjprop 126 .......................... tSpr.locZ = tSpr.locZ + 1000
+  [316] pushint8 1
+  [318] add
+  [319] endrepeat [286]
+  [321] pop 3
+  [323] pushint16 2500 .......................... <2500>
+  [326] getparam 1 .............................. <tMsg>
+  [328] getobjprop 164 .......................... <tMsg.length>
+  [330] pushint8 100 ............................ <100>
+  [332] mul ..................................... <tMsg.length * 100>
+  [333] pushint16 10000 ......................... <10000>
+  [336] pusharglist 3 ........................... <[2500, tMsg.length * 100, 10000]>
+  [338] pushlist ................................ <[2500, tMsg.length * 100, 10000]>
+  [339] setlocal 8 .............................. tTimeOutList = [2500, tMsg.length * 100, 10000]
+  [341] getlocal 8 .............................. <tTimeOutList>
+  [343] pusharglistnoret 1 ...................... <tTimeOutList>
+  [345] objcall 431 ............................. tTimeOutList.sort()
+  [348] getparam 0 .............................. <me>
+  [350] getlocal 8 .............................. <tTimeOutList>
+  [352] pushint8 2 .............................. <2>
+  [354] pusharglist 2 ........................... <tTimeOutList, 2>
+  [356] objcall 30 .............................. <tTimeOutList[2]>
+  [358] pusharglistnoret 2 ...................... <me, tTimeOutList[2]>
+  [360] objcall 394 ............................. me.createTipTimeout(tTimeOutList[2])
+  [363] getlocal 6 .............................. <tWndObj>
+  [365] pushsymb 395 ............................ <#eventProcHelpTooltip>
+  [368] getparam 0 .............................. <me>
+  [370] pusharglist 1 ........................... <me>
+  [372] objcall 56 .............................. <me.getID()>
+  [374] pushsymb 128 ............................ <#mouseUp>
+  [376] pusharglistnoret 4 ...................... <tWndObj, #eventProcHelpTooltip, me.getID(), #mouseUp>
+  [378] objcall 129 ............................. tWndObj.registerProcedure(#eventProcHelpTooltip, me.getID(), #mouseUp)
+  [380] pushint8 1 .............................. <1>
+  [382] pusharglistnoret 1 ...................... <1>
+  [384] extcall 7 ............................... return 1
+  [386] ret
+end
+
+on removeTip me, tTipID
+  [  0] pushsymb 442 ............................ <#tipTimeout>
+  [  3] pusharglist 1 ........................... <#tipTimeout>
+  [  5] extcall 441 ............................. <objectExists(#tipTimeout)>
+  [  8] jmpifz [ 19] ............................ if objectExists(#tipTimeout) then
+  [ 11] pushsymb 442 ............................ <#tipTimeout>
+  [ 14] pusharglistnoret 1 ...................... <#tipTimeout>
+  [ 16] extcall 292 ............................. removeTimeout(#tipTimeout)
+  [ 19] getparam 1 .............................. <tTipID>
+  [ 21] pusharglist 1 ........................... <tTipID>
+  [ 23] extcall 110 ............................. <windowExists(tTipID)>
+  [ 25] jmpifz [ 34] ............................ if windowExists(tTipID) then
+  [ 28] getparam 1 .............................. <tTipID>
+  [ 30] pusharglistnoret 1 ...................... <tTipID>
+  [ 32] extcall 111 ............................. removeWindow(tTipID)
+  [ 34] ret
+end
+
+on createTipTimeout me, tTime
+  [  0] getparam 1 .............................. <tTime>
+  [  2] pusharglist 1 ........................... <tTime>
+  [  4] extcall 137 ............................. <voidp(tTime)>
+  [  6] jmpifz [ 14] ............................ if voidp(tTime) then
+  [  9] pushint16 4000 .......................... <4000>
+  [ 12] setparam 1 .............................. tTime = 4000
+  [ 14] pushsymb 442 ............................ <#tipTimeout>
+  [ 17] pusharglist 1 ........................... <#tipTimeout>
+  [ 19] extcall 291 ............................. <timeoutExists(#tipTimeout)>
+  [ 22] jmpifz [ 33] ............................ if timeoutExists(#tipTimeout) then
+  [ 25] pushsymb 442 ............................ <#tipTimeout>
+  [ 28] pusharglistnoret 1 ...................... <#tipTimeout>
+  [ 30] extcall 292 ............................. removeTimeout(#tipTimeout)
+  [ 33] pushsymb 442 ............................ <#tipTimeout>
+  [ 36] getparam 1 .............................. <tTime>
+  [ 38] pushsymb 393 ............................ <#removeTip>
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pusharglist 1 ........................... <me>
+  [ 45] objcall 56 .............................. <me.getID()>
+  [ 47] getprop 396 ............................. <pTipID>
+  [ 50] pusharglistnoret 5 ...................... <#tipTimeout, tTime, #removeTip, me.getID(), pTipID>
+  [ 52] extcall 290 ............................. createTimeout(#tipTimeout, tTime, #removeTip, me.getID(), pTipID)
+  [ 55] ret
+end
+
+on eventProcHelpTooltip me
+  [  0] getparam 0 .............................. <me>
+  [  2] getprop 396 ............................. <pTipID>
+  [  5] pusharglistnoret 2 ...................... <me, pTipID>
+  [  7] objcall 393 ............................. me.removeTip(pTipID)
+  [ 10] ret
+end

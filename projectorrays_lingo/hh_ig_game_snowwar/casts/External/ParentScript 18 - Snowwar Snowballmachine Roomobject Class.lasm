@@ -1,0 +1,246 @@
+property pActive
+
+on define me, tdata
+  [  0] getparam 0 .............................. <me>
+  [  2] getchainedprop 300 ...................... <me.ancestor>
+  [  5] getparam 1 .............................. <tdata>
+  [  7] pusharglistnoret 2 ...................... <me.ancestor, tdata>
+  [  9] objcall 2 ............................... me.ancestor.define(tdata)
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getparam 1 .............................. <tdata>
+  [ 15] pushsymb 38 ............................. <#objectDataStruct>
+  [ 17] pusharglist 2 ........................... <tdata, #objectDataStruct>
+  [ 19] objcall 29 .............................. <tdata[#objectDataStruct]>
+  [ 21] pushsymb 62 ............................. <#snowball_count>
+  [ 23] pusharglist 2 ........................... <tdata[#objectDataStruct], #snowball_count>
+  [ 25] objcall 29 .............................. <tdata[#objectDataStruct][#snowball_count]>
+  [ 27] pusharglistnoret 2 ...................... <me, tdata[#objectDataStruct][#snowball_count]>
+  [ 29] objcall 817 ............................. me.setFrame(tdata[#objectDataStruct][#snowball_count])
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] pusharglistnoret 1 ...................... <1>
+  [ 36] extcall 24 .............................. return 1
+  [ 38] ret ..................................... exit
+  [ 39] ret
+end
+
+on setFrame me, tValue
+  [  0] getparam 1 .............................. <tValue>
+  [  2] pusharglist 0 ........................... <>
+  [  4] extcall 39 .............................. <VOID>
+  [  6] eq ...................................... <tValue = VOID>
+  [  7] jmpifz [ 13] ............................ if tValue = VOID then
+  [ 10] pushzero ................................ <0>
+  [ 11] setparam 1 .............................. tValue = 0
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pushsymb 818 ............................ <#pSprList>
+  [ 18] pusharglist 2 ........................... <me, #pSprList>
+  [ 20] objcall 28 .............................. <me.pSprList.count>
+  [ 22] pushint8 2 .............................. <2>
+  [ 24] lt ...................................... <me.pSprList.count < 2>
+  [ 25] jmpifz [ 33] ............................ if me.pSprList.count < 2 then
+  [ 28] pushzero ................................ <0>
+  [ 29] pusharglistnoret 1 ...................... <0>
+  [ 31] extcall 24 .............................. return 0
+  [ 33] getparam 0 .............................. <me>
+  [ 35] pushsymb 818 ............................ <#pSprList>
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] pusharglist 3 ........................... <me, #pSprList, 1>
+  [ 42] objcall 59 .............................. <me.pSprList[1]>
+  [ 44] setlocal 0 .............................. tsprite = me.pSprList[1]
+  [ 46] getlocal 0 .............................. <tsprite>
+  [ 48] getchainedprop 238 ...................... <tsprite.member>
+  [ 50] getobjprop 50 ........................... <tsprite.member.name>
+  [ 52] setlocal 1 .............................. tName = tsprite.member.name
+  [ 54] getlocal 1 .............................. <tName>
+  [ 56] pushsymb 819 ............................ <#char>
+  [ 59] pushint8 1 .............................. <1>
+  [ 61] getlocal 1 .............................. <tName>
+  [ 63] pusharglist 1 ........................... <tName>
+  [ 65] extcall 610 ............................. <length(tName)>
+  [ 68] pushint8 1 .............................. <1>
+  [ 70] sub ..................................... <length(tName) - 1>
+  [ 71] pusharglist 4 ........................... <tName, #char, 1, length(tName) - 1>
+  [ 73] objcall 59 .............................. <tName.char[1..length(tName) - 1]>
+  [ 75] getparam 1 .............................. <tValue>
+  [ 77] joinstr ................................. <tName.char[1..length(tName) - 1] & tValue>
+  [ 78] setlocal 1 .............................. tName = tName.char[1..length(tName) - 1] & tValue
+  [ 80] getlocal 0 .............................. <tsprite>
+  [ 82] getlocal 1 .............................. <tName>
+  [ 84] pusharglist 1 ........................... <tName>
+  [ 86] extcall 246 ............................. <getmemnum(tName)>
+  [ 88] pusharglist 1 ........................... <getmemnum(tName)>
+  [ 90] extcall 238 ............................. <member(getmemnum(tName))>
+  [ 92] setobjprop 238 .......................... tsprite.member = member(getmemnum(tName))
+  [ 94] getparam 0 .............................. <me>
+  [ 96] pushsymb 818 ............................ <#pSprList>
+  [ 99] pushint8 2 .............................. <2>
+  [101] pusharglist 3 ........................... <me, #pSprList, 2>
+  [103] objcall 59 .............................. <me.pSprList[2]>
+  [105] setlocal 0 .............................. tsprite = me.pSprList[2]
+  [107] getlocal 0 .............................. <tsprite>
+  [109] getchainedprop 238 ...................... <tsprite.member>
+  [111] getobjprop 50 ........................... <tsprite.member.name>
+  [113] setlocal 1 .............................. tName = tsprite.member.name
+  [115] getlocal 1 .............................. <tName>
+  [117] pushsymb 819 ............................ <#char>
+  [120] pushint8 1 .............................. <1>
+  [122] getlocal 1 .............................. <tName>
+  [124] pusharglist 1 ........................... <tName>
+  [126] extcall 610 ............................. <length(tName)>
+  [129] pushint8 1 .............................. <1>
+  [131] sub ..................................... <length(tName) - 1>
+  [132] pusharglist 4 ........................... <tName, #char, 1, length(tName) - 1>
+  [134] objcall 59 .............................. <tName.char[1..length(tName) - 1]>
+  [136] pushcons 0 .............................. <"0">
+  [138] joinstr ................................. <tName.char[1..length(tName) - 1] & "0">
+  [139] setlocal 1 .............................. tName = tName.char[1..length(tName) - 1] & "0"
+  [141] getlocal 0 .............................. <tsprite>
+  [143] getlocal 1 .............................. <tName>
+  [145] pusharglist 1 ........................... <tName>
+  [147] extcall 246 ............................. <getmemnum(tName)>
+  [149] pusharglist 1 ........................... <getmemnum(tName)>
+  [151] extcall 238 ............................. <member(getmemnum(tName))>
+  [153] setobjprop 238 .......................... tsprite.member = member(getmemnum(tName))
+  [155] pushint8 1 .............................. <1>
+  [157] pusharglistnoret 1 ...................... <1>
+  [159] extcall 24 .............................. return 1
+  [161] ret ..................................... exit
+  [162] ret
+end
+
+on animate me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 818 ............................ <#pSprList>
+  [  5] pushint8 2 .............................. <2>
+  [  7] pusharglist 3 ........................... <me, #pSprList, 2>
+  [  9] objcall 59 .............................. <me.pSprList[2]>
+  [ 11] setlocal 0 .............................. tsprite = me.pSprList[2]
+  [ 13] getlocal 0 .............................. <tsprite>
+  [ 15] getchainedprop 238 ...................... <tsprite.member>
+  [ 17] getobjprop 50 ........................... <tsprite.member.name>
+  [ 19] setlocal 1 .............................. tName = tsprite.member.name
+  [ 21] getlocal 1 .............................. <tName>
+  [ 23] pushsymb 819 ............................ <#char>
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] getlocal 1 .............................. <tName>
+  [ 30] pusharglist 1 ........................... <tName>
+  [ 32] extcall 610 ............................. <length(tName)>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] sub ..................................... <length(tName) - 1>
+  [ 38] pusharglist 4 ........................... <tName, #char, 1, length(tName) - 1>
+  [ 40] objcall 59 .............................. <tName.char[1..length(tName) - 1]>
+  [ 42] pushcons 1 .............................. <"1">
+  [ 44] joinstr ................................. <tName.char[1..length(tName) - 1] & "1">
+  [ 45] setlocal 1 .............................. tName = tName.char[1..length(tName) - 1] & "1"
+  [ 47] getlocal 0 .............................. <tsprite>
+  [ 49] getlocal 1 .............................. <tName>
+  [ 51] pusharglist 1 ........................... <tName>
+  [ 53] extcall 246 ............................. <getmemnum(tName)>
+  [ 55] pusharglist 1 ........................... <getmemnum(tName)>
+  [ 57] extcall 238 ............................. <member(getmemnum(tName))>
+  [ 59] setobjprop 238 .......................... tsprite.member = member(getmemnum(tName))
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] pusharglistnoret 1 ...................... <1>
+  [ 65] extcall 24 .............................. return 1
+  [ 67] ret ..................................... exit
+  [ 68] ret
+end
+
+on select me
+  [  0] pushsymb 314 ............................ <#snowwar_gamesystem>
+  [  3] pusharglist 1 ........................... <#snowwar_gamesystem>
+  [  5] extcall 51 .............................. <getObject(#snowwar_gamesystem)>
+  [  7] setlocal 0 .............................. tFramework = getObject(#snowwar_gamesystem)
+  [  9] getlocal 0 .............................. <tFramework>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tFramework = 0>
+  [ 13] jmpifz [ 21] ............................ if tFramework = 0 then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 24 .............................. return 0
+  [ 21] getlocal 0 .............................. <tFramework>
+  [ 23] pusharglist 1 ........................... <tFramework>
+  [ 25] objcall 315 ............................. <tFramework.getGamestatus()>
+  [ 28] pushsymb 316 ............................ <#game_started>
+  [ 31] nteq .................................... <tFramework.getGamestatus() <> #game_started>
+  [ 32] jmpifz [ 40] ............................ if tFramework.getGamestatus() <> #game_started then
+  [ 35] pushzero ................................ <0>
+  [ 36] pusharglistnoret 1 ...................... <0>
+  [ 38] extcall 24 .............................. return 0
+  [ 40] getlocal 0 .............................. <tFramework>
+  [ 42] pusharglist 1 ........................... <tFramework>
+  [ 44] objcall 317 ............................. <tFramework.getSpectatorModeFlag()>
+  [ 47] jmpifz [ 55] ............................ if tFramework.getSpectatorModeFlag() then
+  [ 50] pushzero ................................ <0>
+  [ 51] pusharglistnoret 1 ...................... <0>
+  [ 53] extcall 24 .............................. return 0
+  [ 55] pushsymb 52 ............................. <#session>
+  [ 57] pusharglist 1 ........................... <#session>
+  [ 59] extcall 51 .............................. <getObject(#session)>
+  [ 61] pushcons 2 .............................. <"user_game_index">
+  [ 63] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 65] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 68] not ..................................... <not getObject(#session).exists("user_game_index")>
+  [ 69] jmpifz [ 77] ............................ if not getObject(#session).exists("user_game_index") then
+  [ 72] pushzero ................................ <0>
+  [ 73] pusharglistnoret 1 ...................... <0>
+  [ 75] extcall 24 .............................. return 0
+  [ 77] getparam 0 .............................. <me>
+  [ 79] pushsymb 355 ............................ <#pDirection>
+  [ 82] pushint8 1 .............................. <1>
+  [ 84] pusharglist 3 ........................... <me, #pDirection, 1>
+  [ 86] objcall 59 .............................. <me.pDirection[1]>
+  [ 88] pushzero ................................ <0>
+  [ 89] eq ...................................... <me.pDirection[1] = 0>
+  [ 90] jmpifz [140] ............................ if me.pDirection[1] = 0 then / else
+  [ 93] getlocal 0 .............................. <tFramework>
+  [ 95] pushsymb 52 ............................. <#session>
+  [ 97] pusharglist 1 ........................... <#session>
+  [ 99] extcall 51 .............................. <getObject(#session)>
+  [101] pushcons 2 .............................. <"user_game_index">
+  [103] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [105] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [107] pushsymb 71 ............................. <#send_set_target_tile>
+  [109] pushsymb 72 ............................. <#tile_x>
+  [111] getparam 0 .............................. <me>
+  [113] getobjprop 333 .......................... <me.pLocX>
+  [116] pushsymb 73 ............................. <#tile_y>
+  [118] getparam 0 .............................. <me>
+  [120] getobjprop 334 .......................... <me.pLocY>
+  [123] pushint8 1 .............................. <1>
+  [125] add ..................................... <me.pLocY + 1>
+  [126] pusharglist 4 ........................... <[#tile_x: me.pLocX, #tile_y: me.pLocY + 1]>
+  [128] pushproplist ............................ <[#tile_x: me.pLocX, #tile_y: me.pLocY + 1]>
+  [129] pusharglist 4 ........................... <tFramework, getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX, #tile_y: me.pLocY + 1]>
+  [131] objcall 4 ............................... <tFramework.executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX, #tile_y: me.pLocY + 1])>
+  [133] pusharglistnoret 1 ...................... <tFramework.executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX, #tile_y: me.pLocY + 1])>
+  [135] extcall 24 .............................. return tFramework.executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX, #tile_y: me.pLocY + 1])
+  [137] jmp [184]
+  [140] getlocal 0 .............................. <tFramework>
+  [142] pushsymb 52 ............................. <#session>
+  [144] pusharglist 1 ........................... <#session>
+  [146] extcall 51 .............................. <getObject(#session)>
+  [148] pushcons 2 .............................. <"user_game_index">
+  [150] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [152] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [154] pushsymb 71 ............................. <#send_set_target_tile>
+  [156] pushsymb 72 ............................. <#tile_x>
+  [158] getparam 0 .............................. <me>
+  [160] getobjprop 333 .......................... <me.pLocX>
+  [163] pushint8 1 .............................. <1>
+  [165] add ..................................... <me.pLocX + 1>
+  [166] pushsymb 73 ............................. <#tile_y>
+  [168] getparam 0 .............................. <me>
+  [170] getobjprop 334 .......................... <me.pLocY>
+  [173] pusharglist 4 ........................... <[#tile_x: me.pLocX + 1, #tile_y: me.pLocY]>
+  [175] pushproplist ............................ <[#tile_x: me.pLocX + 1, #tile_y: me.pLocY]>
+  [176] pusharglist 4 ........................... <tFramework, getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX + 1, #tile_y: me.pLocY]>
+  [178] objcall 4 ............................... <tFramework.executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX + 1, #tile_y: me.pLocY])>
+  [180] pusharglistnoret 1 ...................... <tFramework.executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX + 1, #tile_y: me.pLocY])>
+  [182] extcall 24 .............................. return tFramework.executeGameObjectEvent(getObject(#session).GET("user_game_index"), #send_set_target_tile, [#tile_x: me.pLocX + 1, #tile_y: me.pLocY])
+  [184] pushzero ................................ <0>
+  [185] pusharglistnoret 1 ...................... <0>
+  [187] extcall 24 .............................. return 0
+  [189] ret ..................................... exit
+  [190] ret
+end

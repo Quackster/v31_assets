@@ -1,0 +1,257 @@
+property pChanges, pRolling, pRollDir, pRollingDirection, pRollingStartTime, pRollAnimDir
+
+on prepare me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 4 .............................. <#stuffdata>
+  [  4] pusharglist 2 ........................... <tdata, #stuffdata>
+  [  6] objcall 357 ............................. <tdata.findPos(#stuffdata)>
+  [  9] jmpifz [ 46] ............................ if tdata.findPos(#stuffdata) then
+  [ 12] getparam 1 .............................. <tdata>
+  [ 14] pushsymb 4 .............................. <#stuffdata>
+  [ 16] pusharglist 2 ........................... <tdata, #stuffdata>
+  [ 18] objcall 5 ............................... <tdata[#stuffdata]>
+  [ 20] pusharglist 1 ........................... <tdata[#stuffdata]>
+  [ 22] extcall 136 ............................. <integer(tdata[#stuffdata])>
+  [ 24] setprop 727 ............................. pRollDir = integer(tdata[#stuffdata])
+  [ 27] getprop 727 ............................. <pRollDir>
+  [ 30] pushzero ................................ <0>
+  [ 31] lt ...................................... <pRollDir < 0>
+  [ 32] getprop 727 ............................. <pRollDir>
+  [ 35] pushint8 7 .............................. <7>
+  [ 37] gt ...................................... <pRollDir > 7>
+  [ 38] or ...................................... <(pRollDir < 0) or (pRollDir > 7)>
+  [ 39] jmpifz [ 46] ............................ if (pRollDir < 0) or (pRollDir > 7) then
+  [ 42] pushzero ................................ <0>
+  [ 43] setprop 727 ............................. pRollDir = 0
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] setprop 547 ............................. pChanges = 1
+  [ 51] pushzero ................................ <0>
+  [ 52] setprop 728 ............................. pRolling = 0
+  [ 55] getparam 0 .............................. <me>
+  [ 57] pusharglistnoret 1 ...................... <me>
+  [ 59] objcall 309 ............................. me.update()
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] pusharglistnoret 1 ...................... <1>
+  [ 66] extcall 12 .............................. return 1
+  [ 68] ret
+end
+
+on diceThrown me, tValue
+  [  0] getparam 1 .............................. <tValue>
+  [  2] pushzero ................................ <0>
+  [  3] gteq .................................... <tValue >= 0>
+  [  4] jmpifz [ 25] ............................ if tValue >= 0 then / else
+  [  7] getparam 1 .............................. <tValue>
+  [  9] setprop 727 ............................. pRollDir = tValue
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] setprop 728 ............................. pRolling = 1
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] setprop 547 ............................. pChanges = 1
+  [ 22] jmp [ 32]
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pusharglistnoret 1 ...................... <me>
+  [ 29] objcall 726 ............................. me.startRolling()
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] pusharglistnoret 1 ...................... <1>
+  [ 36] extcall 12 .............................. return 1
+  [ 38] ret
+end
+
+on update me
+  [  0] getprop 547 ............................. <pChanges>
+  [  3] not ..................................... <not pChanges>
+  [  4] jmpifz [ 11] ............................ if not pChanges then
+  [  7] pusharglistnoret 0 ...................... <>
+  [  9] extcall 12 .............................. return 
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushsymb 28 ............................. <#pSprList>
+  [ 15] pusharglist 2 ........................... <me, #pSprList>
+  [ 17] objcall 86 .............................. <me.pSprList.count>
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] lt ...................................... <me.pSprList.count < 1>
+  [ 22] jmpifz [ 29] ............................ if me.pSprList.count < 1 then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 12 .............................. return 
+  [ 29] getprop 728 ............................. <pRolling>
+  [ 32] jmpifz [ 65] ............................ if pRolling then / else
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglistnoret 1 ...................... <me>
+  [ 39] objcall 725 ............................. me.roll()
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pusharglistnoret 1 ...................... <me>
+  [ 46] objcall 51 .............................. me.solveMembers()
+  [ 48] getparam 0 .............................. <me>
+  [ 50] pushzero ................................ <0>
+  [ 51] pushzero ................................ <0>
+  [ 52] pushzero ................................ <0>
+  [ 53] pusharglistnoret 4 ...................... <me, 0, 0, 0>
+  [ 55] objcall 37 .............................. me.moveBy(0, 0, 0)
+  [ 57] pushint8 1 .............................. <1>
+  [ 59] setprop 547 ............................. pChanges = 1
+  [ 62] jmp [112]
+  [ 65] getparam 0 .............................. <me>
+  [ 67] pushsymb 56 ............................. <#pDirection>
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] getprop 727 ............................. <pRollDir>
+  [ 74] pusharglistnoret 4 ...................... <me, #pDirection, 1, pRollDir>
+  [ 76] objcall 549 ............................. me.pDirection[1] = pRollDir
+  [ 79] getparam 0 .............................. <me>
+  [ 81] pushsymb 56 ............................. <#pDirection>
+  [ 83] pushint8 2 .............................. <2>
+  [ 85] getprop 727 ............................. <pRollDir>
+  [ 88] pusharglistnoret 4 ...................... <me, #pDirection, 2, pRollDir>
+  [ 90] objcall 549 ............................. me.pDirection[2] = pRollDir
+  [ 93] getparam 0 .............................. <me>
+  [ 95] pusharglistnoret 1 ...................... <me>
+  [ 97] objcall 51 .............................. me.solveMembers()
+  [ 99] getparam 0 .............................. <me>
+  [101] pushzero ................................ <0>
+  [102] pushzero ................................ <0>
+  [103] pushzero ................................ <0>
+  [104] pusharglistnoret 4 ...................... <me, 0, 0, 0>
+  [106] objcall 37 .............................. me.moveBy(0, 0, 0)
+  [108] pushzero ................................ <0>
+  [109] setprop 547 ............................. pChanges = 0
+  [112] pushint8 1 .............................. <1>
+  [114] pusharglistnoret 1 ...................... <1>
+  [116] extcall 12 .............................. return 1
+  [118] ret
+end
+
+on roll me
+  [  0] getprop 728 ............................. <pRolling>
+  [  3] getmovieprop 147 ........................ <the milliSeconds>
+  [  5] getprop 729 ............................. <pRollingStartTime>
+  [  8] sub ..................................... <the milliSeconds - pRollingStartTime>
+  [  9] pushint16 3300 .......................... <3300>
+  [ 12] lt ...................................... <(the milliSeconds - pRollingStartTime) < 3300>
+  [ 13] and ..................................... <pRolling and ((the milliSeconds - pRollingStartTime) < 3300)>
+  [ 14] getprop 727 ............................. <pRollDir>
+  [ 17] pusharglist 1 ........................... <pRollDir>
+  [ 19] extcall 107 ............................. <voidp(pRollDir)>
+  [ 21] or ...................................... <(pRolling and ((the milliSeconds - pRollingStartTime) < 3300)) or voidp(pRollDir)>
+  [ 22] jmpifz [133] ............................ if (pRolling and ((the milliSeconds - pRollingStartTime) < 3300)) or voidp(pRollDir) then / else
+  [ 25] getmovieprop 147 ........................ <the milliSeconds>
+  [ 27] getprop 729 ............................. <pRollingStartTime>
+  [ 30] sub ..................................... <the milliSeconds - pRollingStartTime>
+  [ 31] setlocal 0 .............................. tTime = the milliSeconds - pRollingStartTime
+  [ 33] getlocal 0 .............................. <tTime>
+  [ 35] pushfloat32 1.0 ......................... <1.0>
+  [ 40] mul ..................................... <tTime * 1.0>
+  [ 41] pushfloat32 3200.0 ...................... <3200.0>
+  [ 46] div ..................................... <tTime * 1.0 / 3200.0>
+  [ 47] pushcons 0 .............................. <3.14158999999999988>
+  [ 49] mul ..................................... <tTime * 1.0 / 3200.0 * 3.14158999999999988>
+  [ 50] pushfloat32 0.5 ......................... <0.5>
+  [ 55] mul ..................................... <tTime * 1.0 / 3200.0 * 3.14158999999999988 * 0.5>
+  [ 56] setlocal 1 .............................. f = tTime * 1.0 / 3200.0 * 3.14158999999999988 * 0.5
+  [ 58] getprop 730 ............................. <pRollAnimDir>
+  [ 61] getlocal 1 .............................. <f>
+  [ 63] pusharglist 1 ........................... <f>
+  [ 65] extcall 731 ............................. <cos(f)>
+  [ 68] getprop 732 ............................. <pRollingDirection>
+  [ 71] pusharglist 1 ........................... <pRollingDirection>
+  [ 73] extcall 163 ............................. <float(pRollingDirection)>
+  [ 75] mul ..................................... <cos(f) * float(pRollingDirection)>
+  [ 76] add ..................................... <pRollAnimDir + (cos(f) * float(pRollingDirection))>
+  [ 77] setprop 730 ............................. pRollAnimDir = pRollAnimDir + (cos(f) * float(pRollingDirection))
+  [ 80] getparam 0 .............................. <me>
+  [ 82] pushsymb 56 ............................. <#pDirection>
+  [ 84] pushint8 1 .............................. <1>
+  [ 86] getprop 730 ............................. <pRollAnimDir>
+  [ 89] pusharglist 1 ........................... <pRollAnimDir>
+  [ 91] extcall 136 ............................. <integer(pRollAnimDir)>
+  [ 93] pushint8 8 .............................. <8>
+  [ 95] mod ..................................... <integer(pRollAnimDir) mod 8>
+  [ 96] pusharglist 1 ........................... <integer(pRollAnimDir) mod 8>
+  [ 98] extcall 150 ............................. <abs(integer(pRollAnimDir) mod 8)>
+  [100] pusharglistnoret 4 ...................... <me, #pDirection, 1, abs(integer(pRollAnimDir) mod 8)>
+  [102] objcall 549 ............................. me.pDirection[1] = abs(integer(pRollAnimDir) mod 8)
+  [105] getparam 0 .............................. <me>
+  [107] pushsymb 56 ............................. <#pDirection>
+  [109] pushint8 2 .............................. <2>
+  [111] getprop 730 ............................. <pRollAnimDir>
+  [114] pusharglist 1 ........................... <pRollAnimDir>
+  [116] extcall 136 ............................. <integer(pRollAnimDir)>
+  [118] pushint8 8 .............................. <8>
+  [120] mod ..................................... <integer(pRollAnimDir) mod 8>
+  [121] pusharglist 1 ........................... <integer(pRollAnimDir) mod 8>
+  [123] extcall 150 ............................. <abs(integer(pRollAnimDir) mod 8)>
+  [125] pusharglistnoret 4 ...................... <me, #pDirection, 2, abs(integer(pRollAnimDir) mod 8)>
+  [127] objcall 549 ............................. me.pDirection[2] = abs(integer(pRollAnimDir) mod 8)
+  [130] jmp [142]
+  [133] pushzero ................................ <0>
+  [134] setprop 728 ............................. pRolling = 0
+  [137] pushint8 1 .............................. <1>
+  [139] setprop 547 ............................. pChanges = 1
+  [142] pushint8 1 .............................. <1>
+  [144] pusharglistnoret 1 ...................... <1>
+  [146] extcall 12 .............................. return 1
+  [148] ret
+end
+
+on startRolling me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 67 .............................. <VOID>
+  [  4] setprop 727 ............................. pRollDir = VOID
+  [  7] getmovieprop 147 ........................ <the milliSeconds>
+  [  9] setprop 729 ............................. pRollingStartTime = the milliSeconds
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushsymb 56 ............................. <#pDirection>
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] pusharglist 3 ........................... <me, #pDirection, 1>
+  [ 20] objcall 133 ............................. <me.pDirection[1]>
+  [ 22] setprop 730 ............................. pRollAnimDir = me.pDirection[1]
+  [ 25] pushint8 2 .............................. <2>
+  [ 27] pusharglist 1 ........................... <2>
+  [ 29] extcall 362 ............................. <random(2)>
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] eq ...................................... <random(2) = 1>
+  [ 35] jmpifz [ 46] ............................ if random(2) = 1 then / else
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] setprop 732 ............................. pRollingDirection = 1
+  [ 43] jmp [ 52]
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] inv ..................................... <-1>
+  [ 49] setprop 732 ............................. pRollingDirection = -1
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] setprop 728 ............................. pRolling = 1
+  [ 57] pushint8 1 .............................. <1>
+  [ 59] setprop 547 ............................. pChanges = 1
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] pusharglistnoret 1 ...................... <1>
+  [ 66] extcall 12 .............................. return 1
+  [ 68] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] getprop 728 ............................. <pRolling>
+  [  7] pushzero ................................ <0>
+  [  8] eq ...................................... <pRolling = 0>
+  [  9] and ..................................... <the doubleClick and (pRolling = 0)>
+  [ 10] jmpifz [ 48] ............................ if the doubleClick and (pRolling = 0) then
+  [ 13] pushsymb 70 ............................. <#room>
+  [ 15] pusharglist 1 ........................... <#room>
+  [ 17] extcall 69 .............................. <getThread(#room)>
+  [ 19] pusharglist 1 ........................... <getThread(#room)>
+  [ 21] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 23] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 25] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 27] pushcons 1 .............................. <"THROW_DICE">
+  [ 29] pushsymb 136 ............................ <#integer>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pusharglist 1 ........................... <me>
+  [ 35] objcall 21 .............................. <me.getID()>
+  [ 37] pusharglist 1 ........................... <me.getID()>
+  [ 39] extcall 136 ............................. <integer(me.getID())>
+  [ 41] pusharglist 2 ........................... <[#integer: integer(me.getID())]>
+  [ 43] pushproplist ............................ <[#integer: integer(me.getID())]>
+  [ 44] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "THROW_DICE", [#integer: integer(me.getID())]>
+  [ 46] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("THROW_DICE", [#integer: integer(me.getID())])
+  [ 48] pushint8 1 .............................. <1>
+  [ 50] pusharglistnoret 1 ...................... <1>
+  [ 52] extcall 12 .............................. return 1
+  [ 54] ret
+end

@@ -1,0 +1,184 @@
+property pWriterClass, pPlainStruct, pItemList
+
+on construct me
+  [  0] pushcons 0 .............................. <"writer.instance.class">
+  [  2] pusharglist 1 ........................... <"writer.instance.class">
+  [  4] extcall 175 ............................. <getClassVariable("writer.instance.class")>
+  [  6] setprop 1215 ............................ pWriterClass = getClassVariable("writer.instance.class")
+  [  9] pushcons 1 .............................. <"struct.font.plain">
+  [ 11] pusharglist 1 ........................... <"struct.font.plain">
+  [ 13] extcall 403 ............................. <getStructVariable("struct.font.plain")>
+  [ 16] setprop 1216 ............................ pPlainStruct = getStructVariable("struct.font.plain")
+  [ 19] pusharglist 0 ........................... <[:]>
+  [ 21] pushproplist ............................ <[:]>
+  [ 22] setprop 685 ............................. pItemList = [:]
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] pusharglistnoret 1 ...................... <1>
+  [ 29] extcall 26 .............................. return 1
+  [ 31] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 132 ............................ <#deconstruct>
+  [  2] getprop 685 ............................. <pItemList>
+  [  5] pusharglistnoret 2 ...................... <#deconstruct, pItemList>
+  [  7] extcall 71 .............................. call(#deconstruct, pItemList)
+  [  9] pusharglist 0 ........................... <[:]>
+  [ 11] pushproplist ............................ <[:]>
+  [ 12] setprop 685 ............................. pItemList = [:]
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] pusharglistnoret 1 ...................... <1>
+  [ 19] extcall 26 .............................. return 1
+  [ 21] ret
+end
+
+on create me, tID, tMetrics
+  [  0] getparam 1 .............................. <tID>
+  [  2] pusharglist 1 ........................... <tID>
+  [  4] extcall 21 .............................. <voidp(tID)>
+  [  6] jmpifz [ 25] ............................ if voidp(tID) then
+  [  9] getparam 0 .............................. <me>
+  [ 11] pushcons 2 .............................. <"Failed to create writer. Writer ID was void">
+  [ 13] pushsymb 95 ............................. <#create>
+  [ 15] pushsymb 41 ............................. <#major>
+  [ 17] pusharglist 4 ........................... <me, "Failed to create writer. Writer ID was void", #create, #major>
+  [ 19] extcall 40 .............................. <error(me, "Failed to create writer. Writer ID was void", #create, #major)>
+  [ 21] pusharglistnoret 1 ...................... <error(me, "Failed to create writer. Writer ID was void", #create, #major)>
+  [ 23] extcall 26 .............................. return error(me, "Failed to create writer. Writer ID was void", #create, #major)
+  [ 25] getprop 685 ............................. <pItemList>
+  [ 28] getparam 1 .............................. <tID>
+  [ 30] pusharglist 2 ........................... <pItemList, tID>
+  [ 32] objcall 56 .............................. <pItemList[tID]>
+  [ 34] pusharglist 1 ........................... <pItemList[tID]>
+  [ 36] extcall 21 .............................. <voidp(pItemList[tID])>
+  [ 38] not ..................................... <not voidp(pItemList[tID])>
+  [ 39] jmpifz [ 62] ............................ if not voidp(pItemList[tID]) then
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pushcons 3 .............................. <"Writer already exists:">
+  [ 46] getparam 1 .............................. <tID>
+  [ 48] joinpadstr .............................. <"Writer already exists:" && tID>
+  [ 49] pushsymb 95 ............................. <#create>
+  [ 51] pushsymb 718 ............................ <#minor>
+  [ 54] pusharglist 4 ........................... <me, "Writer already exists:" && tID, #create, #minor>
+  [ 56] extcall 40 .............................. <error(me, "Writer already exists:" && tID, #create, #minor)>
+  [ 58] pusharglistnoret 1 ...................... <error(me, "Writer already exists:" && tID, #create, #minor)>
+  [ 60] extcall 26 .............................. return error(me, "Writer already exists:" && tID, #create, #minor)
+  [ 62] pusharglist 0 ........................... <>
+  [ 64] extcall 107 ............................. <getObjectManager()>
+  [ 66] pushsymb 704 ............................ <#temp>
+  [ 69] getprop 1215 ............................ <pWriterClass>
+  [ 72] pusharglist 3 ........................... <getObjectManager(), #temp, pWriterClass>
+  [ 74] objcall 95 .............................. <getObjectManager().create(#temp, pWriterClass)>
+  [ 76] setlocal 0 .............................. tObj = getObjectManager().create(#temp, pWriterClass)
+  [ 78] getlocal 0 .............................. <tObj>
+  [ 80] not ..................................... <not tObj>
+  [ 81] jmpifz [ 89] ............................ if not tObj then
+  [ 84] pushzero ................................ <0>
+  [ 85] pusharglistnoret 1 ...................... <0>
+  [ 87] extcall 26 .............................. return 0
+  [ 89] getparam 2 .............................. <tMetrics>
+  [ 91] getobjprop 499 .......................... <tMetrics.ilk>
+  [ 94] peek 0 .................................. case tMetrics.ilk of
+  [ 96] pushsymb 1217 ........................... <#struct>
+  [ 99] eq
+  [100] jmpifz [115] ............................ (case) #struct:
+  [103] getlocal 0 .............................. <tObj>
+  [105] getparam 2 .............................. <tMetrics>
+  [107] pusharglistnoret 2 ...................... <tObj, tMetrics>
+  [109] objcall 1218 ............................ tObj.setFont(tMetrics)
+  [112] jmp [134] ............................... (case) otherwise:
+  [115] getlocal 0 .............................. <tObj>
+  [117] getprop 1216 ............................ <pPlainStruct>
+  [120] pusharglistnoret 2 ...................... <tObj, pPlainStruct>
+  [122] objcall 1218 ............................ tObj.setFont(pPlainStruct)
+  [125] getlocal 0 .............................. <tObj>
+  [127] getparam 2 .............................. <tMetrics>
+  [129] pusharglistnoret 2 ...................... <tObj, tMetrics>
+  [131] objcall 479 ............................. tObj.define(tMetrics)
+  [134] pop 1 ................................... end case
+  [136] getprop 685 ............................. <pItemList>
+  [139] getparam 1 .............................. <tID>
+  [141] getlocal 0 .............................. <tObj>
+  [143] pusharglistnoret 3 ...................... <pItemList, tID, tObj>
+  [145] objcall 25 .............................. pItemList[tID] = tObj
+  [147] getlocal 0 .............................. <tObj>
+  [149] getparam 1 .............................. <tID>
+  [151] pusharglistnoret 2 ...................... <tObj, tID>
+  [153] objcall 3 ............................... tObj.setID(tID)
+  [155] pushint8 1 .............................. <1>
+  [157] pusharglistnoret 1 ...................... <1>
+  [159] extcall 26 .............................. return 1
+  [161] ret
+end
+
+on Remove me, tID
+  [  0] getprop 685 ............................. <pItemList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pItemList, tID>
+  [  7] objcall 32 .............................. <pItemList.getaProp(tID)>
+  [  9] setlocal 0 .............................. tObj = pItemList.getaProp(tID)
+  [ 11] getlocal 0 .............................. <tObj>
+  [ 13] pusharglist 1 ........................... <tObj>
+  [ 15] extcall 21 .............................. <voidp(tObj)>
+  [ 17] jmpifz [ 40] ............................ if voidp(tObj) then
+  [ 20] getparam 0 .............................. <me>
+  [ 22] pushcons 4 .............................. <"Writer not found:">
+  [ 24] getparam 1 .............................. <tID>
+  [ 26] joinpadstr .............................. <"Writer not found:" && tID>
+  [ 27] pushsymb 138 ............................ <#Remove>
+  [ 29] pushsymb 718 ............................ <#minor>
+  [ 32] pusharglist 4 ........................... <me, "Writer not found:" && tID, #Remove, #minor>
+  [ 34] extcall 40 .............................. <error(me, "Writer not found:" && tID, #Remove, #minor)>
+  [ 36] pusharglistnoret 1 ...................... <error(me, "Writer not found:" && tID, #Remove, #minor)>
+  [ 38] extcall 26 .............................. return error(me, "Writer not found:" && tID, #Remove, #minor)
+  [ 40] getlocal 0 .............................. <tObj>
+  [ 42] pusharglistnoret 1 ...................... <tObj>
+  [ 44] objcall 132 ............................. tObj.deconstruct()
+  [ 46] getprop 685 ............................. <pItemList>
+  [ 49] getparam 1 .............................. <tID>
+  [ 51] pusharglist 2 ........................... <pItemList, tID>
+  [ 53] objcall 706 ............................. <pItemList.deleteProp(tID)>
+  [ 56] pusharglistnoret 1 ...................... <pItemList.deleteProp(tID)>
+  [ 58] extcall 26 .............................. return pItemList.deleteProp(tID)
+  [ 60] ret
+end
+
+on GET me, tID
+  [  0] getprop 685 ............................. <pItemList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pItemList, tID>
+  [  7] objcall 32 .............................. <pItemList.getaProp(tID)>
+  [  9] setlocal 0 .............................. tObj = pItemList.getaProp(tID)
+  [ 11] getlocal 0 .............................. <tObj>
+  [ 13] pusharglist 1 ........................... <tObj>
+  [ 15] extcall 21 .............................. <voidp(tObj)>
+  [ 17] jmpifz [ 25] ............................ if voidp(tObj) then
+  [ 20] pushzero ................................ <0>
+  [ 21] pusharglistnoret 1 ...................... <0>
+  [ 23] extcall 26 .............................. return 0
+  [ 25] getlocal 0 .............................. <tObj>
+  [ 27] pusharglistnoret 1 ...................... <tObj>
+  [ 29] extcall 26 .............................. return tObj
+  [ 31] ret
+end
+
+on exists me, tID
+  [  0] getprop 685 ............................. <pItemList>
+  [  3] getparam 1 .............................. <tID>
+  [  5] pusharglist 2 ........................... <pItemList, tID>
+  [  7] objcall 32 .............................. <pItemList.getaProp(tID)>
+  [  9] pusharglist 1 ........................... <pItemList.getaProp(tID)>
+  [ 11] extcall 21 .............................. <voidp(pItemList.getaProp(tID))>
+  [ 13] not ..................................... <not voidp(pItemList.getaProp(tID))>
+  [ 14] pusharglistnoret 1 ...................... <not voidp(pItemList.getaProp(tID))>
+  [ 16] extcall 26 .............................. return not voidp(pItemList.getaProp(tID))
+  [ 18] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

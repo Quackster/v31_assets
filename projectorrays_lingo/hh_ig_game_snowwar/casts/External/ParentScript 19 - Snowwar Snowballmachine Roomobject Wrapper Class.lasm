@@ -1,0 +1,254 @@
+property pObjectId
+
+on construct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 24 .............................. return 1
+  [  6] ret ..................................... exit
+  [  7] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 18 .............................. me.removeRoomObject()
+  [  6] pushint8 1 .............................. <1>
+  [  8] pusharglistnoret 1 ...................... <1>
+  [ 10] extcall 24 .............................. return 1
+  [ 12] ret ..................................... exit
+  [ 13] ret
+end
+
+on define me, tdata
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tdata>
+  [  4] pusharglist 2 ........................... <me, tdata>
+  [  6] objcall 17 .............................. <me.createRoomObject(tdata)>
+  [  8] pusharglistnoret 1 ...................... <me.createRoomObject(tdata)>
+  [ 10] extcall 24 .............................. return me.createRoomObject(tdata)
+  [ 12] ret ..................................... exit
+  [ 13] ret
+end
+
+on render me, tValue
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 199 ............................. <me.getRoomObject()>
+  [  6] pushzero ................................ <0>
+  [  7] eq ...................................... <me.getRoomObject() = 0>
+  [  8] jmpifz [ 16] ............................ if me.getRoomObject() = 0 then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 24 .............................. return 0
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <me>
+  [ 20] objcall 199 ............................. <me.getRoomObject()>
+  [ 22] getparam 1 .............................. <tValue>
+  [ 24] pusharglist 2 ........................... <me.getRoomObject(), tValue>
+  [ 26] objcall 817 ............................. <me.getRoomObject().setFrame(tValue)>
+  [ 29] pusharglistnoret 1 ...................... <me.getRoomObject().setFrame(tValue)>
+  [ 31] extcall 24 .............................. return me.getRoomObject().setFrame(tValue)
+  [ 33] ret ..................................... exit
+  [ 34] ret
+end
+
+on animate me, tValue
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 199 ............................. <me.getRoomObject()>
+  [  6] pushzero ................................ <0>
+  [  7] eq ...................................... <me.getRoomObject() = 0>
+  [  8] jmpifz [ 16] ............................ if me.getRoomObject() = 0 then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 24 .............................. return 0
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <me>
+  [ 20] objcall 199 ............................. <me.getRoomObject()>
+  [ 22] pusharglistnoret 1 ...................... <me.getRoomObject()>
+  [ 24] objcall 816 ............................. me.getRoomObject().animate()
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushint16 1000 .......................... <1000>
+  [ 32] pushsymb 284 ............................ <#render>
+  [ 35] getparam 1 .............................. <tValue>
+  [ 37] pusharglistnoret 4 ...................... <me, 1000, #render, tValue>
+  [ 39] objcall 352 ............................. me.delay(1000, #render, tValue)
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] pusharglistnoret 1 ...................... <1>
+  [ 46] extcall 24 .............................. return 1
+  [ 48] ret ..................................... exit
+  [ 49] ret
+end
+
+on createRoomObject me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 429 ............................ <#id>
+  [  5] pushcons 0 .............................. <"sbm_">
+  [  7] getparam 1 .............................. <tdata>
+  [  9] pushsymb 429 ............................ <#id>
+  [ 12] pusharglist 2 ........................... <tdata, #id>
+  [ 14] objcall 29 .............................. <tdata[#id]>
+  [ 16] joinstr ................................. <"sbm_" & tdata[#id]>
+  [ 17] pusharglistnoret 3 ...................... <tdata, #id, "sbm_" & tdata[#id]>
+  [ 19] objcall 214 ............................. tdata[#id] = "sbm_" & tdata[#id]
+  [ 21] getparam 1 .............................. <tdata>
+  [ 23] pushsymb 429 ............................ <#id>
+  [ 26] pusharglist 2 ........................... <tdata, #id>
+  [ 28] objcall 29 .............................. <tdata[#id]>
+  [ 30] setprop 823 ............................. pObjectId = tdata[#id]
+  [ 33] getparam 1 .............................. <tdata>
+  [ 35] pushsymb 437 ............................ <#class>
+  [ 38] pushcons 1 .............................. <"snowball_machine">
+  [ 40] pusharglistnoret 3 ...................... <tdata, #class, "snowball_machine">
+  [ 42] objcall 214 ............................. tdata[#class] = "snowball_machine"
+  [ 44] getparam 1 .............................. <tdata>
+  [ 46] pushsymb 185 ............................ <#direction>
+  [ 48] pushzero ................................ <0>
+  [ 49] pushzero ................................ <0>
+  [ 50] pusharglist 2 ........................... <[0, 0]>
+  [ 52] pushlist ................................ <[0, 0]>
+  [ 53] pusharglistnoret 3 ...................... <tdata, #direction, [0, 0]>
+  [ 55] objcall 214 ............................. tdata[#direction] = [0, 0]
+  [ 57] getparam 1 .............................. <tdata>
+  [ 59] pushsymb 820 ............................ <#altitude>
+  [ 62] pushzero ................................ <0>
+  [ 63] pusharglistnoret 3 ...................... <tdata, #altitude, 0>
+  [ 65] objcall 214 ............................. tdata[#altitude] = 0
+  [ 67] getparam 1 .............................. <tdata>
+  [ 69] pushsymb 611 ............................ <#dimensions>
+  [ 72] pushzero ................................ <0>
+  [ 73] pushzero ................................ <0>
+  [ 74] pusharglist 2 ........................... <[0, 0]>
+  [ 76] pushlist ................................ <[0, 0]>
+  [ 77] pusharglistnoret 3 ...................... <tdata, #dimensions, [0, 0]>
+  [ 79] objcall 214 ............................. tdata[#dimensions] = [0, 0]
+  [ 81] getparam 1 .............................. <tdata>
+  [ 83] pushsymb 82 ............................. <#x>
+  [ 85] getparam 1 .............................. <tdata>
+  [ 87] pushsymb 72 ............................. <#tile_x>
+  [ 89] pusharglist 2 ........................... <tdata, #tile_x>
+  [ 91] objcall 29 .............................. <tdata[#tile_x]>
+  [ 93] pusharglistnoret 3 ...................... <tdata, #x, tdata[#tile_x]>
+  [ 95] objcall 214 ............................. tdata[#x] = tdata[#tile_x]
+  [ 97] getparam 1 .............................. <tdata>
+  [ 99] pushsymb 83 ............................. <#y>
+  [101] getparam 1 .............................. <tdata>
+  [103] pushsymb 73 ............................. <#tile_y>
+  [105] pusharglist 2 ........................... <tdata, #tile_y>
+  [107] objcall 29 .............................. <tdata[#tile_y]>
+  [109] pusharglistnoret 3 ...................... <tdata, #y, tdata[#tile_y]>
+  [111] objcall 214 ............................. tdata[#y] = tdata[#tile_y]
+  [113] pushsymb 431 ............................ <#room_component>
+  [116] pusharglist 1 ........................... <#room_component>
+  [118] extcall 51 .............................. <getObject(#room_component)>
+  [120] setlocal 0 .............................. tRoomComponent = getObject(#room_component)
+  [122] getlocal 0 .............................. <tRoomComponent>
+  [124] pushzero ................................ <0>
+  [125] eq ...................................... <tRoomComponent = 0>
+  [126] jmpifz [134] ............................ if tRoomComponent = 0 then
+  [129] pushzero ................................ <0>
+  [130] pusharglistnoret 1 ...................... <0>
+  [132] extcall 24 .............................. return 0
+  [134] getlocal 0 .............................. <tRoomComponent>
+  [136] pusharglist 1 ........................... <tRoomComponent>
+  [138] objcall 436 ............................. <tRoomComponent.getClassContainer()>
+  [141] setlocal 1 .............................. tClassContainer = tRoomComponent.getClassContainer()
+  [143] getlocal 1 .............................. <tClassContainer>
+  [145] pushzero ................................ <0>
+  [146] eq ...................................... <tClassContainer = 0>
+  [147] jmpifz [164] ............................ if tClassContainer = 0 then
+  [150] getparam 0 .............................. <me>
+  [152] pushcons 2 .............................. <"Room class container not found!">
+  [154] pushsymb 17 ............................. <#createRoomObject>
+  [156] pusharglist 3 ........................... <me, "Room class container not found!", #createRoomObject>
+  [158] extcall 122 ............................. <error(me, "Room class container not found!", #createRoomObject)>
+  [160] pusharglistnoret 1 ...................... <error(me, "Room class container not found!", #createRoomObject)>
+  [162] extcall 24 .............................. return error(me, "Room class container not found!", #createRoomObject)
+  [164] getlocal 1 .............................. <tClassContainer>
+  [166] getparam 1 .............................. <tdata>
+  [168] pushcons 3 .............................. <"class">
+  [170] pusharglist 2 ........................... <tdata, "class">
+  [172] objcall 29 .............................. <tdata["class"]>
+  [174] pushcons 4 .............................. <"snowwar.object_snowball_machine.roomobject.class">
+  [176] pusharglist 1 ........................... <"snowwar.object_snowball_machine.roomobject.class">
+  [178] extcall 220 ............................. <getClassVariable("snowwar.object_snowball_machine.roomobject.class")>
+  [180] pusharglistnoret 3 ...................... <tClassContainer, tdata["class"], getClassVariable("snowwar.object_snowball_machine.roomobject.class")>
+  [182] objcall 428 ............................. tClassContainer.set(tdata["class"], getClassVariable("snowwar.object_snowball_machine.roomobject.class"))
+  [185] getlocal 0 .............................. <tRoomComponent>
+  [187] getparam 1 .............................. <tdata>
+  [189] pusharglist 2 ........................... <tRoomComponent, tdata>
+  [191] objcall 821 ............................. <tRoomComponent.createActiveObject(tdata)>
+  [194] pusharglistnoret 1 ...................... <tRoomComponent.createActiveObject(tdata)>
+  [196] extcall 24 .............................. return tRoomComponent.createActiveObject(tdata)
+  [198] ret ..................................... exit
+  [199] ret
+end
+
+on getRoomObject me
+  [  0] pushsymb 431 ............................ <#room_component>
+  [  3] pusharglist 1 ........................... <#room_component>
+  [  5] extcall 51 .............................. <getObject(#room_component)>
+  [  7] setlocal 0 .............................. tRoomComponentObj = getObject(#room_component)
+  [  9] getlocal 0 .............................. <tRoomComponentObj>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomComponentObj = 0>
+  [ 13] jmpifz [ 30] ............................ if tRoomComponentObj = 0 then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 5 .............................. <"Room component unavailable!">
+  [ 20] pushsymb 199 ............................ <#getRoomObject>
+  [ 22] pusharglist 3 ........................... <me, "Room component unavailable!", #getRoomObject>
+  [ 24] extcall 122 ............................. <error(me, "Room component unavailable!", #getRoomObject)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Room component unavailable!", #getRoomObject)>
+  [ 28] extcall 24 .............................. return error(me, "Room component unavailable!", #getRoomObject)
+  [ 30] getlocal 0 .............................. <tRoomComponentObj>
+  [ 32] getprop 823 ............................. <pObjectId>
+  [ 35] pusharglist 2 ........................... <tRoomComponentObj, pObjectId>
+  [ 37] objcall 824 ............................. <tRoomComponentObj.getActiveObject(pObjectId)>
+  [ 40] pusharglistnoret 1 ...................... <tRoomComponentObj.getActiveObject(pObjectId)>
+  [ 42] extcall 24 .............................. return tRoomComponentObj.getActiveObject(pObjectId)
+  [ 44] ret ..................................... exit
+  [ 45] ret
+end
+
+on removeRoomObject me
+  [  0] pushsymb 431 ............................ <#room_component>
+  [  3] pusharglist 1 ........................... <#room_component>
+  [  5] extcall 51 .............................. <getObject(#room_component)>
+  [  7] setlocal 0 .............................. tRoomComponentObj = getObject(#room_component)
+  [  9] getlocal 0 .............................. <tRoomComponentObj>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tRoomComponentObj = 0>
+  [ 13] jmpifz [ 30] ............................ if tRoomComponentObj = 0 then
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushcons 5 .............................. <"Room component unavailable!">
+  [ 20] pushsymb 18 ............................. <#removeRoomObject>
+  [ 22] pusharglist 3 ........................... <me, "Room component unavailable!", #removeRoomObject>
+  [ 24] extcall 122 ............................. <error(me, "Room component unavailable!", #removeRoomObject)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Room component unavailable!", #removeRoomObject)>
+  [ 28] extcall 24 .............................. return error(me, "Room component unavailable!", #removeRoomObject)
+  [ 30] getprop 823 ............................. <pObjectId>
+  [ 33] pusharglist 0 ........................... <>
+  [ 35] extcall 39 .............................. <VOID>
+  [ 37] eq ...................................... <pObjectId = VOID>
+  [ 38] jmpifz [ 46] ............................ if pObjectId = VOID then
+  [ 41] pushzero ................................ <0>
+  [ 42] pusharglistnoret 1 ...................... <0>
+  [ 44] extcall 24 .............................. return 0
+  [ 46] getlocal 0 .............................. <tRoomComponentObj>
+  [ 48] getprop 823 ............................. <pObjectId>
+  [ 51] pusharglist 2 ........................... <tRoomComponentObj, pObjectId>
+  [ 53] objcall 825 ............................. <tRoomComponentObj.activeObjectExists(pObjectId)>
+  [ 56] not ..................................... <not tRoomComponentObj.activeObjectExists(pObjectId)>
+  [ 57] jmpifz [ 66] ............................ if not tRoomComponentObj.activeObjectExists(pObjectId) then
+  [ 60] pushint8 1 .............................. <1>
+  [ 62] pusharglistnoret 1 ...................... <1>
+  [ 64] extcall 24 .............................. return 1
+  [ 66] getlocal 0 .............................. <tRoomComponentObj>
+  [ 68] getprop 823 ............................. <pObjectId>
+  [ 71] pusharglist 2 ........................... <tRoomComponentObj, pObjectId>
+  [ 73] objcall 826 ............................. <tRoomComponentObj.removeActiveObject(pObjectId)>
+  [ 76] pusharglistnoret 1 ...................... <tRoomComponentObj.removeActiveObject(pObjectId)>
+  [ 78] extcall 24 .............................. return tRoomComponentObj.removeActiveObject(pObjectId)
+  [ 80] ret ..................................... exit
+  [ 81] ret
+end

@@ -1,0 +1,330 @@
+property pSampleList, pSongPlayer, pLengthCache
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 769 ............................. pSampleList = [:]
+  [  6] pushcons 0 .............................. <"song player">
+  [  8] setprop 770 ............................. pSongPlayer = "song player"
+  [ 11] getprop 770 ............................. <pSongPlayer>
+  [ 14] pushcons 1 .............................. <"Song Player Class">
+  [ 16] pusharglistnoret 2 ...................... <pSongPlayer, "Song Player Class">
+  [ 18] extcall 100 ............................. createObject(pSongPlayer, "Song Player Class")
+  [ 20] pusharglist 0 ........................... <[:]>
+  [ 22] pushproplist ............................ <[:]>
+  [ 23] setprop 771 ............................. pLengthCache = [:]
+  [ 26] ret
+end
+
+on deconstruct me
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 526 ............................. <objectExists(pSongPlayer)>
+  [  8] jmpifz [ 18] ............................ if objectExists(pSongPlayer) then
+  [ 11] getprop 770 ............................. <pSongPlayer>
+  [ 14] pusharglistnoret 1 ...................... <pSongPlayer>
+  [ 16] extcall 251 ............................. removeObject(pSongPlayer)
+  [ 18] ret
+end
+
+on preloadSounds me, tSampleList
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getparam 1 .............................. <tSampleList>
+  [  8] getobjprop 200 .......................... <tSampleList.count>
+  [ 10] lteq
+  [ 11] jmpifz [ 97] ............................ repeat with i = 1 to tSampleList.count
+  [ 14] getparam 1 .............................. <tSampleList>
+  [ 16] getlocal 0 .............................. <i>
+  [ 18] pusharglist 2 ........................... <tSampleList, i>
+  [ 20] objcall 202 ............................. <tSampleList[i]>
+  [ 22] setlocal 1 .............................. tItem = tSampleList[i]
+  [ 24] getlocal 1 .............................. <tItem>
+  [ 26] pusharglist 1 ........................... <tItem>
+  [ 28] extcall 401 ............................. <ilk(tItem)>
+  [ 31] pushsymb 402 ............................ <#propList>
+  [ 34] eq ...................................... <ilk(tItem) = #propList>
+  [ 35] jmpifz [ 66] ............................ if ilk(tItem) = #propList then
+  [ 38] getparam 0 .............................. <me>
+  [ 40] getlocal 1 .............................. <tItem>
+  [ 42] pushsymb 677 ............................ <#sound>
+  [ 45] pusharglist 2 ........................... <tItem, #sound>
+  [ 47] objcall 202 ............................. <tItem[#sound]>
+  [ 49] getlocal 1 .............................. <tItem>
+  [ 51] pushsymb 678 ............................ <#parent>
+  [ 54] pusharglist 2 ........................... <tItem, #parent>
+  [ 56] objcall 202 ............................. <tItem[#parent]>
+  [ 58] pusharglistnoret 3 ...................... <me, tItem[#sound], tItem[#parent]>
+  [ 60] objcall 767 ............................. me.startSampleDownload(tItem[#sound], tItem[#parent])
+  [ 63] jmp [ 88] ............................... next repeat
+  [ 66] getlocal 1 .............................. <tItem>
+  [ 68] pusharglist 1 ........................... <tItem>
+  [ 70] extcall 401 ............................. <ilk(tItem)>
+  [ 73] pushsymb 207 ............................ <#string>
+  [ 75] eq ...................................... <ilk(tItem) = #string>
+  [ 76] jmpifz [ 88] ............................ if ilk(tItem) = #string then
+  [ 79] getparam 0 .............................. <me>
+  [ 81] getlocal 1 .............................. <tItem>
+  [ 83] pusharglistnoret 2 ...................... <me, tItem>
+  [ 85] objcall 767 ............................. me.startSampleDownload(tItem)
+  [ 88] pushint8 1
+  [ 90] getlocal 0
+  [ 92] add
+  [ 93] setlocal 0
+  [ 95] endrepeat [  4]
+  [ 97] ret
+end
+
+on getSampleLoadingStatus me, tMemName
+  [  0] getparam 1 .............................. <tMemName>
+  [  2] pusharglist 1 ........................... <tMemName>
+  [  4] extcall 772 ............................. <memberExists(tMemName)>
+  [  7] jmpifz [ 16] ............................ if memberExists(tMemName) then
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] pusharglistnoret 1 ...................... <1>
+  [ 14] extcall 142 ............................. return 1
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 142 ............................. return 0
+  [ 21] ret
+end
+
+on getSampleLength me, tMemName
+  [  0] getprop 771 ............................. <pLengthCache>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pLengthCache, tMemName>
+  [  7] objcall 202 ............................. <pLengthCache[tMemName]>
+  [  9] setlocal 0 .............................. tLength = pLengthCache[tMemName]
+  [ 11] getlocal 0 .............................. <tLength>
+  [ 13] pusharglist 1 ........................... <tLength>
+  [ 15] extcall 201 ............................. <voidp(tLength)>
+  [ 17] not ..................................... <not voidp(tLength)>
+  [ 18] jmpifz [ 27] ............................ if not voidp(tLength) then
+  [ 21] getlocal 0 .............................. <tLength>
+  [ 23] pusharglistnoret 1 ...................... <tLength>
+  [ 25] extcall 142 ............................. return tLength
+  [ 27] getparam 1 .............................. <tMemName>
+  [ 29] pusharglist 1 ........................... <tMemName>
+  [ 31] extcall 285 ............................. <getMember(tMemName)>
+  [ 34] setlocal 1 .............................. tmember = getMember(tMemName)
+  [ 36] getlocal 1 .............................. <tmember>
+  [ 38] pushzero ................................ <0>
+  [ 39] eq ...................................... <tmember = 0>
+  [ 40] jmpifz [ 48] ............................ if tmember = 0 then
+  [ 43] pushzero ................................ <0>
+  [ 44] pusharglistnoret 1 ...................... <0>
+  [ 46] extcall 142 ............................. return 0
+  [ 48] getlocal 1 .............................. <tmember>
+  [ 50] getobjprop 413 .......................... <tmember.type>
+  [ 53] pushsymb 677 ............................ <#sound>
+  [ 56] nteq .................................... <tmember.type <> #sound>
+  [ 57] jmpifz [ 65] ............................ if tmember.type <> #sound then
+  [ 60] pushzero ................................ <0>
+  [ 61] pusharglistnoret 1 ...................... <0>
+  [ 63] extcall 142 ............................. return 0
+  [ 65] getlocal 1 .............................. <tmember>
+  [ 67] getobjprop 774 .......................... <tmember.duration>
+  [ 70] setlocal 0 .............................. tLength = tmember.duration
+  [ 72] getprop 771 ............................. <pLengthCache>
+  [ 75] getparam 1 .............................. <tMemName>
+  [ 77] getlocal 0 .............................. <tLength>
+  [ 79] pusharglistnoret 3 ...................... <pLengthCache, tMemName, tLength>
+  [ 81] objcall 287 ............................. pLengthCache[tMemName] = tLength
+  [ 84] getlocal 0 .............................. <tLength>
+  [ 86] pusharglistnoret 1 ...................... <tLength>
+  [ 88] extcall 142 ............................. return tLength
+  [ 90] ret
+end
+
+on startSamplePreview me, tMemberName
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 159 ............................. <getObject(pSongPlayer)>
+  [  7] pushsymb 342 ............................ <#name>
+  [ 10] getparam 1 .............................. <tMemberName>
+  [ 12] pusharglist 2 ........................... <[#name: tMemberName]>
+  [ 14] pushproplist ............................ <[#name: tMemberName]>
+  [ 15] pusharglist 2 ........................... <getObject(pSongPlayer), [#name: tMemberName]>
+  [ 17] objcall 378 ............................. <getObject(pSongPlayer).startSamplePreview([#name: tMemberName])>
+  [ 20] pusharglistnoret 1 ...................... <getObject(pSongPlayer).startSamplePreview([#name: tMemberName])>
+  [ 22] extcall 142 ............................. return getObject(pSongPlayer).startSamplePreview([#name: tMemberName])
+  [ 24] ret
+end
+
+on stopSamplePreview me
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 159 ............................. <getObject(pSongPlayer)>
+  [  7] pusharglist 1 ........................... <getObject(pSongPlayer)>
+  [  9] objcall 381 ............................. <getObject(pSongPlayer).stopSamplePreview()>
+  [ 12] pusharglistnoret 1 ...................... <getObject(pSongPlayer).stopSamplePreview()>
+  [ 14] extcall 142 ............................. return getObject(pSongPlayer).stopSamplePreview()
+  [ 16] ret
+end
+
+on playSong me, tStackIndex, tSongData, tLoop
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 159 ............................. <getObject(pSongPlayer)>
+  [  7] getparam 1 .............................. <tStackIndex>
+  [  9] getparam 2 .............................. <tSongData>
+  [ 11] getparam 3 .............................. <tLoop>
+  [ 13] pusharglist 4 ........................... <getObject(pSongPlayer), tStackIndex, tSongData, tLoop>
+  [ 15] objcall 776 ............................. <getObject(pSongPlayer).startSong(tStackIndex, tSongData, tLoop)>
+  [ 18] pusharglistnoret 1 ...................... <getObject(pSongPlayer).startSong(tStackIndex, tSongData, tLoop)>
+  [ 20] extcall 142 ............................. return getObject(pSongPlayer).startSong(tStackIndex, tSongData, tLoop)
+  [ 22] ret
+end
+
+on stopSong me, tStackIndex
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 159 ............................. <getObject(pSongPlayer)>
+  [  7] getparam 1 .............................. <tStackIndex>
+  [  9] pushint8 1 .............................. <1>
+  [ 11] pusharglist 3 ........................... <getObject(pSongPlayer), tStackIndex, 1>
+  [ 13] objcall 86 .............................. <getObject(pSongPlayer).stopSong(tStackIndex, 1)>
+  [ 15] pusharglistnoret 1 ...................... <getObject(pSongPlayer).stopSong(tStackIndex, 1)>
+  [ 17] extcall 142 ............................. return getObject(pSongPlayer).stopSong(tStackIndex, 1)
+  [ 19] ret
+end
+
+on initPlaylist me, tStackIndex, tSongList, tPlayTime, tLoop
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 159 ............................. <getObject(pSongPlayer)>
+  [  7] getparam 1 .............................. <tStackIndex>
+  [  9] getparam 2 .............................. <tSongList>
+  [ 11] getparam 3 .............................. <tPlayTime>
+  [ 13] getparam 4 .............................. <tLoop>
+  [ 15] pusharglist 5 ........................... <getObject(pSongPlayer), tStackIndex, tSongList, tPlayTime, tLoop>
+  [ 17] objcall 620 ............................. <getObject(pSongPlayer).initPlaylist(tStackIndex, tSongList, tPlayTime, tLoop)>
+  [ 20] pusharglistnoret 1 ...................... <getObject(pSongPlayer).initPlaylist(tStackIndex, tSongList, tPlayTime, tLoop)>
+  [ 22] extcall 142 ............................. return getObject(pSongPlayer).initPlaylist(tStackIndex, tSongList, tPlayTime, tLoop)
+  [ 24] ret
+end
+
+on addPlaylistSong me, tStackIndex, tID, tLength
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 159 ............................. <getObject(pSongPlayer)>
+  [  7] getparam 1 .............................. <tStackIndex>
+  [  9] getparam 2 .............................. <tID>
+  [ 11] getparam 3 .............................. <tLength>
+  [ 13] pusharglist 4 ........................... <getObject(pSongPlayer), tStackIndex, tID, tLength>
+  [ 15] objcall 566 ............................. <getObject(pSongPlayer).addPlaylistSong(tStackIndex, tID, tLength)>
+  [ 18] pusharglistnoret 1 ...................... <getObject(pSongPlayer).addPlaylistSong(tStackIndex, tID, tLength)>
+  [ 20] extcall 142 ............................. return getObject(pSongPlayer).addPlaylistSong(tStackIndex, tID, tLength)
+  [ 22] ret
+end
+
+on updatePlaylistSong me, tID, tSongData
+  [  0] getprop 770 ............................. <pSongPlayer>
+  [  3] pusharglist 1 ........................... <pSongPlayer>
+  [  5] extcall 159 ............................. <getObject(pSongPlayer)>
+  [  7] getparam 1 .............................. <tID>
+  [  9] getparam 2 .............................. <tSongData>
+  [ 11] pusharglist 3 ........................... <getObject(pSongPlayer), tID, tSongData>
+  [ 13] objcall 636 ............................. <getObject(pSongPlayer).updatePlaylistSong(tID, tSongData)>
+  [ 16] pusharglistnoret 1 ...................... <getObject(pSongPlayer).updatePlaylistSong(tID, tSongData)>
+  [ 18] extcall 142 ............................. return getObject(pSongPlayer).updatePlaylistSong(tID, tSongData)
+  [ 20] ret
+end
+
+on startSampleDownload me, tMemberName, tParentId
+  [  0] getparam 1 .............................. <tMemberName>
+  [  2] pusharglist 1 ........................... <tMemberName>
+  [  4] extcall 772 ............................. <memberExists(tMemberName)>
+  [  7] jmpifz [ 55] ............................ if memberExists(tMemberName) then / else
+  [ 10] getprop 769 ............................. <pSampleList>
+  [ 13] getparam 1 .............................. <tMemberName>
+  [ 15] pusharglist 2 ........................... <pSampleList, tMemberName>
+  [ 17] objcall 112 ............................. <pSampleList.getaProp(tMemberName)>
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] extcall 153 ............................. <VOID>
+  [ 23] eq ...................................... <pSampleList.getaProp(tMemberName) = VOID>
+  [ 24] jmpifz [ 52] ............................ if pSampleList.getaProp(tMemberName) = VOID then / else
+  [ 27] pushsymb 777 ............................ <#status>
+  [ 30] pushcons 2 .............................. <"ready">
+  [ 32] pusharglist 2 ........................... <[#status: "ready"]>
+  [ 34] pushproplist ............................ <[#status: "ready"]>
+  [ 35] setlocal 0 .............................. tSample = [#status: "ready"]
+  [ 37] getprop 769 ............................. <pSampleList>
+  [ 40] getparam 1 .............................. <tMemberName>
+  [ 42] getlocal 0 .............................. <tSample>
+  [ 44] pusharglistnoret 3 ...................... <pSampleList, tMemberName, tSample>
+  [ 46] objcall 256 ............................. pSampleList.addProp(tMemberName, tSample)
+  [ 49] jmp [ 52]
+  [ 52] jmp [165]
+  [ 55] getprop 769 ............................. <pSampleList>
+  [ 58] getparam 1 .............................. <tMemberName>
+  [ 60] pusharglist 2 ........................... <pSampleList, tMemberName>
+  [ 62] objcall 112 ............................. <pSampleList.getaProp(tMemberName)>
+  [ 64] pusharglist 0 ........................... <>
+  [ 66] extcall 153 ............................. <VOID>
+  [ 68] eq ...................................... <pSampleList.getaProp(tMemberName) = VOID>
+  [ 69] jmpifz [165] ............................ if pSampleList.getaProp(tMemberName) = VOID then
+  [ 72] pushsymb 779 ............................ <#dynamicdownloader>
+  [ 75] pusharglist 1 ........................... <#dynamicdownloader>
+  [ 77] extcall 778 ............................. <threadExists(#dynamicdownloader)>
+  [ 80] jmpifz [148] ............................ if threadExists(#dynamicdownloader) then / else
+  [ 83] pushsymb 779 ............................ <#dynamicdownloader>
+  [ 86] pusharglist 1 ........................... <#dynamicdownloader>
+  [ 88] extcall 216 ............................. <getThread(#dynamicdownloader)>
+  [ 90] pusharglist 1 ........................... <getThread(#dynamicdownloader)>
+  [ 92] objcall 217 ............................. <getThread(#dynamicdownloader).getComponent()>
+  [ 94] getparam 1 .............................. <tMemberName>
+  [ 96] pushsymb 677 ............................ <#sound>
+  [ 99] getparam 0 .............................. <me>
+  [101] pusharglist 1 ........................... <me>
+  [103] objcall 132 ............................. <me.getID()>
+  [105] pushsymb 768 ............................ <#soundDownloadCompleted>
+  [108] pusharglist 0 ........................... <>
+  [110] extcall 153 ............................. <VOID>
+  [112] pusharglist 0 ........................... <>
+  [114] extcall 153 ............................. <VOID>
+  [116] getparam 2 .............................. <tParentId>
+  [118] pusharglistnoret 8 ...................... <getThread(#dynamicdownloader).getComponent(), tMemberName, #sound, me.getID(), #soundDownloadCompleted, VOID, VOID, tParentId>
+  [120] objcall 780 ............................. getThread(#dynamicdownloader).getComponent().downloadCastDynamically(tMemberName, #sound, me.getID(), #soundDownloadCompleted, VOID, VOID, tParentId)
+  [123] pushsymb 777 ............................ <#status>
+  [126] pushcons 3 .............................. <"loading">
+  [128] pusharglist 2 ........................... <[#status: "loading"]>
+  [130] pushproplist ............................ <[#status: "loading"]>
+  [131] setlocal 0 .............................. tSample = [#status: "loading"]
+  [133] getprop 769 ............................. <pSampleList>
+  [136] getparam 1 .............................. <tMemberName>
+  [138] getlocal 0 .............................. <tSample>
+  [140] pusharglistnoret 3 ...................... <pSampleList, tMemberName, tSample>
+  [142] objcall 256 ............................. pSampleList.addProp(tMemberName, tSample)
+  [145] jmp [165]
+  [148] getparam 0 .............................. <me>
+  [150] pushcons 4 .............................. <"Dynamic downloader does not exist, cannot download sound.">
+  [152] pushsymb 767 ............................ <#startSampleDownload>
+  [155] pushsymb 222 ............................ <#major>
+  [157] pusharglist 4 ........................... <me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major>
+  [159] extcall 220 ............................. <error(me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major)>
+  [161] pusharglistnoret 1 ...................... <error(me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major)>
+  [163] extcall 142 ............................. return error(me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major)
+  [165] pushint8 1 .............................. <1>
+  [167] pusharglistnoret 1 ...................... <1>
+  [169] extcall 142 ............................. return 1
+  [171] ret
+end
+
+on soundDownloadCompleted me, tName, tParam2
+  [  0] getprop 769 ............................. <pSampleList>
+  [  3] getparam 1 .............................. <tName>
+  [  5] pusharglist 2 ........................... <pSampleList, tName>
+  [  7] objcall 112 ............................. <pSampleList.getaProp(tName)>
+  [  9] setlocal 0 .............................. tSample = pSampleList.getaProp(tName)
+  [ 11] getlocal 0 .............................. <tSample>
+  [ 13] pusharglist 1 ........................... <tSample>
+  [ 15] extcall 201 ............................. <voidp(tSample)>
+  [ 17] not ..................................... <not voidp(tSample)>
+  [ 18] jmpifz [ 28] ............................ if not voidp(tSample) then
+  [ 21] getlocal 0 .............................. <tSample>
+  [ 23] pushcons 2 .............................. <"ready">
+  [ 25] setobjprop 777 .......................... tSample.status = "ready"
+  [ 28] ret
+end

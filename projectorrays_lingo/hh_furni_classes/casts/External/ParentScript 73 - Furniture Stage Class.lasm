@@ -1,0 +1,340 @@
+property pDoFlashing, pSkippedFrames, pFlashCount, pNumber, pSleep
+
+on select me
+  [  0] pushzero ................................ <0>
+  [  1] pusharglistnoret 1 ...................... <0>
+  [  3] extcall 12 .............................. return 0
+  [  5] ret
+end
+
+on setState me, tNewState
+  [  0] getparam 1 .............................. <tNewState>
+  [  2] pusharglist 1 ........................... <tNewState>
+  [  4] extcall 136 ............................. <integer(tNewState)>
+  [  6] setparam 1 .............................. tNewState = integer(tNewState)
+  [  8] getparam 1 .............................. <tNewState>
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] inv ..................................... <-1>
+  [ 13] lt ...................................... <tNewState < -1>
+  [ 14] jmpifz [ 22] ............................ if tNewState < -1 then
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] inv ..................................... <-1>
+  [ 20] setparam 1 .............................. tNewState = -1
+  [ 22] getparam 1 .............................. <tNewState>
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] inv ..................................... <-1>
+  [ 27] eq ...................................... <tNewState = -1>
+  [ 28] jmpifz [ 55] ............................ if tNewState = -1 then / else
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pushzero ................................ <0>
+  [ 34] pusharglistnoret 2 ...................... <me, 0>
+  [ 36] objcall 895 ............................. me.setFloor(0)
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] setprop 897 ............................. pDoFlashing = 1
+  [ 44] pushzero ................................ <0>
+  [ 45] setprop 898 ............................. pFlashCount = 0
+  [ 48] pushzero ................................ <0>
+  [ 49] setprop 899 ............................. pSleep = 0
+  [ 52] jmp [ 96]
+  [ 55] pushsymb 251 ............................ <#setState>
+  [ 57] getparam 0 .............................. <me>
+  [ 59] pusharglist 1 ........................... <[me]>
+  [ 61] pushlist ................................ <[me]>
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] pusharglistnoret 3 ...................... <#setState, [me], 1>
+  [ 66] extcall 334 ............................. callAncestor(#setState, [me], 1)
+  [ 69] getparam 0 .............................. <me>
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] pusharglistnoret 2 ...................... <me, 1>
+  [ 75] objcall 895 ............................. me.setFloor(1)
+  [ 78] getparam 0 .............................. <me>
+  [ 80] getparam 1 .............................. <tNewState>
+  [ 82] pusharglistnoret 2 ...................... <me, tNewState>
+  [ 84] objcall 896 ............................. me.setNumber(tNewState)
+  [ 87] pushzero ................................ <0>
+  [ 88] setprop 897 ............................. pDoFlashing = 0
+  [ 91] getparam 1 .............................. <tNewState>
+  [ 93] setprop 900 ............................. pNumber = tNewState
+  [ 96] pushint8 1 .............................. <1>
+  [ 98] pusharglistnoret 1 ...................... <1>
+  [100] extcall 12 .............................. return 1
+  [102] ret
+end
+
+on update me
+  [  0] getprop 897 ............................. <pDoFlashing>
+  [  3] not ..................................... <not pDoFlashing>
+  [  4] jmpifz [ 13] ............................ if not pDoFlashing then
+  [  7] pushint8 1 .............................. <1>
+  [  9] pusharglistnoret 1 ...................... <1>
+  [ 11] extcall 12 .............................. return 1
+  [ 13] getprop 899 ............................. <pSleep>
+  [ 16] pushzero ................................ <0>
+  [ 17] gt ...................................... <pSleep > 0>
+  [ 18] jmpifz [ 36] ............................ if pSleep > 0 then
+  [ 21] getprop 899 ............................. <pSleep>
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] sub ..................................... <pSleep - 1>
+  [ 27] setprop 899 ............................. pSleep = pSleep - 1
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglistnoret 1 ...................... <1>
+  [ 34] extcall 12 .............................. return 1
+  [ 36] pushint8 10 ............................. <10>
+  [ 38] setprop 899 ............................. pSleep = 10
+  [ 41] getprop 898 ............................. <pFlashCount>
+  [ 44] pushint8 2 .............................. <2>
+  [ 46] mod ..................................... <pFlashCount mod 2>
+  [ 47] pushzero ................................ <0>
+  [ 48] eq ...................................... <(pFlashCount mod 2) = 0>
+  [ 49] jmpifz [ 65] ............................ if (pFlashCount mod 2) = 0 then / else
+  [ 52] getparam 0 .............................. <me>
+  [ 54] getprop 900 ............................. <pNumber>
+  [ 57] pusharglistnoret 2 ...................... <me, pNumber>
+  [ 59] objcall 896 ............................. me.setNumber(pNumber)
+  [ 62] jmp [ 75]
+  [ 65] getparam 0 .............................. <me>
+  [ 67] pushint8 1 .............................. <1>
+  [ 69] inv ..................................... <-1>
+  [ 70] pusharglistnoret 2 ...................... <me, -1>
+  [ 72] objcall 896 ............................. me.setNumber(-1)
+  [ 75] getprop 898 ............................. <pFlashCount>
+  [ 78] pushint8 1 .............................. <1>
+  [ 80] add ..................................... <pFlashCount + 1>
+  [ 81] setprop 898 ............................. pFlashCount = pFlashCount + 1
+  [ 84] getprop 898 ............................. <pFlashCount>
+  [ 87] pushint8 8 .............................. <8>
+  [ 89] gt ...................................... <pFlashCount > 8>
+  [ 90] jmpifz [116] ............................ if pFlashCount > 8 then
+  [ 93] pushzero ................................ <0>
+  [ 94] setprop 897 ............................. pDoFlashing = 0
+  [ 97] pushsymb 251 ............................ <#setState>
+  [ 99] getparam 0 .............................. <me>
+  [101] pusharglist 1 ........................... <[me]>
+  [103] pushlist ................................ <[me]>
+  [104] pushzero ................................ <0>
+  [105] pusharglistnoret 3 ...................... <#setState, [me], 0>
+  [107] extcall 334 ............................. callAncestor(#setState, [me], 0)
+  [110] pushint8 1 .............................. <1>
+  [112] inv ..................................... <-1>
+  [113] setprop 900 ............................. pNumber = -1
+  [116] pushint8 1 .............................. <1>
+  [118] pusharglistnoret 1 ...................... <1>
+  [120] extcall 12 .............................. return 1
+  [122] ret
+end
+
+on setFloor me, tOn
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 322 ............................ <#pLayerDataList>
+  [  5] pushcons 0 .............................. <"e">
+  [  7] pusharglist 3 ........................... <me, #pLayerDataList, "e">
+  [  9] objcall 133 ............................. <me.pLayerDataList["e"]>
+  [ 11] setlocal 0 .............................. tLayerData = me.pLayerDataList["e"]
+  [ 13] getlocal 0 .............................. <tLayerData>
+  [ 15] getobjprop 179 .......................... <tLayerData.ilk>
+  [ 17] pushsymb 279 ............................ <#list>
+  [ 20] nteq .................................... <tLayerData.ilk <> #list>
+  [ 21] jmpifz [ 29] ............................ if tLayerData.ilk <> #list then
+  [ 24] pushzero ................................ <0>
+  [ 25] pusharglistnoret 1 ...................... <0>
+  [ 27] extcall 12 .............................. return 0
+  [ 29] getlocal 0 .............................. <tLayerData>
+  [ 31] pushint8 2 .............................. <2>
+  [ 33] pusharglist 2 ........................... <tLayerData, 2>
+  [ 35] objcall 5 ............................... <tLayerData[2]>
+  [ 37] setlocal 1 .............................. tStateData = tLayerData[2]
+  [ 39] getlocal 1 .............................. <tStateData>
+  [ 41] getobjprop 179 .......................... <tStateData.ilk>
+  [ 43] pushsymb 180 ............................ <#propList>
+  [ 45] nteq .................................... <tStateData.ilk <> #propList>
+  [ 46] jmpifz [ 54] ............................ if tStateData.ilk <> #propList then
+  [ 49] pushzero ................................ <0>
+  [ 50] pusharglistnoret 1 ...................... <0>
+  [ 52] extcall 12 .............................. return 0
+  [ 54] getparam 1 .............................. <tOn>
+  [ 56] jmpifz [ 66] ............................ if tOn then / else
+  [ 59] pushint8 1 .............................. <1>
+  [ 61] setlocal 2 .............................. tFrame = 1
+  [ 63] jmp [ 69]
+  [ 66] pushzero ................................ <0>
+  [ 67] setlocal 2 .............................. tFrame = 0
+  [ 69] getlocal 1 .............................. <tStateData>
+  [ 71] pushsymb 359 ............................ <#frames>
+  [ 74] getlocal 2 .............................. <tFrame>
+  [ 76] pusharglist 1 ........................... <[tFrame]>
+  [ 78] pushlist ................................ <[tFrame]>
+  [ 79] pusharglistnoret 3 ...................... <tStateData, #frames, [tFrame]>
+  [ 81] objcall 343 ............................. tStateData.setaProp(#frames, [tFrame])
+  [ 84] getparam 0 .............................. <me>
+  [ 86] pushsymb 322 ............................ <#pLayerDataList>
+  [ 89] pushcons 1 .............................. <"a">
+  [ 91] pusharglist 3 ........................... <me, #pLayerDataList, "a">
+  [ 93] objcall 133 ............................. <me.pLayerDataList["a"]>
+  [ 95] setlocal 0 .............................. tLayerData = me.pLayerDataList["a"]
+  [ 97] getlocal 0 .............................. <tLayerData>
+  [ 99] getobjprop 179 .......................... <tLayerData.ilk>
+  [101] pushsymb 279 ............................ <#list>
+  [104] nteq .................................... <tLayerData.ilk <> #list>
+  [105] jmpifz [113] ............................ if tLayerData.ilk <> #list then
+  [108] pushzero ................................ <0>
+  [109] pusharglistnoret 1 ...................... <0>
+  [111] extcall 12 .............................. return 0
+  [113] getlocal 0 .............................. <tLayerData>
+  [115] pushint8 2 .............................. <2>
+  [117] pusharglist 2 ........................... <tLayerData, 2>
+  [119] objcall 5 ............................... <tLayerData[2]>
+  [121] setlocal 1 .............................. tStateData = tLayerData[2]
+  [123] getlocal 1 .............................. <tStateData>
+  [125] getobjprop 179 .......................... <tStateData.ilk>
+  [127] pushsymb 180 ............................ <#propList>
+  [129] nteq .................................... <tStateData.ilk <> #propList>
+  [130] jmpifz [138] ............................ if tStateData.ilk <> #propList then
+  [133] pushzero ................................ <0>
+  [134] pusharglistnoret 1 ...................... <0>
+  [136] extcall 12 .............................. return 0
+  [138] getparam 1 .............................. <tOn>
+  [140] jmpifz [150] ............................ if tOn then / else
+  [143] pushint8 1 .............................. <1>
+  [145] setlocal 2 .............................. tFrame = 1
+  [147] jmp [153]
+  [150] pushzero ................................ <0>
+  [151] setlocal 2 .............................. tFrame = 0
+  [153] getlocal 1 .............................. <tStateData>
+  [155] pushsymb 359 ............................ <#frames>
+  [158] getlocal 2 .............................. <tFrame>
+  [160] pusharglist 1 ........................... <[tFrame]>
+  [162] pushlist ................................ <[tFrame]>
+  [163] pusharglistnoret 3 ...................... <tStateData, #frames, [tFrame]>
+  [165] objcall 343 ............................. tStateData.setaProp(#frames, [tFrame])
+  [168] pushsymb 251 ............................ <#setState>
+  [170] getparam 0 .............................. <me>
+  [172] pusharglist 1 ........................... <[me]>
+  [174] pushlist ................................ <[me]>
+  [175] getparam 0 .............................. <me>
+  [177] getobjprop 321 .......................... <me.pState>
+  [180] pushint8 1 .............................. <1>
+  [182] sub ..................................... <me.pState - 1>
+  [183] pusharglistnoret 3 ...................... <#setState, [me], me.pState - 1>
+  [185] extcall 334 ............................. callAncestor(#setState, [me], me.pState - 1)
+  [188] ret
+end
+
+on setNumber me, tNumber
+  [  0] getparam 1 .............................. <tNumber>
+  [  2] pusharglist 1 ........................... <tNumber>
+  [  4] extcall 387 ............................. <integerp(tNumber)>
+  [  7] not ..................................... <not integerp(tNumber)>
+  [  8] jmpifz [ 16] ............................ if not integerp(tNumber) then
+  [ 11] pushzero ................................ <0>
+  [ 12] pusharglistnoret 1 ...................... <0>
+  [ 14] extcall 12 .............................. return 0
+  [ 16] getparam 1 .............................. <tNumber>
+  [ 18] pushint8 10 ............................. <10>
+  [ 20] div ..................................... <tNumber / 10>
+  [ 21] setlocal 0 .............................. tFirstDigit = tNumber / 10
+  [ 23] getparam 1 .............................. <tNumber>
+  [ 25] pushint8 10 ............................. <10>
+  [ 27] mod ..................................... <tNumber mod 10>
+  [ 28] setlocal 1 .............................. tSecondDigit = tNumber mod 10
+  [ 30] getlocal 0 .............................. <tFirstDigit>
+  [ 32] pushint8 9 .............................. <9>
+  [ 34] gt ...................................... <tFirstDigit > 9>
+  [ 35] jmpifz [ 46] ............................ if tFirstDigit > 9 then
+  [ 38] pushint8 9 .............................. <9>
+  [ 40] setlocal 0 .............................. tFirstDigit = 9
+  [ 42] pushint8 9 .............................. <9>
+  [ 44] setlocal 1 .............................. tSecondDigit = 9
+  [ 46] getlocal 0 .............................. <tFirstDigit>
+  [ 48] pushzero ................................ <0>
+  [ 49] eq ...................................... <tFirstDigit = 0>
+  [ 50] jmpifz [ 57] ............................ if tFirstDigit = 0 then
+  [ 53] pushint8 11 ............................. <11>
+  [ 55] setlocal 0 .............................. tFirstDigit = 11
+  [ 57] getparam 1 .............................. <tNumber>
+  [ 59] pushzero ................................ <0>
+  [ 60] lt ...................................... <tNumber < 0>
+  [ 61] jmpifz [ 72] ............................ if tNumber < 0 then
+  [ 64] pushint8 11 ............................. <11>
+  [ 66] setlocal 0 .............................. tFirstDigit = 11
+  [ 68] pushint8 11 ............................. <11>
+  [ 70] setlocal 1 .............................. tSecondDigit = 11
+  [ 72] getparam 0 .............................. <me>
+  [ 74] getchainedprop 322 ...................... <me.pLayerDataList>
+  [ 77] pushcons 2 .............................. <"c">
+  [ 79] pusharglist 2 ........................... <me.pLayerDataList, "c">
+  [ 81] objcall 79 .............................. <me.pLayerDataList.getaProp("c")>
+  [ 83] setlocal 2 .............................. tLayerData = me.pLayerDataList.getaProp("c")
+  [ 85] getlocal 2 .............................. <tLayerData>
+  [ 87] getobjprop 179 .......................... <tLayerData.ilk>
+  [ 89] pushsymb 279 ............................ <#list>
+  [ 92] nteq .................................... <tLayerData.ilk <> #list>
+  [ 93] jmpifz [101] ............................ if tLayerData.ilk <> #list then
+  [ 96] pushzero ................................ <0>
+  [ 97] pusharglistnoret 1 ...................... <0>
+  [ 99] extcall 12 .............................. return 0
+  [101] getlocal 2 .............................. <tLayerData>
+  [103] pushint8 2 .............................. <2>
+  [105] pusharglist 2 ........................... <tLayerData, 2>
+  [107] objcall 5 ............................... <tLayerData[2]>
+  [109] setlocal 3 .............................. tStateData = tLayerData[2]
+  [111] getlocal 3 .............................. <tStateData>
+  [113] getobjprop 179 .......................... <tStateData.ilk>
+  [115] pushsymb 180 ............................ <#propList>
+  [117] nteq .................................... <tStateData.ilk <> #propList>
+  [118] jmpifz [126] ............................ if tStateData.ilk <> #propList then
+  [121] pushzero ................................ <0>
+  [122] pusharglistnoret 1 ...................... <0>
+  [124] extcall 12 .............................. return 0
+  [126] getlocal 3 .............................. <tStateData>
+  [128] pushsymb 359 ............................ <#frames>
+  [131] getlocal 0 .............................. <tFirstDigit>
+  [133] pusharglist 1 ........................... <[tFirstDigit]>
+  [135] pushlist ................................ <[tFirstDigit]>
+  [136] pusharglistnoret 3 ...................... <tStateData, #frames, [tFirstDigit]>
+  [138] objcall 343 ............................. tStateData.setaProp(#frames, [tFirstDigit])
+  [141] getparam 0 .............................. <me>
+  [143] pushsymb 322 ............................ <#pLayerDataList>
+  [146] pushcons 3 .............................. <"d">
+  [148] pusharglist 3 ........................... <me, #pLayerDataList, "d">
+  [150] objcall 133 ............................. <me.pLayerDataList["d"]>
+  [152] setlocal 2 .............................. tLayerData = me.pLayerDataList["d"]
+  [154] getlocal 2 .............................. <tLayerData>
+  [156] getobjprop 179 .......................... <tLayerData.ilk>
+  [158] pushsymb 279 ............................ <#list>
+  [161] nteq .................................... <tLayerData.ilk <> #list>
+  [162] jmpifz [170] ............................ if tLayerData.ilk <> #list then
+  [165] pushzero ................................ <0>
+  [166] pusharglistnoret 1 ...................... <0>
+  [168] extcall 12 .............................. return 0
+  [170] getlocal 2 .............................. <tLayerData>
+  [172] pushint8 2 .............................. <2>
+  [174] pusharglist 2 ........................... <tLayerData, 2>
+  [176] objcall 5 ............................... <tLayerData[2]>
+  [178] setlocal 3 .............................. tStateData = tLayerData[2]
+  [180] getlocal 3 .............................. <tStateData>
+  [182] getobjprop 179 .......................... <tStateData.ilk>
+  [184] pushsymb 180 ............................ <#propList>
+  [186] nteq .................................... <tStateData.ilk <> #propList>
+  [187] jmpifz [195] ............................ if tStateData.ilk <> #propList then
+  [190] pushzero ................................ <0>
+  [191] pusharglistnoret 1 ...................... <0>
+  [193] extcall 12 .............................. return 0
+  [195] getlocal 3 .............................. <tStateData>
+  [197] pushsymb 359 ............................ <#frames>
+  [200] getlocal 1 .............................. <tSecondDigit>
+  [202] pusharglist 1 ........................... <[tSecondDigit]>
+  [204] pushlist ................................ <[tSecondDigit]>
+  [205] pusharglistnoret 3 ...................... <tStateData, #frames, [tSecondDigit]>
+  [207] objcall 343 ............................. tStateData.setaProp(#frames, [tSecondDigit])
+  [210] pushsymb 251 ............................ <#setState>
+  [212] getparam 0 .............................. <me>
+  [214] pusharglist 1 ........................... <[me]>
+  [216] pushlist ................................ <[me]>
+  [217] getparam 0 .............................. <me>
+  [219] getobjprop 321 .......................... <me.pState>
+  [222] pushint8 1 .............................. <1>
+  [224] sub ..................................... <me.pState - 1>
+  [225] pusharglistnoret 3 ...................... <#setState, [me], me.pState - 1>
+  [227] extcall 334 ............................. callAncestor(#setState, [me], me.pState - 1)
+  [230] ret
+end

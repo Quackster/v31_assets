@@ -1,0 +1,391 @@
+property pLocX, pLocY, pTargetX, pTargetY, pBubbleId
+
+on construct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushcons 0 .............................. <"bubble_text.window">
+  [  4] setobjprop 317 .......................... me.pWindowType = "bubble_text.window"
+  [  7] getparam 0 .............................. <me>
+  [  9] pushint16 160 ........................... <160>
+  [ 12] setobjprop 320 .......................... me.pTextWidth = 160
+  [ 15] pushint16 1000 .......................... <1000>
+  [ 18] inv ..................................... <-1000>
+  [ 19] setprop 411 ............................. pLocX = -1000
+  [ 22] pushzero ................................ <0>
+  [ 23] setprop 410 ............................. pLocY = 0
+  [ 26] getprop 411 ............................. <pLocX>
+  [ 29] setprop 456 ............................. pTargetX = pLocX
+  [ 32] getprop 410 ............................. <pLocY>
+  [ 35] setprop 457 ............................. pTargetY = pLocY
+  [ 38] pusharglist 0 ........................... <>
+  [ 40] extcall 33 .............................. <VOID>
+  [ 42] setprop 458 ............................. pBubbleId = VOID
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pusharglistnoret 1 ...................... <me>
+  [ 49] objcall 308 ............................. me.Init()
+  [ 52] getparam 0 .............................. <me>
+  [ 54] getchainedprop 322 ...................... <me.pWindow>
+  [ 57] pushsymb 415 ............................ <#eventHandler>
+  [ 60] getparam 0 .............................. <me>
+  [ 62] pusharglist 1 ........................... <me>
+  [ 64] objcall 40 .............................. <me.getID()>
+  [ 66] pushsymb 89 ............................. <#mouseUp>
+  [ 68] pusharglistnoret 4 ...................... <me.pWindow, #eventHandler, me.getID(), #mouseUp>
+  [ 70] objcall 90 .............................. me.pWindow.registerProcedure(#eventHandler, me.getID(), #mouseUp)
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglistnoret 1 ...................... <1>
+  [ 76] extcall 42 .............................. return 1
+  [ 78] ret
+end
+
+on setProperty me, tProperty, tValue
+  [  0] getparam 1 .............................. <tProperty>
+  [  2] pusharglist 1 ........................... <tProperty>
+  [  4] extcall 362 ............................. <listp(tProperty)>
+  [  7] jmpifz [ 55] ............................ if listp(tProperty) then
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] setlocal 0
+  [ 14] getlocal 0
+  [ 16] getparam 1 .............................. <tProperty>
+  [ 18] getobjprop 47 ........................... <tProperty.count>
+  [ 20] lteq
+  [ 21] jmpifz [ 55] ............................ repeat with i = 1 to tProperty.count
+  [ 24] getparam 0 .............................. <me>
+  [ 26] getparam 1 .............................. <tProperty>
+  [ 28] getlocal 0 .............................. <i>
+  [ 30] pusharglist 2 ........................... <tProperty, i>
+  [ 32] objcall 150 ............................. <tProperty.getPropAt(i)>
+  [ 34] getparam 1 .............................. <tProperty>
+  [ 36] getlocal 0 .............................. <i>
+  [ 38] pusharglist 2 ........................... <tProperty, i>
+  [ 40] objcall 48 .............................. <tProperty[i]>
+  [ 42] pusharglistnoret 3 ...................... <me, tProperty.getPropAt(i), tProperty[i]>
+  [ 44] objcall 64 .............................. me.setProperty(tProperty.getPropAt(i), tProperty[i])
+  [ 46] pushint8 1
+  [ 48] getlocal 0
+  [ 50] add
+  [ 51] setlocal 0
+  [ 53] endrepeat [ 14]
+  [ 55] getparam 1 .............................. <tProperty>
+  [ 57] peek 0 .................................. case tProperty of
+  [ 59] pushsymb 63 ............................. <#bubbleId>
+  [ 61] eq
+  [ 62] jmpifz [ 73] ............................ (case) #bubbleId:
+  [ 65] getparam 2 .............................. <tValue>
+  [ 67] setprop 458 ............................. pBubbleId = tValue
+  [ 70] jmp [145]
+  [ 73] peek 0
+  [ 75] pushsymb 459 ............................ <#targetX>
+  [ 78] eq
+  [ 79] jmpifz [101] ............................ (case) #targetX:
+  [ 82] getparam 2 .............................. <tValue>
+  [ 84] setprop 456 ............................. pTargetX = tValue
+  [ 87] getparam 0 .............................. <me>
+  [ 89] getparam 0 .............................. <me>
+  [ 91] getobjprop 358 .......................... <me.pDirection>
+  [ 94] pusharglistnoret 2 ...................... <me, me.pDirection>
+  [ 96] objcall 66 .............................. me.selectPointerAndPosition(me.pDirection)
+  [ 98] jmp [145]
+  [101] peek 0
+  [103] pushsymb 460 ............................ <#targetY>
+  [106] eq
+  [107] jmpifz [129] ............................ (case) #targetY:
+  [110] getparam 2 .............................. <tValue>
+  [112] setprop 457 ............................. pTargetY = tValue
+  [115] getparam 0 .............................. <me>
+  [117] getparam 0 .............................. <me>
+  [119] getobjprop 358 .......................... <me.pDirection>
+  [122] pusharglistnoret 2 ...................... <me, me.pDirection>
+  [124] objcall 66 .............................. me.selectPointerAndPosition(me.pDirection)
+  [126] jmp [145] ............................... (case) otherwise:
+  [129] pushsymb 64 ............................. <#setProperty>
+  [131] getparam 0 .............................. <me>
+  [133] pusharglist 1 ........................... <[me]>
+  [135] pushlist ................................ <[me]>
+  [136] getparam 1 .............................. <tProperty>
+  [138] getparam 2 .............................. <tValue>
+  [140] pusharglistnoret 4 ...................... <#setProperty, [me], tProperty, tValue>
+  [142] extcall 429 ............................. callAncestor(#setProperty, [me], tProperty, tValue)
+  [145] pop 1 ................................... end case
+  [147] ret
+end
+
+on moveTo me, tLocX, tLocY
+  [  0] getparam 1 .............................. <tLocX>
+  [  2] setprop 411 ............................. pLocX = tLocX
+  [  5] getparam 2 .............................. <tLocY>
+  [  7] setprop 410 ............................. pLocY = tLocY
+  [ 10] getparam 0 .............................. <me>
+  [ 12] getobjprop 322 .......................... <me.pWindow>
+  [ 15] pusharglist 1 ........................... <me.pWindow>
+  [ 17] extcall 68 .............................. <objectp(me.pWindow)>
+  [ 19] jmpifz [ 37] ............................ if objectp(me.pWindow) then
+  [ 22] getparam 0 .............................. <me>
+  [ 24] getchainedprop 322 ...................... <me.pWindow>
+  [ 27] getprop 411 ............................. <pLocX>
+  [ 30] getprop 410 ............................. <pLocY>
+  [ 33] pusharglistnoret 3 ...................... <me.pWindow, pLocX, pLocY>
+  [ 35] objcall 95 .............................. me.pWindow.moveTo(pLocX, pLocY)
+  [ 37] ret
+end
+
+on setText me, tText
+  [  0] pushsymb 65 ............................. <#setText>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <[me]>
+  [  6] pushlist ................................ <[me]>
+  [  7] getparam 1 .............................. <tText>
+  [  9] pusharglistnoret 3 ...................... <#setText, [me], tText>
+  [ 11] extcall 429 ............................. callAncestor(#setText, [me], tText)
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getobjprop 322 .......................... <me.pWindow>
+  [ 19] pusharglist 1 ........................... <me.pWindow>
+  [ 21] extcall 68 .............................. <objectp(me.pWindow)>
+  [ 23] not ..................................... <not objectp(me.pWindow)>
+  [ 24] jmpifz [ 32] ............................ if not objectp(me.pWindow) then
+  [ 27] pushzero ................................ <0>
+  [ 28] pusharglistnoret 1 ...................... <0>
+  [ 30] extcall 42 .............................. return 0
+  [ 32] pushcons 1 .............................. <"bubble_close">
+  [ 34] setlocal 0 .............................. tCloseElemId = "bubble_close"
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getchainedprop 322 ...................... <me.pWindow>
+  [ 41] getlocal 0 .............................. <tCloseElemId>
+  [ 43] pusharglist 2 ........................... <me.pWindow, tCloseElemId>
+  [ 45] objcall 87 .............................. <me.pWindow.elementExists(tCloseElemId)>
+  [ 47] jmpifz [ 76] ............................ if me.pWindow.elementExists(tCloseElemId) then
+  [ 50] getparam 0 .............................. <me>
+  [ 52] getchainedprop 322 ...................... <me.pWindow>
+  [ 55] pushcons 2 .............................. <"bubble_text">
+  [ 57] pusharglist 2 ........................... <me.pWindow, "bubble_text">
+  [ 59] objcall 85 .............................. <me.pWindow.getElement("bubble_text")>
+  [ 61] setlocal 1 .............................. tTextElem = me.pWindow.getElement("bubble_text")
+  [ 63] getparam 0 .............................. <me>
+  [ 65] getchainedprop 322 ...................... <me.pWindow>
+  [ 68] getlocal 0 .............................. <tCloseElemId>
+  [ 70] pusharglist 2 ........................... <me.pWindow, tCloseElemId>
+  [ 72] objcall 85 .............................. <me.pWindow.getElement(tCloseElemId)>
+  [ 74] setlocal 2 .............................. tCloseElem = me.pWindow.getElement(tCloseElemId)
+  [ 76] getparam 0 .............................. <me>
+  [ 78] getparam 0 .............................. <me>
+  [ 80] getobjprop 358 .......................... <me.pDirection>
+  [ 83] pusharglistnoret 2 ...................... <me, me.pDirection>
+  [ 85] objcall 66 .............................. me.selectPointerAndPosition(me.pDirection)
+  [ 87] ret
+end
+
+on selectPointerAndPosition me, tPointerIndex
+  [  0] pushsymb 310 ............................ <#selectPointer>
+  [  3] getparam 0 .............................. <me>
+  [  5] pusharglist 1 ........................... <[me]>
+  [  7] pushlist ................................ <[me]>
+  [  8] getparam 1 .............................. <tPointerIndex>
+  [ 10] pusharglistnoret 3 ...................... <#selectPointer, [me], tPointerIndex>
+  [ 12] extcall 429 ............................. callAncestor(#selectPointer, [me], tPointerIndex)
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getobjprop 322 .......................... <me.pWindow>
+  [ 20] pusharglist 1 ........................... <me.pWindow>
+  [ 22] extcall 68 .............................. <objectp(me.pWindow)>
+  [ 24] not ..................................... <not objectp(me.pWindow)>
+  [ 25] jmpifz [ 33] ............................ if not objectp(me.pWindow) then
+  [ 28] pushzero ................................ <0>
+  [ 29] pusharglistnoret 1 ...................... <0>
+  [ 31] extcall 42 .............................. return 0
+  [ 33] pushint8 20 ............................. <20>
+  [ 35] setlocal 0 .............................. tMarginH = 20
+  [ 37] pushint8 15 ............................. <15>
+  [ 39] setlocal 1 .............................. tMarginV = 15
+  [ 41] getparam 1 .............................. <tPointerIndex>
+  [ 43] peek 0 .................................. case tPointerIndex of
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] eq
+  [ 48] jmpifz [ 72] ............................ (case) 1:
+  [ 51] getparam 0 .............................. <me>
+  [ 53] getchainedprop 322 ...................... <me.pWindow>
+  [ 56] getprop 456 ............................. <pTargetX>
+  [ 59] getlocal 0 .............................. <tMarginH>
+  [ 61] sub ..................................... <pTargetX - tMarginH>
+  [ 62] getprop 457 ............................. <pTargetY>
+  [ 65] pusharglistnoret 3 ...................... <me.pWindow, pTargetX - tMarginH, pTargetY>
+  [ 67] objcall 95 .............................. me.pWindow.moveTo(pTargetX - tMarginH, pTargetY)
+  [ 69] jmp [376]
+  [ 72] peek 0
+  [ 74] pushint8 2 .............................. <2>
+  [ 76] eq
+  [ 77] jmpifz [114] ............................ (case) 2:
+  [ 80] getparam 0 .............................. <me>
+  [ 82] getchainedprop 322 ...................... <me.pWindow>
+  [ 85] getprop 456 ............................. <pTargetX>
+  [ 88] getparam 0 .............................. <me>
+  [ 90] getchainedprop 322 ...................... <me.pWindow>
+  [ 93] pushsymb 329 ............................ <#width>
+  [ 96] pusharglist 2 ........................... <me.pWindow, #width>
+  [ 98] objcall 157 ............................. <me.pWindow.getProperty(#width)>
+  [100] sub ..................................... <pTargetX - me.pWindow.getProperty(#width)>
+  [101] getlocal 0 .............................. <tMarginH>
+  [103] add ..................................... <pTargetX - me.pWindow.getProperty(#width) + tMarginH>
+  [104] getprop 457 ............................. <pTargetY>
+  [107] pusharglistnoret 3 ...................... <me.pWindow, pTargetX - me.pWindow.getProperty(#width) + tMarginH, pTargetY>
+  [109] objcall 95 .............................. me.pWindow.moveTo(pTargetX - me.pWindow.getProperty(#width) + tMarginH, pTargetY)
+  [111] jmp [376]
+  [114] peek 0
+  [116] pushint8 3 .............................. <3>
+  [118] eq
+  [119] jmpifz [156] ............................ (case) 3:
+  [122] getparam 0 .............................. <me>
+  [124] getchainedprop 322 ...................... <me.pWindow>
+  [127] getprop 456 ............................. <pTargetX>
+  [130] getparam 0 .............................. <me>
+  [132] getchainedprop 322 ...................... <me.pWindow>
+  [135] pushsymb 329 ............................ <#width>
+  [138] pusharglist 2 ........................... <me.pWindow, #width>
+  [140] objcall 157 ............................. <me.pWindow.getProperty(#width)>
+  [142] sub ..................................... <pTargetX - me.pWindow.getProperty(#width)>
+  [143] getprop 457 ............................. <pTargetY>
+  [146] getlocal 1 .............................. <tMarginV>
+  [148] sub ..................................... <pTargetY - tMarginV>
+  [149] pusharglistnoret 3 ...................... <me.pWindow, pTargetX - me.pWindow.getProperty(#width), pTargetY - tMarginV>
+  [151] objcall 95 .............................. me.pWindow.moveTo(pTargetX - me.pWindow.getProperty(#width), pTargetY - tMarginV)
+  [153] jmp [376]
+  [156] peek 0
+  [158] pushint8 4 .............................. <4>
+  [160] eq
+  [161] jmpifz [211] ............................ (case) 4:
+  [164] getparam 0 .............................. <me>
+  [166] getchainedprop 322 ...................... <me.pWindow>
+  [169] getprop 456 ............................. <pTargetX>
+  [172] getparam 0 .............................. <me>
+  [174] getchainedprop 322 ...................... <me.pWindow>
+  [177] pushsymb 329 ............................ <#width>
+  [180] pusharglist 2 ........................... <me.pWindow, #width>
+  [182] objcall 157 ............................. <me.pWindow.getProperty(#width)>
+  [184] sub ..................................... <pTargetX - me.pWindow.getProperty(#width)>
+  [185] getprop 457 ............................. <pTargetY>
+  [188] getparam 0 .............................. <me>
+  [190] getchainedprop 322 ...................... <me.pWindow>
+  [193] pushsymb 331 ............................ <#height>
+  [196] pusharglist 2 ........................... <me.pWindow, #height>
+  [198] objcall 157 ............................. <me.pWindow.getProperty(#height)>
+  [200] sub ..................................... <pTargetY - me.pWindow.getProperty(#height)>
+  [201] getlocal 1 .............................. <tMarginV>
+  [203] add ..................................... <pTargetY - me.pWindow.getProperty(#height) + tMarginV>
+  [204] pusharglistnoret 3 ...................... <me.pWindow, pTargetX - me.pWindow.getProperty(#width), pTargetY - me.pWindow.getProperty(#height) + tMarginV>
+  [206] objcall 95 .............................. me.pWindow.moveTo(pTargetX - me.pWindow.getProperty(#width), pTargetY - me.pWindow.getProperty(#height) + tMarginV)
+  [208] jmp [376]
+  [211] peek 0
+  [213] pushint8 5 .............................. <5>
+  [215] eq
+  [216] jmpifz [266] ............................ (case) 5:
+  [219] getparam 0 .............................. <me>
+  [221] getchainedprop 322 ...................... <me.pWindow>
+  [224] getprop 456 ............................. <pTargetX>
+  [227] getparam 0 .............................. <me>
+  [229] getchainedprop 322 ...................... <me.pWindow>
+  [232] pushsymb 329 ............................ <#width>
+  [235] pusharglist 2 ........................... <me.pWindow, #width>
+  [237] objcall 157 ............................. <me.pWindow.getProperty(#width)>
+  [239] sub ..................................... <pTargetX - me.pWindow.getProperty(#width)>
+  [240] getlocal 0 .............................. <tMarginH>
+  [242] add ..................................... <pTargetX - me.pWindow.getProperty(#width) + tMarginH>
+  [243] getprop 457 ............................. <pTargetY>
+  [246] getparam 0 .............................. <me>
+  [248] getchainedprop 322 ...................... <me.pWindow>
+  [251] pushsymb 331 ............................ <#height>
+  [254] pusharglist 2 ........................... <me.pWindow, #height>
+  [256] objcall 157 ............................. <me.pWindow.getProperty(#height)>
+  [258] sub ..................................... <pTargetY - me.pWindow.getProperty(#height)>
+  [259] pusharglistnoret 3 ...................... <me.pWindow, pTargetX - me.pWindow.getProperty(#width) + tMarginH, pTargetY - me.pWindow.getProperty(#height)>
+  [261] objcall 95 .............................. me.pWindow.moveTo(pTargetX - me.pWindow.getProperty(#width) + tMarginH, pTargetY - me.pWindow.getProperty(#height))
+  [263] jmp [376]
+  [266] peek 0
+  [268] pushint8 6 .............................. <6>
+  [270] eq
+  [271] jmpifz [308] ............................ (case) 6:
+  [274] getparam 0 .............................. <me>
+  [276] getchainedprop 322 ...................... <me.pWindow>
+  [279] getprop 456 ............................. <pTargetX>
+  [282] getlocal 0 .............................. <tMarginH>
+  [284] sub ..................................... <pTargetX - tMarginH>
+  [285] getprop 457 ............................. <pTargetY>
+  [288] getparam 0 .............................. <me>
+  [290] getchainedprop 322 ...................... <me.pWindow>
+  [293] pushsymb 331 ............................ <#height>
+  [296] pusharglist 2 ........................... <me.pWindow, #height>
+  [298] objcall 157 ............................. <me.pWindow.getProperty(#height)>
+  [300] sub ..................................... <pTargetY - me.pWindow.getProperty(#height)>
+  [301] pusharglistnoret 3 ...................... <me.pWindow, pTargetX - tMarginH, pTargetY - me.pWindow.getProperty(#height)>
+  [303] objcall 95 .............................. me.pWindow.moveTo(pTargetX - tMarginH, pTargetY - me.pWindow.getProperty(#height))
+  [305] jmp [376]
+  [308] peek 0
+  [310] pushint8 7 .............................. <7>
+  [312] eq
+  [313] jmpifz [350] ............................ (case) 7:
+  [316] getparam 0 .............................. <me>
+  [318] getchainedprop 322 ...................... <me.pWindow>
+  [321] getprop 456 ............................. <pTargetX>
+  [324] getprop 457 ............................. <pTargetY>
+  [327] getparam 0 .............................. <me>
+  [329] getchainedprop 322 ...................... <me.pWindow>
+  [332] pushsymb 331 ............................ <#height>
+  [335] pusharglist 2 ........................... <me.pWindow, #height>
+  [337] objcall 157 ............................. <me.pWindow.getProperty(#height)>
+  [339] sub ..................................... <pTargetY - me.pWindow.getProperty(#height)>
+  [340] getlocal 1 .............................. <tMarginV>
+  [342] add ..................................... <pTargetY - me.pWindow.getProperty(#height) + tMarginV>
+  [343] pusharglistnoret 3 ...................... <me.pWindow, pTargetX, pTargetY - me.pWindow.getProperty(#height) + tMarginV>
+  [345] objcall 95 .............................. me.pWindow.moveTo(pTargetX, pTargetY - me.pWindow.getProperty(#height) + tMarginV)
+  [347] jmp [376]
+  [350] peek 0
+  [352] pushint8 8 .............................. <8>
+  [354] eq
+  [355] jmpifz [376] ............................ (case) 8:
+  [358] getparam 0 .............................. <me>
+  [360] getchainedprop 322 ...................... <me.pWindow>
+  [363] getprop 456 ............................. <pTargetX>
+  [366] getprop 457 ............................. <pTargetY>
+  [369] getlocal 1 .............................. <tMarginV>
+  [371] sub ..................................... <pTargetY - tMarginV>
+  [372] pusharglistnoret 3 ...................... <me.pWindow, pTargetX, pTargetY - tMarginV>
+  [374] objcall 95 .............................. me.pWindow.moveTo(pTargetX, pTargetY - tMarginV)
+  [376] pop 1 ................................... end case
+  [378] ret
+end
+
+on hideCloseButton me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 325 .......................... <me.pWindowID>
+  [  5] pusharglist 1 ........................... <me.pWindowID>
+  [  7] extcall 82 .............................. <getWindow(me.pWindowID)>
+  [  9] setlocal 0 .............................. tWndObj = getWindow(me.pWindowID)
+  [ 11] getlocal 0 .............................. <tWndObj>
+  [ 13] pusharglist 1 ........................... <tWndObj>
+  [ 15] extcall 68 .............................. <objectp(tWndObj)>
+  [ 17] jmpifz [ 50] ............................ if objectp(tWndObj) then
+  [ 20] getlocal 0 .............................. <tWndObj>
+  [ 22] pushcons 1 .............................. <"bubble_close">
+  [ 24] pusharglist 2 ........................... <tWndObj, "bubble_close">
+  [ 26] objcall 87 .............................. <tWndObj.elementExists("bubble_close")>
+  [ 28] jmpifz [ 50] ............................ if tWndObj.elementExists("bubble_close") then
+  [ 31] getlocal 0 .............................. <tWndObj>
+  [ 33] pushcons 1 .............................. <"bubble_close">
+  [ 35] pusharglist 2 ........................... <tWndObj, "bubble_close">
+  [ 37] objcall 85 .............................. <tWndObj.getElement("bubble_close")>
+  [ 39] setlocal 1 .............................. tElem = tWndObj.getElement("bubble_close")
+  [ 41] getlocal 1 .............................. <tElem>
+  [ 43] pushsymb 156 ............................ <#visible>
+  [ 45] pushzero ................................ <0>
+  [ 46] pusharglistnoret 3 ...................... <tElem, #visible, 0>
+  [ 48] objcall 64 .............................. tElem.setProperty(#visible, 0)
+  [ 50] ret
+end
+
+on eventHandler me, tEvent, tSpriteID, tParam
+  [  0] getparam 2 .............................. <tSpriteID>
+  [  2] pushcons 1 .............................. <"bubble_close">
+  [  4] eq ...................................... <tSpriteID = "bubble_close">
+  [  5] jmpifz [ 17] ............................ if tSpriteID = "bubble_close" then
+  [  8] pushsymb 210 ............................ <#NUH_close>
+  [ 10] getprop 458 ............................. <pBubbleId>
+  [ 13] pusharglistnoret 2 ...................... <#NUH_close, pBubbleId>
+  [ 15] extcall 166 ............................. executeMessage(#NUH_close, pBubbleId)
+  [ 17] ret
+end

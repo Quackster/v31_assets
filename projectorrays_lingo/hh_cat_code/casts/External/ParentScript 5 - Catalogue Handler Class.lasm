@@ -1,0 +1,1190 @@
+property pPersistentFurniData, pPersistentCatalogData
+
+on construct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 109 ............................. <VOID>
+  [  4] setprop 439 ............................. pPersistentFurniData = VOID
+  [  7] pusharglist 0 ........................... <>
+  [  9] extcall 109 ............................. <VOID>
+  [ 11] setprop 440 ............................. pPersistentCatalogData = VOID
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] pusharglist 2 ........................... <me, 1>
+  [ 20] objcall 438 ............................. <me.regMsgList(1)>
+  [ 23] pusharglistnoret 1 ...................... <me.regMsgList(1)>
+  [ 25] extcall 49 .............................. return me.regMsgList(1)
+  [ 27] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] pusharglist 2 ........................... <me, 0>
+  [  5] objcall 438 ............................. <me.regMsgList(0)>
+  [  8] pusharglistnoret 1 ...................... <me.regMsgList(0)>
+  [ 10] extcall 49 .............................. return me.regMsgList(0)
+  [ 12] ret
+end
+
+on handle_purchase_ok me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 138 ............................. <me.getComponent()>
+  [  6] pushcons 0 .............................. <"OK">
+  [  8] pusharglistnoret 2 ...................... <me.getComponent(), "OK">
+  [ 10] objcall 347 ............................. me.getComponent().purchaseReady("OK")
+  [ 13] ret
+end
+
+on handle_purchase_error me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 138 ............................. <me.getComponent()>
+  [  6] pushcons 1 .............................. <"ERROR">
+  [  8] getparam 1 .............................. <tMsg>
+  [ 10] pushsymb 441 ............................ <#content>
+  [ 13] pusharglist 2 ........................... <tMsg, #content>
+  [ 15] objcall 57 .............................. <tMsg.getaProp(#content)>
+  [ 17] pusharglistnoret 3 ...................... <me.getComponent(), "ERROR", tMsg.getaProp(#content)>
+  [ 19] objcall 347 ............................. me.getComponent().purchaseReady("ERROR", tMsg.getaProp(#content))
+  [ 22] ret
+end
+
+on handle_purchase_nobalance me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 138 ............................. <me.getComponent()>
+  [  6] pushcons 2 .............................. <"NOBALANCE">
+  [  8] getparam 1 .............................. <tMsg>
+  [ 10] pushsymb 441 ............................ <#content>
+  [ 13] pusharglist 2 ........................... <tMsg, #content>
+  [ 15] objcall 57 .............................. <tMsg.getaProp(#content)>
+  [ 17] pusharglistnoret 3 ...................... <me.getComponent(), "NOBALANCE", tMsg.getaProp(#content)>
+  [ 19] objcall 347 ............................. me.getComponent().purchaseReady("NOBALANCE", tMsg.getaProp(#content))
+  [ 22] ret
+end
+
+on handle_tickets me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 441 ...................... <tMsg.content>
+  [  5] pushsymb 442 ............................ <#line>
+  [  8] pushint8 1 .............................. <1>
+  [ 10] pusharglist 3 ........................... <tMsg.content, #line, 1>
+  [ 12] objcall 443 ............................. <tMsg.content.line[1]>
+  [ 15] pushsymb 444 ............................ <#word>
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglist 3 ........................... <tMsg.content.line[1], #word, 1>
+  [ 22] objcall 179 ............................. <tMsg.content.line[1].word[1]>
+  [ 24] pusharglist 1 ........................... <tMsg.content.line[1].word[1]>
+  [ 26] extcall 97 .............................. <integer(tMsg.content.line[1].word[1])>
+  [ 28] setlocal 0 .............................. tNum = integer(tMsg.content.line[1].word[1])
+  [ 30] getlocal 0 .............................. <tNum>
+  [ 32] pusharglist 1 ........................... <tNum>
+  [ 34] extcall 314 ............................. <integerp(tNum)>
+  [ 37] not ..................................... <not integerp(tNum)>
+  [ 38] jmpifz [ 46] ............................ if not integerp(tNum) then
+  [ 41] pushzero ................................ <0>
+  [ 42] pusharglistnoret 1 ...................... <0>
+  [ 44] extcall 49 .............................. return 0
+  [ 46] pushsymb 100 ............................ <#session>
+  [ 48] pusharglist 1 ........................... <#session>
+  [ 50] extcall 87 .............................. <getObject(#session)>
+  [ 52] pushcons 3 .............................. <"user_ph_tickets">
+  [ 54] getlocal 0 .............................. <tNum>
+  [ 56] pusharglistnoret 3 ...................... <getObject(#session), "user_ph_tickets", tNum>
+  [ 58] objcall 445 ............................. getObject(#session).set("user_ph_tickets", tNum)
+  [ 61] pushsymb 446 ............................ <#updateTicketCount>
+  [ 64] getlocal 0 .............................. <tNum>
+  [ 66] pusharglistnoret 2 ...................... <#updateTicketCount, tNum>
+  [ 68] extcall 83 .............................. executeMessage(#updateTicketCount, tNum)
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] pusharglistnoret 1 ...................... <1>
+  [ 74] extcall 49 .............................. return 1
+  [ 76] ret
+end
+
+on handle_catalogindex me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getchainedprop 441 ...................... <tMsg.content>
+  [  5] pushsymb 442 ............................ <#line>
+  [  8] pusharglist 2 ........................... <tMsg.content, #line>
+  [ 10] objcall 176 ............................. <tMsg.content.line.count>
+  [ 12] setlocal 0 .............................. tCount = tMsg.content.line.count
+  [ 14] getmovieprop 177 ........................ <the itemDelimiter>
+  [ 16] setlocal 1 .............................. tDelim = the itemDelimiter
+  [ 18] pusharglist 0 ........................... <[:]>
+  [ 20] pushproplist ............................ <[:]>
+  [ 21] setlocal 2 .............................. tList = [:]
+  [ 23] pushcons 4 .............................. <TAB>
+  [ 25] setmovieprop 177 ........................ the itemDelimiter = TAB
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] setlocal 3
+  [ 31] getlocal 3
+  [ 33] getlocal 0 .............................. <tCount>
+  [ 35] lteq
+  [ 36] jmpifz [121] ............................ repeat with tLineNum = 1 to tCount
+  [ 39] getparam 1 .............................. <tMsg>
+  [ 41] getchainedprop 441 ...................... <tMsg.content>
+  [ 44] pushsymb 442 ............................ <#line>
+  [ 47] getlocal 3 .............................. <tLineNum>
+  [ 49] pusharglist 3 ........................... <tMsg.content, #line, tLineNum>
+  [ 51] objcall 179 ............................. <tMsg.content.line[tLineNum]>
+  [ 53] setlocal 4 .............................. tLine = tMsg.content.line[tLineNum]
+  [ 55] getlocal 4 .............................. <tLine>
+  [ 57] pushsymb 380 ............................ <#char>
+  [ 60] pusharglist 2 ........................... <tLine, #char>
+  [ 62] objcall 176 ............................. <tLine.char.count>
+  [ 64] pushint8 3 .............................. <3>
+  [ 66] gt ...................................... <tLine.char.count > 3>
+  [ 67] jmpifz [112] ............................ if tLine.char.count > 3 then
+  [ 70] getlocal 4 .............................. <tLine>
+  [ 72] pushsymb 178 ............................ <#item>
+  [ 74] pushint8 1 .............................. <1>
+  [ 76] pusharglist 3 ........................... <tLine, #item, 1>
+  [ 78] objcall 179 ............................. <tLine.item[1]>
+  [ 80] setlocal 5 .............................. tProp = tLine.item[1]
+  [ 82] getlocal 4 .............................. <tLine>
+  [ 84] pushsymb 178 ............................ <#item>
+  [ 86] pushint8 2 .............................. <2>
+  [ 88] getlocal 4 .............................. <tLine>
+  [ 90] pushsymb 178 ............................ <#item>
+  [ 92] pusharglist 2 ........................... <tLine, #item>
+  [ 94] objcall 176 ............................. <tLine.item.count>
+  [ 96] pusharglist 4 ........................... <tLine, #item, 2, tLine.item.count>
+  [ 98] objcall 179 ............................. <tLine.item[2..tLine.item.count]>
+  [100] setlocal 6 .............................. tdata = tLine.item[2..tLine.item.count]
+  [102] getlocal 2 .............................. <tList>
+  [104] getlocal 5 .............................. <tProp>
+  [106] getlocal 6 .............................. <tdata>
+  [108] pusharglistnoret 3 ...................... <tList, tProp, tdata>
+  [110] objcall 82 .............................. tList[tProp] = tdata
+  [112] pushint8 1
+  [114] getlocal 3
+  [116] add
+  [117] setlocal 3
+  [119] endrepeat [ 31]
+  [121] getlocal 1 .............................. <tDelim>
+  [123] setmovieprop 177 ........................ the itemDelimiter = tDelim
+  [125] getparam 0 .............................. <me>
+  [127] pusharglist 1 ........................... <me>
+  [129] objcall 138 ............................. <me.getComponent()>
+  [131] getlocal 2 .............................. <tList>
+  [133] pusharglistnoret 2 ...................... <me.getComponent(), tList>
+  [135] objcall 14 .............................. me.getComponent().saveCatalogueIndex(tList)
+  [137] ret
+end
+
+on handle_catalogpage me, tMsg
+  [  0] getprop 439 ............................. <pPersistentFurniData>
+  [  3] pusharglist 1 ........................... <pPersistentFurniData>
+  [  5] extcall 95 .............................. <voidp(pPersistentFurniData)>
+  [  7] jmpifz [ 28] ............................ if voidp(pPersistentFurniData) then
+  [ 10] pushcons 5 .............................. <"dynamicdownloader">
+  [ 12] pusharglist 1 ........................... <"dynamicdownloader">
+  [ 14] extcall 137 ............................. <getThread("dynamicdownloader")>
+  [ 16] pusharglist 1 ........................... <getThread("dynamicdownloader")>
+  [ 18] objcall 138 ............................. <getThread("dynamicdownloader").getComponent()>
+  [ 20] pusharglist 1 ........................... <getThread("dynamicdownloader").getComponent()>
+  [ 22] objcall 450 ............................. <getThread("dynamicdownloader").getComponent().getPersistentFurniDataObject()>
+  [ 25] setprop 439 ............................. pPersistentFurniData = getThread("dynamicdownloader").getComponent().getPersistentFurniDataObject()
+  [ 28] getprop 440 ............................. <pPersistentCatalogData>
+  [ 31] pusharglist 1 ........................... <pPersistentCatalogData>
+  [ 33] extcall 95 .............................. <voidp(pPersistentCatalogData)>
+  [ 35] jmpifz [ 52] ............................ if voidp(pPersistentCatalogData) then
+  [ 38] getparam 0 .............................. <me>
+  [ 40] pusharglist 1 ........................... <me>
+  [ 42] objcall 138 ............................. <me.getComponent()>
+  [ 44] pusharglist 1 ........................... <me.getComponent()>
+  [ 46] objcall 356 ............................. <me.getComponent().getPersistentCatalogDataObject()>
+  [ 49] setprop 440 ............................. pPersistentCatalogData = me.getComponent().getPersistentCatalogDataObject()
+  [ 52] getparam 1 .............................. <tMsg>
+  [ 54] getchainedprop 441 ...................... <tMsg.content>
+  [ 57] pushsymb 442 ............................ <#line>
+  [ 60] pusharglist 2 ........................... <tMsg.content, #line>
+  [ 62] objcall 176 ............................. <tMsg.content.line.count>
+  [ 64] setlocal 0 .............................. tCount = tMsg.content.line.count
+  [ 66] getmovieprop 177 ........................ <the itemDelimiter>
+  [ 68] setlocal 1 .............................. tDelim = the itemDelimiter
+  [ 70] pusharglist 0 ........................... <[:]>
+  [ 72] pushproplist ............................ <[:]>
+  [ 73] setlocal 2 .............................. tList = [:]
+  [ 75] pusharglist 0 ........................... <[]>
+  [ 77] pushlist ................................ <[]>
+  [ 78] setlocal 3 .............................. tProductList = []
+  [ 80] pusharglist 0 ........................... <[:]>
+  [ 82] pushproplist ............................ <[:]>
+  [ 83] setlocal 4 .............................. tTextList = [:]
+  [ 85] getlocal 4 .............................. <tTextList>
+  [ 87] pusharglistnoret 1 ...................... <tTextList>
+  [ 89] objcall 451 ............................. tTextList.sort()
+  [ 92] pushint8 1 .............................. <1>
+  [ 94] setlocal 5 .............................. tDealNumber = 1
+  [ 96] pushint8 1 .............................. <1>
+  [ 98] setlocal 6
+  [100] getlocal 6
+  [102] getlocal 0 .............................. <tCount>
+  [104] lteq
+  [105] jmpifz [1531] ........................... repeat with tLineNum = 1 to tCount
+  [108] pushcons 6 .............................. <":">
+  [110] setmovieprop 177 ........................ the itemDelimiter = ":"
+  [112] getparam 1 .............................. <tMsg>
+  [114] getchainedprop 441 ...................... <tMsg.content>
+  [117] pushsymb 442 ............................ <#line>
+  [120] getlocal 6 .............................. <tLineNum>
+  [122] pusharglist 3 ........................... <tMsg.content, #line, tLineNum>
+  [124] objcall 179 ............................. <tMsg.content.line[tLineNum]>
+  [126] setlocal 7 .............................. tLine = tMsg.content.line[tLineNum]
+  [128] getlocal 7 .............................. <tLine>
+  [130] pushsymb 380 ............................ <#char>
+  [133] pushint8 1 .............................. <1>
+  [135] pusharglist 3 ........................... <tLine, #char, 1>
+  [137] objcall 179 ............................. <tLine.char[1]>
+  [139] setlocal 8 .............................. tProp = tLine.char[1]
+  [141] getlocal 7 .............................. <tLine>
+  [143] pushsymb 178 ............................ <#item>
+  [145] pushint8 1 .............................. <1>
+  [147] pusharglist 3 ........................... <tLine, #item, 1>
+  [149] objcall 443 ............................. <tLine.item[1]>
+  [152] pushsymb 380 ............................ <#char>
+  [155] pushint8 2 .............................. <2>
+  [157] getlocal 7 .............................. <tLine>
+  [159] pushsymb 178 ............................ <#item>
+  [161] pushint8 1 .............................. <1>
+  [163] pusharglist 3 ........................... <tLine, #item, 1>
+  [165] objcall 443 ............................. <tLine.item[1]>
+  [168] getobjprop 211 .......................... <tLine.item[1].length>
+  [170] pusharglist 4 ........................... <tLine.item[1], #char, 2, tLine.item[1].length>
+  [172] objcall 179 ............................. <tLine.item[1].char[2..tLine.item[1].length]>
+  [174] pusharglist 1 ........................... <tLine.item[1].char[2..tLine.item[1].length]>
+  [176] extcall 97 .............................. <integer(tLine.item[1].char[2..tLine.item[1].length])>
+  [178] setlocal 9 .............................. tNum = integer(tLine.item[1].char[2..tLine.item[1].length])
+  [180] getlocal 7 .............................. <tLine>
+  [182] pushsymb 178 ............................ <#item>
+  [184] pushint8 2 .............................. <2>
+  [186] getlocal 7 .............................. <tLine>
+  [188] pushsymb 178 ............................ <#item>
+  [190] pusharglist 2 ........................... <tLine, #item>
+  [192] objcall 176 ............................. <tLine.item.count>
+  [194] pusharglist 4 ........................... <tLine, #item, 2, tLine.item.count>
+  [196] objcall 179 ............................. <tLine.item[2..tLine.item.count]>
+  [198] setlocal 10 ............................. tdata = tLine.item[2..tLine.item.count]
+  [200] getlocal 8 .............................. <tProp>
+  [202] peek 0 .................................. case tProp of
+  [204] pushcons 7 .............................. <"i">
+  [206] eq
+  [207] jmpifz [223] ............................ (case) "i":
+  [210] getlocal 2 .............................. <tList>
+  [212] pushcons 8 .............................. <"id">
+  [214] getlocal 10 ............................. <tdata>
+  [216] pusharglistnoret 3 ...................... <tList, "id", tdata>
+  [218] objcall 82 .............................. tList["id"] = tdata
+  [220] jmp [1519]
+  [223] peek 0
+  [225] pushcons 9 .............................. <"n">
+  [227] eq
+  [228] jmpifz [244] ............................ (case) "n":
+  [231] getlocal 2 .............................. <tList>
+  [233] pushcons 10 ............................. <"pageName">
+  [235] getlocal 10 ............................. <tdata>
+  [237] pusharglistnoret 3 ...................... <tList, "pageName", tdata>
+  [239] objcall 82 .............................. tList["pageName"] = tdata
+  [241] jmp [1519]
+  [244] peek 0
+  [246] pushcons 11 ............................. <"l">
+  [248] eq
+  [249] jmpifz [265] ............................ (case) "l":
+  [252] getlocal 2 .............................. <tList>
+  [254] pushcons 12 ............................. <"layout">
+  [256] getlocal 10 ............................. <tdata>
+  [258] pusharglistnoret 3 ...................... <tList, "layout", tdata>
+  [260] objcall 82 .............................. tList["layout"] = tdata
+  [262] jmp [1519]
+  [265] peek 0
+  [267] pushcons 13 ............................. <"h">
+  [269] eq
+  [270] jmpifz [294] ............................ (case) "h":
+  [273] getlocal 2 .............................. <tList>
+  [275] pushcons 14 ............................. <"headerText">
+  [277] getlocal 10 ............................. <tdata>
+  [279] pushcons 15 ............................. <"<br>">
+  [281] pushcons 16 ............................. <RETURN>
+  [283] pusharglist 3 ........................... <tdata, "<br>", RETURN>
+  [285] extcall 102 ............................. <replaceChunks(tdata, "<br>", RETURN)>
+  [287] pusharglistnoret 3 ...................... <tList, "headerText", replaceChunks(tdata, "<br>", RETURN)>
+  [289] objcall 82 .............................. tList["headerText"] = replaceChunks(tdata, "<br>", RETURN)
+  [291] jmp [1519]
+  [294] peek 0
+  [296] pushcons 17 ............................. <"g">
+  [298] eq
+  [299] jmpifz [315] ............................ (case) "g":
+  [302] getlocal 2 .............................. <tList>
+  [304] pushcons 18 ............................. <"headerImage">
+  [306] getlocal 10 ............................. <tdata>
+  [308] pusharglistnoret 3 ...................... <tList, "headerImage", tdata>
+  [310] objcall 82 .............................. tList["headerImage"] = tdata
+  [312] jmp [1519]
+  [315] peek 0
+  [317] pushcons 19 ............................. <"w">
+  [319] eq
+  [320] jmpifz [344] ............................ (case) "w":
+  [323] getlocal 2 .............................. <tList>
+  [325] pushcons 20 ............................. <"teaserText">
+  [327] getlocal 10 ............................. <tdata>
+  [329] pushcons 15 ............................. <"<br>">
+  [331] pushcons 16 ............................. <RETURN>
+  [333] pusharglist 3 ........................... <tdata, "<br>", RETURN>
+  [335] extcall 102 ............................. <replaceChunks(tdata, "<br>", RETURN)>
+  [337] pusharglistnoret 3 ...................... <tList, "teaserText", replaceChunks(tdata, "<br>", RETURN)>
+  [339] objcall 82 .............................. tList["teaserText"] = replaceChunks(tdata, "<br>", RETURN)
+  [341] jmp [1519]
+  [344] peek 0
+  [346] pushcons 21 ............................. <"e">
+  [348] eq
+  [349] jmpifz [445] ............................ (case) "e":
+  [352] pushcons 22 ............................. <",">
+  [354] setmovieprop 177 ........................ the itemDelimiter = ","
+  [356] pusharglist 0 ........................... <[]>
+  [358] pushlist ................................ <[]>
+  [359] setlocal 11 ............................. tTempList = []
+  [361] pushint8 1 .............................. <1>
+  [363] setlocal 12
+  [365] getlocal 12
+  [367] getlocal 10 ............................. <tdata>
+  [369] pushsymb 178 ............................ <#item>
+  [371] pusharglist 2 ........................... <tdata, #item>
+  [373] objcall 176 ............................. <tdata.item.count>
+  [375] lteq
+  [376] jmpifz [423] ............................ repeat with f = 1 to tdata.item.count
+  [379] getlocal 10 ............................. <tdata>
+  [381] pushsymb 178 ............................ <#item>
+  [383] getlocal 12 ............................. <f>
+  [385] pusharglist 3 ........................... <tdata, #item, f>
+  [387] objcall 443 ............................. <tdata.item[f]>
+  [390] getobjprop 211 .......................... <tdata.item[f].length>
+  [392] pushzero ................................ <0>
+  [393] gt ...................................... <tdata.item[f].length > 0>
+  [394] jmpifz [414] ............................ if tdata.item[f].length > 0 then
+  [397] getlocal 11 ............................. <tTempList>
+  [399] getlocal 10 ............................. <tdata>
+  [401] pushsymb 178 ............................ <#item>
+  [403] getlocal 12 ............................. <f>
+  [405] pusharglist 3 ........................... <tdata, #item, f>
+  [407] objcall 179 ............................. <tdata.item[f]>
+  [409] pusharglistnoret 2 ...................... <tTempList, tdata.item[f]>
+  [411] objcall 379 ............................. tTempList.add(tdata.item[f])
+  [414] pushint8 1
+  [416] getlocal 12
+  [418] add
+  [419] setlocal 12
+  [421] endrepeat [365]
+  [423] getlocal 11 ............................. <tTempList>
+  [425] getobjprop 176 .......................... <tTempList.count>
+  [427] pushzero ................................ <0>
+  [428] gt ...................................... <tTempList.count > 0>
+  [429] jmpifz [442] ............................ if tTempList.count > 0 then
+  [432] getlocal 2 .............................. <tList>
+  [434] pushcons 23 ............................. <"teaserImgList">
+  [436] getlocal 11 ............................. <tTempList>
+  [438] pusharglistnoret 3 ...................... <tList, "teaserImgList", tTempList>
+  [440] objcall 82 .............................. tList["teaserImgList"] = tTempList
+  [442] jmp [1519]
+  [445] peek 0
+  [447] pushcons 24 ............................. <"s">
+  [449] eq
+  [450] jmpifz [474] ............................ (case) "s":
+  [453] getlocal 2 .............................. <tList>
+  [455] pushcons 25 ............................. <"teaserSpecialText">
+  [457] getlocal 10 ............................. <tdata>
+  [459] pushcons 15 ............................. <"<br>">
+  [461] pushcons 16 ............................. <RETURN>
+  [463] pusharglist 3 ........................... <tdata, "<br>", RETURN>
+  [465] extcall 102 ............................. <replaceChunks(tdata, "<br>", RETURN)>
+  [467] pusharglistnoret 3 ...................... <tList, "teaserSpecialText", replaceChunks(tdata, "<br>", RETURN)>
+  [469] objcall 82 .............................. tList["teaserSpecialText"] = replaceChunks(tdata, "<br>", RETURN)
+  [471] jmp [1519]
+  [474] peek 0
+  [476] pushcons 26 ............................. <"t">
+  [478] eq
+  [479] jmpifz [514] ............................ (case) "t":
+  [482] getlocal 9 .............................. <tNum>
+  [484] pusharglist 1 ........................... <tNum>
+  [486] extcall 95 .............................. <voidp(tNum)>
+  [488] not ..................................... <not voidp(tNum)>
+  [489] jmpifz [511] ............................ if not voidp(tNum) then
+  [492] getlocal 4 .............................. <tTextList>
+  [494] getlocal 9 .............................. <tNum>
+  [496] getlocal 10 ............................. <tdata>
+  [498] pushcons 15 ............................. <"<br>">
+  [500] pushcons 16 ............................. <RETURN>
+  [502] pusharglist 3 ........................... <tdata, "<br>", RETURN>
+  [504] extcall 102 ............................. <replaceChunks(tdata, "<br>", RETURN)>
+  [506] pusharglistnoret 3 ...................... <tTextList, tNum, replaceChunks(tdata, "<br>", RETURN)>
+  [508] objcall 369 ............................. tTextList.addProp(tNum, replaceChunks(tdata, "<br>", RETURN))
+  [511] jmp [1519]
+  [514] peek 0
+  [516] pushcons 27 ............................. <"u">
+  [518] eq
+  [519] jmpifz [588] ............................ (case) "u":
+  [522] pushcons 22 ............................. <",">
+  [524] setmovieprop 177 ........................ the itemDelimiter = ","
+  [526] pusharglist 0 ........................... <[]>
+  [528] pushlist ................................ <[]>
+  [529] setlocal 11 ............................. tTempList = []
+  [531] pushint8 1 .............................. <1>
+  [533] setlocal 12
+  [535] getlocal 12
+  [537] getlocal 10 ............................. <tdata>
+  [539] pushsymb 178 ............................ <#item>
+  [541] pusharglist 2 ........................... <tdata, #item>
+  [543] objcall 176 ............................. <tdata.item.count>
+  [545] lteq
+  [546] jmpifz [575] ............................ repeat with f = 1 to tdata.item.count
+  [549] getlocal 11 ............................. <tTempList>
+  [551] getlocal 10 ............................. <tdata>
+  [553] pushsymb 178 ............................ <#item>
+  [555] getlocal 12 ............................. <f>
+  [557] pusharglist 3 ........................... <tdata, #item, f>
+  [559] objcall 179 ............................. <tdata.item[f]>
+  [561] pusharglistnoret 2 ...................... <tTempList, tdata.item[f]>
+  [563] objcall 379 ............................. tTempList.add(tdata.item[f])
+  [566] pushint8 1
+  [568] getlocal 12
+  [570] add
+  [571] setlocal 12
+  [573] endrepeat [535]
+  [575] getlocal 2 .............................. <tList>
+  [577] pushcons 28 ............................. <"linkList">
+  [579] getlocal 11 ............................. <tTempList>
+  [581] pusharglistnoret 3 ...................... <tList, "linkList", tTempList>
+  [583] objcall 82 .............................. tList["linkList"] = tTempList
+  [585] jmp [1519]
+  [588] peek 0
+  [590] pushcons 29 ............................. <"p">
+  [592] eq
+  [593] jmpifz [1519] ........................... (case) "p":
+  [596] pushcons 4 .............................. <TAB>
+  [598] setmovieprop 177 ........................ the itemDelimiter = TAB
+  [600] pusharglist 0 ........................... <[:]>
+  [602] pushproplist ............................ <[:]>
+  [603] setlocal 13 ............................. tTemp = [:]
+  [605] getlocal 10 ............................. <tdata>
+  [607] pushsymb 178 ............................ <#item>
+  [609] pushint8 1 .............................. <1>
+  [611] pusharglist 3 ........................... <tdata, #item, 1>
+  [613] objcall 179 ............................. <tdata.item[1]>
+  [615] setlocal 14 ............................. tCode = tdata.item[1]
+  [617] getlocal 13 ............................. <tTemp>
+  [619] pushcons 30 ............................. <"price">
+  [621] getlocal 10 ............................. <tdata>
+  [623] pushsymb 178 ............................ <#item>
+  [625] pushint8 2 .............................. <2>
+  [627] pusharglist 3 ........................... <tdata, #item, 2>
+  [629] objcall 179 ............................. <tdata.item[2]>
+  [631] pusharglistnoret 3 ...................... <tTemp, "price", tdata.item[2]>
+  [633] objcall 82 .............................. tTemp["price"] = tdata.item[2]
+  [635] getlocal 10 ............................. <tdata>
+  [637] pushsymb 178 ............................ <#item>
+  [639] pushint8 3 .............................. <3>
+  [641] pusharglist 3 ........................... <tdata, #item, 3>
+  [643] objcall 179 ............................. <tdata.item[3]>
+  [645] setlocal 15 ............................. ttype = tdata.item[3]
+  [647] getlocal 10 ............................. <tdata>
+  [649] pushsymb 178 ............................ <#item>
+  [651] pushint8 4 .............................. <4>
+  [653] pusharglist 3 ........................... <tdata, #item, 4>
+  [655] objcall 179 ............................. <tdata.item[4]>
+  [657] pusharglist 1 ........................... <tdata.item[4]>
+  [659] extcall 98 .............................. <value(tdata.item[4])>
+  [661] setlocal 16 ............................. tClassID = value(tdata.item[4])
+  [663] getlocal 13 ............................. <tTemp>
+  [665] pushcons 31 ............................. <"purchaseCode">
+  [667] getlocal 14 ............................. <tCode>
+  [669] pusharglistnoret 3 ...................... <tTemp, "purchaseCode", tCode>
+  [671] objcall 82 .............................. tTemp["purchaseCode"] = tCode
+  [673] getprop 440 ............................. <pPersistentCatalogData>
+  [676] getlocal 14 ............................. <tCode>
+  [678] pusharglist 2 ........................... <pPersistentCatalogData, tCode>
+  [680] objcall 452 ............................. <pPersistentCatalogData.getProps(tCode)>
+  [683] setlocal 17 ............................. tCatalogProps = pPersistentCatalogData.getProps(tCode)
+  [685] getlocal 17 ............................. <tCatalogProps>
+  [687] pusharglist 1 ........................... <tCatalogProps>
+  [689] extcall 95 .............................. <voidp(tCatalogProps)>
+  [691] jmpifz [723] ............................ if voidp(tCatalogProps) then / else
+  [694] getparam 0 .............................. <me>
+  [696] pushcons 32 ............................. <"Persistent catalog data missing for ">
+  [698] getlocal 14 ............................. <tCode>
+  [700] joinstr ................................. <"Persistent catalog data missing for " & tCode>
+  [701] pushsymb 435 ............................ <#handle_catalogpage>
+  [704] pushsymb 51 ............................. <#major>
+  [706] pusharglistnoret 4 ...................... <me, "Persistent catalog data missing for " & tCode, #handle_catalogpage, #major>
+  [708] extcall 50 .............................. error(me, "Persistent catalog data missing for " & tCode, #handle_catalogpage, #major)
+  [710] getlocal 13 ............................. <tTemp>
+  [712] pushcons 33 ............................. <"name">
+  [714] pushcons 34 ............................. <EMPTY>
+  [716] pusharglistnoret 3 ...................... <tTemp, "name", EMPTY>
+  [718] objcall 82 .............................. tTemp["name"] = EMPTY
+  [720] jmp [773]
+  [723] getlocal 13 ............................. <tTemp>
+  [725] pushcons 33 ............................. <"name">
+  [727] getlocal 17 ............................. <tCatalogProps>
+  [729] pushsymb 103 ............................ <#name>
+  [731] pusharglist 2 ........................... <tCatalogProps, #name>
+  [733] objcall 85 .............................. <tCatalogProps[#name]>
+  [735] pusharglistnoret 3 ...................... <tTemp, "name", tCatalogProps[#name]>
+  [737] objcall 82 .............................. tTemp["name"] = tCatalogProps[#name]
+  [739] getlocal 13 ............................. <tTemp>
+  [741] pushcons 35 ............................. <"description">
+  [743] getlocal 17 ............................. <tCatalogProps>
+  [745] pushsymb 453 ............................ <#description>
+  [748] pusharglist 2 ........................... <tCatalogProps, #description>
+  [750] objcall 85 .............................. <tCatalogProps[#description]>
+  [752] pusharglistnoret 3 ...................... <tTemp, "description", tCatalogProps[#description]>
+  [754] objcall 82 .............................. tTemp["description"] = tCatalogProps[#description]
+  [756] getlocal 13 ............................. <tTemp>
+  [758] pushcons 36 ............................. <"specialText">
+  [760] getlocal 17 ............................. <tCatalogProps>
+  [762] pushsymb 454 ............................ <#specialText>
+  [765] pusharglist 2 ........................... <tCatalogProps, #specialText>
+  [767] objcall 85 .............................. <tCatalogProps[#specialText]>
+  [769] pusharglistnoret 3 ...................... <tTemp, "specialText", tCatalogProps[#specialText]>
+  [771] objcall 82 .............................. tTemp["specialText"] = tCatalogProps[#specialText]
+  [773] getprop 439 ............................. <pPersistentFurniData>
+  [776] getlocal 15 ............................. <ttype>
+  [778] getlocal 16 ............................. <tClassID>
+  [780] pusharglist 3 ........................... <pPersistentFurniData, ttype, tClassID>
+  [782] objcall 452 ............................. <pPersistentFurniData.getProps(ttype, tClassID)>
+  [785] setlocal 18 ............................. tFurniProps = pPersistentFurniData.getProps(ttype, tClassID)
+  [787] getlocal 18 ............................. <tFurniProps>
+  [789] pusharglist 1 ........................... <tFurniProps>
+  [791] extcall 95 .............................. <voidp(tFurniProps)>
+  [793] jmpifz [831] ............................ if voidp(tFurniProps) then / else
+  [796] getparam 0 .............................. <me>
+  [798] pushcons 37 ............................. <"Persistent furnidata missing for classid ">
+  [800] getlocal 16 ............................. <tClassID>
+  [802] joinstr ................................. <"Persistent furnidata missing for classid " & tClassID>
+  [803] pushcons 38 ............................. <" type ">
+  [805] joinstr ................................. <"Persistent furnidata missing for classid " & tClassID & " type ">
+  [806] getlocal 15 ............................. <ttype>
+  [808] joinstr ................................. <"Persistent furnidata missing for classid " & tClassID & " type " & ttype>
+  [809] pushsymb 435 ............................ <#handle_catalogpage>
+  [812] pushsymb 51 ............................. <#major>
+  [814] pusharglistnoret 4 ...................... <me, "Persistent furnidata missing for classid " & tClassID & " type " & ttype, #handle_catalogpage, #major>
+  [816] extcall 50 .............................. error(me, "Persistent furnidata missing for classid " & tClassID & " type " & ttype, #handle_catalogpage, #major)
+  [818] getlocal 13 ............................. <tTemp>
+  [820] pushcons 39 ............................. <"class">
+  [822] pushcons 34 ............................. <EMPTY>
+  [824] pusharglistnoret 3 ...................... <tTemp, "class", EMPTY>
+  [826] objcall 82 .............................. tTemp["class"] = EMPTY
+  [828] jmp [929]
+  [831] getlocal 13 ............................. <tTemp>
+  [833] pushcons 39 ............................. <"class">
+  [835] getlocal 18 ............................. <tFurniProps>
+  [837] pushsymb 266 ............................ <#class>
+  [840] pusharglist 2 ........................... <tFurniProps, #class>
+  [842] objcall 85 .............................. <tFurniProps[#class]>
+  [844] pusharglistnoret 3 ...................... <tTemp, "class", tFurniProps[#class]>
+  [846] objcall 82 .............................. tTemp["class"] = tFurniProps[#class]
+  [848] getlocal 13 ............................. <tTemp>
+  [850] pushcons 40 ............................. <"objectType">
+  [852] getlocal 18 ............................. <tFurniProps>
+  [854] pushsymb 424 ............................ <#type>
+  [857] pusharglist 2 ........................... <tFurniProps, #type>
+  [859] objcall 85 .............................. <tFurniProps[#type]>
+  [861] pusharglistnoret 3 ...................... <tTemp, "objectType", tFurniProps[#type]>
+  [863] objcall 82 .............................. tTemp["objectType"] = tFurniProps[#type]
+  [865] getlocal 13 ............................. <tTemp>
+  [867] pushcons 41 ............................. <"direction">
+  [869] getlocal 18 ............................. <tFurniProps>
+  [871] pushsymb 455 ............................ <#defaultDir>
+  [874] pusharglist 2 ........................... <tFurniProps, #defaultDir>
+  [876] objcall 85 .............................. <tFurniProps[#defaultDir]>
+  [878] pusharglistnoret 3 ...................... <tTemp, "direction", tFurniProps[#defaultDir]>
+  [880] objcall 82 .............................. tTemp["direction"] = tFurniProps[#defaultDir]
+  [882] getlocal 13 ............................. <tTemp>
+  [884] pushcons 42 ............................. <"dimensions">
+  [886] getlocal 18 ............................. <tFurniProps>
+  [888] pushsymb 456 ............................ <#xdim>
+  [891] pusharglist 2 ........................... <tFurniProps, #xdim>
+  [893] objcall 85 .............................. <tFurniProps[#xdim]>
+  [895] pushcons 22 ............................. <",">
+  [897] joinstr ................................. <tFurniProps[#xdim] & ",">
+  [898] getlocal 18 ............................. <tFurniProps>
+  [900] pushsymb 457 ............................ <#ydim>
+  [903] pusharglist 2 ........................... <tFurniProps, #ydim>
+  [905] objcall 85 .............................. <tFurniProps[#ydim]>
+  [907] joinstr ................................. <tFurniProps[#xdim] & "," & tFurniProps[#ydim]>
+  [908] pusharglistnoret 3 ...................... <tTemp, "dimensions", tFurniProps[#xdim] & "," & tFurniProps[#ydim]>
+  [910] objcall 82 .............................. tTemp["dimensions"] = tFurniProps[#xdim] & "," & tFurniProps[#ydim]
+  [912] getlocal 13 ............................. <tTemp>
+  [914] pushcons 43 ............................. <"partColors">
+  [916] getlocal 18 ............................. <tFurniProps>
+  [918] pushsymb 458 ............................ <#partColors>
+  [921] pusharglist 2 ........................... <tFurniProps, #partColors>
+  [923] objcall 85 .............................. <tFurniProps[#partColors]>
+  [925] pusharglistnoret 3 ...................... <tTemp, "partColors", tFurniProps[#partColors]>
+  [927] objcall 82 .............................. tTemp["partColors"] = tFurniProps[#partColors]
+  [929] getlocal 10 ............................. <tdata>
+  [931] pushsymb 178 ............................ <#item>
+  [933] pushint8 4 .............................. <4>
+  [935] pusharglist 3 ........................... <tdata, #item, 4>
+  [937] objcall 179 ............................. <tdata.item[4]>
+  [939] pusharglist 0 ........................... <>
+  [941] extcall 459 ............................. <SPACE>
+  [944] containsstr ............................. <tdata.item[4] contains SPACE>
+  [945] jmpifz [1013] ........................... if tdata.item[4] contains SPACE then
+  [948] getlocal 13 ............................. <tTemp>
+  [950] pushcons 39 ............................. <"class">
+  [952] getlocal 13 ............................. <tTemp>
+  [954] pushcons 39 ............................. <"class">
+  [956] pusharglist 2 ........................... <tTemp, "class">
+  [958] objcall 85 .............................. <tTemp["class"]>
+  [960] getlocal 10 ............................. <tdata>
+  [962] pushsymb 178 ............................ <#item>
+  [964] pushint8 4 .............................. <4>
+  [966] pusharglist 3 ........................... <tdata, #item, 4>
+  [968] objcall 179 ............................. <tdata.item[4]>
+  [970] pusharglist 0 ........................... <>
+  [972] extcall 459 ............................. <SPACE>
+  [975] getlocal 10 ............................. <tdata>
+  [977] pushsymb 178 ............................ <#item>
+  [979] pushint8 4 .............................. <4>
+  [981] pusharglist 3 ........................... <tdata, #item, 4>
+  [983] objcall 179 ............................. <tdata.item[4]>
+  [985] pusharglist 2 ........................... <SPACE, tdata.item[4]>
+  [987] extcall 381 ............................. <offset(SPACE, tdata.item[4])>
+  [990] getlocal 10 ............................. <tdata>
+  [992] pushsymb 178 ............................ <#item>
+  [994] pushint8 4 .............................. <4>
+  [996] pusharglist 3 ........................... <tdata, #item, 4>
+  [998] objcall 443 ............................. <tdata.item[4]>
+  [1001] getobjprop 211 ......................... <tdata.item[4].length>
+  [1003] pusharglist 3 .......................... <tdata.item[4], offset(SPACE, tdata.item[4]), tdata.item[4].length>
+  [1005] extcall 460 ............................ <chars(tdata.item[4], offset(SPACE, tdata.item[4]), tdata.item[4].length)>
+  [1008] joinstr ................................ <tTemp["class"] & chars(tdata.item[4], offset(SPACE, tdata.item[4]), tdata.item[4].length)>
+  [1009] pusharglistnoret 3 ..................... <tTemp, "class", tTemp["class"] & chars(tdata.item[4], offset(SPACE, tdata.item[4]), tdata.item[4].length)>
+  [1011] objcall 82 ............................. tTemp["class"] = tTemp["class"] & chars(tdata.item[4], offset(SPACE, tdata.item[4]), tdata.item[4].length)
+  [1013] getlocal 10 ............................ <tdata>
+  [1015] pushsymb 178 ........................... <#item>
+  [1017] pushint8 5 ............................. <5>
+  [1019] pusharglist 3 .......................... <tdata, #item, 5>
+  [1021] objcall 179 ............................ <tdata.item[5]>
+  [1023] pusharglist 1 .......................... <tdata.item[5]>
+  [1025] extcall 98 ............................. <value(tdata.item[5])>
+  [1027] setlocal 19 ............................ tThisFurniCount = value(tdata.item[5])
+  [1029] getlocal 19 ............................ <tThisFurniCount>
+  [1031] pushint8 1 ............................. <1>
+  [1033] gt ..................................... <tThisFurniCount > 1>
+  [1034] getlocal 10 ............................ <tdata>
+  [1036] pushsymb 178 ........................... <#item>
+  [1038] pusharglist 2 .......................... <tdata, #item>
+  [1040] objcall 176 ............................ <tdata.item.count>
+  [1042] pushint8 5 ............................. <5>
+  [1044] gt ..................................... <tdata.item.count > 5>
+  [1045] or ..................................... <(tThisFurniCount > 1) or (tdata.item.count > 5)>
+  [1046] jmpifz [1144] .......................... if (tThisFurniCount > 1) or (tdata.item.count > 5) then
+  [1049] pusharglist 0 .......................... <[]>
+  [1051] pushlist ............................... <[]>
+  [1052] setlocal 20 ............................ tDealList = []
+  [1054] pusharglist 0 .......................... <[:]>
+  [1056] pushproplist ........................... <[:]>
+  [1057] setlocal 21 ............................ tDealItem = [:]
+  [1059] getlocal 21 ............................ <tDealItem>
+  [1061] pushcons 39 ............................ <"class">
+  [1063] getlocal 13 ............................ <tTemp>
+  [1065] pushcons 39 ............................ <"class">
+  [1067] pusharglist 2 .......................... <tTemp, "class">
+  [1069] objcall 85 ............................. <tTemp["class"]>
+  [1071] pusharglistnoret 3 ..................... <tDealItem, "class", tTemp["class"]>
+  [1073] objcall 82 ............................. tDealItem["class"] = tTemp["class"]
+  [1075] getlocal 21 ............................ <tDealItem>
+  [1077] pushcons 44 ............................ <"count">
+  [1079] getlocal 19 ............................ <tThisFurniCount>
+  [1081] pusharglistnoret 3 ..................... <tDealItem, "count", tThisFurniCount>
+  [1083] objcall 82 ............................. tDealItem["count"] = tThisFurniCount
+  [1085] getlocal 21 ............................ <tDealItem>
+  [1087] pushcons 43 ............................ <"partColors">
+  [1089] getlocal 13 ............................ <tTemp>
+  [1091] pushcons 43 ............................ <"partColors">
+  [1093] pusharglist 2 .......................... <tTemp, "partColors">
+  [1095] objcall 85 ............................. <tTemp["partColors"]>
+  [1097] pusharglistnoret 3 ..................... <tDealItem, "partColors", tTemp["partColors"]>
+  [1099] objcall 82 ............................. tDealItem["partColors"] = tTemp["partColors"]
+  [1101] getlocal 20 ............................ <tDealList>
+  [1103] pushint8 1 ............................. <1>
+  [1105] getlocal 21 ............................ <tDealItem>
+  [1107] pusharglist 1 .......................... <tDealItem>
+  [1109] objcall 154 ............................ <tDealItem.duplicate()>
+  [1111] pusharglistnoret 3 ..................... <tDealList, 1, tDealItem.duplicate()>
+  [1113] objcall 82 ............................. tDealList[1] = tDealItem.duplicate()
+  [1115] getlocal 13 ............................ <tTemp>
+  [1117] pushcons 45 ............................ <"dealList">
+  [1119] getlocal 20 ............................ <tDealList>
+  [1121] pusharglistnoret 3 ..................... <tTemp, "dealList", tDealList>
+  [1123] objcall 82 ............................. tTemp["dealList"] = tDealList
+  [1125] getlocal 13 ............................ <tTemp>
+  [1127] pushcons 46 ............................ <"dealNumber">
+  [1129] pushzero ............................... <0>
+  [1130] pusharglistnoret 3 ..................... <tTemp, "dealNumber", 0>
+  [1132] objcall 82 ............................. tTemp["dealNumber"] = 0
+  [1134] getlocal 13 ............................ <tTemp>
+  [1136] pushcons 39 ............................ <"class">
+  [1138] pushcons 34 ............................ <EMPTY>
+  [1140] pusharglistnoret 3 ..................... <tTemp, "class", EMPTY>
+  [1142] objcall 82 ............................. tTemp["class"] = EMPTY
+  [1144] getlocal 10 ............................ <tdata>
+  [1146] pushsymb 178 ........................... <#item>
+  [1148] pusharglist 2 .......................... <tdata, #item>
+  [1150] objcall 176 ............................ <tdata.item.count>
+  [1152] pushint8 5 ............................. <5>
+  [1154] gt ..................................... <tdata.item.count > 5>
+  [1155] jmpifz [1510] .......................... if tdata.item.count > 5 then
+  [1158] getlocal 13 ............................ <tTemp>
+  [1160] pushcons 39 ............................ <"class">
+  [1162] pushcons 34 ............................ <EMPTY>
+  [1164] pusharglistnoret 3 ..................... <tTemp, "class", EMPTY>
+  [1166] objcall 82 ............................. tTemp["class"] = EMPTY
+  [1168] pusharglist 0 .......................... <[]>
+  [1170] pushlist ............................... <[]>
+  [1171] setlocal 20 ............................ tDealList = []
+  [1173] pusharglist 0 .......................... <[:]>
+  [1175] pushproplist ........................... <[:]>
+  [1176] setlocal 21 ............................ tDealItem = [:]
+  [1178] pushint8 1 ............................. <1>
+  [1180] setlocal 22
+  [1182] getlocal 22
+  [1184] getlocal 10 ............................ <tdata>
+  [1186] pushsymb 178 ........................... <#item>
+  [1188] pusharglist 2 .......................... <tdata, #item>
+  [1190] objcall 176 ............................ <tdata.item.count>
+  [1192] pushint8 5 ............................. <5>
+  [1194] sub .................................... <tdata.item.count - 5>
+  [1195] pushint8 3 ............................. <3>
+  [1197] div .................................... <(tdata.item.count - 5) / 3>
+  [1198] lteq
+  [1199] jmpifz [1399] .......................... repeat with i = 1 to (tdata.item.count - 5) / 3
+  [1202] getlocal 10 ............................ <tdata>
+  [1204] pushsymb 178 ........................... <#item>
+  [1206] pushint8 5 ............................. <5>
+  [1208] getlocal 22 ............................ <i>
+  [1210] pushint8 1 ............................. <1>
+  [1212] sub .................................... <i - 1>
+  [1213] pushint8 3 ............................. <3>
+  [1215] mul .................................... <(i - 1) * 3>
+  [1216] add .................................... <5 + ((i - 1) * 3)>
+  [1217] pushint8 1 ............................. <1>
+  [1219] add .................................... <5 + ((i - 1) * 3) + 1>
+  [1220] pusharglist 3 .......................... <tdata, #item, 5 + ((i - 1) * 3) + 1>
+  [1222] objcall 179 ............................ <tdata.item[5 + ((i - 1) * 3) + 1]>
+  [1224] setlocal 15 ............................ ttype = tdata.item[5 + ((i - 1) * 3) + 1]
+  [1226] getlocal 10 ............................ <tdata>
+  [1228] pushsymb 178 ........................... <#item>
+  [1230] pushint8 5 ............................. <5>
+  [1232] getlocal 22 ............................ <i>
+  [1234] pushint8 1 ............................. <1>
+  [1236] sub .................................... <i - 1>
+  [1237] pushint8 3 ............................. <3>
+  [1239] mul .................................... <(i - 1) * 3>
+  [1240] add .................................... <5 + ((i - 1) * 3)>
+  [1241] pushint8 2 ............................. <2>
+  [1243] add .................................... <5 + ((i - 1) * 3) + 2>
+  [1244] pusharglist 3 .......................... <tdata, #item, 5 + ((i - 1) * 3) + 2>
+  [1246] objcall 179 ............................ <tdata.item[5 + ((i - 1) * 3) + 2]>
+  [1248] pusharglist 1 .......................... <tdata.item[5 + ((i - 1) * 3) + 2]>
+  [1250] extcall 98 ............................. <value(tdata.item[5 + ((i - 1) * 3) + 2])>
+  [1252] setlocal 16 ............................ tClassID = value(tdata.item[5 + ((i - 1) * 3) + 2])
+  [1254] getprop 439 ............................ <pPersistentFurniData>
+  [1257] getlocal 15 ............................ <ttype>
+  [1259] getlocal 16 ............................ <tClassID>
+  [1261] pusharglist 3 .......................... <pPersistentFurniData, ttype, tClassID>
+  [1263] objcall 452 ............................ <pPersistentFurniData.getProps(ttype, tClassID)>
+  [1266] setlocal 18 ............................ tFurniProps = pPersistentFurniData.getProps(ttype, tClassID)
+  [1268] getlocal 18 ............................ <tFurniProps>
+  [1270] pusharglist 1 .......................... <tFurniProps>
+  [1272] extcall 95 ............................. <voidp(tFurniProps)>
+  [1274] jmpifz [1312] .......................... if voidp(tFurniProps) then
+  [1277] getparam 0 ............................. <me>
+  [1279] pushcons 37 ............................ <"Persistent furnidata missing for classid ">
+  [1281] getlocal 16 ............................ <tClassID>
+  [1283] joinstr ................................ <"Persistent furnidata missing for classid " & tClassID>
+  [1284] pushcons 38 ............................ <" type ">
+  [1286] joinstr ................................ <"Persistent furnidata missing for classid " & tClassID & " type ">
+  [1287] getlocal 15 ............................ <ttype>
+  [1289] joinstr ................................ <"Persistent furnidata missing for classid " & tClassID & " type " & ttype>
+  [1290] pushsymb 435 ........................... <#handle_catalogpage>
+  [1293] pushsymb 51 ............................ <#major>
+  [1295] pusharglistnoret 4 ..................... <me, "Persistent furnidata missing for classid " & tClassID & " type " & ttype, #handle_catalogpage, #major>
+  [1297] extcall 50 ............................. error(me, "Persistent furnidata missing for classid " & tClassID & " type " & ttype, #handle_catalogpage, #major)
+  [1299] getlocal 13 ............................ <tTemp>
+  [1301] pushcons 39 ............................ <"class">
+  [1303] pushcons 34 ............................ <EMPTY>
+  [1305] pusharglistnoret 3 ..................... <tTemp, "class", EMPTY>
+  [1307] objcall 82 ............................. tTemp["class"] = EMPTY
+  [1309] jmp [1390] ............................. next repeat
+  [1312] getlocal 21 ............................ <tDealItem>
+  [1314] pushcons 39 ............................ <"class">
+  [1316] getlocal 18 ............................ <tFurniProps>
+  [1318] pushsymb 266 ........................... <#class>
+  [1321] pusharglist 2 .......................... <tFurniProps, #class>
+  [1323] objcall 85 ............................. <tFurniProps[#class]>
+  [1325] pusharglistnoret 3 ..................... <tDealItem, "class", tFurniProps[#class]>
+  [1327] objcall 82 ............................. tDealItem["class"] = tFurniProps[#class]
+  [1329] getlocal 21 ............................ <tDealItem>
+  [1331] pushcons 44 ............................ <"count">
+  [1333] getlocal 10 ............................ <tdata>
+  [1335] pushsymb 178 ........................... <#item>
+  [1337] pushint8 5 ............................. <5>
+  [1339] getlocal 22 ............................ <i>
+  [1341] pushint8 1 ............................. <1>
+  [1343] sub .................................... <i - 1>
+  [1344] pushint8 3 ............................. <3>
+  [1346] mul .................................... <(i - 1) * 3>
+  [1347] add .................................... <5 + ((i - 1) * 3)>
+  [1348] pushint8 3 ............................. <3>
+  [1350] add .................................... <5 + ((i - 1) * 3) + 3>
+  [1351] pusharglist 3 .......................... <tdata, #item, 5 + ((i - 1) * 3) + 3>
+  [1353] objcall 179 ............................ <tdata.item[5 + ((i - 1) * 3) + 3]>
+  [1355] pusharglistnoret 3 ..................... <tDealItem, "count", tdata.item[5 + ((i - 1) * 3) + 3]>
+  [1357] objcall 82 ............................. tDealItem["count"] = tdata.item[5 + ((i - 1) * 3) + 3]
+  [1359] getlocal 21 ............................ <tDealItem>
+  [1361] pushcons 43 ............................ <"partColors">
+  [1363] getlocal 18 ............................ <tFurniProps>
+  [1365] pushsymb 458 ........................... <#partColors>
+  [1368] pusharglist 2 .......................... <tFurniProps, #partColors>
+  [1370] objcall 85 ............................. <tFurniProps[#partColors]>
+  [1372] pusharglistnoret 3 ..................... <tDealItem, "partColors", tFurniProps[#partColors]>
+  [1374] objcall 82 ............................. tDealItem["partColors"] = tFurniProps[#partColors]
+  [1376] getlocal 20 ............................ <tDealList>
+  [1378] getlocal 22 ............................ <i>
+  [1380] getlocal 21 ............................ <tDealItem>
+  [1382] pusharglist 1 .......................... <tDealItem>
+  [1384] objcall 154 ............................ <tDealItem.duplicate()>
+  [1386] pusharglistnoret 3 ..................... <tDealList, i, tDealItem.duplicate()>
+  [1388] objcall 82 ............................. tDealList[i] = tDealItem.duplicate()
+  [1390] pushint8 1
+  [1392] getlocal 22
+  [1394] add
+  [1395] setlocal 22
+  [1397] endrepeat [1182]
+  [1399] getlocal 13 ............................ <tTemp>
+  [1401] pushcons 45 ............................ <"dealList">
+  [1403] pusharglist 2 .......................... <tTemp, "dealList">
+  [1405] objcall 85 ............................. <tTemp["dealList"]>
+  [1407] pusharglist 1 .......................... <tTemp["dealList"]>
+  [1409] extcall 152 ............................ <ilk(tTemp["dealList"])>
+  [1411] pushsymb 175 ........................... <#list>
+  [1413] nteq ................................... <ilk(tTemp["dealList"]) <> #list>
+  [1414] jmpifz [1428] .......................... if ilk(tTemp["dealList"]) <> #list then
+  [1417] getlocal 13 ............................ <tTemp>
+  [1419] pushcons 45 ............................ <"dealList">
+  [1421] pusharglist 0 .......................... <[]>
+  [1423] pushlist ............................... <[]>
+  [1424] pusharglistnoret 3 ..................... <tTemp, "dealList", []>
+  [1426] objcall 82 ............................. tTemp["dealList"] = []
+  [1428] pushint8 1 ............................. <1>
+  [1430] setlocal 22
+  [1432] getlocal 22
+  [1434] getlocal 20 ............................ <tDealList>
+  [1436] getobjprop 176 ......................... <tDealList.count>
+  [1438] lteq
+  [1439] jmpifz [1472] .......................... repeat with i = 1 to tDealList.count
+  [1442] getlocal 13 ............................ <tTemp>
+  [1444] pushcons 45 ............................ <"dealList">
+  [1446] pusharglist 2 .......................... <tTemp, "dealList">
+  [1448] objcall 85 ............................. <tTemp["dealList"]>
+  [1450] getlocal 20 ............................ <tDealList>
+  [1452] getlocal 22 ............................ <i>
+  [1454] pusharglist 2 .......................... <tDealList, i>
+  [1456] objcall 85 ............................. <tDealList[i]>
+  [1458] pusharglistnoret 2 ..................... <tTemp["dealList"], tDealList[i]>
+  [1460] objcall 379 ............................ tTemp["dealList"].add(tDealList[i])
+  [1463] pushint8 1
+  [1465] getlocal 22
+  [1467] add
+  [1468] setlocal 22
+  [1470] endrepeat [1432]
+  [1472] getlocal 20 ............................ <tDealList>
+  [1474] getobjprop 176 ......................... <tDealList.count>
+  [1476] pushzero ............................... <0>
+  [1477] gt ..................................... <tDealList.count > 0>
+  [1478] jmpifz [1501] .......................... if tDealList.count > 0 then / else
+  [1481] getlocal 13 ............................ <tTemp>
+  [1483] pushcons 46 ............................ <"dealNumber">
+  [1485] getlocal 5 ............................. <tDealNumber>
+  [1487] pusharglistnoret 3 ..................... <tTemp, "dealNumber", tDealNumber>
+  [1489] objcall 82 ............................. tTemp["dealNumber"] = tDealNumber
+  [1491] getlocal 5 ............................. <tDealNumber>
+  [1493] pushint8 1 ............................. <1>
+  [1495] add .................................... <tDealNumber + 1>
+  [1496] setlocal 5 ............................. tDealNumber = tDealNumber + 1
+  [1498] jmp [1510]
+  [1501] getlocal 13 ............................ <tTemp>
+  [1503] pushcons 46 ............................ <"dealNumber">
+  [1505] pushzero ............................... <0>
+  [1506] pusharglistnoret 3 ..................... <tTemp, "dealNumber", 0>
+  [1508] objcall 82 ............................. tTemp["dealNumber"] = 0
+  [1510] getlocal 3 ............................. <tProductList>
+  [1512] getlocal 13 ............................ <tTemp>
+  [1514] pusharglistnoret 2 ..................... <tProductList, tTemp>
+  [1516] objcall 379 ............................ tProductList.add(tTemp)
+  [1519] pop 1 .................................. end case
+  [1521] pushint8 1
+  [1523] getlocal 6
+  [1525] add
+  [1526] setlocal 6
+  [1528] endrepeat [100]
+  [1531] pusharglist 0 .......................... <[]>
+  [1533] pushlist ............................... <[]>
+  [1534] setlocal 23 ............................ tTempTextList = []
+  [1536] getlocal 4 ............................. <tTextList>
+  [1538] peek 0
+  [1540] pusharglist 1
+  [1542] extcall 176
+  [1544] pushint8 1
+  [1546] peek 0
+  [1548] peek 2
+  [1550] lteq
+  [1551] jmpifz [1578] .......................... repeat with tText in tTextList
+  [1554] peek 2
+  [1556] peek 1
+  [1558] pusharglist 2
+  [1560] extcall 85
+  [1562] setlocal 24
+  [1564] getlocal 23 ............................ <tTempTextList>
+  [1566] getlocal 24 ............................ <tText>
+  [1568] pusharglistnoret 2 ..................... <tTempTextList, tText>
+  [1570] objcall 379 ............................ tTempTextList.add(tText)
+  [1573] pushint8 1
+  [1575] add
+  [1576] endrepeat [1546]
+  [1578] pop 3
+  [1580] getlocal 2 ............................. <tList>
+  [1582] pushcons 47 ............................ <"textList">
+  [1584] getlocal 23 ............................ <tTempTextList>
+  [1586] pusharglistnoret 3 ..................... <tList, "textList", tTempTextList>
+  [1588] objcall 82 ............................. tList["textList"] = tTempTextList
+  [1590] getlocal 2 ............................. <tList>
+  [1592] pushcons 48 ............................ <"productList">
+  [1594] getlocal 3 ............................. <tProductList>
+  [1596] pusharglistnoret 3 ..................... <tList, "productList", tProductList>
+  [1598] objcall 82 ............................. tList["productList"] = tProductList
+  [1600] getlocal 1 ............................. <tDelim>
+  [1602] setmovieprop 177 ....................... the itemDelimiter = tDelim
+  [1604] getparam 0 ............................. <me>
+  [1606] pusharglist 1 .......................... <me>
+  [1608] objcall 138 ............................ <me.getComponent()>
+  [1610] getlocal 2 ............................. <tList>
+  [1612] pusharglistnoret 2 ..................... <me.getComponent(), tList>
+  [1614] objcall 348 ............................ me.getComponent().saveCataloguePage(tList)
+  [1617] ret
+end
+
+on handle_purchasenotallowed me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 470 .......................... <tMsg.connection>
+  [  5] pusharglist 1 ........................... <tMsg.connection>
+  [  7] extcall 95 .............................. <voidp(tMsg.connection)>
+  [  9] jmpifz [ 17] ............................ if voidp(tMsg.connection) then
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 1 ...................... <0>
+  [ 15] extcall 49 .............................. return 0
+  [ 17] getparam 1 .............................. <tMsg>
+  [ 19] getchainedprop 470 ...................... <tMsg.connection>
+  [ 22] getparam 1 .............................. <tMsg>
+  [ 24] pusharglist 2 ........................... <tMsg.connection, tMsg>
+  [ 26] objcall 471 ............................. <tMsg.connection.GetIntFrom(tMsg)>
+  [ 29] setlocal 0 .............................. tCode = tMsg.connection.GetIntFrom(tMsg)
+  [ 31] getlocal 0 .............................. <tCode>
+  [ 33] peek 0 .................................. case tCode of
+  [ 35] pushzero ................................ <0>
+  [ 36] eq
+  [ 37] jmpifz [ 43] ............................ (case) 0:
+  [ 40] jmp [ 76]
+  [ 43] peek 0
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] eq
+  [ 48] jmpifz [ 76] ............................ (case) 1:
+  [ 51] pop 1
+  [ 53] pushsymb 472 ............................ <#alert>
+  [ 56] pushsymb 473 ............................ <#Msg>
+  [ 59] pushcons 49 ............................. <"catalog_purchase_not_allowed_hc">
+  [ 61] pushsymb 110 ............................ <#modal>
+  [ 63] pushint8 1 .............................. <1>
+  [ 65] pusharglist 4 ........................... <[#Msg: "catalog_purchase_not_allowed_hc", #modal: 1]>
+  [ 67] pushproplist ............................ <[#Msg: "catalog_purchase_not_allowed_hc", #modal: 1]>
+  [ 68] pusharglist 2 ........................... <#alert, [#Msg: "catalog_purchase_not_allowed_hc", #modal: 1]>
+  [ 70] extcall 83 .............................. <executeMessage(#alert, [#Msg: "catalog_purchase_not_allowed_hc", #modal: 1])>
+  [ 72] pusharglistnoret 1 ...................... <executeMessage(#alert, [#Msg: "catalog_purchase_not_allowed_hc", #modal: 1])>
+  [ 74] extcall 49 .............................. return executeMessage(#alert, [#Msg: "catalog_purchase_not_allowed_hc", #modal: 1])
+  [ 76] pop 1 ................................... end case
+  [ 78] pushzero ................................ <0>
+  [ 79] pusharglistnoret 1 ...................... <0>
+  [ 81] extcall 49 .............................. return 0
+  [ 83] ret
+end
+
+on handle_purse me, tMsg
+  [  0] pushsymb 100 ............................ <#session>
+  [  2] pusharglist 1 ........................... <#session>
+  [  4] extcall 87 .............................. <getObject(#session)>
+  [  6] pushcons 50 ............................. <"user_walletbalance">
+  [  8] pusharglist 2 ........................... <getObject(#session), "user_walletbalance">
+  [ 10] objcall 317 ............................. <getObject(#session).exists("user_walletbalance")>
+  [ 13] setlocal 0 .............................. tPlaySnd = getObject(#session).exists("user_walletbalance")
+  [ 15] getparam 1 .............................. <tMsg>
+  [ 17] getchainedprop 441 ...................... <tMsg.content>
+  [ 20] pushsymb 444 ............................ <#word>
+  [ 23] pushint8 1 .............................. <1>
+  [ 25] pusharglist 3 ........................... <tMsg.content, #word, 1>
+  [ 27] objcall 179 ............................. <tMsg.content.word[1]>
+  [ 29] pusharglist 1 ........................... <tMsg.content.word[1]>
+  [ 31] extcall 474 ............................. <getLocalFloat(tMsg.content.word[1])>
+  [ 34] pusharglist 1 ........................... <getLocalFloat(tMsg.content.word[1])>
+  [ 36] extcall 97 .............................. <integer(getLocalFloat(tMsg.content.word[1]))>
+  [ 38] setlocal 1 .............................. tCredits = integer(getLocalFloat(tMsg.content.word[1]))
+  [ 40] pushsymb 100 ............................ <#session>
+  [ 42] pusharglist 1 ........................... <#session>
+  [ 44] extcall 87 .............................. <getObject(#session)>
+  [ 46] pushcons 50 ............................. <"user_walletbalance">
+  [ 48] getlocal 1 .............................. <tCredits>
+  [ 50] pusharglistnoret 3 ...................... <getObject(#session), "user_walletbalance", tCredits>
+  [ 52] objcall 445 ............................. getObject(#session).set("user_walletbalance", tCredits)
+  [ 55] getparam 0 .............................. <me>
+  [ 57] pusharglist 1 ........................... <me>
+  [ 59] objcall 140 ............................. <me.getInterface()>
+  [ 61] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 63] objcall 33 .............................. me.getInterface().updatePurseSaldo()
+  [ 65] pushsymb 475 ............................ <#updateCreditCount>
+  [ 68] getlocal 1 .............................. <tCredits>
+  [ 70] pusharglistnoret 2 ...................... <#updateCreditCount, tCredits>
+  [ 72] extcall 83 .............................. executeMessage(#updateCreditCount, tCredits)
+  [ 74] getlocal 0 .............................. <tPlaySnd>
+  [ 76] jmpifz [107] ............................ if tPlaySnd then
+  [ 79] pushcons 51 ............................. <"naw_snd_cash_cat">
+  [ 81] pushsymb 477 ............................ <#cut>
+  [ 84] pushsymb 478 ............................ <#loopCount>
+  [ 87] pushint8 1 .............................. <1>
+  [ 89] pushsymb 479 ............................ <#infiniteloop>
+  [ 92] pushzero ................................ <0>
+  [ 93] pushsymb 480 ............................ <#volume>
+  [ 96] pushint16 255 ........................... <255>
+  [ 99] pusharglist 6 ........................... <[#loopCount: 1, #infiniteloop: 0, #volume: 255]>
+  [101] pushproplist ............................ <[#loopCount: 1, #infiniteloop: 0, #volume: 255]>
+  [102] pusharglistnoret 3 ...................... <"naw_snd_cash_cat", #cut, [#loopCount: 1, #infiniteloop: 0, #volume: 255]>
+  [104] extcall 476 ............................. playSound("naw_snd_cash_cat", #cut, [#loopCount: 1, #infiniteloop: 0, #volume: 255])
+  [107] pushint8 1 .............................. <1>
+  [109] pusharglistnoret 1 ...................... <1>
+  [111] extcall 49 .............................. return 1
+  [113] ret
+end
+
+on regMsgList me, tBool
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tMsgs = [:]
+  [  5] getlocal 0 .............................. <tMsgs>
+  [  7] pushint8 6 .............................. <6>
+  [  9] pushsymb 437 ............................ <#handle_purse>
+  [ 12] pusharglistnoret 3 ...................... <tMsgs, 6, #handle_purse>
+  [ 14] objcall 483 ............................. tMsgs.setaProp(6, #handle_purse)
+  [ 17] getlocal 0 .............................. <tMsgs>
+  [ 19] pushint8 65 ............................. <65>
+  [ 21] pushsymb 431 ............................ <#handle_purchase_error>
+  [ 24] pusharglistnoret 3 ...................... <tMsgs, 65, #handle_purchase_error>
+  [ 26] objcall 483 ............................. tMsgs.setaProp(65, #handle_purchase_error)
+  [ 29] getlocal 0 .............................. <tMsgs>
+  [ 31] pushint8 67 ............................. <67>
+  [ 33] pushsymb 430 ............................ <#handle_purchase_ok>
+  [ 36] pusharglistnoret 3 ...................... <tMsgs, 67, #handle_purchase_ok>
+  [ 38] objcall 483 ............................. tMsgs.setaProp(67, #handle_purchase_ok)
+  [ 41] getlocal 0 .............................. <tMsgs>
+  [ 43] pushint8 68 ............................. <68>
+  [ 45] pushsymb 432 ............................ <#handle_purchase_nobalance>
+  [ 48] pusharglistnoret 3 ...................... <tMsgs, 68, #handle_purchase_nobalance>
+  [ 50] objcall 483 ............................. tMsgs.setaProp(68, #handle_purchase_nobalance)
+  [ 53] getlocal 0 .............................. <tMsgs>
+  [ 55] pushint8 72 ............................. <72>
+  [ 57] pushsymb 433 ............................ <#handle_tickets>
+  [ 60] pusharglistnoret 3 ...................... <tMsgs, 72, #handle_tickets>
+  [ 62] objcall 483 ............................. tMsgs.setaProp(72, #handle_tickets)
+  [ 65] getlocal 0 .............................. <tMsgs>
+  [ 67] pushint8 124 ............................ <124>
+  [ 69] pushsymb 433 ............................ <#handle_tickets>
+  [ 72] pusharglistnoret 3 ...................... <tMsgs, 124, #handle_tickets>
+  [ 74] objcall 483 ............................. tMsgs.setaProp(124, #handle_tickets)
+  [ 77] getlocal 0 .............................. <tMsgs>
+  [ 79] pushint8 126 ............................ <126>
+  [ 81] pushsymb 434 ............................ <#handle_catalogindex>
+  [ 84] pusharglistnoret 3 ...................... <tMsgs, 126, #handle_catalogindex>
+  [ 86] objcall 483 ............................. tMsgs.setaProp(126, #handle_catalogindex)
+  [ 89] getlocal 0 .............................. <tMsgs>
+  [ 91] pushint8 127 ............................ <127>
+  [ 93] pushsymb 435 ............................ <#handle_catalogpage>
+  [ 96] pusharglistnoret 3 ...................... <tMsgs, 127, #handle_catalogpage>
+  [ 98] objcall 483 ............................. tMsgs.setaProp(127, #handle_catalogpage)
+  [101] getlocal 0 .............................. <tMsgs>
+  [103] pushint16 296 ........................... <296>
+  [106] pushsymb 436 ............................ <#handle_purchasenotallowed>
+  [109] pusharglistnoret 3 ...................... <tMsgs, 296, #handle_purchasenotallowed>
+  [111] objcall 483 ............................. tMsgs.setaProp(296, #handle_purchasenotallowed)
+  [114] pusharglist 0 ........................... <[:]>
+  [116] pushproplist ............................ <[:]>
+  [117] setlocal 1 .............................. tCmds = [:]
+  [119] getlocal 1 .............................. <tCmds>
+  [121] pushcons 52 ............................. <"PURCHASE_FROM_CATALOG">
+  [123] pushint8 100 ............................ <100>
+  [125] pusharglistnoret 3 ...................... <tCmds, "PURCHASE_FROM_CATALOG", 100>
+  [127] objcall 483 ............................. tCmds.setaProp("PURCHASE_FROM_CATALOG", 100)
+  [130] getlocal 1 .............................. <tCmds>
+  [132] pushcons 53 ............................. <"GCIX">
+  [134] pushint8 101 ............................ <101>
+  [136] pusharglistnoret 3 ...................... <tCmds, "GCIX", 101>
+  [138] objcall 483 ............................. tCmds.setaProp("GCIX", 101)
+  [141] getlocal 1 .............................. <tCmds>
+  [143] pushcons 54 ............................. <"GCAP">
+  [145] pushint8 102 ............................ <102>
+  [147] pusharglistnoret 3 ...................... <tCmds, "GCAP", 102>
+  [149] objcall 483 ............................. tCmds.setaProp("GCAP", 102)
+  [152] getparam 1 .............................. <tBool>
+  [154] jmpifz [200] ............................ if tBool then / else
+  [157] pushcons 55 ............................. <"connection.info.id">
+  [159] pusharglist 1 ........................... <"connection.info.id">
+  [161] extcall 276 ............................. <getVariable("connection.info.id")>
+  [164] getparam 0 .............................. <me>
+  [166] pusharglist 1 ........................... <me>
+  [168] objcall 64 .............................. <me.getID()>
+  [170] getlocal 0 .............................. <tMsgs>
+  [172] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tMsgs>
+  [174] extcall 484 ............................. registerListener(getVariable("connection.info.id"), me.getID(), tMsgs)
+  [177] pushcons 55 ............................. <"connection.info.id">
+  [179] pusharglist 1 ........................... <"connection.info.id">
+  [181] extcall 276 ............................. <getVariable("connection.info.id")>
+  [184] getparam 0 .............................. <me>
+  [186] pusharglist 1 ........................... <me>
+  [188] objcall 64 .............................. <me.getID()>
+  [190] getlocal 1 .............................. <tCmds>
+  [192] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tCmds>
+  [194] extcall 485 ............................. registerCommands(getVariable("connection.info.id"), me.getID(), tCmds)
+  [197] jmp [240]
+  [200] pushcons 55 ............................. <"connection.info.id">
+  [202] pusharglist 1 ........................... <"connection.info.id">
+  [204] extcall 276 ............................. <getVariable("connection.info.id")>
+  [207] getparam 0 .............................. <me>
+  [209] pusharglist 1 ........................... <me>
+  [211] objcall 64 .............................. <me.getID()>
+  [213] getlocal 0 .............................. <tMsgs>
+  [215] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tMsgs>
+  [217] extcall 486 ............................. unregisterListener(getVariable("connection.info.id"), me.getID(), tMsgs)
+  [220] pushcons 55 ............................. <"connection.info.id">
+  [222] pusharglist 1 ........................... <"connection.info.id">
+  [224] extcall 276 ............................. <getVariable("connection.info.id")>
+  [227] getparam 0 .............................. <me>
+  [229] pusharglist 1 ........................... <me>
+  [231] objcall 64 .............................. <me.getID()>
+  [233] getlocal 1 .............................. <tCmds>
+  [235] pusharglistnoret 3 ...................... <getVariable("connection.info.id"), me.getID(), tCmds>
+  [237] extcall 487 ............................. unregisterCommands(getVariable("connection.info.id"), me.getID(), tCmds)
+  [240] pushint8 1 .............................. <1>
+  [242] pusharglistnoret 1 ...................... <1>
+  [244] extcall 49 .............................. return 1
+  [246] ret
+end

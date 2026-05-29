@@ -1,0 +1,247 @@
+property pTimeStamps, pTimeoutName, pTimeoutsPerSec, pMeasuringStart
+
+on new me
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setprop 2224 ............................ pTimeStamps = []
+  [  6] pushcons 0 .............................. <"response meter">
+  [  8] setprop 2225 ............................ pTimeoutName = "response meter"
+  [ 11] pushint8 48 ............................. <48>
+  [ 13] setprop 2226 ............................ pTimeoutsPerSec = 48
+  [ 16] getmovieprop 720 ........................ <the milliSeconds>
+  [ 19] setprop 2227 ............................ pMeasuringStart = the milliSeconds
+  [ 22] getparam 0 .............................. <me>
+  [ 24] pusharglistnoret 1 ...................... <me>
+  [ 26] extcall 26 .............................. return me
+  [ 28] ret
+end
+
+on handleTimeout me
+  [  0] getprop 2224 ............................ <pTimeStamps>
+  [  3] getmovieprop 720 ........................ <the milliSeconds>
+  [  6] pusharglistnoret 2 ...................... <pTimeStamps, the milliSeconds>
+  [  8] objcall 135 ............................. pTimeStamps.add(the milliSeconds)
+  [ 10] ret
+end
+
+on startMeasuring me
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setprop 2224 ............................ pTimeStamps = []
+  [  6] getmovieprop 720 ........................ <the milliSeconds>
+  [  9] setprop 2227 ............................ pMeasuringStart = the milliSeconds
+  [ 12] getprop 2225 ............................ <pTimeoutName>
+  [ 15] pushint16 1000 .......................... <1000>
+  [ 18] getprop 2226 ............................ <pTimeoutsPerSec>
+  [ 21] div ..................................... <1000 / pTimeoutsPerSec>
+  [ 22] pushsymb 2223 ........................... <#handleTimeout>
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pusharglist 4 ........................... <pTimeoutName, 1000 / pTimeoutsPerSec, #handleTimeout, me>
+  [ 29] newobj 719 .............................. <new timeout(pTimeoutName, 1000 / pTimeoutsPerSec, #handleTimeout, me)>
+  [ 32] setlocal 0 .............................. t = new timeout(pTimeoutName, 1000 / pTimeoutsPerSec, #handleTimeout, me)
+  [ 34] ret
+end
+
+on stopMeasuring me
+  [  0] getprop 2225 ............................ <pTimeoutName>
+  [  3] pusharglist 1 ........................... <pTimeoutName>
+  [  5] extcall 719 ............................. <timeout(pTimeoutName)>
+  [  8] pusharglistnoret 1 ...................... <timeout(pTimeoutName)>
+  [ 10] objcall 702 ............................. timeout(pTimeoutName).forget()
+  [ 13] ret
+end
+
+on printGraph me
+  [  0] getprop 2224 ............................ <pTimeStamps>
+  [  3] getprop 2224 ............................ <pTimeStamps>
+  [  6] getobjprop 23 ........................... <pTimeStamps.count>
+  [  8] pusharglist 2 ........................... <pTimeStamps, pTimeStamps.count>
+  [ 10] objcall 56 .............................. <pTimeStamps[pTimeStamps.count]>
+  [ 12] getprop 2227 ............................ <pMeasuringStart>
+  [ 15] sub ..................................... <pTimeStamps[pTimeStamps.count] - pMeasuringStart>
+  [ 16] setlocal 0 .............................. tTotalTime = pTimeStamps[pTimeStamps.count] - pMeasuringStart
+  [ 18] getlocal 0 .............................. <tTotalTime>
+  [ 20] pushint16 1000 .......................... <1000>
+  [ 23] getprop 2226 ............................ <pTimeoutsPerSec>
+  [ 26] div ..................................... <1000 / pTimeoutsPerSec>
+  [ 27] div ..................................... <tTotalTime / (1000 / pTimeoutsPerSec)>
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] sub ..................................... <(tTotalTime / (1000 / pTimeoutsPerSec)) - 1>
+  [ 31] setlocal 1 .............................. tExpectedCount = (tTotalTime / (1000 / pTimeoutsPerSec)) - 1
+  [ 33] pushcons 1 .............................. <"Timeout per second :">
+  [ 35] getprop 2226 ............................ <pTimeoutsPerSec>
+  [ 38] joinstr ................................. <"Timeout per second :" & pTimeoutsPerSec>
+  [ 39] pusharglistnoret 1 ...................... <"Timeout per second :" & pTimeoutsPerSec>
+  [ 41] extcall 690 ............................. put "Timeout per second :" & pTimeoutsPerSec
+  [ 44] pushcons 2 .............................. <"Total Time : ">
+  [ 46] getlocal 0 .............................. <tTotalTime>
+  [ 48] joinstr ................................. <"Total Time : " & tTotalTime>
+  [ 49] pushcons 3 .............................. <" ms">
+  [ 51] joinstr ................................. <"Total Time : " & tTotalTime & " ms">
+  [ 52] pusharglistnoret 1 ...................... <"Total Time : " & tTotalTime & " ms">
+  [ 54] extcall 690 ............................. put "Total Time : " & tTotalTime & " ms"
+  [ 57] pushcons 4 .............................. <"Expected count : ">
+  [ 59] getlocal 1 .............................. <tExpectedCount>
+  [ 61] joinstr ................................. <"Expected count : " & tExpectedCount>
+  [ 62] pusharglistnoret 1 ...................... <"Expected count : " & tExpectedCount>
+  [ 64] extcall 690 ............................. put "Expected count : " & tExpectedCount
+  [ 67] pushcons 5 .............................. <"Recorded count : ">
+  [ 69] getprop 2224 ............................ <pTimeStamps>
+  [ 72] getobjprop 23 ........................... <pTimeStamps.count>
+  [ 74] joinstr ................................. <"Recorded count : " & pTimeStamps.count>
+  [ 75] pusharglistnoret 1 ...................... <"Recorded count : " & pTimeStamps.count>
+  [ 77] extcall 690 ............................. put "Recorded count : " & pTimeStamps.count
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] setlocal 2
+  [ 84] getlocal 2
+  [ 86] getprop 2224 ............................ <pTimeStamps>
+  [ 89] getobjprop 23 ........................... <pTimeStamps.count>
+  [ 91] lteq
+  [ 92] jmpifz [206] ............................ repeat with i = 1 to pTimeStamps.count
+  [ 95] getprop 2224 ............................ <pTimeStamps>
+  [ 98] getlocal 2 .............................. <i>
+  [100] pusharglist 2 ........................... <pTimeStamps, i>
+  [102] objcall 56 .............................. <pTimeStamps[i]>
+  [104] setlocal 3 .............................. tTime = pTimeStamps[i]
+  [106] getprop 2227 ............................ <pMeasuringStart>
+  [109] getlocal 2 .............................. <i>
+  [111] pushint8 1 .............................. <1>
+  [113] sub ..................................... <i - 1>
+  [114] pushint16 1000 .......................... <1000>
+  [117] getprop 2226 ............................ <pTimeoutsPerSec>
+  [120] div ..................................... <1000 / pTimeoutsPerSec>
+  [121] mul ..................................... <(i - 1) * (1000 / pTimeoutsPerSec)>
+  [122] add ..................................... <pMeasuringStart + ((i - 1) * (1000 / pTimeoutsPerSec))>
+  [123] setlocal 4 .............................. tExpected = pMeasuringStart + ((i - 1) * (1000 / pTimeoutsPerSec))
+  [125] getlocal 3 .............................. <tTime>
+  [127] getlocal 4 .............................. <tExpected>
+  [129] sub ..................................... <tTime - tExpected>
+  [130] setlocal 5 .............................. tLate = tTime - tExpected
+  [132] getlocal 2 .............................. <i>
+  [134] pushint8 1 .............................. <1>
+  [136] gt ...................................... <i > 1>
+  [137] jmpifz [157] ............................ if i > 1 then / else
+  [140] getprop 2224 ............................ <pTimeStamps>
+  [143] getlocal 2 .............................. <i>
+  [145] pushint8 1 .............................. <1>
+  [147] sub ..................................... <i - 1>
+  [148] pusharglist 2 ........................... <pTimeStamps, i - 1>
+  [150] objcall 56 .............................. <pTimeStamps[i - 1]>
+  [152] setlocal 6 .............................. tLastTime = pTimeStamps[i - 1]
+  [154] jmp [162]
+  [157] getprop 2227 ............................ <pMeasuringStart>
+  [160] setlocal 6 .............................. tLastTime = pMeasuringStart
+  [162] pushcons 6 .............................. <"Late : ">
+  [164] getlocal 5 .............................. <tLate>
+  [166] joinstr ................................. <"Late : " & tLate>
+  [167] pushcons 7 .............................. <" ms, skipped : ">
+  [169] joinstr ................................. <"Late : " & tLate & " ms, skipped : ">
+  [170] getlocal 3 .............................. <tTime>
+  [172] getlocal 6 .............................. <tLastTime>
+  [174] sub ..................................... <tTime - tLastTime>
+  [175] pushint16 1000 .......................... <1000>
+  [178] getprop 2226 ............................ <pTimeoutsPerSec>
+  [181] div ..................................... <1000 / pTimeoutsPerSec>
+  [182] div ..................................... <(tTime - tLastTime) / (1000 / pTimeoutsPerSec)>
+  [183] pusharglist 1 ........................... <(tTime - tLastTime) / (1000 / pTimeoutsPerSec)>
+  [185] extcall 768 ............................. <integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec))>
+  [188] pushint8 1 .............................. <1>
+  [190] sub ..................................... <integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec)) - 1>
+  [191] joinstr ................................. <"Late : " & tLate & " ms, skipped : " & integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec)) - 1>
+  [192] pusharglistnoret 1 ...................... <"Late : " & tLate & " ms, skipped : " & integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec)) - 1>
+  [194] extcall 690 ............................. put "Late : " & tLate & " ms, skipped : " & integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec)) - 1
+  [197] pushint8 1
+  [199] getlocal 2
+  [201] add
+  [202] setlocal 2
+  [204] endrepeat [ 84]
+  [206] ret
+end
+
+on getSkipCountAsString me
+  [  0] pushcons 8 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. tOut = EMPTY
+  [  4] getprop 2224 ............................ <pTimeStamps>
+  [  7] getprop 2224 ............................ <pTimeStamps>
+  [ 10] getobjprop 23 ........................... <pTimeStamps.count>
+  [ 12] pusharglist 2 ........................... <pTimeStamps, pTimeStamps.count>
+  [ 14] objcall 56 .............................. <pTimeStamps[pTimeStamps.count]>
+  [ 16] getprop 2227 ............................ <pMeasuringStart>
+  [ 19] sub ..................................... <pTimeStamps[pTimeStamps.count] - pMeasuringStart>
+  [ 20] setlocal 1 .............................. tTotalTime = pTimeStamps[pTimeStamps.count] - pMeasuringStart
+  [ 22] getlocal 1 .............................. <tTotalTime>
+  [ 24] pushint16 1000 .......................... <1000>
+  [ 27] getprop 2226 ............................ <pTimeoutsPerSec>
+  [ 30] div ..................................... <1000 / pTimeoutsPerSec>
+  [ 31] div ..................................... <tTotalTime / (1000 / pTimeoutsPerSec)>
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] sub ..................................... <(tTotalTime / (1000 / pTimeoutsPerSec)) - 1>
+  [ 35] setlocal 2 .............................. tExpectedCount = (tTotalTime / (1000 / pTimeoutsPerSec)) - 1
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] setlocal 3
+  [ 41] getlocal 3
+  [ 43] getprop 2224 ............................ <pTimeStamps>
+  [ 46] getobjprop 23 ........................... <pTimeStamps.count>
+  [ 48] lteq
+  [ 49] jmpifz [161] ............................ repeat with i = 1 to pTimeStamps.count
+  [ 52] getprop 2224 ............................ <pTimeStamps>
+  [ 55] getlocal 3 .............................. <i>
+  [ 57] pusharglist 2 ........................... <pTimeStamps, i>
+  [ 59] objcall 56 .............................. <pTimeStamps[i]>
+  [ 61] setlocal 4 .............................. tTime = pTimeStamps[i]
+  [ 63] getprop 2227 ............................ <pMeasuringStart>
+  [ 66] getlocal 3 .............................. <i>
+  [ 68] pushint8 1 .............................. <1>
+  [ 70] sub ..................................... <i - 1>
+  [ 71] pushint16 1000 .......................... <1000>
+  [ 74] getprop 2226 ............................ <pTimeoutsPerSec>
+  [ 77] div ..................................... <1000 / pTimeoutsPerSec>
+  [ 78] mul ..................................... <(i - 1) * (1000 / pTimeoutsPerSec)>
+  [ 79] add ..................................... <pMeasuringStart + ((i - 1) * (1000 / pTimeoutsPerSec))>
+  [ 80] setlocal 5 .............................. tExpected = pMeasuringStart + ((i - 1) * (1000 / pTimeoutsPerSec))
+  [ 82] getlocal 4 .............................. <tTime>
+  [ 84] getlocal 5 .............................. <tExpected>
+  [ 86] sub ..................................... <tTime - tExpected>
+  [ 87] setlocal 6 .............................. tLate = tTime - tExpected
+  [ 89] getlocal 3 .............................. <i>
+  [ 91] pushint8 1 .............................. <1>
+  [ 93] gt ...................................... <i > 1>
+  [ 94] jmpifz [114] ............................ if i > 1 then / else
+  [ 97] getprop 2224 ............................ <pTimeStamps>
+  [100] getlocal 3 .............................. <i>
+  [102] pushint8 1 .............................. <1>
+  [104] sub ..................................... <i - 1>
+  [105] pusharglist 2 ........................... <pTimeStamps, i - 1>
+  [107] objcall 56 .............................. <pTimeStamps[i - 1]>
+  [109] setlocal 7 .............................. tLastTime = pTimeStamps[i - 1]
+  [111] jmp [119]
+  [114] getprop 2227 ............................ <pMeasuringStart>
+  [117] setlocal 7 .............................. tLastTime = pMeasuringStart
+  [119] getlocal 0 .............................. <tOut>
+  [121] getlocal 4 .............................. <tTime>
+  [123] getlocal 7 .............................. <tLastTime>
+  [125] sub ..................................... <tTime - tLastTime>
+  [126] pushint16 1000 .......................... <1000>
+  [129] getprop 2226 ............................ <pTimeoutsPerSec>
+  [132] div ..................................... <1000 / pTimeoutsPerSec>
+  [133] div ..................................... <(tTime - tLastTime) / (1000 / pTimeoutsPerSec)>
+  [134] pusharglist 1 ........................... <(tTime - tLastTime) / (1000 / pTimeoutsPerSec)>
+  [136] extcall 768 ............................. <integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec))>
+  [139] pushint8 1 .............................. <1>
+  [141] sub ..................................... <integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec)) - 1>
+  [142] joinstr ................................. <tOut & integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec)) - 1>
+  [143] setlocal 0 .............................. tOut = tOut & integer((tTime - tLastTime) / (1000 / pTimeoutsPerSec)) - 1
+  [145] getlocal 0 .............................. <tOut>
+  [147] pushcons 9 .............................. <TAB>
+  [149] joinstr ................................. <tOut & TAB>
+  [150] setlocal 0 .............................. tOut = tOut & TAB
+  [152] pushint8 1
+  [154] getlocal 3
+  [156] add
+  [157] setlocal 3
+  [159] endrepeat [ 41]
+  [161] getlocal 0 .............................. <tOut>
+  [163] pusharglistnoret 1 ...................... <tOut>
+  [165] extcall 26 .............................. return tOut
+  [167] ret
+end

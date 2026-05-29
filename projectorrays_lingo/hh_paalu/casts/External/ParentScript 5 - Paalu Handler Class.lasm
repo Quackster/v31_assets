@@ -1,0 +1,493 @@
+on construct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] pusharglist 2 ........................... <me, 1>
+  [  6] objcall 303 ............................. <me.regMsgList(1)>
+  [  9] pusharglistnoret 1 ...................... <me.regMsgList(1)>
+  [ 11] extcall 12 .............................. return me.regMsgList(1)
+  [ 13] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] pusharglist 2 ........................... <me, 0>
+  [  5] objcall 303 ............................. <me.regMsgList(0)>
+  [  8] pusharglistnoret 1 ...................... <me.regMsgList(0)>
+  [ 10] extcall 12 .............................. return me.regMsgList(0)
+  [ 12] ret
+end
+
+on sendAction me, tActionStr
+  [  0] pushsymb 357 ............................ <#Info>
+  [  3] pusharglist 1 ........................... <#Info>
+  [  5] extcall 356 ............................. <getConnection(#Info)>
+  [  8] setlocal 0 .............................. tConn = getConnection(#Info)
+  [ 10] getlocal 0 .............................. <tConn>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tConn = 0>
+  [ 14] jmpifz [ 22] ............................ if tConn = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 12 .............................. return 0
+  [ 22] getlocal 0 .............................. <tConn>
+  [ 24] pushcons 0 .............................. <"PTM">
+  [ 26] pushsymb 340 ............................ <#integer>
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getparam 1 .............................. <tActionStr>
+  [ 33] pusharglist 2 ........................... <me, tActionStr>
+  [ 35] objcall 358 ............................. <me.getIntActionFromString(tActionStr)>
+  [ 38] pusharglist 2 ........................... <[#integer: me.getIntActionFromString(tActionStr)]>
+  [ 40] pushproplist ............................ <[#integer: me.getIntActionFromString(tActionStr)]>
+  [ 41] pusharglistnoret 3 ...................... <tConn, "PTM", [#integer: me.getIntActionFromString(tActionStr)]>
+  [ 43] objcall 69 .............................. tConn.send("PTM", [#integer: me.getIntActionFromString(tActionStr)])
+  [ 45] ret
+end
+
+on handle_pt_prepare me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 349 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] getlocal 0 .............................. <tConn>
+  [  9] pusharglist 1 ........................... <tConn>
+  [ 11] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 14] pusharglist 1 ........................... <tConn.GetIntFrom()>
+  [ 16] extcall 321 ............................. <string(tConn.GetIntFrom())>
+  [ 19] setlocal 1 .............................. tPl1 = string(tConn.GetIntFrom())
+  [ 21] getlocal 0 .............................. <tConn>
+  [ 23] pusharglist 1 ........................... <tConn>
+  [ 25] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 28] pusharglist 1 ........................... <tConn.GetIntFrom()>
+  [ 30] extcall 321 ............................. <string(tConn.GetIntFrom())>
+  [ 33] setlocal 2 .............................. tPl2 = string(tConn.GetIntFrom())
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglist 1 ........................... <me>
+  [ 39] objcall 141 ............................. <me.getComponent()>
+  [ 41] getlocal 1 .............................. <tPl1>
+  [ 43] getlocal 2 .............................. <tPl2>
+  [ 45] pusharglistnoret 3 ...................... <me.getComponent(), tPl1, tPl2>
+  [ 47] objcall 76 .............................. me.getComponent().prepareGame(tPl1, tPl2)
+  [ 49] ret
+end
+
+on handle_pt_start me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 349 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] getlocal 0 .............................. <tConn>
+  [  9] pusharglist 1 ........................... <tConn>
+  [ 11] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 14] pusharglist 1 ........................... <tConn.GetIntFrom()>
+  [ 16] extcall 321 ............................. <string(tConn.GetIntFrom())>
+  [ 19] setlocal 1 .............................. tPl1 = string(tConn.GetIntFrom())
+  [ 21] getlocal 0 .............................. <tConn>
+  [ 23] pusharglist 1 ........................... <tConn>
+  [ 25] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 28] pusharglist 1 ........................... <tConn.GetIntFrom()>
+  [ 30] extcall 321 ............................. <string(tConn.GetIntFrom())>
+  [ 33] setlocal 2 .............................. tPl2 = string(tConn.GetIntFrom())
+  [ 35] getparam 0 .............................. <me>
+  [ 37] pusharglist 1 ........................... <me>
+  [ 39] objcall 141 ............................. <me.getComponent()>
+  [ 41] getlocal 1 .............................. <tPl1>
+  [ 43] getlocal 2 .............................. <tPl2>
+  [ 45] pusharglistnoret 3 ...................... <me.getComponent(), tPl1, tPl2>
+  [ 47] objcall 77 .............................. me.getComponent().startGame(tPl1, tPl2)
+  [ 49] ret
+end
+
+on handle_pt_status me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 349 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] pushsymb 105 ............................ <#loc>
+  [  9] getlocal 0 .............................. <tConn>
+  [ 11] pusharglist 1 ........................... <tConn>
+  [ 13] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 16] pushsymb 104 ............................ <#bal>
+  [ 18] getlocal 0 .............................. <tConn>
+  [ 20] pusharglist 1 ........................... <tConn>
+  [ 22] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 25] pushsymb 159 ............................ <#act>
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getlocal 0 .............................. <tConn>
+  [ 31] pusharglist 1 ........................... <tConn>
+  [ 33] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 36] pusharglist 2 ........................... <me, tConn.GetIntFrom()>
+  [ 38] objcall 360 ............................. <me.getStringActionFromInt(tConn.GetIntFrom())>
+  [ 41] pushsymb 160 ............................ <#hit>
+  [ 43] getlocal 0 .............................. <tConn>
+  [ 45] pusharglist 1 ........................... <tConn>
+  [ 47] objcall 352 ............................. <tConn.GetBoolFrom()>
+  [ 50] pusharglist 8 ........................... <[#loc: tConn.GetIntFrom(), #bal: tConn.GetIntFrom(), #act: me.getStringActionFromInt(tConn.GetIntFrom()), #hit: tConn.GetBoolFrom()]>
+  [ 52] pushproplist ............................ <[#loc: tConn.GetIntFrom(), #bal: tConn.GetIntFrom(), #act: me.getStringActionFromInt(tConn.GetIntFrom()), #hit: tConn.GetBoolFrom()]>
+  [ 53] setlocal 1 .............................. tPl1 = [#loc: tConn.GetIntFrom(), #bal: tConn.GetIntFrom(), #act: me.getStringActionFromInt(tConn.GetIntFrom()), #hit: tConn.GetBoolFrom()]
+  [ 55] pushsymb 105 ............................ <#loc>
+  [ 57] getlocal 0 .............................. <tConn>
+  [ 59] pusharglist 1 ........................... <tConn>
+  [ 61] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 64] pushsymb 104 ............................ <#bal>
+  [ 66] getlocal 0 .............................. <tConn>
+  [ 68] pusharglist 1 ........................... <tConn>
+  [ 70] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 73] pushsymb 159 ............................ <#act>
+  [ 75] getparam 0 .............................. <me>
+  [ 77] getlocal 0 .............................. <tConn>
+  [ 79] pusharglist 1 ........................... <tConn>
+  [ 81] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 84] pusharglist 2 ........................... <me, tConn.GetIntFrom()>
+  [ 86] objcall 360 ............................. <me.getStringActionFromInt(tConn.GetIntFrom())>
+  [ 89] pushsymb 160 ............................ <#hit>
+  [ 91] getlocal 0 .............................. <tConn>
+  [ 93] pusharglist 1 ........................... <tConn>
+  [ 95] objcall 352 ............................. <tConn.GetBoolFrom()>
+  [ 98] pusharglist 8 ........................... <[#loc: tConn.GetIntFrom(), #bal: tConn.GetIntFrom(), #act: me.getStringActionFromInt(tConn.GetIntFrom()), #hit: tConn.GetBoolFrom()]>
+  [100] pushproplist ............................ <[#loc: tConn.GetIntFrom(), #bal: tConn.GetIntFrom(), #act: me.getStringActionFromInt(tConn.GetIntFrom()), #hit: tConn.GetBoolFrom()]>
+  [101] setlocal 2 .............................. tPl2 = [#loc: tConn.GetIntFrom(), #bal: tConn.GetIntFrom(), #act: me.getStringActionFromInt(tConn.GetIntFrom()), #hit: tConn.GetBoolFrom()]
+  [103] getparam 0 .............................. <me>
+  [105] pusharglist 1 ........................... <me>
+  [107] objcall 141 ............................. <me.getComponent()>
+  [109] getlocal 1 .............................. <tPl1>
+  [111] getlocal 2 .............................. <tPl2>
+  [113] pusharglistnoret 3 ...................... <me.getComponent(), tPl1, tPl2>
+  [115] objcall 78 .............................. me.getComponent().updateGame(tPl1, tPl2)
+  [117] ret
+end
+
+on handle_pt_win me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 349 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] getlocal 0 .............................. <tConn>
+  [  9] pusharglist 1 ........................... <tConn>
+  [ 11] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 14] setlocal 1 .............................. tResult = tConn.GetIntFrom()
+  [ 16] getlocal 1 .............................. <tResult>
+  [ 18] peek 0 .................................. case tResult of
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] eq
+  [ 23] jmpifz [ 41] ............................ (case) 1:
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pusharglist 1 ........................... <me>
+  [ 30] objcall 141 ............................. <me.getComponent()>
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] pusharglistnoret 2 ...................... <me.getComponent(), 1>
+  [ 36] objcall 80 .............................. me.getComponent().endGame(1)
+  [ 38] jmp [ 83]
+  [ 41] peek 0
+  [ 43] pushzero ................................ <0>
+  [ 44] eq
+  [ 45] jmpifz [ 63] ............................ (case) 0:
+  [ 48] getparam 0 .............................. <me>
+  [ 50] pusharglist 1 ........................... <me>
+  [ 52] objcall 141 ............................. <me.getComponent()>
+  [ 54] pushsymb 126 ............................ <#both>
+  [ 56] pusharglistnoret 2 ...................... <me.getComponent(), #both>
+  [ 58] objcall 80 .............................. me.getComponent().endGame(#both)
+  [ 60] jmp [ 83]
+  [ 63] peek 0
+  [ 65] pushint8 1 .............................. <1>
+  [ 67] inv ..................................... <-1>
+  [ 68] eq
+  [ 69] jmpifz [ 83] ............................ (case) (-1):
+  [ 72] getparam 0 .............................. <me>
+  [ 74] pusharglist 1 ........................... <me>
+  [ 76] objcall 141 ............................. <me.getComponent()>
+  [ 78] pushzero ................................ <0>
+  [ 79] pusharglistnoret 2 ...................... <me.getComponent(), 0>
+  [ 81] objcall 80 .............................. me.getComponent().endGame(0)
+  [ 83] pop 1 ................................... end case
+  [ 85] pushzero ................................ <0>
+  [ 86] pusharglistnoret 1 ...................... <0>
+  [ 88] extcall 12 .............................. return 0
+  [ 90] ret
+end
+
+on handle_pt_timeout me, tMsg
+  [  0] getparam 1 .............................. <tMsg>
+  [  2] getobjprop 349 .......................... <tMsg.connection>
+  [  5] setlocal 0 .............................. tConn = tMsg.connection
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglist 1 ........................... <me>
+  [ 11] objcall 141 ............................. <me.getComponent()>
+  [ 13] getlocal 0 .............................. <tConn>
+  [ 15] pusharglist 1 ........................... <tConn>
+  [ 17] objcall 350 ............................. <tConn.GetIntFrom()>
+  [ 20] pusharglistnoret 2 ...................... <me.getComponent(), tConn.GetIntFrom()>
+  [ 22] objcall 79 .............................. me.getComponent().timeout(tConn.GetIntFrom())
+  [ 24] ret
+end
+
+on handle_pt_end me, tMsg
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 141 ............................. <me.getComponent()>
+  [  6] pusharglistnoret 1 ...................... <me.getComponent()>
+  [  8] objcall 81 .............................. me.getComponent().resetGame()
+  [ 10] ret
+end
+
+on getStringActionFromInt me, tInt
+  [  0] getparam 1 .............................. <tInt>
+  [  2] peek 0 .................................. case tInt of
+  [  4] pushzero ................................ <0>
+  [  5] eq
+  [  6] jmpifz [ 20] ............................ (case) 0:
+  [  9] pop 1
+  [ 11] pushcons 1 .............................. <"-">
+  [ 13] pusharglistnoret 1 ...................... <"-">
+  [ 15] extcall 12 .............................. return "-"
+  [ 17] jmp [169]
+  [ 20] peek 0
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] eq
+  [ 25] jmpifz [ 39] ............................ (case) 1:
+  [ 28] pop 1
+  [ 30] pushcons 2 .............................. <"A">
+  [ 32] pusharglistnoret 1 ...................... <"A">
+  [ 34] extcall 12 .............................. return "A"
+  [ 36] jmp [169]
+  [ 39] peek 0
+  [ 41] pushint8 2 .............................. <2>
+  [ 43] eq
+  [ 44] jmpifz [ 58] ............................ (case) 2:
+  [ 47] pop 1
+  [ 49] pushcons 3 .............................. <"D">
+  [ 51] pusharglistnoret 1 ...................... <"D">
+  [ 53] extcall 12 .............................. return "D"
+  [ 55] jmp [169]
+  [ 58] peek 0
+  [ 60] pushint8 3 .............................. <3>
+  [ 62] eq
+  [ 63] jmpifz [ 77] ............................ (case) 3:
+  [ 66] pop 1
+  [ 68] pushcons 4 .............................. <"W">
+  [ 70] pusharglistnoret 1 ...................... <"W">
+  [ 72] extcall 12 .............................. return "W"
+  [ 74] jmp [169]
+  [ 77] peek 0
+  [ 79] pushint8 4 .............................. <4>
+  [ 81] eq
+  [ 82] jmpifz [ 96] ............................ (case) 4:
+  [ 85] pop 1
+  [ 87] pushcons 5 .............................. <"E">
+  [ 89] pusharglistnoret 1 ...................... <"E">
+  [ 91] extcall 12 .............................. return "E"
+  [ 93] jmp [169]
+  [ 96] peek 0
+  [ 98] pushint8 5 .............................. <5>
+  [100] eq
+  [101] jmpifz [115] ............................ (case) 5:
+  [104] pop 1
+  [106] pushcons 6 .............................. <"X">
+  [108] pusharglistnoret 1 ...................... <"X">
+  [110] extcall 12 .............................. return "X"
+  [112] jmp [169]
+  [115] peek 0
+  [117] pushint8 6 .............................. <6>
+  [119] eq
+  [120] jmpifz [134] ............................ (case) 6:
+  [123] pop 1
+  [125] pushcons 7 .............................. <"S">
+  [127] pusharglistnoret 1 ...................... <"S">
+  [129] extcall 12 .............................. return "S"
+  [131] jmp [169]
+  [134] peek 0
+  [136] pushint8 7 .............................. <7>
+  [138] eq
+  [139] jmpifz [153] ............................ (case) 7:
+  [142] pop 1
+  [144] pushcons 8 .............................. <"0">
+  [146] pusharglistnoret 1 ...................... <"0">
+  [148] extcall 12 .............................. return "0"
+  [150] jmp [169]
+  [153] peek 0
+  [155] pushint8 8 .............................. <8>
+  [157] eq
+  [158] jmpifz [169] ............................ (case) 8:
+  [161] pop 1
+  [163] pushcons 9 .............................. <"Q">
+  [165] pusharglistnoret 1 ...................... <"Q">
+  [167] extcall 12 .............................. return "Q"
+  [169] pop 1 ................................... end case
+  [171] pushcons 1 .............................. <"-">
+  [173] pusharglistnoret 1 ...................... <"-">
+  [175] extcall 12 .............................. return "-"
+  [177] ret
+end
+
+on getIntActionFromString me, tStr
+  [  0] getparam 1 .............................. <tStr>
+  [  2] peek 0 .................................. case tStr of
+  [  4] pushcons 1 .............................. <"-">
+  [  6] eq
+  [  7] jmpifz [ 20] ............................ (case) "-":
+  [ 10] pop 1
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 1 ...................... <0>
+  [ 15] extcall 12 .............................. return 0
+  [ 17] jmp [169]
+  [ 20] peek 0
+  [ 22] pushcons 2 .............................. <"A">
+  [ 24] eq
+  [ 25] jmpifz [ 39] ............................ (case) "A":
+  [ 28] pop 1
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglistnoret 1 ...................... <1>
+  [ 34] extcall 12 .............................. return 1
+  [ 36] jmp [169]
+  [ 39] peek 0
+  [ 41] pushcons 3 .............................. <"D">
+  [ 43] eq
+  [ 44] jmpifz [ 58] ............................ (case) "D":
+  [ 47] pop 1
+  [ 49] pushint8 2 .............................. <2>
+  [ 51] pusharglistnoret 1 ...................... <2>
+  [ 53] extcall 12 .............................. return 2
+  [ 55] jmp [169]
+  [ 58] peek 0
+  [ 60] pushcons 4 .............................. <"W">
+  [ 62] eq
+  [ 63] jmpifz [ 77] ............................ (case) "W":
+  [ 66] pop 1
+  [ 68] pushint8 3 .............................. <3>
+  [ 70] pusharglistnoret 1 ...................... <3>
+  [ 72] extcall 12 .............................. return 3
+  [ 74] jmp [169]
+  [ 77] peek 0
+  [ 79] pushcons 5 .............................. <"E">
+  [ 81] eq
+  [ 82] jmpifz [ 96] ............................ (case) "E":
+  [ 85] pop 1
+  [ 87] pushint8 4 .............................. <4>
+  [ 89] pusharglistnoret 1 ...................... <4>
+  [ 91] extcall 12 .............................. return 4
+  [ 93] jmp [169]
+  [ 96] peek 0
+  [ 98] pushcons 6 .............................. <"X">
+  [100] eq
+  [101] jmpifz [115] ............................ (case) "X":
+  [104] pop 1
+  [106] pushint8 5 .............................. <5>
+  [108] pusharglistnoret 1 ...................... <5>
+  [110] extcall 12 .............................. return 5
+  [112] jmp [169]
+  [115] peek 0
+  [117] pushcons 7 .............................. <"S">
+  [119] eq
+  [120] jmpifz [134] ............................ (case) "S":
+  [123] pop 1
+  [125] pushint8 6 .............................. <6>
+  [127] pusharglistnoret 1 ...................... <6>
+  [129] extcall 12 .............................. return 6
+  [131] jmp [169]
+  [134] peek 0
+  [136] pushcons 8 .............................. <"0">
+  [138] eq
+  [139] jmpifz [153] ............................ (case) "0":
+  [142] pop 1
+  [144] pushint8 7 .............................. <7>
+  [146] pusharglistnoret 1 ...................... <7>
+  [148] extcall 12 .............................. return 7
+  [150] jmp [169]
+  [153] peek 0
+  [155] pushcons 9 .............................. <"Q">
+  [157] eq
+  [158] jmpifz [169] ............................ (case) "Q":
+  [161] pop 1
+  [163] pushint8 8 .............................. <8>
+  [165] pusharglistnoret 1 ...................... <8>
+  [167] extcall 12 .............................. return 8
+  [169] pop 1 ................................... end case
+  [171] pushzero ................................ <0>
+  [172] pusharglistnoret 1 ...................... <0>
+  [174] extcall 12 .............................. return 0
+  [176] ret
+end
+
+on regMsgList me, tBool
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. tMsgs = [:]
+  [  5] getlocal 0 .............................. <tMsgs>
+  [  7] pushint8 114 ............................ <114>
+  [  9] pushsymb 132 ............................ <#handle_pt_start>
+  [ 11] pusharglistnoret 3 ...................... <tMsgs, 114, #handle_pt_start>
+  [ 13] objcall 312 ............................. tMsgs.setaProp(114, #handle_pt_start)
+  [ 16] getlocal 0 .............................. <tMsgs>
+  [ 18] pushint8 115 ............................ <115>
+  [ 20] pushsymb 131 ............................ <#handle_pt_prepare>
+  [ 22] pusharglistnoret 3 ...................... <tMsgs, 115, #handle_pt_prepare>
+  [ 24] objcall 312 ............................. tMsgs.setaProp(115, #handle_pt_prepare)
+  [ 27] getlocal 0 .............................. <tMsgs>
+  [ 29] pushint8 116 ............................ <116>
+  [ 31] pushsymb 137 ............................ <#handle_pt_end>
+  [ 33] pusharglistnoret 3 ...................... <tMsgs, 116, #handle_pt_end>
+  [ 35] objcall 312 ............................. tMsgs.setaProp(116, #handle_pt_end)
+  [ 38] getlocal 0 .............................. <tMsgs>
+  [ 40] pushint8 117 ............................ <117>
+  [ 42] pushsymb 136 ............................ <#handle_pt_timeout>
+  [ 44] pusharglistnoret 3 ...................... <tMsgs, 117, #handle_pt_timeout>
+  [ 46] objcall 312 ............................. tMsgs.setaProp(117, #handle_pt_timeout)
+  [ 49] getlocal 0 .............................. <tMsgs>
+  [ 51] pushint8 118 ............................ <118>
+  [ 53] pushsymb 133 ............................ <#handle_pt_status>
+  [ 55] pusharglistnoret 3 ...................... <tMsgs, 118, #handle_pt_status>
+  [ 57] objcall 312 ............................. tMsgs.setaProp(118, #handle_pt_status)
+  [ 60] getlocal 0 .............................. <tMsgs>
+  [ 62] pushint8 119 ............................ <119>
+  [ 64] pushsymb 134 ............................ <#handle_pt_win>
+  [ 66] pusharglistnoret 3 ...................... <tMsgs, 119, #handle_pt_win>
+  [ 68] objcall 312 ............................. tMsgs.setaProp(119, #handle_pt_win)
+  [ 71] pusharglist 0 ........................... <[:]>
+  [ 73] pushproplist ............................ <[:]>
+  [ 74] setlocal 1 .............................. tCmds = [:]
+  [ 76] getlocal 1 .............................. <tCmds>
+  [ 78] pushcons 0 .............................. <"PTM">
+  [ 80] pushint8 114 ............................ <114>
+  [ 82] pusharglistnoret 3 ...................... <tCmds, "PTM", 114>
+  [ 84] objcall 312 ............................. tCmds.setaProp("PTM", 114)
+  [ 87] getparam 1 .............................. <tBool>
+  [ 89] jmpifz [135] ............................ if tBool then / else
+  [ 92] pushcons 10 ............................. <"connection.room.id">
+  [ 94] pusharglist 1 ........................... <"connection.room.id">
+  [ 96] extcall 309 ............................. <getVariable("connection.room.id")>
+  [ 99] getparam 0 .............................. <me>
+  [101] pusharglist 1 ........................... <me>
+  [103] objcall 28 .............................. <me.getID()>
+  [105] getlocal 0 .............................. <tMsgs>
+  [107] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tMsgs>
+  [109] extcall 308 ............................. registerListener(getVariable("connection.room.id"), me.getID(), tMsgs)
+  [112] pushcons 10 ............................. <"connection.room.id">
+  [114] pusharglist 1 ........................... <"connection.room.id">
+  [116] extcall 309 ............................. <getVariable("connection.room.id")>
+  [119] getparam 0 .............................. <me>
+  [121] pusharglist 1 ........................... <me>
+  [123] objcall 28 .............................. <me.getID()>
+  [125] getlocal 1 .............................. <tCmds>
+  [127] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tCmds>
+  [129] extcall 314 ............................. registerCommands(getVariable("connection.room.id"), me.getID(), tCmds)
+  [132] jmp [175]
+  [135] pushcons 10 ............................. <"connection.room.id">
+  [137] pusharglist 1 ........................... <"connection.room.id">
+  [139] extcall 309 ............................. <getVariable("connection.room.id")>
+  [142] getparam 0 .............................. <me>
+  [144] pusharglist 1 ........................... <me>
+  [146] objcall 28 .............................. <me.getID()>
+  [148] getlocal 0 .............................. <tMsgs>
+  [150] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tMsgs>
+  [152] extcall 310 ............................. unregisterListener(getVariable("connection.room.id"), me.getID(), tMsgs)
+  [155] pushcons 10 ............................. <"connection.room.id">
+  [157] pusharglist 1 ........................... <"connection.room.id">
+  [159] extcall 309 ............................. <getVariable("connection.room.id")>
+  [162] getparam 0 .............................. <me>
+  [164] pusharglist 1 ........................... <me>
+  [166] objcall 28 .............................. <me.getID()>
+  [168] getlocal 1 .............................. <tCmds>
+  [170] pusharglistnoret 3 ...................... <getVariable("connection.room.id"), me.getID(), tCmds>
+  [172] extcall 315 ............................. unregisterCommands(getVariable("connection.room.id"), me.getID(), tCmds)
+  [175] pushint8 1 .............................. <1>
+  [177] pusharglistnoret 1 ...................... <1>
+  [179] extcall 12 .............................. return 1
+  [181] ret
+end

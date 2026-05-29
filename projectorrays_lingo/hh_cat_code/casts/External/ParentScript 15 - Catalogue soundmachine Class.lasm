@@ -1,0 +1,413 @@
+property pSoundPackagePreviewPrefix, pPlayTimeoutMillis, pLastPlayTime
+
+on construct me
+  [  0] pushcons 0 .............................. <"sound_set_preview_">
+  [  2] setprop 765 ............................. pSoundPackagePreviewPrefix = "sound_set_preview_"
+  [  5] pushint16 1000 .......................... <1000>
+  [  8] setprop 766 ............................. pPlayTimeoutMillis = 1000
+  [ 11] pushzero ................................ <0>
+  [ 12] setprop 767 ............................. pLastPlayTime = 0
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] pusharglistnoret 1 ...................... <1>
+  [ 19] extcall 49 .............................. return 1
+  [ 21] ret
+end
+
+on deconstruct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 49 .............................. return 1
+  [  6] ret
+end
+
+on define me, tPageProps
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 768 ............................ <#hidden>
+  [  5] pusharglistnoret 2 ...................... <me, #hidden>
+  [  7] objcall 761 ............................. me.setPreviewState(#hidden)
+  [ 10] ret
+end
+
+on setPreviewState me, tstate
+  [  0] pushsymb 323 ............................ <#catalogue>
+  [  3] pusharglist 1 ........................... <#catalogue>
+  [  5] extcall 137 ............................. <getThread(#catalogue)>
+  [  7] pusharglist 1 ........................... <getThread(#catalogue)>
+  [  9] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [ 11] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [ 13] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [ 15] setlocal 0 .............................. tWindowObj = getThread(#catalogue).getInterface().getCatalogWindow()
+  [ 17] getlocal 0 .............................. <tWindowObj>
+  [ 19] not ..................................... <not tWindowObj>
+  [ 20] jmpifz [ 46] ............................ if not tWindowObj then
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] extcall 109 ............................. <VOID>
+  [ 27] setlocal 0 .............................. tWindowObj = VOID
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pushcons 1 .............................. <"Couldn't access catalogue window!">
+  [ 33] pushsymb 761 ............................ <#setPreviewState>
+  [ 36] pushsymb 51 ............................. <#major>
+  [ 38] pusharglist 4 ........................... <me, "Couldn't access catalogue window!", #setPreviewState, #major>
+  [ 40] extcall 50 .............................. <error(me, "Couldn't access catalogue window!", #setPreviewState, #major)>
+  [ 42] pusharglistnoret 1 ...................... <error(me, "Couldn't access catalogue window!", #setPreviewState, #major)>
+  [ 44] extcall 49 .............................. return error(me, "Couldn't access catalogue window!", #setPreviewState, #major)
+  [ 46] pushcons 2 .............................. <"play_preview_text">
+  [ 48] setlocal 1 .............................. tPreviewTextElem = "play_preview_text"
+  [ 50] pushcons 3 .............................. <"play_preview_icon">
+  [ 52] setlocal 2 .............................. tPreviewIconElem = "play_preview_icon"
+  [ 54] getlocal 0 .............................. <tWindowObj>
+  [ 56] getlocal 1 .............................. <tPreviewTextElem>
+  [ 58] pusharglist 2 ........................... <tWindowObj, tPreviewTextElem>
+  [ 60] objcall 123 ............................. <tWindowObj.elementExists(tPreviewTextElem)>
+  [ 62] not ..................................... <not tWindowObj.elementExists(tPreviewTextElem)>
+  [ 63] jmpifz [ 71] ............................ if not tWindowObj.elementExists(tPreviewTextElem) then
+  [ 66] pushzero ................................ <0>
+  [ 67] pusharglistnoret 1 ...................... <0>
+  [ 69] extcall 49 .............................. return 0
+  [ 71] getlocal 0 .............................. <tWindowObj>
+  [ 73] getlocal 2 .............................. <tPreviewIconElem>
+  [ 75] pusharglist 2 ........................... <tWindowObj, tPreviewIconElem>
+  [ 77] objcall 123 ............................. <tWindowObj.elementExists(tPreviewIconElem)>
+  [ 79] not ..................................... <not tWindowObj.elementExists(tPreviewIconElem)>
+  [ 80] jmpifz [ 88] ............................ if not tWindowObj.elementExists(tPreviewIconElem) then
+  [ 83] pushzero ................................ <0>
+  [ 84] pusharglistnoret 1 ...................... <0>
+  [ 86] extcall 49 .............................. return 0
+  [ 88] getparam 1 .............................. <tstate>
+  [ 90] pusharglist 1 ........................... <tstate>
+  [ 92] extcall 95 .............................. <voidp(tstate)>
+  [ 94] jmpifz [108] ............................ if voidp(tstate) then
+  [ 97] getparam 1 .............................. <tstate>
+  [ 99] pushsymb 768 ............................ <#hidden>
+  [102] eq ...................................... <tstate = #hidden>
+  [103] pusharglistnoret 1 ...................... <tstate = #hidden>
+  [105] extcall 769 ............................. then(tstate = #hidden)
+  [108] getlocal 0 .............................. <tWindowObj>
+  [110] getlocal 1 .............................. <tPreviewTextElem>
+  [112] pusharglist 2 ........................... <tWindowObj, tPreviewTextElem>
+  [114] objcall 114 ............................. <tWindowObj.getElement(tPreviewTextElem)>
+  [116] setlocal 3 .............................. tTextElem = tWindowObj.getElement(tPreviewTextElem)
+  [118] getlocal 0 .............................. <tWindowObj>
+  [120] getlocal 2 .............................. <tPreviewIconElem>
+  [122] pusharglist 2 ........................... <tWindowObj, tPreviewIconElem>
+  [124] objcall 114 ............................. <tWindowObj.getElement(tPreviewIconElem)>
+  [126] setlocal 4 .............................. tIconElem = tWindowObj.getElement(tPreviewIconElem)
+  [128] getparam 1 .............................. <tstate>
+  [130] peek 0 .................................. case tstate of
+  [132] pushsymb 768 ............................ <#hidden>
+  [135] eq
+  [136] jmpifz [160] ............................ (case) #hidden:
+  [139] getlocal 3 .............................. <tTextElem>
+  [141] pushsymb 173 ............................ <#visible>
+  [143] pushzero ................................ <0>
+  [144] pusharglistnoret 3 ...................... <tTextElem, #visible, 0>
+  [146] objcall 120 ............................. tTextElem.setProperty(#visible, 0)
+  [148] getlocal 4 .............................. <tIconElem>
+  [150] pushsymb 173 ............................ <#visible>
+  [152] pushzero ................................ <0>
+  [153] pusharglistnoret 3 ...................... <tIconElem, #visible, 0>
+  [155] objcall 120 ............................. tIconElem.setProperty(#visible, 0)
+  [157] jmp [265]
+  [160] peek 0
+  [162] pushsymb 770 ............................ <#download>
+  [165] eq
+  [166] jmpifz [214] ............................ (case) #download:
+  [169] getlocal 3 .............................. <tTextElem>
+  [171] pushsymb 173 ............................ <#visible>
+  [173] pushint8 1 .............................. <1>
+  [175] pusharglistnoret 3 ...................... <tTextElem, #visible, 1>
+  [177] objcall 120 ............................. tTextElem.setProperty(#visible, 1)
+  [179] getlocal 3 .............................. <tTextElem>
+  [181] pushcons 4 .............................. <"preview_downloading">
+  [183] pusharglist 1 ........................... <"preview_downloading">
+  [185] extcall 45 .............................. <getText("preview_downloading")>
+  [187] pusharglistnoret 2 ...................... <tTextElem, getText("preview_downloading")>
+  [189] objcall 115 ............................. tTextElem.setText(getText("preview_downloading"))
+  [191] getlocal 4 .............................. <tIconElem>
+  [193] pushsymb 173 ............................ <#visible>
+  [195] pushint8 1 .............................. <1>
+  [197] pusharglistnoret 3 ...................... <tIconElem, #visible, 1>
+  [199] objcall 120 ............................. tIconElem.setProperty(#visible, 1)
+  [201] getlocal 4 .............................. <tIconElem>
+  [203] pushsymb 124 ............................ <#blend>
+  [205] pushint8 50 ............................. <50>
+  [207] pusharglistnoret 3 ...................... <tIconElem, #blend, 50>
+  [209] objcall 120 ............................. tIconElem.setProperty(#blend, 50)
+  [211] jmp [265]
+  [214] peek 0
+  [216] pushsymb 771 ............................ <#playable>
+  [219] eq
+  [220] jmpifz [265] ............................ (case) #playable:
+  [223] getlocal 3 .............................. <tTextElem>
+  [225] pushsymb 173 ............................ <#visible>
+  [227] pushint8 1 .............................. <1>
+  [229] pusharglistnoret 3 ...................... <tTextElem, #visible, 1>
+  [231] objcall 120 ............................. tTextElem.setProperty(#visible, 1)
+  [233] getlocal 3 .............................. <tTextElem>
+  [235] pushcons 5 .............................. <"play_preview">
+  [237] pusharglist 1 ........................... <"play_preview">
+  [239] extcall 45 .............................. <getText("play_preview")>
+  [241] pusharglistnoret 2 ...................... <tTextElem, getText("play_preview")>
+  [243] objcall 115 ............................. tTextElem.setText(getText("play_preview"))
+  [245] getlocal 4 .............................. <tIconElem>
+  [247] pushsymb 173 ............................ <#visible>
+  [249] pushint8 1 .............................. <1>
+  [251] pusharglistnoret 3 ...................... <tIconElem, #visible, 1>
+  [253] objcall 120 ............................. tIconElem.setProperty(#visible, 1)
+  [255] getlocal 4 .............................. <tIconElem>
+  [257] pushsymb 124 ............................ <#blend>
+  [259] pushint8 100 ............................ <100>
+  [261] pusharglistnoret 3 ...................... <tIconElem, #blend, 100>
+  [263] objcall 120 ............................. tIconElem.setProperty(#blend, 100)
+  [265] pop 1 ................................... end case
+  [267] ret
+end
+
+on prepareItemPreview me, tItem
+  [  0] getparam 1 .............................. <tItem>
+  [  2] pushsymb 266 ............................ <#class>
+  [  5] pusharglist 2 ........................... <tItem, #class>
+  [  7] objcall 85 .............................. <tItem[#class]>
+  [  9] setlocal 0 .............................. tSoundSetClass = tItem[#class]
+  [ 11] getmovieprop 177 ........................ <the itemDelimiter>
+  [ 13] setlocal 1 .............................. tDelim = the itemDelimiter
+  [ 15] pushcons 6 .............................. <"_">
+  [ 17] setmovieprop 177 ........................ the itemDelimiter = "_"
+  [ 19] getlocal 0 .............................. <tSoundSetClass>
+  [ 21] pushsymb 178 ............................ <#item>
+  [ 23] pushint8 3 .............................. <3>
+  [ 25] pusharglist 3 ........................... <tSoundSetClass, #item, 3>
+  [ 27] objcall 179 ............................. <tSoundSetClass.item[3]>
+  [ 29] setlocal 2 .............................. tSoundSetNo = tSoundSetClass.item[3]
+  [ 31] getlocal 1 .............................. <tDelim>
+  [ 33] setmovieprop 177 ........................ the itemDelimiter = tDelim
+  [ 35] getprop 765 ............................. <pSoundPackagePreviewPrefix>
+  [ 38] getlocal 2 .............................. <tSoundSetNo>
+  [ 40] joinstr ................................. <pSoundPackagePreviewPrefix & tSoundSetNo>
+  [ 41] setlocal 3 .............................. tPreviewPackage = pSoundPackagePreviewPrefix & tSoundSetNo
+  [ 43] getlocal 3 .............................. <tPreviewPackage>
+  [ 45] pusharglist 1 ........................... <tPreviewPackage>
+  [ 47] extcall 107 ............................. <memberExists(tPreviewPackage)>
+  [ 49] not ..................................... <not memberExists(tPreviewPackage)>
+  [ 50] jmpifz [143] ............................ if not memberExists(tPreviewPackage) then / else
+  [ 53] pushsymb 394 ............................ <#dynamicdownloader>
+  [ 56] pusharglist 1 ........................... <#dynamicdownloader>
+  [ 58] extcall 135 ............................. <threadExists(#dynamicdownloader)>
+  [ 60] jmpifz [113] ............................ if threadExists(#dynamicdownloader) then / else
+  [ 63] pushcons 7 .............................. <"sound_set_">
+  [ 65] getlocal 2 .............................. <tSoundSetNo>
+  [ 67] joinstr ................................. <"sound_set_" & tSoundSetNo>
+  [ 68] setlocal 4 .............................. tParentId = "sound_set_" & tSoundSetNo
+  [ 70] pushsymb 394 ............................ <#dynamicdownloader>
+  [ 73] pusharglist 1 ........................... <#dynamicdownloader>
+  [ 75] extcall 137 ............................. <getThread(#dynamicdownloader)>
+  [ 77] pusharglist 1 ........................... <getThread(#dynamicdownloader)>
+  [ 79] objcall 138 ............................. <getThread(#dynamicdownloader).getComponent()>
+  [ 81] getlocal 3 .............................. <tPreviewPackage>
+  [ 83] pushsymb 776 ............................ <#sound>
+  [ 86] getparam 0 .............................. <me>
+  [ 88] pusharglist 1 ........................... <me>
+  [ 90] objcall 64 .............................. <me.getID()>
+  [ 92] pushsymb 763 ............................ <#soundDownloadCompleted>
+  [ 95] pusharglist 0 ........................... <>
+  [ 97] extcall 109 ............................. <VOID>
+  [ 99] pusharglist 0 ........................... <>
+  [101] extcall 109 ............................. <VOID>
+  [103] getlocal 4 .............................. <tParentId>
+  [105] pusharglistnoret 8 ...................... <getThread(#dynamicdownloader).getComponent(), tPreviewPackage, #sound, me.getID(), #soundDownloadCompleted, VOID, VOID, tParentId>
+  [107] objcall 398 ............................. getThread(#dynamicdownloader).getComponent().downloadCastDynamically(tPreviewPackage, #sound, me.getID(), #soundDownloadCompleted, VOID, VOID, tParentId)
+  [110] jmp [130]
+  [113] getparam 0 .............................. <me>
+  [115] pushcons 8 .............................. <"Dynamic downloader does not exist, cannot download sound.">
+  [117] pushsymb 777 ............................ <#startSampleDownload>
+  [120] pushsymb 51 ............................. <#major>
+  [122] pusharglist 4 ........................... <me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major>
+  [124] extcall 50 .............................. <error(me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major)>
+  [126] pusharglistnoret 1 ...................... <error(me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major)>
+  [128] extcall 49 .............................. return error(me, "Dynamic downloader does not exist, cannot download sound.", #startSampleDownload, #major)
+  [130] getparam 0 .............................. <me>
+  [132] pushsymb 770 ............................ <#download>
+  [135] pusharglistnoret 2 ...................... <me, #download>
+  [137] objcall 761 ............................. me.setPreviewState(#download)
+  [140] jmp [153]
+  [143] getparam 0 .............................. <me>
+  [145] pushsymb 771 ............................ <#playable>
+  [148] pusharglistnoret 2 ...................... <me, #playable>
+  [150] objcall 761 ............................. me.setPreviewState(#playable)
+  [153] ret
+end
+
+on soundDownloadCompleted me, tPreviewPackage
+  [  0] pushsymb 323 ............................ <#catalogue>
+  [  3] pusharglist 1 ........................... <#catalogue>
+  [  5] extcall 137 ............................. <getThread(#catalogue)>
+  [  7] setlocal 0 .............................. tThread = getThread(#catalogue)
+  [  9] getlocal 0 .............................. <tThread>
+  [ 11] pusharglist 1 ........................... <tThread>
+  [ 13] objcall 140 ............................. <tThread.getInterface()>
+  [ 15] setlocal 1 .............................. tCatInterface = tThread.getInterface()
+  [ 17] getlocal 1 .............................. <tCatInterface>
+  [ 19] pusharglist 1 ........................... <tCatInterface>
+  [ 21] objcall 6 ............................... <tCatInterface.getSelectedProduct()>
+  [ 23] setlocal 2 .............................. tSelectedProduct = tCatInterface.getSelectedProduct()
+  [ 25] getlocal 2 .............................. <tSelectedProduct>
+  [ 27] pusharglist 1 ........................... <tSelectedProduct>
+  [ 29] extcall 95 .............................. <voidp(tSelectedProduct)>
+  [ 31] jmpifz [ 39] ............................ if voidp(tSelectedProduct) then
+  [ 34] pushzero ................................ <0>
+  [ 35] pusharglistnoret 1 ...................... <0>
+  [ 37] extcall 49 .............................. return 0
+  [ 39] getmovieprop 177 ........................ <the itemDelimiter>
+  [ 41] setlocal 3 .............................. tDelim = the itemDelimiter
+  [ 43] pushcons 6 .............................. <"_">
+  [ 45] setmovieprop 177 ........................ the itemDelimiter = "_"
+  [ 47] getlocal 2 .............................. <tSelectedProduct>
+  [ 49] pushsymb 266 ............................ <#class>
+  [ 52] pusharglist 2 ........................... <tSelectedProduct, #class>
+  [ 54] objcall 85 .............................. <tSelectedProduct[#class]>
+  [ 56] pushsymb 178 ............................ <#item>
+  [ 58] pushint8 3 .............................. <3>
+  [ 60] pusharglist 3 ........................... <tSelectedProduct[#class], #item, 3>
+  [ 62] objcall 179 ............................. <tSelectedProduct[#class].item[3]>
+  [ 64] setlocal 4 .............................. tSelectedProductPreviewNo = tSelectedProduct[#class].item[3]
+  [ 66] getparam 1 .............................. <tPreviewPackage>
+  [ 68] pushsymb 178 ............................ <#item>
+  [ 70] pushint8 4 .............................. <4>
+  [ 72] pusharglist 3 ........................... <tPreviewPackage, #item, 4>
+  [ 74] objcall 179 ............................. <tPreviewPackage.item[4]>
+  [ 76] setlocal 5 .............................. tPreviewPackageNo = tPreviewPackage.item[4]
+  [ 78] getlocal 3 .............................. <tDelim>
+  [ 80] setmovieprop 177 ........................ the itemDelimiter = tDelim
+  [ 82] getlocal 4 .............................. <tSelectedProductPreviewNo>
+  [ 84] getlocal 5 .............................. <tPreviewPackageNo>
+  [ 86] eq ...................................... <tSelectedProductPreviewNo = tPreviewPackageNo>
+  [ 87] jmpifz [100] ............................ if tSelectedProductPreviewNo = tPreviewPackageNo then
+  [ 90] getparam 0 .............................. <me>
+  [ 92] pushsymb 771 ............................ <#playable>
+  [ 95] pusharglistnoret 2 ...................... <me, #playable>
+  [ 97] objcall 761 ............................. me.setPreviewState(#playable)
+  [100] ret
+end
+
+on playPreviewOfSelected me
+  [  0] getmovieprop 703 ........................ <the milliSeconds>
+  [  3] getprop 767 ............................. <pLastPlayTime>
+  [  6] sub ..................................... <the milliSeconds - pLastPlayTime>
+  [  7] getprop 766 ............................. <pPlayTimeoutMillis>
+  [ 10] lt ...................................... <(the milliSeconds - pLastPlayTime) < pPlayTimeoutMillis>
+  [ 11] jmpifz [ 19] ............................ if (the milliSeconds - pLastPlayTime) < pPlayTimeoutMillis then
+  [ 14] pushzero ................................ <0>
+  [ 15] pusharglistnoret 1 ...................... <0>
+  [ 17] extcall 49 .............................. return 0
+  [ 19] getmovieprop 703 ........................ <the milliSeconds>
+  [ 22] setprop 767 ............................. pLastPlayTime = the milliSeconds
+  [ 25] pushsymb 323 ............................ <#catalogue>
+  [ 28] pusharglist 1 ........................... <#catalogue>
+  [ 30] extcall 137 ............................. <getThread(#catalogue)>
+  [ 32] setlocal 0 .............................. tThread = getThread(#catalogue)
+  [ 34] getlocal 0 .............................. <tThread>
+  [ 36] pusharglist 1 ........................... <tThread>
+  [ 38] objcall 140 ............................. <tThread.getInterface()>
+  [ 40] setlocal 1 .............................. tCatInterface = tThread.getInterface()
+  [ 42] getlocal 1 .............................. <tCatInterface>
+  [ 44] pusharglist 1 ........................... <tCatInterface>
+  [ 46] objcall 6 ............................... <tCatInterface.getSelectedProduct()>
+  [ 48] setlocal 2 .............................. tSelectedProduct = tCatInterface.getSelectedProduct()
+  [ 50] getmovieprop 177 ........................ <the itemDelimiter>
+  [ 52] setlocal 3 .............................. tDelim = the itemDelimiter
+  [ 54] pushcons 6 .............................. <"_">
+  [ 56] setmovieprop 177 ........................ the itemDelimiter = "_"
+  [ 58] getlocal 2 .............................. <tSelectedProduct>
+  [ 60] pushsymb 266 ............................ <#class>
+  [ 63] pusharglist 2 ........................... <tSelectedProduct, #class>
+  [ 65] objcall 85 .............................. <tSelectedProduct[#class]>
+  [ 67] pushsymb 178 ............................ <#item>
+  [ 69] pushint8 3 .............................. <3>
+  [ 71] pusharglist 3 ........................... <tSelectedProduct[#class], #item, 3>
+  [ 73] objcall 179 ............................. <tSelectedProduct[#class].item[3]>
+  [ 75] setlocal 4 .............................. tSelectedProductPreviewNo = tSelectedProduct[#class].item[3]
+  [ 77] getlocal 3 .............................. <tDelim>
+  [ 79] setmovieprop 177 ........................ the itemDelimiter = tDelim
+  [ 81] getprop 765 ............................. <pSoundPackagePreviewPrefix>
+  [ 84] getlocal 4 .............................. <tSelectedProductPreviewNo>
+  [ 86] joinstr ................................. <pSoundPackagePreviewPrefix & tSelectedProductPreviewNo>
+  [ 87] setlocal 5 .............................. tPreviewPackage = pSoundPackagePreviewPrefix & tSelectedProductPreviewNo
+  [ 89] getlocal 5 .............................. <tPreviewPackage>
+  [ 91] pusharglist 1 ........................... <tPreviewPackage>
+  [ 93] extcall 107 ............................. <memberExists(tPreviewPackage)>
+  [ 95] jmpifz [126] ............................ if memberExists(tPreviewPackage) then
+  [ 98] getlocal 5 .............................. <tPreviewPackage>
+  [100] pushsymb 477 ............................ <#cut>
+  [103] pushsymb 478 ............................ <#loopCount>
+  [106] pushint8 1 .............................. <1>
+  [108] pushsymb 479 ............................ <#infiniteloop>
+  [111] pushzero ................................ <0>
+  [112] pushsymb 480 ............................ <#volume>
+  [115] pushint16 255 ........................... <255>
+  [118] pusharglist 6 ........................... <[#loopCount: 1, #infiniteloop: 0, #volume: 255]>
+  [120] pushproplist ............................ <[#loopCount: 1, #infiniteloop: 0, #volume: 255]>
+  [121] pusharglistnoret 3 ...................... <tPreviewPackage, #cut, [#loopCount: 1, #infiniteloop: 0, #volume: 255]>
+  [123] extcall 476 ............................. playSound(tPreviewPackage, #cut, [#loopCount: 1, #infiniteloop: 0, #volume: 255])
+  [126] ret
+end
+
+on eventProc me, tEvent, tSprID, tProp
+  [  0] pushsymb 323 ............................ <#catalogue>
+  [  3] pusharglist 1 ........................... <#catalogue>
+  [  5] extcall 137 ............................. <getThread(#catalogue)>
+  [  7] setlocal 0 .............................. tThread = getThread(#catalogue)
+  [  9] getlocal 0 .............................. <tThread>
+  [ 11] pusharglist 1 ........................... <tThread>
+  [ 13] objcall 140 ............................. <tThread.getInterface()>
+  [ 15] setlocal 1 .............................. tCatInterface = tThread.getInterface()
+  [ 17] getlocal 1 .............................. <tCatInterface>
+  [ 19] pusharglist 1 ........................... <tCatInterface>
+  [ 21] objcall 6 ............................... <tCatInterface.getSelectedProduct()>
+  [ 23] setlocal 2 .............................. tSelectedProduct = tCatInterface.getSelectedProduct()
+  [ 25] getparam 1 .............................. <tEvent>
+  [ 27] pushsymb 117 ............................ <#mouseUp>
+  [ 29] eq ...................................... <tEvent = #mouseUp>
+  [ 30] jmpifz [125] ............................ if tEvent = #mouseUp then
+  [ 33] getparam 2 .............................. <tSprID>
+  [ 35] pushcons 9 .............................. <"ctlg_small_img">
+  [ 37] containsstr ............................. <tSprID contains "ctlg_small_img">
+  [ 38] jmpifz [106] ............................ if tSprID contains "ctlg_small_img" then / else
+  [ 41] getlocal 2 .............................. <tSelectedProduct>
+  [ 43] pusharglist 1 ........................... <tSelectedProduct>
+  [ 45] extcall 152 ............................. <ilk(tSelectedProduct)>
+  [ 47] pushsymb 153 ............................ <#propList>
+  [ 49] eq ...................................... <ilk(tSelectedProduct) = #propList>
+  [ 50] jmpifz [ 93] ............................ if ilk(tSelectedProduct) = #propList then / else
+  [ 53] getlocal 2 .............................. <tSelectedProduct>
+  [ 55] pushsymb 266 ............................ <#class>
+  [ 58] pusharglist 2 ........................... <tSelectedProduct, #class>
+  [ 60] objcall 85 .............................. <tSelectedProduct[#class]>
+  [ 62] pushcons 10 ............................. <"sound_set">
+  [ 64] containsstr ............................. <tSelectedProduct[#class] contains "sound_set">
+  [ 65] jmpifz [ 80] ............................ if tSelectedProduct[#class] contains "sound_set" then / else
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getlocal 2 .............................. <tSelectedProduct>
+  [ 72] pusharglistnoret 2 ...................... <me, tSelectedProduct>
+  [ 74] objcall 762 ............................. me.prepareItemPreview(tSelectedProduct)
+  [ 77] jmp [ 90]
+  [ 80] getparam 0 .............................. <me>
+  [ 82] pushsymb 768 ............................ <#hidden>
+  [ 85] pusharglistnoret 2 ...................... <me, #hidden>
+  [ 87] objcall 761 ............................. me.setPreviewState(#hidden)
+  [ 90] jmp [103]
+  [ 93] getparam 0 .............................. <me>
+  [ 95] pushsymb 768 ............................ <#hidden>
+  [ 98] pusharglistnoret 2 ...................... <me, #hidden>
+  [100] objcall 761 ............................. me.setPreviewState(#hidden)
+  [103] jmp [125]
+  [106] getparam 2 .............................. <tSprID>
+  [108] peek 0 .................................. case tSprID of
+  [110] pushcons 3 .............................. <"play_preview_icon">
+  [112] eq
+  [113] jmpifz [123] ............................ (case) "play_preview_icon":
+  [116] getparam 0 .............................. <me>
+  [118] pusharglistnoret 1 ...................... <me>
+  [120] objcall 764 ............................. me.playPreviewOfSelected()
+  [123] pop 1
+  [125] ret
+end

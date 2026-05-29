@@ -1,0 +1,157 @@
+property pGeometry, pSprite, pLastLoc, pLastCrd
+
+on construct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 92 .............................. <VOID>
+  [  4] setprop 1188 ............................ pGeometry = VOID
+  [  7] pusharglist 0 ........................... <>
+  [  9] extcall 92 .............................. <VOID>
+  [ 11] setprop 723 ............................. pSprite = VOID
+  [ 14] pushzero ................................ <0>
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglist 2 ........................... <0, 0>
+  [ 18] extcall 763 ............................. <point(0, 0)>
+  [ 21] setprop 1189 ............................ pLastLoc = point(0, 0)
+  [ 24] pusharglist 0 ........................... <>
+  [ 26] extcall 92 .............................. <VOID>
+  [ 28] setprop 1190 ............................ pLastCrd = VOID
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] pusharglistnoret 1 ...................... <1>
+  [ 35] extcall 94 .............................. return 1
+  [ 37] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 92 .............................. <VOID>
+  [  4] setprop 1188 ............................ pGeometry = VOID
+  [  7] getprop 723 ............................. <pSprite>
+  [ 10] pusharglist 1 ........................... <pSprite>
+  [ 12] extcall 747 ............................. <ilk(pSprite)>
+  [ 15] pushsymb 660 ............................ <#sprite>
+  [ 18] eq ...................................... <ilk(pSprite) = #sprite>
+  [ 19] jmpifz [ 29] ............................ if ilk(pSprite) = #sprite then
+  [ 22] getprop 723 ............................. <pSprite>
+  [ 25] pushzero ................................ <0>
+  [ 26] setobjprop 746 .......................... pSprite.visible = 0
+  [ 29] pusharglist 0 ........................... <>
+  [ 31] extcall 92 .............................. <VOID>
+  [ 33] setprop 723 ............................. pSprite = VOID
+  [ 36] pusharglist 0 ........................... <>
+  [ 38] extcall 92 .............................. <VOID>
+  [ 40] setprop 1189 ............................ pLastLoc = VOID
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] pusharglistnoret 1 ...................... <1>
+  [ 47] extcall 94 .............................. return 1
+  [ 49] ret
+end
+
+on define me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 637 ............................ <#geometry>
+  [  5] pusharglist 2 ........................... <tdata, #geometry>
+  [  7] objcall 141 ............................. <tdata[#geometry]>
+  [  9] pusharglist 1 ........................... <tdata[#geometry]>
+  [ 11] extcall 110 ............................. <getObject(tdata[#geometry])>
+  [ 13] setprop 1188 ............................ pGeometry = getObject(tdata[#geometry])
+  [ 16] getparam 1 .............................. <tdata>
+  [ 18] pushsymb 660 ............................ <#sprite>
+  [ 21] pusharglist 2 ........................... <tdata, #sprite>
+  [ 23] objcall 141 ............................. <tdata[#sprite]>
+  [ 25] setprop 723 ............................. pSprite = tdata[#sprite]
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] pusharglistnoret 1 ...................... <1>
+  [ 32] extcall 94 .............................. return 1
+  [ 34] ret
+end
+
+on update me
+  [  0] getmovieprop 841 ........................ <the mouseLoc>
+  [  3] getprop 1189 ............................ <pLastLoc>
+  [  6] eq ...................................... <the mouseLoc = pLastLoc>
+  [  7] jmpifz [ 14] ............................ if the mouseLoc = pLastLoc then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 94 .............................. return 
+  [ 14] getmovieprop 841 ........................ <the mouseLoc>
+  [ 17] setprop 1189 ............................ pLastLoc = the mouseLoc
+  [ 20] getprop 1188 ............................ <pGeometry>
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] thebuiltin 826 .......................... <the mouseH>
+  [ 28] pusharglist 0 ........................... <>
+  [ 30] thebuiltin 827 .......................... <the mouseV>
+  [ 33] pusharglist 3 ........................... <pGeometry, the mouseH, the mouseV>
+  [ 35] objcall 828 ............................. <pGeometry.getFloorCoordinate(the mouseH, the mouseV)>
+  [ 38] setlocal 0 .............................. tCrd = pGeometry.getFloorCoordinate(the mouseH, the mouseV)
+  [ 40] pusharglist 0 ........................... <>
+  [ 42] thebuiltin 819 .......................... <the optionDown>
+  [ 45] jmpifz [ 64] ............................ if the optionDown then
+  [ 48] getprop 1190 ............................ <pLastCrd>
+  [ 51] getlocal 0 .............................. <tCrd>
+  [ 53] nteq .................................... <pLastCrd <> tCrd>
+  [ 54] jmpifz [ 64] ............................ if pLastCrd <> tCrd then
+  [ 57] getlocal 0 .............................. <tCrd>
+  [ 59] pusharglistnoret 1 ...................... <tCrd>
+  [ 61] extcall 862 ............................. put tCrd
+  [ 64] getlocal 0 .............................. <tCrd>
+  [ 66] setprop 1190 ............................ pLastCrd = tCrd
+  [ 69] getlocal 0 .............................. <tCrd>
+  [ 71] not ..................................... <not tCrd>
+  [ 72] jmpifz [ 98] ............................ if not tCrd then / else
+  [ 75] getprop 723 ............................. <pSprite>
+  [ 78] pushint16 10000 ......................... <10000>
+  [ 81] inv ..................................... <-10000>
+  [ 82] setobjprop 858 .......................... pSprite.locH = -10000
+  [ 85] getprop 723 ............................. <pSprite>
+  [ 88] pushint16 10000 ......................... <10000>
+  [ 91] inv ..................................... <-10000>
+  [ 92] setobjprop 859 .......................... pSprite.locV = -10000
+  [ 95] jmp [160]
+  [ 98] getprop 1188 ............................ <pGeometry>
+  [101] getlocal 0 .............................. <tCrd>
+  [103] pushint8 1 .............................. <1>
+  [105] pusharglist 2 ........................... <tCrd, 1>
+  [107] objcall 141 ............................. <tCrd[1]>
+  [109] getlocal 0 .............................. <tCrd>
+  [111] pushint8 2 .............................. <2>
+  [113] pusharglist 2 ........................... <tCrd, 2>
+  [115] objcall 141 ............................. <tCrd[2]>
+  [117] getlocal 0 .............................. <tCrd>
+  [119] pushint8 3 .............................. <3>
+  [121] pusharglist 2 ........................... <tCrd, 3>
+  [123] objcall 141 ............................. <tCrd[3]>
+  [125] pusharglist 4 ........................... <pGeometry, tCrd[1], tCrd[2], tCrd[3]>
+  [127] objcall 1156 ............................ <pGeometry.getScreenCoordinate(tCrd[1], tCrd[2], tCrd[3])>
+  [130] setlocal 1 .............................. tScreenCoord = pGeometry.getScreenCoordinate(tCrd[1], tCrd[2], tCrd[3])
+  [132] getprop 723 ............................. <pSprite>
+  [135] getlocal 1 .............................. <tScreenCoord>
+  [137] pushint8 1 .............................. <1>
+  [139] pusharglist 2 ........................... <tScreenCoord, 1>
+  [141] objcall 141 ............................. <tScreenCoord[1]>
+  [143] setobjprop 858 .......................... pSprite.locH = tScreenCoord[1]
+  [146] getprop 723 ............................. <pSprite>
+  [149] getlocal 1 .............................. <tScreenCoord>
+  [151] pushint8 2 .............................. <2>
+  [153] pusharglist 2 ........................... <tScreenCoord, 2>
+  [155] objcall 141 ............................. <tScreenCoord[2]>
+  [157] setobjprop 859 .......................... pSprite.locV = tScreenCoord[2]
+  [160] ret
+end
+
+on redirectEvent me, tEvent, tSprID, tParam
+  [  0] getprop 723 ............................. <pSprite>
+  [  3] pushzero ................................ <0>
+  [  4] setobjprop 746 .......................... pSprite.visible = 0
+  [  7] getparam 1 .............................. <tEvent>
+  [  9] pusharglist 0 ........................... <>
+  [ 11] thebuiltin 801 .......................... <the rollover>
+  [ 14] pusharglist 1 ........................... <the rollover>
+  [ 16] extcall 660 ............................. <sprite(the rollover)>
+  [ 19] pusharglist 1 ........................... <[sprite(the rollover)]>
+  [ 21] pushlist ................................ <[sprite(the rollover)]>
+  [ 22] pusharglistnoret 2 ...................... <tEvent, [sprite(the rollover)]>
+  [ 24] extcall 145 ............................. call(tEvent, [sprite(the rollover)])
+  [ 26] getprop 723 ............................. <pSprite>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] setobjprop 746 .......................... pSprite.visible = 1
+  [ 34] ret
+end

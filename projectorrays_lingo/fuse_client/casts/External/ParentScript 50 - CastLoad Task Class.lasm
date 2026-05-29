@@ -1,0 +1,422 @@
+property pGroupId, pStatus, pLoadedSoFar, pCastList, pCastcount, pCallBack, pCurrPercent, pTempPercent, pLastPercent, pTmpLoadCount, pCurLoadCount, pAllowindexing, pContainsFailedItems
+
+on define me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 35 ............................. <#id>
+  [  4] pusharglist 2 ........................... <tdata, #id>
+  [  6] objcall 56 .............................. <tdata[#id]>
+  [  8] setprop 1333 ............................ pGroupId = tdata[#id]
+  [ 11] getparam 1 .............................. <tdata>
+  [ 13] pushsymb 883 ............................ <#status>
+  [ 16] pusharglist 2 ........................... <tdata, #status>
+  [ 18] objcall 56 .............................. <tdata[#status]>
+  [ 20] setprop 1309 ............................ pStatus = tdata[#status]
+  [ 23] getparam 1 .............................. <tdata>
+  [ 25] pushsymb 939 ............................ <#sofar>
+  [ 28] pusharglist 2 ........................... <tdata, #sofar>
+  [ 30] objcall 56 .............................. <tdata[#sofar]>
+  [ 32] setprop 1340 ............................ pLoadedSoFar = tdata[#sofar]
+  [ 35] getparam 1 .............................. <tdata>
+  [ 37] pushsymb 940 ............................ <#casts>
+  [ 40] pusharglist 2 ........................... <tdata, #casts>
+  [ 42] objcall 56 .............................. <tdata[#casts]>
+  [ 44] getobjprop 23 ........................... <tdata[#casts].count>
+  [ 46] setprop 1341 ............................ pCastcount = tdata[#casts].count
+  [ 49] getparam 1 .............................. <tdata>
+  [ 51] pushsymb 875 ............................ <#callback>
+  [ 54] pusharglist 2 ........................... <tdata, #callback>
+  [ 56] objcall 56 .............................. <tdata[#callback]>
+  [ 58] setprop 1313 ............................ pCallBack = tdata[#callback]
+  [ 61] getparam 1 .............................. <tdata>
+  [ 63] pushsymb 891 ............................ <#Percent>
+  [ 66] pusharglist 2 ........................... <tdata, #Percent>
+  [ 68] objcall 56 .............................. <tdata[#Percent]>
+  [ 70] setprop 1342 ............................ pCurrPercent = tdata[#Percent]
+  [ 73] getparam 1 .............................. <tdata>
+  [ 75] pushsymb 941 ............................ <#doindexing>
+  [ 78] pusharglist 2 ........................... <tdata, #doindexing>
+  [ 80] objcall 56 .............................. <tdata[#doindexing]>
+  [ 82] setprop 1343 ............................ pAllowindexing = tdata[#doindexing]
+  [ 85] pushzero ................................ <0>
+  [ 86] setprop 1344 ............................ pTempPercent = 0
+  [ 89] pushzero ................................ <0>
+  [ 90] setprop 1345 ............................ pLastPercent = 0
+  [ 93] pushzero ................................ <0>
+  [ 94] setprop 1346 ............................ pCurLoadCount = 0
+  [ 97] pushzero ................................ <0>
+  [ 98] setprop 1347 ............................ pTmpLoadCount = 0
+  [101] pushzero ................................ <0>
+  [102] setprop 1348 ............................ pContainsFailedItems = 0
+  [105] pusharglist 0 ........................... <[:]>
+  [107] pushproplist ............................ <[:]>
+  [108] setprop 1349 ............................ pCastList = [:]
+  [111] getparam 1 .............................. <tdata>
+  [113] pushsymb 940 ............................ <#casts>
+  [116] pusharglist 2 ........................... <tdata, #casts>
+  [118] objcall 56 .............................. <tdata[#casts]>
+  [120] peek 0
+  [122] pusharglist 1
+  [124] extcall 23
+  [126] pushint8 1
+  [128] peek 0
+  [130] peek 2
+  [132] lteq
+  [133] jmpifz [161] ............................ repeat with tCast in tdata[#casts]
+  [136] peek 2
+  [138] peek 1
+  [140] pusharglist 2
+  [142] extcall 56
+  [144] setlocal 0
+  [146] getprop 1349 ............................ <pCastList>
+  [149] getlocal 0 .............................. <tCast>
+  [151] pushzero ................................ <0>
+  [152] pusharglistnoret 3 ...................... <pCastList, tCast, 0>
+  [154] objcall 25 .............................. pCastList[tCast] = 0
+  [156] pushint8 1
+  [158] add
+  [159] endrepeat [128]
+  [161] pop 3
+  [163] pushint8 1 .............................. <1>
+  [165] pusharglistnoret 1 ...................... <1>
+  [167] extcall 26 .............................. return 1
+  [169] ret
+end
+
+on OneCastDone me, tFile
+  [  0] pushcons 0 .............................. <"CastLoad Task::oneCastDone">
+  [  2] pusharglistnoret 1 ...................... <"CastLoad Task::oneCastDone">
+  [  4] extcall 69 .............................. startProfilingTask("CastLoad Task::oneCastDone")
+  [  6] getprop 1340 ............................ <pLoadedSoFar>
+  [  9] pushfloat32 1.0 ......................... <1.0>
+  [ 14] add ..................................... <pLoadedSoFar + 1.0>
+  [ 15] setprop 1340 ............................ pLoadedSoFar = pLoadedSoFar + 1.0
+  [ 18] getprop 1340 ............................ <pLoadedSoFar>
+  [ 21] pusharglist 1 ........................... <pLoadedSoFar>
+  [ 23] extcall 768 ............................. <integer(pLoadedSoFar)>
+  [ 26] getprop 1341 ............................ <pCastcount>
+  [ 29] eq ...................................... <integer(pLoadedSoFar) = pCastcount>
+  [ 30] jmpifz [ 39] ............................ if integer(pLoadedSoFar) = pCastcount then
+  [ 33] pushsymb 936 ............................ <#ready>
+  [ 36] setprop 1309 ............................ pStatus = #ready
+  [ 39] getprop 1349 ............................ <pCastList>
+  [ 42] getparam 1 .............................. <tFile>
+  [ 44] pushint8 1 .............................. <1>
+  [ 46] pusharglistnoret 3 ...................... <pCastList, tFile, 1>
+  [ 48] objcall 25 .............................. pCastList[tFile] = 1
+  [ 50] pushint8 1 .............................. <1>
+  [ 52] jmpifz [145] ............................ repeat while 1
+  [ 55] getprop 1349 ............................ <pCastList>
+  [ 58] pusharglist 1 ........................... <pCastList>
+  [ 60] extcall 23 .............................. <count(pCastList)>
+  [ 62] pushzero ................................ <0>
+  [ 63] eq ...................................... <count(pCastList) = 0>
+  [ 64] jmpifz [ 70] ............................ if count(pCastList) = 0 then
+  [ 67] jmp [145] ............................... exit repeat
+  [ 70] getprop 1349 ............................ <pCastList>
+  [ 73] pushint8 1 .............................. <1>
+  [ 75] pusharglist 2 ........................... <pCastList, 1>
+  [ 77] objcall 56 .............................. <pCastList[1]>
+  [ 79] pushint8 1 .............................. <1>
+  [ 81] eq ...................................... <pCastList[1] = 1>
+  [ 82] jmpifz [140] ............................ if pCastList[1] = 1 then
+  [ 85] getprop 1349 ............................ <pCastList>
+  [ 88] pushint8 1 .............................. <1>
+  [ 90] pusharglist 2 ........................... <pCastList, 1>
+  [ 92] objcall 24 .............................. <pCastList.getPropAt(1)>
+  [ 94] setlocal 0 .............................. tCastName = pCastList.getPropAt(1)
+  [ 96] pusharglist 0 ........................... <>
+  [ 98] extcall 200 ............................. <getCastLoadManager()>
+  [100] getlocal 0 .............................. <tCastName>
+  [102] pusharglist 2 ........................... <getCastLoadManager(), tCastName>
+  [104] objcall 102 ............................. <getCastLoadManager().exists(tCastName)>
+  [106] jmpifz [127] ............................ if getCastLoadManager().exists(tCastName) then
+  [109] pusharglist 0 ........................... <>
+  [111] extcall 93 .............................. <getThreadManager()>
+  [113] getlocal 0 .............................. <tCastName>
+  [115] pusharglist 1 ........................... <tCastName>
+  [117] extcall 832 ............................. <castLib(tCastName)>
+  [120] getobjprop 705 .......................... <castLib(tCastName).number>
+  [123] pusharglistnoret 2 ...................... <getThreadManager(), castLib(tCastName).number>
+  [125] objcall 169 ............................. getThreadManager().initThread(castLib(tCastName).number)
+  [127] getprop 1349 ............................ <pCastList>
+  [130] getlocal 0 .............................. <tCastName>
+  [132] pusharglistnoret 2 ...................... <pCastList, tCastName>
+  [134] objcall 706 ............................. pCastList.deleteProp(tCastName)
+  [137] jmp [143] ............................... next repeat
+  [140] jmp [145] ............................... exit repeat
+  [143] endrepeat [ 50]
+  [145] pushcons 0 .............................. <"CastLoad Task::oneCastDone">
+  [147] pusharglistnoret 1 ...................... <"CastLoad Task::oneCastDone">
+  [149] extcall 72 .............................. finishProfilingTask("CastLoad Task::oneCastDone")
+  [151] pushint8 1 .............................. <1>
+  [153] pusharglistnoret 1 ...................... <1>
+  [155] extcall 26 .............................. return 1
+  [157] ret
+end
+
+on changeLoadingCount me, tPosOrNeg
+  [  0] getprop 1346 ............................ <pCurLoadCount>
+  [  3] getparam 1 .............................. <tPosOrNeg>
+  [  5] add ..................................... <pCurLoadCount + tPosOrNeg>
+  [  6] setprop 1346 ............................ pCurLoadCount = pCurLoadCount + tPosOrNeg
+  [  9] ret
+end
+
+on resetPercentCounter me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 1344 ............................ pTempPercent = 0
+  [  4] pushzero ................................ <0>
+  [  5] setprop 1347 ............................ pTmpLoadCount = 0
+  [  8] pushint8 1 .............................. <1>
+  [ 10] pusharglistnoret 1 ...................... <1>
+  [ 12] extcall 26 .............................. return 1
+  [ 14] ret
+end
+
+on UpdateTaskPercent me, tInstancePercent, tFile
+  [  0] getprop 1347 ............................ <pTmpLoadCount>
+  [  3] pushint8 1 .............................. <1>
+  [  5] add ..................................... <pTmpLoadCount + 1>
+  [  6] setprop 1347 ............................ pTmpLoadCount = pTmpLoadCount + 1
+  [  9] getprop 1344 ............................ <pTempPercent>
+  [ 12] getparam 1 .............................. <tInstancePercent>
+  [ 14] add ..................................... <pTempPercent + tInstancePercent>
+  [ 15] setprop 1344 ............................ pTempPercent = pTempPercent + tInstancePercent
+  [ 18] getprop 1347 ............................ <pTmpLoadCount>
+  [ 21] getprop 1346 ............................ <pCurLoadCount>
+  [ 24] eq ...................................... <pTmpLoadCount = pCurLoadCount>
+  [ 25] jmpifz [ 79] ............................ if pTmpLoadCount = pCurLoadCount then
+  [ 28] pushfloat32 1.0 ......................... <1.0>
+  [ 33] getprop 1344 ............................ <pTempPercent>
+  [ 36] getprop 1340 ............................ <pLoadedSoFar>
+  [ 39] add ..................................... <pTempPercent + pLoadedSoFar>
+  [ 40] mul ..................................... <1.0 * (pTempPercent + pLoadedSoFar)>
+  [ 41] getprop 1341 ............................ <pCastcount>
+  [ 44] div ..................................... <1.0 * (pTempPercent + pLoadedSoFar) / pCastcount>
+  [ 45] setlocal 0 .............................. tTemp = 1.0 * (pTempPercent + pLoadedSoFar) / pCastcount
+  [ 47] getlocal 0 .............................. <tTemp>
+  [ 49] pushfloat32 1.0 ......................... <1.0>
+  [ 54] lteq .................................... <tTemp <= 1.0>
+  [ 55] getprop 1345 ............................ <pLastPercent>
+  [ 58] getlocal 0 .............................. <tTemp>
+  [ 60] lteq .................................... <pLastPercent <= tTemp>
+  [ 61] and ..................................... <(tTemp <= 1.0) and (pLastPercent <= tTemp)>
+  [ 62] jmpifz [ 73] ............................ if (tTemp <= 1.0) and (pLastPercent <= tTemp) then / else
+  [ 65] getlocal 0 .............................. <tTemp>
+  [ 67] setprop 1342 ............................ pCurrPercent = tTemp
+  [ 70] jmp [ 79]
+  [ 73] getprop 1345 ............................ <pLastPercent>
+  [ 76] setprop 1342 ............................ pCurrPercent = pLastPercent
+  [ 79] ret
+end
+
+on getTaskState me
+  [  0] getprop 1309 ............................ <pStatus>
+  [  3] pusharglistnoret 1 ...................... <pStatus>
+  [  5] extcall 26 .............................. return pStatus
+  [  7] ret
+end
+
+on getTaskPercent me
+  [  0] getprop 1342 ............................ <pCurrPercent>
+  [  3] pusharglistnoret 1 ...................... <pCurrPercent>
+  [  5] extcall 26 .............................. return pCurrPercent
+  [  7] ret
+end
+
+on getIndexingAllowed me
+  [  0] getprop 1343 ............................ <pAllowindexing>
+  [  3] pusharglistnoret 1 ...................... <pAllowindexing>
+  [  5] extcall 26 .............................. return pAllowindexing
+  [  7] ret
+end
+
+on DoCallBack me, tstate
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0 .............................. tSuccess = 1
+  [  4] getparam 1 .............................. <tstate>
+  [  6] pushsymb 979 ............................ <#done>
+  [  9] nteq .................................... <tstate <> #done>
+  [ 10] jmpifz [ 16] ............................ if tstate <> #done then
+  [ 13] pushzero ................................ <0>
+  [ 14] setlocal 0 .............................. tSuccess = 0
+  [ 16] getprop 1309 ............................ <pStatus>
+  [ 19] pushsymb 936 ............................ <#ready>
+  [ 22] eq ...................................... <pStatus = #ready>
+  [ 23] jmpifz [125] ............................ if pStatus = #ready then
+  [ 26] getprop 1313 ............................ <pCallBack>
+  [ 29] pusharglist 1 ........................... <pCallBack>
+  [ 31] extcall 55 .............................. <listp(pCallBack)>
+  [ 33] jmpifz [125] ............................ if listp(pCallBack) then
+  [ 36] getprop 1313 ............................ <pCallBack>
+  [ 39] peek 0
+  [ 41] pusharglist 1
+  [ 43] extcall 23
+  [ 45] pushint8 1
+  [ 47] peek 0
+  [ 49] peek 2
+  [ 51] lteq
+  [ 52] jmpifz [123] ............................ repeat with tCall in pCallBack
+  [ 55] peek 2
+  [ 57] peek 1
+  [ 59] pusharglist 2
+  [ 61] extcall 56
+  [ 63] setlocal 1
+  [ 65] getlocal 1 .............................. <tCall>
+  [ 67] pushsymb 886 ............................ <#client>
+  [ 70] pusharglist 2 ........................... <tCall, #client>
+  [ 72] objcall 56 .............................. <tCall[#client]>
+  [ 74] pusharglist 1 ........................... <tCall[#client]>
+  [ 76] extcall 70 .............................. <objectExists(tCall[#client])>
+  [ 78] jmpifz [118] ............................ if objectExists(tCall[#client]) then
+  [ 81] getlocal 1 .............................. <tCall>
+  [ 83] pushsymb 885 ............................ <#method>
+  [ 86] pusharglist 2 ........................... <tCall, #method>
+  [ 88] objcall 56 .............................. <tCall[#method]>
+  [ 90] getlocal 1 .............................. <tCall>
+  [ 92] pushsymb 886 ............................ <#client>
+  [ 95] pusharglist 2 ........................... <tCall, #client>
+  [ 97] objcall 56 .............................. <tCall[#client]>
+  [ 99] pusharglist 1 ........................... <tCall[#client]>
+  [101] extcall 60 .............................. <getObject(tCall[#client])>
+  [103] getlocal 1 .............................. <tCall>
+  [105] pushsymb 887 ............................ <#argument>
+  [108] pusharglist 2 ........................... <tCall, #argument>
+  [110] objcall 56 .............................. <tCall[#argument]>
+  [112] getlocal 0 .............................. <tSuccess>
+  [114] pusharglistnoret 4 ...................... <tCall[#method], getObject(tCall[#client]), tCall[#argument], tSuccess>
+  [116] extcall 71 .............................. call(tCall[#method], getObject(tCall[#client]), tCall[#argument], tSuccess)
+  [118] pushint8 1
+  [120] add
+  [121] endrepeat [ 47]
+  [123] pop 3
+  [125] ret
+end
+
+on addCallBack me, tID, tMethod, tClientID, tArgument
+  [  0] getparam 2 .............................. <tMethod>
+  [  2] pusharglist 1 ........................... <tMethod>
+  [  4] extcall 48 .............................. <symbolp(tMethod)>
+  [  6] not ..................................... <not symbolp(tMethod)>
+  [  7] jmpifz [ 30] ............................ if not symbolp(tMethod) then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 1 .............................. <"Symbol referring to handler expected:">
+  [ 14] getparam 2 .............................. <tMethod>
+  [ 16] joinpadstr .............................. <"Symbol referring to handler expected:" && tMethod>
+  [ 17] pushsymb 889 ............................ <#addCallBack>
+  [ 20] pushsymb 41 ............................. <#major>
+  [ 22] pusharglist 4 ........................... <me, "Symbol referring to handler expected:" && tMethod, #addCallBack, #major>
+  [ 24] extcall 40 .............................. <error(me, "Symbol referring to handler expected:" && tMethod, #addCallBack, #major)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Symbol referring to handler expected:" && tMethod, #addCallBack, #major)>
+  [ 28] extcall 26 .............................. return error(me, "Symbol referring to handler expected:" && tMethod, #addCallBack, #major)
+  [ 30] getparam 3 .............................. <tClientID>
+  [ 32] pusharglist 1 ........................... <tClientID>
+  [ 34] extcall 70 .............................. <objectExists(tClientID)>
+  [ 36] not ..................................... <not objectExists(tClientID)>
+  [ 37] jmpifz [ 60] ............................ if not objectExists(tClientID) then
+  [ 40] getparam 0 .............................. <me>
+  [ 42] pushcons 2 .............................. <"Object not found:">
+  [ 44] getparam 3 .............................. <tClientID>
+  [ 46] joinpadstr .............................. <"Object not found:" && tClientID>
+  [ 47] pushsymb 889 ............................ <#addCallBack>
+  [ 50] pushsymb 41 ............................. <#major>
+  [ 52] pusharglist 4 ........................... <me, "Object not found:" && tClientID, #addCallBack, #major>
+  [ 54] extcall 40 .............................. <error(me, "Object not found:" && tClientID, #addCallBack, #major)>
+  [ 56] pusharglistnoret 1 ...................... <error(me, "Object not found:" && tClientID, #addCallBack, #major)>
+  [ 58] extcall 26 .............................. return error(me, "Object not found:" && tClientID, #addCallBack, #major)
+  [ 60] getparam 3 .............................. <tClientID>
+  [ 62] pusharglist 1 ........................... <tClientID>
+  [ 64] extcall 60 .............................. <getObject(tClientID)>
+  [ 66] getparam 2 .............................. <tMethod>
+  [ 68] pusharglist 2 ........................... <getObject(tClientID), tMethod>
+  [ 70] objcall 707 ............................. <getObject(tClientID).handler(tMethod)>
+  [ 73] not ..................................... <not getObject(tClientID).handler(tMethod)>
+  [ 74] jmpifz [103] ............................ if not getObject(tClientID).handler(tMethod) then
+  [ 77] getparam 0 .............................. <me>
+  [ 79] pushcons 3 .............................. <"Handler not found in object:">
+  [ 81] getparam 2 .............................. <tMethod>
+  [ 83] joinpadstr .............................. <"Handler not found in object:" && tMethod>
+  [ 84] pushcons 4 .............................. <"/">
+  [ 86] joinstr ................................. <"Handler not found in object:" && tMethod & "/">
+  [ 87] getparam 3 .............................. <tClientID>
+  [ 89] joinstr ................................. <"Handler not found in object:" && tMethod & "/" & tClientID>
+  [ 90] pushsymb 889 ............................ <#addCallBack>
+  [ 93] pushsymb 41 ............................. <#major>
+  [ 95] pusharglist 4 ........................... <me, "Handler not found in object:" && tMethod & "/" & tClientID, #addCallBack, #major>
+  [ 97] extcall 40 .............................. <error(me, "Handler not found in object:" && tMethod & "/" & tClientID, #addCallBack, #major)>
+  [ 99] pusharglistnoret 1 ...................... <error(me, "Handler not found in object:" && tMethod & "/" & tClientID, #addCallBack, #major)>
+  [101] extcall 26 .............................. return error(me, "Handler not found in object:" && tMethod & "/" & tClientID, #addCallBack, #major)
+  [103] getprop 1309 ............................ <pStatus>
+  [106] pushsymb 936 ............................ <#ready>
+  [109] eq ...................................... <pStatus = #ready>
+  [110] jmpifz [142] ............................ if pStatus = #ready then / else
+  [113] getparam 2 .............................. <tMethod>
+  [115] getparam 3 .............................. <tClientID>
+  [117] pusharglist 1 ........................... <tClientID>
+  [119] extcall 60 .............................. <getObject(tClientID)>
+  [121] getparam 4 .............................. <tArgument>
+  [123] pusharglistnoret 3 ...................... <tMethod, getObject(tClientID), tArgument>
+  [125] extcall 71 .............................. call(tMethod, getObject(tClientID), tArgument)
+  [127] pusharglist 0 ........................... <>
+  [129] extcall 200 ............................. <getCastLoadManager()>
+  [131] getprop 1333 ............................ <pGroupId>
+  [134] pusharglistnoret 2 ...................... <getCastLoadManager(), pGroupId>
+  [136] objcall 919 ............................. getCastLoadManager().removeCastLoadTask(pGroupId)
+  [139] jmp [216]
+  [142] getprop 1309 ............................ <pStatus>
+  [145] pushsymb 937 ............................ <#LOADING>
+  [148] eq ...................................... <pStatus = #LOADING>
+  [149] jmpifz [216] ............................ if pStatus = #LOADING then
+  [152] getprop 1313 ............................ <pCallBack>
+  [155] pusharglist 1 ........................... <pCallBack>
+  [157] extcall 21 .............................. <voidp(pCallBack)>
+  [159] jmpifz [191] ............................ if voidp(pCallBack) then / else
+  [162] pushsymb 885 ............................ <#method>
+  [165] getparam 2 .............................. <tMethod>
+  [167] pushsymb 886 ............................ <#client>
+  [170] getparam 3 .............................. <tClientID>
+  [172] pushsymb 887 ............................ <#argument>
+  [175] getparam 4 .............................. <tArgument>
+  [177] pusharglist 6 ........................... <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [179] pushproplist ............................ <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [180] pusharglist 1 ........................... <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [182] extcall 535 ............................. <list([#method: tMethod, #client: tClientID, #argument: tArgument])>
+  [185] setprop 1313 ............................ pCallBack = list([#method: tMethod, #client: tClientID, #argument: tArgument])
+  [188] jmp [216]
+  [191] getprop 1313 ............................ <pCallBack>
+  [194] pushsymb 885 ............................ <#method>
+  [197] getparam 2 .............................. <tMethod>
+  [199] pushsymb 886 ............................ <#client>
+  [202] getparam 3 .............................. <tClientID>
+  [204] pushsymb 887 ............................ <#argument>
+  [207] getparam 4 .............................. <tArgument>
+  [209] pusharglist 6 ........................... <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [211] pushproplist ............................ <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [212] pusharglistnoret 2 ...................... <pCallBack, [#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [214] objcall 135 ............................. pCallBack.add([#method: tMethod, #client: tClientID, #argument: tArgument])
+  [216] pushint8 1 .............................. <1>
+  [218] pusharglistnoret 1 ...................... <1>
+  [220] extcall 26 .............................. return 1
+  [222] ret
+end
+
+on setFailed
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 1348 ............................ pContainsFailedItems = 1
+  [  5] ret
+end
+
+on getFailed
+  [  0] getprop 1348 ............................ <pContainsFailedItems>
+  [  3] pusharglistnoret 1 ...................... <pContainsFailedItems>
+  [  5] extcall 26 .............................. return pContainsFailedItems
+  [  7] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

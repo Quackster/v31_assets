@@ -1,0 +1,78 @@
+on construct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 24 .............................. return 1
+  [  6] ret ..................................... exit
+  [  7] ret
+end
+
+on deconstruct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 24 .............................. return 1
+  [  6] ret ..................................... exit
+  [  7] ret
+end
+
+on Refresh me, tTopic, tdata
+  [  0] getparam 2 .............................. <tdata>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <tdata = 0>
+  [  4] jmpifz [ 12] ............................ if tdata = 0 then
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 24 .............................. return 0
+  [ 12] getparam 1 .............................. <tTopic>
+  [ 14] pushcons 0 .............................. <"game_deleted">
+  [ 16] eq ...................................... <tTopic = "game_deleted">
+  [ 17] jmpifz [ 27] ............................ if tTopic = "game_deleted" then / else
+  [ 20] pushcons 1 .............................. <"gs_error_game_deleted">
+  [ 22] setlocal 0 .............................. tAlertStr = "gs_error_game_deleted"
+  [ 24] jmp [ 94]
+  [ 27] getparam 1 .............................. <tTopic>
+  [ 29] pushcons 2 .............................. <"nocredits">
+  [ 31] eq ...................................... <tTopic = "nocredits">
+  [ 32] jmpifz [ 42] ............................ if tTopic = "nocredits" then / else
+  [ 35] pushcons 3 .............................. <"gs_error_nocredits">
+  [ 37] setlocal 0 .............................. tAlertStr = "gs_error_nocredits"
+  [ 39] jmp [ 94]
+  [ 42] pushcons 4 .............................. <"gs_error_">
+  [ 44] getparam 2 .............................. <tdata>
+  [ 46] pushsymb 518 ............................ <#request>
+  [ 49] pusharglist 2 ........................... <tdata, #request>
+  [ 51] objcall 29 .............................. <tdata[#request]>
+  [ 53] joinstr ................................. <"gs_error_" & tdata[#request]>
+  [ 54] pushcons 5 .............................. <"_">
+  [ 56] joinstr ................................. <"gs_error_" & tdata[#request] & "_">
+  [ 57] getparam 2 .............................. <tdata>
+  [ 59] pushsymb 519 ............................ <#reason>
+  [ 62] pusharglist 2 ........................... <tdata, #reason>
+  [ 64] objcall 29 .............................. <tdata[#reason]>
+  [ 66] joinstr ................................. <"gs_error_" & tdata[#request] & "_" & tdata[#reason]>
+  [ 67] setlocal 0 .............................. tAlertStr = "gs_error_" & tdata[#request] & "_" & tdata[#reason]
+  [ 69] getlocal 0 .............................. <tAlertStr>
+  [ 71] pusharglist 1 ........................... <tAlertStr>
+  [ 73] extcall 520 ............................. <textExists(tAlertStr)>
+  [ 76] not ..................................... <not textExists(tAlertStr)>
+  [ 77] jmpifz [ 94] ............................ if not textExists(tAlertStr) then
+  [ 80] pushcons 4 .............................. <"gs_error_">
+  [ 82] getparam 2 .............................. <tdata>
+  [ 84] pushsymb 519 ............................ <#reason>
+  [ 87] pusharglist 2 ........................... <tdata, #reason>
+  [ 89] objcall 29 .............................. <tdata[#reason]>
+  [ 91] joinstr ................................. <"gs_error_" & tdata[#reason]>
+  [ 92] setlocal 0 .............................. tAlertStr = "gs_error_" & tdata[#reason]
+  [ 94] pushsymb 522 ............................ <#alert>
+  [ 97] pushsymb 429 ............................ <#id>
+  [100] pushcons 6 .............................. <"gs_error">
+  [102] pushsymb 523 ............................ <#Msg>
+  [105] getlocal 0 .............................. <tAlertStr>
+  [107] pusharglist 4 ........................... <[#id: "gs_error", #Msg: tAlertStr]>
+  [109] pushproplist ............................ <[#id: "gs_error", #Msg: tAlertStr]>
+  [110] pusharglist 2 ........................... <#alert, [#id: "gs_error", #Msg: tAlertStr]>
+  [112] extcall 521 ............................. <executeMessage(#alert, [#id: "gs_error", #Msg: tAlertStr])>
+  [115] pusharglistnoret 1 ...................... <executeMessage(#alert, [#id: "gs_error", #Msg: tAlertStr])>
+  [117] extcall 24 .............................. return executeMessage(#alert, [#id: "gs_error", #Msg: tAlertStr])
+  [119] ret ..................................... exit
+  [120] ret
+end

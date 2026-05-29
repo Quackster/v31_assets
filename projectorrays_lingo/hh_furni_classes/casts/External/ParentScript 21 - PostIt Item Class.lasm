@@ -1,0 +1,100 @@
+on select me
+  [  0] pushsymb 445 ............................ <#postit_manager>
+  [  3] pusharglist 1 ........................... <#postit_manager>
+  [  5] extcall 10 .............................. <getObject(#postit_manager)>
+  [  7] setlocal 0 .............................. tPostItMgr = getObject(#postit_manager)
+  [  9] getlocal 0 .............................. <tPostItMgr>
+  [ 11] pushzero ................................ <0>
+  [ 12] eq ...................................... <tPostItMgr = 0>
+  [ 13] jmpifz [ 27] ............................ if tPostItMgr = 0 then
+  [ 16] pushsymb 445 ............................ <#postit_manager>
+  [ 19] pushcons 0 .............................. <"PostIt Manager Class">
+  [ 21] pusharglist 2 ........................... <#postit_manager, "PostIt Manager Class">
+  [ 23] extcall 19 .............................. <createObject(#postit_manager, "PostIt Manager Class")>
+  [ 25] setlocal 0 .............................. tPostItMgr = createObject(#postit_manager, "PostIt Manager Class")
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pusharglist 1 ........................... <me>
+  [ 31] objcall 35 .............................. <me.getSprites()>
+  [ 33] getobjprop 86 ........................... <me.getSprites().count>
+  [ 35] pushzero ................................ <0>
+  [ 36] eq ...................................... <me.getSprites().count = 0>
+  [ 37] jmpifz [ 75] ............................ if me.getSprites().count = 0 then
+  [ 40] getlocal 0 .............................. <tPostItMgr>
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pusharglist 1 ........................... <me>
+  [ 46] objcall 21 .............................. <me.getID()>
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getobjprop 253 .......................... <me.pType>
+  [ 52] pusharglist 1 ........................... <me.pType>
+  [ 54] extcall 128 ............................. <string(me.pType)>
+  [ 56] pusharglist 1 ........................... <string(me.pType)>
+  [ 58] extcall 208 ............................. <rgb(string(me.pType))>
+  [ 60] pushint16 200 ........................... <200>
+  [ 63] pushint16 200 ........................... <200>
+  [ 66] pusharglist 5 ........................... <tPostItMgr, me.getID(), rgb(string(me.pType)), 200, 200>
+  [ 68] objcall 446 ............................. <tPostItMgr.open(me.getID(), rgb(string(me.pType)), 200, 200)>
+  [ 71] pusharglistnoret 1 ...................... <tPostItMgr.open(me.getID(), rgb(string(me.pType)), 200, 200)>
+  [ 73] extcall 12 .............................. return tPostItMgr.open(me.getID(), rgb(string(me.pType)), 200, 200)
+  [ 75] getparam 0 .............................. <me>
+  [ 77] pusharglist 1 ........................... <me>
+  [ 79] objcall 35 .............................. <me.getSprites()>
+  [ 81] pushint8 1 .............................. <1>
+  [ 83] pusharglist 2 ........................... <me.getSprites(), 1>
+  [ 85] objcall 5 ............................... <me.getSprites()[1]>
+  [ 87] getobjprop 27 ........................... <me.getSprites()[1].loc>
+  [ 89] setlocal 1 .............................. tloc = me.getSprites()[1].loc
+  [ 91] getlocal 0 .............................. <tPostItMgr>
+  [ 93] getparam 0 .............................. <me>
+  [ 95] pusharglist 1 ........................... <me>
+  [ 97] objcall 21 .............................. <me.getID()>
+  [ 99] getparam 0 .............................. <me>
+  [101] getobjprop 253 .......................... <me.pType>
+  [103] pusharglist 1 ........................... <me.pType>
+  [105] extcall 128 ............................. <string(me.pType)>
+  [107] pusharglist 1 ........................... <string(me.pType)>
+  [109] extcall 208 ............................. <rgb(string(me.pType))>
+  [111] getlocal 1 .............................. <tloc>
+  [113] pushint8 1 .............................. <1>
+  [115] pusharglist 2 ........................... <tloc, 1>
+  [117] objcall 5 ............................... <tloc[1]>
+  [119] getlocal 1 .............................. <tloc>
+  [121] pushint8 2 .............................. <2>
+  [123] pusharglist 2 ........................... <tloc, 2>
+  [125] objcall 5 ............................... <tloc[2]>
+  [127] pusharglistnoret 5 ...................... <tPostItMgr, me.getID(), rgb(string(me.pType)), tloc[1], tloc[2]>
+  [129] objcall 446 ............................. tPostItMgr.open(me.getID(), rgb(string(me.pType)), tloc[1], tloc[2])
+  [132] pushzero ................................ <0>
+  [133] pusharglistnoret 1 ...................... <0>
+  [135] extcall 12 .............................. return 0
+  [137] ret
+end
+
+on setColor me, tColor
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 35 .............................. <me.getSprites()>
+  [  6] getobjprop 86 ........................... <me.getSprites().count>
+  [  8] pushzero ................................ <0>
+  [  9] eq ...................................... <me.getSprites().count = 0>
+  [ 10] jmpifz [ 19] ............................ if me.getSprites().count = 0 then
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] pusharglistnoret 1 ...................... <1>
+  [ 17] extcall 12 .............................. return 1
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pusharglist 1 ........................... <me>
+  [ 23] objcall 35 .............................. <me.getSprites()>
+  [ 25] pushint8 1 .............................. <1>
+  [ 27] pusharglist 2 ........................... <me.getSprites(), 1>
+  [ 29] objcall 5 ............................... <me.getSprites()[1]>
+  [ 31] getparam 1 .............................. <tColor>
+  [ 33] setobjprop 209 .......................... me.getSprites()[1].bgColor = tColor
+  [ 35] getparam 0 .............................. <me>
+  [ 37] getparam 1 .............................. <tColor>
+  [ 39] pusharglist 1 ........................... <tColor>
+  [ 41] objcall 448 ............................. <tColor.hexString()>
+  [ 44] setobjprop 253 .......................... me.pType = tColor.hexString()
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] pusharglistnoret 1 ...................... <1>
+  [ 50] extcall 12 .............................. return 1
+  [ 52] ret
+end

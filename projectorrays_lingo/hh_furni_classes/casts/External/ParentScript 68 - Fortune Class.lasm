@@ -1,0 +1,258 @@
+property pShowSymbol, pTargetBlend
+
+on define me, tProps
+  [  0] pushzero ................................ <0>
+  [  1] setprop 810 ............................. pShowSymbol = 0
+  [  4] pushint8 100 ............................ <100>
+  [  6] setlocal 0 .............................. pBlend = 100
+  [  8] pushsymb 25 ............................. <#define>
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pusharglist 1 ........................... <[me]>
+  [ 14] pushlist ................................ <[me]>
+  [ 15] getparam 1 .............................. <tProps>
+  [ 17] pusharglist 3 ........................... <#define, [me], tProps>
+  [ 19] extcall 334 ............................. <callAncestor(#define, [me], tProps)>
+  [ 22] setlocal 1 .............................. tReturnValue = callAncestor(#define, [me], tProps)
+  [ 24] getparam 0 .............................. <me>
+  [ 26] pushsymb 329 ............................ <#pBlendList>
+  [ 29] pushint8 6 .............................. <6>
+  [ 31] pusharglist 3 ........................... <me, #pBlendList, 6>
+  [ 33] objcall 133 ............................. <me.pBlendList[6]>
+  [ 35] setprop 811 ............................. pTargetBlend = me.pBlendList[6]
+  [ 38] getlocal 1 .............................. <tReturnValue>
+  [ 40] pusharglistnoret 1 ...................... <tReturnValue>
+  [ 42] extcall 12 .............................. return tReturnValue
+  [ 44] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] not ..................................... <not (the doubleClick)>
+  [  5] jmpifz [ 13] ............................ if not (the doubleClick) then
+  [  8] pushzero ................................ <0>
+  [  9] pusharglistnoret 1 ...................... <0>
+  [ 11] extcall 12 .............................. return 0
+  [ 13] pushsymb 70 ............................. <#room>
+  [ 15] pusharglist 1 ........................... <#room>
+  [ 17] extcall 69 .............................. <getThread(#room)>
+  [ 19] pusharglist 1 ........................... <getThread(#room)>
+  [ 21] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 23] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 25] objcall 539 ............................. <getThread(#room).getComponent().getOwnUser()>
+  [ 28] setlocal 0 .............................. tUserObj = getThread(#room).getComponent().getOwnUser()
+  [ 30] getlocal 0 .............................. <tUserObj>
+  [ 32] not ..................................... <not tUserObj>
+  [ 33] jmpifz [ 42] ............................ if not tUserObj then
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] pusharglistnoret 1 ...................... <1>
+  [ 40] extcall 12 .............................. return 1
+  [ 42] getlocal 0 .............................. <tUserObj>
+  [ 44] getobjprop 62 ........................... <tUserObj.pLocX>
+  [ 46] getparam 0 .............................. <me>
+  [ 48] getobjprop 62 ........................... <me.pLocX>
+  [ 50] sub ..................................... <tUserObj.pLocX - me.pLocX>
+  [ 51] pusharglist 1 ........................... <tUserObj.pLocX - me.pLocX>
+  [ 53] extcall 150 ............................. <abs(tUserObj.pLocX - me.pLocX)>
+  [ 55] pushint8 1 .............................. <1>
+  [ 57] gt ...................................... <abs(tUserObj.pLocX - me.pLocX) > 1>
+  [ 58] getlocal 0 .............................. <tUserObj>
+  [ 60] getobjprop 63 ........................... <tUserObj.pLocY>
+  [ 62] getparam 0 .............................. <me>
+  [ 64] getobjprop 63 ........................... <me.pLocY>
+  [ 66] sub ..................................... <tUserObj.pLocY - me.pLocY>
+  [ 67] pusharglist 1 ........................... <tUserObj.pLocY - me.pLocY>
+  [ 69] extcall 150 ............................. <abs(tUserObj.pLocY - me.pLocY)>
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] gt ...................................... <abs(tUserObj.pLocY - me.pLocY) > 1>
+  [ 74] or ...................................... <(abs(tUserObj.pLocX - me.pLocX) > 1) or (abs(tUserObj.pLocY - me.pLocY) > 1)>
+  [ 75] jmpifz [208] ............................ if (abs(tUserObj.pLocX - me.pLocX) > 1) or (abs(tUserObj.pLocY - me.pLocY) > 1) then / else
+  [ 78] getparam 0 .............................. <me>
+  [ 80] getobjprop 62 ........................... <me.pLocX>
+  [ 82] pushint8 1 .............................. <1>
+  [ 84] sub ..................................... <me.pLocX - 1>
+  [ 85] setlocal 1
+  [ 87] getlocal 1
+  [ 89] getparam 0 .............................. <me>
+  [ 91] getobjprop 62 ........................... <me.pLocX>
+  [ 93] pushint8 1 .............................. <1>
+  [ 95] add ..................................... <me.pLocX + 1>
+  [ 96] lteq
+  [ 97] jmpifz [205] ............................ repeat with tX = me.pLocX - 1 to me.pLocX + 1
+  [100] getparam 0 .............................. <me>
+  [102] getobjprop 63 ........................... <me.pLocY>
+  [104] pushint8 1 .............................. <1>
+  [106] sub ..................................... <me.pLocY - 1>
+  [107] setlocal 2
+  [109] getlocal 2
+  [111] getparam 0 .............................. <me>
+  [113] getobjprop 63 ........................... <me.pLocY>
+  [115] pushint8 1 .............................. <1>
+  [117] add ..................................... <me.pLocY + 1>
+  [118] lteq
+  [119] jmpifz [196] ............................ repeat with tY = me.pLocY - 1 to me.pLocY + 1
+  [122] pushsymb 70 ............................. <#room>
+  [124] pusharglist 1 ........................... <#room>
+  [126] extcall 69 .............................. <getThread(#room)>
+  [128] pusharglist 1 ........................... <getThread(#room)>
+  [130] objcall 71 .............................. <getThread(#room).getInterface()>
+  [132] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [134] objcall 72 .............................. <getThread(#room).getInterface().getGeometry()>
+  [136] getlocal 1 .............................. <tX>
+  [138] getlocal 2 .............................. <tY>
+  [140] pusharglist 3 ........................... <getThread(#room).getInterface().getGeometry(), tX, tY>
+  [142] objcall 596 ............................. <getThread(#room).getInterface().getGeometry().emptyTile(tX, tY)>
+  [145] jmpifz [187] ............................ if getThread(#room).getInterface().getGeometry().emptyTile(tX, tY) then
+  [148] pushsymb 70 ............................. <#room>
+  [150] pusharglist 1 ........................... <#room>
+  [152] extcall 69 .............................. <getThread(#room)>
+  [154] pusharglist 1 ........................... <getThread(#room)>
+  [156] objcall 90 .............................. <getThread(#room).getComponent()>
+  [158] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [160] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [162] pushcons 0 .............................. <"MOVE">
+  [164] pushsymb 540 ............................ <#short>
+  [167] getlocal 1 .............................. <tX>
+  [169] pushsymb 540 ............................ <#short>
+  [172] getlocal 2 .............................. <tY>
+  [174] pusharglist 4 ........................... <[#short: tX, #short: tY]>
+  [176] pushproplist ............................ <[#short: tX, #short: tY]>
+  [177] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "MOVE", [#short: tX, #short: tY]>
+  [179] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("MOVE", [#short: tX, #short: tY])
+  [181] pushint8 1 .............................. <1>
+  [183] pusharglistnoret 1 ...................... <1>
+  [185] extcall 12 .............................. return 1
+  [187] pushint8 1
+  [189] getlocal 2
+  [191] add
+  [192] setlocal 2
+  [194] endrepeat [109]
+  [196] pushint8 1
+  [198] getlocal 1
+  [200] add
+  [201] setlocal 1
+  [203] endrepeat [ 87]
+  [205] jmp [247]
+  [208] pushsymb 70 ............................. <#room>
+  [210] pusharglist 1 ........................... <#room>
+  [212] extcall 69 .............................. <getThread(#room)>
+  [214] pusharglist 1 ........................... <getThread(#room)>
+  [216] objcall 90 .............................. <getThread(#room).getComponent()>
+  [218] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [220] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [222] setlocal 3 .............................. tConn = getThread(#room).getComponent().getRoomConnection()
+  [224] getlocal 3 .............................. <tConn>
+  [226] pushcons 1 .............................. <"SET_RANDOM_STATE">
+  [228] pushsymb 136 ............................ <#integer>
+  [230] getparam 0 .............................. <me>
+  [232] pusharglist 1 ........................... <me>
+  [234] objcall 21 .............................. <me.getID()>
+  [236] pusharglist 1 ........................... <me.getID()>
+  [238] extcall 136 ............................. <integer(me.getID())>
+  [240] pusharglist 2 ........................... <[#integer: integer(me.getID())]>
+  [242] pushproplist ............................ <[#integer: integer(me.getID())]>
+  [243] pusharglistnoret 3 ...................... <tConn, "SET_RANDOM_STATE", [#integer: integer(me.getID())]>
+  [245] objcall 137 ............................. tConn.send("SET_RANDOM_STATE", [#integer: integer(me.getID())])
+  [247] pushint8 1 .............................. <1>
+  [249] pusharglistnoret 1 ...................... <1>
+  [251] extcall 12 .............................. return 1
+  [253] ret
+end
+
+on update me
+  [  0] getprop 810 ............................. <pShowSymbol>
+  [  3] jmpifz [ 60] ............................ if pShowSymbol then
+  [  6] getparam 0 .............................. <me>
+  [  8] pushsymb 28 ............................. <#pSprList>
+  [ 10] pushint8 6 .............................. <6>
+  [ 12] pusharglist 3 ........................... <me, #pSprList, 6>
+  [ 14] objcall 133 ............................. <me.pSprList[6]>
+  [ 16] setlocal 0 .............................. tsprite = me.pSprList[6]
+  [ 18] getlocal 0 .............................. <tsprite>
+  [ 20] getobjprop 168 .......................... <tsprite.blend>
+  [ 22] setlocal 1 .............................. tBlend = tsprite.blend
+  [ 24] getlocal 1 .............................. <tBlend>
+  [ 26] getprop 811 ............................. <pTargetBlend>
+  [ 29] lt ...................................... <tBlend < pTargetBlend>
+  [ 30] jmpifz [ 60] ............................ if tBlend < pTargetBlend then
+  [ 33] getlocal 1 .............................. <tBlend>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <tBlend + 1>
+  [ 38] setlocal 1 .............................. tBlend = tBlend + 1
+  [ 40] getlocal 1 .............................. <tBlend>
+  [ 42] getprop 811 ............................. <pTargetBlend>
+  [ 45] gt ...................................... <tBlend > pTargetBlend>
+  [ 46] jmpifz [ 54] ............................ if tBlend > pTargetBlend then
+  [ 49] getprop 811 ............................. <pTargetBlend>
+  [ 52] setlocal 1 .............................. tBlend = pTargetBlend
+  [ 54] getlocal 0 .............................. <tsprite>
+  [ 56] getlocal 1 .............................. <tBlend>
+  [ 58] setobjprop 168 .......................... tsprite.blend = tBlend
+  [ 60] pushsymb 309 ............................ <#update>
+  [ 63] getparam 0 .............................. <me>
+  [ 65] pusharglist 1 ........................... <[me]>
+  [ 67] pushlist ................................ <[me]>
+  [ 68] pusharglist 2 ........................... <#update, [me]>
+  [ 70] extcall 334 ............................. <callAncestor(#update, [me])>
+  [ 73] pusharglistnoret 1 ...................... <callAncestor(#update, [me])>
+  [ 75] extcall 12 .............................. return callAncestor(#update, [me])
+  [ 77] ret
+end
+
+on setState me, tNewState
+  [  0] getparam 1 .............................. <tNewState>
+  [  2] pusharglist 1 ........................... <tNewState>
+  [  4] extcall 136 ............................. <integer(tNewState)>
+  [  6] pusharglist 1 ........................... <integer(tNewState)>
+  [  8] extcall 387 ............................. <integerp(integer(tNewState))>
+  [ 11] jmpifz [ 25] ............................ if integerp(integer(tNewState)) then / else
+  [ 14] getparam 1 .............................. <tNewState>
+  [ 16] pusharglist 1 ........................... <tNewState>
+  [ 18] extcall 136 ............................. <integer(tNewState)>
+  [ 20] setparam 1 .............................. tNewState = integer(tNewState)
+  [ 22] jmp [ 33]
+  [ 25] getparam 1 .............................. <tNewState>
+  [ 27] pusharglist 1 ........................... <tNewState>
+  [ 29] extcall 128 ............................. <string(tNewState)>
+  [ 31] setparam 1 .............................. tNewState = string(tNewState)
+  [ 33] getparam 1 .............................. <tNewState>
+  [ 35] getobjprop 179 .......................... <tNewState.ilk>
+  [ 37] pushsymb 136 ............................ <#integer>
+  [ 39] nteq .................................... <tNewState.ilk <> #integer>
+  [ 40] jmpifz [ 54] ............................ if tNewState.ilk <> #integer then / else
+  [ 43] pushint8 2 .............................. <2>
+  [ 45] setparam 1 .............................. tNewState = 2
+  [ 47] pushzero ................................ <0>
+  [ 48] setprop 810 ............................. pShowSymbol = 0
+  [ 51] jmp [ 97]
+  [ 54] getparam 1 .............................. <tNewState>
+  [ 56] pushint8 2 .............................. <2>
+  [ 58] add ..................................... <tNewState + 2>
+  [ 59] setparam 1 .............................. tNewState = tNewState + 2
+  [ 61] getparam 0 .............................. <me>
+  [ 63] pushsymb 28 ............................. <#pSprList>
+  [ 65] pusharglist 2 ........................... <me, #pSprList>
+  [ 67] objcall 86 .............................. <me.pSprList.count>
+  [ 69] pushint8 6 .............................. <6>
+  [ 71] gteq .................................... <me.pSprList.count >= 6>
+  [ 72] jmpifz [ 92] ............................ if me.pSprList.count >= 6 then
+  [ 75] getparam 0 .............................. <me>
+  [ 77] pushsymb 28 ............................. <#pSprList>
+  [ 79] pushint8 6 .............................. <6>
+  [ 81] pusharglist 3 ........................... <me, #pSprList, 6>
+  [ 83] objcall 133 ............................. <me.pSprList[6]>
+  [ 85] setlocal 0 .............................. tsprite = me.pSprList[6]
+  [ 87] getlocal 0 .............................. <tsprite>
+  [ 89] pushzero ................................ <0>
+  [ 90] setobjprop 168 .......................... tsprite.blend = 0
+  [ 92] pushint8 1 .............................. <1>
+  [ 94] setprop 810 ............................. pShowSymbol = 1
+  [ 97] pushsymb 251 ............................ <#setState>
+  [ 99] getparam 0 .............................. <me>
+  [101] pusharglist 1 ........................... <[me]>
+  [103] pushlist ................................ <[me]>
+  [104] getparam 1 .............................. <tNewState>
+  [106] pusharglistnoret 3 ...................... <#setState, [me], tNewState>
+  [108] extcall 334 ............................. callAncestor(#setState, [me], tNewState)
+  [111] ret
+end

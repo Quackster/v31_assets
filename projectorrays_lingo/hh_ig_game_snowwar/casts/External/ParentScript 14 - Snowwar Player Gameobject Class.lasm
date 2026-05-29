@@ -1,0 +1,48 @@
+on construct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglistnoret 1 ...................... <1>
+  [  4] extcall 24 .............................. return 1
+  [  6] ret ..................................... exit
+  [  7] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] objcall 719 ............................. me.removeControllingAvatar()
+  [  7] pushint8 1 .............................. <1>
+  [  9] pusharglistnoret 1 ...................... <1>
+  [ 11] extcall 24 .............................. return 1
+  [ 13] ret ..................................... exit
+  [ 14] ret
+end
+
+on define me, tGameObject
+  [  0] pushsymb 720 ............................ <#ig_store_gameplayer_info>
+  [  3] getparam 1 .............................. <tGameObject>
+  [  5] pusharglistnoret 2 ...................... <#ig_store_gameplayer_info, tGameObject>
+  [  7] extcall 521 ............................. executeMessage(#ig_store_gameplayer_info, tGameObject)
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] pusharglistnoret 1 ...................... <1>
+  [ 14] extcall 24 .............................. return 1
+  [ 16] ret ..................................... exit
+  [ 17] ret
+end
+
+on removeControllingAvatar me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] getparam 0 .............................. <me>
+  [  8] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [ 10] pushsymb 309 ............................ <#human_id>
+  [ 13] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #human_id>
+  [ 15] objcall 59 .............................. <me.pGameObjectSyncValues[#human_id]>
+  [ 17] pushsymb 111 ............................ <#reset_player>
+  [ 19] pusharglist 3 ........................... <me.getGameSystem(), me.pGameObjectSyncValues[#human_id], #reset_player>
+  [ 21] objcall 4 ............................... <me.getGameSystem().executeGameObjectEvent(me.pGameObjectSyncValues[#human_id], #reset_player)>
+  [ 23] pusharglistnoret 1 ...................... <me.getGameSystem().executeGameObjectEvent(me.pGameObjectSyncValues[#human_id], #reset_player)>
+  [ 25] extcall 24 .............................. return me.getGameSystem().executeGameObjectEvent(me.pGameObjectSyncValues[#human_id], #reset_player)
+  [ 27] ret ..................................... exit
+  [ 28] ret
+end

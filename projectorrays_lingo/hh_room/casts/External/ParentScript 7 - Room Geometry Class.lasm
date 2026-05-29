@@ -1,0 +1,1161 @@
+property pXOffset, pYOffset, pZOffset, pXFactor, pYFactor, pHFactor, pHeightMap, pPlaceMap, pFloorMap
+
+on construct me
+  [  0] pushfloat32 0.0 ......................... <0.0>
+  [  5] setprop 1164 ............................ pXOffset = 0.0
+  [  8] pushfloat32 0.0 ......................... <0.0>
+  [ 13] setprop 1165 ............................ pYOffset = 0.0
+  [ 16] pushfloat32 0.0 ......................... <0.0>
+  [ 21] setprop 1166 ............................ pZOffset = 0.0
+  [ 24] pushfloat32 0.0 ......................... <0.0>
+  [ 29] setprop 1167 ............................ pXFactor = 0.0
+  [ 32] pushfloat32 0.0 ......................... <0.0>
+  [ 37] setprop 1168 ............................ pYFactor = 0.0
+  [ 40] pushfloat32 0.0 ......................... <0.0>
+  [ 45] setprop 1169 ............................ pHFactor = 0.0
+  [ 48] pusharglist 0 ........................... <[]>
+  [ 50] pushlist ................................ <[]>
+  [ 51] pusharglist 1 ........................... <[[]]>
+  [ 53] pushlist ................................ <[[]]>
+  [ 54] setprop 1170 ............................ pHeightMap = [[]]
+  [ 57] pusharglist 0 ........................... <[]>
+  [ 59] pushlist ................................ <[]>
+  [ 60] pusharglist 1 ........................... <[[]]>
+  [ 62] pushlist ................................ <[[]]>
+  [ 63] setprop 1171 ............................ pPlaceMap = [[]]
+  [ 66] pusharglist 0 ........................... <[]>
+  [ 68] pushlist ................................ <[]>
+  [ 69] pusharglist 1 ........................... <[[]]>
+  [ 71] pushlist ................................ <[[]]>
+  [ 72] setprop 1172 ............................ pFloorMap = [[]]
+  [ 75] pushint8 1 .............................. <1>
+  [ 77] pusharglistnoret 1 ...................... <1>
+  [ 79] extcall 94 .............................. return 1
+  [ 81] ret
+end
+
+on define me, tdata
+  [  0] getparam 1 .............................. <tdata>
+  [  2] pushsymb 653 ............................ <#offsetx>
+  [  5] pusharglist 2 ........................... <tdata, #offsetx>
+  [  7] objcall 141 ............................. <tdata[#offsetx]>
+  [  9] pusharglist 1 ........................... <tdata[#offsetx]>
+  [ 11] extcall 127 ............................. <getLocalFloat(tdata[#offsetx])>
+  [ 13] setprop 1164 ............................ pXOffset = getLocalFloat(tdata[#offsetx])
+  [ 16] getparam 1 .............................. <tdata>
+  [ 18] pushsymb 654 ............................ <#offsety>
+  [ 21] pusharglist 2 ........................... <tdata, #offsety>
+  [ 23] objcall 141 ............................. <tdata[#offsety]>
+  [ 25] pusharglist 1 ........................... <tdata[#offsety]>
+  [ 27] extcall 127 ............................. <getLocalFloat(tdata[#offsety])>
+  [ 29] setprop 1165 ............................ pYOffset = getLocalFloat(tdata[#offsety])
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] pushsymb 652 ............................ <#offsetz>
+  [ 37] pusharglist 2 ........................... <tdata, #offsetz>
+  [ 39] objcall 141 ............................. <tdata[#offsetz]>
+  [ 41] pusharglist 1 ........................... <tdata[#offsetz]>
+  [ 43] extcall 127 ............................. <getLocalFloat(tdata[#offsetz])>
+  [ 45] setprop 1166 ............................ pZOffset = getLocalFloat(tdata[#offsetz])
+  [ 48] getparam 1 .............................. <tdata>
+  [ 50] pushsymb 1173 ........................... <#factorx>
+  [ 53] pusharglist 2 ........................... <tdata, #factorx>
+  [ 55] objcall 141 ............................. <tdata[#factorx]>
+  [ 57] pusharglist 1 ........................... <tdata[#factorx]>
+  [ 59] extcall 127 ............................. <getLocalFloat(tdata[#factorx])>
+  [ 61] setprop 1167 ............................ pXFactor = getLocalFloat(tdata[#factorx])
+  [ 64] getparam 1 .............................. <tdata>
+  [ 66] pushsymb 1174 ........................... <#factory>
+  [ 69] pusharglist 2 ........................... <tdata, #factory>
+  [ 71] objcall 141 ............................. <tdata[#factory]>
+  [ 73] pusharglist 1 ........................... <tdata[#factory]>
+  [ 75] extcall 127 ............................. <getLocalFloat(tdata[#factory])>
+  [ 77] setprop 1168 ............................ pYFactor = getLocalFloat(tdata[#factory])
+  [ 80] getparam 1 .............................. <tdata>
+  [ 82] pushsymb 1175 ........................... <#factorh>
+  [ 85] pusharglist 2 ........................... <tdata, #factorh>
+  [ 87] objcall 141 ............................. <tdata[#factorh]>
+  [ 89] pusharglist 1 ........................... <tdata[#factorh]>
+  [ 91] extcall 127 ............................. <getLocalFloat(tdata[#factorh])>
+  [ 93] setprop 1169 ............................ pHFactor = getLocalFloat(tdata[#factorh])
+  [ 96] pushint8 1 .............................. <1>
+  [ 98] pusharglistnoret 1 ...................... <1>
+  [100] extcall 94 .............................. return 1
+  [102] ret
+end
+
+on loadHeightMap me, tdata, tUseFloorMap
+  [  0] getparam 2 .............................. <tUseFloorMap>
+  [  2] jmpifz [ 14] ............................ if tUseFloorMap then / else
+  [  5] pusharglist 0 ........................... <[]>
+  [  7] pushlist ................................ <[]>
+  [  8] setprop 1172 ............................ pFloorMap = []
+  [ 11] jmp [ 26]
+  [ 14] pusharglist 0 ........................... <[]>
+  [ 16] pushlist ................................ <[]>
+  [ 17] setprop 1170 ............................ pHeightMap = []
+  [ 20] pusharglist 0 ........................... <[]>
+  [ 22] pushlist ................................ <[]>
+  [ 23] setprop 1171 ............................ pPlaceMap = []
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] setlocal 0
+  [ 30] getlocal 0
+  [ 32] getparam 1 .............................. <tdata>
+  [ 34] pushsymb 353 ............................ <#line>
+  [ 37] pusharglist 2 ........................... <tdata, #line>
+  [ 39] objcall 131 ............................. <tdata.line.count>
+  [ 41] lteq
+  [ 42] jmpifz [329] ............................ repeat with i = 1 to tdata.line.count
+  [ 45] pusharglist 0 ........................... <[]>
+  [ 47] pushlist ................................ <[]>
+  [ 48] setlocal 1 .............................. l = []
+  [ 50] pusharglist 0 ........................... <[]>
+  [ 52] pushlist ................................ <[]>
+  [ 53] setlocal 2 .............................. k = []
+  [ 55] getparam 1 .............................. <tdata>
+  [ 57] pushsymb 353 ............................ <#line>
+  [ 60] getlocal 0 .............................. <i>
+  [ 62] pusharglist 3 ........................... <tdata, #line, i>
+  [ 64] objcall 133 ............................. <tdata.line[i]>
+  [ 66] setlocal 3 .............................. tLine = tdata.line[i]
+  [ 68] getlocal 3 .............................. <tLine>
+  [ 70] pushcons 0 .............................. <EMPTY>
+  [ 72] nteq .................................... <tLine <> EMPTY>
+  [ 73] jmpifz [319] ............................ if tLine <> EMPTY then
+  [ 76] pushint8 1 .............................. <1>
+  [ 78] setlocal 4
+  [ 80] getlocal 4
+  [ 82] getlocal 3 .............................. <tLine>
+  [ 84] pusharglist 1 ........................... <tLine>
+  [ 86] extcall 132 ............................. <length(tLine)>
+  [ 88] lteq
+  [ 89] jmpifz [284] ............................ repeat with j = 1 to length(tLine)
+  [ 92] getlocal 3 .............................. <tLine>
+  [ 94] pushsymb 185 ............................ <#char>
+  [ 96] getlocal 4 .............................. <j>
+  [ 98] pusharglist 3 ........................... <tLine, #char, j>
+  [100] objcall 133 ............................. <tLine.char[j]>
+  [102] pushcons 1 .............................. <"x">
+  [104] eq ...................................... <tLine.char[j] = "x">
+  [105] jmpifz [133] ............................ if tLine.char[j] = "x" then
+  [108] getlocal 1 .............................. <l>
+  [110] pushint32 200000 ........................ <200000>
+  [115] pusharglistnoret 2 ...................... <l, 200000>
+  [117] objcall 138 ............................. l.add(200000)
+  [119] getlocal 2 .............................. <k>
+  [121] pushint32 200000 ........................ <200000>
+  [126] pusharglistnoret 2 ...................... <k, 200000>
+  [128] objcall 138 ............................. k.add(200000)
+  [130] jmp [275] ............................... next repeat
+  [133] getlocal 3 .............................. <tLine>
+  [135] pushsymb 185 ............................ <#char>
+  [137] getlocal 4 .............................. <j>
+  [139] pusharglist 3 ........................... <tLine, #char, j>
+  [141] objcall 133 ............................. <tLine.char[j]>
+  [143] pushcons 2 .............................. <"y">
+  [145] eq ...................................... <tLine.char[j] = "y">
+  [146] jmpifz [170] ............................ if tLine.char[j] = "y" then
+  [149] getlocal 1 .............................. <l>
+  [151] pushzero ................................ <0>
+  [152] pusharglistnoret 2 ...................... <l, 0>
+  [154] objcall 138 ............................. l.add(0)
+  [156] getlocal 2 .............................. <k>
+  [158] pushint32 100000 ........................ <100000>
+  [163] pusharglistnoret 2 ...................... <k, 100000>
+  [165] objcall 138 ............................. k.add(100000)
+  [167] jmp [275] ............................... next repeat
+  [170] getlocal 3 .............................. <tLine>
+  [172] pushsymb 185 ............................ <#char>
+  [174] getlocal 4 .............................. <j>
+  [176] pusharglist 3 ........................... <tLine, #char, j>
+  [178] objcall 133 ............................. <tLine.char[j]>
+  [180] pusharglist 1 ........................... <tLine.char[j]>
+  [182] extcall 968 ............................. <charToNum(tLine.char[j])>
+  [185] pushint8 65 ............................. <65>
+  [187] gteq .................................... <charToNum(tLine.char[j]) >= 65>
+  [188] getlocal 3 .............................. <tLine>
+  [190] pushsymb 185 ............................ <#char>
+  [192] getlocal 4 .............................. <j>
+  [194] pusharglist 3 ........................... <tLine, #char, j>
+  [196] objcall 133 ............................. <tLine.char[j]>
+  [198] pusharglist 1 ........................... <tLine.char[j]>
+  [200] extcall 968 ............................. <charToNum(tLine.char[j])>
+  [203] pushint8 73 ............................. <73>
+  [205] lt ...................................... <charToNum(tLine.char[j]) < 73>
+  [206] and ..................................... <(charToNum(tLine.char[j]) >= 65) and (charToNum(tLine.char[j]) < 73)>
+  [207] jmpifz [248] ............................ if (charToNum(tLine.char[j]) >= 65) and (charToNum(tLine.char[j]) < 73) then
+  [210] getlocal 1 .............................. <l>
+  [212] getlocal 3 .............................. <tLine>
+  [214] pushsymb 185 ............................ <#char>
+  [216] getlocal 4 .............................. <j>
+  [218] pusharglist 3 ........................... <tLine, #char, j>
+  [220] objcall 133 ............................. <tLine.char[j]>
+  [222] pusharglist 1 ........................... <tLine.char[j]>
+  [224] extcall 968 ............................. <charToNum(tLine.char[j])>
+  [227] pushint8 65 ............................. <65>
+  [229] sub ..................................... <charToNum(tLine.char[j]) - 65>
+  [230] pusharglistnoret 2 ...................... <l, charToNum(tLine.char[j]) - 65>
+  [232] objcall 138 ............................. l.add(charToNum(tLine.char[j]) - 65)
+  [234] getlocal 2 .............................. <k>
+  [236] pushint32 100000 ........................ <100000>
+  [241] pusharglistnoret 2 ...................... <k, 100000>
+  [243] objcall 138 ............................. k.add(100000)
+  [245] jmp [275] ............................... next repeat
+  [248] getlocal 1 .............................. <l>
+  [250] getlocal 3 .............................. <tLine>
+  [252] pushsymb 185 ............................ <#char>
+  [254] getlocal 4 .............................. <j>
+  [256] pusharglist 3 ........................... <tLine, #char, j>
+  [258] objcall 133 ............................. <tLine.char[j]>
+  [260] pusharglist 1 ........................... <tLine.char[j]>
+  [262] extcall 188 ............................. <integer(tLine.char[j])>
+  [264] pusharglistnoret 2 ...................... <l, integer(tLine.char[j])>
+  [266] objcall 138 ............................. l.add(integer(tLine.char[j]))
+  [268] getlocal 2 .............................. <k>
+  [270] pushzero ................................ <0>
+  [271] pusharglistnoret 2 ...................... <k, 0>
+  [273] objcall 138 ............................. k.add(0)
+  [275] pushint8 1
+  [277] getlocal 4
+  [279] add
+  [280] setlocal 4
+  [282] endrepeat [ 80]
+  [284] getparam 2 .............................. <tUseFloorMap>
+  [286] jmpifz [301] ............................ if tUseFloorMap then
+  [289] getprop 1172 ............................ <pFloorMap>
+  [292] getlocal 1 .............................. <l>
+  [294] pusharglistnoret 2 ...................... <pFloorMap, l>
+  [296] objcall 138 ............................. pFloorMap.add(l)
+  [298] jmp [319] ............................... next repeat
+  [301] getprop 1170 ............................ <pHeightMap>
+  [304] getlocal 1 .............................. <l>
+  [306] pusharglistnoret 2 ...................... <pHeightMap, l>
+  [308] objcall 138 ............................. pHeightMap.add(l)
+  [310] getprop 1171 ............................ <pPlaceMap>
+  [313] getlocal 2 .............................. <k>
+  [315] pusharglistnoret 2 ...................... <pPlaceMap, k>
+  [317] objcall 138 ............................. pPlaceMap.add(k)
+  [319] pushint8 1
+  [321] getlocal 0
+  [323] add
+  [324] setlocal 0
+  [326] endrepeat [ 30]
+  [329] pushint8 1 .............................. <1>
+  [331] pusharglistnoret 1 ...................... <1>
+  [333] extcall 94 .............................. return 1
+  [335] ret
+end
+
+on getScreenCoordinate me, tLocX, tLocY, tHeight
+  [  0] pushzero ................................ <0>
+  [  1] get 0 ................................... <the floatPrecision>
+  [  3] setlocal 0 .............................. tPrecision = the floatPrecision
+  [  5] pushint8 2 .............................. <2>
+  [  7] pushzero ................................ <0>
+  [  8] set 0 ................................... set the floatPrecision to 2
+  [ 10] getparam 1 .............................. <tLocX>
+  [ 12] getparam 2 .............................. <tLocY>
+  [ 14] sub ..................................... <tLocX - tLocY>
+  [ 15] getprop 1167 ............................ <pXFactor>
+  [ 18] pushfloat32 0.5 ......................... <0.5>
+  [ 23] mul ..................................... <pXFactor * 0.5>
+  [ 24] mul ..................................... <(tLocX - tLocY) * (pXFactor * 0.5)>
+  [ 25] getprop 1164 ............................ <pXOffset>
+  [ 28] add ..................................... <((tLocX - tLocY) * (pXFactor * 0.5)) + pXOffset>
+  [ 29] setlocal 1 .............................. tLocH = ((tLocX - tLocY) * (pXFactor * 0.5)) + pXOffset
+  [ 31] getparam 2 .............................. <tLocY>
+  [ 33] getparam 1 .............................. <tLocX>
+  [ 35] add ..................................... <tLocY + tLocX>
+  [ 36] getprop 1168 ............................ <pYFactor>
+  [ 39] mul ..................................... <(tLocY + tLocX) * pYFactor>
+  [ 40] pushfloat32 0.5 ......................... <0.5>
+  [ 45] mul ..................................... <(tLocY + tLocX) * pYFactor * 0.5>
+  [ 46] getprop 1165 ............................ <pYOffset>
+  [ 49] add ..................................... <((tLocY + tLocX) * pYFactor * 0.5) + pYOffset>
+  [ 50] pusharglist 1 ........................... <((tLocY + tLocX) * pYFactor * 0.5) + pYOffset>
+  [ 52] extcall 1179 ............................ <float(((tLocY + tLocX) * pYFactor * 0.5) + pYOffset)>
+  [ 55] getparam 3 .............................. <tHeight>
+  [ 57] getprop 1169 ............................ <pHFactor>
+  [ 60] mul ..................................... <tHeight * pHFactor>
+  [ 61] sub ..................................... <float(((tLocY + tLocX) * pYFactor * 0.5) + pYOffset) - (tHeight * pHFactor)>
+  [ 62] setlocal 2 .............................. tLocV = float(((tLocY + tLocX) * pYFactor * 0.5) + pYOffset) - (tHeight * pHFactor)
+  [ 64] pushint16 1000 .......................... <1000>
+  [ 67] getparam 1 .............................. <tLocX>
+  [ 69] getparam 2 .............................. <tLocY>
+  [ 71] add ..................................... <tLocX + tLocY>
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] add ..................................... <tLocX + tLocY + 1>
+  [ 75] mul ..................................... <1000 * (tLocX + tLocY + 1)>
+  [ 76] getprop 1166 ............................ <pZOffset>
+  [ 79] add ..................................... <(1000 * (tLocX + tLocY + 1)) + pZOffset>
+  [ 80] setlocal 3 .............................. tlocz = (1000 * (tLocX + tLocY + 1)) + pZOffset
+  [ 82] getlocal 0 .............................. <tPrecision>
+  [ 84] pushzero ................................ <0>
+  [ 85] set 0 ................................... set the floatPrecision to tPrecision
+  [ 87] getlocal 1 .............................. <tLocH>
+  [ 89] pusharglist 1 ........................... <tLocH>
+  [ 91] extcall 188 ............................. <integer(tLocH)>
+  [ 93] getlocal 2 .............................. <tLocV>
+  [ 95] pusharglist 1 ........................... <tLocV>
+  [ 97] extcall 188 ............................. <integer(tLocV)>
+  [ 99] getlocal 3 .............................. <tlocz>
+  [101] pusharglist 1 ........................... <tlocz>
+  [103] extcall 188 ............................. <integer(tlocz)>
+  [105] pusharglist 3 ........................... <[integer(tLocH), integer(tLocV), integer(tlocz)]>
+  [107] pushlist ................................ <[integer(tLocH), integer(tLocV), integer(tlocz)]>
+  [108] pusharglistnoret 1 ...................... <[integer(tLocH), integer(tLocV), integer(tlocz)]>
+  [110] extcall 94 .............................. return [integer(tLocH), integer(tLocV), integer(tlocz)]
+  [112] ret
+end
+
+on getCoordinateHeight me, tX, tY
+  [  0] getparam 1 .............................. <tX>
+  [  2] pusharglist 1 ........................... <tX>
+  [  4] extcall 188 ............................. <integer(tX)>
+  [  6] setparam 1 .............................. tX = integer(tX)
+  [  8] getparam 2 .............................. <tY>
+  [ 10] pusharglist 1 ........................... <tY>
+  [ 12] extcall 188 ............................. <integer(tY)>
+  [ 14] setparam 2 .............................. tY = integer(tY)
+  [ 16] getparam 2 .............................. <tY>
+  [ 18] pushzero ................................ <0>
+  [ 19] lt ...................................... <tY < 0>
+  [ 20] getparam 2 .............................. <tY>
+  [ 22] getprop 1170 ............................ <pHeightMap>
+  [ 25] getobjprop 131 .......................... <pHeightMap.count>
+  [ 27] gteq .................................... <tY >= pHeightMap.count>
+  [ 28] or ...................................... <(tY < 0) or (tY >= pHeightMap.count)>
+  [ 29] jmpifz [ 37] ............................ if (tY < 0) or (tY >= pHeightMap.count) then
+  [ 32] pushzero ................................ <0>
+  [ 33] pusharglistnoret 1 ...................... <0>
+  [ 35] extcall 94 .............................. return 0
+  [ 37] getprop 1170 ............................ <pHeightMap>
+  [ 40] getparam 2 .............................. <tY>
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] add ..................................... <tY + 1>
+  [ 45] pusharglist 1 ........................... <tY + 1>
+  [ 47] extcall 188 ............................. <integer(tY + 1)>
+  [ 49] pusharglist 2 ........................... <pHeightMap, integer(tY + 1)>
+  [ 51] objcall 141 ............................. <pHeightMap[integer(tY + 1)]>
+  [ 53] setlocal 0 .............................. tLine = pHeightMap[integer(tY + 1)]
+  [ 55] getparam 1 .............................. <tX>
+  [ 57] pushzero ................................ <0>
+  [ 58] lt ...................................... <tX < 0>
+  [ 59] getparam 1 .............................. <tX>
+  [ 61] getlocal 0 .............................. <tLine>
+  [ 63] getobjprop 131 .......................... <tLine.count>
+  [ 65] gteq .................................... <tX >= tLine.count>
+  [ 66] or ...................................... <(tX < 0) or (tX >= tLine.count)>
+  [ 67] jmpifz [ 75] ............................ if (tX < 0) or (tX >= tLine.count) then
+  [ 70] pushzero ................................ <0>
+  [ 71] pusharglistnoret 1 ...................... <0>
+  [ 73] extcall 94 .............................. return 0
+  [ 75] getlocal 0 .............................. <tLine>
+  [ 77] getparam 1 .............................. <tX>
+  [ 79] pushint8 1 .............................. <1>
+  [ 81] add ..................................... <tX + 1>
+  [ 82] pusharglist 2 ........................... <tLine, tX + 1>
+  [ 84] objcall 141 ............................. <tLine[tX + 1]>
+  [ 86] pusharglistnoret 1 ...................... <tLine[tX + 1]>
+  [ 88] extcall 94 .............................. return tLine[tX + 1]
+  [ 90] ret
+end
+
+on getWorldCoordinate me, tLocX, tLocY
+  [  0] getprop 1170 ............................ <pHeightMap>
+  [  3] pusharglist 1 ........................... <pHeightMap>
+  [  5] extcall 198 ............................. <voidp(pHeightMap)>
+  [  7] jmpifz [ 18] ............................ if voidp(pHeightMap) then
+  [ 10] pusharglist 0 ........................... <>
+  [ 12] extcall 92 .............................. <VOID>
+  [ 14] pusharglistnoret 1 ...................... <VOID>
+  [ 16] extcall 94 .............................. return VOID
+  [ 18] getparam 1 .............................. <tLocX>
+  [ 20] getprop 1168 ............................ <pYFactor>
+  [ 23] sub ..................................... <tLocX - pYFactor>
+  [ 24] getprop 1164 ............................ <pXOffset>
+  [ 27] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [ 28] getprop 1167 ............................ <pXFactor>
+  [ 31] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [ 32] getparam 2 .............................. <tLocY>
+  [ 34] getprop 1165 ............................ <pYOffset>
+  [ 37] sub ..................................... <tLocY - pYOffset>
+  [ 38] getprop 1168 ............................ <pYFactor>
+  [ 41] div ..................................... <(tLocY - pYOffset) / pYFactor>
+  [ 42] add ..................................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor)>
+  [ 43] pusharglist 1 ........................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor)>
+  [ 45] extcall 188 ............................. <integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor))>
+  [ 47] setlocal 0 .............................. tX = integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor))
+  [ 49] getparam 2 .............................. <tLocY>
+  [ 51] getprop 1165 ............................ <pYOffset>
+  [ 54] sub ..................................... <tLocY - pYOffset>
+  [ 55] getprop 1168 ............................ <pYFactor>
+  [ 58] div ..................................... <(tLocY - pYOffset) / pYFactor>
+  [ 59] getparam 1 .............................. <tLocX>
+  [ 61] getprop 1168 ............................ <pYFactor>
+  [ 64] sub ..................................... <tLocX - pYFactor>
+  [ 65] getprop 1164 ............................ <pXOffset>
+  [ 68] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [ 69] getprop 1167 ............................ <pXFactor>
+  [ 72] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [ 73] sub ..................................... <((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [ 74] pusharglist 1 ........................... <((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [ 76] extcall 188 ............................. <integer(((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))>
+  [ 78] setlocal 1 .............................. tY = integer(((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] inv ..................................... <-1>
+  [ 83] setlocal 2 .............................. tHeight = -1
+  [ 85] getlocal 1 .............................. <tY>
+  [ 87] pushzero ................................ <0>
+  [ 88] gteq .................................... <tY >= 0>
+  [ 89] getlocal 1 .............................. <tY>
+  [ 91] getprop 1170 ............................ <pHeightMap>
+  [ 94] getobjprop 131 .......................... <pHeightMap.count>
+  [ 96] lt ...................................... <tY < pHeightMap.count>
+  [ 97] and ..................................... <(tY >= 0) and (tY < pHeightMap.count)>
+  [ 98] jmpifz [149] ............................ if (tY >= 0) and (tY < pHeightMap.count) then
+  [101] getlocal 0 .............................. <tX>
+  [103] pushzero ................................ <0>
+  [104] gteq .................................... <tX >= 0>
+  [105] getlocal 0 .............................. <tX>
+  [107] getprop 1170 ............................ <pHeightMap>
+  [110] getlocal 1 .............................. <tY>
+  [112] pushint8 1 .............................. <1>
+  [114] add ..................................... <tY + 1>
+  [115] pusharglist 2 ........................... <pHeightMap, tY + 1>
+  [117] objcall 141 ............................. <pHeightMap[tY + 1]>
+  [119] getobjprop 131 .......................... <pHeightMap[tY + 1].count>
+  [121] lt ...................................... <tX < pHeightMap[tY + 1].count>
+  [122] and ..................................... <(tX >= 0) and (tX < pHeightMap[tY + 1].count)>
+  [123] jmpifz [149] ............................ if (tX >= 0) and (tX < pHeightMap[tY + 1].count) then
+  [126] getprop 1170 ............................ <pHeightMap>
+  [129] getlocal 1 .............................. <tY>
+  [131] pushint8 1 .............................. <1>
+  [133] add ..................................... <tY + 1>
+  [134] pusharglist 2 ........................... <pHeightMap, tY + 1>
+  [136] objcall 141 ............................. <pHeightMap[tY + 1]>
+  [138] getlocal 0 .............................. <tX>
+  [140] pushint8 1 .............................. <1>
+  [142] add ..................................... <tX + 1>
+  [143] pusharglist 2 ........................... <pHeightMap[tY + 1], tX + 1>
+  [145] objcall 141 ............................. <pHeightMap[tY + 1][tX + 1]>
+  [147] setlocal 2 .............................. tHeight = pHeightMap[tY + 1][tX + 1]
+  [149] getlocal 2 .............................. <tHeight>
+  [151] pushzero ................................ <0>
+  [152] eq ...................................... <tHeight = 0>
+  [153] jmpifz [171] ............................ if tHeight = 0 then / else
+  [156] getlocal 0 .............................. <tX>
+  [158] getlocal 1 .............................. <tY>
+  [160] pushzero ................................ <0>
+  [161] pusharglist 3 ........................... <[tX, tY, 0]>
+  [163] pushlist ................................ <[tX, tY, 0]>
+  [164] pusharglistnoret 1 ...................... <[tX, tY, 0]>
+  [166] extcall 94 .............................. return [tX, tY, 0]
+  [168] jmp [358]
+  [171] pushint8 1 .............................. <1>
+  [173] setlocal 3
+  [175] getlocal 3
+  [177] pushint8 9 .............................. <9>
+  [179] lteq
+  [180] jmpifz [358] ............................ repeat with i = 1 to 9
+  [183] getparam 1 .............................. <tLocX>
+  [185] getprop 1168 ............................ <pYFactor>
+  [188] sub ..................................... <tLocX - pYFactor>
+  [189] getprop 1164 ............................ <pXOffset>
+  [192] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [193] getprop 1167 ............................ <pXFactor>
+  [196] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [197] getparam 2 .............................. <tLocY>
+  [199] getlocal 3 .............................. <i>
+  [201] getprop 1169 ............................ <pHFactor>
+  [204] mul ..................................... <i * pHFactor>
+  [205] add ..................................... <tLocY + (i * pHFactor)>
+  [206] getprop 1165 ............................ <pYOffset>
+  [209] sub ..................................... <tLocY + (i * pHFactor) - pYOffset>
+  [210] getprop 1168 ............................ <pYFactor>
+  [213] div ..................................... <(tLocY + (i * pHFactor) - pYOffset) / pYFactor>
+  [214] add ..................................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor)>
+  [215] pusharglist 1 ........................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor)>
+  [217] extcall 188 ............................. <integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor))>
+  [219] setlocal 0 .............................. tX = integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor))
+  [221] getparam 2 .............................. <tLocY>
+  [223] getlocal 3 .............................. <i>
+  [225] getprop 1169 ............................ <pHFactor>
+  [228] mul ..................................... <i * pHFactor>
+  [229] add ..................................... <tLocY + (i * pHFactor)>
+  [230] getprop 1165 ............................ <pYOffset>
+  [233] sub ..................................... <tLocY + (i * pHFactor) - pYOffset>
+  [234] getprop 1168 ............................ <pYFactor>
+  [237] div ..................................... <(tLocY + (i * pHFactor) - pYOffset) / pYFactor>
+  [238] getparam 1 .............................. <tLocX>
+  [240] getprop 1168 ............................ <pYFactor>
+  [243] sub ..................................... <tLocX - pYFactor>
+  [244] getprop 1164 ............................ <pXOffset>
+  [247] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [248] getprop 1167 ............................ <pXFactor>
+  [251] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [252] sub ..................................... <((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [253] pusharglist 1 ........................... <((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [255] extcall 188 ............................. <integer(((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))>
+  [257] setlocal 1 .............................. tY = integer(((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))
+  [259] pushint8 1 .............................. <1>
+  [261] inv ..................................... <-1>
+  [262] setlocal 2 .............................. tHeight = -1
+  [264] getlocal 1 .............................. <tY>
+  [266] pushzero ................................ <0>
+  [267] gteq .................................... <tY >= 0>
+  [268] getlocal 1 .............................. <tY>
+  [270] getprop 1170 ............................ <pHeightMap>
+  [273] getobjprop 131 .......................... <pHeightMap.count>
+  [275] lt ...................................... <tY < pHeightMap.count>
+  [276] and ..................................... <(tY >= 0) and (tY < pHeightMap.count)>
+  [277] jmpifz [328] ............................ if (tY >= 0) and (tY < pHeightMap.count) then
+  [280] getlocal 0 .............................. <tX>
+  [282] pushzero ................................ <0>
+  [283] gteq .................................... <tX >= 0>
+  [284] getlocal 0 .............................. <tX>
+  [286] getprop 1170 ............................ <pHeightMap>
+  [289] getlocal 1 .............................. <tY>
+  [291] pushint8 1 .............................. <1>
+  [293] add ..................................... <tY + 1>
+  [294] pusharglist 2 ........................... <pHeightMap, tY + 1>
+  [296] objcall 141 ............................. <pHeightMap[tY + 1]>
+  [298] getobjprop 131 .......................... <pHeightMap[tY + 1].count>
+  [300] lt ...................................... <tX < pHeightMap[tY + 1].count>
+  [301] and ..................................... <(tX >= 0) and (tX < pHeightMap[tY + 1].count)>
+  [302] jmpifz [328] ............................ if (tX >= 0) and (tX < pHeightMap[tY + 1].count) then
+  [305] getprop 1170 ............................ <pHeightMap>
+  [308] getlocal 1 .............................. <tY>
+  [310] pushint8 1 .............................. <1>
+  [312] add ..................................... <tY + 1>
+  [313] pusharglist 2 ........................... <pHeightMap, tY + 1>
+  [315] objcall 141 ............................. <pHeightMap[tY + 1]>
+  [317] getlocal 0 .............................. <tX>
+  [319] pushint8 1 .............................. <1>
+  [321] add ..................................... <tX + 1>
+  [322] pusharglist 2 ........................... <pHeightMap[tY + 1], tX + 1>
+  [324] objcall 141 ............................. <pHeightMap[tY + 1][tX + 1]>
+  [326] setlocal 2 .............................. tHeight = pHeightMap[tY + 1][tX + 1]
+  [328] getlocal 2 .............................. <tHeight>
+  [330] getlocal 3 .............................. <i>
+  [332] eq ...................................... <tHeight = i>
+  [333] jmpifz [349] ............................ if tHeight = i then
+  [336] getlocal 0 .............................. <tX>
+  [338] getlocal 1 .............................. <tY>
+  [340] getlocal 2 .............................. <tHeight>
+  [342] pusharglist 3 ........................... <[tX, tY, tHeight]>
+  [344] pushlist ................................ <[tX, tY, tHeight]>
+  [345] pusharglistnoret 1 ...................... <[tX, tY, tHeight]>
+  [347] extcall 94 .............................. return [tX, tY, tHeight]
+  [349] pushint8 1
+  [351] getlocal 3
+  [353] add
+  [354] setlocal 3
+  [356] endrepeat [175]
+  [358] pushzero ................................ <0>
+  [359] pusharglistnoret 1 ...................... <0>
+  [361] extcall 94 .............................. return 0
+  [363] ret
+end
+
+on getFloorCoordinate me, tLocX, tLocY
+  [  0] getprop 1172 ............................ <pFloorMap>
+  [  3] pusharglist 1 ........................... <pFloorMap>
+  [  5] extcall 198 ............................. <voidp(pFloorMap)>
+  [  7] jmpifz [ 18] ............................ if voidp(pFloorMap) then
+  [ 10] pusharglist 0 ........................... <>
+  [ 12] extcall 92 .............................. <VOID>
+  [ 14] pusharglistnoret 1 ...................... <VOID>
+  [ 16] extcall 94 .............................. return VOID
+  [ 18] getparam 1 .............................. <tLocX>
+  [ 20] getprop 1168 ............................ <pYFactor>
+  [ 23] sub ..................................... <tLocX - pYFactor>
+  [ 24] getprop 1164 ............................ <pXOffset>
+  [ 27] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [ 28] getprop 1167 ............................ <pXFactor>
+  [ 31] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [ 32] getparam 2 .............................. <tLocY>
+  [ 34] getprop 1165 ............................ <pYOffset>
+  [ 37] sub ..................................... <tLocY - pYOffset>
+  [ 38] getprop 1168 ............................ <pYFactor>
+  [ 41] div ..................................... <(tLocY - pYOffset) / pYFactor>
+  [ 42] add ..................................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor)>
+  [ 43] pusharglist 1 ........................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor)>
+  [ 45] extcall 188 ............................. <integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor))>
+  [ 47] setlocal 0 .............................. tX = integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY - pYOffset) / pYFactor))
+  [ 49] getparam 2 .............................. <tLocY>
+  [ 51] getprop 1165 ............................ <pYOffset>
+  [ 54] sub ..................................... <tLocY - pYOffset>
+  [ 55] getprop 1168 ............................ <pYFactor>
+  [ 58] div ..................................... <(tLocY - pYOffset) / pYFactor>
+  [ 59] getparam 1 .............................. <tLocX>
+  [ 61] getprop 1168 ............................ <pYFactor>
+  [ 64] sub ..................................... <tLocX - pYFactor>
+  [ 65] getprop 1164 ............................ <pXOffset>
+  [ 68] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [ 69] getprop 1167 ............................ <pXFactor>
+  [ 72] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [ 73] sub ..................................... <((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [ 74] pusharglist 1 ........................... <((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [ 76] extcall 188 ............................. <integer(((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))>
+  [ 78] setlocal 1 .............................. tY = integer(((tLocY - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] inv ..................................... <-1>
+  [ 83] setlocal 2 .............................. tHeight = -1
+  [ 85] getlocal 1 .............................. <tY>
+  [ 87] pushzero ................................ <0>
+  [ 88] gteq .................................... <tY >= 0>
+  [ 89] getlocal 1 .............................. <tY>
+  [ 91] getprop 1172 ............................ <pFloorMap>
+  [ 94] getobjprop 131 .......................... <pFloorMap.count>
+  [ 96] lt ...................................... <tY < pFloorMap.count>
+  [ 97] and ..................................... <(tY >= 0) and (tY < pFloorMap.count)>
+  [ 98] jmpifz [149] ............................ if (tY >= 0) and (tY < pFloorMap.count) then
+  [101] getlocal 0 .............................. <tX>
+  [103] pushzero ................................ <0>
+  [104] gteq .................................... <tX >= 0>
+  [105] getlocal 0 .............................. <tX>
+  [107] getprop 1172 ............................ <pFloorMap>
+  [110] getlocal 1 .............................. <tY>
+  [112] pushint8 1 .............................. <1>
+  [114] add ..................................... <tY + 1>
+  [115] pusharglist 2 ........................... <pFloorMap, tY + 1>
+  [117] objcall 141 ............................. <pFloorMap[tY + 1]>
+  [119] getobjprop 131 .......................... <pFloorMap[tY + 1].count>
+  [121] lt ...................................... <tX < pFloorMap[tY + 1].count>
+  [122] and ..................................... <(tX >= 0) and (tX < pFloorMap[tY + 1].count)>
+  [123] jmpifz [149] ............................ if (tX >= 0) and (tX < pFloorMap[tY + 1].count) then
+  [126] getprop 1172 ............................ <pFloorMap>
+  [129] getlocal 1 .............................. <tY>
+  [131] pushint8 1 .............................. <1>
+  [133] add ..................................... <tY + 1>
+  [134] pusharglist 2 ........................... <pFloorMap, tY + 1>
+  [136] objcall 141 ............................. <pFloorMap[tY + 1]>
+  [138] getlocal 0 .............................. <tX>
+  [140] pushint8 1 .............................. <1>
+  [142] add ..................................... <tX + 1>
+  [143] pusharglist 2 ........................... <pFloorMap[tY + 1], tX + 1>
+  [145] objcall 141 ............................. <pFloorMap[tY + 1][tX + 1]>
+  [147] setlocal 2 .............................. tHeight = pFloorMap[tY + 1][tX + 1]
+  [149] getlocal 2 .............................. <tHeight>
+  [151] pushzero ................................ <0>
+  [152] eq ...................................... <tHeight = 0>
+  [153] jmpifz [171] ............................ if tHeight = 0 then / else
+  [156] getlocal 0 .............................. <tX>
+  [158] getlocal 1 .............................. <tY>
+  [160] pushzero ................................ <0>
+  [161] pusharglist 3 ........................... <[tX, tY, 0]>
+  [163] pushlist ................................ <[tX, tY, 0]>
+  [164] pusharglistnoret 1 ...................... <[tX, tY, 0]>
+  [166] extcall 94 .............................. return [tX, tY, 0]
+  [168] jmp [358]
+  [171] pushint8 1 .............................. <1>
+  [173] setlocal 3
+  [175] getlocal 3
+  [177] pushint8 9 .............................. <9>
+  [179] lteq
+  [180] jmpifz [358] ............................ repeat with i = 1 to 9
+  [183] getparam 1 .............................. <tLocX>
+  [185] getprop 1168 ............................ <pYFactor>
+  [188] sub ..................................... <tLocX - pYFactor>
+  [189] getprop 1164 ............................ <pXOffset>
+  [192] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [193] getprop 1167 ............................ <pXFactor>
+  [196] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [197] getparam 2 .............................. <tLocY>
+  [199] getlocal 3 .............................. <i>
+  [201] getprop 1169 ............................ <pHFactor>
+  [204] mul ..................................... <i * pHFactor>
+  [205] add ..................................... <tLocY + (i * pHFactor)>
+  [206] getprop 1165 ............................ <pYOffset>
+  [209] sub ..................................... <tLocY + (i * pHFactor) - pYOffset>
+  [210] getprop 1168 ............................ <pYFactor>
+  [213] div ..................................... <(tLocY + (i * pHFactor) - pYOffset) / pYFactor>
+  [214] add ..................................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor)>
+  [215] pusharglist 1 ........................... <((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor)>
+  [217] extcall 188 ............................. <integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor))>
+  [219] setlocal 0 .............................. tX = integer(((tLocX - pYFactor - pXOffset) / pXFactor) + ((tLocY + (i * pHFactor) - pYOffset) / pYFactor))
+  [221] getparam 2 .............................. <tLocY>
+  [223] getlocal 3 .............................. <i>
+  [225] getprop 1169 ............................ <pHFactor>
+  [228] mul ..................................... <i * pHFactor>
+  [229] add ..................................... <tLocY + (i * pHFactor)>
+  [230] getprop 1165 ............................ <pYOffset>
+  [233] sub ..................................... <tLocY + (i * pHFactor) - pYOffset>
+  [234] getprop 1168 ............................ <pYFactor>
+  [237] div ..................................... <(tLocY + (i * pHFactor) - pYOffset) / pYFactor>
+  [238] getparam 1 .............................. <tLocX>
+  [240] getprop 1168 ............................ <pYFactor>
+  [243] sub ..................................... <tLocX - pYFactor>
+  [244] getprop 1164 ............................ <pXOffset>
+  [247] sub ..................................... <tLocX - pYFactor - pXOffset>
+  [248] getprop 1167 ............................ <pXFactor>
+  [251] div ..................................... <(tLocX - pYFactor - pXOffset) / pXFactor>
+  [252] sub ..................................... <((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [253] pusharglist 1 ........................... <((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor)>
+  [255] extcall 188 ............................. <integer(((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))>
+  [257] setlocal 1 .............................. tY = integer(((tLocY + (i * pHFactor) - pYOffset) / pYFactor) - ((tLocX - pYFactor - pXOffset) / pXFactor))
+  [259] pushint8 1 .............................. <1>
+  [261] inv ..................................... <-1>
+  [262] setlocal 2 .............................. tHeight = -1
+  [264] getlocal 1 .............................. <tY>
+  [266] pushzero ................................ <0>
+  [267] gteq .................................... <tY >= 0>
+  [268] getlocal 1 .............................. <tY>
+  [270] getprop 1172 ............................ <pFloorMap>
+  [273] getobjprop 131 .......................... <pFloorMap.count>
+  [275] lt ...................................... <tY < pFloorMap.count>
+  [276] and ..................................... <(tY >= 0) and (tY < pFloorMap.count)>
+  [277] jmpifz [328] ............................ if (tY >= 0) and (tY < pFloorMap.count) then
+  [280] getlocal 0 .............................. <tX>
+  [282] pushzero ................................ <0>
+  [283] gteq .................................... <tX >= 0>
+  [284] getlocal 0 .............................. <tX>
+  [286] getprop 1172 ............................ <pFloorMap>
+  [289] getlocal 1 .............................. <tY>
+  [291] pushint8 1 .............................. <1>
+  [293] add ..................................... <tY + 1>
+  [294] pusharglist 2 ........................... <pFloorMap, tY + 1>
+  [296] objcall 141 ............................. <pFloorMap[tY + 1]>
+  [298] getobjprop 131 .......................... <pFloorMap[tY + 1].count>
+  [300] lt ...................................... <tX < pFloorMap[tY + 1].count>
+  [301] and ..................................... <(tX >= 0) and (tX < pFloorMap[tY + 1].count)>
+  [302] jmpifz [328] ............................ if (tX >= 0) and (tX < pFloorMap[tY + 1].count) then
+  [305] getprop 1172 ............................ <pFloorMap>
+  [308] getlocal 1 .............................. <tY>
+  [310] pushint8 1 .............................. <1>
+  [312] add ..................................... <tY + 1>
+  [313] pusharglist 2 ........................... <pFloorMap, tY + 1>
+  [315] objcall 141 ............................. <pFloorMap[tY + 1]>
+  [317] getlocal 0 .............................. <tX>
+  [319] pushint8 1 .............................. <1>
+  [321] add ..................................... <tX + 1>
+  [322] pusharglist 2 ........................... <pFloorMap[tY + 1], tX + 1>
+  [324] objcall 141 ............................. <pFloorMap[tY + 1][tX + 1]>
+  [326] setlocal 2 .............................. tHeight = pFloorMap[tY + 1][tX + 1]
+  [328] getlocal 2 .............................. <tHeight>
+  [330] getlocal 3 .............................. <i>
+  [332] eq ...................................... <tHeight = i>
+  [333] jmpifz [349] ............................ if tHeight = i then
+  [336] getlocal 0 .............................. <tX>
+  [338] getlocal 1 .............................. <tY>
+  [340] getlocal 2 .............................. <tHeight>
+  [342] pusharglist 3 ........................... <[tX, tY, tHeight]>
+  [344] pushlist ................................ <[tX, tY, tHeight]>
+  [345] pusharglistnoret 1 ...................... <[tX, tY, tHeight]>
+  [347] extcall 94 .............................. return [tX, tY, tHeight]
+  [349] pushint8 1
+  [351] getlocal 3
+  [353] add
+  [354] setlocal 3
+  [356] endrepeat [175]
+  [358] pushzero ................................ <0>
+  [359] pusharglistnoret 1 ...................... <0>
+  [361] extcall 94 .............................. return 0
+  [363] ret
+end
+
+on getObjectPlaceMap me
+  [  0] getprop 1171 ............................ <pPlaceMap>
+  [  3] pusharglistnoret 1 ...................... <pPlaceMap>
+  [  5] extcall 94 .............................. return pPlaceMap
+  [  7] ret
+end
+
+on getObjectHeightMap me
+  [  0] getprop 1170 ............................ <pHeightMap>
+  [  3] pusharglistnoret 1 ...................... <pHeightMap>
+  [  5] extcall 94 .............................. return pHeightMap
+  [  7] ret
+end
+
+on getTileHeight me
+  [  0] getprop 1168 ............................ <pYFactor>
+  [  3] pusharglistnoret 1 ...................... <pYFactor>
+  [  5] extcall 94 .............................. return pYFactor
+  [  7] ret
+end
+
+on getTileWidth me
+  [  0] getprop 1167 ............................ <pXFactor>
+  [  3] pusharglistnoret 1 ...................... <pXFactor>
+  [  5] extcall 94 .............................. return pXFactor
+  [  7] ret
+end
+
+on emptyTile me, tX, tY
+  [  0] getparam 1 .............................. <tX>
+  [  2] pushint8 1 .............................. <1>
+  [  4] add ..................................... <tX + 1>
+  [  5] setparam 1 .............................. tX = tX + 1
+  [  7] getparam 2 .............................. <tY>
+  [  9] pushint8 1 .............................. <1>
+  [ 11] add ..................................... <tY + 1>
+  [ 12] setparam 2 .............................. tY = tY + 1
+  [ 14] getparam 2 .............................. <tY>
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] lt ...................................... <tY < 1>
+  [ 19] getparam 2 .............................. <tY>
+  [ 21] getprop 1171 ............................ <pPlaceMap>
+  [ 24] getobjprop 131 .......................... <pPlaceMap.count>
+  [ 26] gt ...................................... <tY > pPlaceMap.count>
+  [ 27] or ...................................... <(tY < 1) or (tY > pPlaceMap.count)>
+  [ 28] jmpifz [ 36] ............................ if (tY < 1) or (tY > pPlaceMap.count) then
+  [ 31] pushzero ................................ <0>
+  [ 32] pusharglistnoret 1 ...................... <0>
+  [ 34] extcall 94 .............................. return 0
+  [ 36] getparam 1 .............................. <tX>
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] lt ...................................... <tX < 1>
+  [ 41] getparam 1 .............................. <tX>
+  [ 43] getprop 1171 ............................ <pPlaceMap>
+  [ 46] getparam 2 .............................. <tY>
+  [ 48] pusharglist 2 ........................... <pPlaceMap, tY>
+  [ 50] objcall 141 ............................. <pPlaceMap[tY]>
+  [ 52] getobjprop 131 .......................... <pPlaceMap[tY].count>
+  [ 54] gt ...................................... <tX > pPlaceMap[tY].count>
+  [ 55] or ...................................... <(tX < 1) or (tX > pPlaceMap[tY].count)>
+  [ 56] jmpifz [ 64] ............................ if (tX < 1) or (tX > pPlaceMap[tY].count) then
+  [ 59] pushzero ................................ <0>
+  [ 60] pusharglistnoret 1 ...................... <0>
+  [ 62] extcall 94 .............................. return 0
+  [ 64] getprop 1171 ............................ <pPlaceMap>
+  [ 67] getparam 2 .............................. <tY>
+  [ 69] pusharglist 2 ........................... <pPlaceMap, tY>
+  [ 71] objcall 141 ............................. <pPlaceMap[tY]>
+  [ 73] getparam 1 .............................. <tX>
+  [ 75] pusharglist 2 ........................... <pPlaceMap[tY], tX>
+  [ 77] objcall 141 ............................. <pPlaceMap[tY][tX]>
+  [ 79] pushint32 100000 ........................ <100000>
+  [ 84] lt ...................................... <pPlaceMap[tY][tX] < 100000>
+  [ 85] pusharglistnoret 1 ...................... <pPlaceMap[tY][tX] < 100000>
+  [ 87] extcall 94 .............................. return pPlaceMap[tY][tX] < 100000
+  [ 89] ret
+end
+
+on print me
+  [  0] pushcons 3 .............................. <"- - - - - - - - - - - - - - -">
+  [  2] pusharglistnoret 1 ...................... <"- - - - - - - - - - - - - - -">
+  [  4] extcall 862 ............................. put "- - - - - - - - - - - - - - -"
+  [  7] pusharglistnoret 0 ...................... <>
+  [  9] extcall 862 ............................. put 
+  [ 12] pushcons 4 .............................. <"X offset ">
+  [ 14] getprop 1164 ............................ <pXOffset>
+  [ 17] joinstr ................................. <"X offset " & pXOffset>
+  [ 18] pusharglistnoret 1 ...................... <"X offset " & pXOffset>
+  [ 20] extcall 862 ............................. put "X offset " & pXOffset
+  [ 23] pushcons 5 .............................. <"Y offset ">
+  [ 25] getprop 1165 ............................ <pYOffset>
+  [ 28] joinstr ................................. <"Y offset " & pYOffset>
+  [ 29] pusharglistnoret 1 ...................... <"Y offset " & pYOffset>
+  [ 31] extcall 862 ............................. put "Y offset " & pYOffset
+  [ 34] pushcons 6 .............................. <"Z offset ">
+  [ 36] getprop 1166 ............................ <pZOffset>
+  [ 39] joinstr ................................. <"Z offset " & pZOffset>
+  [ 40] pusharglistnoret 1 ...................... <"Z offset " & pZOffset>
+  [ 42] extcall 862 ............................. put "Z offset " & pZOffset
+  [ 45] pushcons 7 .............................. <"X factor ">
+  [ 47] getprop 1167 ............................ <pXFactor>
+  [ 50] joinstr ................................. <"X factor " & pXFactor>
+  [ 51] pusharglistnoret 1 ...................... <"X factor " & pXFactor>
+  [ 53] extcall 862 ............................. put "X factor " & pXFactor
+  [ 56] pushcons 8 .............................. <"Y factor ">
+  [ 58] getprop 1168 ............................ <pYFactor>
+  [ 61] joinstr ................................. <"Y factor " & pYFactor>
+  [ 62] pusharglistnoret 1 ...................... <"Y factor " & pYFactor>
+  [ 64] extcall 862 ............................. put "Y factor " & pYFactor
+  [ 67] pushcons 9 .............................. <"H factor ">
+  [ 69] getprop 1169 ............................ <pHFactor>
+  [ 72] joinstr ................................. <"H factor " & pHFactor>
+  [ 73] pusharglistnoret 1 ...................... <"H factor " & pHFactor>
+  [ 75] extcall 862 ............................. put "H factor " & pHFactor
+  [ 78] pusharglistnoret 0 ...................... <>
+  [ 80] extcall 862 ............................. put 
+  [ 83] pushcons 10 ............................. <"HeightMap:">
+  [ 85] pusharglistnoret 1 ...................... <"HeightMap:">
+  [ 87] extcall 862 ............................. put "HeightMap:"
+  [ 90] pusharglistnoret 0 ...................... <>
+  [ 92] extcall 862 ............................. put 
+  [ 95] pushint8 1 .............................. <1>
+  [ 97] setlocal 0
+  [ 99] getlocal 0
+  [101] getprop 1170 ............................ <pHeightMap>
+  [104] getobjprop 131 .......................... <pHeightMap.count>
+  [106] lteq
+  [107] jmpifz [275] ............................ repeat with x = 1 to pHeightMap.count
+  [110] pushcons 0 .............................. <EMPTY>
+  [112] setlocal 1 .............................. tStr = EMPTY
+  [114] pushint8 1 .............................. <1>
+  [116] setlocal 2
+  [118] getlocal 2
+  [120] getprop 1170 ............................ <pHeightMap>
+  [123] getlocal 0 .............................. <x>
+  [125] pusharglist 2 ........................... <pHeightMap, x>
+  [127] objcall 141 ............................. <pHeightMap[x]>
+  [129] getobjprop 131 .......................... <pHeightMap[x].count>
+  [131] lteq
+  [132] jmpifz [241] ............................ repeat with y = 1 to pHeightMap[x].count
+  [135] getprop 1170 ............................ <pHeightMap>
+  [138] getlocal 0 .............................. <x>
+  [140] pusharglist 2 ........................... <pHeightMap, x>
+  [142] objcall 141 ............................. <pHeightMap[x]>
+  [144] getlocal 2 .............................. <y>
+  [146] pusharglist 2 ........................... <pHeightMap[x], y>
+  [148] objcall 141 ............................. <pHeightMap[x][y]>
+  [150] pushint32 100000 ........................ <100000>
+  [155] lt ...................................... <pHeightMap[x][y] < 100000>
+  [156] jmpifz [185] ............................ if pHeightMap[x][y] < 100000 then
+  [159] getlocal 1 .............................. <tStr>
+  [161] getprop 1170 ............................ <pHeightMap>
+  [164] getlocal 0 .............................. <x>
+  [166] pusharglist 2 ........................... <pHeightMap, x>
+  [168] objcall 141 ............................. <pHeightMap[x]>
+  [170] getlocal 2 .............................. <y>
+  [172] pusharglist 2 ........................... <pHeightMap[x], y>
+  [174] objcall 141 ............................. <pHeightMap[x][y]>
+  [176] joinstr ................................. <tStr & pHeightMap[x][y]>
+  [177] pushcons 11 ............................. <".">
+  [179] joinstr ................................. <tStr & pHeightMap[x][y] & ".">
+  [180] setlocal 1 .............................. tStr = tStr & pHeightMap[x][y] & "."
+  [182] jmp [232] ............................... next repeat
+  [185] getprop 1170 ............................ <pHeightMap>
+  [188] getlocal 0 .............................. <x>
+  [190] pusharglist 2 ........................... <pHeightMap, x>
+  [192] objcall 141 ............................. <pHeightMap[x]>
+  [194] getlocal 2 .............................. <y>
+  [196] pusharglist 2 ........................... <pHeightMap[x], y>
+  [198] objcall 141 ............................. <pHeightMap[x][y]>
+  [200] pushint32 200000 ........................ <200000>
+  [205] lt ...................................... <pHeightMap[x][y] < 200000>
+  [206] jmpifz [222] ............................ if pHeightMap[x][y] < 200000 then
+  [209] getlocal 1 .............................. <tStr>
+  [211] pushcons 1 .............................. <"x">
+  [213] joinstr ................................. <tStr & "x">
+  [214] pushcons 11 ............................. <".">
+  [216] joinstr ................................. <tStr & "x" & ".">
+  [217] setlocal 1 .............................. tStr = tStr & "x" & "."
+  [219] jmp [232] ............................... next repeat
+  [222] getlocal 1 .............................. <tStr>
+  [224] pushcons 11 ............................. <".">
+  [226] joinstr ................................. <tStr & ".">
+  [227] pushcons 11 ............................. <".">
+  [229] joinstr ................................. <tStr & "." & ".">
+  [230] setlocal 1 .............................. tStr = tStr & "." & "."
+  [232] pushint8 1
+  [234] getlocal 2
+  [236] add
+  [237] setlocal 2
+  [239] endrepeat [118]
+  [241] pusharglist 0 ........................... <>
+  [243] extcall 1185 ............................ <SPACE>
+  [246] pusharglist 0 ........................... <>
+  [248] extcall 1185 ............................ <SPACE>
+  [251] joinstr ................................. <SPACE & SPACE>
+  [252] getlocal 1 .............................. <tStr>
+  [254] joinstr ................................. <SPACE & SPACE & tStr>
+  [255] pusharglist 0 ........................... <>
+  [257] extcall 1185 ............................ <SPACE>
+  [260] joinstr ................................. <SPACE & SPACE & tStr & SPACE>
+  [261] pusharglistnoret 1 ...................... <SPACE & SPACE & tStr & SPACE>
+  [263] extcall 862 ............................. put SPACE & SPACE & tStr & SPACE
+  [266] pushint8 1
+  [268] getlocal 0
+  [270] add
+  [271] setlocal 0
+  [273] endrepeat [ 99]
+  [275] pusharglistnoret 0 ...................... <>
+  [277] extcall 862 ............................. put 
+  [280] pushcons 12 ............................. <"PlaceMap:">
+  [282] pusharglistnoret 1 ...................... <"PlaceMap:">
+  [284] extcall 862 ............................. put "PlaceMap:"
+  [287] pusharglistnoret 0 ...................... <>
+  [289] extcall 862 ............................. put 
+  [292] pushint8 1 .............................. <1>
+  [294] setlocal 0
+  [296] getlocal 0
+  [298] getprop 1171 ............................ <pPlaceMap>
+  [301] getobjprop 131 .......................... <pPlaceMap.count>
+  [303] lteq
+  [304] jmpifz [472] ............................ repeat with x = 1 to pPlaceMap.count
+  [307] pushcons 0 .............................. <EMPTY>
+  [309] setlocal 1 .............................. tStr = EMPTY
+  [311] pushint8 1 .............................. <1>
+  [313] setlocal 2
+  [315] getlocal 2
+  [317] getprop 1171 ............................ <pPlaceMap>
+  [320] getlocal 0 .............................. <x>
+  [322] pusharglist 2 ........................... <pPlaceMap, x>
+  [324] objcall 141 ............................. <pPlaceMap[x]>
+  [326] getobjprop 131 .......................... <pPlaceMap[x].count>
+  [328] lteq
+  [329] jmpifz [438] ............................ repeat with y = 1 to pPlaceMap[x].count
+  [332] getprop 1171 ............................ <pPlaceMap>
+  [335] getlocal 0 .............................. <x>
+  [337] pusharglist 2 ........................... <pPlaceMap, x>
+  [339] objcall 141 ............................. <pPlaceMap[x]>
+  [341] getlocal 2 .............................. <y>
+  [343] pusharglist 2 ........................... <pPlaceMap[x], y>
+  [345] objcall 141 ............................. <pPlaceMap[x][y]>
+  [347] pushint32 100000 ........................ <100000>
+  [352] lt ...................................... <pPlaceMap[x][y] < 100000>
+  [353] jmpifz [382] ............................ if pPlaceMap[x][y] < 100000 then
+  [356] getlocal 1 .............................. <tStr>
+  [358] getprop 1171 ............................ <pPlaceMap>
+  [361] getlocal 0 .............................. <x>
+  [363] pusharglist 2 ........................... <pPlaceMap, x>
+  [365] objcall 141 ............................. <pPlaceMap[x]>
+  [367] getlocal 2 .............................. <y>
+  [369] pusharglist 2 ........................... <pPlaceMap[x], y>
+  [371] objcall 141 ............................. <pPlaceMap[x][y]>
+  [373] joinstr ................................. <tStr & pPlaceMap[x][y]>
+  [374] pushcons 11 ............................. <".">
+  [376] joinstr ................................. <tStr & pPlaceMap[x][y] & ".">
+  [377] setlocal 1 .............................. tStr = tStr & pPlaceMap[x][y] & "."
+  [379] jmp [429] ............................... next repeat
+  [382] getprop 1171 ............................ <pPlaceMap>
+  [385] getlocal 0 .............................. <x>
+  [387] pusharglist 2 ........................... <pPlaceMap, x>
+  [389] objcall 141 ............................. <pPlaceMap[x]>
+  [391] getlocal 2 .............................. <y>
+  [393] pusharglist 2 ........................... <pPlaceMap[x], y>
+  [395] objcall 141 ............................. <pPlaceMap[x][y]>
+  [397] pushint32 200000 ........................ <200000>
+  [402] lt ...................................... <pPlaceMap[x][y] < 200000>
+  [403] jmpifz [419] ............................ if pPlaceMap[x][y] < 200000 then
+  [406] getlocal 1 .............................. <tStr>
+  [408] pushcons 1 .............................. <"x">
+  [410] joinstr ................................. <tStr & "x">
+  [411] pushcons 11 ............................. <".">
+  [413] joinstr ................................. <tStr & "x" & ".">
+  [414] setlocal 1 .............................. tStr = tStr & "x" & "."
+  [416] jmp [429] ............................... next repeat
+  [419] getlocal 1 .............................. <tStr>
+  [421] pushcons 11 ............................. <".">
+  [423] joinstr ................................. <tStr & ".">
+  [424] pushcons 11 ............................. <".">
+  [426] joinstr ................................. <tStr & "." & ".">
+  [427] setlocal 1 .............................. tStr = tStr & "." & "."
+  [429] pushint8 1
+  [431] getlocal 2
+  [433] add
+  [434] setlocal 2
+  [436] endrepeat [315]
+  [438] pusharglist 0 ........................... <>
+  [440] extcall 1185 ............................ <SPACE>
+  [443] pusharglist 0 ........................... <>
+  [445] extcall 1185 ............................ <SPACE>
+  [448] joinstr ................................. <SPACE & SPACE>
+  [449] getlocal 1 .............................. <tStr>
+  [451] joinstr ................................. <SPACE & SPACE & tStr>
+  [452] pusharglist 0 ........................... <>
+  [454] extcall 1185 ............................ <SPACE>
+  [457] joinstr ................................. <SPACE & SPACE & tStr & SPACE>
+  [458] pusharglistnoret 1 ...................... <SPACE & SPACE & tStr & SPACE>
+  [460] extcall 862 ............................. put SPACE & SPACE & tStr & SPACE
+  [463] pushint8 1
+  [465] getlocal 0
+  [467] add
+  [468] setlocal 0
+  [470] endrepeat [296]
+  [472] pusharglistnoret 0 ...................... <>
+  [474] extcall 862 ............................. put 
+  [477] pushcons 3 .............................. <"- - - - - - - - - - - - - - -">
+  [479] pusharglistnoret 1 ...................... <"- - - - - - - - - - - - - - -">
+  [481] extcall 862 ............................. put "- - - - - - - - - - - - - - -"
+  [484] ret
+end
+
+on printFloor me
+  [  0] pushcons 13 ............................. <"--- FLOOR MAP ---">
+  [  2] pusharglistnoret 1 ...................... <"--- FLOOR MAP ---">
+  [  4] extcall 862 ............................. put "--- FLOOR MAP ---"
+  [  7] pushint8 1 .............................. <1>
+  [  9] setlocal 0
+  [ 11] getlocal 0
+  [ 13] getprop 1172 ............................ <pFloorMap>
+  [ 16] getobjprop 131 .......................... <pFloorMap.count>
+  [ 18] lteq
+  [ 19] jmpifz [187] ............................ repeat with x = 1 to pFloorMap.count
+  [ 22] pushcons 0 .............................. <EMPTY>
+  [ 24] setlocal 1 .............................. tStr = EMPTY
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] setlocal 2
+  [ 30] getlocal 2
+  [ 32] getprop 1172 ............................ <pFloorMap>
+  [ 35] getlocal 0 .............................. <x>
+  [ 37] pusharglist 2 ........................... <pFloorMap, x>
+  [ 39] objcall 141 ............................. <pFloorMap[x]>
+  [ 41] getobjprop 131 .......................... <pFloorMap[x].count>
+  [ 43] lteq
+  [ 44] jmpifz [153] ............................ repeat with y = 1 to pFloorMap[x].count
+  [ 47] getprop 1172 ............................ <pFloorMap>
+  [ 50] getlocal 0 .............................. <x>
+  [ 52] pusharglist 2 ........................... <pFloorMap, x>
+  [ 54] objcall 141 ............................. <pFloorMap[x]>
+  [ 56] getlocal 2 .............................. <y>
+  [ 58] pusharglist 2 ........................... <pFloorMap[x], y>
+  [ 60] objcall 141 ............................. <pFloorMap[x][y]>
+  [ 62] pushint32 100000 ........................ <100000>
+  [ 67] lt ...................................... <pFloorMap[x][y] < 100000>
+  [ 68] jmpifz [ 97] ............................ if pFloorMap[x][y] < 100000 then
+  [ 71] getlocal 1 .............................. <tStr>
+  [ 73] getprop 1172 ............................ <pFloorMap>
+  [ 76] getlocal 0 .............................. <x>
+  [ 78] pusharglist 2 ........................... <pFloorMap, x>
+  [ 80] objcall 141 ............................. <pFloorMap[x]>
+  [ 82] getlocal 2 .............................. <y>
+  [ 84] pusharglist 2 ........................... <pFloorMap[x], y>
+  [ 86] objcall 141 ............................. <pFloorMap[x][y]>
+  [ 88] joinstr ................................. <tStr & pFloorMap[x][y]>
+  [ 89] pushcons 11 ............................. <".">
+  [ 91] joinstr ................................. <tStr & pFloorMap[x][y] & ".">
+  [ 92] setlocal 1 .............................. tStr = tStr & pFloorMap[x][y] & "."
+  [ 94] jmp [144] ............................... next repeat
+  [ 97] getprop 1172 ............................ <pFloorMap>
+  [100] getlocal 0 .............................. <x>
+  [102] pusharglist 2 ........................... <pFloorMap, x>
+  [104] objcall 141 ............................. <pFloorMap[x]>
+  [106] getlocal 2 .............................. <y>
+  [108] pusharglist 2 ........................... <pFloorMap[x], y>
+  [110] objcall 141 ............................. <pFloorMap[x][y]>
+  [112] pushint32 200000 ........................ <200000>
+  [117] lt ...................................... <pFloorMap[x][y] < 200000>
+  [118] jmpifz [134] ............................ if pFloorMap[x][y] < 200000 then
+  [121] getlocal 1 .............................. <tStr>
+  [123] pushcons 1 .............................. <"x">
+  [125] joinstr ................................. <tStr & "x">
+  [126] pushcons 11 ............................. <".">
+  [128] joinstr ................................. <tStr & "x" & ".">
+  [129] setlocal 1 .............................. tStr = tStr & "x" & "."
+  [131] jmp [144] ............................... next repeat
+  [134] getlocal 1 .............................. <tStr>
+  [136] pushcons 11 ............................. <".">
+  [138] joinstr ................................. <tStr & ".">
+  [139] pushcons 11 ............................. <".">
+  [141] joinstr ................................. <tStr & "." & ".">
+  [142] setlocal 1 .............................. tStr = tStr & "." & "."
+  [144] pushint8 1
+  [146] getlocal 2
+  [148] add
+  [149] setlocal 2
+  [151] endrepeat [ 30]
+  [153] pusharglist 0 ........................... <>
+  [155] extcall 1185 ............................ <SPACE>
+  [158] pusharglist 0 ........................... <>
+  [160] extcall 1185 ............................ <SPACE>
+  [163] joinstr ................................. <SPACE & SPACE>
+  [164] getlocal 1 .............................. <tStr>
+  [166] joinstr ................................. <SPACE & SPACE & tStr>
+  [167] pusharglist 0 ........................... <>
+  [169] extcall 1185 ............................ <SPACE>
+  [172] joinstr ................................. <SPACE & SPACE & tStr & SPACE>
+  [173] pusharglistnoret 1 ...................... <SPACE & SPACE & tStr & SPACE>
+  [175] extcall 862 ............................. put SPACE & SPACE & tStr & SPACE
+  [178] pushint8 1
+  [180] getlocal 0
+  [182] add
+  [183] setlocal 0
+  [185] endrepeat [ 11]
+  [187] pusharglistnoret 0 ...................... <>
+  [189] extcall 862 ............................. put 
+  [192] ret
+end

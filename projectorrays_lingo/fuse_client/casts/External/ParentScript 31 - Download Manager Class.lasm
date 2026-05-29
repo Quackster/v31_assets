@@ -1,0 +1,1654 @@
+property pTaskQueue, pActiveTasks, pReceivedTasks, pCompleteTasks, pTypeDefList, pOwnDomain, pLastError, pDontProfile
+
+on construct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 866 ............................. pTaskQueue = [:]
+  [  6] pusharglist 0 ........................... <[:]>
+  [  8] pushproplist ............................ <[:]>
+  [  9] setprop 867 ............................. pActiveTasks = [:]
+  [ 12] pusharglist 0 ........................... <[]>
+  [ 14] pushlist ................................ <[]>
+  [ 15] setprop 868 ............................. pReceivedTasks = []
+  [ 18] pusharglist 0 ........................... <[]>
+  [ 20] pushlist ................................ <[]>
+  [ 21] setprop 869 ............................. pCompleteTasks = []
+  [ 24] pusharglist 0 ........................... <[:]>
+  [ 26] pushproplist ............................ <[:]>
+  [ 27] setprop 870 ............................. pTypeDefList = [:]
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pusharglistnoret 1 ...................... <me>
+  [ 34] objcall 863 ............................. me.emptyCookies()
+  [ 37] pusharglist 0 ........................... <>
+  [ 39] extcall 101 ............................. <getMoviePath()>
+  [ 41] pusharglist 1 ........................... <getMoviePath()>
+  [ 43] extcall 443 ............................. <getDomainPart(getMoviePath())>
+  [ 46] setprop 871 ............................. pOwnDomain = getDomainPart(getMoviePath())
+  [ 49] pushzero ................................ <0>
+  [ 50] setprop 872 ............................. pLastError = 0
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] setprop 701 ............................. pDontProfile = 1
+  [ 58] pushint8 1 .............................. <1>
+  [ 60] pusharglistnoret 1 ...................... <1>
+  [ 62] extcall 26 .............................. return 1
+  [ 64] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 866 ............................. pTaskQueue = [:]
+  [  6] pusharglist 0 ........................... <[:]>
+  [  8] pushproplist ............................ <[:]>
+  [  9] setprop 867 ............................. pActiveTasks = [:]
+  [ 12] pusharglist 0 ........................... <[]>
+  [ 14] pushlist ................................ <[]>
+  [ 15] setprop 868 ............................. pReceivedTasks = []
+  [ 18] pusharglist 0 ........................... <[]>
+  [ 20] pushlist ................................ <[]>
+  [ 21] setprop 869 ............................. pCompleteTasks = []
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] pusharglistnoret 1 ...................... <1>
+  [ 28] extcall 26 .............................. return 1
+  [ 30] ret
+end
+
+on create me, tURL, tMemName, ttype, tForceFlag
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 1 .............................. <tURL>
+  [  4] getparam 2 .............................. <tMemName>
+  [  6] getparam 3 .............................. <ttype>
+  [  8] getparam 4 .............................. <tForceFlag>
+  [ 10] pusharglist 5 ........................... <me, tURL, tMemName, ttype, tForceFlag>
+  [ 12] localcall 5 ............................. <queue(me, tURL, tMemName, ttype, tForceFlag)>
+  [ 14] pusharglistnoret 1 ...................... <queue(me, tURL, tMemName, ttype, tForceFlag)>
+  [ 16] extcall 26 .............................. return queue(me, tURL, tMemName, ttype, tForceFlag)
+  [ 18] ret
+end
+
+on Remove me, tMemNameOrNum
+  [  0] ret
+end
+
+on exists me, tMemName
+  [  0] getprop 866 ............................. <pTaskQueue>
+  [  3] getparam 1 .............................. <tMemName>
+  [  5] pusharglist 2 ........................... <pTaskQueue, tMemName>
+  [  7] objcall 56 .............................. <pTaskQueue[tMemName]>
+  [  9] pusharglist 1 ........................... <pTaskQueue[tMemName]>
+  [ 11] extcall 21 .............................. <voidp(pTaskQueue[tMemName])>
+  [ 13] not ..................................... <not voidp(pTaskQueue[tMemName])>
+  [ 14] getprop 867 ............................. <pActiveTasks>
+  [ 17] getparam 1 .............................. <tMemName>
+  [ 19] pusharglist 2 ........................... <pActiveTasks, tMemName>
+  [ 21] objcall 56 .............................. <pActiveTasks[tMemName]>
+  [ 23] pusharglist 1 ........................... <pActiveTasks[tMemName]>
+  [ 25] extcall 21 .............................. <voidp(pActiveTasks[tMemName])>
+  [ 27] not ..................................... <not voidp(pActiveTasks[tMemName])>
+  [ 28] or ...................................... <not voidp(pTaskQueue[tMemName]) or not voidp(pActiveTasks[tMemName])>
+  [ 29] pusharglistnoret 1 ...................... <not voidp(pTaskQueue[tMemName]) or not voidp(pActiveTasks[tMemName])>
+  [ 31] extcall 26 .............................. return not voidp(pTaskQueue[tMemName]) or not voidp(pActiveTasks[tMemName])
+  [ 33] ret
+end
+
+on queue me, tURL, tMemName, ttype, tForceFlag, tDownloadMethod, tRedirectType, tTarget
+  [  0] getparam 1 .............................. <tURL>
+  [  2] pushsymb 639 ............................ <#string>
+  [  5] pusharglist 2 ........................... <tURL, #string>
+  [  7] extcall 499 ............................. <ilk(tURL, #string)>
+  [ 10] not ..................................... <not ilk(tURL, #string)>
+  [ 11] jmpifz [ 33] ............................ if not ilk(tURL, #string) then
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushcons 0 .............................. <"Missing or invalid URL:">
+  [ 18] getparam 1 .............................. <tURL>
+  [ 20] joinpadstr .............................. <"Missing or invalid URL:" && tURL>
+  [ 21] pushsymb 230 ............................ <#queue>
+  [ 23] pushsymb 41 ............................. <#major>
+  [ 25] pusharglist 4 ........................... <me, "Missing or invalid URL:" && tURL, #queue, #major>
+  [ 27] extcall 40 .............................. <error(me, "Missing or invalid URL:" && tURL, #queue, #major)>
+  [ 29] pusharglistnoret 1 ...................... <error(me, "Missing or invalid URL:" && tURL, #queue, #major)>
+  [ 31] extcall 26 .............................. return error(me, "Missing or invalid URL:" && tURL, #queue, #major)
+  [ 33] getparam 2 .............................. <tMemName>
+  [ 35] pushsymb 639 ............................ <#string>
+  [ 38] pusharglist 2 ........................... <tMemName, #string>
+  [ 40] extcall 499 ............................. <ilk(tMemName, #string)>
+  [ 43] not ..................................... <not ilk(tMemName, #string)>
+  [ 44] jmpifz [ 51] ............................ if not ilk(tMemName, #string) then
+  [ 47] getparam 1 .............................. <tURL>
+  [ 49] setparam 2 .............................. tMemName = tURL
+  [ 51] getparam 3 .............................. <ttype>
+  [ 53] pushsymb 616 ............................ <#symbol>
+  [ 56] pusharglist 2 ........................... <ttype, #symbol>
+  [ 58] extcall 499 ............................. <ilk(ttype, #symbol)>
+  [ 61] not ..................................... <not ilk(ttype, #symbol)>
+  [ 62] jmpifz [ 76] ............................ if not ilk(ttype, #symbol) then
+  [ 65] getparam 0 .............................. <me>
+  [ 67] getparam 1 .............................. <tURL>
+  [ 69] pusharglist 2 ........................... <me, tURL>
+  [ 71] objcall 862 ............................. <me.recognizeMemberType(tURL)>
+  [ 74] setparam 3 .............................. ttype = me.recognizeMemberType(tURL)
+  [ 76] getparam 1 .............................. <tURL>
+  [ 78] pusharglist 1 ........................... <tURL>
+  [ 80] extcall 442 ............................. <getPredefinedURL(tURL)>
+  [ 83] setparam 1 .............................. tURL = getPredefinedURL(tURL)
+  [ 85] pusharglist 0 ........................... <>
+  [ 87] extcall 101 ............................. <getMoviePath()>
+  [ 89] pusharglist 1 ........................... <getMoviePath()>
+  [ 91] localcall 21 ............................ <getDomainAndTld(getMoviePath())>
+  [ 93] setlocal 0 .............................. tOwnDomain = getDomainAndTld(getMoviePath())
+  [ 95] getparam 1 .............................. <tURL>
+  [ 97] pusharglist 1 ........................... <tURL>
+  [ 99] localcall 21 ............................ <getDomainAndTld(tURL)>
+  [101] setlocal 1 .............................. tDownloadDomain = getDomainAndTld(tURL)
+  [103] getlocal 0 .............................. <tOwnDomain>
+  [105] getlocal 1 .............................. <tDownloadDomain>
+  [107] nteq .................................... <tOwnDomain <> tDownloadDomain>
+  [108] jmpifz [152] ............................ if tOwnDomain <> tDownloadDomain then
+  [111] getmovieprop 96 ......................... <the runMode>
+  [113] not ..................................... <not (the runMode)>
+  [114] pushcons 1 .............................. <"Author">
+  [116] containsstr ............................. <not (the runMode) contains "Author">
+  [117] jmpifz [152] ............................ if not (the runMode) contains "Author" then
+  [120] getparam 0 .............................. <me>
+  [122] pushcons 2 .............................. <"Cross domain not allowed:">
+  [124] getparam 1 .............................. <tURL>
+  [126] joinpadstr .............................. <"Cross domain not allowed:" && tURL>
+  [127] pushsymb 230 ............................ <#queue>
+  [129] pushsymb 739 ............................ <#critical>
+  [132] pusharglistnoret 4 ...................... <me, "Cross domain not allowed:" && tURL, #queue, #critical>
+  [134] extcall 40 .............................. error(me, "Cross domain not allowed:" && tURL, #queue, #critical)
+  [136] pushcons 3 .............................. <"error">
+  [138] pushcons 4 .............................. <"cross_domain_download">
+  [140] pusharglist 2 ........................... <["error": "cross_domain_download"]>
+  [142] pushproplist ............................ <["error": "cross_domain_download"]>
+  [143] pusharglistnoret 1 ...................... <["error": "cross_domain_download"]>
+  [145] extcall 150 ............................. fatalError(["error": "cross_domain_download"])
+  [147] pushzero ................................ <0>
+  [148] pusharglistnoret 1 ...................... <0>
+  [150] extcall 26 .............................. return 0
+  [152] getprop 866 ............................. <pTaskQueue>
+  [155] getparam 2 .............................. <tMemName>
+  [157] pusharglist 2 ........................... <pTaskQueue, tMemName>
+  [159] objcall 56 .............................. <pTaskQueue[tMemName]>
+  [161] pusharglist 1 ........................... <pTaskQueue[tMemName]>
+  [163] extcall 21 .............................. <voidp(pTaskQueue[tMemName])>
+  [165] not ..................................... <not voidp(pTaskQueue[tMemName])>
+  [166] getprop 867 ............................. <pActiveTasks>
+  [169] getparam 2 .............................. <tMemName>
+  [171] pusharglist 2 ........................... <pActiveTasks, tMemName>
+  [173] objcall 56 .............................. <pActiveTasks[tMemName]>
+  [175] pusharglist 1 ........................... <pActiveTasks[tMemName]>
+  [177] extcall 21 .............................. <voidp(pActiveTasks[tMemName])>
+  [179] not ..................................... <not voidp(pActiveTasks[tMemName])>
+  [180] or ...................................... <not voidp(pTaskQueue[tMemName]) or not voidp(pActiveTasks[tMemName])>
+  [181] jmpifz [204] ............................ if not voidp(pTaskQueue[tMemName]) or not voidp(pActiveTasks[tMemName]) then
+  [184] getparam 0 .............................. <me>
+  [186] pushcons 5 .............................. <"File already downloading:">
+  [188] getparam 2 .............................. <tMemName>
+  [190] joinpadstr .............................. <"File already downloading:" && tMemName>
+  [191] pushsymb 230 ............................ <#queue>
+  [193] pushsymb 718 ............................ <#minor>
+  [196] pusharglist 4 ........................... <me, "File already downloading:" && tMemName, #queue, #minor>
+  [198] extcall 40 .............................. <error(me, "File already downloading:" && tMemName, #queue, #minor)>
+  [200] pusharglistnoret 1 ...................... <error(me, "File already downloading:" && tMemName, #queue, #minor)>
+  [202] extcall 26 .............................. return error(me, "File already downloading:" && tMemName, #queue, #minor)
+  [204] getparam 2 .............................. <tMemName>
+  [206] pusharglist 1 ........................... <tMemName>
+  [208] extcall 190 ............................. <memberExists(tMemName)>
+  [210] jmpifz [242] ............................ if memberExists(tMemName) then / else
+  [213] getparam 4 .............................. <tForceFlag>
+  [215] jmpifz [229] ............................ if tForceFlag then / else
+  [218] getparam 2 .............................. <tMemName>
+  [220] pusharglist 1 ........................... <tMemName>
+  [222] extcall 54 .............................. <getmemnum(tMemName)>
+  [224] setlocal 2 .............................. tMemNum = getmemnum(tMemName)
+  [226] jmp [239]
+  [229] getparam 2 .............................. <tMemName>
+  [231] pusharglist 1 ........................... <tMemName>
+  [233] extcall 54 .............................. <getmemnum(tMemName)>
+  [235] pusharglistnoret 1 ...................... <getmemnum(tMemName)>
+  [237] extcall 26 .............................. return getmemnum(tMemName)
+  [239] jmp [252]
+  [242] getparam 2 .............................. <tMemName>
+  [244] getparam 3 .............................. <ttype>
+  [246] pusharglist 2 ........................... <tMemName, ttype>
+  [248] extcall 184 ............................. <createMember(tMemName, ttype)>
+  [250] setlocal 2 .............................. tMemNum = createMember(tMemName, ttype)
+  [252] getlocal 2 .............................. <tMemNum>
+  [254] pushint8 1 .............................. <1>
+  [256] lt ...................................... <tMemNum < 1>
+  [257] jmpifz [279] ............................ if tMemNum < 1 then / else
+  [260] getparam 0 .............................. <me>
+  [262] pushcons 6 .............................. <"Failed to create member!">
+  [264] pushsymb 230 ............................ <#queue>
+  [266] pushsymb 41 ............................. <#major>
+  [268] pusharglist 4 ........................... <me, "Failed to create member!", #queue, #major>
+  [270] extcall 40 .............................. <error(me, "Failed to create member!", #queue, #major)>
+  [272] pusharglistnoret 1 ...................... <error(me, "Failed to create member!", #queue, #major)>
+  [274] extcall 26 .............................. return error(me, "Failed to create member!", #queue, #major)
+  [276] jmp [315]
+  [279] getlocal 2 .............................. <tMemNum>
+  [281] pusharglist 1 ........................... <tMemNum>
+  [283] extcall 43 .............................. <member(tMemNum)>
+  [285] getobjprop 501 .......................... <member(tMemNum).type>
+  [288] pushsymb 831 ............................ <#bitmap>
+  [291] eq ...................................... <member(tMemNum).type = #bitmap>
+  [292] jmpifz [315] ............................ if member(tMemNum).type = #bitmap then
+  [295] getlocal 2 .............................. <tMemNum>
+  [297] pusharglist 1 ........................... <tMemNum>
+  [299] extcall 43 .............................. <member(tMemNum)>
+  [301] pushint8 1 .............................. <1>
+  [303] pushint8 1 .............................. <1>
+  [305] pushint8 8 .............................. <8>
+  [307] pusharglist 3 ........................... <1, 1, 8>
+  [309] extcall 546 ............................. <image(1, 1, 8)>
+  [312] setobjprop 546 .......................... member(tMemNum).image = image(1, 1, 8)
+  [315] getprop 868 ............................. <pReceivedTasks>
+  [318] getparam 2 .............................. <tMemName>
+  [320] pusharglistnoret 2 ...................... <pReceivedTasks, tMemName>
+  [322] objcall 135 ............................. pReceivedTasks.add(tMemName)
+  [324] pushsymb 873 ............................ <#url>
+  [327] getparam 1 .............................. <tURL>
+  [329] pushsymb 874 ............................ <#memNum>
+  [332] getlocal 2 .............................. <tMemNum>
+  [334] pushsymb 501 ............................ <#type>
+  [337] getparam 3 .............................. <ttype>
+  [339] pushsymb 875 ............................ <#callback>
+  [342] pusharglist 0 ........................... <>
+  [344] extcall 33 .............................. <VOID>
+  [346] pusharglist 8 ........................... <[#url: tURL, #memNum: tMemNum, #type: ttype, #callback: VOID]>
+  [348] pushproplist ............................ <[#url: tURL, #memNum: tMemNum, #type: ttype, #callback: VOID]>
+  [349] setlocal 3 .............................. tTempTask = [#url: tURL, #memNum: tMemNum, #type: ttype, #callback: VOID]
+  [351] getlocal 3 .............................. <tTempTask>
+  [353] pushsymb 876 ............................ <#downloadMethod>
+  [356] getparam 5 .............................. <tDownloadMethod>
+  [358] pusharglistnoret 3 ...................... <tTempTask, #downloadMethod, tDownloadMethod>
+  [360] objcall 25 .............................. tTempTask[#downloadMethod] = tDownloadMethod
+  [362] getlocal 3 .............................. <tTempTask>
+  [364] pushsymb 877 ............................ <#redirectType>
+  [367] getparam 6 .............................. <tRedirectType>
+  [369] pusharglistnoret 3 ...................... <tTempTask, #redirectType, tRedirectType>
+  [371] objcall 25 .............................. tTempTask[#redirectType] = tRedirectType
+  [373] getlocal 3 .............................. <tTempTask>
+  [375] pushsymb 878 ............................ <#target>
+  [378] getparam 7 .............................. <tTarget>
+  [380] pusharglistnoret 3 ...................... <tTempTask, #target, tTarget>
+  [382] objcall 25 .............................. tTempTask[#target] = tTarget
+  [384] getprop 866 ............................. <pTaskQueue>
+  [387] getparam 2 .............................. <tMemName>
+  [389] getlocal 3 .............................. <tTempTask>
+  [391] pusharglistnoret 3 ...................... <pTaskQueue, tMemName, tTempTask>
+  [393] objcall 25 .............................. pTaskQueue[tMemName] = tTempTask
+  [395] getparam 0 .............................. <me>
+  [397] pusharglistnoret 1 ...................... <me>
+  [399] objcall 859 ............................. me.updateQueue()
+  [402] getlocal 2 .............................. <tMemNum>
+  [404] pusharglistnoret 1 ...................... <tMemNum>
+  [406] extcall 26 .............................. return tMemNum
+  [408] ret
+end
+
+on registerCallback me, tMemNameOrNum, tMethod, tClientID, tArgument
+  [  0] pushcons 7 .............................. <"Download Manager::registerCallback">
+  [  2] pusharglistnoret 1 ...................... <"Download Manager::registerCallback">
+  [  4] extcall 69 .............................. startProfilingTask("Download Manager::registerCallback")
+  [  6] getparam 0 .............................. <me>
+  [  8] getparam 1 .............................. <tMemNameOrNum>
+  [ 10] pusharglist 2 ........................... <me, tMemNameOrNum>
+  [ 12] objcall 858 ............................. <me.searchTask(tMemNameOrNum)>
+  [ 15] setlocal 0 .............................. tTaskData = me.searchTask(tMemNameOrNum)
+  [ 17] getlocal 0 .............................. <tTaskData>
+  [ 19] not ..................................... <not tTaskData>
+  [ 20] jmpifz [143] ............................ if not tTaskData then
+  [ 23] getparam 1 .............................. <tMemNameOrNum>
+  [ 25] pusharglist 1 ........................... <tMemNameOrNum>
+  [ 27] extcall 39 .............................. <stringp(tMemNameOrNum)>
+  [ 29] jmpifz [ 65] ............................ if stringp(tMemNameOrNum) then / else
+  [ 32] getparam 1 .............................. <tMemNameOrNum>
+  [ 34] pusharglist 1 ........................... <tMemNameOrNum>
+  [ 36] extcall 54 .............................. <getmemnum(tMemNameOrNum)>
+  [ 38] pushzero ................................ <0>
+  [ 39] eq ...................................... <getmemnum(tMemNameOrNum) = 0>
+  [ 40] jmpifz [ 62] ............................ if getmemnum(tMemNameOrNum) = 0 then
+  [ 43] getparam 0 .............................. <me>
+  [ 45] pushcons 8 .............................. <"Task doesn't exist:">
+  [ 47] getparam 1 .............................. <tMemNameOrNum>
+  [ 49] joinpadstr .............................. <"Task doesn't exist:" && tMemNameOrNum>
+  [ 50] pushsymb 213 ............................ <#registerCallback>
+  [ 52] pushsymb 41 ............................. <#major>
+  [ 54] pusharglist 4 ........................... <me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major>
+  [ 56] extcall 40 .............................. <error(me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major)>
+  [ 58] pusharglistnoret 1 ...................... <error(me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major)>
+  [ 60] extcall 26 .............................. return error(me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major)
+  [ 62] jmp [132]
+  [ 65] getparam 1 .............................. <tMemNameOrNum>
+  [ 67] pusharglist 1 ........................... <tMemNameOrNum>
+  [ 69] extcall 752 ............................. <integerp(tMemNameOrNum)>
+  [ 72] jmpifz [113] ............................ if integerp(tMemNameOrNum) then / else
+  [ 75] getparam 1 .............................. <tMemNameOrNum>
+  [ 77] pusharglist 1 ........................... <tMemNameOrNum>
+  [ 79] extcall 43 .............................. <member(tMemNameOrNum)>
+  [ 81] getobjprop 501 .......................... <member(tMemNameOrNum).type>
+  [ 84] pushsymb 855 ............................ <#empty>
+  [ 87] eq ...................................... <member(tMemNameOrNum).type = #empty>
+  [ 88] jmpifz [110] ............................ if member(tMemNameOrNum).type = #empty then
+  [ 91] getparam 0 .............................. <me>
+  [ 93] pushcons 8 .............................. <"Task doesn't exist:">
+  [ 95] getparam 1 .............................. <tMemNameOrNum>
+  [ 97] joinpadstr .............................. <"Task doesn't exist:" && tMemNameOrNum>
+  [ 98] pushsymb 213 ............................ <#registerCallback>
+  [100] pushsymb 41 ............................. <#major>
+  [102] pusharglist 4 ........................... <me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major>
+  [104] extcall 40 .............................. <error(me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major)>
+  [106] pusharglistnoret 1 ...................... <error(me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major)>
+  [108] extcall 26 .............................. return error(me, "Task doesn't exist:" && tMemNameOrNum, #registerCallback, #major)
+  [110] jmp [132]
+  [113] getparam 0 .............................. <me>
+  [115] pushcons 9 .............................. <"Member's name or number expected:">
+  [117] getparam 1 .............................. <tMemNameOrNum>
+  [119] joinpadstr .............................. <"Member's name or number expected:" && tMemNameOrNum>
+  [120] pushsymb 213 ............................ <#registerCallback>
+  [122] pushsymb 41 ............................. <#major>
+  [124] pusharglist 4 ........................... <me, "Member's name or number expected:" && tMemNameOrNum, #registerCallback, #major>
+  [126] extcall 40 .............................. <error(me, "Member's name or number expected:" && tMemNameOrNum, #registerCallback, #major)>
+  [128] pusharglistnoret 1 ...................... <error(me, "Member's name or number expected:" && tMemNameOrNum, #registerCallback, #major)>
+  [130] extcall 26 .............................. return error(me, "Member's name or number expected:" && tMemNameOrNum, #registerCallback, #major)
+  [132] pushsymb 883 ............................ <#status>
+  [135] pushsymb 884 ............................ <#complete>
+  [138] pusharglist 2 ........................... <[#status: #complete]>
+  [140] pushproplist ............................ <[#status: #complete]>
+  [141] setlocal 0 .............................. tTaskData = [#status: #complete]
+  [143] getparam 2 .............................. <tMethod>
+  [145] pusharglist 1 ........................... <tMethod>
+  [147] extcall 48 .............................. <symbolp(tMethod)>
+  [149] not ..................................... <not symbolp(tMethod)>
+  [150] jmpifz [172] ............................ if not symbolp(tMethod) then
+  [153] getparam 0 .............................. <me>
+  [155] pushcons 10 ............................. <"Symbol referring to a handler expected:">
+  [157] getparam 2 .............................. <tMethod>
+  [159] joinpadstr .............................. <"Symbol referring to a handler expected:" && tMethod>
+  [160] pushsymb 213 ............................ <#registerCallback>
+  [162] pushsymb 41 ............................. <#major>
+  [164] pusharglist 4 ........................... <me, "Symbol referring to a handler expected:" && tMethod, #registerCallback, #major>
+  [166] extcall 40 .............................. <error(me, "Symbol referring to a handler expected:" && tMethod, #registerCallback, #major)>
+  [168] pusharglistnoret 1 ...................... <error(me, "Symbol referring to a handler expected:" && tMethod, #registerCallback, #major)>
+  [170] extcall 26 .............................. return error(me, "Symbol referring to a handler expected:" && tMethod, #registerCallback, #major)
+  [172] getparam 3 .............................. <tClientID>
+  [174] pusharglist 1 ........................... <tClientID>
+  [176] extcall 70 .............................. <objectExists(tClientID)>
+  [178] not ..................................... <not objectExists(tClientID)>
+  [179] jmpifz [201] ............................ if not objectExists(tClientID) then
+  [182] getparam 0 .............................. <me>
+  [184] pushcons 11 ............................. <"Object not found:">
+  [186] getparam 3 .............................. <tClientID>
+  [188] joinpadstr .............................. <"Object not found:" && tClientID>
+  [189] pushsymb 213 ............................ <#registerCallback>
+  [191] pushsymb 41 ............................. <#major>
+  [193] pusharglist 4 ........................... <me, "Object not found:" && tClientID, #registerCallback, #major>
+  [195] extcall 40 .............................. <error(me, "Object not found:" && tClientID, #registerCallback, #major)>
+  [197] pusharglistnoret 1 ...................... <error(me, "Object not found:" && tClientID, #registerCallback, #major)>
+  [199] extcall 26 .............................. return error(me, "Object not found:" && tClientID, #registerCallback, #major)
+  [201] getparam 3 .............................. <tClientID>
+  [203] pusharglist 1 ........................... <tClientID>
+  [205] extcall 60 .............................. <getObject(tClientID)>
+  [207] getparam 2 .............................. <tMethod>
+  [209] pusharglist 2 ........................... <getObject(tClientID), tMethod>
+  [211] objcall 707 ............................. <getObject(tClientID).handler(tMethod)>
+  [214] not ..................................... <not getObject(tClientID).handler(tMethod)>
+  [215] jmpifz [239] ............................ if not getObject(tClientID).handler(tMethod) then
+  [218] getparam 0 .............................. <me>
+  [220] pushcons 12 ............................. <"Handler not found in object:">
+  [222] getparam 2 .............................. <tMethod>
+  [224] joinpadstr .............................. <"Handler not found in object:" && tMethod>
+  [225] getparam 3 .............................. <tClientID>
+  [227] pushsymb 213 ............................ <#registerCallback>
+  [229] pushsymb 41 ............................. <#major>
+  [231] pusharglist 5 ........................... <me, "Handler not found in object:" && tMethod, tClientID, #registerCallback, #major>
+  [233] extcall 40 .............................. <error(me, "Handler not found in object:" && tMethod, tClientID, #registerCallback, #major)>
+  [235] pusharglistnoret 1 ...................... <error(me, "Handler not found in object:" && tMethod, tClientID, #registerCallback, #major)>
+  [237] extcall 26 .............................. return error(me, "Handler not found in object:" && tMethod, tClientID, #registerCallback, #major)
+  [239] getlocal 0 .............................. <tTaskData>
+  [241] pushsymb 883 ............................ <#status>
+  [244] pusharglist 2 ........................... <tTaskData, #status>
+  [246] objcall 56 .............................. <tTaskData[#status]>
+  [248] peek 0 .................................. case tTaskData[#status] of
+  [250] pushsymb 884 ............................ <#complete>
+  [253] eq
+  [254] jmpifz [274] ............................ (case) #complete:
+  [257] getparam 2 .............................. <tMethod>
+  [259] getparam 3 .............................. <tClientID>
+  [261] pusharglist 1 ........................... <tClientID>
+  [263] extcall 60 .............................. <getObject(tClientID)>
+  [265] getparam 4 .............................. <tArgument>
+  [267] pusharglistnoret 3 ...................... <tMethod, getObject(tClientID), tArgument>
+  [269] extcall 71 .............................. call(tMethod, getObject(tClientID), tArgument)
+  [271] jmp [372]
+  [274] peek 0
+  [276] pushsymb 230 ............................ <#queue>
+  [278] eq
+  [279] jmpifz [326] ............................ (case) #queue:
+  [282] getprop 866 ............................. <pTaskQueue>
+  [285] getlocal 0 .............................. <tTaskData>
+  [287] pushsymb 722 ............................ <#name>
+  [290] pusharglist 2 ........................... <tTaskData, #name>
+  [292] objcall 56 .............................. <tTaskData[#name]>
+  [294] pusharglist 2 ........................... <pTaskQueue, tTaskData[#name]>
+  [296] objcall 56 .............................. <pTaskQueue[tTaskData[#name]]>
+  [298] pushsymb 875 ............................ <#callback>
+  [301] pushsymb 885 ............................ <#method>
+  [304] getparam 2 .............................. <tMethod>
+  [306] pushsymb 886 ............................ <#client>
+  [309] getparam 3 .............................. <tClientID>
+  [311] pushsymb 887 ............................ <#argument>
+  [314] getparam 4 .............................. <tArgument>
+  [316] pusharglist 6 ........................... <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [318] pushproplist ............................ <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [319] pusharglistnoret 3 ...................... <pTaskQueue[tTaskData[#name]], #callback, [#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [321] objcall 25 .............................. pTaskQueue[tTaskData[#name]][#callback] = [#method: tMethod, #client: tClientID, #argument: tArgument]
+  [323] jmp [372]
+  [326] peek 0
+  [328] pushsymb 888 ............................ <#Active>
+  [331] eq
+  [332] jmpifz [372] ............................ (case) #Active:
+  [335] pushsymb 889 ............................ <#addCallBack>
+  [338] getprop 867 ............................. <pActiveTasks>
+  [341] getlocal 0 .............................. <tTaskData>
+  [343] pushsymb 722 ............................ <#name>
+  [346] pusharglist 2 ........................... <tTaskData, #name>
+  [348] objcall 56 .............................. <tTaskData[#name]>
+  [350] pushsymb 885 ............................ <#method>
+  [353] getparam 2 .............................. <tMethod>
+  [355] pushsymb 886 ............................ <#client>
+  [358] getparam 3 .............................. <tClientID>
+  [360] pushsymb 887 ............................ <#argument>
+  [363] getparam 4 .............................. <tArgument>
+  [365] pusharglist 6 ........................... <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [367] pushproplist ............................ <[#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [368] pusharglistnoret 4 ...................... <#addCallBack, pActiveTasks, tTaskData[#name], [#method: tMethod, #client: tClientID, #argument: tArgument]>
+  [370] extcall 71 .............................. call(#addCallBack, pActiveTasks, tTaskData[#name], [#method: tMethod, #client: tClientID, #argument: tArgument])
+  [372] pop 1 ................................... end case
+  [374] pushcons 7 .............................. <"Download Manager::registerCallback">
+  [376] pusharglistnoret 1 ...................... <"Download Manager::registerCallback">
+  [378] extcall 72 .............................. finishProfilingTask("Download Manager::registerCallback")
+  [380] pushint8 1 .............................. <1>
+  [382] pusharglistnoret 1 ...................... <1>
+  [384] extcall 26 .............................. return 1
+  [386] ret
+end
+
+on getLoadPercent me, tMemNameOrNum
+  [  0] getparam 1 .............................. <tMemNameOrNum>
+  [  2] pusharglist 1 ........................... <tMemNameOrNum>
+  [  4] extcall 752 ............................. <integerp(tMemNameOrNum)>
+  [  7] jmpifz [ 24] ............................ if integerp(tMemNameOrNum) then / else
+  [ 10] getparam 1 .............................. <tMemNameOrNum>
+  [ 12] pusharglist 1 ........................... <tMemNameOrNum>
+  [ 14] extcall 43 .............................. <member(tMemNameOrNum)>
+  [ 16] getobjprop 722 .......................... <member(tMemNameOrNum).name>
+  [ 19] setlocal 0 .............................. tMemName = member(tMemNameOrNum).name
+  [ 21] jmp [ 60]
+  [ 24] getparam 1 .............................. <tMemNameOrNum>
+  [ 26] pusharglist 1 ........................... <tMemNameOrNum>
+  [ 28] extcall 39 .............................. <stringp(tMemNameOrNum)>
+  [ 30] jmpifz [ 40] ............................ if stringp(tMemNameOrNum) then / else
+  [ 33] getparam 1 .............................. <tMemNameOrNum>
+  [ 35] setlocal 0 .............................. tMemName = tMemNameOrNum
+  [ 37] jmp [ 60]
+  [ 40] getparam 0 .............................. <me>
+  [ 42] pushcons 9 .............................. <"Member's name or number expected:">
+  [ 44] getparam 1 .............................. <tMemNameOrNum>
+  [ 46] joinpadstr .............................. <"Member's name or number expected:" && tMemNameOrNum>
+  [ 47] pushsymb 218 ............................ <#getLoadPercent>
+  [ 49] pushsymb 718 ............................ <#minor>
+  [ 52] pusharglist 4 ........................... <me, "Member's name or number expected:" && tMemNameOrNum, #getLoadPercent, #minor>
+  [ 54] extcall 40 .............................. <error(me, "Member's name or number expected:" && tMemNameOrNum, #getLoadPercent, #minor)>
+  [ 56] pusharglistnoret 1 ...................... <error(me, "Member's name or number expected:" && tMemNameOrNum, #getLoadPercent, #minor)>
+  [ 58] extcall 26 .............................. return error(me, "Member's name or number expected:" && tMemNameOrNum, #getLoadPercent, #minor)
+  [ 60] getprop 868 ............................. <pReceivedTasks>
+  [ 63] getlocal 0 .............................. <tMemName>
+  [ 65] pusharglist 2 ........................... <pReceivedTasks, tMemName>
+  [ 67] objcall 689 ............................. <pReceivedTasks.getOne(tMemName)>
+  [ 70] pushzero ................................ <0>
+  [ 71] eq ...................................... <pReceivedTasks.getOne(tMemName) = 0>
+  [ 72] jmpifz [ 95] ............................ if pReceivedTasks.getOne(tMemName) = 0 then
+  [ 75] getparam 0 .............................. <me>
+  [ 77] pushcons 13 ............................. <"Downloaded file not found:">
+  [ 79] getlocal 0 .............................. <tMemName>
+  [ 81] joinpadstr .............................. <"Downloaded file not found:" && tMemName>
+  [ 82] pushsymb 218 ............................ <#getLoadPercent>
+  [ 84] pushsymb 718 ............................ <#minor>
+  [ 87] pusharglist 4 ........................... <me, "Downloaded file not found:" && tMemName, #getLoadPercent, #minor>
+  [ 89] extcall 40 .............................. <error(me, "Downloaded file not found:" && tMemName, #getLoadPercent, #minor)>
+  [ 91] pusharglistnoret 1 ...................... <error(me, "Downloaded file not found:" && tMemName, #getLoadPercent, #minor)>
+  [ 93] extcall 26 .............................. return error(me, "Downloaded file not found:" && tMemName, #getLoadPercent, #minor)
+  [ 95] getprop 867 ............................. <pActiveTasks>
+  [ 98] getlocal 0 .............................. <tMemName>
+  [100] pusharglist 2 ........................... <pActiveTasks, tMemName>
+  [102] objcall 56 .............................. <pActiveTasks[tMemName]>
+  [104] pusharglist 1 ........................... <pActiveTasks[tMemName]>
+  [106] extcall 21 .............................. <voidp(pActiveTasks[tMemName])>
+  [108] not ..................................... <not voidp(pActiveTasks[tMemName])>
+  [109] jmpifz [136] ............................ if not voidp(pActiveTasks[tMemName]) then / else
+  [112] getprop 867 ............................. <pActiveTasks>
+  [115] getlocal 0 .............................. <tMemName>
+  [117] pusharglist 2 ........................... <pActiveTasks, tMemName>
+  [119] objcall 56 .............................. <pActiveTasks[tMemName]>
+  [121] pushsymb 891 ............................ <#Percent>
+  [124] pusharglist 2 ........................... <pActiveTasks[tMemName], #Percent>
+  [126] objcall 487 ............................. <pActiveTasks[tMemName].getProperty(#Percent)>
+  [129] pusharglistnoret 1 ...................... <pActiveTasks[tMemName].getProperty(#Percent)>
+  [131] extcall 26 .............................. return pActiveTasks[tMemName].getProperty(#Percent)
+  [133] jmp [187]
+  [136] getprop 866 ............................. <pTaskQueue>
+  [139] getlocal 0 .............................. <tMemName>
+  [141] pusharglist 2 ........................... <pTaskQueue, tMemName>
+  [143] objcall 56 .............................. <pTaskQueue[tMemName]>
+  [145] pusharglist 1 ........................... <pTaskQueue[tMemName]>
+  [147] extcall 21 .............................. <voidp(pTaskQueue[tMemName])>
+  [149] not ..................................... <not voidp(pTaskQueue[tMemName])>
+  [150] jmpifz [165] ............................ if not voidp(pTaskQueue[tMemName]) then / else
+  [153] pushfloat32 0.0 ......................... <0.0>
+  [158] pusharglistnoret 1 ...................... <0.0>
+  [160] extcall 26 .............................. return 0.0
+  [162] jmp [187]
+  [165] getprop 869 ............................. <pCompleteTasks>
+  [168] getlocal 0 .............................. <tMemName>
+  [170] pusharglist 2 ........................... <pCompleteTasks, tMemName>
+  [172] objcall 689 ............................. <pCompleteTasks.getOne(tMemName)>
+  [175] jmpifz [187] ............................ if pCompleteTasks.getOne(tMemName) then
+  [178] pushfloat32 1.0 ......................... <1.0>
+  [183] pusharglistnoret 1 ...................... <1.0>
+  [185] extcall 26 .............................. return 1.0
+  [187] pushfloat32 1.0 ......................... <1.0>
+  [192] pusharglistnoret 1 ...................... <1.0>
+  [194] extcall 26 .............................. return 1.0
+  [196] ret
+end
+
+on getProperty me, tPropID
+  [  0] getparam 1 .............................. <tPropID>
+  [  2] peek 0 .................................. case tPropID of
+  [  4] pushsymb 892 ............................ <#curTaskCount>
+  [  7] eq
+  [  8] jmpifz [ 31] ............................ (case) #curTaskCount:
+  [ 11] pop 1
+  [ 13] getprop 866 ............................. <pTaskQueue>
+  [ 16] getobjprop 23 ........................... <pTaskQueue.count>
+  [ 18] getprop 867 ............................. <pActiveTasks>
+  [ 21] getobjprop 23 ........................... <pActiveTasks.count>
+  [ 23] add ..................................... <pTaskQueue.count + pActiveTasks.count>
+  [ 24] pusharglistnoret 1 ...................... <pTaskQueue.count + pActiveTasks.count>
+  [ 26] extcall 26 .............................. return pTaskQueue.count + pActiveTasks.count
+  [ 28] jmp [108]
+  [ 31] peek 0
+  [ 33] pushsymb 893 ............................ <#actTaskCount>
+  [ 36] eq
+  [ 37] jmpifz [ 54] ............................ (case) #actTaskCount:
+  [ 40] pop 1
+  [ 42] getprop 867 ............................. <pActiveTasks>
+  [ 45] getobjprop 23 ........................... <pActiveTasks.count>
+  [ 47] pusharglistnoret 1 ...................... <pActiveTasks.count>
+  [ 49] extcall 26 .............................. return pActiveTasks.count
+  [ 51] jmp [108]
+  [ 54] peek 0
+  [ 56] pushsymb 894 ............................ <#maxTaskCount>
+  [ 59] eq
+  [ 60] jmpifz [ 79] ............................ (case) #maxTaskCount:
+  [ 63] pop 1
+  [ 65] pushcons 14 ............................. <"net.operation.count">
+  [ 67] pusharglist 1 ........................... <"net.operation.count">
+  [ 69] extcall 400 ............................. <getIntVariable("net.operation.count")>
+  [ 72] pusharglistnoret 1 ...................... <getIntVariable("net.operation.count")>
+  [ 74] extcall 26 .............................. return getIntVariable("net.operation.count")
+  [ 76] jmp [108]
+  [ 79] peek 0
+  [ 81] pushsymb 895 ............................ <#defaultURL>
+  [ 84] eq
+  [ 85] jmpifz [101] ............................ (case) #defaultURL:
+  [ 88] pop 1
+  [ 90] pusharglist 0 ........................... <>
+  [ 92] extcall 101 ............................. <getMoviePath()>
+  [ 94] pusharglistnoret 1 ...................... <getMoviePath()>
+  [ 96] extcall 26 .............................. return getMoviePath()
+  [ 98] jmp [108] ............................... (case) otherwise:
+  [101] pop 1
+  [103] pushzero ................................ <0>
+  [104] pusharglistnoret 1 ...................... <0>
+  [106] extcall 26 .............................. return 0
+  [108] pop 1 ................................... end case
+  [110] ret
+end
+
+on setProperty me, tPropID, tValue
+  [  0] getparam 1 .............................. <tPropID>
+  [  2] jmp [ 12] ............................... case tPropID of / otherwise:
+  [  5] pop 1
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 26 .............................. return 0
+  [ 12] pop 1 ................................... end case
+  [ 14] ret
+end
+
+on solveNetErrorMsg me, tErrorCode
+  [  0] getparam 1 .............................. <tErrorCode>
+  [  2] peek 0 .................................. case tErrorCode of
+  [  4] pushint8 4 .............................. <4>
+  [  6] eq
+  [  7] jmpifz [ 21] ............................ (case) 4:
+  [ 10] pop 1
+  [ 12] pushcons 15 ............................. <"Bad MOA class. The required network or nonnetwork Xtras are improperly installed or not installed at all.">
+  [ 14] pusharglistnoret 1 ...................... <"Bad MOA class. The required network or nonnetwork Xtras are improperly installed or not installed at all.">
+  [ 16] extcall 26 .............................. return "Bad MOA class. The required network or nonnetwork Xtras are improperly installed or not installed at all."
+  [ 18] jmp [366]
+  [ 21] peek 0
+  [ 23] pushint8 5 .............................. <5>
+  [ 25] eq
+  [ 26] jmpifz [ 40] ............................ (case) 5:
+  [ 29] pop 1
+  [ 31] pushcons 16 ............................. <"Bad MOA Interface. The required network or nonnetwork Xtras are improperly installed or not installed at all.">
+  [ 33] pusharglistnoret 1 ...................... <"Bad MOA Interface. The required network or nonnetwork Xtras are improperly installed or not installed at all.">
+  [ 35] extcall 26 .............................. return "Bad MOA Interface. The required network or nonnetwork Xtras are improperly installed or not installed at all."
+  [ 37] jmp [366]
+  [ 40] peek 0
+  [ 42] pushint8 6 .............................. <6>
+  [ 44] eq
+  [ 45] jmpifz [ 59] ............................ (case) 6:
+  [ 48] pop 1
+  [ 50] pushcons 17 ............................. <"Bad URL or Bad MOA class. The required network or nonnetwork Xtras are improperly installed or not installed at all.">
+  [ 52] pusharglistnoret 1 ...................... <"Bad URL or Bad MOA class. The required network or nonnetwork Xtras are improperly installed or not installed at all.">
+  [ 54] extcall 26 .............................. return "Bad URL or Bad MOA class. The required network or nonnetwork Xtras are improperly installed or not installed at all."
+  [ 56] jmp [366]
+  [ 59] peek 0
+  [ 61] pushint8 20 ............................. <20>
+  [ 63] eq
+  [ 64] jmpifz [ 78] ............................ (case) 20:
+  [ 67] pop 1
+  [ 69] pushcons 18 ............................. <"Internal error. Returned by netError() in the Netscape browser if the browser detected a network or internal error.">
+  [ 71] pusharglistnoret 1 ...................... <"Internal error. Returned by netError() in the Netscape browser if the browser detected a network or internal error.">
+  [ 73] extcall 26 .............................. return "Internal error. Returned by netError() in the Netscape browser if the browser detected a network or internal error."
+  [ 75] jmp [366]
+  [ 78] peek 0
+  [ 80] pushint16 4146 .......................... <4146>
+  [ 83] eq
+  [ 84] jmpifz [ 98] ............................ (case) 4146:
+  [ 87] pop 1
+  [ 89] pushcons 19 ............................. <"Connection could not be established with the remote host.">
+  [ 91] pusharglistnoret 1 ...................... <"Connection could not be established with the remote host.">
+  [ 93] extcall 26 .............................. return "Connection could not be established with the remote host."
+  [ 95] jmp [366]
+  [ 98] peek 0
+  [100] pushint16 4149 .......................... <4149>
+  [103] eq
+  [104] jmpifz [118] ............................ (case) 4149:
+  [107] pop 1
+  [109] pushcons 20 ............................. <"Data supplied by the server was in an unexpected format.">
+  [111] pusharglistnoret 1 ...................... <"Data supplied by the server was in an unexpected format.">
+  [113] extcall 26 .............................. return "Data supplied by the server was in an unexpected format."
+  [115] jmp [366]
+  [118] peek 0
+  [120] pushint16 4150 .......................... <4150>
+  [123] eq
+  [124] jmpifz [138] ............................ (case) 4150:
+  [127] pop 1
+  [129] pushcons 21 ............................. <"Unexpected early closing of connection.">
+  [131] pusharglistnoret 1 ...................... <"Unexpected early closing of connection.">
+  [133] extcall 26 .............................. return "Unexpected early closing of connection."
+  [135] jmp [366]
+  [138] peek 0
+  [140] pushint16 4154 .......................... <4154>
+  [143] eq
+  [144] jmpifz [158] ............................ (case) 4154:
+  [147] pop 1
+  [149] pushcons 22 ............................. <"Operation could not be completed due to timeout.">
+  [151] pusharglistnoret 1 ...................... <"Operation could not be completed due to timeout.">
+  [153] extcall 26 .............................. return "Operation could not be completed due to timeout."
+  [155] jmp [366]
+  [158] peek 0
+  [160] pushint16 4155 .......................... <4155>
+  [163] eq
+  [164] jmpifz [178] ............................ (case) 4155:
+  [167] pop 1
+  [169] pushcons 23 ............................. <"Not enough memory available to complete the transaction.">
+  [171] pusharglistnoret 1 ...................... <"Not enough memory available to complete the transaction.">
+  [173] extcall 26 .............................. return "Not enough memory available to complete the transaction."
+  [175] jmp [366]
+  [178] peek 0
+  [180] pushint16 4156 .......................... <4156>
+  [183] eq
+  [184] jmpifz [198] ............................ (case) 4156:
+  [187] pop 1
+  [189] pushcons 24 ............................. <"Protocol reply to request indicates an error in the reply.">
+  [191] pusharglistnoret 1 ...................... <"Protocol reply to request indicates an error in the reply.">
+  [193] extcall 26 .............................. return "Protocol reply to request indicates an error in the reply."
+  [195] jmp [366]
+  [198] peek 0
+  [200] pushint16 4157 .......................... <4157>
+  [203] eq
+  [204] jmpifz [218] ............................ (case) 4157:
+  [207] pop 1
+  [209] pushcons 25 ............................. <"Transaction failed to be authenticated.">
+  [211] pusharglistnoret 1 ...................... <"Transaction failed to be authenticated.">
+  [213] extcall 26 .............................. return "Transaction failed to be authenticated."
+  [215] jmp [366]
+  [218] peek 0
+  [220] pushint16 4159 .......................... <4159>
+  [223] eq
+  [224] jmpifz [238] ............................ (case) 4159:
+  [227] pop 1
+  [229] pushcons 26 ............................. <"Invalid URL.">
+  [231] pusharglistnoret 1 ...................... <"Invalid URL.">
+  [233] extcall 26 .............................. return "Invalid URL."
+  [235] jmp [366]
+  [238] peek 0
+  [240] pushint16 4164 .......................... <4164>
+  [243] eq
+  [244] jmpifz [258] ............................ (case) 4164:
+  [247] pop 1
+  [249] pushcons 27 ............................. <"Could not create a socket.">
+  [251] pusharglistnoret 1 ...................... <"Could not create a socket.">
+  [253] extcall 26 .............................. return "Could not create a socket."
+  [255] jmp [366]
+  [258] peek 0
+  [260] pushint16 4165 .......................... <4165>
+  [263] eq
+  [264] jmpifz [278] ............................ (case) 4165:
+  [267] pop 1
+  [269] pushcons 28 ............................. <"Requested object could not be found (URL may be incorrect).">
+  [271] pusharglistnoret 1 ...................... <"Requested object could not be found (URL may be incorrect).">
+  [273] extcall 26 .............................. return "Requested object could not be found (URL may be incorrect)."
+  [275] jmp [366]
+  [278] peek 0
+  [280] pushint16 4166 .......................... <4166>
+  [283] eq
+  [284] jmpifz [298] ............................ (case) 4166:
+  [287] pop 1
+  [289] pushcons 29 ............................. <"Generic proxy failure.">
+  [291] pusharglistnoret 1 ...................... <"Generic proxy failure.">
+  [293] extcall 26 .............................. return "Generic proxy failure."
+  [295] jmp [366]
+  [298] peek 0
+  [300] pushint16 4167 .......................... <4167>
+  [303] eq
+  [304] jmpifz [318] ............................ (case) 4167:
+  [307] pop 1
+  [309] pushcons 30 ............................. <"Transfer was intentionally interrupted by client.">
+  [311] pusharglistnoret 1 ...................... <"Transfer was intentionally interrupted by client.">
+  [313] extcall 26 .............................. return "Transfer was intentionally interrupted by client."
+  [315] jmp [366]
+  [318] peek 0
+  [320] pushint16 4242 .......................... <4242>
+  [323] eq
+  [324] jmpifz [338] ............................ (case) 4242:
+  [327] pop 1
+  [329] pushcons 31 ............................. <"Download stopped by netAbort(url).">
+  [331] pusharglistnoret 1 ...................... <"Download stopped by netAbort(url).">
+  [333] extcall 26 .............................. return "Download stopped by netAbort(url)."
+  [335] jmp [366]
+  [338] peek 0
+  [340] pushint16 4836 .......................... <4836>
+  [343] eq
+  [344] jmpifz [358] ............................ (case) 4836:
+  [347] pop 1
+  [349] pushcons 32 ............................. <"Download stopped for an unknown reason, possibly a network error, or the download was abandoned.">
+  [351] pusharglistnoret 1 ...................... <"Download stopped for an unknown reason, possibly a network error, or the download was abandoned.">
+  [353] extcall 26 .............................. return "Download stopped for an unknown reason, possibly a network error, or the download was abandoned."
+  [355] jmp [366] ............................... (case) otherwise:
+  [358] pop 1
+  [360] pushcons 33 ............................. <"Unknown error!">
+  [362] pusharglistnoret 1 ...................... <"Unknown error!">
+  [364] extcall 26 .............................. return "Unknown error!"
+  [366] pop 1 ................................... end case
+  [368] ret
+end
+
+on print me
+  [  0] getprop 867 ............................. <pActiveTasks>
+  [  3] getprop 866 ............................. <pTaskQueue>
+  [  6] getprop 868 ............................. <pReceivedTasks>
+  [  9] pusharglist 3 ........................... <[pActiveTasks, pTaskQueue, pReceivedTasks]>
+  [ 11] pushlist ................................ <[pActiveTasks, pTaskQueue, pReceivedTasks]>
+  [ 12] setlocal 0 .............................. tListList = [pActiveTasks, pTaskQueue, pReceivedTasks]
+  [ 14] getlocal 0 .............................. <tListList>
+  [ 16] peek 0
+  [ 18] pusharglist 1
+  [ 20] extcall 23
+  [ 22] pushint8 1
+  [ 24] peek 0
+  [ 26] peek 2
+  [ 28] lteq
+  [ 29] jmpifz [140] ............................ repeat with tList in tListList
+  [ 32] peek 2
+  [ 34] peek 1
+  [ 36] pusharglist 2
+  [ 38] extcall 56
+  [ 40] setlocal 1
+  [ 42] getlocal 1 .............................. <tList>
+  [ 44] pusharglist 1 ........................... <tList>
+  [ 46] extcall 499 ............................. <ilk(tList)>
+  [ 49] setlocal 2 .............................. tListMode = ilk(tList)
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] setlocal 3
+  [ 55] getlocal 3
+  [ 57] getlocal 1 .............................. <tList>
+  [ 59] getobjprop 23 ........................... <tList.count>
+  [ 61] lteq
+  [ 62] jmpifz [135] ............................ repeat with i = 1 to tList.count
+  [ 65] getlocal 2 .............................. <tListMode>
+  [ 67] pushsymb 535 ............................ <#list>
+  [ 70] eq ...................................... <tListMode = #list>
+  [ 71] jmpifz [ 81] ............................ if tListMode = #list then / else
+  [ 74] getlocal 3 .............................. <i>
+  [ 76] setlocal 4 .............................. tID = i
+  [ 78] jmp [ 91]
+  [ 81] getlocal 1 .............................. <tList>
+  [ 83] getlocal 3 .............................. <i>
+  [ 85] pusharglist 2 ........................... <tList, i>
+  [ 87] objcall 24 .............................. <tList.getPropAt(i)>
+  [ 89] setlocal 4 .............................. tID = tList.getPropAt(i)
+  [ 91] getlocal 4 .............................. <tID>
+  [ 93] pusharglist 1 ........................... <tID>
+  [ 95] extcall 48 .............................. <symbolp(tID)>
+  [ 97] jmpifz [107] ............................ if symbolp(tID) then
+  [100] pushcons 34 ............................. <"#">
+  [102] getlocal 4 .............................. <tID>
+  [104] joinstr ................................. <"#" & tID>
+  [105] setlocal 4 .............................. tID = "#" & tID
+  [107] getlocal 4 .............................. <tID>
+  [109] pushcons 35 ............................. <":">
+  [111] joinpadstr .............................. <tID && ":">
+  [112] getlocal 1 .............................. <tList>
+  [114] getlocal 3 .............................. <i>
+  [116] pusharglist 2 ........................... <tList, i>
+  [118] objcall 56 .............................. <tList[i]>
+  [120] joinpadstr .............................. <tID && ":" && tList[i]>
+  [121] pusharglistnoret 1 ...................... <tID && ":" && tList[i]>
+  [123] extcall 690 ............................. put tID && ":" && tList[i]
+  [126] pushint8 1
+  [128] getlocal 3
+  [130] add
+  [131] setlocal 3
+  [133] endrepeat [ 55]
+  [135] pushint8 1
+  [137] add
+  [138] endrepeat [ 24]
+  [140] pop 3
+  [142] pushint8 1 .............................. <1>
+  [144] pusharglistnoret 1 ...................... <1>
+  [146] extcall 26 .............................. return 1
+  [148] ret
+end
+
+on GetLastError me
+  [  0] getprop 872 ............................. <pLastError>
+  [  3] pusharglistnoret 1 ...................... <pLastError>
+  [  5] extcall 26 .............................. return pLastError
+  [  7] ret
+end
+
+on update me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 28] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 36 ............................. <"profile.core.enabled">
+  [ 16] pusharglist 1 ........................... <"profile.core.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profile.core.enabled")>
+  [ 21] jmpifz [ 28] ............................ if variableExists("profile.core.enabled") then
+  [ 24] pushzero ................................ <0>
+  [ 25] setprop 701 ............................. pDontProfile = 0
+  [ 28] getprop 701 ............................. <pDontProfile>
+  [ 31] jmpifz [ 47] ............................ if pDontProfile then / else
+  [ 34] pushsymb 723 ............................ <#update>
+  [ 37] getprop 867 ............................. <pActiveTasks>
+  [ 40] pusharglistnoret 2 ...................... <#update, pActiveTasks>
+  [ 42] extcall 71 .............................. call(#update, pActiveTasks)
+  [ 44] jmp [121]
+  [ 47] pushint8 1 .............................. <1>
+  [ 49] setlocal 0
+  [ 51] getlocal 0
+  [ 53] getprop 867 ............................. <pActiveTasks>
+  [ 56] getobjprop 23 ........................... <pActiveTasks.count>
+  [ 58] lteq
+  [ 59] jmpifz [121] ............................ repeat with i = 1 to pActiveTasks.count
+  [ 62] getprop 867 ............................. <pActiveTasks>
+  [ 65] getlocal 0 .............................. <i>
+  [ 67] pusharglist 2 ........................... <pActiveTasks, i>
+  [ 69] objcall 56 .............................. <pActiveTasks[i]>
+  [ 71] setlocal 1 .............................. tTask = pActiveTasks[i]
+  [ 73] pushcons 37 ............................. <"Update Download Task ">
+  [ 75] getlocal 1 .............................. <tTask>
+  [ 77] pushsymb 873 ............................ <#url>
+  [ 80] pusharglist 2 ........................... <tTask, #url>
+  [ 82] objcall 487 ............................. <tTask.getProperty(#url)>
+  [ 85] joinstr ................................. <"Update Download Task " & tTask.getProperty(#url)>
+  [ 86] setlocal 2 .............................. tTaskName = "Update Download Task " & tTask.getProperty(#url)
+  [ 88] getlocal 2 .............................. <tTaskName>
+  [ 90] pusharglistnoret 1 ...................... <tTaskName>
+  [ 92] extcall 69 .............................. startProfilingTask(tTaskName)
+  [ 94] pushsymb 723 ............................ <#update>
+  [ 97] getlocal 1 .............................. <tTask>
+  [ 99] pusharglist 1 ........................... <[tTask]>
+  [101] pushlist ................................ <[tTask]>
+  [102] pusharglistnoret 2 ...................... <#update, [tTask]>
+  [104] extcall 71 .............................. call(#update, [tTask])
+  [106] getlocal 2 .............................. <tTaskName>
+  [108] pusharglistnoret 1 ...................... <tTaskName>
+  [110] extcall 72 .............................. finishProfilingTask(tTaskName)
+  [112] pushint8 1
+  [114] getlocal 0
+  [116] add
+  [117] setlocal 0
+  [119] endrepeat [ 51]
+  [121] ret
+end
+
+on searchTask me, tMemNameOrNum
+  [  0] getparam 1 .............................. <tMemNameOrNum>
+  [  2] pusharglist 1 ........................... <tMemNameOrNum>
+  [  4] extcall 39 .............................. <stringp(tMemNameOrNum)>
+  [  6] jmpifz [199] ............................ if stringp(tMemNameOrNum) then / else
+  [  9] getprop 868 ............................. <pReceivedTasks>
+  [ 12] getparam 1 .............................. <tMemNameOrNum>
+  [ 14] pusharglist 2 ........................... <pReceivedTasks, tMemNameOrNum>
+  [ 16] objcall 563 ............................. <pReceivedTasks.getPos(tMemNameOrNum)>
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] lt ...................................... <pReceivedTasks.getPos(tMemNameOrNum) < 1>
+  [ 22] jmpifz [ 30] ............................ if pReceivedTasks.getPos(tMemNameOrNum) < 1 then
+  [ 25] pushzero ................................ <0>
+  [ 26] pusharglistnoret 1 ...................... <0>
+  [ 28] extcall 26 .............................. return 0
+  [ 30] pushsymb 722 ............................ <#name>
+  [ 33] getparam 1 .............................. <tMemNameOrNum>
+  [ 35] pushsymb 705 ............................ <#number>
+  [ 38] getparam 1 .............................. <tMemNameOrNum>
+  [ 40] pusharglist 1 ........................... <tMemNameOrNum>
+  [ 42] extcall 54 .............................. <getmemnum(tMemNameOrNum)>
+  [ 44] pushsymb 883 ............................ <#status>
+  [ 47] pusharglist 0 ........................... <>
+  [ 49] extcall 33 .............................. <VOID>
+  [ 51] pusharglist 6 ........................... <[#name: tMemNameOrNum, #number: getmemnum(tMemNameOrNum), #status: VOID]>
+  [ 53] pushproplist ............................ <[#name: tMemNameOrNum, #number: getmemnum(tMemNameOrNum), #status: VOID]>
+  [ 54] setlocal 0 .............................. tTaskData = [#name: tMemNameOrNum, #number: getmemnum(tMemNameOrNum), #status: VOID]
+  [ 56] getprop 866 ............................. <pTaskQueue>
+  [ 59] getparam 1 .............................. <tMemNameOrNum>
+  [ 61] pusharglist 2 ........................... <pTaskQueue, tMemNameOrNum>
+  [ 63] objcall 56 .............................. <pTaskQueue[tMemNameOrNum]>
+  [ 65] setlocal 1 .............................. tResource = pTaskQueue[tMemNameOrNum]
+  [ 67] getlocal 1 .............................. <tResource>
+  [ 69] pusharglist 1 ........................... <tResource>
+  [ 71] extcall 21 .............................. <voidp(tResource)>
+  [ 73] not ..................................... <not voidp(tResource)>
+  [ 74] jmpifz [ 88] ............................ if not voidp(tResource) then
+  [ 77] getlocal 0 .............................. <tTaskData>
+  [ 79] pushsymb 883 ............................ <#status>
+  [ 82] pushsymb 230 ............................ <#queue>
+  [ 84] pusharglistnoret 3 ...................... <tTaskData, #status, #queue>
+  [ 86] objcall 25 .............................. tTaskData[#status] = #queue
+  [ 88] getprop 867 ............................. <pActiveTasks>
+  [ 91] getparam 1 .............................. <tMemNameOrNum>
+  [ 93] pusharglist 2 ........................... <pActiveTasks, tMemNameOrNum>
+  [ 95] objcall 56 .............................. <pActiveTasks[tMemNameOrNum]>
+  [ 97] setlocal 1 .............................. tResource = pActiveTasks[tMemNameOrNum]
+  [ 99] getlocal 1 .............................. <tResource>
+  [101] pusharglist 1 ........................... <tResource>
+  [103] extcall 21 .............................. <voidp(tResource)>
+  [105] not ..................................... <not voidp(tResource)>
+  [106] jmpifz [121] ............................ if not voidp(tResource) then
+  [109] getlocal 0 .............................. <tTaskData>
+  [111] pushsymb 883 ............................ <#status>
+  [114] pushsymb 888 ............................ <#Active>
+  [117] pusharglistnoret 3 ...................... <tTaskData, #status, #Active>
+  [119] objcall 25 .............................. tTaskData[#status] = #Active
+  [121] getprop 869 ............................. <pCompleteTasks>
+  [124] getparam 1 .............................. <tMemNameOrNum>
+  [126] pusharglist 2 ........................... <pCompleteTasks, tMemNameOrNum>
+  [128] objcall 563 ............................. <pCompleteTasks.getPos(tMemNameOrNum)>
+  [131] setlocal 1 .............................. tResource = pCompleteTasks.getPos(tMemNameOrNum)
+  [133] getlocal 1 .............................. <tResource>
+  [135] pushzero ................................ <0>
+  [136] gt ...................................... <tResource > 0>
+  [137] jmpifz [152] ............................ if tResource > 0 then
+  [140] getlocal 0 .............................. <tTaskData>
+  [142] pushsymb 883 ............................ <#status>
+  [145] pushsymb 884 ............................ <#complete>
+  [148] pusharglistnoret 3 ...................... <tTaskData, #status, #complete>
+  [150] objcall 25 .............................. tTaskData[#status] = #complete
+  [152] getlocal 0 .............................. <tTaskData>
+  [154] pushsymb 883 ............................ <#status>
+  [157] pusharglist 2 ........................... <tTaskData, #status>
+  [159] objcall 56 .............................. <tTaskData[#status]>
+  [161] pusharglist 0 ........................... <>
+  [163] extcall 33 .............................. <VOID>
+  [165] nteq .................................... <tTaskData[#status] <> VOID>
+  [166] jmpifz [175] ............................ if tTaskData[#status] <> VOID then
+  [169] getlocal 0 .............................. <tTaskData>
+  [171] pusharglistnoret 1 ...................... <tTaskData>
+  [173] extcall 26 .............................. return tTaskData
+  [175] getparam 0 .............................. <me>
+  [177] pushcons 38 ............................. <"Referred task not found:">
+  [179] getparam 1 .............................. <tMemNameOrNum>
+  [181] joinpadstr .............................. <"Referred task not found:" && tMemNameOrNum>
+  [182] pushsymb 858 ............................ <#searchTask>
+  [185] pushsymb 718 ............................ <#minor>
+  [188] pusharglist 4 ........................... <me, "Referred task not found:" && tMemNameOrNum, #searchTask, #minor>
+  [190] extcall 40 .............................. <error(me, "Referred task not found:" && tMemNameOrNum, #searchTask, #minor)>
+  [192] pusharglistnoret 1 ...................... <error(me, "Referred task not found:" && tMemNameOrNum, #searchTask, #minor)>
+  [194] extcall 26 .............................. return error(me, "Referred task not found:" && tMemNameOrNum, #searchTask, #minor)
+  [196] jmp [228]
+  [199] getparam 1 .............................. <tMemNameOrNum>
+  [201] pusharglist 1 ........................... <tMemNameOrNum>
+  [203] extcall 752 ............................. <integerp(tMemNameOrNum)>
+  [206] jmpifz [228] ............................ if integerp(tMemNameOrNum) then
+  [209] getparam 0 .............................. <me>
+  [211] getparam 1 .............................. <tMemNameOrNum>
+  [213] pusharglist 1 ........................... <tMemNameOrNum>
+  [215] extcall 43 .............................. <member(tMemNameOrNum)>
+  [217] getobjprop 722 .......................... <member(tMemNameOrNum).name>
+  [220] pusharglist 2 ........................... <me, member(tMemNameOrNum).name>
+  [222] localcall 14 ............................ <searchTask(me, member(tMemNameOrNum).name)>
+  [224] pusharglistnoret 1 ...................... <searchTask(me, member(tMemNameOrNum).name)>
+  [226] extcall 26 .............................. return searchTask(me, member(tMemNameOrNum).name)
+  [228] getparam 0 .............................. <me>
+  [230] pushcons 9 .............................. <"Member's name or number expected:">
+  [232] getparam 1 .............................. <tMemNameOrNum>
+  [234] joinpadstr .............................. <"Member's name or number expected:" && tMemNameOrNum>
+  [235] pushsymb 858 ............................ <#searchTask>
+  [238] pushsymb 718 ............................ <#minor>
+  [241] pusharglist 4 ........................... <me, "Member's name or number expected:" && tMemNameOrNum, #searchTask, #minor>
+  [243] extcall 40 .............................. <error(me, "Member's name or number expected:" && tMemNameOrNum, #searchTask, #minor)>
+  [245] pusharglistnoret 1 ...................... <error(me, "Member's name or number expected:" && tMemNameOrNum, #searchTask, #minor)>
+  [247] extcall 26 .............................. return error(me, "Member's name or number expected:" && tMemNameOrNum, #searchTask, #minor)
+  [249] ret
+end
+
+on updateQueue me
+  [  0] getprop 867 ............................. <pActiveTasks>
+  [  3] getobjprop 23 ........................... <pActiveTasks.count>
+  [  5] pushcons 14 ............................. <"net.operation.count">
+  [  7] pusharglist 1 ........................... <"net.operation.count">
+  [  9] extcall 400 ............................. <getIntVariable("net.operation.count")>
+  [ 12] lt ...................................... <pActiveTasks.count < getIntVariable("net.operation.count")>
+  [ 13] jmpifz [157] ............................ if pActiveTasks.count < getIntVariable("net.operation.count") then
+  [ 16] getprop 866 ............................. <pTaskQueue>
+  [ 19] getobjprop 23 ........................... <pTaskQueue.count>
+  [ 21] pushzero ................................ <0>
+  [ 22] gt ...................................... <pTaskQueue.count > 0>
+  [ 23] jmpifz [157] ............................ if pTaskQueue.count > 0 then
+  [ 26] pushzero ................................ <0>
+  [ 27] setprop 872 ............................. pLastError = 0
+  [ 30] getprop 866 ............................. <pTaskQueue>
+  [ 33] pushint8 1 .............................. <1>
+  [ 35] pusharglist 2 ........................... <pTaskQueue, 1>
+  [ 37] objcall 24 .............................. <pTaskQueue.getPropAt(1)>
+  [ 39] setlocal 0 .............................. tTaskName = pTaskQueue.getPropAt(1)
+  [ 41] getprop 866 ............................. <pTaskQueue>
+  [ 44] getlocal 0 .............................. <tTaskName>
+  [ 46] pusharglist 2 ........................... <pTaskQueue, tTaskName>
+  [ 48] objcall 56 .............................. <pTaskQueue[tTaskName]>
+  [ 50] setlocal 1 .............................. tTaskData = pTaskQueue[tTaskName]
+  [ 52] getprop 866 ............................. <pTaskQueue>
+  [ 55] getlocal 0 .............................. <tTaskName>
+  [ 57] pusharglistnoret 2 ...................... <pTaskQueue, tTaskName>
+  [ 59] objcall 706 ............................. pTaskQueue.deleteProp(tTaskName)
+  [ 62] getlocal 1 .............................. <tTaskData>
+  [ 64] pushsymb 876 ............................ <#downloadMethod>
+  [ 67] pusharglist 2 ........................... <tTaskData, #downloadMethod>
+  [ 69] objcall 56 .............................. <tTaskData[#downloadMethod]>
+  [ 71] pushsymb 899 ............................ <#httpcookie>
+  [ 74] eq ...................................... <tTaskData[#downloadMethod] = #httpcookie>
+  [ 75] jmpifz [105] ............................ if tTaskData[#downloadMethod] = #httpcookie then / else
+  [ 78] getprop 867 ............................. <pActiveTasks>
+  [ 81] getlocal 0 .............................. <tTaskName>
+  [ 83] pusharglist 0 ........................... <>
+  [ 85] extcall 440 ............................. <getUniqueID()>
+  [ 88] pushcons 39 ............................. <"httpcookie.instance.class">
+  [ 90] pusharglist 1 ........................... <"httpcookie.instance.class">
+  [ 92] extcall 175 ............................. <getClassVariable("httpcookie.instance.class")>
+  [ 94] pusharglist 2 ........................... <getUniqueID(), getClassVariable("httpcookie.instance.class")>
+  [ 96] extcall 108 ............................. <createObject(getUniqueID(), getClassVariable("httpcookie.instance.class"))>
+  [ 98] pusharglistnoret 3 ...................... <pActiveTasks, tTaskName, createObject(getUniqueID(), getClassVariable("httpcookie.instance.class"))>
+  [100] objcall 25 .............................. pActiveTasks[tTaskName] = createObject(getUniqueID(), getClassVariable("httpcookie.instance.class"))
+  [102] jmp [129]
+  [105] getprop 867 ............................. <pActiveTasks>
+  [108] getlocal 0 .............................. <tTaskName>
+  [110] pusharglist 0 ........................... <>
+  [112] extcall 440 ............................. <getUniqueID()>
+  [115] pushcons 40 ............................. <"download.instance.class">
+  [117] pusharglist 1 ........................... <"download.instance.class">
+  [119] extcall 175 ............................. <getClassVariable("download.instance.class")>
+  [121] pusharglist 2 ........................... <getUniqueID(), getClassVariable("download.instance.class")>
+  [123] extcall 108 ............................. <createObject(getUniqueID(), getClassVariable("download.instance.class"))>
+  [125] pusharglistnoret 3 ...................... <pActiveTasks, tTaskName, createObject(getUniqueID(), getClassVariable("download.instance.class"))>
+  [127] objcall 25 .............................. pActiveTasks[tTaskName] = createObject(getUniqueID(), getClassVariable("download.instance.class"))
+  [129] getprop 867 ............................. <pActiveTasks>
+  [132] getlocal 0 .............................. <tTaskName>
+  [134] pusharglist 2 ........................... <pActiveTasks, tTaskName>
+  [136] objcall 56 .............................. <pActiveTasks[tTaskName]>
+  [138] getlocal 0 .............................. <tTaskName>
+  [140] getlocal 1 .............................. <tTaskData>
+  [142] pusharglistnoret 3 ...................... <pActiveTasks[tTaskName], tTaskName, tTaskData>
+  [144] objcall 479 ............................. pActiveTasks[tTaskName].define(tTaskName, tTaskData)
+  [147] getparam 0 .............................. <me>
+  [149] pusharglist 1 ........................... <me>
+  [151] objcall 2 ............................... <me.getID()>
+  [153] pusharglistnoret 1 ...................... <me.getID()>
+  [155] extcall 122 ............................. receiveUpdate(me.getID())
+  [157] getprop 867 ............................. <pActiveTasks>
+  [160] getobjprop 23 ........................... <pActiveTasks.count>
+  [162] pushzero ................................ <0>
+  [163] eq ...................................... <pActiveTasks.count = 0>
+  [164] jmpifz [177] ............................ if pActiveTasks.count = 0 then
+  [167] getparam 0 .............................. <me>
+  [169] pusharglist 1 ........................... <me>
+  [171] objcall 2 ............................... <me.getID()>
+  [173] pusharglistnoret 1 ...................... <me.getID()>
+  [175] extcall 123 ............................. removeUpdate(me.getID())
+  [177] pushint8 1 .............................. <1>
+  [179] pusharglistnoret 1 ...................... <1>
+  [181] extcall 26 .............................. return 1
+  [183] ret
+end
+
+on removeActiveTask me, tMemName, tCallback, tSuccess
+  [  0] getparam 3 .............................. <tSuccess>
+  [  2] pusharglist 1 ........................... <tSuccess>
+  [  4] extcall 21 .............................. <voidp(tSuccess)>
+  [  6] jmpifz [ 13] ............................ if voidp(tSuccess) then
+  [  9] pushint8 1 .............................. <1>
+  [ 11] setparam 3 .............................. tSuccess = 1
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] setlocal 0
+  [ 17] getlocal 0
+  [ 19] getprop 867 ............................. <pActiveTasks>
+  [ 22] getobjprop 23 ........................... <pActiveTasks.count>
+  [ 24] lteq
+  [ 25] jmpifz [123] ............................ repeat with i = 1 to pActiveTasks.count
+  [ 28] getprop 867 ............................. <pActiveTasks>
+  [ 31] getlocal 0 .............................. <i>
+  [ 33] pusharglist 2 ........................... <pActiveTasks, i>
+  [ 35] objcall 56 .............................. <pActiveTasks[i]>
+  [ 37] getobjprop 900 .......................... <pActiveTasks[i].pMemName>
+  [ 40] getparam 1 .............................. <tMemName>
+  [ 42] eq ...................................... <pActiveTasks[i].pMemName = tMemName>
+  [ 43] jmpifz [114] ............................ if pActiveTasks[i].pMemName = tMemName then
+  [ 46] getparam 3 .............................. <tSuccess>
+  [ 48] not ..................................... <not tSuccess>
+  [ 49] jmpifz [ 72] ............................ if not tSuccess then
+  [ 52] getprop 867 ............................. <pActiveTasks>
+  [ 55] getlocal 0 .............................. <i>
+  [ 57] pusharglist 2 ........................... <pActiveTasks, i>
+  [ 59] objcall 56 .............................. <pActiveTasks[i]>
+  [ 61] getobjprop 902 .......................... <pActiveTasks[i].pNetId>
+  [ 64] pusharglist 1 ........................... <pActiveTasks[i].pNetId>
+  [ 66] extcall 901 ............................. <netError(pActiveTasks[i].pNetId)>
+  [ 69] setprop 872 ............................. pLastError = netError(pActiveTasks[i].pNetId)
+  [ 72] getprop 867 ............................. <pActiveTasks>
+  [ 75] getlocal 0 .............................. <i>
+  [ 77] pusharglist 2 ........................... <pActiveTasks, i>
+  [ 79] objcall 56 .............................. <pActiveTasks[i]>
+  [ 81] pusharglistnoret 1 ...................... <pActiveTasks[i]>
+  [ 83] objcall 132 ............................. pActiveTasks[i].deconstruct()
+  [ 85] getprop 867 ............................. <pActiveTasks>
+  [ 88] getlocal 0 .............................. <i>
+  [ 90] pusharglistnoret 2 ...................... <pActiveTasks, i>
+  [ 92] objcall 572 ............................. pActiveTasks.deleteAt(i)
+  [ 95] getprop 869 ............................. <pCompleteTasks>
+  [ 98] getparam 1 .............................. <tMemName>
+  [100] pusharglistnoret 2 ...................... <pCompleteTasks, tMemName>
+  [102] objcall 135 ............................. pCompleteTasks.add(tMemName)
+  [104] getparam 0 .............................. <me>
+  [106] pusharglistnoret 1 ...................... <me>
+  [108] objcall 859 ............................. me.updateQueue()
+  [111] jmp [123] ............................... exit repeat
+  [114] pushint8 1
+  [116] getlocal 0
+  [118] add
+  [119] setlocal 0
+  [121] endrepeat [ 17]
+  [123] getparam 2 .............................. <tCallback>
+  [125] pusharglist 1 ........................... <tCallback>
+  [127] extcall 21 .............................. <voidp(tCallback)>
+  [129] not ..................................... <not voidp(tCallback)>
+  [130] jmpifz [186] ............................ if not voidp(tCallback) then
+  [133] getparam 2 .............................. <tCallback>
+  [135] pushsymb 886 ............................ <#client>
+  [138] pusharglist 2 ........................... <tCallback, #client>
+  [140] objcall 56 .............................. <tCallback[#client]>
+  [142] pusharglist 1 ........................... <tCallback[#client]>
+  [144] extcall 70 .............................. <objectExists(tCallback[#client])>
+  [146] jmpifz [186] ............................ if objectExists(tCallback[#client]) then
+  [149] getparam 2 .............................. <tCallback>
+  [151] pushsymb 885 ............................ <#method>
+  [154] pusharglist 2 ........................... <tCallback, #method>
+  [156] objcall 56 .............................. <tCallback[#method]>
+  [158] getparam 2 .............................. <tCallback>
+  [160] pushsymb 886 ............................ <#client>
+  [163] pusharglist 2 ........................... <tCallback, #client>
+  [165] objcall 56 .............................. <tCallback[#client]>
+  [167] pusharglist 1 ........................... <tCallback[#client]>
+  [169] extcall 60 .............................. <getObject(tCallback[#client])>
+  [171] getparam 2 .............................. <tCallback>
+  [173] pushsymb 887 ............................ <#argument>
+  [176] pusharglist 2 ........................... <tCallback, #argument>
+  [178] objcall 56 .............................. <tCallback[#argument]>
+  [180] getparam 3 .............................. <tSuccess>
+  [182] pusharglistnoret 4 ...................... <tCallback[#method], getObject(tCallback[#client]), tCallback[#argument], tSuccess>
+  [184] extcall 71 .............................. call(tCallback[#method], getObject(tCallback[#client]), tCallback[#argument], tSuccess)
+  [186] pushzero ................................ <0>
+  [187] pusharglistnoret 1 ...................... <0>
+  [189] extcall 26 .............................. return 0
+  [191] ret
+end
+
+on eraseDownloadedItems me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getprop 868 ............................. <pReceivedTasks>
+  [  9] getobjprop 23 ........................... <pReceivedTasks.count>
+  [ 11] lteq
+  [ 12] jmpifz [ 37] ............................ repeat with i = 1 to pReceivedTasks.count
+  [ 15] getprop 868 ............................. <pReceivedTasks>
+  [ 18] getlocal 0 .............................. <i>
+  [ 20] pusharglist 2 ........................... <pReceivedTasks, i>
+  [ 22] objcall 56 .............................. <pReceivedTasks[i]>
+  [ 24] pusharglistnoret 1 ...................... <pReceivedTasks[i]>
+  [ 26] extcall 185 ............................. removeMember(pReceivedTasks[i])
+  [ 28] pushint8 1
+  [ 30] getlocal 0
+  [ 32] add
+  [ 33] setlocal 0
+  [ 35] endrepeat [  4]
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] pusharglistnoret 1 ...................... <1>
+  [ 41] extcall 26 .............................. return 1
+  [ 43] ret
+end
+
+on recognizeMemberType me, tURL
+  [  0] getprop 870 ............................. <pTypeDefList>
+  [  3] getobjprop 23 ........................... <pTypeDefList.count>
+  [  5] pushzero ................................ <0>
+  [  6] eq ...................................... <pTypeDefList.count = 0>
+  [  7] jmpifz [ 17] ............................ if pTypeDefList.count = 0 then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pusharglistnoret 1 ...................... <me>
+  [ 14] objcall 864 ............................. me.fillTypeDefinitions()
+  [ 17] getparam 1 .............................. <tURL>
+  [ 19] pushsymb 316 ............................ <#char>
+  [ 22] getparam 1 .............................. <tURL>
+  [ 24] pusharglist 1 ........................... <tURL>
+  [ 26] extcall 318 ............................. <length(tURL)>
+  [ 29] pushint8 5 .............................. <5>
+  [ 31] sub ..................................... <length(tURL) - 5>
+  [ 32] getparam 1 .............................. <tURL>
+  [ 34] pusharglist 1 ........................... <tURL>
+  [ 36] extcall 318 ............................. <length(tURL)>
+  [ 39] pusharglist 4 ........................... <tURL, #char, length(tURL) - 5, length(tURL)>
+  [ 41] objcall 315 ............................. <tURL.char[length(tURL) - 5..length(tURL)]>
+  [ 44] setlocal 0 .............................. tFileType = tURL.char[length(tURL) - 5..length(tURL)]
+  [ 46] getlocal 0 .............................. <tFileType>
+  [ 48] pushsymb 316 ............................ <#char>
+  [ 51] pushcons 41 ............................. <".">
+  [ 53] getlocal 0 .............................. <tFileType>
+  [ 55] pusharglist 2 ........................... <".", tFileType>
+  [ 57] extcall 317 ............................. <offset(".", tFileType)>
+  [ 60] pushint8 1 .............................. <1>
+  [ 62] add ..................................... <offset(".", tFileType) + 1>
+  [ 63] getlocal 0 .............................. <tFileType>
+  [ 65] pusharglist 1 ........................... <tFileType>
+  [ 67] extcall 318 ............................. <length(tFileType)>
+  [ 70] pusharglist 4 ........................... <tFileType, #char, offset(".", tFileType) + 1, length(tFileType)>
+  [ 72] objcall 315 ............................. <tFileType.char[offset(".", tFileType) + 1..length(tFileType)]>
+  [ 75] setlocal 0 .............................. tFileType = tFileType.char[offset(".", tFileType) + 1..length(tFileType)]
+  [ 77] getprop 870 ............................. <pTypeDefList>
+  [ 80] getlocal 0 .............................. <tFileType>
+  [ 82] pusharglist 2 ........................... <pTypeDefList, tFileType>
+  [ 84] objcall 56 .............................. <pTypeDefList[tFileType]>
+  [ 86] setlocal 0 .............................. tFileType = pTypeDefList[tFileType]
+  [ 88] getlocal 0 .............................. <tFileType>
+  [ 90] pusharglist 1 ........................... <tFileType>
+  [ 92] extcall 48 .............................. <symbolp(tFileType)>
+  [ 94] not ..................................... <not symbolp(tFileType)>
+  [ 95] jmpifz [125] ............................ if not symbolp(tFileType) then / else
+  [ 98] getparam 0 .............................. <me>
+  [100] pushcons 42 ............................. <"Couldn't recognize member's type:">
+  [102] getparam 1 .............................. <tURL>
+  [104] joinpadstr .............................. <"Couldn't recognize member's type:" && tURL>
+  [105] pushsymb 862 ............................ <#recognizeMemberType>
+  [108] pushsymb 718 ............................ <#minor>
+  [111] pusharglistnoret 4 ...................... <me, "Couldn't recognize member's type:" && tURL, #recognizeMemberType, #minor>
+  [113] extcall 40 .............................. error(me, "Couldn't recognize member's type:" && tURL, #recognizeMemberType, #minor)
+  [115] pushsymb 905 ............................ <#field>
+  [118] pusharglistnoret 1 ...................... <#field>
+  [120] extcall 26 .............................. return #field
+  [122] jmp [131]
+  [125] getlocal 0 .............................. <tFileType>
+  [127] pusharglistnoret 1 ...................... <tFileType>
+  [129] extcall 26 .............................. return tFileType
+  [131] ret
+end
+
+on emptyCookies me
+  [  0] pushcons 43 ............................. <"httpcookie.pref.name">
+  [  2] pusharglist 1 ........................... <"httpcookie.pref.name">
+  [  4] extcall 399 ............................. <getVariable("httpcookie.pref.name")>
+  [  7] setlocal 0 .............................. tCookiePrefLoc = getVariable("httpcookie.pref.name")
+  [  9] getlocal 0 .............................. <tCookiePrefLoc>
+  [ 11] pushcons 44 ............................. <EMPTY>
+  [ 13] pusharglistnoret 2 ...................... <tCookiePrefLoc, EMPTY>
+  [ 15] extcall 782 ............................. setPref(tCookiePrefLoc, EMPTY)
+  [ 18] ret
+end
+
+on fillTypeDefinitions me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 870 ............................. pTypeDefList = [:]
+  [  6] getprop 870 ............................. <pTypeDefList>
+  [  9] pushcons 45 ............................. <"gif">
+  [ 11] pushsymb 831 ............................ <#bitmap>
+  [ 14] pusharglistnoret 3 ...................... <pTypeDefList, "gif", #bitmap>
+  [ 16] objcall 25 .............................. pTypeDefList["gif"] = #bitmap
+  [ 18] getprop 870 ............................. <pTypeDefList>
+  [ 21] pushcons 46 ............................. <"jpg">
+  [ 23] pushsymb 831 ............................ <#bitmap>
+  [ 26] pusharglistnoret 3 ...................... <pTypeDefList, "jpg", #bitmap>
+  [ 28] objcall 25 .............................. pTypeDefList["jpg"] = #bitmap
+  [ 30] getprop 870 ............................. <pTypeDefList>
+  [ 33] pushcons 47 ............................. <"bmp">
+  [ 35] pushsymb 831 ............................ <#bitmap>
+  [ 38] pusharglistnoret 3 ...................... <pTypeDefList, "bmp", #bitmap>
+  [ 40] objcall 25 .............................. pTypeDefList["bmp"] = #bitmap
+  [ 42] getprop 870 ............................. <pTypeDefList>
+  [ 45] pushcons 48 ............................. <"png">
+  [ 47] pushsymb 831 ............................ <#bitmap>
+  [ 50] pusharglistnoret 3 ...................... <pTypeDefList, "png", #bitmap>
+  [ 52] objcall 25 .............................. pTypeDefList["png"] = #bitmap
+  [ 54] getprop 870 ............................. <pTypeDefList>
+  [ 57] pushcons 49 ............................. <"tif">
+  [ 59] pushsymb 831 ............................ <#bitmap>
+  [ 62] pusharglistnoret 3 ...................... <pTypeDefList, "tif", #bitmap>
+  [ 64] objcall 25 .............................. pTypeDefList["tif"] = #bitmap
+  [ 66] getprop 870 ............................. <pTypeDefList>
+  [ 69] pushcons 50 ............................. <"tiff">
+  [ 71] pushsymb 831 ............................ <#bitmap>
+  [ 74] pusharglistnoret 3 ...................... <pTypeDefList, "tiff", #bitmap>
+  [ 76] objcall 25 .............................. pTypeDefList["tiff"] = #bitmap
+  [ 78] getprop 870 ............................. <pTypeDefList>
+  [ 81] pushcons 51 ............................. <"psd">
+  [ 83] pushsymb 831 ............................ <#bitmap>
+  [ 86] pusharglistnoret 3 ...................... <pTypeDefList, "psd", #bitmap>
+  [ 88] objcall 25 .............................. pTypeDefList["psd"] = #bitmap
+  [ 90] getprop 870 ............................. <pTypeDefList>
+  [ 93] pushcons 52 ............................. <"txt">
+  [ 95] pushsymb 905 ............................ <#field>
+  [ 98] pusharglistnoret 3 ...................... <pTypeDefList, "txt", #field>
+  [100] objcall 25 .............................. pTypeDefList["txt"] = #field
+  [102] getprop 870 ............................. <pTypeDefList>
+  [105] pushcons 53 ............................. <"html">
+  [107] pushsymb 905 ............................ <#field>
+  [110] pusharglistnoret 3 ...................... <pTypeDefList, "html", #field>
+  [112] objcall 25 .............................. pTypeDefList["html"] = #field
+  [114] getprop 870 ............................. <pTypeDefList>
+  [117] pushcons 54 ............................. <"htm">
+  [119] pushsymb 905 ............................ <#field>
+  [122] pusharglistnoret 3 ...................... <pTypeDefList, "htm", #field>
+  [124] objcall 25 .............................. pTypeDefList["htm"] = #field
+  [126] getprop 870 ............................. <pTypeDefList>
+  [129] pushcons 55 ............................. <"jsp">
+  [131] pushsymb 905 ............................ <#field>
+  [134] pusharglistnoret 3 ...................... <pTypeDefList, "jsp", #field>
+  [136] objcall 25 .............................. pTypeDefList["jsp"] = #field
+  [138] getprop 870 ............................. <pTypeDefList>
+  [141] pushcons 56 ............................. <"xml">
+  [143] pushsymb 905 ............................ <#field>
+  [146] pusharglistnoret 3 ...................... <pTypeDefList, "xml", #field>
+  [148] objcall 25 .............................. pTypeDefList["xml"] = #field
+  [150] getprop 870 ............................. <pTypeDefList>
+  [153] pushcons 57 ............................. <"nfo">
+  [155] pushsymb 905 ............................ <#field>
+  [158] pusharglistnoret 3 ...................... <pTypeDefList, "nfo", #field>
+  [160] objcall 25 .............................. pTypeDefList["nfo"] = #field
+  [162] getprop 870 ............................. <pTypeDefList>
+  [165] pushcons 58 ............................. <"js">
+  [167] pushsymb 905 ............................ <#field>
+  [170] pusharglistnoret 3 ...................... <pTypeDefList, "js", #field>
+  [172] objcall 25 .............................. pTypeDefList["js"] = #field
+  [174] getprop 870 ............................. <pTypeDefList>
+  [177] pushcons 59 ............................. <"css">
+  [179] pushsymb 905 ............................ <#field>
+  [182] pusharglistnoret 3 ...................... <pTypeDefList, "css", #field>
+  [184] objcall 25 .............................. pTypeDefList["css"] = #field
+  [186] getprop 870 ............................. <pTypeDefList>
+  [189] pushcons 60 ............................. <"avi">
+  [191] pushsymb 907 ............................ <#digitalVideo>
+  [194] pusharglistnoret 3 ...................... <pTypeDefList, "avi", #digitalVideo>
+  [196] objcall 25 .............................. pTypeDefList["avi"] = #digitalVideo
+  [198] getprop 870 ............................. <pTypeDefList>
+  [201] pushcons 61 ............................. <"mpg">
+  [203] pushsymb 907 ............................ <#digitalVideo>
+  [206] pusharglistnoret 3 ...................... <pTypeDefList, "mpg", #digitalVideo>
+  [208] objcall 25 .............................. pTypeDefList["mpg"] = #digitalVideo
+  [210] getprop 870 ............................. <pTypeDefList>
+  [213] pushcons 62 ............................. <"mpeg">
+  [215] pushsymb 907 ............................ <#digitalVideo>
+  [218] pusharglistnoret 3 ...................... <pTypeDefList, "mpeg", #digitalVideo>
+  [220] objcall 25 .............................. pTypeDefList["mpeg"] = #digitalVideo
+  [222] getprop 870 ............................. <pTypeDefList>
+  [225] pushcons 63 ............................. <"mp3">
+  [227] pushsymb 908 ............................ <#sound>
+  [230] pusharglistnoret 3 ...................... <pTypeDefList, "mp3", #sound>
+  [232] objcall 25 .............................. pTypeDefList["mp3"] = #sound
+  [234] getprop 870 ............................. <pTypeDefList>
+  [237] pushcons 64 ............................. <"wav">
+  [239] pushsymb 908 ............................ <#sound>
+  [242] pusharglistnoret 3 ...................... <pTypeDefList, "wav", #sound>
+  [244] objcall 25 .............................. pTypeDefList["wav"] = #sound
+  [246] getprop 870 ............................. <pTypeDefList>
+  [249] pushcons 65 ............................. <"snd">
+  [251] pushsymb 908 ............................ <#sound>
+  [254] pusharglistnoret 3 ...................... <pTypeDefList, "snd", #sound>
+  [256] objcall 25 .............................. pTypeDefList["snd"] = #sound
+  [258] getprop 870 ............................. <pTypeDefList>
+  [261] pushcons 66 ............................. <"swa">
+  [263] pushsymb 909 ............................ <#swa>
+  [266] pusharglistnoret 3 ...................... <pTypeDefList, "swa", #swa>
+  [268] objcall 25 .............................. pTypeDefList["swa"] = #swa
+  [270] getprop 870 ............................. <pTypeDefList>
+  [273] pushcons 67 ............................. <"fla">
+  [275] pushsymb 910 ............................ <#flash>
+  [278] pusharglistnoret 3 ...................... <pTypeDefList, "fla", #flash>
+  [280] objcall 25 .............................. pTypeDefList["fla"] = #flash
+  [282] getprop 870 ............................. <pTypeDefList>
+  [285] pushcons 68 ............................. <"fnt">
+  [287] pushsymb 640 ............................ <#font>
+  [290] pusharglistnoret 3 ...................... <pTypeDefList, "fnt", #font>
+  [292] objcall 25 .............................. pTypeDefList["fnt"] = #font
+  [294] getprop 870 ............................. <pTypeDefList>
+  [297] pushcons 69 ............................. <"ttf">
+  [299] pushsymb 640 ............................ <#font>
+  [302] pusharglistnoret 3 ...................... <pTypeDefList, "ttf", #font>
+  [304] objcall 25 .............................. pTypeDefList["ttf"] = #font
+  [306] getprop 870 ............................. <pTypeDefList>
+  [309] pushcons 70 ............................. <"cur">
+  [311] pushsymb 47 ............................. <#cursor>
+  [313] pusharglistnoret 3 ...................... <pTypeDefList, "cur", #cursor>
+  [315] objcall 25 .............................. pTypeDefList["cur"] = #cursor
+  [317] pushint8 1 .............................. <1>
+  [319] pusharglistnoret 1 ...................... <1>
+  [321] extcall 26 .............................. return 1
+  [323] ret
+end
+
+on getDomainAndTld me, tURL
+  [  0] getmovieprop 78 ......................... <the traceScript>
+  [  2] jmpifz [ 10] ............................ if the traceScript then
+  [  5] pushzero ................................ <0>
+  [  6] pusharglistnoret 1 ...................... <0>
+  [  8] extcall 26 .............................. return 0
+  [ 10] pushzero ................................ <0>
+  [ 11] setmovieprop 78 ......................... the traceScript = 0
+  [ 13] gettoplevelprop 80 ...................... <_movie>
+  [ 15] pushzero ................................ <0>
+  [ 16] setobjprop 78 ........................... _movie.traceScript = 0
+  [ 18] gettoplevelprop 81 ...................... <_player>
+  [ 20] pushzero ................................ <0>
+  [ 21] setobjprop 78 ........................... _player.traceScript = 0
+  [ 23] getparam 1 .............................. <tURL>
+  [ 25] pusharglist 1 ........................... <tURL>
+  [ 27] extcall 499 ............................. <ilk(tURL)>
+  [ 30] pushsymb 639 ............................ <#string>
+  [ 33] nteq .................................... <ilk(tURL) <> #string>
+  [ 34] jmpifz [ 43] ............................ if ilk(tURL) <> #string then
+  [ 37] getparam 1 .............................. <tURL>
+  [ 39] pusharglistnoret 1 ...................... <tURL>
+  [ 41] extcall 26 .............................. return tURL
+  [ 43] pushcons 71 ............................. <"?">
+  [ 45] getparam 1 .............................. <tURL>
+  [ 47] pusharglist 2 ........................... <"?", tURL>
+  [ 49] extcall 317 ............................. <offset("?", tURL)>
+  [ 52] pushzero ................................ <0>
+  [ 53] gt ...................................... <offset("?", tURL) > 0>
+  [ 54] jmpifz [ 79] ............................ if offset("?", tURL) > 0 then
+  [ 57] getparam 1 .............................. <tURL>
+  [ 59] pushzero ................................ <0>
+  [ 60] pushcons 71 ............................. <"?">
+  [ 62] getparam 1 .............................. <tURL>
+  [ 64] pusharglist 2 ........................... <"?", tURL>
+  [ 66] extcall 317 ............................. <offset("?", tURL)>
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] sub ..................................... <offset("?", tURL) - 1>
+  [ 72] pusharglist 3 ........................... <tURL, 0, offset("?", tURL) - 1>
+  [ 74] extcall 750 ............................. <chars(tURL, 0, offset("?", tURL) - 1)>
+  [ 77] setparam 1 .............................. tURL = chars(tURL, 0, offset("?", tURL) - 1)
+  [ 79] getparam 1 .............................. <tURL>
+  [ 81] getparam 1 .............................. <tURL>
+  [ 83] getobjprop 318 .......................... <tURL.length>
+  [ 86] getparam 1 .............................. <tURL>
+  [ 88] getobjprop 318 .......................... <tURL.length>
+  [ 91] pusharglist 3 ........................... <tURL, tURL.length, tURL.length>
+  [ 93] extcall 750 ............................. <chars(tURL, tURL.length, tURL.length)>
+  [ 96] pushcons 72 ............................. <"/">
+  [ 98] eq ...................................... <chars(tURL, tURL.length, tURL.length) = "/">
+  [ 99] jmpifz [120] ............................ if chars(tURL, tURL.length, tURL.length) = "/" then
+  [102] getparam 1 .............................. <tURL>
+  [104] pushzero ................................ <0>
+  [105] getparam 1 .............................. <tURL>
+  [107] getobjprop 318 .......................... <tURL.length>
+  [110] pushint8 1 .............................. <1>
+  [112] sub ..................................... <tURL.length - 1>
+  [113] pusharglist 3 ........................... <tURL, 0, tURL.length - 1>
+  [115] extcall 750 ............................. <chars(tURL, 0, tURL.length - 1)>
+  [118] setparam 1 .............................. tURL = chars(tURL, 0, tURL.length - 1)
+  [120] getmovieprop 311 ........................ <the itemDelimiter>
+  [123] setlocal 0 .............................. tDelim = the itemDelimiter
+  [125] pushcons 72 ............................. <"/">
+  [127] setmovieprop 311 ........................ the itemDelimiter = "/"
+  [130] getparam 1 .............................. <tURL>
+  [132] pushcons 73 ............................. <"http://">
+  [134] containsstr ............................. <tURL contains "http://">
+  [135] getparam 1 .............................. <tURL>
+  [137] pushcons 74 ............................. <"https://">
+  [139] containsstr ............................. <tURL contains "https://">
+  [140] or ...................................... <(tURL contains "http://") or (tURL contains "https://")>
+  [141] jmpifz [161] ............................ if (tURL contains "http://") or (tURL contains "https://") then / else
+  [144] getparam 1 .............................. <tURL>
+  [146] pushsymb 312 ............................ <#item>
+  [149] pushint8 3 .............................. <3>
+  [151] pusharglist 3 ........................... <tURL, #item, 3>
+  [153] objcall 315 ............................. <tURL.item[3]>
+  [156] setparam 1 .............................. tURL = tURL.item[3]
+  [158] jmp [175]
+  [161] getparam 1 .............................. <tURL>
+  [163] pushsymb 312 ............................ <#item>
+  [166] pushint8 1 .............................. <1>
+  [168] pusharglist 3 ........................... <tURL, #item, 1>
+  [170] objcall 315 ............................. <tURL.item[1]>
+  [173] setparam 1 .............................. tURL = tURL.item[1]
+  [175] pushcons 35 ............................. <":">
+  [177] setmovieprop 311 ........................ the itemDelimiter = ":"
+  [180] getparam 1 .............................. <tURL>
+  [182] pushsymb 312 ............................ <#item>
+  [185] pushint8 1 .............................. <1>
+  [187] pusharglist 3 ........................... <tURL, #item, 1>
+  [189] objcall 315 ............................. <tURL.item[1]>
+  [192] setparam 1 .............................. tURL = tURL.item[1]
+  [194] pushcons 41 ............................. <".">
+  [196] setmovieprop 311 ........................ the itemDelimiter = "."
+  [199] pushint8 1 .............................. <1>
+  [201] setlocal 1 .............................. tTldItemCount = 1
+  [203] pushcons 44 ............................. <EMPTY>
+  [205] setlocal 2 .............................. tDomainAndTld = EMPTY
+  [207] getparam 1 .............................. <tURL>
+  [209] pushsymb 312 ............................ <#item>
+  [212] pusharglist 2 ........................... <tURL, #item>
+  [214] objcall 23 .............................. <tURL.item.count>
+  [216] pushint8 2 .............................. <2>
+  [218] gt ...................................... <tURL.item.count > 2>
+  [219] jmpifz [315] ............................ if tURL.item.count > 2 then / else
+  [222] getparam 1 .............................. <tURL>
+  [224] pushsymb 312 ............................ <#item>
+  [227] getparam 1 .............................. <tURL>
+  [229] pushsymb 312 ............................ <#item>
+  [232] pusharglist 2 ........................... <tURL, #item>
+  [234] objcall 23 .............................. <tURL.item.count>
+  [236] pushint8 1 .............................. <1>
+  [238] sub ..................................... <tURL.item.count - 1>
+  [239] getparam 1 .............................. <tURL>
+  [241] pushsymb 312 ............................ <#item>
+  [244] pusharglist 2 ........................... <tURL, #item>
+  [246] objcall 23 .............................. <tURL.item.count>
+  [248] pusharglist 4 ........................... <tURL, #item, tURL.item.count - 1, tURL.item.count>
+  [250] objcall 315 ............................. <tURL.item[tURL.item.count - 1..tURL.item.count]>
+  [253] setlocal 3 .............................. tExtTld = tURL.item[tURL.item.count - 1..tURL.item.count]
+  [255] getlocal 3 .............................. <tExtTld>
+  [257] pushcons 75 ............................. <"co.uk">
+  [259] eq ...................................... <tExtTld = "co.uk">
+  [260] getlocal 3 .............................. <tExtTld>
+  [262] pushcons 76 ............................. <"com.br">
+  [264] eq ...................................... <tExtTld = "com.br">
+  [265] or ...................................... <(tExtTld = "co.uk") or (tExtTld = "com.br")>
+  [266] getlocal 3 .............................. <tExtTld>
+  [268] pushcons 77 ............................. <"com.au">
+  [270] eq ...................................... <tExtTld = "com.au">
+  [271] or ...................................... <(tExtTld = "co.uk") or (tExtTld = "com.br") or (tExtTld = "com.au")>
+  [272] jmpifz [279] ............................ if (tExtTld = "co.uk") or (tExtTld = "com.br") or (tExtTld = "com.au") then
+  [275] pushint8 2 .............................. <2>
+  [277] setlocal 1 .............................. tTldItemCount = 2
+  [279] getparam 1 .............................. <tURL>
+  [281] pushsymb 312 ............................ <#item>
+  [284] getparam 1 .............................. <tURL>
+  [286] pushsymb 312 ............................ <#item>
+  [289] pusharglist 2 ........................... <tURL, #item>
+  [291] objcall 23 .............................. <tURL.item.count>
+  [293] getlocal 1 .............................. <tTldItemCount>
+  [295] sub ..................................... <tURL.item.count - tTldItemCount>
+  [296] getparam 1 .............................. <tURL>
+  [298] pushsymb 312 ............................ <#item>
+  [301] pusharglist 2 ........................... <tURL, #item>
+  [303] objcall 23 .............................. <tURL.item.count>
+  [305] pusharglist 4 ........................... <tURL, #item, tURL.item.count - tTldItemCount, tURL.item.count>
+  [307] objcall 315 ............................. <tURL.item[tURL.item.count - tTldItemCount..tURL.item.count]>
+  [310] setlocal 2 .............................. tDomainAndTld = tURL.item[tURL.item.count - tTldItemCount..tURL.item.count]
+  [312] jmp [319]
+  [315] getparam 1 .............................. <tURL>
+  [317] setlocal 2 .............................. tDomainAndTld = tURL
+  [319] getlocal 0 .............................. <tDelim>
+  [321] setmovieprop 311 ........................ the itemDelimiter = tDelim
+  [324] getlocal 2 .............................. <tDomainAndTld>
+  [326] pusharglistnoret 1 ...................... <tDomainAndTld>
+  [328] extcall 26 .............................. return tDomainAndTld
+  [330] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

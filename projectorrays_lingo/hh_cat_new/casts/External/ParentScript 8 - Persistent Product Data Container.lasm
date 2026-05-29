@@ -1,0 +1,323 @@
+property pData, pMemberName, pDataLoaded
+
+on construct me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 491 ............................. pDataLoaded = 0
+  [  4] pusharglist 0 ........................... <[:]>
+  [  6] pushproplist ............................ <[:]>
+  [  7] setprop 492 ............................. pData = [:]
+  [ 10] getprop 492 ............................. <pData>
+  [ 13] pusharglistnoret 1 ...................... <pData>
+  [ 15] objcall 493 ............................. pData.sort()
+  [ 18] pusharglist 0 ........................... <>
+  [ 20] extcall 30 .............................. <getUniqueID()>
+  [ 22] setprop 494 ............................. pMemberName = getUniqueID()
+  [ 25] pushcons 0 .............................. <"productdata.load.url">
+  [ 27] pusharglist 1 ........................... <"productdata.load.url">
+  [ 29] extcall 241 ............................. <variableExists("productdata.load.url")>
+  [ 31] jmpifz [100] ............................ if variableExists("productdata.load.url") then
+  [ 34] pushcons 0 .............................. <"productdata.load.url">
+  [ 36] pusharglist 1 ........................... <"productdata.load.url">
+  [ 38] extcall 22 .............................. <getVariable("productdata.load.url")>
+  [ 40] setlocal 0 .............................. tURL = getVariable("productdata.load.url")
+  [ 42] pusharglist 0 ........................... <>
+  [ 44] extcall 210 ............................. <getSpecialServices()>
+  [ 46] pusharglist 1 ........................... <getSpecialServices()>
+  [ 48] objcall 495 ............................. <getSpecialServices().getSessionHash()>
+  [ 51] setlocal 1 .............................. tHash = getSpecialServices().getSessionHash()
+  [ 53] getlocal 1 .............................. <tHash>
+  [ 55] pushcons 1 .............................. <EMPTY>
+  [ 57] eq ...................................... <tHash = EMPTY>
+  [ 58] jmpifz [ 78] ............................ if tHash = EMPTY then
+  [ 61] pushint32 1000000 ....................... <1000000>
+  [ 66] pusharglist 1 ........................... <1000000>
+  [ 68] extcall 338 ............................. <random(1000000)>
+  [ 71] pusharglist 1 ........................... <random(1000000)>
+  [ 73] extcall 291 ............................. <string(random(1000000))>
+  [ 76] setlocal 1 .............................. tHash = string(random(1000000))
+  [ 78] getlocal 0 .............................. <tURL>
+  [ 80] pushcons 2 .............................. <"%hash%">
+  [ 82] getlocal 1 .............................. <tHash>
+  [ 84] pusharglist 3 ........................... <tURL, "%hash%", tHash>
+  [ 86] extcall 415 ............................. <replaceChunks(tURL, "%hash%", tHash)>
+  [ 89] setlocal 0 .............................. tURL = replaceChunks(tURL, "%hash%", tHash)
+  [ 91] getparam 0 .............................. <me>
+  [ 93] getlocal 0 .............................. <tURL>
+  [ 95] pusharglistnoret 2 ...................... <me, tURL>
+  [ 97] objcall 489 ............................. me.initDownload(tURL)
+  [100] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 492 ............................. pData = [:]
+  [  6] ret
+end
+
+on getProps me, tProductCode
+  [  0] getprop 492 ............................. <pData>
+  [  3] getparam 1 .............................. <tProductCode>
+  [  5] pusharglist 2 ........................... <pData, tProductCode>
+  [  7] objcall 102 ............................. <pData.getaProp(tProductCode)>
+  [  9] pusharglistnoret 1 ...................... <pData.getaProp(tProductCode)>
+  [ 11] extcall 37 .............................. return pData.getaProp(tProductCode)
+  [ 13] ret
+end
+
+on getIsDataDownloaded me
+  [  0] getprop 491 ............................. <pDataLoaded>
+  [  3] pusharglistnoret 1 ...................... <pDataLoaded>
+  [  5] extcall 37 .............................. return pDataLoaded
+  [  7] ret
+end
+
+on initDownload me, tSourceURL
+  [  0] getprop 494 ............................. <pMemberName>
+  [  3] pushsymb 498 ............................ <#field>
+  [  6] pusharglist 2 ........................... <pMemberName, #field>
+  [  8] extcall 497 ............................. <createMember(pMemberName, #field)>
+  [ 11] not ..................................... <not createMember(pMemberName, #field)>
+  [ 12] jmpifz [ 30] ............................ if not createMember(pMemberName, #field) then
+  [ 15] getparam 0 .............................. <me>
+  [ 17] pushcons 3 .............................. <"Could not create member!">
+  [ 19] pushsymb 489 ............................ <#initDownload>
+  [ 22] pusharglist 3 ........................... <me, "Could not create member!", #initDownload>
+  [ 24] extcall 46 .............................. <error(me, "Could not create member!", #initDownload)>
+  [ 26] pusharglistnoret 1 ...................... <error(me, "Could not create member!", #initDownload)>
+  [ 28] extcall 37 .............................. return error(me, "Could not create member!", #initDownload)
+  [ 30] getparam 1 .............................. <tSourceURL>
+  [ 32] getprop 494 ............................. <pMemberName>
+  [ 35] pushsymb 498 ............................ <#field>
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] pusharglist 4 ........................... <tSourceURL, pMemberName, #field, 1>
+  [ 42] extcall 475 ............................. <queueDownload(tSourceURL, pMemberName, #field, 1)>
+  [ 45] setlocal 0 .............................. tMemNum = queueDownload(tSourceURL, pMemberName, #field, 1)
+  [ 47] getlocal 0 .............................. <tMemNum>
+  [ 49] pushsymb 456 ............................ <#downloadCallback>
+  [ 52] getparam 0 .............................. <me>
+  [ 54] pusharglist 1 ........................... <me>
+  [ 56] objcall 54 .............................. <me.getID()>
+  [ 58] getlocal 0 .............................. <tMemNum>
+  [ 60] pusharglistnoret 4 ...................... <tMemNum, #downloadCallback, me.getID(), tMemNum>
+  [ 62] extcall 476 ............................. registerDownloadCallback(tMemNum, #downloadCallback, me.getID(), tMemNum)
+  [ 65] ret
+end
+
+on downloadCallback me, tParams, tSuccess
+  [  0] getparam 2 .............................. <tSuccess>
+  [  2] jmpifz [ 70] ............................ if tSuccess then / else
+  [  5] pusharglist 0 ........................... <[:]>
+  [  7] pushproplist ............................ <[:]>
+  [  8] setprop 492 ............................. pData = [:]
+  [ 11] getparam 1 .............................. <tParams>
+  [ 13] pusharglist 1 ........................... <tParams>
+  [ 15] extcall 255 ............................. <member(tParams)>
+  [ 17] setlocal 0 .............................. tmember = member(tParams)
+  [ 19] pushsymb 255 ............................ <#member>
+  [ 21] getlocal 0 .............................. <tmember>
+  [ 23] pushsymb 499 ............................ <#start>
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] pushsymb 48 ............................. <#count>
+  [ 30] pushint8 2 .............................. <2>
+  [ 32] pusharglist 6 ........................... <[#member: tmember, #start: 1, #count: 2]>
+  [ 34] pushproplist ............................ <[#member: tmember, #start: 1, #count: 2]>
+  [ 35] setlocal 1 .............................. tNewArgument = [#member: tmember, #start: 1, #count: 2]
+  [ 37] pusharglist 0 ........................... <>
+  [ 39] extcall 30 .............................. <getUniqueID()>
+  [ 41] pushint8 10 ............................. <10>
+  [ 43] pushsymb 490 ............................ <#parseCallback>
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pusharglist 1 ........................... <me>
+  [ 50] objcall 54 .............................. <me.getID()>
+  [ 52] getlocal 1 .............................. <tNewArgument>
+  [ 54] pushint8 1 .............................. <1>
+  [ 56] pusharglistnoret 6 ...................... <getUniqueID(), 10, #parseCallback, me.getID(), tNewArgument, 1>
+  [ 58] extcall 53 .............................. createTimeout(getUniqueID(), 10, #parseCallback, me.getID(), tNewArgument, 1)
+  [ 60] pushsymb 500 ............................ <#productDataReceived>
+  [ 63] pusharglistnoret 1 ...................... <#productDataReceived>
+  [ 65] extcall 220 ............................. executeMessage(#productDataReceived)
+  [ 67] jmp [ 99]
+  [ 70] pushcons 4 .............................. <"error">
+  [ 72] pushcons 5 .............................. <"productdata">
+  [ 74] pusharglist 2 ........................... <["error": "productdata"]>
+  [ 76] pushproplist ............................ <["error": "productdata"]>
+  [ 77] pusharglistnoret 1 ...................... <["error": "productdata"]>
+  [ 79] extcall 501 ............................. fatalError(["error": "productdata"])
+  [ 82] getparam 0 .............................. <me>
+  [ 84] pushcons 6 .............................. <"Failure while loading productdata">
+  [ 86] pushsymb 456 ............................ <#downloadCallback>
+  [ 89] pushsymb 235 ............................ <#critical>
+  [ 91] pusharglist 4 ........................... <me, "Failure while loading productdata", #downloadCallback, #critical>
+  [ 93] extcall 46 .............................. <error(me, "Failure while loading productdata", #downloadCallback, #critical)>
+  [ 95] pusharglistnoret 1 ...................... <error(me, "Failure while loading productdata", #downloadCallback, #critical)>
+  [ 97] extcall 37 .............................. return error(me, "Failure while loading productdata", #downloadCallback, #critical)
+  [ 99] ret
+end
+
+on parseCallback me, tArgument
+  [  0] getparam 1 .............................. <tArgument>
+  [  2] pushsymb 255 ............................ <#member>
+  [  4] pusharglist 2 ........................... <tArgument, #member>
+  [  6] objcall 41 .............................. <tArgument[#member]>
+  [  8] setlocal 0 .............................. tmember = tArgument[#member]
+  [ 10] getparam 1 .............................. <tArgument>
+  [ 12] pushsymb 499 ............................ <#start>
+  [ 15] pusharglist 2 ........................... <tArgument, #start>
+  [ 17] objcall 41 .............................. <tArgument[#start]>
+  [ 19] setlocal 1 .............................. tStartingLine = tArgument[#start]
+  [ 21] getparam 1 .............................. <tArgument>
+  [ 23] pushsymb 48 ............................. <#count>
+  [ 25] pusharglist 2 ........................... <tArgument, #count>
+  [ 27] objcall 41 .............................. <tArgument[#count]>
+  [ 29] setlocal 2 .............................. tLineCount = tArgument[#count]
+  [ 31] getlocal 1 .............................. <tStartingLine>
+  [ 33] getlocal 2 .............................. <tLineCount>
+  [ 35] add ..................................... <tStartingLine + tLineCount>
+  [ 36] getlocal 0 .............................. <tmember>
+  [ 38] getchainedprop 505 ...................... <tmember.text>
+  [ 41] pushsymb 506 ............................ <#line>
+  [ 44] pusharglist 2 ........................... <tmember.text, #line>
+  [ 46] objcall 48 .............................. <tmember.text.line.count>
+  [ 48] gt ...................................... <(tStartingLine + tLineCount) > tmember.text.line.count>
+  [ 49] jmpifz [ 69] ............................ if (tStartingLine + tLineCount) > tmember.text.line.count then
+  [ 52] getlocal 0 .............................. <tmember>
+  [ 54] getchainedprop 505 ...................... <tmember.text>
+  [ 57] pushsymb 506 ............................ <#line>
+  [ 60] pusharglist 2 ........................... <tmember.text, #line>
+  [ 62] objcall 48 .............................. <tmember.text.line.count>
+  [ 64] getlocal 1 .............................. <tStartingLine>
+  [ 66] sub ..................................... <tmember.text.line.count - tStartingLine>
+  [ 67] setlocal 2 .............................. tLineCount = tmember.text.line.count - tStartingLine
+  [ 69] getlocal 1 .............................. <tStartingLine>
+  [ 71] setlocal 3
+  [ 73] getlocal 3
+  [ 75] getlocal 1 .............................. <tStartingLine>
+  [ 77] getlocal 2 .............................. <tLineCount>
+  [ 79] add ..................................... <tStartingLine + tLineCount>
+  [ 80] lteq
+  [ 81] jmpifz [268] ............................ repeat with l = tStartingLine to tStartingLine + tLineCount
+  [ 84] getlocal 0 .............................. <tmember>
+  [ 86] getchainedprop 505 ...................... <tmember.text>
+  [ 89] pushsymb 506 ............................ <#line>
+  [ 92] getlocal 3 .............................. <l>
+  [ 94] pusharglist 3 ........................... <tmember.text, #line, l>
+  [ 96] objcall 123 ............................. <tmember.text.line[l]>
+  [ 98] pusharglist 1 ........................... <tmember.text.line[l]>
+  [100] extcall 266 ............................. <value(tmember.text.line[l])>
+  [103] setlocal 4 .............................. tVal = value(tmember.text.line[l])
+  [105] getlocal 4 .............................. <tVal>
+  [107] pusharglist 1 ........................... <tVal>
+  [109] extcall 43 .............................. <ilk(tVal)>
+  [111] pushsymb 507 ............................ <#list>
+  [114] eq ...................................... <ilk(tVal) = #list>
+  [115] jmpifz [259] ............................ if ilk(tVal) = #list then
+  [118] getlocal 4 .............................. <tVal>
+  [120] peek 0
+  [122] pusharglist 1
+  [124] extcall 48
+  [126] pushint8 1
+  [128] peek 0
+  [130] peek 2
+  [132] lteq
+  [133] jmpifz [257] ............................ repeat with tItem in tVal
+  [136] peek 2
+  [138] peek 1
+  [140] pusharglist 2
+  [142] extcall 41
+  [144] setlocal 5
+  [146] pusharglist 0 ........................... <[:]>
+  [148] pushproplist ............................ <[:]>
+  [149] setlocal 6 .............................. tdata = [:]
+  [151] getlocal 6 .............................. <tdata>
+  [153] pushsymb 508 ............................ <#code>
+  [156] getlocal 5 .............................. <tItem>
+  [158] pushint8 1 .............................. <1>
+  [160] pusharglist 2 ........................... <tItem, 1>
+  [162] objcall 41 .............................. <tItem[1]>
+  [164] pusharglistnoret 3 ...................... <tdata, #code, tItem[1]>
+  [166] objcall 254 ............................. tdata[#code] = tItem[1]
+  [168] getlocal 6 .............................. <tdata>
+  [170] pushsymb 269 ............................ <#name>
+  [173] getlocal 5 .............................. <tItem>
+  [175] pushint8 2 .............................. <2>
+  [177] pusharglist 2 ........................... <tItem, 2>
+  [179] objcall 41 .............................. <tItem[2]>
+  [181] pusharglist 1 ........................... <tItem[2]>
+  [183] extcall 509 ............................. <decodeUTF8(tItem[2])>
+  [186] pusharglistnoret 3 ...................... <tdata, #name, decodeUTF8(tItem[2])>
+  [188] objcall 254 ............................. tdata[#name] = decodeUTF8(tItem[2])
+  [190] getlocal 6 .............................. <tdata>
+  [192] pushsymb 510 ............................ <#description>
+  [195] getlocal 5 .............................. <tItem>
+  [197] pushint8 3 .............................. <3>
+  [199] pusharglist 2 ........................... <tItem, 3>
+  [201] objcall 41 .............................. <tItem[3]>
+  [203] pusharglist 1 ........................... <tItem[3]>
+  [205] extcall 509 ............................. <decodeUTF8(tItem[3])>
+  [208] pusharglistnoret 3 ...................... <tdata, #description, decodeUTF8(tItem[3])>
+  [210] objcall 254 ............................. tdata[#description] = decodeUTF8(tItem[3])
+  [212] getlocal 6 .............................. <tdata>
+  [214] pushsymb 511 ............................ <#specialText>
+  [217] getlocal 5 .............................. <tItem>
+  [219] pushint8 4 .............................. <4>
+  [221] pusharglist 2 ........................... <tItem, 4>
+  [223] objcall 41 .............................. <tItem[4]>
+  [225] pusharglist 1 ........................... <tItem[4]>
+  [227] extcall 509 ............................. <decodeUTF8(tItem[4])>
+  [230] pusharglistnoret 3 ...................... <tdata, #specialText, decodeUTF8(tItem[4])>
+  [232] objcall 254 ............................. tdata[#specialText] = decodeUTF8(tItem[4])
+  [234] getprop 492 ............................. <pData>
+  [237] getlocal 5 .............................. <tItem>
+  [239] pushint8 1 .............................. <1>
+  [241] pusharglist 2 ........................... <tItem, 1>
+  [243] objcall 41 .............................. <tItem[1]>
+  [245] getlocal 6 .............................. <tdata>
+  [247] pusharglistnoret 3 ...................... <pData, tItem[1], tdata>
+  [249] objcall 321 ............................. pData.setaProp(tItem[1], tdata)
+  [252] pushint8 1
+  [254] add
+  [255] endrepeat [128]
+  [257] pop 3
+  [259] pushint8 1
+  [261] getlocal 3
+  [263] add
+  [264] setlocal 3
+  [266] endrepeat [ 73]
+  [268] pushsymb 255 ............................ <#member>
+  [270] getlocal 0 .............................. <tmember>
+  [272] pushsymb 499 ............................ <#start>
+  [275] getlocal 1 .............................. <tStartingLine>
+  [277] getlocal 2 .............................. <tLineCount>
+  [279] add ..................................... <tStartingLine + tLineCount>
+  [280] pushsymb 48 ............................. <#count>
+  [282] getlocal 2 .............................. <tLineCount>
+  [284] pusharglist 6 ........................... <[#member: tmember, #start: tStartingLine + tLineCount, #count: tLineCount]>
+  [286] pushproplist ............................ <[#member: tmember, #start: tStartingLine + tLineCount, #count: tLineCount]>
+  [287] setlocal 7 .............................. tNewArgument = [#member: tmember, #start: tStartingLine + tLineCount, #count: tLineCount]
+  [289] getlocal 1 .............................. <tStartingLine>
+  [291] getlocal 2 .............................. <tLineCount>
+  [293] add ..................................... <tStartingLine + tLineCount>
+  [294] getlocal 0 .............................. <tmember>
+  [296] getchainedprop 505 ...................... <tmember.text>
+  [299] pushsymb 506 ............................ <#line>
+  [302] pusharglist 2 ........................... <tmember.text, #line>
+  [304] objcall 48 .............................. <tmember.text.line.count>
+  [306] gteq .................................... <(tStartingLine + tLineCount) >= tmember.text.line.count>
+  [307] jmpifz [318] ............................ if (tStartingLine + tLineCount) >= tmember.text.line.count then / else
+  [310] pushint8 1 .............................. <1>
+  [312] setprop 491 ............................. pDataLoaded = 1
+  [315] jmp [342]
+  [318] pusharglist 0 ........................... <>
+  [320] extcall 30 .............................. <getUniqueID()>
+  [322] pushint16 333 ........................... <333>
+  [325] pushsymb 490 ............................ <#parseCallback>
+  [328] getparam 0 .............................. <me>
+  [330] pusharglist 1 ........................... <me>
+  [332] objcall 54 .............................. <me.getID()>
+  [334] getlocal 7 .............................. <tNewArgument>
+  [336] pushint8 1 .............................. <1>
+  [338] pusharglistnoret 6 ...................... <getUniqueID(), 333, #parseCallback, me.getID(), tNewArgument, 1>
+  [340] extcall 53 .............................. createTimeout(getUniqueID(), 333, #parseCallback, me.getID(), tNewArgument, 1)
+  [342] ret
+end

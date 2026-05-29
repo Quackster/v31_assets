@@ -1,0 +1,358 @@
+property pRoomObject, pMaxBallcount
+
+on construct me
+  [  0] pushcons 0 .............................. <"snowwar.object_snowball_machine.maximum_ballcount">
+  [  2] pushint8 5 .............................. <5>
+  [  4] pusharglist 2 ........................... <"snowwar.object_snowball_machine.maximum_ballcount", 5>
+  [  6] extcall 23 .............................. <getIntVariable("snowwar.object_snowball_machine.maximum_ballcount", 5)>
+  [  8] setprop 813 ............................. pMaxBallcount = getIntVariable("snowwar.object_snowball_machine.maximum_ballcount", 5)
+  [ 11] pushint8 1 .............................. <1>
+  [ 13] pusharglistnoret 1 ...................... <1>
+  [ 15] extcall 24 .............................. return 1
+  [ 17] ret ..................................... exit
+  [ 18] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] pusharglist 1 ........................... <me.getGameSystem()>
+  [  8] objcall 31 .............................. <me.getGameSystem().getWorld()>
+  [ 10] setlocal 0 .............................. tWorld = me.getGameSystem().getWorld()
+  [ 12] getlocal 0 .............................. <tWorld>
+  [ 14] pushzero ................................ <0>
+  [ 15] nteq .................................... <tWorld <> 0>
+  [ 16] jmpifz [ 31] ............................ if tWorld <> 0 then
+  [ 19] getlocal 0 .............................. <tWorld>
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pusharglist 1 ........................... <me>
+  [ 25] objcall 32 .............................. <me.getObjectId()>
+  [ 27] pusharglistnoret 2 ...................... <tWorld, me.getObjectId()>
+  [ 29] objcall 33 .............................. tWorld.clearObjectFromTileSpace(me.getObjectId())
+  [ 31] getparam 0 .............................. <me>
+  [ 33] pusharglistnoret 1 ...................... <me>
+  [ 35] objcall 18 .............................. me.removeRoomObject()
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] pusharglistnoret 1 ...................... <1>
+  [ 41] extcall 24 .............................. return 1
+  [ 43] ret ..................................... exit
+  [ 44] ret
+end
+
+on define me, tdata
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] getparam 1 .............................. <tdata>
+  [  8] pushsymb 38 ............................. <#objectDataStruct>
+  [ 10] pusharglist 2 ........................... <tdata, #objectDataStruct>
+  [ 12] objcall 29 .............................. <tdata[#objectDataStruct]>
+  [ 14] pushsymb 82 ............................. <#x>
+  [ 16] pusharglist 2 ........................... <tdata[#objectDataStruct], #x>
+  [ 18] objcall 29 .............................. <tdata[#objectDataStruct][#x]>
+  [ 20] getparam 1 .............................. <tdata>
+  [ 22] pushsymb 38 ............................. <#objectDataStruct>
+  [ 24] pusharglist 2 ........................... <tdata, #objectDataStruct>
+  [ 26] objcall 29 .............................. <tdata[#objectDataStruct]>
+  [ 28] pushsymb 83 ............................. <#y>
+  [ 30] pusharglist 2 ........................... <tdata[#objectDataStruct], #y>
+  [ 32] objcall 29 .............................. <tdata[#objectDataStruct][#y]>
+  [ 34] pusharglist 3 ........................... <me.getGameSystem(), tdata[#objectDataStruct][#x], tdata[#objectDataStruct][#y]>
+  [ 36] objcall 814 ............................. <me.getGameSystem().convertworldtotilecoordinate(tdata[#objectDataStruct][#x], tdata[#objectDataStruct][#y])>
+  [ 39] setlocal 0 .............................. tTileLoc = me.getGameSystem().convertworldtotilecoordinate(tdata[#objectDataStruct][#x], tdata[#objectDataStruct][#y])
+  [ 41] getlocal 0 .............................. <tTileLoc>
+  [ 43] pushzero ................................ <0>
+  [ 44] eq ...................................... <tTileLoc = 0>
+  [ 45] jmpifz [ 74] ............................ if tTileLoc = 0 then
+  [ 48] getparam 0 .............................. <me>
+  [ 50] pushcons 1 .............................. <"Invalid location, tile not found!">
+  [ 52] pushcons 2 .............................. <"\\r">
+  [ 54] joinstr ................................. <"Invalid location, tile not found!" & "\\r">
+  [ 55] getparam 1 .............................. <tdata>
+  [ 57] pushsymb 38 ............................. <#objectDataStruct>
+  [ 59] pusharglist 2 ........................... <tdata, #objectDataStruct>
+  [ 61] objcall 29 .............................. <tdata[#objectDataStruct]>
+  [ 63] joinstr ................................. <"Invalid location, tile not found!" & "\\r" & tdata[#objectDataStruct]>
+  [ 64] pushsymb 17 ............................. <#createRoomObject>
+  [ 66] pusharglist 3 ........................... <me, "Invalid location, tile not found!" & "\\r" & tdata[#objectDataStruct], #createRoomObject>
+  [ 68] extcall 122 ............................. <error(me, "Invalid location, tile not found!" & "\\r" & tdata[#objectDataStruct], #createRoomObject)>
+  [ 70] pusharglistnoret 1 ...................... <error(me, "Invalid location, tile not found!" & "\\r" & tdata[#objectDataStruct], #createRoomObject)>
+  [ 72] extcall 24 .............................. return error(me, "Invalid location, tile not found!" & "\\r" & tdata[#objectDataStruct], #createRoomObject)
+  [ 74] getparam 1 .............................. <tdata>
+  [ 76] pushsymb 72 ............................. <#tile_x>
+  [ 78] getlocal 0 .............................. <tTileLoc>
+  [ 80] pushsymb 82 ............................. <#x>
+  [ 82] pusharglist 2 ........................... <tTileLoc, #x>
+  [ 84] objcall 29 .............................. <tTileLoc[#x]>
+  [ 86] pusharglistnoret 3 ...................... <tdata, #tile_x, tTileLoc[#x]>
+  [ 88] objcall 435 ............................. tdata.setaProp(#tile_x, tTileLoc[#x])
+  [ 91] getparam 1 .............................. <tdata>
+  [ 93] pushsymb 73 ............................. <#tile_y>
+  [ 95] getlocal 0 .............................. <tTileLoc>
+  [ 97] pushsymb 83 ............................. <#y>
+  [ 99] pusharglist 2 ........................... <tTileLoc, #y>
+  [101] objcall 29 .............................. <tTileLoc[#y]>
+  [103] pusharglistnoret 3 ...................... <tdata, #tile_y, tTileLoc[#y]>
+  [105] objcall 435 ............................. tdata.setaProp(#tile_y, tTileLoc[#y])
+  [108] getparam 0 .............................. <me>
+  [110] pushsymb 72 ............................. <#tile_x>
+  [112] getlocal 0 .............................. <tTileLoc>
+  [114] pushsymb 82 ............................. <#x>
+  [116] pusharglist 2 ........................... <tTileLoc, #x>
+  [118] objcall 29 .............................. <tTileLoc[#x]>
+  [120] pusharglistnoret 3 ...................... <me, #tile_x, tTileLoc[#x]>
+  [122] objcall 37 .............................. me.setGameObjectProperty(#tile_x, tTileLoc[#x])
+  [124] getparam 0 .............................. <me>
+  [126] pushsymb 73 ............................. <#tile_y>
+  [128] getlocal 0 .............................. <tTileLoc>
+  [130] pushsymb 83 ............................. <#y>
+  [132] pusharglist 2 ........................... <tTileLoc, #y>
+  [134] objcall 29 .............................. <tTileLoc[#y]>
+  [136] pusharglistnoret 3 ...................... <me, #tile_y, tTileLoc[#y]>
+  [138] objcall 37 .............................. me.setGameObjectProperty(#tile_y, tTileLoc[#y])
+  [140] getparam 0 .............................. <me>
+  [142] pusharglistnoret 1 ...................... <me>
+  [144] objcall 6 ............................... me.reserveSpaceForObject()
+  [146] getparam 0 .............................. <me>
+  [148] getparam 1 .............................. <tdata>
+  [150] pusharglist 2 ........................... <me, tdata>
+  [152] objcall 17 .............................. <me.createRoomObject(tdata)>
+  [154] pusharglistnoret 1 ...................... <me.createRoomObject(tdata)>
+  [156] extcall 24 .............................. return me.createRoomObject(tdata)
+  [158] ret ..................................... exit
+  [159] ret
+end
+
+on executeGameObjectEvent me, tEvent, tdata
+  [  0] getparam 1 .............................. <tEvent>
+  [  2] pushsymb 537 ............................ <#add_snowball>
+  [  5] eq ...................................... <tEvent = #add_snowball>
+  [  6] jmpifz [ 43] ............................ if tEvent = #add_snowball then / else
+  [  9] getparam 0 .............................. <me>
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pusharglist 1 ........................... <me>
+  [ 15] objcall 809 ............................. <me.getBallCount()>
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] add ..................................... <me.getBallCount() + 1>
+  [ 21] pusharglist 2 ........................... <me, me.getBallCount() + 1>
+  [ 23] objcall 810 ............................. <me.setBallCount(me.getBallCount() + 1)>
+  [ 26] jmpifz [ 40] ............................ if me.setBallCount(me.getBallCount() + 1) then
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pusharglist 1 ........................... <me>
+  [ 33] objcall 811 ............................. <me.renderBallCreation()>
+  [ 36] pusharglistnoret 1 ...................... <me.renderBallCreation()>
+  [ 38] extcall 24 .............................. return me.renderBallCreation()
+  [ 40] jmp [ 83]
+  [ 43] getparam 1 .............................. <tEvent>
+  [ 45] pushsymb 579 ............................ <#remove_snowball>
+  [ 48] eq ...................................... <tEvent = #remove_snowball>
+  [ 49] jmpifz [ 83] ............................ if tEvent = #remove_snowball then
+  [ 52] getparam 0 .............................. <me>
+  [ 54] getparam 0 .............................. <me>
+  [ 56] pusharglist 1 ........................... <me>
+  [ 58] objcall 809 ............................. <me.getBallCount()>
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] sub ..................................... <me.getBallCount() - 1>
+  [ 64] pusharglist 2 ........................... <me, me.getBallCount() - 1>
+  [ 66] objcall 810 ............................. <me.setBallCount(me.getBallCount() - 1)>
+  [ 69] jmpifz [ 83] ............................ if me.setBallCount(me.getBallCount() - 1) then
+  [ 72] getparam 0 .............................. <me>
+  [ 74] pusharglist 1 ........................... <me>
+  [ 76] objcall 812 ............................. <me.renderBallCount()>
+  [ 79] pusharglistnoret 1 ...................... <me.renderBallCount()>
+  [ 81] extcall 24 .............................. return me.renderBallCount()
+  [ 83] pushzero ................................ <0>
+  [ 84] pusharglistnoret 1 ...................... <0>
+  [ 86] extcall 24 .............................. return 0
+  [ 88] ret ..................................... exit
+  [ 89] ret
+end
+
+on getBallCount me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 57 ............................. <#pGameObjectSyncValues>
+  [  4] pushsymb 62 ............................. <#snowball_count>
+  [  6] pusharglist 3 ........................... <me, #pGameObjectSyncValues, #snowball_count>
+  [  8] objcall 59 .............................. <me.pGameObjectSyncValues[#snowball_count]>
+  [ 10] pusharglistnoret 1 ...................... <me.pGameObjectSyncValues[#snowball_count]>
+  [ 12] extcall 24 .............................. return me.pGameObjectSyncValues[#snowball_count]
+  [ 14] ret ..................................... exit
+  [ 15] ret
+end
+
+on setBallCount me, tValue
+  [  0] getparam 1 .............................. <tValue>
+  [  2] pushzero ................................ <0>
+  [  3] lt ...................................... <tValue < 0>
+  [  4] jmpifz [ 12] ............................ if tValue < 0 then
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 24 .............................. return 0
+  [ 12] getparam 1 .............................. <tValue>
+  [ 14] getprop 813 ............................. <pMaxBallcount>
+  [ 17] gt ...................................... <tValue > pMaxBallcount>
+  [ 18] jmpifz [ 26] ............................ if tValue > pMaxBallcount then
+  [ 21] pushzero ................................ <0>
+  [ 22] pusharglistnoret 1 ...................... <0>
+  [ 24] extcall 24 .............................. return 0
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pushsymb 62 ............................. <#snowball_count>
+  [ 30] getparam 1 .............................. <tValue>
+  [ 32] pusharglist 3 ........................... <me, #snowball_count, tValue>
+  [ 34] objcall 97 .............................. <me.setGameObjectSyncProperty(#snowball_count, tValue)>
+  [ 36] pusharglistnoret 1 ...................... <me.setGameObjectSyncProperty(#snowball_count, tValue)>
+  [ 38] extcall 24 .............................. return me.setGameObjectSyncProperty(#snowball_count, tValue)
+  [ 40] ret ..................................... exit
+  [ 41] ret
+end
+
+on renderBallCreation me
+  [  0] getprop 121 ............................. <pRoomObject>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <pRoomObject = 0>
+  [  4] jmpifz [ 12] ............................ if pRoomObject = 0 then
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 24 .............................. return 0
+  [ 12] getprop 121 ............................. <pRoomObject>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 1 ........................... <me>
+  [ 18] objcall 809 ............................. <me.getBallCount()>
+  [ 21] pusharglist 2 ........................... <pRoomObject, me.getBallCount()>
+  [ 23] objcall 816 ............................. <pRoomObject.animate(me.getBallCount())>
+  [ 26] pusharglistnoret 1 ...................... <pRoomObject.animate(me.getBallCount())>
+  [ 28] extcall 24 .............................. return pRoomObject.animate(me.getBallCount())
+  [ 30] ret ..................................... exit
+  [ 31] ret
+end
+
+on renderBallCount me
+  [  0] getprop 121 ............................. <pRoomObject>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <pRoomObject = 0>
+  [  4] jmpifz [ 12] ............................ if pRoomObject = 0 then
+  [  7] pushzero ................................ <0>
+  [  8] pusharglistnoret 1 ...................... <0>
+  [ 10] extcall 24 .............................. return 0
+  [ 12] getprop 121 ............................. <pRoomObject>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 1 ........................... <me>
+  [ 18] objcall 809 ............................. <me.getBallCount()>
+  [ 21] pusharglist 2 ........................... <pRoomObject, me.getBallCount()>
+  [ 23] objcall 284 ............................. <pRoomObject.render(me.getBallCount())>
+  [ 26] pusharglistnoret 1 ...................... <pRoomObject.render(me.getBallCount())>
+  [ 28] extcall 24 .............................. return pRoomObject.render(me.getBallCount())
+  [ 30] ret ..................................... exit
+  [ 31] ret
+end
+
+on createRoomObject me, tDataStruct
+  [  0] pushsymb 204 ............................ <#temp>
+  [  2] pushcons 3 .............................. <"snowwar.object_snowball_machine.roomobject.wrapper.class">
+  [  4] pusharglist 1 ........................... <"snowwar.object_snowball_machine.roomobject.wrapper.class">
+  [  6] extcall 220 ............................. <getClassVariable("snowwar.object_snowball_machine.roomobject.wrapper.class")>
+  [  8] pusharglist 2 ........................... <#temp, getClassVariable("snowwar.object_snowball_machine.roomobject.wrapper.class")>
+  [ 10] extcall 203 ............................. <createObject(#temp, getClassVariable("snowwar.object_snowball_machine.roomobject.wrapper.class"))>
+  [ 12] setprop 121 ............................. pRoomObject = createObject(#temp, getClassVariable("snowwar.object_snowball_machine.roomobject.wrapper.class"))
+  [ 14] getprop 121 ............................. <pRoomObject>
+  [ 16] pushzero ................................ <0>
+  [ 17] eq ...................................... <pRoomObject = 0>
+  [ 18] jmpifz [ 35] ............................ if pRoomObject = 0 then
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pushcons 4 .............................. <"Cannot create roomobject wrapper for human!">
+  [ 25] pushsymb 17 ............................. <#createRoomObject>
+  [ 27] pusharglist 3 ........................... <me, "Cannot create roomobject wrapper for human!", #createRoomObject>
+  [ 29] extcall 122 ............................. <error(me, "Cannot create roomobject wrapper for human!", #createRoomObject)>
+  [ 31] pusharglistnoret 1 ...................... <error(me, "Cannot create roomobject wrapper for human!", #createRoomObject)>
+  [ 33] extcall 24 .............................. return error(me, "Cannot create roomobject wrapper for human!", #createRoomObject)
+  [ 35] getprop 121 ............................. <pRoomObject>
+  [ 37] getparam 1 .............................. <tDataStruct>
+  [ 39] pusharglistnoret 2 ...................... <pRoomObject, tDataStruct>
+  [ 41] objcall 2 ............................... pRoomObject.define(tDataStruct)
+  [ 43] getprop 121 ............................. <pRoomObject>
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pusharglist 1 ........................... <me>
+  [ 49] objcall 809 ............................. <me.getBallCount()>
+  [ 52] pusharglistnoret 2 ...................... <pRoomObject, me.getBallCount()>
+  [ 54] objcall 284 ............................. pRoomObject.render(me.getBallCount())
+  [ 57] pushint8 1 .............................. <1>
+  [ 59] pusharglistnoret 1 ...................... <1>
+  [ 61] extcall 24 .............................. return 1
+  [ 63] ret ..................................... exit
+  [ 64] ret
+end
+
+on removeRoomObject me
+  [  0] getprop 121 ............................. <pRoomObject>
+  [  2] pusharglist 1 ........................... <pRoomObject>
+  [  4] extcall 120 ............................. <objectp(pRoomObject)>
+  [  6] jmpifz [ 15] ............................ if objectp(pRoomObject) then
+  [  9] getprop 121 ............................. <pRoomObject>
+  [ 11] pusharglistnoret 1 ...................... <pRoomObject>
+  [ 13] objcall 1 ............................... pRoomObject.deconstruct()
+  [ 15] pushzero ................................ <0>
+  [ 16] setprop 121 ............................. pRoomObject = 0
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pusharglistnoret 1 ...................... <1>
+  [ 22] extcall 24 .............................. return 1
+  [ 24] ret ..................................... exit
+  [ 25] ret
+end
+
+on reserveSpaceForObject me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] pusharglist 1 ........................... <me.getGameSystem()>
+  [  8] objcall 31 .............................. <me.getGameSystem().getWorld()>
+  [ 10] setlocal 0 .............................. tWorld = me.getGameSystem().getWorld()
+  [ 12] getlocal 0 .............................. <tWorld>
+  [ 14] pushzero ................................ <0>
+  [ 15] eq ...................................... <tWorld = 0>
+  [ 16] jmpifz [ 24] ............................ if tWorld = 0 then
+  [ 19] pushzero ................................ <0>
+  [ 20] pusharglistnoret 1 ...................... <0>
+  [ 22] extcall 24 .............................. return 0
+  [ 24] getlocal 0 .............................. <tWorld>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pusharglist 1 ........................... <me>
+  [ 30] objcall 32 .............................. <me.getObjectId()>
+  [ 32] pusharglistnoret 2 ...................... <tWorld, me.getObjectId()>
+  [ 34] objcall 33 .............................. tWorld.clearObjectFromTileSpace(me.getObjectId())
+  [ 36] getlocal 0 .............................. <tWorld>
+  [ 38] getparam 0 .............................. <me>
+  [ 40] pushsymb 72 ............................. <#tile_x>
+  [ 42] pusharglist 2 ........................... <me, #tile_x>
+  [ 44] objcall 49 .............................. <me.getGameObjectProperty(#tile_x)>
+  [ 46] getparam 0 .............................. <me>
+  [ 48] pushsymb 73 ............................. <#tile_y>
+  [ 50] pusharglist 2 ........................... <me, #tile_y>
+  [ 52] objcall 49 .............................. <me.getGameObjectProperty(#tile_y)>
+  [ 54] getparam 0 .............................. <me>
+  [ 56] pusharglist 1 ........................... <me>
+  [ 58] objcall 32 .............................. <me.getObjectId()>
+  [ 60] getparam 0 .............................. <me>
+  [ 62] pushsymb 48 ............................. <#gameobject_height>
+  [ 64] pusharglist 2 ........................... <me, #gameobject_height>
+  [ 66] objcall 49 .............................. <me.getGameObjectProperty(#gameobject_height)>
+  [ 68] pusharglist 5 ........................... <tWorld, me.getGameObjectProperty(#tile_x), me.getGameObjectProperty(#tile_y), me.getObjectId(), me.getGameObjectProperty(#gameobject_height)>
+  [ 70] objcall 139 ............................. <tWorld.reserveTileForObject(me.getGameObjectProperty(#tile_x), me.getGameObjectProperty(#tile_y), me.getObjectId(), me.getGameObjectProperty(#gameobject_height))>
+  [ 72] not ..................................... <not tWorld.reserveTileForObject(me.getGameObjectProperty(#tile_x), me.getGameObjectProperty(#tile_y), me.getObjectId(), me.getGameObjectProperty(#gameobject_height))>
+  [ 73] jmpifz [ 95] ............................ if not tWorld.reserveTileForObject(me.getGameObjectProperty(#tile_x), me.getGameObjectProperty(#tile_y), me.getObjectId(), me.getGameObjectProperty(#gameobject_height)) then
+  [ 76] getparam 0 .............................. <me>
+  [ 78] pushcons 5 .............................. <"Unable to reserve tile for snowballmachine in:">
+  [ 80] getparam 0 .............................. <me>
+  [ 82] getobjprop 57 ........................... <me.pGameObjectSyncValues>
+  [ 84] joinpadstr .............................. <"Unable to reserve tile for snowballmachine in:" && me.pGameObjectSyncValues>
+  [ 85] pushsymb 6 .............................. <#reserveSpaceForObject>
+  [ 87] pusharglist 3 ........................... <me, "Unable to reserve tile for snowballmachine in:" && me.pGameObjectSyncValues, #reserveSpaceForObject>
+  [ 89] extcall 122 ............................. <error(me, "Unable to reserve tile for snowballmachine in:" && me.pGameObjectSyncValues, #reserveSpaceForObject)>
+  [ 91] pusharglistnoret 1 ...................... <error(me, "Unable to reserve tile for snowballmachine in:" && me.pGameObjectSyncValues, #reserveSpaceForObject)>
+  [ 93] extcall 24 .............................. return error(me, "Unable to reserve tile for snowballmachine in:" && me.pGameObjectSyncValues, #reserveSpaceForObject)
+  [ 95] pushint8 1 .............................. <1>
+  [ 97] pusharglistnoret 1 ...................... <1>
+  [ 99] extcall 24 .............................. return 1
+  [101] ret ..................................... exit
+  [102] ret
+end

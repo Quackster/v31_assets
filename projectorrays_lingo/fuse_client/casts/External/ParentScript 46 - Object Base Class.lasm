@@ -1,0 +1,247 @@
+property id, valid, delays
+
+on construct me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 715 ............................. valid = 1
+  [  5] pusharglist 0 ........................... <[:]>
+  [  7] pushproplist ............................ <[:]>
+  [  8] setprop 716 ............................. delays = [:]
+  [ 11] pushint8 1 .............................. <1>
+  [ 13] pusharglistnoret 1 ...................... <1>
+  [ 15] extcall 26 .............................. return 1
+  [ 17] ret
+end
+
+on deconstruct me
+  [  0] getprop 716 ............................. <delays>
+  [  3] pusharglist 1 ........................... <delays>
+  [  5] extcall 23 .............................. <count(delays)>
+  [  7] pushzero ................................ <0>
+  [  8] gt ...................................... <count(delays) > 0>
+  [  9] jmpifz [ 57] ............................ if count(delays) > 0 then
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] setlocal 0
+  [ 16] getlocal 0
+  [ 18] getprop 716 ............................. <delays>
+  [ 21] pusharglist 1 ........................... <delays>
+  [ 23] extcall 23 .............................. <count(delays)>
+  [ 25] lteq
+  [ 26] jmpifz [ 57] ............................ repeat with i = 1 to count(delays)
+  [ 29] getprop 716 ............................. <delays>
+  [ 32] getlocal 0 .............................. <i>
+  [ 34] pusharglist 2 ........................... <delays, i>
+  [ 36] objcall 24 .............................. <delays.getPropAt(i)>
+  [ 38] pusharglist 1 ........................... <delays.getPropAt(i)>
+  [ 40] extcall 719 ............................. <timeout(delays.getPropAt(i))>
+  [ 43] pusharglistnoret 1 ...................... <timeout(delays.getPropAt(i))>
+  [ 45] objcall 702 ............................. timeout(delays.getPropAt(i)).forget()
+  [ 48] pushint8 1
+  [ 50] getlocal 0
+  [ 52] add
+  [ 53] setlocal 0
+  [ 55] endrepeat [ 16]
+  [ 57] pusharglist 0 ........................... <[:]>
+  [ 59] pushproplist ............................ <[:]>
+  [ 60] setprop 716 ............................. delays = [:]
+  [ 63] pushint8 1 .............................. <1>
+  [ 65] pusharglistnoret 1 ...................... <1>
+  [ 67] extcall 26 .............................. return 1
+  [ 69] ret
+end
+
+on setID me, tID
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 35 ........................... <me.id>
+  [  4] pusharglist 1 ........................... <me.id>
+  [  6] extcall 21 .............................. <voidp(me.id)>
+  [  8] jmpifz [ 18] ............................ if voidp(me.id) then / else
+  [ 11] getparam 1 .............................. <tID>
+  [ 13] setprop 35 .............................. id = tID
+  [ 15] jmp [ 45]
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pushcons 0 .............................. <"Attempted to redefine object's ID:">
+  [ 22] pushcons 1 .............................. <RETURN>
+  [ 24] joinstr ................................. <"Attempted to redefine object's ID:" & RETURN>
+  [ 25] getparam 0 .............................. <me>
+  [ 27] getobjprop 35 ........................... <me.id>
+  [ 29] joinstr ................................. <"Attempted to redefine object's ID:" & RETURN & me.id>
+  [ 30] pushcons 2 .............................. <"->">
+  [ 32] joinpadstr .............................. <"Attempted to redefine object's ID:" & RETURN & me.id && "->">
+  [ 33] getparam 1 .............................. <tID>
+  [ 35] joinpadstr .............................. <"Attempted to redefine object's ID:" & RETURN & me.id && "->" && tID>
+  [ 36] pushsymb 3 .............................. <#setID>
+  [ 38] pushsymb 718 ............................ <#minor>
+  [ 41] pusharglistnoret 4 ...................... <me, "Attempted to redefine object's ID:" & RETURN & me.id && "->" && tID, #setID, #minor>
+  [ 43] extcall 40 .............................. error(me, "Attempted to redefine object's ID:" & RETURN & me.id && "->" && tID, #setID, #minor)
+  [ 45] ret
+end
+
+on getID me
+  [  0] getprop 35 .............................. <id>
+  [  2] pusharglistnoret 1 ...................... <id>
+  [  4] extcall 26 .............................. return id
+  [  6] ret
+end
+
+on delay me, tTime, tMethod, tArgument
+  [  0] getparam 1 .............................. <tTime>
+  [  2] pusharglist 1 ........................... <tTime>
+  [  4] extcall 752 ............................. <integerp(tTime)>
+  [  7] not ..................................... <not integerp(tTime)>
+  [  8] jmpifz [ 31] ............................ if not integerp(tTime) then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushcons 3 .............................. <"Integer expected:">
+  [ 15] getparam 1 .............................. <tTime>
+  [ 17] joinpadstr .............................. <"Integer expected:" && tTime>
+  [ 18] pushsymb 595 ............................ <#delay>
+  [ 21] pushsymb 41 ............................. <#major>
+  [ 23] pusharglist 4 ........................... <me, "Integer expected:" && tTime, #delay, #major>
+  [ 25] extcall 40 .............................. <error(me, "Integer expected:" && tTime, #delay, #major)>
+  [ 27] pusharglistnoret 1 ...................... <error(me, "Integer expected:" && tTime, #delay, #major)>
+  [ 29] extcall 26 .............................. return error(me, "Integer expected:" && tTime, #delay, #major)
+  [ 31] getparam 2 .............................. <tMethod>
+  [ 33] pusharglist 1 ........................... <tMethod>
+  [ 35] extcall 48 .............................. <symbolp(tMethod)>
+  [ 37] not ..................................... <not symbolp(tMethod)>
+  [ 38] jmpifz [ 61] ............................ if not symbolp(tMethod) then
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pushcons 4 .............................. <"Symbol expected:">
+  [ 45] getparam 2 .............................. <tMethod>
+  [ 47] joinpadstr .............................. <"Symbol expected:" && tMethod>
+  [ 48] pushsymb 595 ............................ <#delay>
+  [ 51] pushsymb 41 ............................. <#major>
+  [ 53] pusharglist 4 ........................... <me, "Symbol expected:" && tMethod, #delay, #major>
+  [ 55] extcall 40 .............................. <error(me, "Symbol expected:" && tMethod, #delay, #major)>
+  [ 57] pusharglistnoret 1 ...................... <error(me, "Symbol expected:" && tMethod, #delay, #major)>
+  [ 59] extcall 26 .............................. return error(me, "Symbol expected:" && tMethod, #delay, #major)
+  [ 61] pushcons 5 .............................. <"Delay">
+  [ 63] getparam 0 .............................. <me>
+  [ 65] pusharglist 1 ........................... <me>
+  [ 67] objcall 2 ............................... <me.getID()>
+  [ 69] joinpadstr .............................. <"Delay" && me.getID()>
+  [ 70] getmovieprop 720 ........................ <the milliSeconds>
+  [ 73] joinpadstr .............................. <"Delay" && me.getID() && the milliSeconds>
+  [ 74] setlocal 0 .............................. tUniqueId = "Delay" && me.getID() && the milliSeconds
+  [ 76] getlocal 0 .............................. <tUniqueId>
+  [ 78] pusharglist 1 ........................... <tUniqueId>
+  [ 80] extcall 719 ............................. <timeout(tUniqueId)>
+  [ 83] getparam 1 .............................. <tTime>
+  [ 85] pushsymb 1304 ........................... <#executeDelay>
+  [ 88] getparam 0 .............................. <me>
+  [ 90] pusharglistnoret 4 ...................... <timeout(tUniqueId), tTime, #executeDelay, me>
+  [ 92] objcall 129 ............................. timeout(tUniqueId).new(tTime, #executeDelay, me)
+  [ 94] pushsymb 885 ............................ <#method>
+  [ 97] getparam 2 .............................. <tMethod>
+  [ 99] pushsymb 887 ............................ <#argument>
+  [102] getparam 3 .............................. <tArgument>
+  [104] pusharglist 4 ........................... <[#method: tMethod, #argument: tArgument]>
+  [106] pushproplist ............................ <[#method: tMethod, #argument: tArgument]>
+  [107] setlocal 1 .............................. tList = [#method: tMethod, #argument: tArgument]
+  [109] getparam 0 .............................. <me>
+  [111] pushsymb 716 ............................ <#delays>
+  [114] getlocal 0 .............................. <tUniqueId>
+  [116] getlocal 1 .............................. <tList>
+  [118] pusharglistnoret 4 ...................... <me, #delays, tUniqueId, tList>
+  [120] objcall 1044 ............................ me.delays[tUniqueId] = tList
+  [123] getlocal 0 .............................. <tUniqueId>
+  [125] pusharglistnoret 1 ...................... <tUniqueId>
+  [127] extcall 26 .............................. return tUniqueId
+  [129] ret
+end
+
+on Cancel me, tDelayID
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 716 ............................ <#delays>
+  [  5] getparam 1 .............................. <tDelayID>
+  [  7] pusharglist 3 ........................... <me, #delays, tDelayID>
+  [  9] objcall 315 ............................. <me.delays[tDelayID]>
+  [ 12] pusharglist 1 ........................... <me.delays[tDelayID]>
+  [ 14] extcall 21 .............................. <voidp(me.delays[tDelayID])>
+  [ 16] jmpifz [ 24] ............................ if voidp(me.delays[tDelayID]) then
+  [ 19] pushzero ................................ <0>
+  [ 20] pusharglistnoret 1 ...................... <0>
+  [ 22] extcall 26 .............................. return 0
+  [ 24] getparam 1 .............................. <tDelayID>
+  [ 26] pusharglist 1 ........................... <tDelayID>
+  [ 28] extcall 719 ............................. <timeout(tDelayID)>
+  [ 31] pusharglistnoret 1 ...................... <timeout(tDelayID)>
+  [ 33] objcall 702 ............................. timeout(tDelayID).forget()
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getchainedprop 716 ...................... <me.delays>
+  [ 41] getparam 1 .............................. <tDelayID>
+  [ 43] pusharglist 2 ........................... <me.delays, tDelayID>
+  [ 45] objcall 706 ............................. <me.delays.deleteProp(tDelayID)>
+  [ 48] pusharglistnoret 1 ...................... <me.delays.deleteProp(tDelayID)>
+  [ 50] extcall 26 .............................. return me.delays.deleteProp(tDelayID)
+  [ 52] ret
+end
+
+on getRefCount me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglist 1 ........................... <1>
+  [  4] extcall 134 ............................. <param(1)>
+  [  6] pusharglist 1 ........................... <param(1)>
+  [  8] extcall 639 ............................. <string(param(1))>
+  [ 11] pushsymb 314 ............................ <#word>
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglist 1 ........................... <1>
+  [ 18] extcall 134 ............................. <param(1)>
+  [ 20] pusharglist 1 ........................... <param(1)>
+  [ 22] extcall 639 ............................. <string(param(1))>
+  [ 25] pushsymb 314 ............................ <#word>
+  [ 28] pusharglist 2 ........................... <string(param(1)), #word>
+  [ 30] objcall 23 .............................. <string(param(1)).word.count>
+  [ 32] pushint8 1 .............................. <1>
+  [ 34] sub ..................................... <string(param(1)).word.count - 1>
+  [ 35] pusharglist 3 ........................... <string(param(1)), #word, string(param(1)).word.count - 1>
+  [ 37] objcall 315 ............................. <string(param(1)).word[string(param(1)).word.count - 1]>
+  [ 40] pusharglist 1 ........................... <string(param(1)).word[string(param(1)).word.count - 1]>
+  [ 42] extcall 768 ............................. <integer(string(param(1)).word[string(param(1)).word.count - 1])>
+  [ 45] pushint8 3 .............................. <3>
+  [ 47] sub ..................................... <integer(string(param(1)).word[string(param(1)).word.count - 1]) - 3>
+  [ 48] pusharglistnoret 1 ...................... <integer(string(param(1)).word[string(param(1)).word.count - 1]) - 3>
+  [ 50] extcall 26 .............................. return integer(string(param(1)).word[string(param(1)).word.count - 1]) - 3
+  [ 52] ret
+end
+
+on print me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] extcall 690 ............................. put me
+  [  7] ret
+end
+
+on executeDelay me, tTimeout
+  [  0] getparam 1 .............................. <tTimeout>
+  [  2] getobjprop 722 .......................... <tTimeout.name>
+  [  5] setlocal 0 .............................. tID = tTimeout.name
+  [  7] getprop 716 ............................. <delays>
+  [ 10] getlocal 0 .............................. <tID>
+  [ 12] pusharglist 2 ........................... <delays, tID>
+  [ 14] objcall 32 .............................. <delays.getaProp(tID)>
+  [ 16] setlocal 1 .............................. tTask = delays.getaProp(tID)
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getlocal 0 .............................. <tID>
+  [ 22] pusharglistnoret 2 ...................... <me, tID>
+  [ 24] objcall 594 ............................. me.Cancel(tID)
+  [ 27] getlocal 1 .............................. <tTask>
+  [ 29] pushsymb 885 ............................ <#method>
+  [ 32] pusharglist 2 ........................... <tTask, #method>
+  [ 34] objcall 56 .............................. <tTask[#method]>
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getlocal 1 .............................. <tTask>
+  [ 40] pushsymb 887 ............................ <#argument>
+  [ 43] pusharglist 2 ........................... <tTask, #argument>
+  [ 45] objcall 56 .............................. <tTask[#argument]>
+  [ 47] pusharglistnoret 3 ...................... <tTask[#method], me, tTask[#argument]>
+  [ 49] extcall 71 .............................. call(tTask[#method], me, tTask[#argument])
+  [ 51] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

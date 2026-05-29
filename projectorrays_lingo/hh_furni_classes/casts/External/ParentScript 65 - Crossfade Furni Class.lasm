@@ -1,0 +1,364 @@
+property pActiveLayer, pActiveLayerNew, pCounter, pAnimLength, pCrossFadeLength, pBlendSpriteList
+
+on define me, tProps
+  [  0] pushint8 20 ............................. <20>
+  [  2] setprop 792 ............................. pAnimLength = 20
+  [  5] getprop 792 ............................. <pAnimLength>
+  [  8] pushint8 2 .............................. <2>
+  [ 10] div ..................................... <pAnimLength / 2>
+  [ 11] setprop 793 ............................. pCrossFadeLength = pAnimLength / 2
+  [ 14] pushsymb 25 ............................. <#define>
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pusharglist 1 ........................... <[me]>
+  [ 20] pushlist ................................ <[me]>
+  [ 21] getparam 1 .............................. <tProps>
+  [ 23] pusharglist 3 ........................... <#define, [me], tProps>
+  [ 25] extcall 334 ............................. <callAncestor(#define, [me], tProps)>
+  [ 28] setlocal 0 .............................. tRetVal = callAncestor(#define, [me], tProps)
+  [ 30] pusharglist 0 ........................... <[]>
+  [ 32] pushlist ................................ <[]>
+  [ 33] setprop 794 ............................. pBlendSpriteList = []
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] setlocal 1
+  [ 40] getlocal 1
+  [ 42] getparam 0 .............................. <me>
+  [ 44] pushsymb 322 ............................ <#pLayerDataList>
+  [ 47] pusharglist 2 ........................... <me, #pLayerDataList>
+  [ 49] objcall 86 .............................. <me.pLayerDataList.count>
+  [ 51] lteq
+  [ 52] jmpifz [ 92] ............................ repeat with i = 1 to me.pLayerDataList.count
+  [ 55] getparam 0 .............................. <me>
+  [ 57] pushsymb 322 ............................ <#pLayerDataList>
+  [ 60] getlocal 1 .............................. <i>
+  [ 62] pusharglist 3 ........................... <me, #pLayerDataList, i>
+  [ 64] objcall 29 .............................. <me.pLayerDataList[i]>
+  [ 66] getobjprop 86 ........................... <me.pLayerDataList[i].count>
+  [ 68] pushint8 1 .............................. <1>
+  [ 70] gt ...................................... <me.pLayerDataList[i].count > 1>
+  [ 71] jmpifz [ 83] ............................ if me.pLayerDataList[i].count > 1 then
+  [ 74] getprop 794 ............................. <pBlendSpriteList>
+  [ 77] getlocal 1 .............................. <i>
+  [ 79] pusharglistnoret 2 ...................... <pBlendSpriteList, i>
+  [ 81] objcall 175 ............................. pBlendSpriteList.add(i)
+  [ 83] pushint8 1
+  [ 85] getlocal 1
+  [ 87] add
+  [ 88] setlocal 1
+  [ 90] endrepeat [ 40]
+  [ 92] getlocal 0 .............................. <tRetVal>
+  [ 94] pusharglistnoret 1 ...................... <tRetVal>
+  [ 96] extcall 12 .............................. return tRetVal
+  [ 98] ret
+end
+
+on update me
+  [  0] getprop 795 ............................. <pActiveLayer>
+  [  3] pusharglist 1 ........................... <pActiveLayer>
+  [  5] extcall 107 ............................. <voidp(pActiveLayer)>
+  [  7] not ..................................... <not voidp(pActiveLayer)>
+  [  8] getprop 796 ............................. <pActiveLayerNew>
+  [ 11] pusharglist 1 ........................... <pActiveLayerNew>
+  [ 13] extcall 107 ............................. <voidp(pActiveLayerNew)>
+  [ 15] not ..................................... <not voidp(pActiveLayerNew)>
+  [ 16] and ..................................... <not voidp(pActiveLayer) and not voidp(pActiveLayerNew)>
+  [ 17] jmpifz [260] ............................ if not voidp(pActiveLayer) and not voidp(pActiveLayerNew) then
+  [ 20] getprop 797 ............................. <pCounter>
+  [ 23] getprop 792 ............................. <pAnimLength>
+  [ 26] getprop 793 ............................. <pCrossFadeLength>
+  [ 29] sub ..................................... <pAnimLength - pCrossFadeLength>
+  [ 30] gt ...................................... <pCounter > (pAnimLength - pCrossFadeLength)>
+  [ 31] jmpifz [125] ............................ if pCounter > (pAnimLength - pCrossFadeLength) then
+  [ 34] getprop 797 ............................. <pCounter>
+  [ 37] getprop 792 ............................. <pAnimLength>
+  [ 40] getprop 793 ............................. <pCrossFadeLength>
+  [ 43] sub ..................................... <pAnimLength - pCrossFadeLength>
+  [ 44] sub ..................................... <pCounter - (pAnimLength - pCrossFadeLength)>
+  [ 45] setlocal 0 .............................. tDelta = pCounter - (pAnimLength - pCrossFadeLength)
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushsymb 28 ............................. <#pSprList>
+  [ 51] pusharglist 2 ........................... <me, #pSprList>
+  [ 53] objcall 86 .............................. <me.pSprList.count>
+  [ 55] getprop 795 ............................. <pActiveLayer>
+  [ 58] gteq .................................... <me.pSprList.count >= pActiveLayer>
+  [ 59] jmpifz [ 88] ............................ if me.pSprList.count >= pActiveLayer then
+  [ 62] getparam 0 .............................. <me>
+  [ 64] pushsymb 28 ............................. <#pSprList>
+  [ 66] getprop 795 ............................. <pActiveLayer>
+  [ 69] pusharglist 3 ........................... <me, #pSprList, pActiveLayer>
+  [ 71] objcall 29 .............................. <me.pSprList[pActiveLayer]>
+  [ 73] getprop 793 ............................. <pCrossFadeLength>
+  [ 76] getlocal 0 .............................. <tDelta>
+  [ 78] sub ..................................... <pCrossFadeLength - tDelta>
+  [ 79] pushint8 100 ............................ <100>
+  [ 81] mul ..................................... <(pCrossFadeLength - tDelta) * 100>
+  [ 82] getprop 793 ............................. <pCrossFadeLength>
+  [ 85] div ..................................... <(pCrossFadeLength - tDelta) * 100 / pCrossFadeLength>
+  [ 86] setobjprop 168 .......................... me.pSprList[pActiveLayer].blend = (pCrossFadeLength - tDelta) * 100 / pCrossFadeLength
+  [ 88] getparam 0 .............................. <me>
+  [ 90] pushsymb 28 ............................. <#pSprList>
+  [ 92] pusharglist 2 ........................... <me, #pSprList>
+  [ 94] objcall 86 .............................. <me.pSprList.count>
+  [ 96] getprop 796 ............................. <pActiveLayerNew>
+  [ 99] gteq .................................... <me.pSprList.count >= pActiveLayerNew>
+  [100] jmpifz [125] ............................ if me.pSprList.count >= pActiveLayerNew then
+  [103] getparam 0 .............................. <me>
+  [105] pushsymb 28 ............................. <#pSprList>
+  [107] getprop 796 ............................. <pActiveLayerNew>
+  [110] pusharglist 3 ........................... <me, #pSprList, pActiveLayerNew>
+  [112] objcall 29 .............................. <me.pSprList[pActiveLayerNew]>
+  [114] getlocal 0 .............................. <tDelta>
+  [116] pushint8 100 ............................ <100>
+  [118] mul ..................................... <tDelta * 100>
+  [119] getprop 793 ............................. <pCrossFadeLength>
+  [122] div ..................................... <tDelta * 100 / pCrossFadeLength>
+  [123] setobjprop 168 .......................... me.pSprList[pActiveLayerNew].blend = tDelta * 100 / pCrossFadeLength
+  [125] getprop 797 ............................. <pCounter>
+  [128] getprop 792 ............................. <pAnimLength>
+  [131] eq ...................................... <pCounter = pAnimLength>
+  [132] jmpifz [251] ............................ if pCounter = pAnimLength then / else
+  [135] pushint8 1 .............................. <1>
+  [137] setprop 797 ............................. pCounter = 1
+  [140] getprop 794 ............................. <pBlendSpriteList>
+  [143] pusharglist 1 ........................... <pBlendSpriteList>
+  [145] objcall 243 ............................. <pBlendSpriteList.duplicate()>
+  [147] setlocal 1 .............................. tList = pBlendSpriteList.duplicate()
+  [149] getprop 796 ............................. <pActiveLayerNew>
+  [152] setprop 795 ............................. pActiveLayer = pActiveLayerNew
+  [155] getlocal 1 .............................. <tList>
+  [157] getprop 795 ............................. <pActiveLayer>
+  [160] pusharglistnoret 2 ...................... <tList, pActiveLayer>
+  [162] objcall 798 ............................. tList.deleteOne(pActiveLayer)
+  [165] getparam 0 .............................. <me>
+  [167] pushsymb 322 ............................ <#pLayerDataList>
+  [170] getprop 795 ............................. <pActiveLayer>
+  [173] pusharglist 3 ........................... <me, #pLayerDataList, pActiveLayer>
+  [175] objcall 29 .............................. <me.pLayerDataList[pActiveLayer]>
+  [177] pushint8 2 .............................. <2>
+  [179] pusharglist 2 ........................... <me.pLayerDataList[pActiveLayer], 2>
+  [181] objcall 5 ............................... <me.pLayerDataList[pActiveLayer][2]>
+  [183] setlocal 2 .............................. tAnimData = me.pLayerDataList[pActiveLayer][2]
+  [185] getlocal 2 .............................. <tAnimData>
+  [187] pushsymb 361 ............................ <#delay>
+  [190] pusharglist 2 ........................... <tAnimData, #delay>
+  [192] objcall 5 ............................... <tAnimData[#delay]>
+  [194] pusharglist 1 ........................... <tAnimData[#delay]>
+  [196] extcall 107 ............................. <voidp(tAnimData[#delay])>
+  [198] not ..................................... <not voidp(tAnimData[#delay])>
+  [199] jmpifz [223] ............................ if not voidp(tAnimData[#delay]) then
+  [202] getlocal 2 .............................. <tAnimData>
+  [204] pushsymb 361 ............................ <#delay>
+  [207] pusharglist 2 ........................... <tAnimData, #delay>
+  [209] objcall 5 ............................... <tAnimData[#delay]>
+  [211] setprop 792 ............................. pAnimLength = tAnimData[#delay]
+  [214] getprop 792 ............................. <pAnimLength>
+  [217] pushint8 2 .............................. <2>
+  [219] div ..................................... <pAnimLength / 2>
+  [220] setprop 793 ............................. pCrossFadeLength = pAnimLength / 2
+  [223] getlocal 1 .............................. <tList>
+  [225] getlocal 1 .............................. <tList>
+  [227] getobjprop 86 ........................... <tList.count>
+  [229] pusharglist 1 ........................... <tList.count>
+  [231] extcall 362 ............................. <random(tList.count)>
+  [234] pusharglist 2 ........................... <tList, random(tList.count)>
+  [236] objcall 5 ............................... <tList[random(tList.count)]>
+  [238] setprop 796 ............................. pActiveLayerNew = tList[random(tList.count)]
+  [241] getparam 0 .............................. <me>
+  [243] pusharglistnoret 1 ...................... <me>
+  [245] objcall 791 ............................. me.initBlends()
+  [248] jmp [260]
+  [251] getprop 797 ............................. <pCounter>
+  [254] pushint8 1 .............................. <1>
+  [256] add ..................................... <pCounter + 1>
+  [257] setprop 797 ............................. pCounter = pCounter + 1
+  [260] pushsymb 309 ............................ <#update>
+  [263] getparam 0 .............................. <me>
+  [265] pusharglist 1 ........................... <[me]>
+  [267] pushlist ................................ <[me]>
+  [268] pusharglist 2 ........................... <#update, [me]>
+  [270] extcall 334 ............................. <callAncestor(#update, [me])>
+  [273] pusharglistnoret 1 ...................... <callAncestor(#update, [me])>
+  [275] extcall 12 .............................. return callAncestor(#update, [me])
+  [277] ret
+end
+
+on setState me, tNewState
+  [  0] getparam 1 .............................. <tNewState>
+  [  2] pusharglist 1 ........................... <tNewState>
+  [  4] extcall 136 ............................. <integer(tNewState)>
+  [  6] setparam 1 .............................. tNewState = integer(tNewState)
+  [  8] getparam 1 .............................. <tNewState>
+  [ 10] pusharglist 1 ........................... <tNewState>
+  [ 12] extcall 387 ............................. <integerp(tNewState)>
+  [ 15] not ..................................... <not integerp(tNewState)>
+  [ 16] jmpifz [ 22] ............................ if not integerp(tNewState) then
+  [ 19] pushzero ................................ <0>
+  [ 20] setparam 1 .............................. tNewState = 0
+  [ 22] getparam 1 .............................. <tNewState>
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] eq ...................................... <tNewState = 1>
+  [ 27] jmpifz [230] ............................ if tNewState = 1 then
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] setprop 797 ............................. pCounter = 1
+  [ 35] getprop 794 ............................. <pBlendSpriteList>
+  [ 38] pusharglist 1 ........................... <pBlendSpriteList>
+  [ 40] extcall 107 ............................. <voidp(pBlendSpriteList)>
+  [ 42] jmpifz [107] ............................ if voidp(pBlendSpriteList) then
+  [ 45] pusharglist 0 ........................... <[]>
+  [ 47] pushlist ................................ <[]>
+  [ 48] setprop 794 ............................. pBlendSpriteList = []
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] setlocal 0
+  [ 55] getlocal 0
+  [ 57] getparam 0 .............................. <me>
+  [ 59] pushsymb 322 ............................ <#pLayerDataList>
+  [ 62] pusharglist 2 ........................... <me, #pLayerDataList>
+  [ 64] objcall 86 .............................. <me.pLayerDataList.count>
+  [ 66] lteq
+  [ 67] jmpifz [107] ............................ repeat with i = 1 to me.pLayerDataList.count
+  [ 70] getparam 0 .............................. <me>
+  [ 72] pushsymb 322 ............................ <#pLayerDataList>
+  [ 75] getlocal 0 .............................. <i>
+  [ 77] pusharglist 3 ........................... <me, #pLayerDataList, i>
+  [ 79] objcall 29 .............................. <me.pLayerDataList[i]>
+  [ 81] getobjprop 86 ........................... <me.pLayerDataList[i].count>
+  [ 83] pushint8 1 .............................. <1>
+  [ 85] gt ...................................... <me.pLayerDataList[i].count > 1>
+  [ 86] jmpifz [ 98] ............................ if me.pLayerDataList[i].count > 1 then
+  [ 89] getprop 794 ............................. <pBlendSpriteList>
+  [ 92] getlocal 0 .............................. <i>
+  [ 94] pusharglistnoret 2 ...................... <pBlendSpriteList, i>
+  [ 96] objcall 175 ............................. pBlendSpriteList.add(i)
+  [ 98] pushint8 1
+  [100] getlocal 0
+  [102] add
+  [103] setlocal 0
+  [105] endrepeat [ 55]
+  [107] getprop 794 ............................. <pBlendSpriteList>
+  [110] pusharglist 1 ........................... <pBlendSpriteList>
+  [112] objcall 243 ............................. <pBlendSpriteList.duplicate()>
+  [114] setlocal 1 .............................. tList = pBlendSpriteList.duplicate()
+  [116] getlocal 1 .............................. <tList>
+  [118] getobjprop 86 ........................... <tList.count>
+  [120] pushint8 2 .............................. <2>
+  [122] gteq .................................... <tList.count >= 2>
+  [123] jmpifz [230] ............................ if tList.count >= 2 then
+  [126] getlocal 1 .............................. <tList>
+  [128] getlocal 1 .............................. <tList>
+  [130] getobjprop 86 ........................... <tList.count>
+  [132] pusharglist 1 ........................... <tList.count>
+  [134] extcall 362 ............................. <random(tList.count)>
+  [137] pusharglist 2 ........................... <tList, random(tList.count)>
+  [139] objcall 5 ............................... <tList[random(tList.count)]>
+  [141] setprop 795 ............................. pActiveLayer = tList[random(tList.count)]
+  [144] getlocal 1 .............................. <tList>
+  [146] getprop 795 ............................. <pActiveLayer>
+  [149] pusharglistnoret 2 ...................... <tList, pActiveLayer>
+  [151] objcall 798 ............................. tList.deleteOne(pActiveLayer)
+  [154] getparam 0 .............................. <me>
+  [156] pushsymb 322 ............................ <#pLayerDataList>
+  [159] getprop 795 ............................. <pActiveLayer>
+  [162] pusharglist 3 ........................... <me, #pLayerDataList, pActiveLayer>
+  [164] objcall 29 .............................. <me.pLayerDataList[pActiveLayer]>
+  [166] pushint8 2 .............................. <2>
+  [168] pusharglist 2 ........................... <me.pLayerDataList[pActiveLayer], 2>
+  [170] objcall 5 ............................... <me.pLayerDataList[pActiveLayer][2]>
+  [172] setlocal 2 .............................. tAnimData = me.pLayerDataList[pActiveLayer][2]
+  [174] getlocal 2 .............................. <tAnimData>
+  [176] pushsymb 361 ............................ <#delay>
+  [179] pusharglist 2 ........................... <tAnimData, #delay>
+  [181] objcall 5 ............................... <tAnimData[#delay]>
+  [183] pusharglist 1 ........................... <tAnimData[#delay]>
+  [185] extcall 107 ............................. <voidp(tAnimData[#delay])>
+  [187] not ..................................... <not voidp(tAnimData[#delay])>
+  [188] jmpifz [212] ............................ if not voidp(tAnimData[#delay]) then
+  [191] getlocal 2 .............................. <tAnimData>
+  [193] pushsymb 361 ............................ <#delay>
+  [196] pusharglist 2 ........................... <tAnimData, #delay>
+  [198] objcall 5 ............................... <tAnimData[#delay]>
+  [200] setprop 792 ............................. pAnimLength = tAnimData[#delay]
+  [203] getprop 792 ............................. <pAnimLength>
+  [206] pushint8 2 .............................. <2>
+  [208] div ..................................... <pAnimLength / 2>
+  [209] setprop 793 ............................. pCrossFadeLength = pAnimLength / 2
+  [212] getlocal 1 .............................. <tList>
+  [214] getlocal 1 .............................. <tList>
+  [216] getobjprop 86 ........................... <tList.count>
+  [218] pusharglist 1 ........................... <tList.count>
+  [220] extcall 362 ............................. <random(tList.count)>
+  [223] pusharglist 2 ........................... <tList, random(tList.count)>
+  [225] objcall 5 ............................... <tList[random(tList.count)]>
+  [227] setprop 796 ............................. pActiveLayerNew = tList[random(tList.count)]
+  [230] pushsymb 251 ............................ <#setState>
+  [232] getparam 0 .............................. <me>
+  [234] pusharglist 1 ........................... <[me]>
+  [236] pushlist ................................ <[me]>
+  [237] getparam 1 .............................. <tNewState>
+  [239] pusharglist 3 ........................... <#setState, [me], tNewState>
+  [241] extcall 334 ............................. <callAncestor(#setState, [me], tNewState)>
+  [244] setlocal 3 .............................. tRetVal = callAncestor(#setState, [me], tNewState)
+  [246] getparam 0 .............................. <me>
+  [248] pusharglistnoret 1 ...................... <me>
+  [250] objcall 791 ............................. me.initBlends()
+  [253] getlocal 3 .............................. <tRetVal>
+  [255] pusharglistnoret 1 ...................... <tRetVal>
+  [257] extcall 12 .............................. return tRetVal
+  [259] ret
+end
+
+on initBlends me
+  [  0] getprop 794 ............................. <pBlendSpriteList>
+  [  3] pusharglist 1 ........................... <pBlendSpriteList>
+  [  5] extcall 107 ............................. <voidp(pBlendSpriteList)>
+  [  7] jmpifz [ 15] ............................ if voidp(pBlendSpriteList) then
+  [ 10] pushzero ................................ <0>
+  [ 11] pusharglistnoret 1 ...................... <0>
+  [ 13] extcall 12 .............................. return 0
+  [ 15] getprop 794 ............................. <pBlendSpriteList>
+  [ 18] peek 0
+  [ 20] pusharglist 1
+  [ 22] extcall 86
+  [ 24] pushint8 1
+  [ 26] peek 0
+  [ 28] peek 2
+  [ 30] lteq
+  [ 31] jmpifz [102] ............................ repeat with i in pBlendSpriteList
+  [ 34] peek 2
+  [ 36] peek 1
+  [ 38] pusharglist 2
+  [ 40] extcall 5
+  [ 42] setlocal 0
+  [ 44] getparam 0 .............................. <me>
+  [ 46] pushsymb 28 ............................. <#pSprList>
+  [ 48] pusharglist 2 ........................... <me, #pSprList>
+  [ 50] objcall 86 .............................. <me.pSprList.count>
+  [ 52] getlocal 0 .............................. <i>
+  [ 54] gteq .................................... <me.pSprList.count >= i>
+  [ 55] jmpifz [ 97] ............................ if me.pSprList.count >= i then
+  [ 58] getlocal 0 .............................. <i>
+  [ 60] getprop 795 ............................. <pActiveLayer>
+  [ 63] eq ...................................... <i = pActiveLayer>
+  [ 64] jmpifz [ 84] ............................ if i = pActiveLayer then
+  [ 67] getparam 0 .............................. <me>
+  [ 69] pushsymb 28 ............................. <#pSprList>
+  [ 71] getlocal 0 .............................. <i>
+  [ 73] pusharglist 3 ........................... <me, #pSprList, i>
+  [ 75] objcall 29 .............................. <me.pSprList[i]>
+  [ 77] pushint8 100 ............................ <100>
+  [ 79] setobjprop 168 .......................... me.pSprList[i].blend = 100
+  [ 81] jmp [ 97] ............................... next repeat
+  [ 84] getparam 0 .............................. <me>
+  [ 86] pushsymb 28 ............................. <#pSprList>
+  [ 88] getlocal 0 .............................. <i>
+  [ 90] pusharglist 3 ........................... <me, #pSprList, i>
+  [ 92] objcall 29 .............................. <me.pSprList[i]>
+  [ 94] pushzero ................................ <0>
+  [ 95] setobjprop 168 .......................... me.pSprList[i].blend = 0
+  [ 97] pushint8 1
+  [ 99] add
+  [100] endrepeat [ 26]
+  [102] pop 3
+  [104] pushint8 1 .............................. <1>
+  [106] pusharglistnoret 1 ...................... <1>
+  [108] extcall 12 .............................. return 1
+  [110] ret
+end

@@ -1,0 +1,741 @@
+property pItemList, pTotalTimeStart
+
+on construct me
+  [  0] pushcons 0 .............................. <EMPTY>
+  [  2] setlocal 0 .............................. pLastExecutedMessage = EMPTY
+  [  4] pusharglist 0 ........................... <[:]>
+  [  6] pushproplist ............................ <[:]>
+  [  7] setprop 685 ............................. pItemList = [:]
+  [ 10] getprop 685 ............................. <pItemList>
+  [ 13] pusharglistnoret 1 ...................... <pItemList>
+  [ 15] objcall 686 ............................. pItemList.sort()
+  [ 18] getmovieprop 720 ........................ <the milliSeconds>
+  [ 21] setprop 2200 ............................ pTotalTimeStart = the milliSeconds
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] pusharglistnoret 1 ...................... <1>
+  [ 28] extcall 26 .............................. return 1
+  [ 30] ret
+end
+
+on deconstruct me
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setprop 685 ............................. pItemList = [:]
+  [  6] pushint8 1 .............................. <1>
+  [  8] pusharglistnoret 1 ...................... <1>
+  [ 10] extcall 26 .............................. return 1
+  [ 12] ret
+end
+
+on create me, tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] getparam 1 .............................. <tTask>
+  [ 31] pusharglist 1 ........................... <tTask>
+  [ 33] extcall 48 .............................. <symbolp(tTask)>
+  [ 35] not ..................................... <not symbolp(tTask)>
+  [ 36] getparam 1 .............................. <tTask>
+  [ 38] pusharglist 1 ........................... <tTask>
+  [ 40] extcall 39 .............................. <stringp(tTask)>
+  [ 42] not ..................................... <not stringp(tTask)>
+  [ 43] and ..................................... <not symbolp(tTask) and not stringp(tTask)>
+  [ 44] jmpifz [ 66] ............................ if not symbolp(tTask) and not stringp(tTask) then
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushcons 2 .............................. <"Symbol or string expected:">
+  [ 51] getparam 1 .............................. <tTask>
+  [ 53] joinpadstr .............................. <"Symbol or string expected:" && tTask>
+  [ 54] pushsymb 95 ............................. <#create>
+  [ 56] pushsymb 41 ............................. <#major>
+  [ 58] pusharglist 4 ........................... <me, "Symbol or string expected:" && tTask, #create, #major>
+  [ 60] extcall 40 .............................. <error(me, "Symbol or string expected:" && tTask, #create, #major)>
+  [ 62] pusharglistnoret 1 ...................... <error(me, "Symbol or string expected:" && tTask, #create, #major)>
+  [ 64] extcall 26 .............................. return error(me, "Symbol or string expected:" && tTask, #create, #major)
+  [ 66] getparam 0 .............................. <me>
+  [ 68] pushsymb 685 ............................ <#pItemList>
+  [ 71] getparam 1 .............................. <tTask>
+  [ 73] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [ 75] objcall 315 ............................. <me.pItemList[tTask]>
+  [ 78] pusharglist 1 ........................... <me.pItemList[tTask]>
+  [ 80] extcall 21 .............................. <voidp(me.pItemList[tTask])>
+  [ 82] not ..................................... <not voidp(me.pItemList[tTask])>
+  [ 83] jmpifz [105] ............................ if not voidp(me.pItemList[tTask]) then
+  [ 86] getparam 0 .............................. <me>
+  [ 88] pushcons 3 .............................. <"Profile task already exists:">
+  [ 90] getparam 1 .............................. <tTask>
+  [ 92] joinpadstr .............................. <"Profile task already exists:" && tTask>
+  [ 93] pushsymb 95 ............................. <#create>
+  [ 95] pushsymb 41 ............................. <#major>
+  [ 97] pusharglist 4 ........................... <me, "Profile task already exists:" && tTask, #create, #major>
+  [ 99] extcall 40 .............................. <error(me, "Profile task already exists:" && tTask, #create, #major)>
+  [101] pusharglistnoret 1 ...................... <error(me, "Profile task already exists:" && tTask, #create, #major)>
+  [103] extcall 26 .............................. return error(me, "Profile task already exists:" && tTask, #create, #major)
+  [105] pushcons 4 .............................. <"Profile Task">
+  [107] pusharglist 1 ........................... <"Profile Task">
+  [109] newobj 84 ............................... <new script("Profile Task")>
+  [111] setlocal 0 .............................. tTaskInstance = new script("Profile Task")
+  [113] getlocal 0 .............................. <tTaskInstance>
+  [115] getparam 1 .............................. <tTask>
+  [117] pusharglistnoret 2 ...................... <tTaskInstance, tTask>
+  [119] objcall 3 ............................... tTaskInstance.setID(tTask)
+  [121] getparam 0 .............................. <me>
+  [123] pushsymb 685 ............................ <#pItemList>
+  [126] getparam 1 .............................. <tTask>
+  [128] getlocal 0 .............................. <tTaskInstance>
+  [130] pusharglistnoret 4 ...................... <me, #pItemList, tTask, tTaskInstance>
+  [132] objcall 1044 ............................ me.pItemList[tTask] = tTaskInstance
+  [135] pushint8 1 .............................. <1>
+  [137] pusharglistnoret 1 ...................... <1>
+  [139] extcall 26 .............................. return 1
+  [141] ret
+end
+
+on Remove me, tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] getparam 1 .............................. <tTask>
+  [ 31] pusharglist 1 ........................... <tTask>
+  [ 33] extcall 48 .............................. <symbolp(tTask)>
+  [ 35] not ..................................... <not symbolp(tTask)>
+  [ 36] getparam 1 .............................. <tTask>
+  [ 38] pusharglist 1 ........................... <tTask>
+  [ 40] extcall 39 .............................. <stringp(tTask)>
+  [ 42] not ..................................... <not stringp(tTask)>
+  [ 43] and ..................................... <not symbolp(tTask) and not stringp(tTask)>
+  [ 44] jmpifz [ 67] ............................ if not symbolp(tTask) and not stringp(tTask) then
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushcons 2 .............................. <"Symbol or string expected:">
+  [ 51] getparam 1 .............................. <tTask>
+  [ 53] joinpadstr .............................. <"Symbol or string expected:" && tTask>
+  [ 54] pushsymb 138 ............................ <#Remove>
+  [ 56] pushsymb 718 ............................ <#minor>
+  [ 59] pusharglist 4 ........................... <me, "Symbol or string expected:" && tTask, #Remove, #minor>
+  [ 61] extcall 40 .............................. <error(me, "Symbol or string expected:" && tTask, #Remove, #minor)>
+  [ 63] pusharglistnoret 1 ...................... <error(me, "Symbol or string expected:" && tTask, #Remove, #minor)>
+  [ 65] extcall 26 .............................. return error(me, "Symbol or string expected:" && tTask, #Remove, #minor)
+  [ 67] getparam 0 .............................. <me>
+  [ 69] pushsymb 685 ............................ <#pItemList>
+  [ 72] getparam 1 .............................. <tTask>
+  [ 74] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [ 76] objcall 315 ............................. <me.pItemList[tTask]>
+  [ 79] pusharglist 1 ........................... <me.pItemList[tTask]>
+  [ 81] extcall 21 .............................. <voidp(me.pItemList[tTask])>
+  [ 83] jmpifz [106] ............................ if voidp(me.pItemList[tTask]) then
+  [ 86] getparam 0 .............................. <me>
+  [ 88] pushcons 5 .............................. <"Profile task not found:">
+  [ 90] getparam 1 .............................. <tTask>
+  [ 92] joinpadstr .............................. <"Profile task not found:" && tTask>
+  [ 93] pushsymb 138 ............................ <#Remove>
+  [ 95] pushsymb 718 ............................ <#minor>
+  [ 98] pusharglist 4 ........................... <me, "Profile task not found:" && tTask, #Remove, #minor>
+  [100] extcall 40 .............................. <error(me, "Profile task not found:" && tTask, #Remove, #minor)>
+  [102] pusharglistnoret 1 ...................... <error(me, "Profile task not found:" && tTask, #Remove, #minor)>
+  [104] extcall 26 .............................. return error(me, "Profile task not found:" && tTask, #Remove, #minor)
+  [106] getparam 0 .............................. <me>
+  [108] getchainedprop 685 ...................... <me.pItemList>
+  [111] getparam 1 .............................. <tTask>
+  [113] pusharglist 2 ........................... <me.pItemList, tTask>
+  [115] objcall 706 ............................. <me.pItemList.deleteProp(tTask)>
+  [118] pusharglistnoret 1 ...................... <me.pItemList.deleteProp(tTask)>
+  [120] extcall 26 .............................. return me.pItemList.deleteProp(tTask)
+  [122] ret
+end
+
+on GET me, tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] getparam 1 .............................. <tTask>
+  [ 31] pusharglist 1 ........................... <tTask>
+  [ 33] extcall 48 .............................. <symbolp(tTask)>
+  [ 35] not ..................................... <not symbolp(tTask)>
+  [ 36] getparam 1 .............................. <tTask>
+  [ 38] pusharglist 1 ........................... <tTask>
+  [ 40] extcall 39 .............................. <stringp(tTask)>
+  [ 42] not ..................................... <not stringp(tTask)>
+  [ 43] and ..................................... <not symbolp(tTask) and not stringp(tTask)>
+  [ 44] jmpifz [ 67] ............................ if not symbolp(tTask) and not stringp(tTask) then
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushcons 2 .............................. <"Symbol or string expected:">
+  [ 51] getparam 1 .............................. <tTask>
+  [ 53] joinpadstr .............................. <"Symbol or string expected:" && tTask>
+  [ 54] pushsymb 104 ............................ <#GET>
+  [ 56] pushsymb 718 ............................ <#minor>
+  [ 59] pusharglist 4 ........................... <me, "Symbol or string expected:" && tTask, #GET, #minor>
+  [ 61] extcall 40 .............................. <error(me, "Symbol or string expected:" && tTask, #GET, #minor)>
+  [ 63] pusharglistnoret 1 ...................... <error(me, "Symbol or string expected:" && tTask, #GET, #minor)>
+  [ 65] extcall 26 .............................. return error(me, "Symbol or string expected:" && tTask, #GET, #minor)
+  [ 67] getparam 0 .............................. <me>
+  [ 69] pushsymb 685 ............................ <#pItemList>
+  [ 72] getparam 1 .............................. <tTask>
+  [ 74] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [ 76] objcall 315 ............................. <me.pItemList[tTask]>
+  [ 79] pusharglist 1 ........................... <me.pItemList[tTask]>
+  [ 81] extcall 21 .............................. <voidp(me.pItemList[tTask])>
+  [ 83] jmpifz [106] ............................ if voidp(me.pItemList[tTask]) then
+  [ 86] getparam 0 .............................. <me>
+  [ 88] pushcons 5 .............................. <"Profile task not found:">
+  [ 90] getparam 1 .............................. <tTask>
+  [ 92] joinpadstr .............................. <"Profile task not found:" && tTask>
+  [ 93] pushsymb 104 ............................ <#GET>
+  [ 95] pushsymb 718 ............................ <#minor>
+  [ 98] pusharglist 4 ........................... <me, "Profile task not found:" && tTask, #GET, #minor>
+  [100] extcall 40 .............................. <error(me, "Profile task not found:" && tTask, #GET, #minor)>
+  [102] pusharglistnoret 1 ...................... <error(me, "Profile task not found:" && tTask, #GET, #minor)>
+  [104] extcall 26 .............................. return error(me, "Profile task not found:" && tTask, #GET, #minor)
+  [106] getparam 0 .............................. <me>
+  [108] pushsymb 685 ............................ <#pItemList>
+  [111] getparam 1 .............................. <tTask>
+  [113] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [115] objcall 315 ............................. <me.pItemList[tTask]>
+  [118] pusharglistnoret 1 ...................... <me.pItemList[tTask]>
+  [120] extcall 26 .............................. return me.pItemList[tTask]
+  [122] ret
+end
+
+on exists me, tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] getparam 0 .............................. <me>
+  [ 31] pushsymb 685 ............................ <#pItemList>
+  [ 34] getparam 1 .............................. <tTask>
+  [ 36] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [ 38] objcall 315 ............................. <me.pItemList[tTask]>
+  [ 41] pusharglist 1 ........................... <me.pItemList[tTask]>
+  [ 43] extcall 21 .............................. <voidp(me.pItemList[tTask])>
+  [ 45] not ..................................... <not voidp(me.pItemList[tTask])>
+  [ 46] pusharglistnoret 1 ...................... <not voidp(me.pItemList[tTask])>
+  [ 48] extcall 26 .............................. return not voidp(me.pItemList[tTask])
+  [ 50] ret
+end
+
+on start me, tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] getparam 1 .............................. <tTask>
+  [ 31] pusharglist 1 ........................... <tTask>
+  [ 33] extcall 48 .............................. <symbolp(tTask)>
+  [ 35] not ..................................... <not symbolp(tTask)>
+  [ 36] getparam 1 .............................. <tTask>
+  [ 38] pusharglist 1 ........................... <tTask>
+  [ 40] extcall 39 .............................. <stringp(tTask)>
+  [ 42] not ..................................... <not stringp(tTask)>
+  [ 43] and ..................................... <not symbolp(tTask) and not stringp(tTask)>
+  [ 44] jmpifz [ 68] ............................ if not symbolp(tTask) and not stringp(tTask) then
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushcons 2 .............................. <"Symbol or string expected:">
+  [ 51] getparam 1 .............................. <tTask>
+  [ 53] joinpadstr .............................. <"Symbol or string expected:" && tTask>
+  [ 54] pushsymb 2192 ........................... <#start>
+  [ 57] pushsymb 718 ............................ <#minor>
+  [ 60] pusharglist 4 ........................... <me, "Symbol or string expected:" && tTask, #start, #minor>
+  [ 62] extcall 40 .............................. <error(me, "Symbol or string expected:" && tTask, #start, #minor)>
+  [ 64] pusharglistnoret 1 ...................... <error(me, "Symbol or string expected:" && tTask, #start, #minor)>
+  [ 66] extcall 26 .............................. return error(me, "Symbol or string expected:" && tTask, #start, #minor)
+  [ 68] getparam 0 .............................. <me>
+  [ 70] pushsymb 685 ............................ <#pItemList>
+  [ 73] getparam 1 .............................. <tTask>
+  [ 75] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [ 77] objcall 315 ............................. <me.pItemList[tTask]>
+  [ 80] pusharglist 1 ........................... <me.pItemList[tTask]>
+  [ 82] extcall 21 .............................. <voidp(me.pItemList[tTask])>
+  [ 84] jmpifz [120] ............................ if voidp(me.pItemList[tTask]) then
+  [ 87] getparam 0 .............................. <me>
+  [ 89] getparam 1 .............................. <tTask>
+  [ 91] pusharglist 2 ........................... <me, tTask>
+  [ 93] objcall 95 .............................. <me.create(tTask)>
+  [ 95] not ..................................... <not me.create(tTask)>
+  [ 96] jmpifz [120] ............................ if not me.create(tTask) then
+  [ 99] getparam 0 .............................. <me>
+  [101] pushcons 6 .............................. <"Could not create task:">
+  [103] getparam 1 .............................. <tTask>
+  [105] joinpadstr .............................. <"Could not create task:" && tTask>
+  [106] pushsymb 2192 ........................... <#start>
+  [109] pushsymb 718 ............................ <#minor>
+  [112] pusharglist 4 ........................... <me, "Could not create task:" && tTask, #start, #minor>
+  [114] extcall 40 .............................. <error(me, "Could not create task:" && tTask, #start, #minor)>
+  [116] pusharglistnoret 1 ...................... <error(me, "Could not create task:" && tTask, #start, #minor)>
+  [118] extcall 26 .............................. return error(me, "Could not create task:" && tTask, #start, #minor)
+  [120] getparam 0 .............................. <me>
+  [122] pushsymb 685 ............................ <#pItemList>
+  [125] getparam 1 .............................. <tTask>
+  [127] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [129] objcall 313 ............................. <me.pItemList[tTask]>
+  [132] pusharglistnoret 1 ...................... <me.pItemList[tTask]>
+  [134] objcall 2192 ............................ me.pItemList[tTask].start()
+  [137] ret
+end
+
+on finish me, tTask
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] getparam 1 .............................. <tTask>
+  [ 31] pusharglist 1 ........................... <tTask>
+  [ 33] extcall 48 .............................. <symbolp(tTask)>
+  [ 35] not ..................................... <not symbolp(tTask)>
+  [ 36] getparam 1 .............................. <tTask>
+  [ 38] pusharglist 1 ........................... <tTask>
+  [ 40] extcall 39 .............................. <stringp(tTask)>
+  [ 42] not ..................................... <not stringp(tTask)>
+  [ 43] and ..................................... <not symbolp(tTask) and not stringp(tTask)>
+  [ 44] jmpifz [ 68] ............................ if not symbolp(tTask) and not stringp(tTask) then
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pushcons 2 .............................. <"Symbol or string expected:">
+  [ 51] getparam 1 .............................. <tTask>
+  [ 53] joinpadstr .............................. <"Symbol or string expected:" && tTask>
+  [ 54] pushsymb 2193 ........................... <#finish>
+  [ 57] pushsymb 718 ............................ <#minor>
+  [ 60] pusharglist 4 ........................... <me, "Symbol or string expected:" && tTask, #finish, #minor>
+  [ 62] extcall 40 .............................. <error(me, "Symbol or string expected:" && tTask, #finish, #minor)>
+  [ 64] pusharglistnoret 1 ...................... <error(me, "Symbol or string expected:" && tTask, #finish, #minor)>
+  [ 66] extcall 26 .............................. return error(me, "Symbol or string expected:" && tTask, #finish, #minor)
+  [ 68] getparam 0 .............................. <me>
+  [ 70] pushsymb 685 ............................ <#pItemList>
+  [ 73] getparam 1 .............................. <tTask>
+  [ 75] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [ 77] objcall 315 ............................. <me.pItemList[tTask]>
+  [ 80] pusharglist 1 ........................... <me.pItemList[tTask]>
+  [ 82] extcall 21 .............................. <voidp(me.pItemList[tTask])>
+  [ 84] jmpifz [108] ............................ if voidp(me.pItemList[tTask]) then
+  [ 87] getparam 0 .............................. <me>
+  [ 89] pushcons 5 .............................. <"Profile task not found:">
+  [ 91] getparam 1 .............................. <tTask>
+  [ 93] joinpadstr .............................. <"Profile task not found:" && tTask>
+  [ 94] pushsymb 2193 ........................... <#finish>
+  [ 97] pushsymb 718 ............................ <#minor>
+  [100] pusharglist 4 ........................... <me, "Profile task not found:" && tTask, #finish, #minor>
+  [102] extcall 40 .............................. <error(me, "Profile task not found:" && tTask, #finish, #minor)>
+  [104] pusharglistnoret 1 ...................... <error(me, "Profile task not found:" && tTask, #finish, #minor)>
+  [106] extcall 26 .............................. return error(me, "Profile task not found:" && tTask, #finish, #minor)
+  [108] getparam 0 .............................. <me>
+  [110] pushsymb 685 ............................ <#pItemList>
+  [113] getparam 1 .............................. <tTask>
+  [115] pusharglist 3 ........................... <me, #pItemList, tTask>
+  [117] objcall 313 ............................. <me.pItemList[tTask]>
+  [120] pusharglistnoret 1 ...................... <me.pItemList[tTask]>
+  [122] objcall 2193 ............................ me.pItemList[tTask].finish()
+  [125] ret
+end
+
+on reset me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] pusharglist 0 ........................... <[:]>
+  [ 31] pushproplist ............................ <[:]>
+  [ 32] setprop 685 ............................. pItemList = [:]
+  [ 35] getmovieprop 720 ........................ <the milliSeconds>
+  [ 38] setprop 2200 ............................ pTotalTimeStart = the milliSeconds
+  [ 41] ret
+end
+
+on print me
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] pushcons 0 .............................. <EMPTY>
+  [ 31] setlocal 0 .............................. tString = EMPTY
+  [ 33] getparam 0 .............................. <me>
+  [ 35] getlocal 0 .............................. <tString>
+  [ 37] pusharglist 2 ........................... <me, tString>
+  [ 39] objcall 2196 ............................ <me.printToText(tString)>
+  [ 42] pusharglistnoret 1 ...................... <me.printToText(tString)>
+  [ 44] extcall 690 ............................. put me.printToText(tString)
+  [ 47] ret
+end
+
+on printToText me, tText
+  [  0] pusharglist 0 ........................... <>
+  [  2] extcall 107 ............................. <getObjectManager()>
+  [  4] pushsymb 407 ............................ <#variable_manager>
+  [  7] pusharglist 2 ........................... <getObjectManager(), #variable_manager>
+  [  9] objcall 116 ............................. <getObjectManager().managerExists(#variable_manager)>
+  [ 11] jmpifz [ 29] ............................ if getObjectManager().managerExists(#variable_manager) then
+  [ 14] pushcons 1 .............................. <"profiler.enabled">
+  [ 16] pusharglist 1 ........................... <"profiler.enabled">
+  [ 18] extcall 405 ............................. <variableExists("profiler.enabled")>
+  [ 21] not ..................................... <not variableExists("profiler.enabled")>
+  [ 22] jmpifz [ 29] ............................ if not variableExists("profiler.enabled") then
+  [ 25] pusharglistnoret 0 ...................... <>
+  [ 27] extcall 26 .............................. return 
+  [ 29] getmovieprop 720 ........................ <the milliSeconds>
+  [ 32] setlocal 0 .............................. tTime = the milliSeconds
+  [ 34] pusharglist 0 ........................... <[:]>
+  [ 36] pushproplist ............................ <[:]>
+  [ 37] setlocal 1 .............................. tSortedList = [:]
+  [ 39] getlocal 1 .............................. <tSortedList>
+  [ 41] pusharglistnoret 1 ...................... <tSortedList>
+  [ 43] objcall 686 ............................. tSortedList.sort()
+  [ 46] pushint8 1 .............................. <1>
+  [ 48] setlocal 2
+  [ 50] getlocal 2
+  [ 52] getparam 0 .............................. <me>
+  [ 54] pushsymb 685 ............................ <#pItemList>
+  [ 57] pusharglist 2 ........................... <me, #pItemList>
+  [ 59] objcall 23 .............................. <me.pItemList.count>
+  [ 61] lteq
+  [ 62] jmpifz [107] ............................ repeat with i = 1 to me.pItemList.count
+  [ 65] getlocal 1 .............................. <tSortedList>
+  [ 67] getparam 0 .............................. <me>
+  [ 69] getchainedprop 685 ...................... <me.pItemList>
+  [ 72] getlocal 2 .............................. <i>
+  [ 74] pusharglist 2 ........................... <me.pItemList, i>
+  [ 76] objcall 56 .............................. <me.pItemList[i]>
+  [ 78] pusharglist 1 ........................... <me.pItemList[i]>
+  [ 80] objcall 2202 ............................ <me.pItemList[i].getTime()>
+  [ 83] getparam 0 .............................. <me>
+  [ 85] getchainedprop 685 ...................... <me.pItemList>
+  [ 88] getlocal 2 .............................. <i>
+  [ 90] pusharglist 2 ........................... <me.pItemList, i>
+  [ 92] objcall 56 .............................. <me.pItemList[i]>
+  [ 94] pusharglistnoret 3 ...................... <tSortedList, me.pItemList[i].getTime(), me.pItemList[i]>
+  [ 96] objcall 141 ............................. tSortedList.setaProp(me.pItemList[i].getTime(), me.pItemList[i])
+  [ 98] pushint8 1
+  [100] getlocal 2
+  [102] add
+  [103] setlocal 2
+  [105] endrepeat [ 50]
+  [107] pushcons 7 .............................. <"---- Profile tasks ---------------------------">
+  [109] pushcons 8 .............................. <RETURN>
+  [111] joinstr ................................. <"---- Profile tasks ---------------------------" & RETURN>
+  [112] pushint8 1 .............................. <1>
+  [114] put 36 .................................. put "---- Profile tasks ---------------------------" & RETURN after tText
+  [116] pushint8 1 .............................. <1>
+  [118] setlocal 2
+  [120] getlocal 2
+  [122] getlocal 1 .............................. <tSortedList>
+  [124] getobjprop 23 ........................... <tSortedList.count>
+  [126] lteq
+  [127] jmpifz [155] ............................ repeat with i = 1 to tSortedList.count
+  [130] getlocal 1 .............................. <tSortedList>
+  [132] getlocal 2 .............................. <i>
+  [134] pusharglist 2 ........................... <tSortedList, i>
+  [136] objcall 56 .............................. <tSortedList[i]>
+  [138] getparam 1 .............................. <tText>
+  [140] pusharglist 2 ........................... <tSortedList[i], tText>
+  [142] objcall 139 ............................. <tSortedList[i].print(tText)>
+  [144] setparam 1 .............................. tText = tSortedList[i].print(tText)
+  [146] pushint8 1
+  [148] getlocal 2
+  [150] add
+  [151] setlocal 2
+  [153] endrepeat [120]
+  [155] pushcons 9 .............................. <"****">
+  [157] pushcons 8 .............................. <RETURN>
+  [159] joinstr ................................. <"****" & RETURN>
+  [160] pushint8 1 .............................. <1>
+  [162] put 36 .................................. put "****" & RETURN after tText
+  [164] pushcons 10 ............................. <"Total time since last reset : ">
+  [166] getlocal 0 .............................. <tTime>
+  [168] getprop 2200 ............................ <pTotalTimeStart>
+  [171] sub ..................................... <tTime - pTotalTimeStart>
+  [172] joinstr ................................. <"Total time since last reset : " & tTime - pTotalTimeStart>
+  [173] pushcons 11 ............................. <" ms">
+  [175] joinstr ................................. <"Total time since last reset : " & tTime - pTotalTimeStart & " ms">
+  [176] pushcons 8 .............................. <RETURN>
+  [178] joinstr ................................. <"Total time since last reset : " & tTime - pTotalTimeStart & " ms" & RETURN>
+  [179] pushint8 1 .............................. <1>
+  [181] put 36 .................................. put "Total time since last reset : " & tTime - pTotalTimeStart & " ms" & RETURN after tText
+  [183] pushcons 12 ............................. <"----------------------------------------------">
+  [185] pushcons 8 .............................. <RETURN>
+  [187] joinstr ................................. <"----------------------------------------------" & RETURN>
+  [188] pushint8 1 .............................. <1>
+  [190] put 36 .................................. put "----------------------------------------------" & RETURN after tText
+  [192] getparam 1 .............................. <tText>
+  [194] pusharglistnoret 1 ...................... <tText>
+  [196] extcall 26 .............................. return tText
+  [198] ret
+end
+
+on printToDialog me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushcons 0 .............................. <EMPTY>
+  [  4] pusharglist 2 ........................... <me, EMPTY>
+  [  6] objcall 2196 ............................ <me.printToText(EMPTY)>
+  [  9] setlocal 0 .............................. tText = me.printToText(EMPTY)
+  [ 11] pushcons 13 ............................. <"Profile Dialog">
+  [ 13] pusharglist 1 ........................... <"Profile Dialog">
+  [ 15] extcall 350 ............................. <createWindow("Profile Dialog")>
+  [ 18] jmpifz [153] ............................ if createWindow("Profile Dialog") then
+  [ 21] pushcons 13 ............................. <"Profile Dialog">
+  [ 23] pusharglist 1 ........................... <"Profile Dialog">
+  [ 25] extcall 352 ............................. <getWindow("Profile Dialog")>
+  [ 28] setlocal 1 .............................. tWndObj = getWindow("Profile Dialog")
+  [ 30] getlocal 1 .............................. <tWndObj>
+  [ 32] pushsymb 1166 ........................... <#title>
+  [ 35] pushcons 14 ............................. <"Profile">
+  [ 37] pusharglistnoret 3 ...................... <tWndObj, #title, "Profile">
+  [ 39] objcall 817 ............................. tWndObj.setProperty(#title, "Profile")
+  [ 42] getlocal 1 .............................. <tWndObj>
+  [ 44] pushcons 15 ............................. <"habbo_basic.window">
+  [ 46] pusharglistnoret 2 ...................... <tWndObj, "habbo_basic.window">
+  [ 48] objcall 367 ............................. tWndObj.merge("habbo_basic.window")
+  [ 51] getlocal 1 .............................. <tWndObj>
+  [ 53] pushcons 16 ............................. <"profiler.window">
+  [ 55] pusharglistnoret 2 ...................... <tWndObj, "profiler.window">
+  [ 57] objcall 367 ............................. tWndObj.merge("profiler.window")
+  [ 60] getlocal 1 .............................. <tWndObj>
+  [ 62] pusharglistnoret 1 ...................... <tWndObj>
+  [ 64] objcall 552 ............................. tWndObj.center()
+  [ 67] pusharglist 0 ........................... <>
+  [ 69] extcall 440 ............................. <getUniqueID()>
+  [ 72] setlocal 2 .............................. tWriterId = getUniqueID()
+  [ 74] getlocal 2 .............................. <tWriterId>
+  [ 76] pushcons 17 ............................. <"struct.font.plain">
+  [ 78] pusharglist 1 ........................... <"struct.font.plain">
+  [ 80] extcall 403 ............................. <getStructVariable("struct.font.plain")>
+  [ 83] pusharglistnoret 2 ...................... <tWriterId, getStructVariable("struct.font.plain")>
+  [ 85] extcall 415 ............................. createWriter(tWriterId, getStructVariable("struct.font.plain"))
+  [ 88] getlocal 1 .............................. <tWndObj>
+  [ 90] pushcons 18 ............................. <"alert_text">
+  [ 92] pusharglist 2 ........................... <tWndObj, "alert_text">
+  [ 94] objcall 1164 ............................ <tWndObj.getElement("alert_text")>
+  [ 97] getlocal 2 .............................. <tWriterId>
+  [ 99] pusharglist 1 ........................... <tWriterId>
+  [101] extcall 417 ............................. <getWriter(tWriterId)>
+  [104] getlocal 0 .............................. <tText>
+  [106] pusharglist 2 ........................... <getWriter(tWriterId), tText>
+  [108] objcall 492 ............................. <getWriter(tWriterId).render(tText)>
+  [111] pusharglistnoret 2 ...................... <tWndObj.getElement("alert_text"), getWriter(tWriterId).render(tText)>
+  [113] objcall 1704 ............................ tWndObj.getElement("alert_text").feedImage(getWriter(tWriterId).render(tText))
+  [116] getlocal 1 .............................. <tWndObj>
+  [118] getparam 0 .............................. <me>
+  [120] pusharglist 1 ........................... <me>
+  [122] objcall 2 ............................... <me.getID()>
+  [124] pusharglistnoret 2 ...................... <tWndObj, me.getID()>
+  [126] objcall 358 ............................. tWndObj.registerClient(me.getID())
+  [129] getlocal 1 .............................. <tWndObj>
+  [131] pushsymb 2199 ........................... <#eventProcProfileDialog>
+  [134] getparam 0 .............................. <me>
+  [136] pusharglist 1 ........................... <me>
+  [138] objcall 2 ............................... <me.getID()>
+  [140] pushsymb 14 ............................. <#mouseUp>
+  [142] pusharglistnoret 4 ...................... <tWndObj, #eventProcProfileDialog, me.getID(), #mouseUp>
+  [144] objcall 0 ............................... tWndObj.registerProcedure(#eventProcProfileDialog, me.getID(), #mouseUp)
+  [146] getlocal 2 .............................. <tWriterId>
+  [148] pusharglistnoret 1 ...................... <tWriterId>
+  [150] extcall 416 ............................. removeWriter(tWriterId)
+  [153] ret
+end
+
+on printToUrl me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushcons 0 .............................. <EMPTY>
+  [  4] pusharglist 2 ........................... <me, EMPTY>
+  [  6] objcall 2196 ............................ <me.printToText(EMPTY)>
+  [  9] pushcons 8 .............................. <RETURN>
+  [ 11] pushcons 19 ............................. <"%0D%0A">
+  [ 13] pusharglist 3 ........................... <me.printToText(EMPTY), RETURN, "%0D%0A">
+  [ 15] extcall 304 ............................. <replaceChunks(me.printToText(EMPTY), RETURN, "%0D%0A")>
+  [ 18] setlocal 0 .............................. tText = replaceChunks(me.printToText(EMPTY), RETURN, "%0D%0A")
+  [ 20] pushcons 20 ............................. <"http://localhost/?profile=">
+  [ 22] getlocal 0 .............................. <tText>
+  [ 24] joinstr ................................. <"http://localhost/?profile=" & tText>
+  [ 25] pushcons 21 ............................. <"_new">
+  [ 27] pusharglistnoret 2 ...................... <"http://localhost/?profile=" & tText, "_new">
+  [ 29] extcall 105 ............................. gotoNetPage("http://localhost/?profile=" & tText, "_new")
+  [ 31] ret
+end
+
+on printToClipBoard me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushcons 0 .............................. <EMPTY>
+  [  4] pusharglist 2 ........................... <me, EMPTY>
+  [  6] objcall 2196 ............................ <me.printToText(EMPTY)>
+  [  9] setlocal 0 .............................. tText = me.printToText(EMPTY)
+  [ 11] pusharglist 0 ........................... <>
+  [ 13] extcall 440 ............................. <getUniqueID()>
+  [ 16] setlocal 1 .............................. tMemberName = getUniqueID()
+  [ 18] getlocal 1 .............................. <tMemberName>
+  [ 20] pushsymb 905 ............................ <#field>
+  [ 23] pusharglist 2 ........................... <tMemberName, #field>
+  [ 25] extcall 184 ............................. <createMember(tMemberName, #field)>
+  [ 27] pusharglist 1 ........................... <createMember(tMemberName, #field)>
+  [ 29] extcall 43 .............................. <member(createMember(tMemberName, #field))>
+  [ 31] setlocal 2 .............................. tmember = member(createMember(tMemberName, #field))
+  [ 33] getlocal 2 .............................. <tmember>
+  [ 35] getlocal 0 .............................. <tText>
+  [ 37] setobjprop 560 .......................... tmember.text = tText
+  [ 40] getlocal 2 .............................. <tmember>
+  [ 42] pusharglistnoret 1 ...................... <tmember>
+  [ 44] objcall 2205 ............................ tmember.copyToClipboard()
+  [ 47] getlocal 1 .............................. <tMemberName>
+  [ 49] pusharglistnoret 1 ...................... <tMemberName>
+  [ 51] extcall 185 ............................. removeMember(tMemberName)
+  [ 53] ret
+end
+
+on eventProcProfileDialog me, tEvent, tElemID
+  [  0] getparam 1 .............................. <tEvent>
+  [  2] pushsymb 14 ............................. <#mouseUp>
+  [  4] eq ...................................... <tEvent = #mouseUp>
+  [  5] jmpifz [176] ............................ if tEvent = #mouseUp then
+  [  8] getparam 2 .............................. <tElemID>
+  [ 10] peek 0 .................................. case tElemID of
+  [ 12] pushcons 22 ............................. <"close">
+  [ 14] nteq
+  [ 15] jmpifz [ 26] ............................ (case) "close", ...
+  [ 18] peek 0
+  [ 20] pushcons 23 ............................. <"alert_ok">
+  [ 22] eq
+  [ 23] jmpifz [ 36] ............................ (case) ..., "alert_ok":
+  [ 26] pushcons 13 ............................. <"Profile Dialog">
+  [ 28] pusharglistnoret 1 ...................... <"Profile Dialog">
+  [ 30] extcall 351 ............................. removeWindow("Profile Dialog")
+  [ 33] jmp [174]
+  [ 36] peek 0
+  [ 38] pushcons 24 ............................. <"reset">
+  [ 40] eq
+  [ 41] jmpifz [ 54] ............................ (case) "reset":
+  [ 44] getparam 0 .............................. <me>
+  [ 46] pusharglistnoret 1 ...................... <me>
+  [ 48] objcall 2194 ............................ me.reset()
+  [ 51] jmp [174]
+  [ 54] peek 0
+  [ 56] pushcons 25 ............................. <"refresh">
+  [ 58] eq
+  [ 59] jmpifz [141] ............................ (case) "refresh":
+  [ 62] getparam 0 .............................. <me>
+  [ 64] pushcons 0 .............................. <EMPTY>
+  [ 66] pusharglist 2 ........................... <me, EMPTY>
+  [ 68] objcall 2196 ............................ <me.printToText(EMPTY)>
+  [ 71] setlocal 0 .............................. tText = me.printToText(EMPTY)
+  [ 73] pusharglist 0 ........................... <>
+  [ 75] extcall 440 ............................. <getUniqueID()>
+  [ 78] setlocal 1 .............................. tWriterId = getUniqueID()
+  [ 80] getlocal 1 .............................. <tWriterId>
+  [ 82] pushcons 17 ............................. <"struct.font.plain">
+  [ 84] pusharglist 1 ........................... <"struct.font.plain">
+  [ 86] extcall 403 ............................. <getStructVariable("struct.font.plain")>
+  [ 89] pusharglistnoret 2 ...................... <tWriterId, getStructVariable("struct.font.plain")>
+  [ 91] extcall 415 ............................. createWriter(tWriterId, getStructVariable("struct.font.plain"))
+  [ 94] pushcons 13 ............................. <"Profile Dialog">
+  [ 96] pusharglist 1 ........................... <"Profile Dialog">
+  [ 98] extcall 352 ............................. <getWindow("Profile Dialog")>
+  [101] setlocal 2 .............................. tWndObj = getWindow("Profile Dialog")
+  [103] getlocal 2 .............................. <tWndObj>
+  [105] pushcons 18 ............................. <"alert_text">
+  [107] pusharglist 2 ........................... <tWndObj, "alert_text">
+  [109] objcall 1164 ............................ <tWndObj.getElement("alert_text")>
+  [112] getlocal 1 .............................. <tWriterId>
+  [114] pusharglist 1 ........................... <tWriterId>
+  [116] extcall 417 ............................. <getWriter(tWriterId)>
+  [119] getlocal 0 .............................. <tText>
+  [121] pusharglist 2 ........................... <getWriter(tWriterId), tText>
+  [123] objcall 492 ............................. <getWriter(tWriterId).render(tText)>
+  [126] pusharglistnoret 2 ...................... <tWndObj.getElement("alert_text"), getWriter(tWriterId).render(tText)>
+  [128] objcall 1704 ............................ tWndObj.getElement("alert_text").feedImage(getWriter(tWriterId).render(tText))
+  [131] getlocal 1 .............................. <tWriterId>
+  [133] pusharglistnoret 1 ...................... <tWriterId>
+  [135] extcall 416 ............................. removeWriter(tWriterId)
+  [138] jmp [174]
+  [141] peek 0
+  [143] pushcons 26 ............................. <"printtourl">
+  [145] eq
+  [146] jmpifz [159] ............................ (case) "printtourl":
+  [149] getparam 0 .............................. <me>
+  [151] pusharglistnoret 1 ...................... <me>
+  [153] objcall 2197 ............................ me.printToUrl()
+  [156] jmp [174]
+  [159] peek 0
+  [161] pushcons 27 ............................. <"copytoclipboard">
+  [163] eq
+  [164] jmpifz [174] ............................ (case) "copytoclipboard":
+  [167] getparam 0 .............................. <me>
+  [169] pusharglistnoret 1 ...................... <me>
+  [171] objcall 2198 ............................ me.printToClipBoard()
+  [174] pop 1 ................................... end case
+  [176] ret
+end
+
+on handlers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] pusharglistnoret 1 ...................... <[]>
+  [  5] extcall 26 .............................. return []
+  [  7] ret
+end

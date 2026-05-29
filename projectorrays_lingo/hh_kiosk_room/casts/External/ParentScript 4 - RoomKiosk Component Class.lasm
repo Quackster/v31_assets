@@ -1,0 +1,325 @@
+property pState, pValidPartProps, pValidPartGroups
+
+on construct me
+  [  0] pushsymb 10 ............................. <#userlogin>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <me>
+  [  6] objcall 11 .............................. <me.getID()>
+  [  8] pushsymb 234 ............................ <#checkWebShortcuts>
+  [ 10] pusharglistnoret 3 ...................... <#userlogin, me.getID(), #checkWebShortcuts>
+  [ 12] extcall 9 ............................... registerMessage(#userlogin, me.getID(), #checkWebShortcuts)
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushcons 0 .............................. <"start">
+  [ 18] pusharglist 2 ........................... <me, "start">
+  [ 20] objcall 6 ............................... <me.updateState("start")>
+  [ 22] pusharglistnoret 1 ...................... <me.updateState("start")>
+  [ 24] extcall 12 .............................. return me.updateState("start")
+  [ 26] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 10 ............................. <#userlogin>
+  [  2] getparam 0 .............................. <me>
+  [  4] pusharglist 1 ........................... <me>
+  [  6] objcall 11 .............................. <me.getID()>
+  [  8] pusharglistnoret 2 ...................... <#userlogin, me.getID()>
+  [ 10] extcall 14 .............................. unregisterMessage(#userlogin, me.getID())
+  [ 12] getparam 0 .............................. <me>
+  [ 14] pushcons 1 .............................. <"reset">
+  [ 16] pusharglist 2 ........................... <me, "reset">
+  [ 18] objcall 6 ............................... <me.updateState("reset")>
+  [ 20] pusharglistnoret 1 ...................... <me.updateState("reset")>
+  [ 22] extcall 12 .............................. return me.updateState("reset")
+  [ 24] ret
+end
+
+on showHideRoomKiosk me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 15 .............................. <me.getInterface()>
+  [  6] pusharglist 1 ........................... <me.getInterface()>
+  [  8] objcall 2 ............................... <me.getInterface().showHideRoomKiosk()>
+  [ 10] pusharglistnoret 1 ...................... <me.getInterface().showHideRoomKiosk()>
+  [ 12] extcall 12 .............................. return me.getInterface().showHideRoomKiosk()
+  [ 14] ret
+end
+
+on sendNewRoomData me, tName, tMarker, tDoorinfo, tShowOwnerName
+  [  0] pushcons 2 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 17 .............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 16 .............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 10] jmpifz [ 89] ............................ if connectionExists(getVariable("connection.info.id")) then / else
+  [ 13] getparam 4 .............................. <tShowOwnerName>
+  [ 15] pusharglist 1 ........................... <tShowOwnerName>
+  [ 17] extcall 25 .............................. <integer(tShowOwnerName)>
+  [ 19] pusharglist 1 ........................... <integer(tShowOwnerName)>
+  [ 21] extcall 245 ............................. <integerp(integer(tShowOwnerName))>
+  [ 23] not ..................................... <not integerp(integer(tShowOwnerName))>
+  [ 24] jmpifz [ 43] ............................ if not integerp(integer(tShowOwnerName)) then
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushsymb 3 .............................. <#sendNewRoomData>
+  [ 31] pushcons 3 .............................. <"Illegal type for showOwnerName, must be number">
+  [ 33] pushsymb 24 ............................. <#major>
+  [ 35] pusharglist 4 ........................... <me, #sendNewRoomData, "Illegal type for showOwnerName, must be number", #major>
+  [ 37] extcall 23 .............................. <error(me, #sendNewRoomData, "Illegal type for showOwnerName, must be number", #major)>
+  [ 39] pusharglistnoret 1 ...................... <error(me, #sendNewRoomData, "Illegal type for showOwnerName, must be number", #major)>
+  [ 41] extcall 12 .............................. return error(me, #sendNewRoomData, "Illegal type for showOwnerName, must be number", #major)
+  [ 43] pushcons 2 .............................. <"connection.info.id">
+  [ 45] pusharglist 1 ........................... <"connection.info.id">
+  [ 47] extcall 17 .............................. <getVariable("connection.info.id")>
+  [ 49] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 51] extcall 18 .............................. <getConnection(getVariable("connection.info.id"))>
+  [ 53] pushcons 4 .............................. <"CREATEFLAT">
+  [ 55] pushsymb 95 ............................. <#string>
+  [ 57] getparam 1 .............................. <tName>
+  [ 59] pushsymb 95 ............................. <#string>
+  [ 61] getparam 2 .............................. <tMarker>
+  [ 63] pushsymb 95 ............................. <#string>
+  [ 65] getparam 3 .............................. <tDoorinfo>
+  [ 67] pushsymb 25 ............................. <#integer>
+  [ 69] getparam 4 .............................. <tShowOwnerName>
+  [ 71] pusharglist 1 ........................... <tShowOwnerName>
+  [ 73] extcall 25 .............................. <integer(tShowOwnerName)>
+  [ 75] pusharglist 8 ........................... <[#string: tName, #string: tMarker, #string: tDoorinfo, #integer: integer(tShowOwnerName)]>
+  [ 77] pushproplist ............................ <[#string: tName, #string: tMarker, #string: tDoorinfo, #integer: integer(tShowOwnerName)]>
+  [ 78] pusharglist 3 ........................... <getConnection(getVariable("connection.info.id")), "CREATEFLAT", [#string: tName, #string: tMarker, #string: tDoorinfo, #integer: integer(tShowOwnerName)]>
+  [ 80] objcall 19 .............................. <getConnection(getVariable("connection.info.id")).send("CREATEFLAT", [#string: tName, #string: tMarker, #string: tDoorinfo, #integer: integer(tShowOwnerName)])>
+  [ 82] pusharglistnoret 1 ...................... <getConnection(getVariable("connection.info.id")).send("CREATEFLAT", [#string: tName, #string: tMarker, #string: tDoorinfo, #integer: integer(tShowOwnerName)])>
+  [ 84] extcall 12 .............................. return getConnection(getVariable("connection.info.id")).send("CREATEFLAT", [#string: tName, #string: tMarker, #string: tDoorinfo, #integer: integer(tShowOwnerName)])
+  [ 86] jmp [ 94]
+  [ 89] pushzero ................................ <0>
+  [ 90] pusharglistnoret 1 ...................... <0>
+  [ 92] extcall 12 .............................. return 0
+  [ 94] ret
+end
+
+on sendSetFlatInfo me, tFlatID, tDesc, tPassword, tAbleToMoveFurniture, tMaxVisitors
+  [  0] pushcons 2 .............................. <"connection.info.id">
+  [  2] pusharglist 1 ........................... <"connection.info.id">
+  [  4] extcall 17 .............................. <getVariable("connection.info.id")>
+  [  6] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [  8] extcall 16 .............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 10] jmpifz [124] ............................ if connectionExists(getVariable("connection.info.id")) then / else
+  [ 13] getparam 3 .............................. <tPassword>
+  [ 15] pusharglist 1 ........................... <tPassword>
+  [ 17] extcall 22 .............................. <voidp(tPassword)>
+  [ 19] jmpifz [ 26] ............................ if voidp(tPassword) then
+  [ 22] pushcons 5 .............................. <EMPTY>
+  [ 24] setparam 3 .............................. tPassword = EMPTY
+  [ 26] pusharglist 0 ........................... <[:]>
+  [ 28] pushproplist ............................ <[:]>
+  [ 29] setlocal 0 .............................. tMsg = [:]
+  [ 31] getlocal 0 .............................. <tMsg>
+  [ 33] pushsymb 25 ............................. <#integer>
+  [ 35] getparam 1 .............................. <tFlatID>
+  [ 37] pusharglist 1 ........................... <tFlatID>
+  [ 39] extcall 25 .............................. <integer(tFlatID)>
+  [ 41] pusharglistnoret 3 ...................... <tMsg, #integer, integer(tFlatID)>
+  [ 43] objcall 246 ............................. tMsg.addProp(#integer, integer(tFlatID))
+  [ 45] getlocal 0 .............................. <tMsg>
+  [ 47] pushsymb 95 ............................. <#string>
+  [ 49] getparam 2 .............................. <tDesc>
+  [ 51] pusharglistnoret 3 ...................... <tMsg, #string, tDesc>
+  [ 53] objcall 246 ............................. tMsg.addProp(#string, tDesc)
+  [ 55] getlocal 0 .............................. <tMsg>
+  [ 57] pushsymb 95 ............................. <#string>
+  [ 59] getparam 3 .............................. <tPassword>
+  [ 61] pusharglistnoret 3 ...................... <tMsg, #string, tPassword>
+  [ 63] objcall 246 ............................. tMsg.addProp(#string, tPassword)
+  [ 65] getlocal 0 .............................. <tMsg>
+  [ 67] pushsymb 25 ............................. <#integer>
+  [ 69] getparam 4 .............................. <tAbleToMoveFurniture>
+  [ 71] pusharglist 1 ........................... <tAbleToMoveFurniture>
+  [ 73] extcall 25 .............................. <integer(tAbleToMoveFurniture)>
+  [ 75] pusharglistnoret 3 ...................... <tMsg, #integer, integer(tAbleToMoveFurniture)>
+  [ 77] objcall 246 ............................. tMsg.addProp(#integer, integer(tAbleToMoveFurniture))
+  [ 79] getparam 5 .............................. <tMaxVisitors>
+  [ 81] pusharglist 1 ........................... <tMaxVisitors>
+  [ 83] extcall 22 .............................. <voidp(tMaxVisitors)>
+  [ 85] not ..................................... <not voidp(tMaxVisitors)>
+  [ 86] jmpifz [103] ............................ if not voidp(tMaxVisitors) then
+  [ 89] getlocal 0 .............................. <tMsg>
+  [ 91] pushsymb 25 ............................. <#integer>
+  [ 93] getparam 5 .............................. <tMaxVisitors>
+  [ 95] pusharglist 1 ........................... <tMaxVisitors>
+  [ 97] extcall 25 .............................. <integer(tMaxVisitors)>
+  [ 99] pusharglistnoret 3 ...................... <tMsg, #integer, integer(tMaxVisitors)>
+  [101] objcall 246 ............................. tMsg.addProp(#integer, integer(tMaxVisitors))
+  [103] pushcons 2 .............................. <"connection.info.id">
+  [105] pusharglist 1 ........................... <"connection.info.id">
+  [107] extcall 17 .............................. <getVariable("connection.info.id")>
+  [109] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [111] extcall 18 .............................. <getConnection(getVariable("connection.info.id"))>
+  [113] pushcons 6 .............................. <"SETFLATINFO">
+  [115] getlocal 0 .............................. <tMsg>
+  [117] pusharglistnoret 3 ...................... <getConnection(getVariable("connection.info.id")), "SETFLATINFO", tMsg>
+  [119] objcall 19 .............................. getConnection(getVariable("connection.info.id")).send("SETFLATINFO", tMsg)
+  [121] jmp [129]
+  [124] pushzero ................................ <0>
+  [125] pusharglistnoret 1 ...................... <0>
+  [127] extcall 12 .............................. return 0
+  [129] ret
+end
+
+on sendFlatCategory me, tNodeId, tCategoryID
+  [  0] getparam 1 .............................. <tNodeId>
+  [  2] pusharglist 1 ........................... <tNodeId>
+  [  4] extcall 22 .............................. <voidp(tNodeId)>
+  [  6] jmpifz [ 25] ............................ if voidp(tNodeId) then
+  [  9] getparam 0 .............................. <me>
+  [ 11] pushcons 7 .............................. <"Node ID expected!">
+  [ 13] pushsymb 5 .............................. <#sendFlatCategory>
+  [ 15] pushsymb 24 ............................. <#major>
+  [ 17] pusharglist 4 ........................... <me, "Node ID expected!", #sendFlatCategory, #major>
+  [ 19] extcall 23 .............................. <error(me, "Node ID expected!", #sendFlatCategory, #major)>
+  [ 21] pusharglistnoret 1 ...................... <error(me, "Node ID expected!", #sendFlatCategory, #major)>
+  [ 23] extcall 12 .............................. return error(me, "Node ID expected!", #sendFlatCategory, #major)
+  [ 25] getparam 2 .............................. <tCategoryID>
+  [ 27] pusharglist 1 ........................... <tCategoryID>
+  [ 29] extcall 22 .............................. <voidp(tCategoryID)>
+  [ 31] jmpifz [ 50] ............................ if voidp(tCategoryID) then
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pushcons 8 .............................. <"Category ID expected!">
+  [ 38] pushsymb 5 .............................. <#sendFlatCategory>
+  [ 40] pushsymb 24 ............................. <#major>
+  [ 42] pusharglist 4 ........................... <me, "Category ID expected!", #sendFlatCategory, #major>
+  [ 44] extcall 23 .............................. <error(me, "Category ID expected!", #sendFlatCategory, #major)>
+  [ 46] pusharglistnoret 1 ...................... <error(me, "Category ID expected!", #sendFlatCategory, #major)>
+  [ 48] extcall 12 .............................. return error(me, "Category ID expected!", #sendFlatCategory, #major)
+  [ 50] pushcons 2 .............................. <"connection.info.id">
+  [ 52] pusharglist 1 ........................... <"connection.info.id">
+  [ 54] extcall 17 .............................. <getVariable("connection.info.id")>
+  [ 56] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 58] extcall 16 .............................. <connectionExists(getVariable("connection.info.id"))>
+  [ 60] jmpifz [105] ............................ if connectionExists(getVariable("connection.info.id")) then / else
+  [ 63] pushcons 2 .............................. <"connection.info.id">
+  [ 65] pusharglist 1 ........................... <"connection.info.id">
+  [ 67] extcall 17 .............................. <getVariable("connection.info.id")>
+  [ 69] pusharglist 1 ........................... <getVariable("connection.info.id")>
+  [ 71] extcall 18 .............................. <getConnection(getVariable("connection.info.id"))>
+  [ 73] pushcons 9 .............................. <"SETFLATCAT">
+  [ 75] pushsymb 25 ............................. <#integer>
+  [ 77] getparam 1 .............................. <tNodeId>
+  [ 79] pusharglist 1 ........................... <tNodeId>
+  [ 81] extcall 25 .............................. <integer(tNodeId)>
+  [ 83] pushsymb 25 ............................. <#integer>
+  [ 85] getparam 2 .............................. <tCategoryID>
+  [ 87] pusharglist 1 ........................... <tCategoryID>
+  [ 89] extcall 25 .............................. <integer(tCategoryID)>
+  [ 91] pusharglist 4 ........................... <[#integer: integer(tNodeId), #integer: integer(tCategoryID)]>
+  [ 93] pushproplist ............................ <[#integer: integer(tNodeId), #integer: integer(tCategoryID)]>
+  [ 94] pusharglist 3 ........................... <getConnection(getVariable("connection.info.id")), "SETFLATCAT", [#integer: integer(tNodeId), #integer: integer(tCategoryID)]>
+  [ 96] objcall 19 .............................. <getConnection(getVariable("connection.info.id")).send("SETFLATCAT", [#integer: integer(tNodeId), #integer: integer(tCategoryID)])>
+  [ 98] pusharglistnoret 1 ...................... <getConnection(getVariable("connection.info.id")).send("SETFLATCAT", [#integer: integer(tNodeId), #integer: integer(tCategoryID)])>
+  [100] extcall 12 .............................. return getConnection(getVariable("connection.info.id")).send("SETFLATCAT", [#integer: integer(tNodeId), #integer: integer(tCategoryID)])
+  [102] jmp [110]
+  [105] pushzero ................................ <0>
+  [106] pusharglistnoret 1 ...................... <0>
+  [108] extcall 12 .............................. return 0
+  [110] ret
+end
+
+on updateState me, tstate, tProps
+  [  0] getparam 1 .............................. <tstate>
+  [  2] peek 0 .................................. case tstate of
+  [  4] pushcons 1 .............................. <"reset">
+  [  6] eq
+  [  7] jmpifz [ 35] ............................ (case) "reset":
+  [ 10] getparam 1 .............................. <tstate>
+  [ 12] setprop 28 .............................. pState = tstate
+  [ 14] pop 1
+  [ 16] pushsymb 29 ............................. <#open_roomkiosk>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] pusharglist 1 ........................... <me>
+  [ 22] objcall 11 .............................. <me.getID()>
+  [ 24] pusharglist 2 ........................... <#open_roomkiosk, me.getID()>
+  [ 26] extcall 14 .............................. <unregisterMessage(#open_roomkiosk, me.getID())>
+  [ 28] pusharglistnoret 1 ...................... <unregisterMessage(#open_roomkiosk, me.getID())>
+  [ 30] extcall 12 .............................. return unregisterMessage(#open_roomkiosk, me.getID())
+  [ 32] jmp [ 91]
+  [ 35] peek 0
+  [ 37] pushcons 0 .............................. <"start">
+  [ 39] eq
+  [ 40] jmpifz [ 70] ............................ (case) "start":
+  [ 43] getparam 1 .............................. <tstate>
+  [ 45] setprop 28 .............................. pState = tstate
+  [ 47] pop 1
+  [ 49] pushsymb 29 ............................. <#open_roomkiosk>
+  [ 51] getparam 0 .............................. <me>
+  [ 53] pusharglist 1 ........................... <me>
+  [ 55] objcall 11 .............................. <me.getID()>
+  [ 57] pushsymb 2 .............................. <#showHideRoomKiosk>
+  [ 59] pusharglist 3 ........................... <#open_roomkiosk, me.getID(), #showHideRoomKiosk>
+  [ 61] extcall 9 ............................... <registerMessage(#open_roomkiosk, me.getID(), #showHideRoomKiosk)>
+  [ 63] pusharglistnoret 1 ...................... <registerMessage(#open_roomkiosk, me.getID(), #showHideRoomKiosk)>
+  [ 65] extcall 12 .............................. return registerMessage(#open_roomkiosk, me.getID(), #showHideRoomKiosk)
+  [ 67] jmp [ 91] ............................... (case) otherwise:
+  [ 70] pop 1
+  [ 72] getparam 0 .............................. <me>
+  [ 74] pushcons 10 ............................. <"Unknown state:">
+  [ 76] getparam 1 .............................. <tstate>
+  [ 78] joinpadstr .............................. <"Unknown state:" && tstate>
+  [ 79] pushsymb 6 .............................. <#updateState>
+  [ 81] pushsymb 30 ............................. <#minor>
+  [ 83] pusharglist 4 ........................... <me, "Unknown state:" && tstate, #updateState, #minor>
+  [ 85] extcall 23 .............................. <error(me, "Unknown state:" && tstate, #updateState, #minor)>
+  [ 87] pusharglistnoret 1 ...................... <error(me, "Unknown state:" && tstate, #updateState, #minor)>
+  [ 89] extcall 12 .............................. return error(me, "Unknown state:" && tstate, #updateState, #minor)
+  [ 91] pop 1 ................................... end case
+  [ 93] ret
+end
+
+on getState me
+  [  0] getprop 28 .............................. <pState>
+  [  2] pusharglistnoret 1 ...................... <pState>
+  [  4] extcall 12 .............................. return pState
+  [  6] ret
+end
+
+on checkWebShortcuts me, tChecked
+  [  0] getparam 1 .............................. <tChecked>
+  [  2] pushint8 1 .............................. <1>
+  [  4] eq ...................................... <tChecked = 1>
+  [  5] jmpifz [ 20] ............................ if tChecked = 1 then
+  [  8] pushsymb 29 ............................. <#open_roomkiosk>
+  [ 10] pusharglistnoret 1 ...................... <#open_roomkiosk>
+  [ 12] extcall 35 .............................. executeMessage(#open_roomkiosk)
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglistnoret 1 ...................... <1>
+  [ 18] extcall 12 .............................. return 1
+  [ 20] pushcons 11 ............................. <"shortcut.id">
+  [ 22] pusharglist 1 ........................... <"shortcut.id">
+  [ 24] extcall 33 .............................. <variableExists("shortcut.id")>
+  [ 26] jmpifz [ 80] ............................ if variableExists("shortcut.id") then
+  [ 29] pushcons 11 ............................. <"shortcut.id">
+  [ 31] pusharglist 1 ........................... <"shortcut.id">
+  [ 33] extcall 34 .............................. <getIntVariable("shortcut.id")>
+  [ 35] setlocal 0 .............................. tShortcutID = getIntVariable("shortcut.id")
+  [ 37] getlocal 0 .............................. <tShortcutID>
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] eq ...................................... <tShortcutID = 1>
+  [ 42] jmpifz [ 80] ............................ if tShortcutID = 1 then
+  [ 45] pushsymb 230 ............................ <#roommatic_opening_timeout>
+  [ 47] setlocal 1 .............................. tTimeoutID = #roommatic_opening_timeout
+  [ 49] getlocal 1 .............................. <tTimeoutID>
+  [ 51] pusharglist 1 ........................... <tTimeoutID>
+  [ 53] extcall 231 ............................. <timeoutExists(tTimeoutID)>
+  [ 55] not ..................................... <not timeoutExists(tTimeoutID)>
+  [ 56] jmpifz [ 80] ............................ if not timeoutExists(tTimeoutID) then
+  [ 59] pushsymb 233 ............................ <#tTimeoutID>
+  [ 61] pushint16 2500 .......................... <2500>
+  [ 64] pushsymb 234 ............................ <#checkWebShortcuts>
+  [ 66] getparam 0 .............................. <me>
+  [ 68] pusharglist 1 ........................... <me>
+  [ 70] objcall 11 .............................. <me.getID()>
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pushint8 1 .............................. <1>
+  [ 76] pusharglistnoret 6 ...................... <#tTimeoutID, 2500, #checkWebShortcuts, me.getID(), 1, 1>
+  [ 78] extcall 232 ............................. createTimeout(#tTimeoutID, 2500, #checkWebShortcuts, me.getID(), 1, 1)
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] pusharglistnoret 1 ...................... <1>
+  [ 84] extcall 12 .............................. return 1
+  [ 86] ret
+end

@@ -1,0 +1,1487 @@
+property pPageData, pSmallImg, pSelectedOrderNum, pSelectedColorNum, pSelectedProduct, pLastProductNum, pNumOfColorBoxies, pCurrentProductNum
+
+on construct me
+  [  0] pushsymb 323 ............................ <#catalogue>
+  [  3] pusharglist 1 ........................... <#catalogue>
+  [  5] extcall 137 ............................. <getThread(#catalogue)>
+  [  7] pusharglist 1 ........................... <getThread(#catalogue)>
+  [  9] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [ 11] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [ 13] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [ 15] setlocal 0 .............................. tCataloguePage = getThread(#catalogue).getInterface().getCatalogWindow()
+  [ 17] getlocal 0 .............................. <tCataloguePage>
+  [ 19] not ..................................... <not tCataloguePage>
+  [ 20] jmpifz [ 39] ............................ if not tCataloguePage then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 0 .............................. <"Couldn't access catalogue window!">
+  [ 27] pushsymb 0 .............................. <#construct>
+  [ 29] pushsymb 51 ............................. <#major>
+  [ 31] pusharglist 4 ........................... <me, "Couldn't access catalogue window!", #construct, #major>
+  [ 33] extcall 50 .............................. <error(me, "Couldn't access catalogue window!", #construct, #major)>
+  [ 35] pusharglistnoret 1 ...................... <error(me, "Couldn't access catalogue window!", #construct, #major)>
+  [ 37] extcall 49 .............................. return error(me, "Couldn't access catalogue window!", #construct, #major)
+  [ 39] pusharglist 0 ........................... <[:]>
+  [ 41] pushproplist ............................ <[:]>
+  [ 42] setprop 698 ............................. pPageData = [:]
+  [ 45] pushint8 32 ............................. <32>
+  [ 47] pushint8 32 ............................. <32>
+  [ 49] pushint8 32 ............................. <32>
+  [ 51] pusharglist 3 ........................... <32, 32, 32>
+  [ 53] extcall 42 .............................. <image(32, 32, 32)>
+  [ 55] setprop 41 .............................. pSmallImg = image(32, 32, 32)
+  [ 57] pushint8 1 .............................. <1>
+  [ 59] setprop 699 ............................. pSelectedOrderNum = 1
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] setprop 700 ............................. pSelectedColorNum = 1
+  [ 67] pushzero ................................ <0>
+  [ 68] setprop 166 ............................. pLastProductNum = 0
+  [ 70] pushzero ................................ <0>
+  [ 71] setprop 701 ............................. pNumOfColorBoxies = 0
+  [ 74] pushint8 1 .............................. <1>
+  [ 76] setlocal 1
+  [ 78] getlocal 1
+  [ 80] pushint8 50 ............................. <50>
+  [ 82] lteq
+  [ 83] jmpifz [128] ............................ repeat with f = 1 to 50
+  [ 86] pushcons 1 .............................. <"ctlg_selectcolor_bg_">
+  [ 88] getlocal 1 .............................. <f>
+  [ 90] joinstr ................................. <"ctlg_selectcolor_bg_" & f>
+  [ 91] setlocal 2 .............................. tID = "ctlg_selectcolor_bg_" & f
+  [ 93] getlocal 0 .............................. <tCataloguePage>
+  [ 95] getlocal 2 .............................. <tID>
+  [ 97] pusharglist 2 ........................... <tCataloguePage, tID>
+  [ 99] objcall 123 ............................. <tCataloguePage.elementExists(tID)>
+  [101] jmpifz [116] ............................ if tCataloguePage.elementExists(tID) then
+  [104] getprop 701 ............................. <pNumOfColorBoxies>
+  [107] pushint8 1 .............................. <1>
+  [109] add ..................................... <pNumOfColorBoxies + 1>
+  [110] setprop 701 ............................. pNumOfColorBoxies = pNumOfColorBoxies + 1
+  [113] jmp [119] ............................... next repeat
+  [116] jmp [128] ............................... exit repeat
+  [119] pushint8 1
+  [121] getlocal 1
+  [123] add
+  [124] setlocal 1
+  [126] endrepeat [ 78]
+  [128] getlocal 0 .............................. <tCataloguePage>
+  [130] pushcons 2 .............................. <"trophies_habbo_name">
+  [132] pusharglist 2 ........................... <tCataloguePage, "trophies_habbo_name">
+  [134] objcall 123 ............................. <tCataloguePage.elementExists("trophies_habbo_name")>
+  [136] jmpifz [168] ............................ if tCataloguePage.elementExists("trophies_habbo_name") then
+  [139] pushsymb 100 ............................ <#session>
+  [141] pusharglist 1 ........................... <#session>
+  [143] extcall 87 .............................. <getObject(#session)>
+  [145] pushsymb 336 ............................ <#userName>
+  [148] pusharglist 2 ........................... <getObject(#session), #userName>
+  [150] objcall 101 ............................. <getObject(#session).GET(#userName)>
+  [152] setlocal 3 .............................. tUserName = getObject(#session).GET(#userName)
+  [154] getlocal 0 .............................. <tCataloguePage>
+  [156] pushcons 2 .............................. <"trophies_habbo_name">
+  [158] pusharglist 2 ........................... <tCataloguePage, "trophies_habbo_name">
+  [160] objcall 114 ............................. <tCataloguePage.getElement("trophies_habbo_name")>
+  [162] getlocal 3 .............................. <tUserName>
+  [164] pusharglistnoret 2 ...................... <tCataloguePage.getElement("trophies_habbo_name"), tUserName>
+  [166] objcall 115 ............................. tCataloguePage.getElement("trophies_habbo_name").setText(tUserName)
+  [168] pushsymb 709 ............................ <#serverDate>
+  [171] getparam 0 .............................. <me>
+  [173] pusharglist 1 ........................... <me>
+  [175] objcall 64 .............................. <me.getID()>
+  [177] pushsymb 706 ............................ <#setDate>
+  [180] pusharglistnoret 3 ...................... <#serverDate, me.getID(), #setDate>
+  [182] extcall 62 .............................. registerMessage(#serverDate, me.getID(), #setDate)
+  [184] pushsymb 710 ............................ <#getServerDate>
+  [187] pusharglist 1 ........................... <#getServerDate>
+  [189] extcall 77 .............................. <objectExists(#getServerDate)>
+  [191] jmpifz [206] ............................ if objectExists(#getServerDate) then
+  [194] pushsymb 710 ............................ <#getServerDate>
+  [197] pusharglist 1 ........................... <#getServerDate>
+  [199] extcall 87 .............................. <getObject(#getServerDate)>
+  [201] pusharglistnoret 1 ...................... <getObject(#getServerDate)>
+  [203] objcall 711 ............................. getObject(#getServerDate).getDate()
+  [206] pushint8 1 .............................. <1>
+  [208] pusharglistnoret 1 ...................... <1>
+  [210] extcall 49 .............................. return 1
+  [212] ret
+end
+
+on define me, tPageProps
+  [  0] getparam 1 .............................. <tPageProps>
+  [  2] getobjprop 152 .......................... <tPageProps.ilk>
+  [  4] pushsymb 153 ............................ <#propList>
+  [  6] nteq .................................... <tPageProps.ilk <> #propList>
+  [  7] jmpifz [ 26] ............................ if tPageProps.ilk <> #propList then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushcons 3 .............................. <"Incorrect Catalogue page data">
+  [ 14] pushsymb 180 ............................ <#define>
+  [ 16] pushsymb 51 ............................. <#major>
+  [ 18] pusharglist 4 ........................... <me, "Incorrect Catalogue page data", #define, #major>
+  [ 20] extcall 50 .............................. <error(me, "Incorrect Catalogue page data", #define, #major)>
+  [ 22] pusharglistnoret 1 ...................... <error(me, "Incorrect Catalogue page data", #define, #major)>
+  [ 24] extcall 49 .............................. return error(me, "Incorrect Catalogue page data", #define, #major)
+  [ 26] pusharglist 0 ........................... <[:]>
+  [ 28] pushproplist ............................ <[:]>
+  [ 29] setprop 698 ............................. pPageData = [:]
+  [ 32] getprop 698 ............................. <pPageData>
+  [ 35] pusharglistnoret 1 ...................... <pPageData>
+  [ 37] objcall 451 ............................. pPageData.sort()
+  [ 40] getparam 1 .............................. <tPageProps>
+  [ 42] pushcons 4 .............................. <"productList">
+  [ 44] pusharglist 2 ........................... <tPageProps, "productList">
+  [ 46] objcall 85 .............................. <tPageProps["productList"]>
+  [ 48] pusharglist 1 ........................... <tPageProps["productList"]>
+  [ 50] extcall 95 .............................. <voidp(tPageProps["productList"])>
+  [ 52] not ..................................... <not voidp(tPageProps["productList"])>
+  [ 53] jmpifz [238] ............................ if not voidp(tPageProps["productList"]) then
+  [ 56] getparam 1 .............................. <tPageProps>
+  [ 58] pushcons 4 .............................. <"productList">
+  [ 60] pusharglist 2 ........................... <tPageProps, "productList">
+  [ 62] objcall 85 .............................. <tPageProps["productList"]>
+  [ 64] setlocal 0 .............................. tProducts = tPageProps["productList"]
+  [ 66] pushint8 1 .............................. <1>
+  [ 68] setlocal 1
+  [ 70] getlocal 1
+  [ 72] getlocal 0 .............................. <tProducts>
+  [ 74] getobjprop 176 .......................... <tProducts.count>
+  [ 76] lteq
+  [ 77] jmpifz [238] ............................ repeat with f = 1 to tProducts.count
+  [ 80] getlocal 0 .............................. <tProducts>
+  [ 82] getlocal 1 .............................. <f>
+  [ 84] pusharglist 2 ........................... <tProducts, f>
+  [ 86] objcall 85 .............................. <tProducts[f]>
+  [ 88] pushcons 5 .............................. <"class">
+  [ 90] pusharglist 2 ........................... <tProducts[f], "class">
+  [ 92] objcall 85 .............................. <tProducts[f]["class"]>
+  [ 94] pusharglist 1 ........................... <tProducts[f]["class"]>
+  [ 96] extcall 95 .............................. <voidp(tProducts[f]["class"])>
+  [ 98] not ..................................... <not voidp(tProducts[f]["class"])>
+  [ 99] jmpifz [229] ............................ if not voidp(tProducts[f]["class"]) then
+  [102] getlocal 0 .............................. <tProducts>
+  [104] getlocal 1 .............................. <f>
+  [106] pusharglist 2 ........................... <tProducts, f>
+  [108] objcall 85 .............................. <tProducts[f]>
+  [110] pushcons 5 .............................. <"class">
+  [112] pusharglist 2 ........................... <tProducts[f], "class">
+  [114] objcall 85 .............................. <tProducts[f]["class"]>
+  [116] setlocal 2 .............................. tClass = tProducts[f]["class"]
+  [118] getlocal 2 .............................. <tClass>
+  [120] pushcons 6 .............................. <"*">
+  [122] containsstr ............................. <tClass contains "*">
+  [123] jmpifz [151] ............................ if tClass contains "*" then
+  [126] getlocal 2 .............................. <tClass>
+  [128] pushsymb 380 ............................ <#char>
+  [131] pushint8 1 .............................. <1>
+  [133] pushcons 6 .............................. <"*">
+  [135] getlocal 2 .............................. <tClass>
+  [137] pusharglist 2 ........................... <"*", tClass>
+  [139] extcall 381 ............................. <offset("*", tClass)>
+  [142] pushint8 1 .............................. <1>
+  [144] sub ..................................... <offset("*", tClass) - 1>
+  [145] pusharglist 4 ........................... <tClass, #char, 1, offset("*", tClass) - 1>
+  [147] objcall 179 ............................. <tClass.char[1..offset("*", tClass) - 1]>
+  [149] setlocal 2 .............................. tClass = tClass.char[1..offset("*", tClass) - 1]
+  [151] getprop 698 ............................. <pPageData>
+  [154] getlocal 2 .............................. <tClass>
+  [156] pusharglist 2 ........................... <pPageData, tClass>
+  [158] objcall 85 .............................. <pPageData[tClass]>
+  [160] pusharglist 1 ........................... <pPageData[tClass]>
+  [162] extcall 95 .............................. <voidp(pPageData[tClass])>
+  [164] jmpifz [193] ............................ if voidp(pPageData[tClass]) then
+  [167] getprop 698 ............................. <pPageData>
+  [170] getlocal 2 .............................. <tClass>
+  [172] pusharglist 0 ........................... <[:]>
+  [174] pushproplist ............................ <[:]>
+  [175] pusharglistnoret 3 ...................... <pPageData, tClass, [:]>
+  [177] objcall 82 .............................. pPageData[tClass] = [:]
+  [179] getprop 698 ............................. <pPageData>
+  [182] getlocal 2 .............................. <tClass>
+  [184] pusharglist 2 ........................... <pPageData, tClass>
+  [186] objcall 85 .............................. <pPageData[tClass]>
+  [188] pusharglistnoret 1 ...................... <pPageData[tClass]>
+  [190] objcall 451 ............................. pPageData[tClass].sort()
+  [193] getprop 698 ............................. <pPageData>
+  [196] getlocal 2 .............................. <tClass>
+  [198] pusharglist 2 ........................... <pPageData, tClass>
+  [200] objcall 85 .............................. <pPageData[tClass]>
+  [202] getlocal 0 .............................. <tProducts>
+  [204] getlocal 1 .............................. <f>
+  [206] pusharglist 2 ........................... <tProducts, f>
+  [208] objcall 85 .............................. <tProducts[f]>
+  [210] pushcons 5 .............................. <"class">
+  [212] pusharglist 2 ........................... <tProducts[f], "class">
+  [214] objcall 85 .............................. <tProducts[f]["class"]>
+  [216] getlocal 0 .............................. <tProducts>
+  [218] getlocal 1 .............................. <f>
+  [220] pusharglist 2 ........................... <tProducts, f>
+  [222] objcall 85 .............................. <tProducts[f]>
+  [224] pusharglistnoret 3 ...................... <pPageData[tClass], tProducts[f]["class"], tProducts[f]>
+  [226] objcall 369 ............................. pPageData[tClass].addProp(tProducts[f]["class"], tProducts[f])
+  [229] pushint8 1
+  [231] getlocal 1
+  [233] add
+  [234] setlocal 1
+  [236] endrepeat [ 70]
+  [238] getprop 698 ............................. <pPageData>
+  [241] getobjprop 176 .......................... <pPageData.count>
+  [243] pushint8 1 .............................. <1>
+  [245] gt ...................................... <pPageData.count > 1>
+  [246] jmpifz [281] ............................ if pPageData.count > 1 then
+  [249] pushint8 1 .............................. <1>
+  [251] setprop 699 ............................. pSelectedOrderNum = 1
+  [254] pushint8 1 .............................. <1>
+  [256] setprop 700 ............................. pSelectedColorNum = 1
+  [259] getparam 0 .............................. <me>
+  [261] pusharglistnoret 1 ...................... <me>
+  [263] localcall 3 ............................. renderSmallIcons(me)
+  [265] getparam 0 .............................. <me>
+  [267] pushint8 1 .............................. <1>
+  [269] pusharglistnoret 2 ...................... <me, 1>
+  [271] localcall 5 ............................. selectProduct(me, 1)
+  [273] getparam 0 .............................. <me>
+  [275] pushint8 1 .............................. <1>
+  [277] pusharglistnoret 2 ...................... <me, 1>
+  [279] localcall 4 ............................. renderProductColors(me, 1)
+  [281] ret
+end
+
+on setDate me, tDate
+  [  0] pushsymb 323 ............................ <#catalogue>
+  [  3] pusharglist 1 ........................... <#catalogue>
+  [  5] extcall 137 ............................. <getThread(#catalogue)>
+  [  7] pusharglist 1 ........................... <getThread(#catalogue)>
+  [  9] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [ 11] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [ 13] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [ 15] setlocal 0 .............................. tCataloguePage = getThread(#catalogue).getInterface().getCatalogWindow()
+  [ 17] getlocal 0 .............................. <tCataloguePage>
+  [ 19] not ..................................... <not tCataloguePage>
+  [ 20] jmpifz [ 39] ............................ if not tCataloguePage then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 0 .............................. <"Couldn't access catalogue window!">
+  [ 27] pushsymb 0 .............................. <#construct>
+  [ 29] pushsymb 51 ............................. <#major>
+  [ 31] pusharglist 4 ........................... <me, "Couldn't access catalogue window!", #construct, #major>
+  [ 33] extcall 50 .............................. <error(me, "Couldn't access catalogue window!", #construct, #major)>
+  [ 35] pusharglistnoret 1 ...................... <error(me, "Couldn't access catalogue window!", #construct, #major)>
+  [ 37] extcall 49 .............................. return error(me, "Couldn't access catalogue window!", #construct, #major)
+  [ 39] getparam 1 .............................. <tDate>
+  [ 41] pusharglist 1 ........................... <tDate>
+  [ 43] extcall 143 ............................. <stringp(tDate)>
+  [ 45] jmpifz [ 99] ............................ if stringp(tDate) then
+  [ 48] getlocal 0 .............................. <tCataloguePage>
+  [ 50] pushcons 7 .............................. <"trophies_date">
+  [ 52] pusharglist 2 ........................... <tCataloguePage, "trophies_date">
+  [ 54] objcall 123 ............................. <tCataloguePage.elementExists("trophies_date")>
+  [ 56] jmpifz [ 99] ............................ if tCataloguePage.elementExists("trophies_date") then
+  [ 59] pushsymb 713 ............................ <#dateFormatter>
+  [ 62] pusharglist 1 ........................... <#dateFormatter>
+  [ 64] extcall 77 .............................. <objectExists(#dateFormatter)>
+  [ 66] jmpifz [ 85] ............................ if objectExists(#dateFormatter) then
+  [ 69] pushsymb 713 ............................ <#dateFormatter>
+  [ 72] pusharglist 1 ........................... <#dateFormatter>
+  [ 74] extcall 87 .............................. <getObject(#dateFormatter)>
+  [ 76] getparam 1 .............................. <tDate>
+  [ 78] pusharglist 2 ........................... <getObject(#dateFormatter), tDate>
+  [ 80] objcall 714 ............................. <getObject(#dateFormatter).getLocalDateFromStr(tDate)>
+  [ 83] setparam 1 .............................. tDate = getObject(#dateFormatter).getLocalDateFromStr(tDate)
+  [ 85] getlocal 0 .............................. <tCataloguePage>
+  [ 87] pushcons 7 .............................. <"trophies_date">
+  [ 89] pusharglist 2 ........................... <tCataloguePage, "trophies_date">
+  [ 91] objcall 114 ............................. <tCataloguePage.getElement("trophies_date")>
+  [ 93] getparam 1 .............................. <tDate>
+  [ 95] pusharglistnoret 2 ...................... <tCataloguePage.getElement("trophies_date"), tDate>
+  [ 97] objcall 115 ............................. tCataloguePage.getElement("trophies_date").setText(tDate)
+  [ 99] ret
+end
+
+on renderSmallIcons me, tstate, tPram
+  [  0] pushsymb 323 ............................ <#catalogue>
+  [  3] pusharglist 1 ........................... <#catalogue>
+  [  5] extcall 137 ............................. <getThread(#catalogue)>
+  [  7] pusharglist 1 ........................... <getThread(#catalogue)>
+  [  9] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [ 11] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [ 13] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [ 15] setlocal 0 .............................. tCataloguePage = getThread(#catalogue).getInterface().getCatalogWindow()
+  [ 17] getlocal 0 .............................. <tCataloguePage>
+  [ 19] not ..................................... <not tCataloguePage>
+  [ 20] jmpifz [ 39] ............................ if not tCataloguePage then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 0 .............................. <"Couldn't access catalogue window!">
+  [ 27] pushsymb 232 ............................ <#renderSmallIcons>
+  [ 29] pushsymb 51 ............................. <#major>
+  [ 31] pusharglist 4 ........................... <me, "Couldn't access catalogue window!", #renderSmallIcons, #major>
+  [ 33] extcall 50 .............................. <error(me, "Couldn't access catalogue window!", #renderSmallIcons, #major)>
+  [ 35] pusharglistnoret 1 ...................... <error(me, "Couldn't access catalogue window!", #renderSmallIcons, #major)>
+  [ 37] extcall 49 .............................. return error(me, "Couldn't access catalogue window!", #renderSmallIcons, #major)
+  [ 39] getlocal 0 .............................. <tCataloguePage>
+  [ 41] setlocal 1 .............................. tWndObj = tCataloguePage
+  [ 43] getparam 1 .............................. <tstate>
+  [ 45] peek 0 .................................. case tstate of
+  [ 47] pusharglist 0 ........................... <>
+  [ 49] extcall 109 ............................. <VOID>
+  [ 51] eq
+  [ 52] jmpifz [139] ............................ (case) VOID:
+  [ 55] pushint8 1 .............................. <1>
+  [ 57] setlocal 2 .............................. tFirst = 1
+  [ 59] getprop 698 ............................. <pPageData>
+  [ 62] getobjprop 176 .......................... <pPageData.count>
+  [ 64] setlocal 3 .............................. tLast = pPageData.count
+  [ 66] pushint8 1 .............................. <1>
+  [ 68] setlocal 4
+  [ 70] getlocal 4
+  [ 72] getprop 698 ............................. <pPageData>
+  [ 75] getobjprop 176 .......................... <pPageData.count>
+  [ 77] lteq
+  [ 78] jmpifz [136] ............................ repeat with f = 1 to pPageData.count
+  [ 81] pushcons 8 .............................. <"ctlg_small_img_">
+  [ 83] getlocal 4 .............................. <f>
+  [ 85] joinstr ................................. <"ctlg_small_img_" & f>
+  [ 86] setlocal 5 .............................. tID = "ctlg_small_img_" & f
+  [ 88] getlocal 1 .............................. <tWndObj>
+  [ 90] getlocal 5 .............................. <tID>
+  [ 92] pusharglist 2 ........................... <tWndObj, tID>
+  [ 94] objcall 123 ............................. <tWndObj.elementExists(tID)>
+  [ 96] jmpifz [127] ............................ if tWndObj.elementExists(tID) then
+  [ 99] getlocal 1 .............................. <tWndObj>
+  [101] getlocal 5 .............................. <tID>
+  [103] pusharglist 2 ........................... <tWndObj, tID>
+  [105] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [107] pusharglistnoret 1 ...................... <tWndObj.getElement(tID)>
+  [109] objcall 217 ............................. tWndObj.getElement(tID).clearImage()
+  [111] getlocal 1 .............................. <tWndObj>
+  [113] getlocal 5 .............................. <tID>
+  [115] pusharglist 2 ........................... <tWndObj, tID>
+  [117] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [119] pushsymb 199 ............................ <#ink>
+  [121] pushint8 36 ............................. <36>
+  [123] pusharglistnoret 3 ...................... <tWndObj.getElement(tID), #ink, 36>
+  [125] objcall 120 ............................. tWndObj.getElement(tID).setProperty(#ink, 36)
+  [127] pushint8 1
+  [129] getlocal 4
+  [131] add
+  [132] setlocal 4
+  [134] endrepeat [ 70]
+  [136] jmp [295]
+  [139] peek 0
+  [141] pushsymb 233 ............................ <#hilite>
+  [143] nteq
+  [144] jmpifz [155] ............................ (case) #hilite, ...
+  [147] peek 0
+  [149] pushsymb 234 ............................ <#unhilite>
+  [151] eq
+  [152] jmpifz [166] ............................ (case) ..., #unhilite:
+  [155] getparam 2 .............................. <tPram>
+  [157] setlocal 2 .............................. tFirst = tPram
+  [159] getparam 2 .............................. <tPram>
+  [161] setlocal 3 .............................. tLast = tPram
+  [163] jmp [295]
+  [166] peek 0
+  [168] pushsymb 235 ............................ <#furniLoaded>
+  [170] eq
+  [171] jmpifz [277] ............................ (case) #furniLoaded:
+  [174] getprop 698 ............................. <pPageData>
+  [177] pusharglist 1 ........................... <pPageData>
+  [179] extcall 95 .............................. <voidp(pPageData)>
+  [181] jmpifz [190] ............................ if voidp(pPageData) then
+  [184] pop 1
+  [186] pusharglistnoret 0 ...................... <>
+  [188] extcall 49 .............................. return 
+  [190] getparam 2 .............................. <tPram>
+  [192] setlocal 6 .............................. tFurniName = tPram
+  [194] getprop 698 ............................. <pPageData>
+  [197] getobjprop 176 .......................... <pPageData.count>
+  [199] setlocal 2 .............................. tFirst = pPageData.count
+  [201] pushint8 1 .............................. <1>
+  [203] setlocal 3 .............................. tLast = 1
+  [205] pushint8 1 .............................. <1>
+  [207] setlocal 7
+  [209] getlocal 7
+  [211] getprop 698 ............................. <pPageData>
+  [214] getobjprop 176 .......................... <pPageData.count>
+  [216] lteq
+  [217] jmpifz [274] ............................ repeat with i = 1 to pPageData.count
+  [220] getprop 698 ............................. <pPageData>
+  [223] getlocal 7 .............................. <i>
+  [225] pusharglist 2 ........................... <pPageData, i>
+  [227] objcall 85 .............................. <pPageData[i]>
+  [229] pushcons 5 .............................. <"class">
+  [231] pusharglist 2 ........................... <pPageData[i], "class">
+  [233] objcall 85 .............................. <pPageData[i]["class"]>
+  [235] getlocal 6 .............................. <tFurniName>
+  [237] containsstr ............................. <pPageData[i]["class"] contains tFurniName>
+  [238] jmpifz [265] ............................ if pPageData[i]["class"] contains tFurniName then
+  [241] getlocal 2 .............................. <tFirst>
+  [243] getlocal 7 .............................. <i>
+  [245] gt ...................................... <tFirst > i>
+  [246] jmpifz [253] ............................ if tFirst > i then
+  [249] getlocal 7 .............................. <i>
+  [251] setlocal 2 .............................. tFirst = i
+  [253] getlocal 3 .............................. <tLast>
+  [255] getlocal 7 .............................. <i>
+  [257] lt ...................................... <tLast < i>
+  [258] jmpifz [265] ............................ if tLast < i then
+  [261] getlocal 7 .............................. <i>
+  [263] setlocal 3 .............................. tLast = i
+  [265] pushint8 1
+  [267] getlocal 7
+  [269] add
+  [270] setlocal 7
+  [272] endrepeat [209]
+  [274] jmp [295] ............................... (case) otherwise:
+  [277] pop 1
+  [279] getparam 0 .............................. <me>
+  [281] pushcons 9 .............................. <"unsupported mode">
+  [283] pushsymb 22 ............................. <#ShowSmallIcons>
+  [285] pushsymb 155 ............................ <#minor>
+  [287] pusharglist 4 ........................... <me, "unsupported mode", #ShowSmallIcons, #minor>
+  [289] extcall 50 .............................. <error(me, "unsupported mode", #ShowSmallIcons, #minor)>
+  [291] pusharglistnoret 1 ...................... <error(me, "unsupported mode", #ShowSmallIcons, #minor)>
+  [293] extcall 49 .............................. return error(me, "unsupported mode", #ShowSmallIcons, #minor)
+  [295] pop 1 ................................... end case
+  [297] getlocal 2 .............................. <tFirst>
+  [299] pusharglist 1 ........................... <tFirst>
+  [301] extcall 95 .............................. <voidp(tFirst)>
+  [303] getlocal 3 .............................. <tLast>
+  [305] pusharglist 1 ........................... <tLast>
+  [307] extcall 95 .............................. <voidp(tLast)>
+  [309] or ...................................... <voidp(tFirst) or voidp(tLast)>
+  [310] jmpifz [317] ............................ if voidp(tFirst) or voidp(tLast) then
+  [313] pusharglistnoret 0 ...................... <>
+  [315] extcall 49 .............................. return 
+  [317] getlocal 2 .............................. <tFirst>
+  [319] pushint8 1 .............................. <1>
+  [321] lt ...................................... <tFirst < 1>
+  [322] getlocal 3 .............................. <tLast>
+  [324] pushint8 1 .............................. <1>
+  [326] lt ...................................... <tLast < 1>
+  [327] or ...................................... <(tFirst < 1) or (tLast < 1)>
+  [328] jmpifz [335] ............................ if (tFirst < 1) or (tLast < 1) then
+  [331] pusharglistnoret 0 ...................... <>
+  [333] extcall 49 .............................. return 
+  [335] getlocal 2 .............................. <tFirst>
+  [337] setlocal 4
+  [339] getlocal 4
+  [341] getlocal 3 .............................. <tLast>
+  [343] lteq
+  [344] jmpifz [633] ............................ repeat with f = tFirst to tLast
+  [347] getprop 698 ............................. <pPageData>
+  [350] getlocal 4 .............................. <f>
+  [352] pusharglist 2 ........................... <pPageData, f>
+  [354] objcall 85 .............................. <pPageData[f]>
+  [356] pushint8 1 .............................. <1>
+  [358] pusharglist 2 ........................... <pPageData[f], 1>
+  [360] objcall 85 .............................. <pPageData[f][1]>
+  [362] pushcons 10 ............................. <"smallPrewImg">
+  [364] pusharglist 2 ........................... <pPageData[f][1], "smallPrewImg">
+  [366] objcall 85 .............................. <pPageData[f][1]["smallPrewImg"]>
+  [368] pusharglist 1 ........................... <pPageData[f][1]["smallPrewImg"]>
+  [370] extcall 95 .............................. <voidp(pPageData[f][1]["smallPrewImg"])>
+  [372] not ..................................... <not voidp(pPageData[f][1]["smallPrewImg"])>
+  [373] jmpifz [623] ............................ if not voidp(pPageData[f][1]["smallPrewImg"]) then
+  [376] getprop 698 ............................. <pPageData>
+  [379] getlocal 4 .............................. <f>
+  [381] pusharglist 2 ........................... <pPageData, f>
+  [383] objcall 85 .............................. <pPageData[f]>
+  [385] pushint8 1 .............................. <1>
+  [387] pusharglist 2 ........................... <pPageData[f], 1>
+  [389] objcall 85 .............................. <pPageData[f][1]>
+  [391] pushcons 10 ............................. <"smallPrewImg">
+  [393] pusharglist 2 ........................... <pPageData[f][1], "smallPrewImg">
+  [395] objcall 85 .............................. <pPageData[f][1]["smallPrewImg"]>
+  [397] setlocal 8 .............................. tmember = pPageData[f][1]["smallPrewImg"]
+  [399] pushcons 8 .............................. <"ctlg_small_img_">
+  [401] getlocal 4 .............................. <f>
+  [403] joinstr ................................. <"ctlg_small_img_" & f>
+  [404] setlocal 5 .............................. tID = "ctlg_small_img_" & f
+  [406] getlocal 8 .............................. <tmember>
+  [408] pushzero ................................ <0>
+  [409] nteq .................................... <tmember <> 0>
+  [410] jmpifz [623] ............................ if tmember <> 0 then
+  [413] getlocal 1 .............................. <tWndObj>
+  [415] getlocal 5 .............................. <tID>
+  [417] pusharglist 2 ........................... <tWndObj, tID>
+  [419] objcall 123 ............................. <tWndObj.elementExists(tID)>
+  [421] jmpifz [623] ............................ if tWndObj.elementExists(tID) then
+  [424] getprop 41 .............................. <pSmallImg>
+  [426] getprop 41 .............................. <pSmallImg>
+  [428] getobjprop 198 .......................... <pSmallImg.rect>
+  [430] pushint16 255 ........................... <255>
+  [433] pushint16 255 ........................... <255>
+  [436] pushint16 255 ........................... <255>
+  [439] pusharglist 3 ........................... <255, 255, 255>
+  [441] extcall 60 .............................. <rgb(255, 255, 255)>
+  [443] pusharglistnoret 3 ...................... <pSmallImg, pSmallImg.rect, rgb(255, 255, 255)>
+  [445] objcall 213 ............................. pSmallImg.fill(pSmallImg.rect, rgb(255, 255, 255))
+  [447] getparam 1 .............................. <tstate>
+  [449] pusharglist 1 ........................... <tstate>
+  [451] extcall 95 .............................. <voidp(tstate)>
+  [453] not ..................................... <not voidp(tstate)>
+  [454] jmpifz [498] ............................ if not voidp(tstate) then
+  [457] getparam 1 .............................. <tstate>
+  [459] pushsymb 233 ............................ <#hilite>
+  [461] eq ...................................... <tstate = #hilite>
+  [462] pushcons 11 ............................. <"ctlg_small_active2_bg">
+  [464] pusharglist 1 ........................... <"ctlg_small_active2_bg">
+  [466] extcall 107 ............................. <memberExists("ctlg_small_active2_bg")>
+  [468] and ..................................... <(tstate = #hilite) and memberExists("ctlg_small_active2_bg")>
+  [469] jmpifz [498] ............................ if (tstate = #hilite) and memberExists("ctlg_small_active2_bg") then
+  [472] pushcons 11 ............................. <"ctlg_small_active2_bg">
+  [474] pusharglist 1 ........................... <"ctlg_small_active2_bg">
+  [476] extcall 197 ............................. <member("ctlg_small_active2_bg")>
+  [478] getobjprop 42 ........................... <member("ctlg_small_active2_bg").image>
+  [480] setlocal 9 .............................. tBgImage = member("ctlg_small_active2_bg").image
+  [482] getprop 41 .............................. <pSmallImg>
+  [484] getlocal 9 .............................. <tBgImage>
+  [486] getlocal 9 .............................. <tBgImage>
+  [488] getobjprop 198 .......................... <tBgImage.rect>
+  [490] getprop 41 .............................. <pSmallImg>
+  [492] getobjprop 198 .......................... <pSmallImg.rect>
+  [494] pusharglistnoret 4 ...................... <pSmallImg, tBgImage, tBgImage.rect, pSmallImg.rect>
+  [496] objcall 200 ............................. pSmallImg.copyPixels(tBgImage, tBgImage.rect, pSmallImg.rect)
+  [498] getlocal 8 .............................. <tmember>
+  [500] pusharglist 1 ........................... <tmember>
+  [502] extcall 197 ............................. <member(tmember)>
+  [504] getobjprop 42 ........................... <member(tmember).image>
+  [506] setlocal 10 ............................. tTempSmallImg = member(tmember).image
+  [508] getprop 41 .............................. <pSmallImg>
+  [510] getobjprop 198 .......................... <pSmallImg.rect>
+  [512] getlocal 10 ............................. <tTempSmallImg>
+  [514] getobjprop 198 .......................... <tTempSmallImg.rect>
+  [516] sub ..................................... <pSmallImg.rect - tTempSmallImg.rect>
+  [517] setlocal 11 ............................. tdestrect = pSmallImg.rect - tTempSmallImg.rect
+  [519] pushzero ................................ <0>
+  [520] pushzero ................................ <0>
+  [521] pushzero ................................ <0>
+  [522] pushzero ................................ <0>
+  [523] pusharglist 4 ........................... <0, 0, 0, 0>
+  [525] extcall 198 ............................. <rect(0, 0, 0, 0)>
+  [527] setlocal 12 ............................. tMargins = rect(0, 0, 0, 0)
+  [529] getlocal 11 ............................. <tdestrect>
+  [531] getobjprop 167 .......................... <tdestrect.width>
+  [533] pushint8 2 .............................. <2>
+  [535] div ..................................... <tdestrect.width / 2>
+  [536] getlocal 11 ............................. <tdestrect>
+  [538] getobjprop 169 .......................... <tdestrect.height>
+  [540] pushint8 2 .............................. <2>
+  [542] div ..................................... <tdestrect.height / 2>
+  [543] getlocal 10 ............................. <tTempSmallImg>
+  [545] getobjprop 167 .......................... <tTempSmallImg.width>
+  [547] getlocal 11 ............................. <tdestrect>
+  [549] getobjprop 167 .......................... <tdestrect.width>
+  [551] pushint8 2 .............................. <2>
+  [553] div ..................................... <tdestrect.width / 2>
+  [554] add ..................................... <tTempSmallImg.width + (tdestrect.width / 2)>
+  [555] getlocal 11 ............................. <tdestrect>
+  [557] getobjprop 169 .......................... <tdestrect.height>
+  [559] pushint8 2 .............................. <2>
+  [561] div ..................................... <tdestrect.height / 2>
+  [562] getlocal 10 ............................. <tTempSmallImg>
+  [564] getobjprop 169 .......................... <tTempSmallImg.height>
+  [566] add ..................................... <(tdestrect.height / 2) + tTempSmallImg.height>
+  [567] pusharglist 4 ........................... <tdestrect.width / 2, tdestrect.height / 2, tTempSmallImg.width + (tdestrect.width / 2), (tdestrect.height / 2) + tTempSmallImg.height>
+  [569] extcall 198 ............................. <rect(tdestrect.width / 2, tdestrect.height / 2, tTempSmallImg.width + (tdestrect.width / 2), (tdestrect.height / 2) + tTempSmallImg.height)>
+  [571] getlocal 12 ............................. <tMargins>
+  [573] add ..................................... <rect(tdestrect.width / 2, tdestrect.height / 2, tTempSmallImg.width + (tdestrect.width / 2), (tdestrect.height / 2) + tTempSmallImg.height) + tMargins>
+  [574] setlocal 11 ............................. tdestrect = rect(tdestrect.width / 2, tdestrect.height / 2, tTempSmallImg.width + (tdestrect.width / 2), (tdestrect.height / 2) + tTempSmallImg.height) + tMargins
+  [576] getprop 41 .............................. <pSmallImg>
+  [578] getlocal 10 ............................. <tTempSmallImg>
+  [580] getlocal 11 ............................. <tdestrect>
+  [582] getlocal 10 ............................. <tTempSmallImg>
+  [584] getobjprop 198 .......................... <tTempSmallImg.rect>
+  [586] pushsymb 199 ............................ <#ink>
+  [588] pushint8 36 ............................. <36>
+  [590] pusharglist 2 ........................... <[#ink: 36]>
+  [592] pushproplist ............................ <[#ink: 36]>
+  [593] pusharglistnoret 5 ...................... <pSmallImg, tTempSmallImg, tdestrect, tTempSmallImg.rect, [#ink: 36]>
+  [595] objcall 200 ............................. pSmallImg.copyPixels(tTempSmallImg, tdestrect, tTempSmallImg.rect, [#ink: 36])
+  [597] getlocal 1 .............................. <tWndObj>
+  [599] getlocal 5 .............................. <tID>
+  [601] pusharglist 2 ........................... <tWndObj, tID>
+  [603] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [605] pusharglistnoret 1 ...................... <tWndObj.getElement(tID)>
+  [607] objcall 217 ............................. tWndObj.getElement(tID).clearImage()
+  [609] getlocal 1 .............................. <tWndObj>
+  [611] getlocal 5 .............................. <tID>
+  [613] pusharglist 2 ........................... <tWndObj, tID>
+  [615] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [617] getprop 41 .............................. <pSmallImg>
+  [619] pusharglistnoret 2 ...................... <tWndObj.getElement(tID), pSmallImg>
+  [621] objcall 170 ............................. tWndObj.getElement(tID).feedImage(pSmallImg)
+  [623] pushint8 1
+  [625] getlocal 4
+  [627] add
+  [628] setlocal 4
+  [630] endrepeat [339]
+  [633] pushint8 1 .............................. <1>
+  [635] pusharglistnoret 1 ...................... <1>
+  [637] extcall 49 .............................. return 1
+  [639] ret
+end
+
+on renderProductColors me, tOrderNum
+  [  0] getparam 1 .............................. <tOrderNum>
+  [  2] pusharglist 1 ........................... <tOrderNum>
+  [  4] extcall 314 ............................. <integerp(tOrderNum)>
+  [  7] not ..................................... <not integerp(tOrderNum)>
+  [  8] jmpifz [ 28] ............................ if not integerp(tOrderNum) then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushcons 12 ............................. <"Incorrect value">
+  [ 15] pushsymb 696 ............................ <#renderProductColors>
+  [ 18] pushsymb 51 ............................. <#major>
+  [ 20] pusharglist 4 ........................... <me, "Incorrect value", #renderProductColors, #major>
+  [ 22] extcall 50 .............................. <error(me, "Incorrect value", #renderProductColors, #major)>
+  [ 24] pusharglistnoret 1 ...................... <error(me, "Incorrect value", #renderProductColors, #major)>
+  [ 26] extcall 49 .............................. return error(me, "Incorrect value", #renderProductColors, #major)
+  [ 28] getprop 698 ............................. <pPageData>
+  [ 31] getobjprop 152 .......................... <pPageData.ilk>
+  [ 33] pushsymb 153 ............................ <#propList>
+  [ 35] nteq .................................... <pPageData.ilk <> #propList>
+  [ 36] jmpifz [ 56] ............................ if pPageData.ilk <> #propList then
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pushcons 13 ............................. <"page data not found">
+  [ 43] pushsymb 696 ............................ <#renderProductColors>
+  [ 46] pushsymb 51 ............................. <#major>
+  [ 48] pusharglist 4 ........................... <me, "page data not found", #renderProductColors, #major>
+  [ 50] extcall 50 .............................. <error(me, "page data not found", #renderProductColors, #major)>
+  [ 52] pusharglistnoret 1 ...................... <error(me, "page data not found", #renderProductColors, #major)>
+  [ 54] extcall 49 .............................. return error(me, "page data not found", #renderProductColors, #major)
+  [ 56] pushsymb 323 ............................ <#catalogue>
+  [ 59] pusharglist 1 ........................... <#catalogue>
+  [ 61] extcall 137 ............................. <getThread(#catalogue)>
+  [ 63] pusharglist 1 ........................... <getThread(#catalogue)>
+  [ 65] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [ 67] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [ 69] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [ 71] setlocal 0 .............................. tCataloguePage = getThread(#catalogue).getInterface().getCatalogWindow()
+  [ 73] getlocal 0 .............................. <tCataloguePage>
+  [ 75] not ..................................... <not tCataloguePage>
+  [ 76] jmpifz [ 95] ............................ if not tCataloguePage then
+  [ 79] getparam 0 .............................. <me>
+  [ 81] pushcons 0 .............................. <"Couldn't access catalogue window!">
+  [ 83] pushsymb 0 .............................. <#construct>
+  [ 85] pushsymb 51 ............................. <#major>
+  [ 87] pusharglist 4 ........................... <me, "Couldn't access catalogue window!", #construct, #major>
+  [ 89] extcall 50 .............................. <error(me, "Couldn't access catalogue window!", #construct, #major)>
+  [ 91] pusharglistnoret 1 ...................... <error(me, "Couldn't access catalogue window!", #construct, #major)>
+  [ 93] extcall 49 .............................. return error(me, "Couldn't access catalogue window!", #construct, #major)
+  [ 95] getlocal 0 .............................. <tCataloguePage>
+  [ 97] setlocal 1 .............................. tWndObj = tCataloguePage
+  [ 99] pushint8 1 .............................. <1>
+  [101] setlocal 2
+  [103] getlocal 2
+  [105] getprop 701 ............................. <pNumOfColorBoxies>
+  [108] lteq
+  [109] jmpifz [214] ............................ repeat with f = 1 to pNumOfColorBoxies
+  [112] pushcons 1 .............................. <"ctlg_selectcolor_bg_">
+  [114] getlocal 2 .............................. <f>
+  [116] joinstr ................................. <"ctlg_selectcolor_bg_" & f>
+  [117] setlocal 3 .............................. tID = "ctlg_selectcolor_bg_" & f
+  [119] getlocal 0 .............................. <tCataloguePage>
+  [121] getlocal 3 .............................. <tID>
+  [123] pusharglist 2 ........................... <tCataloguePage, tID>
+  [125] objcall 123 ............................. <tCataloguePage.elementExists(tID)>
+  [127] jmpifz [171] ............................ if tCataloguePage.elementExists(tID) then
+  [130] pushzero ................................ <0>
+  [131] pusharglist 1 ........................... <0>
+  [133] extcall 545 ............................. <paletteIndex(0)>
+  [136] setlocal 4 .............................. tColor = paletteIndex(0)
+  [138] getlocal 1 .............................. <tWndObj>
+  [140] getlocal 3 .............................. <tID>
+  [142] pusharglist 2 ........................... <tWndObj, tID>
+  [144] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [146] pushsymb 512 ............................ <#bgColor>
+  [149] getlocal 4 .............................. <tColor>
+  [151] pusharglistnoret 3 ...................... <tWndObj.getElement(tID), #bgColor, tColor>
+  [153] objcall 120 ............................. tWndObj.getElement(tID).setProperty(#bgColor, tColor)
+  [155] getlocal 1 .............................. <tWndObj>
+  [157] getlocal 3 .............................. <tID>
+  [159] pusharglist 2 ........................... <tWndObj, tID>
+  [161] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [163] pushsymb 124 ............................ <#blend>
+  [165] pushint8 30 ............................. <30>
+  [167] pusharglistnoret 3 ...................... <tWndObj.getElement(tID), #blend, 30>
+  [169] objcall 120 ............................. tWndObj.getElement(tID).setProperty(#blend, 30)
+  [171] pushcons 14 ............................. <"ctlg_selectcolor_">
+  [173] getlocal 2 .............................. <f>
+  [175] joinstr ................................. <"ctlg_selectcolor_" & f>
+  [176] setlocal 3 .............................. tID = "ctlg_selectcolor_" & f
+  [178] getlocal 0 .............................. <tCataloguePage>
+  [180] getlocal 3 .............................. <tID>
+  [182] pusharglist 2 ........................... <tCataloguePage, tID>
+  [184] objcall 123 ............................. <tCataloguePage.elementExists(tID)>
+  [186] jmpifz [205] ............................ if tCataloguePage.elementExists(tID) then
+  [189] getlocal 1 .............................. <tWndObj>
+  [191] getlocal 3 .............................. <tID>
+  [193] pusharglist 2 ........................... <tWndObj, tID>
+  [195] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [197] pushsymb 124 ............................ <#blend>
+  [199] pushint8 30 ............................. <30>
+  [201] pusharglistnoret 3 ...................... <tWndObj.getElement(tID), #blend, 30>
+  [203] objcall 120 ............................. tWndObj.getElement(tID).setProperty(#blend, 30)
+  [205] pushint8 1
+  [207] getlocal 2
+  [209] add
+  [210] setlocal 2
+  [212] endrepeat [103]
+  [214] getparam 1 .............................. <tOrderNum>
+  [216] getprop 698 ............................. <pPageData>
+  [219] getobjprop 176 .......................... <pPageData.count>
+  [221] lteq .................................... <tOrderNum <= pPageData.count>
+  [222] jmpifz [461] ............................ if tOrderNum <= pPageData.count then
+  [225] getprop 698 ............................. <pPageData>
+  [228] getparam 1 .............................. <tOrderNum>
+  [230] pusharglist 2 ........................... <pPageData, tOrderNum>
+  [232] objcall 85 .............................. <pPageData[tOrderNum]>
+  [234] setlocal 5 .............................. tProducts = pPageData[tOrderNum]
+  [236] pushint8 1 .............................. <1>
+  [238] setlocal 2
+  [240] getlocal 2
+  [242] getlocal 5 .............................. <tProducts>
+  [244] getobjprop 176 .......................... <tProducts.count>
+  [246] lteq
+  [247] jmpifz [461] ............................ repeat with f = 1 to tProducts.count
+  [250] getlocal 5 .............................. <tProducts>
+  [252] getlocal 2 .............................. <f>
+  [254] pusharglist 2 ........................... <tProducts, f>
+  [256] objcall 85 .............................. <tProducts[f]>
+  [258] pushcons 15 ............................. <"partColors">
+  [260] pusharglist 2 ........................... <tProducts[f], "partColors">
+  [262] objcall 85 .............................. <tProducts[f]["partColors"]>
+  [264] pusharglist 1 ........................... <tProducts[f]["partColors"]>
+  [266] extcall 95 .............................. <voidp(tProducts[f]["partColors"])>
+  [268] not ..................................... <not voidp(tProducts[f]["partColors"])>
+  [269] jmpifz [452] ............................ if not voidp(tProducts[f]["partColors"]) then
+  [272] getmovieprop 177 ........................ <the itemDelimiter>
+  [274] setlocal 6 .............................. tItemDeLimiter = the itemDelimiter
+  [276] pushcons 16 ............................. <",">
+  [278] setmovieprop 177 ........................ the itemDelimiter = ","
+  [280] getlocal 5 .............................. <tProducts>
+  [282] getlocal 2 .............................. <f>
+  [284] pusharglist 2 ........................... <tProducts, f>
+  [286] objcall 85 .............................. <tProducts[f]>
+  [288] pushcons 15 ............................. <"partColors">
+  [290] pusharglist 2 ........................... <tProducts[f], "partColors">
+  [292] objcall 85 .............................. <tProducts[f]["partColors"]>
+  [294] pushsymb 178 ............................ <#item>
+  [296] getlocal 5 .............................. <tProducts>
+  [298] getlocal 2 .............................. <f>
+  [300] pusharglist 2 ........................... <tProducts, f>
+  [302] objcall 85 .............................. <tProducts[f]>
+  [304] pushcons 15 ............................. <"partColors">
+  [306] pusharglist 2 ........................... <tProducts[f], "partColors">
+  [308] objcall 85 .............................. <tProducts[f]["partColors"]>
+  [310] pushsymb 178 ............................ <#item>
+  [312] pusharglist 2 ........................... <tProducts[f]["partColors"], #item>
+  [314] objcall 176 ............................. <tProducts[f]["partColors"].item.count>
+  [316] pusharglist 3 ........................... <tProducts[f]["partColors"], #item, tProducts[f]["partColors"].item.count>
+  [318] objcall 179 ............................. <tProducts[f]["partColors"].item[tProducts[f]["partColors"].item.count]>
+  [320] setlocal 4 .............................. tColor = tProducts[f]["partColors"].item[tProducts[f]["partColors"].item.count]
+  [322] getlocal 6 .............................. <tItemDeLimiter>
+  [324] setmovieprop 177 ........................ the itemDelimiter = tItemDeLimiter
+  [326] getlocal 4 .............................. <tColor>
+  [328] pushsymb 380 ............................ <#char>
+  [331] pushint8 1 .............................. <1>
+  [333] pusharglist 3 ........................... <tColor, #char, 1>
+  [335] objcall 179 ............................. <tColor.char[1]>
+  [337] pushcons 17 ............................. <"#">
+  [339] eq ...................................... <tColor.char[1] = "#">
+  [340] jmpifz [354] ............................ if tColor.char[1] = "#" then / else
+  [343] getlocal 4 .............................. <tColor>
+  [345] pusharglist 1 ........................... <tColor>
+  [347] extcall 60 .............................. <rgb(tColor)>
+  [349] setlocal 4 .............................. tColor = rgb(tColor)
+  [351] jmp [367]
+  [354] getlocal 4 .............................. <tColor>
+  [356] pusharglist 1 ........................... <tColor>
+  [358] extcall 97 .............................. <integer(tColor)>
+  [360] pusharglist 1 ........................... <integer(tColor)>
+  [362] extcall 545 ............................. <paletteIndex(integer(tColor))>
+  [365] setlocal 4 .............................. tColor = paletteIndex(integer(tColor))
+  [367] pushcons 1 .............................. <"ctlg_selectcolor_bg_">
+  [369] getlocal 2 .............................. <f>
+  [371] joinstr ................................. <"ctlg_selectcolor_bg_" & f>
+  [372] setlocal 3 .............................. tID = "ctlg_selectcolor_bg_" & f
+  [374] getlocal 1 .............................. <tWndObj>
+  [376] getlocal 3 .............................. <tID>
+  [378] pusharglist 2 ........................... <tWndObj, tID>
+  [380] objcall 123 ............................. <tWndObj.elementExists(tID)>
+  [382] jmpifz [418] ............................ if tWndObj.elementExists(tID) then
+  [385] getlocal 1 .............................. <tWndObj>
+  [387] getlocal 3 .............................. <tID>
+  [389] pusharglist 2 ........................... <tWndObj, tID>
+  [391] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [393] pushsymb 512 ............................ <#bgColor>
+  [396] getlocal 4 .............................. <tColor>
+  [398] pusharglistnoret 3 ...................... <tWndObj.getElement(tID), #bgColor, tColor>
+  [400] objcall 120 ............................. tWndObj.getElement(tID).setProperty(#bgColor, tColor)
+  [402] getlocal 1 .............................. <tWndObj>
+  [404] getlocal 3 .............................. <tID>
+  [406] pusharglist 2 ........................... <tWndObj, tID>
+  [408] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [410] pushsymb 124 ............................ <#blend>
+  [412] pushint8 100 ............................ <100>
+  [414] pusharglistnoret 3 ...................... <tWndObj.getElement(tID), #blend, 100>
+  [416] objcall 120 ............................. tWndObj.getElement(tID).setProperty(#blend, 100)
+  [418] pushcons 14 ............................. <"ctlg_selectcolor_">
+  [420] getlocal 2 .............................. <f>
+  [422] joinstr ................................. <"ctlg_selectcolor_" & f>
+  [423] setlocal 3 .............................. tID = "ctlg_selectcolor_" & f
+  [425] getlocal 0 .............................. <tCataloguePage>
+  [427] getlocal 3 .............................. <tID>
+  [429] pusharglist 2 ........................... <tCataloguePage, tID>
+  [431] objcall 123 ............................. <tCataloguePage.elementExists(tID)>
+  [433] jmpifz [452] ............................ if tCataloguePage.elementExists(tID) then
+  [436] getlocal 1 .............................. <tWndObj>
+  [438] getlocal 3 .............................. <tID>
+  [440] pusharglist 2 ........................... <tWndObj, tID>
+  [442] objcall 114 ............................. <tWndObj.getElement(tID)>
+  [444] pushsymb 124 ............................ <#blend>
+  [446] pushint8 100 ............................ <100>
+  [448] pusharglistnoret 3 ...................... <tWndObj.getElement(tID), #blend, 100>
+  [450] objcall 120 ............................. tWndObj.getElement(tID).setProperty(#blend, 100)
+  [452] pushint8 1
+  [454] getlocal 2
+  [456] add
+  [457] setlocal 2
+  [459] endrepeat [240]
+  [461] ret
+end
+
+on selectProduct me, tOrderNum
+  [  0] pushsymb 323 ............................ <#catalogue>
+  [  3] pusharglist 1 ........................... <#catalogue>
+  [  5] extcall 137 ............................. <getThread(#catalogue)>
+  [  7] pusharglist 1 ........................... <getThread(#catalogue)>
+  [  9] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [ 11] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [ 13] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [ 15] setlocal 0 .............................. tCataloguePage = getThread(#catalogue).getInterface().getCatalogWindow()
+  [ 17] getlocal 0 .............................. <tCataloguePage>
+  [ 19] not ..................................... <not tCataloguePage>
+  [ 20] jmpifz [ 39] ............................ if not tCataloguePage then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 0 .............................. <"Couldn't access catalogue window!">
+  [ 27] pushsymb 31 ............................. <#selectProduct>
+  [ 29] pushsymb 51 ............................. <#major>
+  [ 31] pusharglist 4 ........................... <me, "Couldn't access catalogue window!", #selectProduct, #major>
+  [ 33] extcall 50 .............................. <error(me, "Couldn't access catalogue window!", #selectProduct, #major)>
+  [ 35] pusharglistnoret 1 ...................... <error(me, "Couldn't access catalogue window!", #selectProduct, #major)>
+  [ 37] extcall 49 .............................. return error(me, "Couldn't access catalogue window!", #selectProduct, #major)
+  [ 39] getlocal 0 .............................. <tCataloguePage>
+  [ 41] setlocal 1 .............................. tWndObj = tCataloguePage
+  [ 43] getparam 1 .............................. <tOrderNum>
+  [ 45] pusharglist 1 ........................... <tOrderNum>
+  [ 47] extcall 314 ............................. <integerp(tOrderNum)>
+  [ 50] not ..................................... <not integerp(tOrderNum)>
+  [ 51] jmpifz [ 70] ............................ if not integerp(tOrderNum) then
+  [ 54] getparam 0 .............................. <me>
+  [ 56] pushcons 12 ............................. <"Incorrect value">
+  [ 58] pushsymb 31 ............................. <#selectProduct>
+  [ 60] pushsymb 51 ............................. <#major>
+  [ 62] pusharglist 4 ........................... <me, "Incorrect value", #selectProduct, #major>
+  [ 64] extcall 50 .............................. <error(me, "Incorrect value", #selectProduct, #major)>
+  [ 66] pusharglistnoret 1 ...................... <error(me, "Incorrect value", #selectProduct, #major)>
+  [ 68] extcall 49 .............................. return error(me, "Incorrect value", #selectProduct, #major)
+  [ 70] getprop 698 ............................. <pPageData>
+  [ 73] pusharglist 1 ........................... <pPageData>
+  [ 75] extcall 95 .............................. <voidp(pPageData)>
+  [ 77] jmpifz [ 96] ............................ if voidp(pPageData) then
+  [ 80] getparam 0 .............................. <me>
+  [ 82] pushcons 18 ............................. <"product not found">
+  [ 84] pushsymb 31 ............................. <#selectProduct>
+  [ 86] pushsymb 51 ............................. <#major>
+  [ 88] pusharglist 4 ........................... <me, "product not found", #selectProduct, #major>
+  [ 90] extcall 50 .............................. <error(me, "product not found", #selectProduct, #major)>
+  [ 92] pusharglistnoret 1 ...................... <error(me, "product not found", #selectProduct, #major)>
+  [ 94] extcall 49 .............................. return error(me, "product not found", #selectProduct, #major)
+  [ 96] getparam 1 .............................. <tOrderNum>
+  [ 98] getprop 698 ............................. <pPageData>
+  [101] getobjprop 176 .......................... <pPageData.count>
+  [103] gt ...................................... <tOrderNum > pPageData.count>
+  [104] jmpifz [111] ............................ if tOrderNum > pPageData.count then
+  [107] pusharglistnoret 0 ...................... <>
+  [109] extcall 49 .............................. return 
+  [111] getprop 698 ............................. <pPageData>
+  [114] getparam 1 .............................. <tOrderNum>
+  [116] pusharglist 2 ........................... <pPageData, tOrderNum>
+  [118] objcall 85 .............................. <pPageData[tOrderNum]>
+  [120] pushint8 1 .............................. <1>
+  [122] pusharglist 2 ........................... <pPageData[tOrderNum], 1>
+  [124] objcall 85 .............................. <pPageData[tOrderNum][1]>
+  [126] pusharglist 1 ........................... <pPageData[tOrderNum][1]>
+  [128] extcall 95 .............................. <voidp(pPageData[tOrderNum][1])>
+  [130] jmpifz [137] ............................ if voidp(pPageData[tOrderNum][1]) then
+  [133] pusharglistnoret 0 ...................... <>
+  [135] extcall 49 .............................. return 
+  [137] getprop 698 ............................. <pPageData>
+  [140] getparam 1 .............................. <tOrderNum>
+  [142] pusharglist 2 ........................... <pPageData, tOrderNum>
+  [144] objcall 85 .............................. <pPageData[tOrderNum]>
+  [146] pushint8 1 .............................. <1>
+  [148] pusharglist 2 ........................... <pPageData[tOrderNum], 1>
+  [150] objcall 85 .............................. <pPageData[tOrderNum][1]>
+  [152] setprop 94 .............................. pSelectedProduct = pPageData[tOrderNum][1]
+  [154] pushint8 1 .............................. <1>
+  [156] setprop 700 ............................. pSelectedColorNum = 1
+  [159] getparam 1 .............................. <tOrderNum>
+  [161] setprop 699 ............................. pSelectedOrderNum = tOrderNum
+  [164] getparam 0 .............................. <me>
+  [166] getparam 1 .............................. <tOrderNum>
+  [168] pusharglistnoret 2 ...................... <me, tOrderNum>
+  [170] localcall 4 ............................. renderProductColors(me, tOrderNum)
+  [172] pushsymb 323 ............................ <#catalogue>
+  [175] pusharglist 1 ........................... <#catalogue>
+  [177] extcall 137 ............................. <getThread(#catalogue)>
+  [179] pusharglist 1 ........................... <getThread(#catalogue)>
+  [181] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [183] getprop 94 .............................. <pSelectedProduct>
+  [185] pusharglistnoret 2 ...................... <getThread(#catalogue).getInterface(), pSelectedProduct>
+  [187] objcall 24 .............................. getThread(#catalogue).getInterface().showPreviewImage(pSelectedProduct)
+  [189] getprop 94 .............................. <pSelectedProduct>
+  [191] pushcons 19 ............................. <"name">
+  [193] pusharglist 2 ........................... <pSelectedProduct, "name">
+  [195] objcall 85 .............................. <pSelectedProduct["name"]>
+  [197] pusharglist 1 ........................... <pSelectedProduct["name"]>
+  [199] extcall 95 .............................. <voidp(pSelectedProduct["name"])>
+  [201] not ..................................... <not voidp(pSelectedProduct["name"])>
+  [202] jmpifz [236] ............................ if not voidp(pSelectedProduct["name"]) then
+  [205] getlocal 1 .............................. <tWndObj>
+  [207] pushcons 20 ............................. <"ctlg_product_name">
+  [209] pusharglist 2 ........................... <tWndObj, "ctlg_product_name">
+  [211] objcall 123 ............................. <tWndObj.elementExists("ctlg_product_name")>
+  [213] jmpifz [236] ............................ if tWndObj.elementExists("ctlg_product_name") then
+  [216] getlocal 1 .............................. <tWndObj>
+  [218] pushcons 20 ............................. <"ctlg_product_name">
+  [220] pusharglist 2 ........................... <tWndObj, "ctlg_product_name">
+  [222] objcall 114 ............................. <tWndObj.getElement("ctlg_product_name")>
+  [224] getprop 94 .............................. <pSelectedProduct>
+  [226] pushcons 19 ............................. <"name">
+  [228] pusharglist 2 ........................... <pSelectedProduct, "name">
+  [230] objcall 85 .............................. <pSelectedProduct["name"]>
+  [232] pusharglistnoret 2 ...................... <tWndObj.getElement("ctlg_product_name"), pSelectedProduct["name"]>
+  [234] objcall 115 ............................. tWndObj.getElement("ctlg_product_name").setText(pSelectedProduct["name"])
+  [236] getprop 94 .............................. <pSelectedProduct>
+  [238] pushcons 21 ............................. <"description">
+  [240] pusharglist 2 ........................... <pSelectedProduct, "description">
+  [242] objcall 85 .............................. <pSelectedProduct["description"]>
+  [244] pusharglist 1 ........................... <pSelectedProduct["description"]>
+  [246] extcall 95 .............................. <voidp(pSelectedProduct["description"])>
+  [248] not ..................................... <not voidp(pSelectedProduct["description"])>
+  [249] jmpifz [283] ............................ if not voidp(pSelectedProduct["description"]) then
+  [252] getlocal 1 .............................. <tWndObj>
+  [254] pushcons 22 ............................. <"ctlg_description">
+  [256] pusharglist 2 ........................... <tWndObj, "ctlg_description">
+  [258] objcall 123 ............................. <tWndObj.elementExists("ctlg_description")>
+  [260] jmpifz [283] ............................ if tWndObj.elementExists("ctlg_description") then
+  [263] getlocal 1 .............................. <tWndObj>
+  [265] pushcons 22 ............................. <"ctlg_description">
+  [267] pusharglist 2 ........................... <tWndObj, "ctlg_description">
+  [269] objcall 114 ............................. <tWndObj.getElement("ctlg_description")>
+  [271] getprop 94 .............................. <pSelectedProduct>
+  [273] pushcons 21 ............................. <"description">
+  [275] pusharglist 2 ........................... <pSelectedProduct, "description">
+  [277] objcall 85 .............................. <pSelectedProduct["description"]>
+  [279] pusharglistnoret 2 ...................... <tWndObj.getElement("ctlg_description"), pSelectedProduct["description"]>
+  [281] objcall 115 ............................. tWndObj.getElement("ctlg_description").setText(pSelectedProduct["description"])
+  [283] getprop 94 .............................. <pSelectedProduct>
+  [285] pushcons 23 ............................. <"price">
+  [287] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [289] objcall 85 .............................. <pSelectedProduct["price"]>
+  [291] pusharglist 1 ........................... <pSelectedProduct["price"]>
+  [293] extcall 95 .............................. <voidp(pSelectedProduct["price"])>
+  [295] not ..................................... <not voidp(pSelectedProduct["price"])>
+  [296] jmpifz [383] ............................ if not voidp(pSelectedProduct["price"]) then
+  [299] getlocal 1 .............................. <tWndObj>
+  [301] pushcons 24 ............................. <"ctlg_price_1">
+  [303] pusharglist 2 ........................... <tWndObj, "ctlg_price_1">
+  [305] objcall 123 ............................. <tWndObj.elementExists("ctlg_price_1")>
+  [307] jmpifz [383] ............................ if tWndObj.elementExists("ctlg_price_1") then
+  [310] getprop 94 .............................. <pSelectedProduct>
+  [312] pushcons 23 ............................. <"price">
+  [314] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [316] objcall 85 .............................. <pSelectedProduct["price"]>
+  [318] pusharglist 1 ........................... <pSelectedProduct["price"]>
+  [320] extcall 98 .............................. <value(pSelectedProduct["price"])>
+  [322] pushint8 1 .............................. <1>
+  [324] gt ...................................... <value(pSelectedProduct["price"]) > 1>
+  [325] jmpifz [350] ............................ if value(pSelectedProduct["price"]) > 1 then / else
+  [328] getprop 94 .............................. <pSelectedProduct>
+  [330] pushcons 23 ............................. <"price">
+  [332] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [334] objcall 85 .............................. <pSelectedProduct["price"]>
+  [336] pushcons 25 ............................. <"credits">
+  [338] pushcons 25 ............................. <"credits">
+  [340] pusharglist 2 ........................... <"credits", "credits">
+  [342] extcall 45 .............................. <getText("credits", "credits")>
+  [344] joinpadstr .............................. <pSelectedProduct["price"] && getText("credits", "credits")>
+  [345] setlocal 2 .............................. tText = pSelectedProduct["price"] && getText("credits", "credits")
+  [347] jmp [369]
+  [350] getprop 94 .............................. <pSelectedProduct>
+  [352] pushcons 23 ............................. <"price">
+  [354] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [356] objcall 85 .............................. <pSelectedProduct["price"]>
+  [358] pushcons 26 ............................. <"credit">
+  [360] pushcons 26 ............................. <"credit">
+  [362] pusharglist 2 ........................... <"credit", "credit">
+  [364] extcall 45 .............................. <getText("credit", "credit")>
+  [366] joinpadstr .............................. <pSelectedProduct["price"] && getText("credit", "credit")>
+  [367] setlocal 2 .............................. tText = pSelectedProduct["price"] && getText("credit", "credit")
+  [369] getlocal 1 .............................. <tWndObj>
+  [371] pushcons 24 ............................. <"ctlg_price_1">
+  [373] pusharglist 2 ........................... <tWndObj, "ctlg_price_1">
+  [375] objcall 114 ............................. <tWndObj.getElement("ctlg_price_1")>
+  [377] getlocal 2 .............................. <tText>
+  [379] pusharglistnoret 2 ...................... <tWndObj.getElement("ctlg_price_1"), tText>
+  [381] objcall 115 ............................. tWndObj.getElement("ctlg_price_1").setText(tText)
+  [383] getlocal 1 .............................. <tWndObj>
+  [385] pushcons 27 ............................. <"ctlg_buy_button">
+  [387] pusharglist 2 ........................... <tWndObj, "ctlg_buy_button">
+  [389] objcall 123 ............................. <tWndObj.elementExists("ctlg_buy_button")>
+  [391] jmpifz [410] ............................ if tWndObj.elementExists("ctlg_buy_button") then
+  [394] getlocal 1 .............................. <tWndObj>
+  [396] pushcons 27 ............................. <"ctlg_buy_button">
+  [398] pusharglist 2 ........................... <tWndObj, "ctlg_buy_button">
+  [400] objcall 114 ............................. <tWndObj.getElement("ctlg_buy_button")>
+  [402] pushsymb 173 ............................ <#visible>
+  [404] pushint8 1 .............................. <1>
+  [406] pusharglistnoret 3 ...................... <tWndObj.getElement("ctlg_buy_button"), #visible, 1>
+  [408] objcall 120 ............................. tWndObj.getElement("ctlg_buy_button").setProperty(#visible, 1)
+  [410] getparam 0 .............................. <me>
+  [412] pushsymb 233 ............................ <#hilite>
+  [414] getparam 1 .............................. <tOrderNum>
+  [416] pusharglistnoret 3 ...................... <me, #hilite, tOrderNum>
+  [418] localcall 3 ............................. renderSmallIcons(me, #hilite, tOrderNum)
+  [420] getparam 0 .............................. <me>
+  [422] pushsymb 234 ............................ <#unhilite>
+  [424] getprop 166 ............................. <pLastProductNum>
+  [426] pusharglistnoret 3 ...................... <me, #unhilite, pLastProductNum>
+  [428] localcall 3 ............................. renderSmallIcons(me, #unhilite, pLastProductNum)
+  [430] getprop 699 ............................. <pSelectedOrderNum>
+  [433] setprop 166 ............................. pLastProductNum = pSelectedOrderNum
+  [435] ret
+end
+
+on nextProduct me
+  [  0] getprop 698 ............................. <pPageData>
+  [  3] getobjprop 152 .......................... <pPageData.ilk>
+  [  5] pushsymb 153 ............................ <#propList>
+  [  7] nteq .................................... <pPageData.ilk <> #propList>
+  [  8] jmpifz [ 28] ............................ if pPageData.ilk <> #propList then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushcons 28 ............................. <"Incorrect data">
+  [ 15] pushsymb 707 ............................ <#nextProduct>
+  [ 18] pushsymb 51 ............................. <#major>
+  [ 20] pusharglist 4 ........................... <me, "Incorrect data", #nextProduct, #major>
+  [ 22] extcall 50 .............................. <error(me, "Incorrect data", #nextProduct, #major)>
+  [ 24] pusharglistnoret 1 ...................... <error(me, "Incorrect data", #nextProduct, #major)>
+  [ 26] extcall 49 .............................. return error(me, "Incorrect data", #nextProduct, #major)
+  [ 28] getprop 166 ............................. <pLastProductNum>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] add ..................................... <pLastProductNum + 1>
+  [ 33] setlocal 0 .............................. tNext = pLastProductNum + 1
+  [ 35] getlocal 0 .............................. <tNext>
+  [ 37] getprop 698 ............................. <pPageData>
+  [ 40] getobjprop 176 .......................... <pPageData.count>
+  [ 42] gt ...................................... <tNext > pPageData.count>
+  [ 43] jmpifz [ 53] ............................ if tNext > pPageData.count then
+  [ 46] getprop 698 ............................. <pPageData>
+  [ 49] getobjprop 176 .......................... <pPageData.count>
+  [ 51] setlocal 0 .............................. tNext = pPageData.count
+  [ 53] getlocal 0 .............................. <tNext>
+  [ 55] setprop 699 ............................. pSelectedOrderNum = tNext
+  [ 58] pushint8 1 .............................. <1>
+  [ 60] setprop 700 ............................. pSelectedColorNum = 1
+  [ 63] getparam 0 .............................. <me>
+  [ 65] getlocal 0 .............................. <tNext>
+  [ 67] pusharglistnoret 2 ...................... <me, tNext>
+  [ 69] localcall 5 ............................. selectProduct(me, tNext)
+  [ 71] getparam 0 .............................. <me>
+  [ 73] getlocal 0 .............................. <tNext>
+  [ 75] pusharglistnoret 2 ...................... <me, tNext>
+  [ 77] localcall 4 ............................. renderProductColors(me, tNext)
+  [ 79] ret
+end
+
+on prevProduct me
+  [  0] getprop 698 ............................. <pPageData>
+  [  3] getobjprop 152 .......................... <pPageData.ilk>
+  [  5] pushsymb 153 ............................ <#propList>
+  [  7] nteq .................................... <pPageData.ilk <> #propList>
+  [  8] jmpifz [ 28] ............................ if pPageData.ilk <> #propList then
+  [ 11] getparam 0 .............................. <me>
+  [ 13] pushcons 28 ............................. <"Incorrect data">
+  [ 15] pushsymb 716 ............................ <#prewProduct>
+  [ 18] pushsymb 51 ............................. <#major>
+  [ 20] pusharglist 4 ........................... <me, "Incorrect data", #prewProduct, #major>
+  [ 22] extcall 50 .............................. <error(me, "Incorrect data", #prewProduct, #major)>
+  [ 24] pusharglistnoret 1 ...................... <error(me, "Incorrect data", #prewProduct, #major)>
+  [ 26] extcall 49 .............................. return error(me, "Incorrect data", #prewProduct, #major)
+  [ 28] getprop 166 ............................. <pLastProductNum>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] sub ..................................... <pLastProductNum - 1>
+  [ 33] setlocal 0 .............................. tPrev = pLastProductNum - 1
+  [ 35] getlocal 0 .............................. <tPrev>
+  [ 37] pushint8 1 .............................. <1>
+  [ 39] lt ...................................... <tPrev < 1>
+  [ 40] jmpifz [ 47] ............................ if tPrev < 1 then
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] setlocal 0 .............................. tPrev = 1
+  [ 47] getlocal 0 .............................. <tPrev>
+  [ 49] setprop 699 ............................. pSelectedOrderNum = tPrev
+  [ 52] pushint8 1 .............................. <1>
+  [ 54] setprop 700 ............................. pSelectedColorNum = 1
+  [ 57] getparam 0 .............................. <me>
+  [ 59] getlocal 0 .............................. <tPrev>
+  [ 61] pusharglistnoret 2 ...................... <me, tPrev>
+  [ 63] localcall 5 ............................. selectProduct(me, tPrev)
+  [ 65] getparam 0 .............................. <me>
+  [ 67] getlocal 0 .............................. <tPrev>
+  [ 69] pusharglistnoret 2 ...................... <me, tPrev>
+  [ 71] localcall 4 ............................. renderProductColors(me, tPrev)
+  [ 73] ret
+end
+
+on selectColor me, tOrderNum
+  [  0] getprop 699 ............................. <pSelectedOrderNum>
+  [  3] pusharglist 1 ........................... <pSelectedOrderNum>
+  [  5] extcall 95 .............................. <voidp(pSelectedOrderNum)>
+  [  7] jmpifz [ 14] ............................ if voidp(pSelectedOrderNum) then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 49 .............................. return 
+  [ 14] pushsymb 323 ............................ <#catalogue>
+  [ 17] pusharglist 1 ........................... <#catalogue>
+  [ 19] extcall 137 ............................. <getThread(#catalogue)>
+  [ 21] pusharglist 1 ........................... <getThread(#catalogue)>
+  [ 23] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [ 25] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [ 27] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [ 29] setlocal 0 .............................. tCataloguePage = getThread(#catalogue).getInterface().getCatalogWindow()
+  [ 31] getlocal 0 .............................. <tCataloguePage>
+  [ 33] not ..................................... <not tCataloguePage>
+  [ 34] jmpifz [ 54] ............................ if not tCataloguePage then
+  [ 37] getparam 0 .............................. <me>
+  [ 39] pushcons 0 .............................. <"Couldn't access catalogue window!">
+  [ 41] pushsymb 697 ............................ <#selectColor>
+  [ 44] pushsymb 51 ............................. <#major>
+  [ 46] pusharglist 4 ........................... <me, "Couldn't access catalogue window!", #selectColor, #major>
+  [ 48] extcall 50 .............................. <error(me, "Couldn't access catalogue window!", #selectColor, #major)>
+  [ 50] pusharglistnoret 1 ...................... <error(me, "Couldn't access catalogue window!", #selectColor, #major)>
+  [ 52] extcall 49 .............................. return error(me, "Couldn't access catalogue window!", #selectColor, #major)
+  [ 54] getlocal 0 .............................. <tCataloguePage>
+  [ 56] setlocal 1 .............................. tWndObj = tCataloguePage
+  [ 58] getprop 699 ............................. <pSelectedOrderNum>
+  [ 61] pusharglist 1 ........................... <pSelectedOrderNum>
+  [ 63] extcall 314 ............................. <integerp(pSelectedOrderNum)>
+  [ 66] not ..................................... <not integerp(pSelectedOrderNum)>
+  [ 67] jmpifz [ 87] ............................ if not integerp(pSelectedOrderNum) then
+  [ 70] getparam 0 .............................. <me>
+  [ 72] pushcons 29 ............................. <"Incorrect SelectedOrderNum">
+  [ 74] pushsymb 697 ............................ <#selectColor>
+  [ 77] pushsymb 51 ............................. <#major>
+  [ 79] pusharglist 4 ........................... <me, "Incorrect SelectedOrderNum", #selectColor, #major>
+  [ 81] extcall 50 .............................. <error(me, "Incorrect SelectedOrderNum", #selectColor, #major)>
+  [ 83] pusharglistnoret 1 ...................... <error(me, "Incorrect SelectedOrderNum", #selectColor, #major)>
+  [ 85] extcall 49 .............................. return error(me, "Incorrect SelectedOrderNum", #selectColor, #major)
+  [ 87] getparam 1 .............................. <tOrderNum>
+  [ 89] pusharglist 1 ........................... <tOrderNum>
+  [ 91] extcall 314 ............................. <integerp(tOrderNum)>
+  [ 94] not ..................................... <not integerp(tOrderNum)>
+  [ 95] jmpifz [115] ............................ if not integerp(tOrderNum) then
+  [ 98] getparam 0 .............................. <me>
+  [100] pushcons 12 ............................. <"Incorrect value">
+  [102] pushsymb 697 ............................ <#selectColor>
+  [105] pushsymb 51 ............................. <#major>
+  [107] pusharglist 4 ........................... <me, "Incorrect value", #selectColor, #major>
+  [109] extcall 50 .............................. <error(me, "Incorrect value", #selectColor, #major)>
+  [111] pusharglistnoret 1 ...................... <error(me, "Incorrect value", #selectColor, #major)>
+  [113] extcall 49 .............................. return error(me, "Incorrect value", #selectColor, #major)
+  [115] getprop 698 ............................. <pPageData>
+  [118] pusharglist 1 ........................... <pPageData>
+  [120] extcall 95 .............................. <voidp(pPageData)>
+  [122] jmpifz [142] ............................ if voidp(pPageData) then
+  [125] getparam 0 .............................. <me>
+  [127] pushcons 18 ............................. <"product not found">
+  [129] pushsymb 697 ............................ <#selectColor>
+  [132] pushsymb 51 ............................. <#major>
+  [134] pusharglist 4 ........................... <me, "product not found", #selectColor, #major>
+  [136] extcall 50 .............................. <error(me, "product not found", #selectColor, #major)>
+  [138] pusharglistnoret 1 ...................... <error(me, "product not found", #selectColor, #major)>
+  [140] extcall 49 .............................. return error(me, "product not found", #selectColor, #major)
+  [142] getprop 698 ............................. <pPageData>
+  [145] getprop 699 ............................. <pSelectedOrderNum>
+  [148] pusharglist 2 ........................... <pPageData, pSelectedOrderNum>
+  [150] objcall 85 .............................. <pPageData[pSelectedOrderNum]>
+  [152] pusharglist 1 ........................... <pPageData[pSelectedOrderNum]>
+  [154] extcall 95 .............................. <voidp(pPageData[pSelectedOrderNum])>
+  [156] jmpifz [163] ............................ if voidp(pPageData[pSelectedOrderNum]) then
+  [159] pusharglistnoret 0 ...................... <>
+  [161] extcall 49 .............................. return 
+  [163] getparam 1 .............................. <tOrderNum>
+  [165] getprop 698 ............................. <pPageData>
+  [168] getprop 699 ............................. <pSelectedOrderNum>
+  [171] pusharglist 2 ........................... <pPageData, pSelectedOrderNum>
+  [173] objcall 85 .............................. <pPageData[pSelectedOrderNum]>
+  [175] getobjprop 176 .......................... <pPageData[pSelectedOrderNum].count>
+  [177] gt ...................................... <tOrderNum > pPageData[pSelectedOrderNum].count>
+  [178] jmpifz [185] ............................ if tOrderNum > pPageData[pSelectedOrderNum].count then
+  [181] pusharglistnoret 0 ...................... <>
+  [183] extcall 49 .............................. return 
+  [185] getparam 1 .............................. <tOrderNum>
+  [187] setprop 700 ............................. pSelectedColorNum = tOrderNum
+  [190] getprop 698 ............................. <pPageData>
+  [193] getprop 699 ............................. <pSelectedOrderNum>
+  [196] pusharglist 2 ........................... <pPageData, pSelectedOrderNum>
+  [198] objcall 85 .............................. <pPageData[pSelectedOrderNum]>
+  [200] getprop 700 ............................. <pSelectedColorNum>
+  [203] pusharglist 2 ........................... <pPageData[pSelectedOrderNum], pSelectedColorNum>
+  [205] objcall 85 .............................. <pPageData[pSelectedOrderNum][pSelectedColorNum]>
+  [207] setprop 94 .............................. pSelectedProduct = pPageData[pSelectedOrderNum][pSelectedColorNum]
+  [209] pushsymb 323 ............................ <#catalogue>
+  [212] pusharglist 1 ........................... <#catalogue>
+  [214] extcall 137 ............................. <getThread(#catalogue)>
+  [216] pusharglist 1 ........................... <getThread(#catalogue)>
+  [218] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [220] getprop 94 .............................. <pSelectedProduct>
+  [222] pusharglistnoret 2 ...................... <getThread(#catalogue).getInterface(), pSelectedProduct>
+  [224] objcall 24 .............................. getThread(#catalogue).getInterface().showPreviewImage(pSelectedProduct)
+  [226] getprop 94 .............................. <pSelectedProduct>
+  [228] pushcons 23 ............................. <"price">
+  [230] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [232] objcall 85 .............................. <pSelectedProduct["price"]>
+  [234] pusharglist 1 ........................... <pSelectedProduct["price"]>
+  [236] extcall 95 .............................. <voidp(pSelectedProduct["price"])>
+  [238] not ..................................... <not voidp(pSelectedProduct["price"])>
+  [239] jmpifz [326] ............................ if not voidp(pSelectedProduct["price"]) then
+  [242] getlocal 1 .............................. <tWndObj>
+  [244] pushcons 24 ............................. <"ctlg_price_1">
+  [246] pusharglist 2 ........................... <tWndObj, "ctlg_price_1">
+  [248] objcall 123 ............................. <tWndObj.elementExists("ctlg_price_1")>
+  [250] jmpifz [326] ............................ if tWndObj.elementExists("ctlg_price_1") then
+  [253] getprop 94 .............................. <pSelectedProduct>
+  [255] pushcons 23 ............................. <"price">
+  [257] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [259] objcall 85 .............................. <pSelectedProduct["price"]>
+  [261] pusharglist 1 ........................... <pSelectedProduct["price"]>
+  [263] extcall 98 .............................. <value(pSelectedProduct["price"])>
+  [265] pushint8 1 .............................. <1>
+  [267] gt ...................................... <value(pSelectedProduct["price"]) > 1>
+  [268] jmpifz [293] ............................ if value(pSelectedProduct["price"]) > 1 then / else
+  [271] getprop 94 .............................. <pSelectedProduct>
+  [273] pushcons 23 ............................. <"price">
+  [275] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [277] objcall 85 .............................. <pSelectedProduct["price"]>
+  [279] pushcons 25 ............................. <"credits">
+  [281] pushcons 25 ............................. <"credits">
+  [283] pusharglist 2 ........................... <"credits", "credits">
+  [285] extcall 45 .............................. <getText("credits", "credits")>
+  [287] joinpadstr .............................. <pSelectedProduct["price"] && getText("credits", "credits")>
+  [288] setlocal 2 .............................. tText = pSelectedProduct["price"] && getText("credits", "credits")
+  [290] jmp [312]
+  [293] getprop 94 .............................. <pSelectedProduct>
+  [295] pushcons 23 ............................. <"price">
+  [297] pusharglist 2 ........................... <pSelectedProduct, "price">
+  [299] objcall 85 .............................. <pSelectedProduct["price"]>
+  [301] pushcons 26 ............................. <"credit">
+  [303] pushcons 26 ............................. <"credit">
+  [305] pusharglist 2 ........................... <"credit", "credit">
+  [307] extcall 45 .............................. <getText("credit", "credit")>
+  [309] joinpadstr .............................. <pSelectedProduct["price"] && getText("credit", "credit")>
+  [310] setlocal 2 .............................. tText = pSelectedProduct["price"] && getText("credit", "credit")
+  [312] getlocal 1 .............................. <tWndObj>
+  [314] pushcons 24 ............................. <"ctlg_price_1">
+  [316] pusharglist 2 ........................... <tWndObj, "ctlg_price_1">
+  [318] objcall 114 ............................. <tWndObj.getElement("ctlg_price_1")>
+  [320] getlocal 2 .............................. <tText>
+  [322] pusharglistnoret 2 ...................... <tWndObj.getElement("ctlg_price_1"), tText>
+  [324] objcall 115 ............................. tWndObj.getElement("ctlg_price_1").setText(tText)
+  [326] ret
+end
+
+on eventProc me, tEvent, tSprID, tProp
+  [  0] getparam 1 .............................. <tEvent>
+  [  2] pushsymb 117 ............................ <#mouseUp>
+  [  4] eq ...................................... <tEvent = #mouseUp>
+  [  5] jmpifz [ 21] ............................ if tEvent = #mouseUp then
+  [  8] getparam 2 .............................. <tSprID>
+  [ 10] pushcons 30 ............................. <"close">
+  [ 12] eq ...................................... <tSprID = "close">
+  [ 13] jmpifz [ 21] ............................ if tSprID = "close" then
+  [ 16] pushzero ................................ <0>
+  [ 17] pusharglistnoret 1 ...................... <0>
+  [ 19] extcall 49 .............................. return 0
+  [ 21] getparam 1 .............................. <tEvent>
+  [ 23] pushsymb 165 ............................ <#mouseDown>
+  [ 25] eq ...................................... <tEvent = #mouseDown>
+  [ 26] jmpifz [378] ............................ if tEvent = #mouseDown then
+  [ 29] getparam 2 .............................. <tSprID>
+  [ 31] pushcons 8 .............................. <"ctlg_small_img_">
+  [ 33] containsstr ............................. <tSprID contains "ctlg_small_img_">
+  [ 34] jmpifz [ 82] ............................ if tSprID contains "ctlg_small_img_" then / else
+  [ 37] getmovieprop 177 ........................ <the itemDelimiter>
+  [ 39] setlocal 0 .............................. tItemDeLimiter = the itemDelimiter
+  [ 41] pushcons 31 ............................. <"_">
+  [ 43] setmovieprop 177 ........................ the itemDelimiter = "_"
+  [ 45] getparam 2 .............................. <tSprID>
+  [ 47] pushsymb 178 ............................ <#item>
+  [ 49] getparam 2 .............................. <tSprID>
+  [ 51] pushsymb 178 ............................ <#item>
+  [ 53] pusharglist 2 ........................... <tSprID, #item>
+  [ 55] objcall 176 ............................. <tSprID.item.count>
+  [ 57] pusharglist 3 ........................... <tSprID, #item, tSprID.item.count>
+  [ 59] objcall 179 ............................. <tSprID.item[tSprID.item.count]>
+  [ 61] pusharglist 1 ........................... <tSprID.item[tSprID.item.count]>
+  [ 63] extcall 97 .............................. <integer(tSprID.item[tSprID.item.count])>
+  [ 65] setlocal 1 .............................. tProductOrderNum = integer(tSprID.item[tSprID.item.count])
+  [ 67] getlocal 0 .............................. <tItemDeLimiter>
+  [ 69] setmovieprop 177 ........................ the itemDelimiter = tItemDeLimiter
+  [ 71] getparam 0 .............................. <me>
+  [ 73] getlocal 1 .............................. <tProductOrderNum>
+  [ 75] pusharglistnoret 2 ...................... <me, tProductOrderNum>
+  [ 77] localcall 5 ............................. selectProduct(me, tProductOrderNum)
+  [ 79] jmp [378]
+  [ 82] getparam 2 .............................. <tSprID>
+  [ 84] pushcons 32 ............................. <"ctlg_nextmodel_button">
+  [ 86] eq ...................................... <tSprID = "ctlg_nextmodel_button">
+  [ 87] jmpifz [100] ............................ if tSprID = "ctlg_nextmodel_button" then / else
+  [ 90] getparam 0 .............................. <me>
+  [ 92] pusharglistnoret 1 ...................... <me>
+  [ 94] objcall 707 ............................. me.nextProduct()
+  [ 97] jmp [378]
+  [100] getparam 2 .............................. <tSprID>
+  [102] pushcons 33 ............................. <"ctlg_prevmodel_button">
+  [104] eq ...................................... <tSprID = "ctlg_prevmodel_button">
+  [105] jmpifz [118] ............................ if tSprID = "ctlg_prevmodel_button" then / else
+  [108] getparam 0 .............................. <me>
+  [110] pusharglistnoret 1 ...................... <me>
+  [112] objcall 708 ............................. me.prevProduct()
+  [115] jmp [378]
+  [118] getparam 2 .............................. <tSprID>
+  [120] pushcons 14 ............................. <"ctlg_selectcolor_">
+  [122] containsstr ............................. <tSprID contains "ctlg_selectcolor_">
+  [123] getparam 2 .............................. <tSprID>
+  [125] pushcons 34 ............................. <"ctlg_selectcolor_bg_10">
+  [127] containsstr ............................. <tSprID contains "ctlg_selectcolor_bg_10">
+  [128] or ...................................... <(tSprID contains "ctlg_selectcolor_") or (tSprID contains "ctlg_selectcolor_bg_10")>
+  [129] jmpifz [177] ............................ if (tSprID contains "ctlg_selectcolor_") or (tSprID contains "ctlg_selectcolor_bg_10") then / else
+  [132] getmovieprop 177 ........................ <the itemDelimiter>
+  [134] setlocal 0 .............................. tItemDeLimiter = the itemDelimiter
+  [136] pushcons 31 ............................. <"_">
+  [138] setmovieprop 177 ........................ the itemDelimiter = "_"
+  [140] getparam 2 .............................. <tSprID>
+  [142] pushsymb 178 ............................ <#item>
+  [144] getparam 2 .............................. <tSprID>
+  [146] pushsymb 178 ............................ <#item>
+  [148] pusharglist 2 ........................... <tSprID, #item>
+  [150] objcall 176 ............................. <tSprID.item.count>
+  [152] pusharglist 3 ........................... <tSprID, #item, tSprID.item.count>
+  [154] objcall 179 ............................. <tSprID.item[tSprID.item.count]>
+  [156] pusharglist 1 ........................... <tSprID.item[tSprID.item.count]>
+  [158] extcall 97 .............................. <integer(tSprID.item[tSprID.item.count])>
+  [160] setlocal 2 .............................. tOrderNum = integer(tSprID.item[tSprID.item.count])
+  [162] getlocal 0 .............................. <tItemDeLimiter>
+  [164] setmovieprop 177 ........................ the itemDelimiter = tItemDeLimiter
+  [166] getparam 0 .............................. <me>
+  [168] getlocal 2 .............................. <tOrderNum>
+  [170] pusharglistnoret 2 ...................... <me, tOrderNum>
+  [172] localcall 8 ............................. selectColor(me, tOrderNum)
+  [174] jmp [378]
+  [177] getparam 2 .............................. <tSprID>
+  [179] pushcons 27 ............................. <"ctlg_buy_button">
+  [181] eq ...................................... <tSprID = "ctlg_buy_button">
+  [182] jmpifz [373] ............................ if tSprID = "ctlg_buy_button" then / else
+  [185] pushsymb 323 ............................ <#catalogue>
+  [188] pusharglist 1 ........................... <#catalogue>
+  [190] extcall 137 ............................. <getThread(#catalogue)>
+  [192] pusharglist 1 ........................... <getThread(#catalogue)>
+  [194] objcall 140 ............................. <getThread(#catalogue).getInterface()>
+  [196] pusharglist 1 ........................... <getThread(#catalogue).getInterface()>
+  [198] objcall 5 ............................... <getThread(#catalogue).getInterface().getCatalogWindow()>
+  [200] setlocal 3 .............................. tWndObj = getThread(#catalogue).getInterface().getCatalogWindow()
+  [202] pushcons 35 ............................. <EMPTY>
+  [204] setlocal 4 .............................. tText = EMPTY
+  [206] getlocal 3 .............................. <tWndObj>
+  [208] pushcons 36 ............................. <"dedication_text">
+  [210] pusharglist 2 ........................... <tWndObj, "dedication_text">
+  [212] objcall 123 ............................. <tWndObj.elementExists("dedication_text")>
+  [214] jmpifz [243] ............................ if tWndObj.elementExists("dedication_text") then
+  [217] getlocal 3 .............................. <tWndObj>
+  [219] pushcons 36 ............................. <"dedication_text">
+  [221] pusharglist 2 ........................... <tWndObj, "dedication_text">
+  [223] objcall 114 ............................. <tWndObj.getElement("dedication_text")>
+  [225] pusharglist 1 ........................... <tWndObj.getElement("dedication_text")>
+  [227] objcall 45 .............................. <tWndObj.getElement("dedication_text").getText()>
+  [229] setlocal 4 .............................. tText = tWndObj.getElement("dedication_text").getText()
+  [231] getlocal 4 .............................. <tText>
+  [233] pushcons 37 ............................. <RETURN>
+  [235] pushcons 38 ............................. <"\\r">
+  [237] pusharglist 3 ........................... <tText, RETURN, "\\r">
+  [239] extcall 102 ............................. <replaceChunks(tText, RETURN, "\\r")>
+  [241] setlocal 4 .............................. tText = replaceChunks(tText, RETURN, "\\r")
+  [243] getlocal 4 .............................. <tText>
+  [245] getobjprop 211 .......................... <tText.length>
+  [247] pushint8 1 .............................. <1>
+  [249] lt ...................................... <tText.length < 1>
+  [250] jmpifz [280] ............................ if tText.length < 1 then / else
+  [253] pushsymb 472 ............................ <#alert>
+  [256] pushsymb 473 ............................ <#Msg>
+  [259] pushcons 39 ............................. <"catalog_give_trophymsg">
+  [261] pushsymb 265 ............................ <#id>
+  [264] pushcons 40 ............................. <"ctlg_trophymsg">
+  [266] pusharglist 4 ........................... <[#Msg: "catalog_give_trophymsg", #id: "ctlg_trophymsg"]>
+  [268] pushproplist ............................ <[#Msg: "catalog_give_trophymsg", #id: "ctlg_trophymsg"]>
+  [269] pusharglist 2 ........................... <#alert, [#Msg: "catalog_give_trophymsg", #id: "ctlg_trophymsg"]>
+  [271] extcall 83 .............................. <executeMessage(#alert, [#Msg: "catalog_give_trophymsg", #id: "ctlg_trophymsg"])>
+  [273] pusharglistnoret 1 ...................... <executeMessage(#alert, [#Msg: "catalog_give_trophymsg", #id: "ctlg_trophymsg"])>
+  [275] extcall 49 .............................. return executeMessage(#alert, [#Msg: "catalog_give_trophymsg", #id: "ctlg_trophymsg"])
+  [277] jmp [315]
+  [280] getlocal 4 .............................. <tText>
+  [282] getobjprop 211 .......................... <tText.length>
+  [284] pushint16 150 ........................... <150>
+  [287] gt ...................................... <tText.length > 150>
+  [288] jmpifz [315] ............................ if tText.length > 150 then
+  [291] pushsymb 472 ............................ <#alert>
+  [294] pushsymb 473 ............................ <#Msg>
+  [297] pushcons 41 ............................. <"catalog_length_trophymsg">
+  [299] pushsymb 265 ............................ <#id>
+  [302] pushcons 40 ............................. <"ctlg_trophymsg">
+  [304] pusharglist 4 ........................... <[#Msg: "catalog_length_trophymsg", #id: "ctlg_trophymsg"]>
+  [306] pushproplist ............................ <[#Msg: "catalog_length_trophymsg", #id: "ctlg_trophymsg"]>
+  [307] pusharglist 2 ........................... <#alert, [#Msg: "catalog_length_trophymsg", #id: "ctlg_trophymsg"]>
+  [309] extcall 83 .............................. <executeMessage(#alert, [#Msg: "catalog_length_trophymsg", #id: "ctlg_trophymsg"])>
+  [311] pusharglistnoret 1 ...................... <executeMessage(#alert, [#Msg: "catalog_length_trophymsg", #id: "ctlg_trophymsg"])>
+  [313] extcall 49 .............................. return executeMessage(#alert, [#Msg: "catalog_length_trophymsg", #id: "ctlg_trophymsg"])
+  [315] getprop 94 .............................. <pSelectedProduct>
+  [317] getobjprop 152 .......................... <pSelectedProduct.ilk>
+  [319] pushsymb 153 ............................ <#propList>
+  [321] nteq .................................... <pSelectedProduct.ilk <> #propList>
+  [322] jmpifz [342] ............................ if pSelectedProduct.ilk <> #propList then
+  [325] getparam 0 .............................. <me>
+  [327] pushcons 42 ............................. <"incorrect Selected Product Data">
+  [329] pushsymb 320 ............................ <#eventProc>
+  [332] pushsymb 51 ............................. <#major>
+  [334] pusharglist 4 ........................... <me, "incorrect Selected Product Data", #eventProc, #major>
+  [336] extcall 50 .............................. <error(me, "incorrect Selected Product Data", #eventProc, #major)>
+  [338] pusharglistnoret 1 ...................... <error(me, "incorrect Selected Product Data", #eventProc, #major)>
+  [340] extcall 49 .............................. return error(me, "incorrect Selected Product Data", #eventProc, #major)
+  [342] getprop 94 .............................. <pSelectedProduct>
+  [344] pushcons 43 ............................. <"extra_parm">
+  [346] getlocal 4 .............................. <tText>
+  [348] pusharglistnoret 3 ...................... <pSelectedProduct, "extra_parm", tText>
+  [350] objcall 82 .............................. pSelectedProduct["extra_parm"] = tText
+  [352] pushsymb 323 ............................ <#catalogue>
+  [355] pusharglist 1 ........................... <#catalogue>
+  [357] extcall 137 ............................. <getThread(#catalogue)>
+  [359] pusharglist 1 ........................... <getThread(#catalogue)>
+  [361] objcall 138 ............................. <getThread(#catalogue).getComponent()>
+  [363] getprop 94 .............................. <pSelectedProduct>
+  [365] pusharglistnoret 2 ...................... <getThread(#catalogue).getComponent(), pSelectedProduct>
+  [367] objcall 324 ............................. getThread(#catalogue).getComponent().checkProductOrder(pSelectedProduct)
+  [370] jmp [378]
+  [373] pushzero ................................ <0>
+  [374] pusharglistnoret 1 ...................... <0>
+  [376] extcall 49 .............................. return 0
+  [378] pushint8 1 .............................. <1>
+  [380] pusharglistnoret 1 ...................... <1>
+  [382] extcall 49 .............................. return 1
+  [384] ret
+end

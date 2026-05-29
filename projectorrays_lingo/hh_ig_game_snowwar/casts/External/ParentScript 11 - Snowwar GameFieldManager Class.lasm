@@ -1,0 +1,651 @@
+property pRoomGeometry, pMouseClickTime
+
+on construct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] pusharglistnoret 2 ...................... <me, 1>
+  [  6] objcall 526 ............................. me.registerEventProc(1)
+  [  9] pushint8 1 .............................. <1>
+  [ 11] pusharglistnoret 1 ...................... <1>
+  [ 13] extcall 24 .............................. return 1
+  [ 15] ret ..................................... exit
+  [ 16] ret
+end
+
+on deconstruct me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] pusharglistnoret 2 ...................... <me, 0>
+  [  5] objcall 526 ............................. me.registerEventProc(0)
+  [  8] pushsymb 532 ............................ <#sound_manager>
+  [ 11] pusharglist 1 ........................... <#sound_manager>
+  [ 13] extcall 531 ............................. <managerExists(#sound_manager)>
+  [ 16] jmpifz [ 24] ............................ if managerExists(#sound_manager) then
+  [ 19] pusharglistnoret 0 ...................... <>
+  [ 21] extcall 533 ............................. stopAllSounds()
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] pusharglistnoret 1 ...................... <1>
+  [ 28] extcall 24 .............................. return 1
+  [ 30] ret ..................................... exit
+  [ 31] ret
+end
+
+on Refresh me, tTopic, tdata
+  [  0] getparam 1 .............................. <tTopic>
+  [  2] pushsymb 534 ............................ <#objects_ready>
+  [  5] eq ...................................... <tTopic = #objects_ready>
+  [  6] jmpifz [ 19] ............................ if tTopic = #objects_ready then / else
+  [  9] getparam 0 .............................. <me>
+  [ 11] pusharglistnoret 1 ...................... <me>
+  [ 13] objcall 525 ............................. me.processRoomReady()
+  [ 16] jmp [133]
+  [ 19] getparam 1 .............................. <tTopic>
+  [ 21] pushsymb 535 ............................ <#snowwar_event_11>
+  [ 24] eq ...................................... <tTopic = #snowwar_event_11>
+  [ 25] jmpifz [ 57] ............................ if tTopic = #snowwar_event_11 then / else
+  [ 28] getparam 0 .............................. <me>
+  [ 30] pusharglist 1 ........................... <me>
+  [ 32] objcall 30 .............................. <me.getGameSystem()>
+  [ 34] getparam 2 .............................. <tdata>
+  [ 36] pushsymb 536 ............................ <#int_machine_id>
+  [ 39] pusharglist 2 ........................... <tdata, #int_machine_id>
+  [ 41] objcall 29 .............................. <tdata[#int_machine_id]>
+  [ 43] pusharglist 1 ........................... <tdata[#int_machine_id]>
+  [ 45] extcall 179 ............................. <string(tdata[#int_machine_id])>
+  [ 47] pushsymb 537 ............................ <#add_snowball>
+  [ 50] pusharglistnoret 3 ...................... <me.getGameSystem(), string(tdata[#int_machine_id]), #add_snowball>
+  [ 52] objcall 4 ............................... me.getGameSystem().executeGameObjectEvent(string(tdata[#int_machine_id]), #add_snowball)
+  [ 54] jmp [133]
+  [ 57] getparam 1 .............................. <tTopic>
+  [ 59] pushsymb 538 ............................ <#snowwar_event_12>
+  [ 62] eq ...................................... <tTopic = #snowwar_event_12>
+  [ 63] jmpifz [106] ............................ if tTopic = #snowwar_event_12 then / else
+  [ 66] getparam 0 .............................. <me>
+  [ 68] getparam 2 .............................. <tdata>
+  [ 70] pushsymb 536 ............................ <#int_machine_id>
+  [ 73] pusharglist 2 ........................... <tdata, #int_machine_id>
+  [ 75] objcall 29 .............................. <tdata[#int_machine_id]>
+  [ 77] pusharglist 1 ........................... <tdata[#int_machine_id]>
+  [ 79] extcall 179 ............................. <string(tdata[#int_machine_id])>
+  [ 81] getparam 2 .............................. <tdata>
+  [ 83] pushsymb 539 ............................ <#int_player_id>
+  [ 86] pusharglist 2 ........................... <tdata, #int_player_id>
+  [ 88] objcall 29 .............................. <tdata[#int_player_id]>
+  [ 90] pusharglist 1 ........................... <tdata[#int_player_id]>
+  [ 92] extcall 179 ............................. <string(tdata[#int_player_id])>
+  [ 94] pusharglist 3 ........................... <me, string(tdata[#int_machine_id]), string(tdata[#int_player_id])>
+  [ 96] objcall 530 ............................. <me.moveBallsToUser(string(tdata[#int_machine_id]), string(tdata[#int_player_id]))>
+  [ 99] pusharglistnoret 1 ...................... <me.moveBallsToUser(string(tdata[#int_machine_id]), string(tdata[#int_player_id]))>
+  [101] extcall 24 .............................. return me.moveBallsToUser(string(tdata[#int_machine_id]), string(tdata[#int_player_id]))
+  [103] jmp [133]
+  [106] getparam 0 .............................. <me>
+  [108] pushcons 0 .............................. <"Undefined event!">
+  [110] getparam 1 .............................. <tTopic>
+  [112] joinpadstr .............................. <"Undefined event!" && tTopic>
+  [113] pushcons 1 .............................. <"for">
+  [115] joinpadstr .............................. <"Undefined event!" && tTopic && "for">
+  [116] getparam 0 .............................. <me>
+  [118] getobjprop 466 .......................... <me.pID>
+  [121] joinpadstr .............................. <"Undefined event!" && tTopic && "for" && me.pID>
+  [122] pushsymb 286 ............................ <#Refresh>
+  [125] pusharglist 3 ........................... <me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh>
+  [127] extcall 122 ............................. <error(me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh)>
+  [129] pusharglistnoret 1 ...................... <error(me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh)>
+  [131] extcall 24 .............................. return error(me, "Undefined event!" && tTopic && "for" && me.pID, #Refresh)
+  [133] pushint8 1 .............................. <1>
+  [135] pusharglistnoret 1 ...................... <1>
+  [137] extcall 24 .............................. return 1
+  [139] ret ..................................... exit
+  [140] ret
+end
+
+on processRoomReady me
+  [  0] pushsymb 431 ............................ <#room_component>
+  [  3] pusharglist 1 ........................... <#room_component>
+  [  5] extcall 51 .............................. <getObject(#room_component)>
+  [  7] getobjprop 540 .......................... <getObject(#room_component).pPassiveObjList>
+  [ 10] setlocal 0 .............................. tList = getObject(#room_component).pPassiveObjList
+  [ 12] pushsymb 542 ............................ <#room>
+  [ 15] pusharglist 1 ........................... <#room>
+  [ 17] extcall 541 ............................. <getThread(#room)>
+  [ 20] pusharglist 1 ........................... <getThread(#room)>
+  [ 22] objcall 543 ............................. <getThread(#room).getInterface()>
+  [ 25] pusharglist 1 ........................... <getThread(#room).getInterface()>
+  [ 27] objcall 414 ............................. <getThread(#room).getInterface().getID()>
+  [ 30] setlocal 1 .............................. tTargetID = getThread(#room).getInterface().getID()
+  [ 32] pushcons 2 .............................. <"Room_visualizer">
+  [ 34] pusharglist 1 ........................... <"Room_visualizer">
+  [ 36] extcall 51 .............................. <getObject("Room_visualizer")>
+  [ 38] setlocal 2 .............................. tVisObj = getObject("Room_visualizer")
+  [ 40] getlocal 2 .............................. <tVisObj>
+  [ 42] pushsymb 201 ............................ <#locZ>
+  [ 44] pusharglist 2 ........................... <tVisObj, #locZ>
+  [ 46] objcall 544 ............................. <tVisObj.getProperty(#locZ)>
+  [ 49] setlocal 3 .............................. tBaseLocZ = tVisObj.getProperty(#locZ)
+  [ 51] getlocal 2 .............................. <tVisObj>
+  [ 53] pushcons 3 .............................. <"floor">
+  [ 55] pusharglist 2 ........................... <tVisObj, "floor">
+  [ 57] objcall 545 ............................. <tVisObj.getSprById("floor")>
+  [ 60] getobjprop 201 .......................... <tVisObj.getSprById("floor").locZ>
+  [ 62] setlocal 3 .............................. tBaseLocZ = tVisObj.getSprById("floor").locZ
+  [ 64] getlocal 2 .............................. <tVisObj>
+  [ 66] pushcons 4 .............................. <"hiliter">
+  [ 68] pusharglist 2 ........................... <tVisObj, "hiliter">
+  [ 70] objcall 545 ............................. <tVisObj.getSprById("hiliter")>
+  [ 73] getobjprop 201 .......................... <tVisObj.getSprById("hiliter").locZ>
+  [ 75] setlocal 4 .............................. tHiliterLocZ = tVisObj.getSprById("hiliter").locZ
+  [ 77] pushint8 1 .............................. <1>
+  [ 79] setlocal 5
+  [ 81] getlocal 5
+  [ 83] getlocal 0 .............................. <tList>
+  [ 85] pusharglist 1 ........................... <tList>
+  [ 87] extcall 28 .............................. <count(tList)>
+  [ 89] lteq
+  [ 90] jmpifz [239] ............................ repeat with i = 1 to count(tList)
+  [ 93] getlocal 0 .............................. <tList>
+  [ 95] getlocal 5 .............................. <i>
+  [ 97] pusharglist 2 ........................... <tList, i>
+  [ 99] extcall 29 .............................. <getAt(tList, i)>
+  [101] setlocal 6 .............................. tObject = getAt(tList, i)
+  [103] getlocal 6 .............................. <tObject>
+  [105] pusharglist 1 ........................... <tObject>
+  [107] objcall 546 ............................. <tObject.getSprites()>
+  [110] setlocal 7 .............................. tSprites = tObject.getSprites()
+  [112] getlocal 7 .............................. <tSprites>
+  [114] getobjprop 28 ........................... <tSprites.count>
+  [116] pushzero ................................ <0>
+  [117] gt ...................................... <tSprites.count > 0>
+  [118] jmpifz [230] ............................ if tSprites.count > 0 then
+  [121] getlocal 7 .............................. <tSprites>
+  [123] pushint8 1 .............................. <1>
+  [125] pusharglist 2 ........................... <tSprites, 1>
+  [127] objcall 29 .............................. <tSprites[1]>
+  [129] setlocal 8 .............................. tSpr = tSprites[1]
+  [131] getlocal 8 .............................. <tSpr>
+  [133] pushsymb 547 ............................ <#eventProcPassiveObj>
+  [136] getlocal 1 .............................. <tTargetID>
+  [138] pusharglistnoret 3 ...................... <tSpr, #eventProcPassiveObj, tTargetID>
+  [140] objcall 548 ............................. tSpr.removeProcedure(#eventProcPassiveObj, tTargetID)
+  [143] getlocal 8 .............................. <tSpr>
+  [145] pushsymb 527 ............................ <#eventProcRoom>
+  [148] getparam 0 .............................. <me>
+  [150] pusharglist 1 ........................... <me>
+  [152] objcall 414 ............................. <me.getID()>
+  [155] pushsymb 549 ............................ <#mouseDown>
+  [158] pusharglistnoret 4 ...................... <tSpr, #eventProcRoom, me.getID(), #mouseDown>
+  [160] objcall 327 ............................. tSpr.registerProcedure(#eventProcRoom, me.getID(), #mouseDown)
+  [163] getlocal 8 .............................. <tSpr>
+  [165] pushsymb 527 ............................ <#eventProcRoom>
+  [168] getparam 0 .............................. <me>
+  [170] pusharglist 1 ........................... <me>
+  [172] objcall 414 ............................. <me.getID()>
+  [175] pushsymb 550 ............................ <#mouseUp>
+  [178] pusharglistnoret 4 ...................... <tSpr, #eventProcRoom, me.getID(), #mouseUp>
+  [180] objcall 327 ............................. tSpr.registerProcedure(#eventProcRoom, me.getID(), #mouseUp)
+  [183] getlocal 8 .............................. <tSpr>
+  [185] getchainedprop 238 ...................... <tSpr.member>
+  [187] getobjprop 50 ........................... <tSpr.member.name>
+  [189] pushcons 5 .............................. <"sw_backround">
+  [191] containsstr ............................. <tSpr.member.name contains "sw_backround">
+  [192] jmpifz [230] ............................ if tSpr.member.name contains "sw_backround" then
+  [195] getlocal 8 .............................. <tSpr>
+  [197] getlocal 3 .............................. <tBaseLocZ>
+  [199] pushint8 1 .............................. <1>
+  [201] add ..................................... <tBaseLocZ + 1>
+  [202] setobjprop 201 .......................... tSpr.locZ = tBaseLocZ + 1
+  [204] getlocal 8 .............................. <tSpr>
+  [206] getobjprop 201 .......................... <tSpr.locZ>
+  [208] getlocal 4 .............................. <tHiliterLocZ>
+  [210] gteq .................................... <tSpr.locZ >= tHiliterLocZ>
+  [211] jmpifz [230] ............................ if tSpr.locZ >= tHiliterLocZ then
+  [214] getlocal 2 .............................. <tVisObj>
+  [216] pushcons 4 .............................. <"hiliter">
+  [218] pusharglist 2 ........................... <tVisObj, "hiliter">
+  [220] objcall 545 ............................. <tVisObj.getSprById("hiliter")>
+  [223] getlocal 4 .............................. <tHiliterLocZ>
+  [225] pushint8 1 .............................. <1>
+  [227] add ..................................... <tHiliterLocZ + 1>
+  [228] setobjprop 201 .......................... tVisObj.getSprById("hiliter").locZ = tHiliterLocZ + 1
+  [230] pushint8 1
+  [232] getlocal 5
+  [234] add
+  [235] setlocal 5
+  [237] endrepeat [ 81]
+  [239] ret ..................................... exit
+  [240] ret
+end
+
+on registerEventProc me, tBoolean
+  [  0] pushsymb 542 ............................ <#room>
+  [  3] pusharglist 1 ........................... <#room>
+  [  5] extcall 541 ............................. <getThread(#room)>
+  [  8] setlocal 0 .............................. tRoomThread = getThread(#room)
+  [ 10] getlocal 0 .............................. <tRoomThread>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <tRoomThread = 0>
+  [ 14] jmpifz [ 22] ............................ if tRoomThread = 0 then
+  [ 17] pushzero ................................ <0>
+  [ 18] pusharglistnoret 1 ...................... <0>
+  [ 20] extcall 24 .............................. return 0
+  [ 22] getlocal 0 .............................. <tRoomThread>
+  [ 24] pusharglist 1 ........................... <tRoomThread>
+  [ 26] objcall 543 ............................. <tRoomThread.getInterface()>
+  [ 29] setlocal 1 .............................. tRoomInt = tRoomThread.getInterface()
+  [ 31] getlocal 1 .............................. <tRoomInt>
+  [ 33] pushzero ................................ <0>
+  [ 34] eq ...................................... <tRoomInt = 0>
+  [ 35] jmpifz [ 43] ............................ if tRoomInt = 0 then
+  [ 38] pushzero ................................ <0>
+  [ 39] pusharglistnoret 1 ...................... <0>
+  [ 41] extcall 24 .............................. return 0
+  [ 43] getlocal 1 .............................. <tRoomInt>
+  [ 45] pusharglist 1 ........................... <tRoomInt>
+  [ 47] objcall 145 ............................. <tRoomInt.getGeometry()>
+  [ 49] setprop 557 ............................. pRoomGeometry = tRoomInt.getGeometry()
+  [ 52] getprop 557 ............................. <pRoomGeometry>
+  [ 55] pushzero ................................ <0>
+  [ 56] eq ...................................... <pRoomGeometry = 0>
+  [ 57] jmpifz [ 65] ............................ if pRoomGeometry = 0 then
+  [ 60] pushzero ................................ <0>
+  [ 61] pusharglistnoret 1 ...................... <0>
+  [ 63] extcall 24 .............................. return 0
+  [ 65] getlocal 1 .............................. <tRoomInt>
+  [ 67] pusharglist 1 ........................... <tRoomInt>
+  [ 69] objcall 558 ............................. <tRoomInt.getRoomVisualizer()>
+  [ 72] setlocal 2 .............................. tVisObj = tRoomInt.getRoomVisualizer()
+  [ 74] getlocal 2 .............................. <tVisObj>
+  [ 76] pushzero ................................ <0>
+  [ 77] eq ...................................... <tVisObj = 0>
+  [ 78] jmpifz [ 86] ............................ if tVisObj = 0 then
+  [ 81] pushzero ................................ <0>
+  [ 82] pusharglistnoret 1 ...................... <0>
+  [ 84] extcall 24 .............................. return 0
+  [ 86] getlocal 2 .............................. <tVisObj>
+  [ 88] pushsymb 559 ............................ <#spriteList>
+  [ 91] pusharglist 2 ........................... <tVisObj, #spriteList>
+  [ 93] objcall 544 ............................. <tVisObj.getProperty(#spriteList)>
+  [ 96] setlocal 3 .............................. tSprList = tVisObj.getProperty(#spriteList)
+  [ 98] getparam 1 .............................. <tBoolean>
+  [100] jmpifz [178] ............................ if tBoolean then / else
+  [103] pushsymb 548 ............................ <#removeProcedure>
+  [106] getlocal 3 .............................. <tSprList>
+  [108] pushsymb 549 ............................ <#mouseDown>
+  [111] pusharglistnoret 3 ...................... <#removeProcedure, tSprList, #mouseDown>
+  [113] extcall 344 ............................. call(#removeProcedure, tSprList, #mouseDown)
+  [116] pushsymb 548 ............................ <#removeProcedure>
+  [119] getlocal 3 .............................. <tSprList>
+  [121] pushsymb 550 ............................ <#mouseUp>
+  [124] pusharglistnoret 3 ...................... <#removeProcedure, tSprList, #mouseUp>
+  [126] extcall 344 ............................. call(#removeProcedure, tSprList, #mouseUp)
+  [129] pushsymb 327 ............................ <#registerProcedure>
+  [132] getlocal 3 .............................. <tSprList>
+  [134] pushsymb 527 ............................ <#eventProcRoom>
+  [137] getparam 0 .............................. <me>
+  [139] pusharglist 1 ........................... <me>
+  [141] objcall 414 ............................. <me.getID()>
+  [144] pushsymb 549 ............................ <#mouseDown>
+  [147] pusharglistnoret 5 ...................... <#registerProcedure, tSprList, #eventProcRoom, me.getID(), #mouseDown>
+  [149] extcall 344 ............................. call(#registerProcedure, tSprList, #eventProcRoom, me.getID(), #mouseDown)
+  [152] pushsymb 327 ............................ <#registerProcedure>
+  [155] getlocal 3 .............................. <tSprList>
+  [157] pushsymb 527 ............................ <#eventProcRoom>
+  [160] getparam 0 .............................. <me>
+  [162] pusharglist 1 ........................... <me>
+  [164] objcall 414 ............................. <me.getID()>
+  [167] pushsymb 550 ............................ <#mouseUp>
+  [170] pusharglistnoret 5 ...................... <#registerProcedure, tSprList, #eventProcRoom, me.getID(), #mouseUp>
+  [172] extcall 344 ............................. call(#registerProcedure, tSprList, #eventProcRoom, me.getID(), #mouseUp)
+  [175] jmp [214]
+  [178] getlocal 3 .............................. <tSprList>
+  [180] pusharglist 1 ........................... <tSprList>
+  [182] extcall 560 ............................. <listp(tSprList)>
+  [185] jmpifz [214] ............................ if listp(tSprList) then
+  [188] pushsymb 548 ............................ <#removeProcedure>
+  [191] getlocal 3 .............................. <tSprList>
+  [193] pushsymb 549 ............................ <#mouseDown>
+  [196] pusharglistnoret 3 ...................... <#removeProcedure, tSprList, #mouseDown>
+  [198] extcall 344 ............................. call(#removeProcedure, tSprList, #mouseDown)
+  [201] pushsymb 548 ............................ <#removeProcedure>
+  [204] getlocal 3 .............................. <tSprList>
+  [206] pushsymb 550 ............................ <#mouseUp>
+  [209] pusharglistnoret 3 ...................... <#removeProcedure, tSprList, #mouseUp>
+  [211] extcall 344 ............................. call(#removeProcedure, tSprList, #mouseUp)
+  [214] ret ..................................... exit
+  [215] ret
+end
+
+on eventProcRoom me, tEvent, tSprID, tParam
+  [  0] getprop 557 ............................. <pRoomGeometry>
+  [  3] pusharglist 0 ........................... <>
+  [  5] thebuiltin 565 .......................... <the mouseH>
+  [  8] pusharglist 0 ........................... <>
+  [ 10] thebuiltin 566 .......................... <the mouseV>
+  [ 13] pusharglist 3 ........................... <pRoomGeometry, the mouseH, the mouseV>
+  [ 15] objcall 567 ............................. <pRoomGeometry.getWorldCoordinate(the mouseH, the mouseV)>
+  [ 18] setlocal 0 .............................. tloc = pRoomGeometry.getWorldCoordinate(the mouseH, the mouseV)
+  [ 20] getlocal 0 .............................. <tloc>
+  [ 22] pusharglist 1 ........................... <tloc>
+  [ 24] extcall 560 ............................. <listp(tloc)>
+  [ 27] not ..................................... <not listp(tloc)>
+  [ 28] jmpifz [ 37] ............................ if not listp(tloc) then
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] pusharglistnoret 1 ...................... <1>
+  [ 35] extcall 24 .............................. return 1
+  [ 37] pushsymb 568 ............................ <#room_interface>
+  [ 40] pusharglist 1 ........................... <#room_interface>
+  [ 42] extcall 51 .............................. <getObject(#room_interface)>
+  [ 44] setlocal 1 .............................. tRoomInt = getObject(#room_interface)
+  [ 46] getlocal 1 .............................. <tRoomInt>
+  [ 48] pushzero ................................ <0>
+  [ 49] eq ...................................... <tRoomInt = 0>
+  [ 50] jmpifz [ 58] ............................ if tRoomInt = 0 then
+  [ 53] pushzero ................................ <0>
+  [ 54] pusharglistnoret 1 ...................... <0>
+  [ 56] extcall 24 .............................. return 0
+  [ 58] getlocal 1 .............................. <tRoomInt>
+  [ 60] pusharglist 1 ........................... <tRoomInt>
+  [ 62] objcall 175 ............................. <tRoomInt.getComponent()>
+  [ 64] pusharglist 1 ........................... <tRoomInt.getComponent()>
+  [ 66] objcall 569 ............................. <tRoomInt.getComponent().getSpectatorMode()>
+  [ 69] jmpifz [ 78] ............................ if tRoomInt.getComponent().getSpectatorMode() then
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglistnoret 1 ...................... <1>
+  [ 76] extcall 24 .............................. return 1
+  [ 78] getparam 1 .............................. <tEvent>
+  [ 80] pushsymb 550 ............................ <#mouseUp>
+  [ 83] eq ...................................... <tEvent = #mouseUp>
+  [ 84] jmpifz [190] ............................ if tEvent = #mouseUp then
+  [ 87] getmovieprop 342 ........................ <the milliSeconds>
+  [ 90] getprop 570 ............................. <pMouseClickTime>
+  [ 93] pushint16 1000 .......................... <1000>
+  [ 96] div ..................................... <pMouseClickTime / 1000>
+  [ 97] sub ..................................... <the milliSeconds - (pMouseClickTime / 1000)>
+  [ 98] setlocal 2 .............................. tMouseDownTime = the milliSeconds - (pMouseClickTime / 1000)
+  [100] pusharglist 0 ........................... <>
+  [102] thebuiltin 320 .......................... <the optionDown>
+  [105] jmpifz [129] ............................ if the optionDown then
+  [108] pushint8 1 .............................. <1>
+  [110] inv ..................................... <-1>
+  [111] setprop 570 ............................. pMouseClickTime = -1
+  [114] getparam 0 .............................. <me>
+  [116] getlocal 0 .............................. <tloc>
+  [118] pushint8 2 .............................. <2>
+  [120] pusharglist 3 ........................... <me, tloc, 2>
+  [122] objcall 528 ............................. <me.sendThrowBall(tloc, 2)>
+  [125] pusharglistnoret 1 ...................... <me.sendThrowBall(tloc, 2)>
+  [127] extcall 24 .............................. return me.sendThrowBall(tloc, 2)
+  [129] pusharglist 0 ........................... <>
+  [131] thebuiltin 319 .......................... <the shiftDown>
+  [134] jmpifz [178] ............................ if the shiftDown then
+  [137] getlocal 2 .............................. <tMouseDownTime>
+  [139] pushint8 1 .............................. <1>
+  [141] gteq .................................... <tMouseDownTime >= 1>
+  [142] jmpifz [163] ............................ if tMouseDownTime >= 1 then / else
+  [145] getparam 0 .............................. <me>
+  [147] getlocal 0 .............................. <tloc>
+  [149] pushint8 2 .............................. <2>
+  [151] pusharglist 3 ........................... <me, tloc, 2>
+  [153] objcall 528 ............................. <me.sendThrowBall(tloc, 2)>
+  [156] pusharglistnoret 1 ...................... <me.sendThrowBall(tloc, 2)>
+  [158] extcall 24 .............................. return me.sendThrowBall(tloc, 2)
+  [160] jmp [178]
+  [163] getparam 0 .............................. <me>
+  [165] getlocal 0 .............................. <tloc>
+  [167] pushint8 1 .............................. <1>
+  [169] pusharglist 3 ........................... <me, tloc, 1>
+  [171] objcall 528 ............................. <me.sendThrowBall(tloc, 1)>
+  [174] pusharglistnoret 1 ...................... <me.sendThrowBall(tloc, 1)>
+  [176] extcall 24 .............................. return me.sendThrowBall(tloc, 1)
+  [178] pushint8 1 .............................. <1>
+  [180] inv ..................................... <-1>
+  [181] setprop 570 ............................. pMouseClickTime = -1
+  [184] pushint8 1 .............................. <1>
+  [186] pusharglistnoret 1 ...................... <1>
+  [188] extcall 24 .............................. return 1
+  [190] getparam 1 .............................. <tEvent>
+  [192] pushsymb 549 ............................ <#mouseDown>
+  [195] eq ...................................... <tEvent = #mouseDown>
+  [196] jmpifz [244] ............................ if tEvent = #mouseDown then
+  [199] pusharglist 0 ........................... <>
+  [201] thebuiltin 319 .......................... <the shiftDown>
+  [204] jmpifz [216] ............................ if the shiftDown then / else
+  [207] getmovieprop 342 ........................ <the milliSeconds>
+  [210] setprop 570 ............................. pMouseClickTime = the milliSeconds
+  [213] jmp [238]
+  [216] pusharglist 0 ........................... <>
+  [218] thebuiltin 320 .......................... <the optionDown>
+  [221] not ..................................... <not (the optionDown)>
+  [222] jmpifz [238] ............................ if not (the optionDown) then
+  [225] getparam 0 .............................. <me>
+  [227] getlocal 0 .............................. <tloc>
+  [229] pusharglist 2 ........................... <me, tloc>
+  [231] objcall 529 ............................. <me.sendMoveGoal(tloc)>
+  [234] pusharglistnoret 1 ...................... <me.sendMoveGoal(tloc)>
+  [236] extcall 24 .............................. return me.sendMoveGoal(tloc)
+  [238] pushint8 1 .............................. <1>
+  [240] pusharglistnoret 1 ...................... <1>
+  [242] extcall 24 .............................. return 1
+  [244] ret ..................................... exit
+  [245] ret
+end
+
+on sendThrowBall me, tloc, tTrajectory
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tFramework = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tFramework>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tFramework = 0>
+  [ 12] jmpifz [ 20] ............................ if tFramework = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getlocal 0 .............................. <tFramework>
+  [ 22] pusharglist 1 ........................... <tFramework>
+  [ 24] objcall 315 ............................. <tFramework.getGamestatus()>
+  [ 27] setlocal 1 .............................. tGameState = tFramework.getGamestatus()
+  [ 29] getlocal 1 .............................. <tGameState>
+  [ 31] pushsymb 316 ............................ <#game_started>
+  [ 34] eq ...................................... <tGameState = #game_started>
+  [ 35] jmpifz [125] ............................ if tGameState = #game_started then
+  [ 38] getlocal 0 .............................. <tFramework>
+  [ 40] getparam 1 .............................. <tloc>
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] pusharglist 2 ........................... <tloc, 1>
+  [ 46] objcall 29 .............................. <tloc[1]>
+  [ 48] getparam 1 .............................. <tloc>
+  [ 50] pushint8 2 .............................. <2>
+  [ 52] pusharglist 2 ........................... <tloc, 2>
+  [ 54] objcall 29 .............................. <tloc[2]>
+  [ 56] pusharglist 3 ........................... <tFramework, tloc[1], tloc[2]>
+  [ 58] objcall 74 .............................. <tFramework.convertTileToWorldCoordinate(tloc[1], tloc[2])>
+  [ 60] setlocal 2 .............................. tWorldLoc = tFramework.convertTileToWorldCoordinate(tloc[1], tloc[2])
+  [ 62] pushsymb 52 ............................. <#session>
+  [ 64] pusharglist 1 ........................... <#session>
+  [ 66] extcall 51 .............................. <getObject(#session)>
+  [ 68] pushcons 6 .............................. <"user_game_index">
+  [ 70] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 72] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 75] not ..................................... <not getObject(#session).exists("user_game_index")>
+  [ 76] jmpifz [ 84] ............................ if not getObject(#session).exists("user_game_index") then
+  [ 79] pushzero ................................ <0>
+  [ 80] pusharglistnoret 1 ...................... <0>
+  [ 82] extcall 24 .............................. return 0
+  [ 84] pushsymb 52 ............................. <#session>
+  [ 86] pusharglist 1 ........................... <#session>
+  [ 88] extcall 51 .............................. <getObject(#session)>
+  [ 90] pushcons 6 .............................. <"user_game_index">
+  [ 92] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 94] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [ 96] setlocal 3 .............................. tMyId = getObject(#session).GET("user_game_index")
+  [ 98] getlocal 0 .............................. <tFramework>
+  [100] getlocal 3 .............................. <tMyId>
+  [102] pushsymb 80 ............................. <#send_throw_at_loc>
+  [104] pushsymb 81 ............................. <#targetloc>
+  [106] getlocal 2 .............................. <tWorldLoc>
+  [108] pushsymb 79 ............................. <#trajectory>
+  [110] getparam 2 .............................. <tTrajectory>
+  [112] pusharglist 4 ........................... <[#targetloc: tWorldLoc, #trajectory: tTrajectory]>
+  [114] pushproplist ............................ <[#targetloc: tWorldLoc, #trajectory: tTrajectory]>
+  [115] pusharglistnoret 4 ...................... <tFramework, tMyId, #send_throw_at_loc, [#targetloc: tWorldLoc, #trajectory: tTrajectory]>
+  [117] objcall 4 ............................... tFramework.executeGameObjectEvent(tMyId, #send_throw_at_loc, [#targetloc: tWorldLoc, #trajectory: tTrajectory])
+  [119] pushint8 1 .............................. <1>
+  [121] pusharglistnoret 1 ...................... <1>
+  [123] extcall 24 .............................. return 1
+  [125] ret ..................................... exit
+  [126] ret
+end
+
+on sendMoveGoal me, tloc
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] setlocal 0 .............................. tFramework = me.getGameSystem()
+  [  8] getlocal 0 .............................. <tFramework>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tFramework = 0>
+  [ 12] jmpifz [ 20] ............................ if tFramework = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 24 .............................. return 0
+  [ 20] getlocal 0 .............................. <tFramework>
+  [ 22] pusharglist 1 ........................... <tFramework>
+  [ 24] objcall 315 ............................. <tFramework.getGamestatus()>
+  [ 27] setlocal 1 .............................. tGameState = tFramework.getGamestatus()
+  [ 29] getlocal 1 .............................. <tGameState>
+  [ 31] pushsymb 316 ............................ <#game_started>
+  [ 34] eq ...................................... <tGameState = #game_started>
+  [ 35] jmpifz [114] ............................ if tGameState = #game_started then / else
+  [ 38] pushsymb 52 ............................. <#session>
+  [ 40] pusharglist 1 ........................... <#session>
+  [ 42] extcall 51 .............................. <getObject(#session)>
+  [ 44] pushcons 6 .............................. <"user_game_index">
+  [ 46] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 48] objcall 318 ............................. <getObject(#session).exists("user_game_index")>
+  [ 51] not ..................................... <not getObject(#session).exists("user_game_index")>
+  [ 52] jmpifz [ 60] ............................ if not getObject(#session).exists("user_game_index") then
+  [ 55] pushzero ................................ <0>
+  [ 56] pusharglistnoret 1 ...................... <0>
+  [ 58] extcall 24 .............................. return 0
+  [ 60] pushsymb 52 ............................. <#session>
+  [ 62] pusharglist 1 ........................... <#session>
+  [ 64] extcall 51 .............................. <getObject(#session)>
+  [ 66] pushcons 6 .............................. <"user_game_index">
+  [ 68] pusharglist 2 ........................... <getObject(#session), "user_game_index">
+  [ 70] objcall 54 .............................. <getObject(#session).GET("user_game_index")>
+  [ 72] setlocal 2 .............................. tMyId = getObject(#session).GET("user_game_index")
+  [ 74] getlocal 0 .............................. <tFramework>
+  [ 76] getlocal 2 .............................. <tMyId>
+  [ 78] pushsymb 71 ............................. <#send_set_target_tile>
+  [ 80] pushsymb 72 ............................. <#tile_x>
+  [ 82] getparam 1 .............................. <tloc>
+  [ 84] pushint8 1 .............................. <1>
+  [ 86] pusharglist 2 ........................... <tloc, 1>
+  [ 88] objcall 29 .............................. <tloc[1]>
+  [ 90] pushsymb 73 ............................. <#tile_y>
+  [ 92] getparam 1 .............................. <tloc>
+  [ 94] pushint8 2 .............................. <2>
+  [ 96] pusharglist 2 ........................... <tloc, 2>
+  [ 98] objcall 29 .............................. <tloc[2]>
+  [100] pusharglist 4 ........................... <[#tile_x: tloc[1], #tile_y: tloc[2]]>
+  [102] pushproplist ............................ <[#tile_x: tloc[1], #tile_y: tloc[2]]>
+  [103] pusharglist 4 ........................... <tFramework, tMyId, #send_set_target_tile, [#tile_x: tloc[1], #tile_y: tloc[2]]>
+  [105] objcall 4 ............................... <tFramework.executeGameObjectEvent(tMyId, #send_set_target_tile, [#tile_x: tloc[1], #tile_y: tloc[2]])>
+  [107] pusharglistnoret 1 ...................... <tFramework.executeGameObjectEvent(tMyId, #send_set_target_tile, [#tile_x: tloc[1], #tile_y: tloc[2]])>
+  [109] extcall 24 .............................. return tFramework.executeGameObjectEvent(tMyId, #send_set_target_tile, [#tile_x: tloc[1], #tile_y: tloc[2]])
+  [111] jmp [141]
+  [114] getlocal 0 .............................. <tFramework>
+  [116] getparam 1 .............................. <tloc>
+  [118] pushint8 1 .............................. <1>
+  [120] pusharglist 2 ........................... <tloc, 1>
+  [122] objcall 29 .............................. <tloc[1]>
+  [124] getparam 1 .............................. <tloc>
+  [126] pushint8 2 .............................. <2>
+  [128] pusharglist 2 ........................... <tloc, 2>
+  [130] objcall 29 .............................. <tloc[2]>
+  [132] pusharglist 3 ........................... <tFramework, tloc[1], tloc[2]>
+  [134] objcall 578 ............................. <tFramework.sendHabboRoomMove(tloc[1], tloc[2])>
+  [137] pusharglistnoret 1 ...................... <tFramework.sendHabboRoomMove(tloc[1], tloc[2])>
+  [139] extcall 24 .............................. return tFramework.sendHabboRoomMove(tloc[1], tloc[2])
+  [141] ret ..................................... exit
+  [142] ret
+end
+
+on moveBallsToUser me, tMachineID, tUserID
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglist 1 ........................... <me>
+  [  4] objcall 30 .............................. <me.getGameSystem()>
+  [  6] getparam 1 .............................. <tMachineID>
+  [  8] pusharglist 2 ........................... <me.getGameSystem(), tMachineID>
+  [ 10] objcall 178 ............................. <me.getGameSystem().getGameObject(tMachineID)>
+  [ 12] setlocal 0 .............................. tMachineObject = me.getGameSystem().getGameObject(tMachineID)
+  [ 14] getlocal 0 .............................. <tMachineObject>
+  [ 16] pushzero ................................ <0>
+  [ 17] eq ...................................... <tMachineObject = 0>
+  [ 18] jmpifz [ 26] ............................ if tMachineObject = 0 then
+  [ 21] pushzero ................................ <0>
+  [ 22] pusharglistnoret 1 ...................... <0>
+  [ 24] extcall 24 .............................. return 0
+  [ 26] getlocal 0 .............................. <tMachineObject>
+  [ 28] pushsymb 62 ............................. <#snowball_count>
+  [ 30] pusharglist 2 ........................... <tMachineObject, #snowball_count>
+  [ 32] objcall 49 .............................. <tMachineObject.getGameObjectProperty(#snowball_count)>
+  [ 34] setlocal 1 .............................. tMachineBallCount = tMachineObject.getGameObjectProperty(#snowball_count)
+  [ 36] getparam 0 .............................. <me>
+  [ 38] pusharglist 1 ........................... <me>
+  [ 40] objcall 30 .............................. <me.getGameSystem()>
+  [ 42] getparam 2 .............................. <tUserID>
+  [ 44] pusharglist 2 ........................... <me.getGameSystem(), tUserID>
+  [ 46] objcall 178 ............................. <me.getGameSystem().getGameObject(tUserID)>
+  [ 48] setlocal 2 .............................. tUserObject = me.getGameSystem().getGameObject(tUserID)
+  [ 50] getlocal 2 .............................. <tUserObject>
+  [ 52] pushzero ................................ <0>
+  [ 53] eq ...................................... <tUserObject = 0>
+  [ 54] jmpifz [ 62] ............................ if tUserObject = 0 then
+  [ 57] pushzero ................................ <0>
+  [ 58] pusharglistnoret 1 ...................... <0>
+  [ 60] extcall 24 .............................. return 0
+  [ 62] getlocal 2 .............................. <tUserObject>
+  [ 64] pushsymb 62 ............................. <#snowball_count>
+  [ 66] pusharglist 2 ........................... <tUserObject, #snowball_count>
+  [ 68] objcall 49 .............................. <tUserObject.getGameObjectProperty(#snowball_count)>
+  [ 70] setlocal 3 .............................. tUserBallCount = tUserObject.getGameObjectProperty(#snowball_count)
+  [ 72] pushcons 7 .............................. <"snowwar.snowball.maximum">
+  [ 74] pusharglist 1 ........................... <"snowwar.snowball.maximum">
+  [ 76] extcall 23 .............................. <getIntVariable("snowwar.snowball.maximum")>
+  [ 78] setlocal 4 .............................. tMaxBallCount = getIntVariable("snowwar.snowball.maximum")
+  [ 80] getlocal 1 .............................. <tMachineBallCount>
+  [ 82] pushzero ................................ <0>
+  [ 83] gt ...................................... <tMachineBallCount > 0>
+  [ 84] getlocal 3 .............................. <tUserBallCount>
+  [ 86] getlocal 4 .............................. <tMaxBallCount>
+  [ 88] lt ...................................... <tUserBallCount < tMaxBallCount>
+  [ 89] and ..................................... <(tMachineBallCount > 0) and (tUserBallCount < tMaxBallCount)>
+  [ 90] jmpifz [132] ............................ if (tMachineBallCount > 0) and (tUserBallCount < tMaxBallCount) then
+  [ 93] getparam 0 .............................. <me>
+  [ 95] pusharglist 1 ........................... <me>
+  [ 97] objcall 30 .............................. <me.getGameSystem()>
+  [ 99] getparam 2 .............................. <tUserID>
+  [101] pushsymb 89 ............................. <#set_ball_count>
+  [103] pushsymb 90 ............................. <#value>
+  [105] getlocal 3 .............................. <tUserBallCount>
+  [107] pushint8 1 .............................. <1>
+  [109] add ..................................... <tUserBallCount + 1>
+  [110] pusharglist 2 ........................... <[#value: tUserBallCount + 1]>
+  [112] pushproplist ............................ <[#value: tUserBallCount + 1]>
+  [113] pusharglistnoret 4 ...................... <me.getGameSystem(), tUserID, #set_ball_count, [#value: tUserBallCount + 1]>
+  [115] objcall 4 ............................... me.getGameSystem().executeGameObjectEvent(tUserID, #set_ball_count, [#value: tUserBallCount + 1])
+  [117] getparam 0 .............................. <me>
+  [119] pusharglist 1 ........................... <me>
+  [121] objcall 30 .............................. <me.getGameSystem()>
+  [123] getparam 1 .............................. <tMachineID>
+  [125] pushsymb 579 ............................ <#remove_snowball>
+  [128] pusharglistnoret 3 ...................... <me.getGameSystem(), tMachineID, #remove_snowball>
+  [130] objcall 4 ............................... me.getGameSystem().executeGameObjectEvent(tMachineID, #remove_snowball)
+  [132] pushint8 1 .............................. <1>
+  [134] pusharglistnoret 1 ...................... <1>
+  [136] extcall 24 .............................. return 1
+  [138] ret ..................................... exit
+  [139] ret
+end

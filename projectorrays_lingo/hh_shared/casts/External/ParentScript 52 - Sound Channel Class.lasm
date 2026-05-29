@@ -1,0 +1,432 @@
+property pChannelNum, pEndTime, pCounter, pMuted, pVolume, pReserved
+
+on define me, tChannelNum
+  [  0] getparam 1 .............................. <tChannelNum>
+  [  2] setprop 533 ............................. pChannelNum = tChannelNum
+  [  5] getprop 533 ............................. <pChannelNum>
+  [  8] pusharglist 1 ........................... <pChannelNum>
+  [ 10] extcall 534 ............................. <sound(pChannelNum)>
+  [ 13] setlocal 0 .............................. tChannel = sound(pChannelNum)
+  [ 15] getlocal 0 .............................. <tChannel>
+  [ 17] pusharglist 1 ........................... <tChannel>
+  [ 19] extcall 112 ............................. <ilk(tChannel)>
+  [ 21] pushsymb 535 ............................ <#instance>
+  [ 24] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 25] jmpifz [ 49] ............................ if ilk(tChannel) <> #instance then
+  [ 28] getparam 0 .............................. <me>
+  [ 30] pushcons 0 .............................. <"Invalid sound channel:">
+  [ 32] getprop 533 ............................. <pChannelNum>
+  [ 35] joinpadstr .............................. <"Invalid sound channel:" && pChannelNum>
+  [ 36] pushsymb 469 ............................ <#define>
+  [ 39] pushsymb 171 ............................ <#major>
+  [ 41] pusharglist 4 ........................... <me, "Invalid sound channel:" && pChannelNum, #define, #major>
+  [ 43] extcall 170 ............................. <error(me, "Invalid sound channel:" && pChannelNum, #define, #major)>
+  [ 45] pusharglistnoret 1 ...................... <error(me, "Invalid sound channel:" && pChannelNum, #define, #major)>
+  [ 47] extcall 7 ............................... return error(me, "Invalid sound channel:" && pChannelNum, #define, #major)
+  [ 49] pushzero ................................ <0>
+  [ 50] setprop 536 ............................. pCounter = 0
+  [ 53] pushzero ................................ <0>
+  [ 54] setprop 537 ............................. pEndTime = 0
+  [ 57] pushzero ................................ <0>
+  [ 58] setprop 512 ............................. pMuted = 0
+  [ 61] pushint16 255 ........................... <255>
+  [ 64] setprop 538 ............................. pVolume = 255
+  [ 67] pushzero ................................ <0>
+  [ 68] setprop 539 ............................. pReserved = 0
+  [ 71] pushint8 1 .............................. <1>
+  [ 73] pusharglistnoret 1 ...................... <1>
+  [ 75] extcall 7 ............................... return 1
+  [ 77] ret
+end
+
+on setSoundState me, tstate
+  [  0] getprop 533 ............................. <pChannelNum>
+  [  3] pusharglist 1 ........................... <pChannelNum>
+  [  5] extcall 534 ............................. <sound(pChannelNum)>
+  [  8] setlocal 0 .............................. tChannel = sound(pChannelNum)
+  [ 10] getlocal 0 .............................. <tChannel>
+  [ 12] pusharglist 1 ........................... <tChannel>
+  [ 14] extcall 112 ............................. <ilk(tChannel)>
+  [ 16] pushsymb 535 ............................ <#instance>
+  [ 19] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 20] jmpifz [ 44] ............................ if ilk(tChannel) <> #instance then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 1 .............................. <"Sound channel bug:">
+  [ 27] getprop 533 ............................. <pChannelNum>
+  [ 30] joinpadstr .............................. <"Sound channel bug:" && pChannelNum>
+  [ 31] pushsymb 486 ............................ <#setSoundState>
+  [ 34] pushsymb 171 ............................ <#major>
+  [ 36] pusharglist 4 ........................... <me, "Sound channel bug:" && pChannelNum, #setSoundState, #major>
+  [ 38] extcall 170 ............................. <error(me, "Sound channel bug:" && pChannelNum, #setSoundState, #major)>
+  [ 40] pusharglistnoret 1 ...................... <error(me, "Sound channel bug:" && pChannelNum, #setSoundState, #major)>
+  [ 42] extcall 7 ............................... return error(me, "Sound channel bug:" && pChannelNum, #setSoundState, #major)
+  [ 44] getparam 1 .............................. <tstate>
+  [ 46] jmpifz [ 64] ............................ if tstate then / else
+  [ 49] getlocal 0 .............................. <tChannel>
+  [ 51] getprop 538 ............................. <pVolume>
+  [ 54] setobjprop 540 .......................... tChannel.volume = pVolume
+  [ 57] pushzero ................................ <0>
+  [ 58] setprop 512 ............................. pMuted = 0
+  [ 61] jmp [ 75]
+  [ 64] getlocal 0 .............................. <tChannel>
+  [ 66] pushzero ................................ <0>
+  [ 67] setobjprop 540 .......................... tChannel.volume = 0
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] setprop 512 ............................. pMuted = 1
+  [ 75] ret
+end
+
+on reset me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 537 ............................. pEndTime = 0
+  [  4] getprop 533 ............................. <pChannelNum>
+  [  7] pusharglist 1 ........................... <pChannelNum>
+  [  9] extcall 534 ............................. <sound(pChannelNum)>
+  [ 12] setlocal 0 .............................. tChannel = sound(pChannelNum)
+  [ 14] getlocal 0 .............................. <tChannel>
+  [ 16] pusharglist 1 ........................... <tChannel>
+  [ 18] extcall 112 ............................. <ilk(tChannel)>
+  [ 20] pushsymb 535 ............................ <#instance>
+  [ 23] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 24] jmpifz [ 48] ............................ if ilk(tChannel) <> #instance then
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushcons 1 .............................. <"Sound channel bug:">
+  [ 31] getprop 533 ............................. <pChannelNum>
+  [ 34] joinpadstr .............................. <"Sound channel bug:" && pChannelNum>
+  [ 35] pushsymb 520 ............................ <#reset>
+  [ 38] pushsymb 171 ............................ <#major>
+  [ 40] pusharglist 4 ........................... <me, "Sound channel bug:" && pChannelNum, #reset, #major>
+  [ 42] extcall 170 ............................. <error(me, "Sound channel bug:" && pChannelNum, #reset, #major)>
+  [ 44] pusharglistnoret 1 ...................... <error(me, "Sound channel bug:" && pChannelNum, #reset, #major)>
+  [ 46] extcall 7 ............................... return error(me, "Sound channel bug:" && pChannelNum, #reset, #major)
+  [ 48] getlocal 0 .............................. <tChannel>
+  [ 50] pusharglist 0 ........................... <[]>
+  [ 52] pushlist ................................ <[]>
+  [ 53] pusharglistnoret 2 ...................... <tChannel, []>
+  [ 55] objcall 542 ............................. tChannel.setPlayList([])
+  [ 58] getlocal 0 .............................. <tChannel>
+  [ 60] pusharglistnoret 1 ...................... <tChannel>
+  [ 62] objcall 543 ............................. tChannel.stop()
+  [ 65] pushzero ................................ <0>
+  [ 66] setprop 539 ............................. pReserved = 0
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] pusharglistnoret 1 ...................... <1>
+  [ 73] extcall 7 ............................... return 1
+  [ 75] ret
+end
+
+on play me, tSoundObj
+  [  0] getparam 1 .............................. <tSoundObj>
+  [  2] pusharglist 1 ........................... <tSoundObj>
+  [  4] objcall 193 ............................. <tSoundObj.getMember()>
+  [  6] setlocal 0 .............................. tmember = tSoundObj.getMember()
+  [  8] getlocal 0 .............................. <tmember>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tmember = 0>
+  [ 12] jmpifz [ 20] ............................ if tmember = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 7 ............................... return 0
+  [ 20] getprop 533 ............................. <pChannelNum>
+  [ 23] pusharglist 1 ........................... <pChannelNum>
+  [ 25] extcall 534 ............................. <sound(pChannelNum)>
+  [ 28] setlocal 1 .............................. tChannel = sound(pChannelNum)
+  [ 30] getlocal 1 .............................. <tChannel>
+  [ 32] pusharglist 1 ........................... <tChannel>
+  [ 34] extcall 112 ............................. <ilk(tChannel)>
+  [ 36] pushsymb 535 ............................ <#instance>
+  [ 39] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 40] jmpifz [ 64] ............................ if ilk(tChannel) <> #instance then
+  [ 43] getparam 0 .............................. <me>
+  [ 45] pushcons 1 .............................. <"Sound channel bug:">
+  [ 47] getprop 533 ............................. <pChannelNum>
+  [ 50] joinpadstr .............................. <"Sound channel bug:" && pChannelNum>
+  [ 51] pushsymb 501 ............................ <#play>
+  [ 54] pushsymb 171 ............................ <#major>
+  [ 56] pusharglist 4 ........................... <me, "Sound channel bug:" && pChannelNum, #play, #major>
+  [ 58] extcall 170 ............................. <error(me, "Sound channel bug:" && pChannelNum, #play, #major)>
+  [ 60] pusharglistnoret 1 ...................... <error(me, "Sound channel bug:" && pChannelNum, #play, #major)>
+  [ 62] extcall 7 ............................... return error(me, "Sound channel bug:" && pChannelNum, #play, #major)
+  [ 64] getparam 1 .............................. <tSoundObj>
+  [ 66] pushsymb 544 ............................ <#infiniteloop>
+  [ 69] pusharglist 2 ........................... <tSoundObj, #infiniteloop>
+  [ 71] objcall 306 ............................. <tSoundObj.getProperty(#infiniteloop)>
+  [ 74] jmpifz [ 83] ............................ if tSoundObj.getProperty(#infiniteloop) then / else
+  [ 77] pushzero ................................ <0>
+  [ 78] setlocal 2 .............................. tLoopCount = 0
+  [ 80] jmp [109]
+  [ 83] getparam 1 .............................. <tSoundObj>
+  [ 85] pushsymb 545 ............................ <#loopCount>
+  [ 88] pusharglist 2 ........................... <tSoundObj, #loopCount>
+  [ 90] objcall 306 ............................. <tSoundObj.getProperty(#loopCount)>
+  [ 93] setlocal 2 .............................. tLoopCount = tSoundObj.getProperty(#loopCount)
+  [ 95] getlocal 2 .............................. <tLoopCount>
+  [ 97] pusharglist 0 ........................... <>
+  [ 99] extcall 93 .............................. <VOID>
+  [101] eq ...................................... <tLoopCount = VOID>
+  [102] jmpifz [109] ............................ if tLoopCount = VOID then
+  [105] pushint8 1 .............................. <1>
+  [107] setlocal 2 .............................. tLoopCount = 1
+  [109] getparam 1 .............................. <tSoundObj>
+  [111] pushsymb 540 ............................ <#volume>
+  [114] pusharglist 2 ........................... <tSoundObj, #volume>
+  [116] objcall 306 ............................. <tSoundObj.getProperty(#volume)>
+  [119] setprop 538 ............................. pVolume = tSoundObj.getProperty(#volume)
+  [122] getprop 512 ............................. <pMuted>
+  [125] not ..................................... <not pMuted>
+  [126] jmpifz [140] ............................ if not pMuted then / else
+  [129] getlocal 1 .............................. <tChannel>
+  [131] getprop 538 ............................. <pVolume>
+  [134] setobjprop 540 .......................... tChannel.volume = pVolume
+  [137] jmp [146]
+  [140] getlocal 1 .............................. <tChannel>
+  [142] pushzero ................................ <0>
+  [143] setobjprop 540 .......................... tChannel.volume = 0
+  [146] getmovieprop 546 ........................ <the milliSeconds>
+  [149] getlocal 0 .............................. <tmember>
+  [151] getobjprop 547 .......................... <tmember.duration>
+  [154] getlocal 2 .............................. <tLoopCount>
+  [156] mul ..................................... <tmember.duration * tLoopCount>
+  [157] add ..................................... <the milliSeconds + (tmember.duration * tLoopCount)>
+  [158] setprop 537 ............................. pEndTime = the milliSeconds + (tmember.duration * tLoopCount)
+  [161] getlocal 2 .............................. <tLoopCount>
+  [163] pushzero ................................ <0>
+  [164] eq ...................................... <tLoopCount = 0>
+  [165] jmpifz [174] ............................ if tLoopCount = 0 then
+  [168] pushint8 1 .............................. <1>
+  [170] inv ..................................... <-1>
+  [171] setprop 537 ............................. pEndTime = -1
+  [174] getlocal 1 .............................. <tChannel>
+  [176] pushsymb 160 ............................ <#member>
+  [178] getlocal 0 .............................. <tmember>
+  [180] pushsymb 545 ............................ <#loopCount>
+  [183] getlocal 2 .............................. <tLoopCount>
+  [185] pusharglist 4 ........................... <[#member: tmember, #loopCount: tLoopCount]>
+  [187] pushproplist ............................ <[#member: tmember, #loopCount: tLoopCount]>
+  [188] pusharglistnoret 2 ...................... <tChannel, [#member: tmember, #loopCount: tLoopCount]>
+  [190] objcall 501 ............................. tChannel.play([#member: tmember, #loopCount: tLoopCount])
+  [193] getprop 533 ............................. <pChannelNum>
+  [196] pusharglistnoret 1 ...................... <pChannelNum>
+  [198] extcall 7 ............................... return pChannelNum
+  [200] ret
+end
+
+on queue me, tSoundObj
+  [  0] getparam 1 .............................. <tSoundObj>
+  [  2] pusharglist 1 ........................... <tSoundObj>
+  [  4] objcall 193 ............................. <tSoundObj.getMember()>
+  [  6] setlocal 0 .............................. tmember = tSoundObj.getMember()
+  [  8] getlocal 0 .............................. <tmember>
+  [ 10] pushzero ................................ <0>
+  [ 11] eq ...................................... <tmember = 0>
+  [ 12] jmpifz [ 20] ............................ if tmember = 0 then
+  [ 15] pushzero ................................ <0>
+  [ 16] pusharglistnoret 1 ...................... <0>
+  [ 18] extcall 7 ............................... return 0
+  [ 20] getparam 1 .............................. <tSoundObj>
+  [ 22] getchainedprop 550 ...................... <tSoundObj.pProps>
+  [ 25] pusharglist 1 ........................... <tSoundObj.pProps>
+  [ 27] objcall 252 ............................. <tSoundObj.pProps.duplicate()>
+  [ 29] setlocal 1 .............................. tProps = tSoundObj.pProps.duplicate()
+  [ 31] getlocal 1 .............................. <tProps>
+  [ 33] pushsymb 160 ............................ <#member>
+  [ 35] getlocal 0 .............................. <tmember>
+  [ 37] pusharglistnoret 3 ...................... <tProps, #member, tmember>
+  [ 39] objcall 14 .............................. tProps[#member] = tmember
+  [ 41] getlocal 1 .............................. <tProps>
+  [ 43] pushsymb 540 ............................ <#volume>
+  [ 46] pusharglist 2 ........................... <tProps, #volume>
+  [ 48] objcall 30 .............................. <tProps[#volume]>
+  [ 50] setprop 538 ............................. pVolume = tProps[#volume]
+  [ 53] getprop 533 ............................. <pChannelNum>
+  [ 56] pusharglist 1 ........................... <pChannelNum>
+  [ 58] extcall 534 ............................. <sound(pChannelNum)>
+  [ 61] setlocal 2 .............................. tChannel = sound(pChannelNum)
+  [ 63] getlocal 2 .............................. <tChannel>
+  [ 65] pusharglist 1 ........................... <tChannel>
+  [ 67] extcall 112 ............................. <ilk(tChannel)>
+  [ 69] pushsymb 535 ............................ <#instance>
+  [ 72] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 73] jmpifz [ 97] ............................ if ilk(tChannel) <> #instance then
+  [ 76] getparam 0 .............................. <me>
+  [ 78] pushcons 1 .............................. <"Sound channel bug:">
+  [ 80] getprop 533 ............................. <pChannelNum>
+  [ 83] joinpadstr .............................. <"Sound channel bug:" && pChannelNum>
+  [ 84] pushsymb 506 ............................ <#queue>
+  [ 87] pushsymb 171 ............................ <#major>
+  [ 89] pusharglist 4 ........................... <me, "Sound channel bug:" && pChannelNum, #queue, #major>
+  [ 91] extcall 170 ............................. <error(me, "Sound channel bug:" && pChannelNum, #queue, #major)>
+  [ 93] pusharglistnoret 1 ...................... <error(me, "Sound channel bug:" && pChannelNum, #queue, #major)>
+  [ 95] extcall 7 ............................... return error(me, "Sound channel bug:" && pChannelNum, #queue, #major)
+  [ 97] getlocal 2 .............................. <tChannel>
+  [ 99] getlocal 1 .............................. <tProps>
+  [101] pusharglistnoret 2 ...................... <tChannel, tProps>
+  [103] objcall 506 ............................. tChannel.queue(tProps)
+  [106] pushint8 1 .............................. <1>
+  [108] pusharglistnoret 1 ...................... <1>
+  [110] extcall 7 ............................... return 1
+  [112] ret
+end
+
+on startPlaying me
+  [  0] getprop 533 ............................. <pChannelNum>
+  [  3] pusharglist 1 ........................... <pChannelNum>
+  [  5] extcall 534 ............................. <sound(pChannelNum)>
+  [  8] setlocal 0 .............................. tChannel = sound(pChannelNum)
+  [ 10] getlocal 0 .............................. <tChannel>
+  [ 12] pusharglist 1 ........................... <tChannel>
+  [ 14] extcall 112 ............................. <ilk(tChannel)>
+  [ 16] pushsymb 535 ............................ <#instance>
+  [ 19] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 20] jmpifz [ 44] ............................ if ilk(tChannel) <> #instance then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 1 .............................. <"Sound channel bug:">
+  [ 27] getprop 533 ............................. <pChannelNum>
+  [ 30] joinpadstr .............................. <"Sound channel bug:" && pChannelNum>
+  [ 31] pushsymb 531 ............................ <#startPlaying>
+  [ 34] pushsymb 171 ............................ <#major>
+  [ 36] pusharglist 4 ........................... <me, "Sound channel bug:" && pChannelNum, #startPlaying, #major>
+  [ 38] extcall 170 ............................. <error(me, "Sound channel bug:" && pChannelNum, #startPlaying, #major)>
+  [ 40] pusharglistnoret 1 ...................... <error(me, "Sound channel bug:" && pChannelNum, #startPlaying, #major)>
+  [ 42] extcall 7 ............................... return error(me, "Sound channel bug:" && pChannelNum, #startPlaying, #major)
+  [ 44] getlocal 0 .............................. <tChannel>
+  [ 46] pusharglistnoret 1 ...................... <tChannel>
+  [ 48] objcall 501 ............................. tChannel.play()
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] pusharglistnoret 1 ...................... <1>
+  [ 55] extcall 7 ............................... return 1
+  [ 57] ret
+end
+
+on getTimeRemaining me
+  [  0] getprop 533 ............................. <pChannelNum>
+  [  3] pusharglist 1 ........................... <pChannelNum>
+  [  5] extcall 534 ............................. <sound(pChannelNum)>
+  [  8] setlocal 0 .............................. tChannel = sound(pChannelNum)
+  [ 10] getlocal 0 .............................. <tChannel>
+  [ 12] pusharglist 1 ........................... <tChannel>
+  [ 14] extcall 112 ............................. <ilk(tChannel)>
+  [ 16] pushsymb 535 ............................ <#instance>
+  [ 19] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 20] jmpifz [ 44] ............................ if ilk(tChannel) <> #instance then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 1 .............................. <"Sound channel bug:">
+  [ 27] getprop 533 ............................. <pChannelNum>
+  [ 30] joinpadstr .............................. <"Sound channel bug:" && pChannelNum>
+  [ 31] pushsymb 524 ............................ <#getTimeRemaining>
+  [ 34] pushsymb 171 ............................ <#major>
+  [ 36] pusharglist 4 ........................... <me, "Sound channel bug:" && pChannelNum, #getTimeRemaining, #major>
+  [ 38] extcall 170 ............................. <error(me, "Sound channel bug:" && pChannelNum, #getTimeRemaining, #major)>
+  [ 40] pusharglistnoret 1 ...................... <error(me, "Sound channel bug:" && pChannelNum, #getTimeRemaining, #major)>
+  [ 42] extcall 7 ............................... return error(me, "Sound channel bug:" && pChannelNum, #getTimeRemaining, #major)
+  [ 44] getlocal 0 .............................. <tChannel>
+  [ 46] pusharglist 1 ........................... <tChannel>
+  [ 48] objcall 551 ............................. <tChannel.isBusy()>
+  [ 51] not ..................................... <not tChannel.isBusy()>
+  [ 52] getprop 539 ............................. <pReserved>
+  [ 55] not ..................................... <not pReserved>
+  [ 56] and ..................................... <not tChannel.isBusy() and not pReserved>
+  [ 57] jmpifz [ 65] ............................ if not tChannel.isBusy() and not pReserved then
+  [ 60] pushzero ................................ <0>
+  [ 61] pusharglistnoret 1 ...................... <0>
+  [ 63] extcall 7 ............................... return 0
+  [ 65] getprop 537 ............................. <pEndTime>
+  [ 68] pushint8 1 .............................. <1>
+  [ 70] inv ..................................... <-1>
+  [ 71] eq ...................................... <pEndTime = -1>
+  [ 72] jmpifz [ 82] ............................ if pEndTime = -1 then
+  [ 75] pushsymb 552 ............................ <#infinite>
+  [ 78] pusharglistnoret 1 ...................... <#infinite>
+  [ 80] extcall 7 ............................... return #infinite
+  [ 82] getprop 537 ............................. <pEndTime>
+  [ 85] getmovieprop 546 ........................ <the milliSeconds>
+  [ 88] sub ..................................... <pEndTime - the milliSeconds>
+  [ 89] setlocal 1 .............................. tDurationLeft = pEndTime - the milliSeconds
+  [ 91] getlocal 1 .............................. <tDurationLeft>
+  [ 93] pushzero ................................ <0>
+  [ 94] lt ...................................... <tDurationLeft < 0>
+  [ 95] jmpifz [101] ............................ if tDurationLeft < 0 then
+  [ 98] pushzero ................................ <0>
+  [ 99] setlocal 1 .............................. tDurationLeft = 0
+  [101] getprop 539 ............................. <pReserved>
+  [104] getlocal 1 .............................. <tDurationLeft>
+  [106] pushzero ................................ <0>
+  [107] eq ...................................... <tDurationLeft = 0>
+  [108] and ..................................... <pReserved and (tDurationLeft = 0)>
+  [109] jmpifz [119] ............................ if pReserved and (tDurationLeft = 0) then
+  [112] pushint32 100000 ........................ <100000>
+  [117] setlocal 1 .............................. tDurationLeft = 100000
+  [119] getlocal 1 .............................. <tDurationLeft>
+  [121] pusharglistnoret 1 ...................... <tDurationLeft>
+  [123] extcall 7 ............................... return tDurationLeft
+  [125] ret
+end
+
+on setReserved me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 539 ............................. pReserved = 1
+  [  5] ret
+end
+
+on getIsReserved me
+  [  0] getprop 539 ............................. <pReserved>
+  [  3] pusharglistnoret 1 ...................... <pReserved>
+  [  5] extcall 7 ............................... return pReserved
+  [  7] ret
+end
+
+on dump me
+  [  0] getprop 533 ............................. <pChannelNum>
+  [  3] pusharglist 1 ........................... <pChannelNum>
+  [  5] extcall 534 ............................. <sound(pChannelNum)>
+  [  8] setlocal 0 .............................. tChannel = sound(pChannelNum)
+  [ 10] getlocal 0 .............................. <tChannel>
+  [ 12] pusharglist 1 ........................... <tChannel>
+  [ 14] extcall 112 ............................. <ilk(tChannel)>
+  [ 16] pushsymb 535 ............................ <#instance>
+  [ 19] nteq .................................... <ilk(tChannel) <> #instance>
+  [ 20] jmpifz [ 44] ............................ if ilk(tChannel) <> #instance then
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pushcons 1 .............................. <"Sound channel bug:">
+  [ 27] getprop 533 ............................. <pChannelNum>
+  [ 30] joinpadstr .............................. <"Sound channel bug:" && pChannelNum>
+  [ 31] pushsymb 532 ............................ <#dump>
+  [ 34] pushsymb 171 ............................ <#major>
+  [ 36] pusharglist 4 ........................... <me, "Sound channel bug:" && pChannelNum, #dump, #major>
+  [ 38] extcall 170 ............................. <error(me, "Sound channel bug:" && pChannelNum, #dump, #major)>
+  [ 40] pusharglistnoret 1 ...................... <error(me, "Sound channel bug:" && pChannelNum, #dump, #major)>
+  [ 42] extcall 7 ............................... return error(me, "Sound channel bug:" && pChannelNum, #dump, #major)
+  [ 44] pushcons 2 .............................. <"<none>">
+  [ 46] setlocal 1 .............................. tName = "<none>"
+  [ 48] getlocal 0 .............................. <tChannel>
+  [ 50] pusharglist 1 ........................... <tChannel>
+  [ 52] objcall 551 ............................. <tChannel.isBusy()>
+  [ 55] jmpifz [ 66] ............................ if tChannel.isBusy() then
+  [ 58] getlocal 0 .............................. <tChannel>
+  [ 60] getchainedprop 160 ...................... <tChannel.member>
+  [ 62] getobjprop 161 .......................... <tChannel.member.name>
+  [ 64] setlocal 1 .............................. tName = tChannel.member.name
+  [ 66] pushcons 3 .............................. <"* Channel">
+  [ 68] getprop 533 ............................. <pChannelNum>
+  [ 71] joinpadstr .............................. <"* Channel" && pChannelNum>
+  [ 72] pushcons 4 .............................. <" - Playtime left:">
+  [ 74] joinstr ................................. <"* Channel" && pChannelNum & " - Playtime left:">
+  [ 75] getparam 0 .............................. <me>
+  [ 77] pusharglist 1 ........................... <me>
+  [ 79] objcall 524 ............................. <me.getTimeRemaining()>
+  [ 82] joinpadstr .............................. <"* Channel" && pChannelNum & " - Playtime left:" && me.getTimeRemaining()>
+  [ 83] pushcons 5 .............................. <"Now playing:">
+  [ 85] joinpadstr .............................. <"* Channel" && pChannelNum & " - Playtime left:" && me.getTimeRemaining() && "Now playing:">
+  [ 86] getlocal 1 .............................. <tName>
+  [ 88] joinpadstr .............................. <"* Channel" && pChannelNum & " - Playtime left:" && me.getTimeRemaining() && "Now playing:" && tName>
+  [ 89] pushcons 6 .............................. <"Queue:">
+  [ 91] joinpadstr .............................. <"* Channel" && pChannelNum & " - Playtime left:" && me.getTimeRemaining() && "Now playing:" && tName && "Queue:">
+  [ 92] getlocal 0 .............................. <tChannel>
+  [ 94] pusharglist 1 ........................... <tChannel>
+  [ 96] objcall 554 ............................. <tChannel.getPlaylist()>
+  [ 99] getobjprop 143 .......................... <tChannel.getPlaylist().count>
+  [101] joinpadstr .............................. <"* Channel" && pChannelNum & " - Playtime left:" && me.getTimeRemaining() && "Now playing:" && tName && "Queue:" && tChannel.getPlaylist().count>
+  [102] pusharglistnoret 1 ...................... <"* Channel" && pChannelNum & " - Playtime left:" && me.getTimeRemaining() && "Now playing:" && tName && "Queue:" && tChannel.getPlaylist().count>
+  [104] extcall 366 ............................. put "* Channel" && pChannelNum & " - Playtime left:" && me.getTimeRemaining() && "Now playing:" && tName && "Queue:" && tChannel.getPlaylist().count
+  [107] ret
+end

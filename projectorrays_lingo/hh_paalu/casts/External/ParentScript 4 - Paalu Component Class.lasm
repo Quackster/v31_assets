@@ -1,0 +1,512 @@
+property pPlayer01, pPlayer02, pGameActive, pGameCounterID
+
+on construct me
+  [  0] pushcons 0 .............................. <"PaaluCounter">
+  [  2] setprop 82 .............................. pGameCounterID = "PaaluCounter"
+  [  4] getprop 82 .............................. <pGameCounterID>
+  [  6] pushcons 1 .............................. <"Peelo Counter Class">
+  [  8] pusharglistnoret 2 ...................... <pGameCounterID, "Peelo Counter Class">
+  [ 10] extcall 83 .............................. createObject(pGameCounterID, "Peelo Counter Class")
+  [ 12] pushcons 2 .............................. <"PeeloPlayer01">
+  [ 14] pushcons 3 .............................. <"Paalu Player Class">
+  [ 16] pusharglistnoret 2 ...................... <"PeeloPlayer01", "Paalu Player Class">
+  [ 18] extcall 83 .............................. createObject("PeeloPlayer01", "Paalu Player Class")
+  [ 20] pushcons 4 .............................. <"PeeloPlayer02">
+  [ 22] pushcons 3 .............................. <"Paalu Player Class">
+  [ 24] pusharglistnoret 2 ...................... <"PeeloPlayer02", "Paalu Player Class">
+  [ 26] extcall 83 .............................. createObject("PeeloPlayer02", "Paalu Player Class")
+  [ 28] pushcons 2 .............................. <"PeeloPlayer01">
+  [ 30] pusharglist 1 ........................... <"PeeloPlayer01">
+  [ 32] extcall 85 .............................. <getObject("PeeloPlayer01")>
+  [ 34] setprop 84 .............................. pPlayer01 = getObject("PeeloPlayer01")
+  [ 36] pushcons 4 .............................. <"PeeloPlayer02">
+  [ 38] pusharglist 1 ........................... <"PeeloPlayer02">
+  [ 40] extcall 85 .............................. <getObject("PeeloPlayer02")>
+  [ 42] setprop 86 .............................. pPlayer02 = getObject("PeeloPlayer02")
+  [ 44] getprop 84 .............................. <pPlayer01>
+  [ 46] pushzero ................................ <0>
+  [ 47] pusharglistnoret 2 ...................... <pPlayer01, 0>
+  [ 49] objcall 87 .............................. pPlayer01.setDir(0)
+  [ 51] getprop 86 .............................. <pPlayer02>
+  [ 53] pushint8 4 .............................. <4>
+  [ 55] pusharglistnoret 2 ...................... <pPlayer02, 4>
+  [ 57] objcall 87 .............................. pPlayer02.setDir(4)
+  [ 59] pushzero ................................ <0>
+  [ 60] setprop 88 .............................. pGameActive = 0
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] pusharglistnoret 1 ...................... <1>
+  [ 66] extcall 12 .............................. return 1
+  [ 68] ret
+end
+
+on deconstruct me
+  [  0] pushsymb 295 ............................ <#resume_messenger_update>
+  [  3] pusharglistnoret 1 ...................... <#resume_messenger_update>
+  [  5] extcall 294 ............................. executeMessage(#resume_messenger_update)
+  [  8] getprop 82 .............................. <pGameCounterID>
+  [ 10] pusharglist 1 ........................... <pGameCounterID>
+  [ 12] extcall 94 .............................. <objectExists(pGameCounterID)>
+  [ 14] jmpifz [ 23] ............................ if objectExists(pGameCounterID) then
+  [ 17] getprop 82 .............................. <pGameCounterID>
+  [ 19] pusharglistnoret 1 ...................... <pGameCounterID>
+  [ 21] extcall 95 .............................. removeObject(pGameCounterID)
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] extcall 22 .............................. <VOID>
+  [ 27] setprop 84 .............................. pPlayer01 = VOID
+  [ 29] pushcons 2 .............................. <"PeeloPlayer01">
+  [ 31] pusharglist 1 ........................... <"PeeloPlayer01">
+  [ 33] extcall 94 .............................. <objectExists("PeeloPlayer01")>
+  [ 35] jmpifz [ 44] ............................ if objectExists("PeeloPlayer01") then
+  [ 38] pushcons 2 .............................. <"PeeloPlayer01">
+  [ 40] pusharglistnoret 1 ...................... <"PeeloPlayer01">
+  [ 42] extcall 95 .............................. removeObject("PeeloPlayer01")
+  [ 44] pusharglist 0 ........................... <>
+  [ 46] extcall 22 .............................. <VOID>
+  [ 48] setprop 86 .............................. pPlayer02 = VOID
+  [ 50] pushcons 4 .............................. <"PeeloPlayer02">
+  [ 52] pusharglist 1 ........................... <"PeeloPlayer02">
+  [ 54] extcall 94 .............................. <objectExists("PeeloPlayer02")>
+  [ 56] jmpifz [ 65] ............................ if objectExists("PeeloPlayer02") then
+  [ 59] pushcons 4 .............................. <"PeeloPlayer02">
+  [ 61] pusharglistnoret 1 ...................... <"PeeloPlayer02">
+  [ 63] extcall 95 .............................. removeObject("PeeloPlayer02")
+  [ 65] pushzero ................................ <0>
+  [ 66] setprop 88 .............................. pGameActive = 0
+  [ 68] pushint8 1 .............................. <1>
+  [ 70] pusharglistnoret 1 ...................... <1>
+  [ 72] extcall 12 .............................. return 1
+  [ 74] ret
+end
+
+on prepareGame me, tPlayer01, tPlayer02
+  [  0] pushsymb 296 ............................ <#pause_messenger_update>
+  [  3] pusharglistnoret 1 ...................... <#pause_messenger_update>
+  [  5] extcall 294 ............................. executeMessage(#pause_messenger_update)
+  [  8] pushsymb 97 ............................. <#session>
+  [ 10] pusharglist 1 ........................... <#session>
+  [ 12] extcall 85 .............................. <getObject(#session)>
+  [ 14] pushcons 5 .............................. <"peelo_kesken">
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] pusharglistnoret 3 ...................... <getObject(#session), "peelo_kesken", 1>
+  [ 20] objcall 98 .............................. getObject(#session).set("peelo_kesken", 1)
+  [ 22] pushsymb 279 ............................ <#room>
+  [ 25] pusharglist 1 ........................... <#room>
+  [ 27] extcall 290 ............................. <getThread(#room)>
+  [ 30] pusharglist 1 ........................... <getThread(#room)>
+  [ 32] objcall 141 ............................. <getThread(#room).getComponent()>
+  [ 34] getparam 1 .............................. <tPlayer01>
+  [ 36] pusharglist 2 ........................... <getThread(#room).getComponent(), tPlayer01>
+  [ 38] objcall 100 ............................. <getThread(#room).getComponent().getUserObject(tPlayer01)>
+  [ 40] setlocal 0 .............................. tPlayerObj01 = getThread(#room).getComponent().getUserObject(tPlayer01)
+  [ 42] pushsymb 279 ............................ <#room>
+  [ 45] pusharglist 1 ........................... <#room>
+  [ 47] extcall 290 ............................. <getThread(#room)>
+  [ 50] pusharglist 1 ........................... <getThread(#room)>
+  [ 52] objcall 141 ............................. <getThread(#room).getComponent()>
+  [ 54] getparam 2 .............................. <tPlayer02>
+  [ 56] pusharglist 2 ........................... <getThread(#room).getComponent(), tPlayer02>
+  [ 58] objcall 100 ............................. <getThread(#room).getComponent().getUserObject(tPlayer02)>
+  [ 60] setlocal 1 .............................. tPlayerObj02 = getThread(#room).getComponent().getUserObject(tPlayer02)
+  [ 62] getlocal 0 .............................. <tPlayerObj01>
+  [ 64] pushzero ................................ <0>
+  [ 65] eq ...................................... <tPlayerObj01 = 0>
+  [ 66] getlocal 1 .............................. <tPlayerObj02>
+  [ 68] pushzero ................................ <0>
+  [ 69] eq ...................................... <tPlayerObj02 = 0>
+  [ 70] or ...................................... <(tPlayerObj01 = 0) or (tPlayerObj02 = 0)>
+  [ 71] getprop 84 .............................. <pPlayer01>
+  [ 73] pushzero ................................ <0>
+  [ 74] eq ...................................... <pPlayer01 = 0>
+  [ 75] or ...................................... <(tPlayerObj01 = 0) or (tPlayerObj02 = 0) or (pPlayer01 = 0)>
+  [ 76] getprop 86 .............................. <pPlayer02>
+  [ 78] pushzero ................................ <0>
+  [ 79] eq ...................................... <pPlayer02 = 0>
+  [ 80] or ...................................... <(tPlayerObj01 = 0) or (tPlayerObj02 = 0) or (pPlayer01 = 0) or (pPlayer02 = 0)>
+  [ 81] jmpifz [ 92] ............................ if (tPlayerObj01 = 0) or (tPlayerObj02 = 0) or (pPlayer01 = 0) or (pPlayer02 = 0) then
+  [ 84] pushzero ................................ <0>
+  [ 85] setprop 88 .............................. pGameActive = 0
+  [ 87] pushzero ................................ <0>
+  [ 88] pusharglistnoret 1 ...................... <0>
+  [ 90] extcall 12 .............................. return 0
+  [ 92] getprop 84 .............................. <pPlayer01>
+  [ 94] pushsymb 101 ............................ <#name>
+  [ 96] getparam 1 .............................. <tPlayer01>
+  [ 98] pushsymb 102 ............................ <#Dir>
+  [100] pushzero ................................ <0>
+  [101] pusharglist 4 ........................... <[#name: tPlayer01, #Dir: 0]>
+  [103] pushproplist ............................ <[#name: tPlayer01, #Dir: 0]>
+  [104] pusharglistnoret 2 ...................... <pPlayer01, [#name: tPlayer01, #Dir: 0]>
+  [106] objcall 103 ............................. pPlayer01.define([#name: tPlayer01, #Dir: 0])
+  [108] getprop 86 .............................. <pPlayer02>
+  [110] pushsymb 101 ............................ <#name>
+  [112] getparam 2 .............................. <tPlayer02>
+  [114] pushsymb 102 ............................ <#Dir>
+  [116] pushint8 4 .............................. <4>
+  [118] pusharglist 4 ........................... <[#name: tPlayer02, #Dir: 4]>
+  [120] pushproplist ............................ <[#name: tPlayer02, #Dir: 4]>
+  [121] pusharglistnoret 2 ...................... <pPlayer02, [#name: tPlayer02, #Dir: 4]>
+  [123] objcall 103 ............................. pPlayer02.define([#name: tPlayer02, #Dir: 4])
+  [125] getprop 84 .............................. <pPlayer01>
+  [127] pushsymb 104 ............................ <#bal>
+  [129] pushzero ................................ <0>
+  [130] pushsymb 105 ............................ <#loc>
+  [132] pushint8 3 .............................. <3>
+  [134] inv ..................................... <-3>
+  [135] pusharglist 4 ........................... <[#bal: 0, #loc: -3]>
+  [137] pushproplist ............................ <[#bal: 0, #loc: -3]>
+  [138] pusharglistnoret 2 ...................... <pPlayer01, [#bal: 0, #loc: -3]>
+  [140] objcall 106 ............................. pPlayer01.status([#bal: 0, #loc: -3])
+  [142] getprop 86 .............................. <pPlayer02>
+  [144] pushsymb 104 ............................ <#bal>
+  [146] pushzero ................................ <0>
+  [147] pushsymb 105 ............................ <#loc>
+  [149] pushint8 4 .............................. <4>
+  [151] pusharglist 4 ........................... <[#bal: 0, #loc: 4]>
+  [153] pushproplist ............................ <[#bal: 0, #loc: 4]>
+  [154] pusharglistnoret 2 ...................... <pPlayer02, [#bal: 0, #loc: 4]>
+  [156] objcall 106 ............................. pPlayer02.status([#bal: 0, #loc: 4])
+  [158] pushsymb 97 ............................. <#session>
+  [160] pusharglist 1 ........................... <#session>
+  [162] extcall 85 .............................. <getObject(#session)>
+  [164] pushcons 6 .............................. <"user_index">
+  [166] pusharglist 2 ........................... <getObject(#session), "user_index">
+  [168] objcall 108 ............................. <getObject(#session).GET("user_index")>
+  [170] setlocal 2 .............................. tMyIndex = getObject(#session).GET("user_index")
+  [172] getparam 1 .............................. <tPlayer01>
+  [174] getlocal 2 .............................. <tMyIndex>
+  [176] eq ...................................... <tPlayer01 = tMyIndex>
+  [177] jmpifz [187] ............................ if tPlayer01 = tMyIndex then / else
+  [180] getprop 84 .............................. <pPlayer01>
+  [182] setlocal 3 .............................. tOwnPlayer = pPlayer01
+  [184] jmp [199]
+  [187] getparam 2 .............................. <tPlayer02>
+  [189] getlocal 2 .............................. <tMyIndex>
+  [191] eq ...................................... <tPlayer02 = tMyIndex>
+  [192] jmpifz [199] ............................ if tPlayer02 = tMyIndex then
+  [195] getprop 86 .............................. <pPlayer02>
+  [197] setlocal 3 .............................. tOwnPlayer = pPlayer02
+  [199] getlocal 3 .............................. <tOwnPlayer>
+  [201] pusharglist 1 ........................... <tOwnPlayer>
+  [203] extcall 109 ............................. <objectp(tOwnPlayer)>
+  [205] jmpifz [220] ............................ if objectp(tOwnPlayer) then
+  [208] getparam 0 .............................. <me>
+  [210] pusharglist 1 ........................... <me>
+  [212] objcall 110 ............................. <me.getInterface()>
+  [214] getlocal 3 .............................. <tOwnPlayer>
+  [216] pusharglistnoret 2 ...................... <me.getInterface(), tOwnPlayer>
+  [218] objcall 3 ............................... me.getInterface().prepare(tOwnPlayer)
+  [220] pushint8 1 .............................. <1>
+  [222] setprop 88 .............................. pGameActive = 1
+  [224] getprop 82 .............................. <pGameCounterID>
+  [226] pusharglist 1 ........................... <pGameCounterID>
+  [228] extcall 85 .............................. <getObject(pGameCounterID)>
+  [230] pusharglistnoret 1 ...................... <getObject(pGameCounterID)>
+  [232] objcall 4 ............................... getObject(pGameCounterID).start()
+  [234] ret
+end
+
+on startGame me, tPlayer01, tPlayer02
+  [  0] pushsymb 296 ............................ <#pause_messenger_update>
+  [  3] pusharglistnoret 1 ...................... <#pause_messenger_update>
+  [  5] extcall 294 ............................. executeMessage(#pause_messenger_update)
+  [  8] getprop 88 .............................. <pGameActive>
+  [ 10] not ..................................... <not pGameActive>
+  [ 11] jmpifz [111] ............................ if not pGameActive then
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pusharglist 1 ........................... <me>
+  [ 18] objcall 110 ............................. <me.getInterface()>
+  [ 20] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 22] objcall 7 ............................... me.getInterface().resetDialog()
+  [ 24] getprop 84 .............................. <pPlayer01>
+  [ 26] pushzero ................................ <0>
+  [ 27] eq ...................................... <pPlayer01 = 0>
+  [ 28] getprop 86 .............................. <pPlayer02>
+  [ 30] pushzero ................................ <0>
+  [ 31] eq ...................................... <pPlayer02 = 0>
+  [ 32] or ...................................... <(pPlayer01 = 0) or (pPlayer02 = 0)>
+  [ 33] jmpifz [ 41] ............................ if (pPlayer01 = 0) or (pPlayer02 = 0) then
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 1 ...................... <0>
+  [ 39] extcall 12 .............................. return 0
+  [ 41] getprop 84 .............................. <pPlayer01>
+  [ 43] pushsymb 101 ............................ <#name>
+  [ 45] getparam 1 .............................. <tPlayer01>
+  [ 47] pushsymb 102 ............................ <#Dir>
+  [ 49] pushzero ................................ <0>
+  [ 50] pusharglist 4 ........................... <[#name: tPlayer01, #Dir: 0]>
+  [ 52] pushproplist ............................ <[#name: tPlayer01, #Dir: 0]>
+  [ 53] pusharglistnoret 2 ...................... <pPlayer01, [#name: tPlayer01, #Dir: 0]>
+  [ 55] objcall 103 ............................. pPlayer01.define([#name: tPlayer01, #Dir: 0])
+  [ 57] getprop 86 .............................. <pPlayer02>
+  [ 59] pushsymb 101 ............................ <#name>
+  [ 61] getparam 2 .............................. <tPlayer02>
+  [ 63] pushsymb 102 ............................ <#Dir>
+  [ 65] pushint8 4 .............................. <4>
+  [ 67] pusharglist 4 ........................... <[#name: tPlayer02, #Dir: 4]>
+  [ 69] pushproplist ............................ <[#name: tPlayer02, #Dir: 4]>
+  [ 70] pusharglistnoret 2 ...................... <pPlayer02, [#name: tPlayer02, #Dir: 4]>
+  [ 72] objcall 103 ............................. pPlayer02.define([#name: tPlayer02, #Dir: 4])
+  [ 74] getprop 84 .............................. <pPlayer01>
+  [ 76] pushsymb 104 ............................ <#bal>
+  [ 78] pushzero ................................ <0>
+  [ 79] pushsymb 105 ............................ <#loc>
+  [ 81] pushint8 3 .............................. <3>
+  [ 83] inv ..................................... <-3>
+  [ 84] pusharglist 4 ........................... <[#bal: 0, #loc: -3]>
+  [ 86] pushproplist ............................ <[#bal: 0, #loc: -3]>
+  [ 87] pusharglistnoret 2 ...................... <pPlayer01, [#bal: 0, #loc: -3]>
+  [ 89] objcall 106 ............................. pPlayer01.status([#bal: 0, #loc: -3])
+  [ 91] getprop 86 .............................. <pPlayer02>
+  [ 93] pushsymb 104 ............................ <#bal>
+  [ 95] pushzero ................................ <0>
+  [ 96] pushsymb 105 ............................ <#loc>
+  [ 98] pushint8 4 .............................. <4>
+  [100] pusharglist 4 ........................... <[#bal: 0, #loc: 4]>
+  [102] pushproplist ............................ <[#bal: 0, #loc: 4]>
+  [103] pusharglistnoret 2 ...................... <pPlayer02, [#bal: 0, #loc: 4]>
+  [105] objcall 106 ............................. pPlayer02.status([#bal: 0, #loc: 4])
+  [107] pushint8 1 .............................. <1>
+  [109] setprop 88 .............................. pGameActive = 1
+  [111] pushsymb 97 ............................. <#session>
+  [113] pusharglist 1 ........................... <#session>
+  [115] extcall 85 .............................. <getObject(#session)>
+  [117] pushcons 6 .............................. <"user_index">
+  [119] pusharglist 2 ........................... <getObject(#session), "user_index">
+  [121] objcall 108 ............................. <getObject(#session).GET("user_index")>
+  [123] setlocal 0 .............................. tMyIndex = getObject(#session).GET("user_index")
+  [125] getparam 1 .............................. <tPlayer01>
+  [127] getlocal 0 .............................. <tMyIndex>
+  [129] eq ...................................... <tPlayer01 = tMyIndex>
+  [130] jmpifz [146] ............................ if tPlayer01 = tMyIndex then / else
+  [133] getparam 0 .............................. <me>
+  [135] pusharglist 1 ........................... <me>
+  [137] objcall 110 ............................. <me.getInterface()>
+  [139] pusharglistnoret 1 ...................... <me.getInterface()>
+  [141] objcall 4 ............................... me.getInterface().start()
+  [143] jmp [164]
+  [146] getparam 2 .............................. <tPlayer02>
+  [148] getlocal 0 .............................. <tMyIndex>
+  [150] eq ...................................... <tPlayer02 = tMyIndex>
+  [151] jmpifz [164] ............................ if tPlayer02 = tMyIndex then
+  [154] getparam 0 .............................. <me>
+  [156] pusharglist 1 ........................... <me>
+  [158] objcall 110 ............................. <me.getInterface()>
+  [160] pusharglistnoret 1 ...................... <me.getInterface()>
+  [162] objcall 4 ............................... me.getInterface().start()
+  [164] pushcons 7 .............................. <"dew_camera">
+  [166] pusharglist 1 ........................... <"dew_camera">
+  [168] extcall 94 .............................. <objectExists("dew_camera")>
+  [170] jmpifz [201] ............................ if objectExists("dew_camera") then
+  [173] pushcons 7 .............................. <"dew_camera">
+  [175] pusharglist 1 ........................... <"dew_camera">
+  [177] extcall 85 .............................. <getObject("dew_camera")>
+  [179] getparam 1 .............................. <tPlayer01>
+  [181] getprop 84 .............................. <pPlayer01>
+  [183] pusharglistnoret 3 ...................... <getObject("dew_camera"), tPlayer01, pPlayer01>
+  [185] objcall 118 ............................. getObject("dew_camera").activatePaaluPlayer(tPlayer01, pPlayer01)
+  [187] pushcons 7 .............................. <"dew_camera">
+  [189] pusharglist 1 ........................... <"dew_camera">
+  [191] extcall 85 .............................. <getObject("dew_camera")>
+  [193] getparam 2 .............................. <tPlayer02>
+  [195] getprop 86 .............................. <pPlayer02>
+  [197] pusharglistnoret 3 ...................... <getObject("dew_camera"), tPlayer02, pPlayer02>
+  [199] objcall 118 ............................. getObject("dew_camera").activatePaaluPlayer(tPlayer02, pPlayer02)
+  [201] ret
+end
+
+on updateGame me, tStatus01, tStatus02
+  [  0] getprop 84 .............................. <pPlayer01>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <pPlayer01 = 0>
+  [  4] getprop 86 .............................. <pPlayer02>
+  [  6] pushzero ................................ <0>
+  [  7] eq ...................................... <pPlayer02 = 0>
+  [  8] or ...................................... <(pPlayer01 = 0) or (pPlayer02 = 0)>
+  [  9] jmpifz [ 17] ............................ if (pPlayer01 = 0) or (pPlayer02 = 0) then
+  [ 12] pushzero ................................ <0>
+  [ 13] pusharglistnoret 1 ...................... <0>
+  [ 15] extcall 12 .............................. return 0
+  [ 17] getprop 88 .............................. <pGameActive>
+  [ 19] jmpifz [ 38] ............................ if pGameActive then
+  [ 22] getprop 84 .............................. <pPlayer01>
+  [ 24] getparam 1 .............................. <tStatus01>
+  [ 26] pusharglistnoret 2 ...................... <pPlayer01, tStatus01>
+  [ 28] objcall 106 ............................. pPlayer01.status(tStatus01)
+  [ 30] getprop 86 .............................. <pPlayer02>
+  [ 32] getparam 2 .............................. <tStatus02>
+  [ 34] pusharglistnoret 2 ...................... <pPlayer02, tStatus02>
+  [ 36] objcall 106 ............................. pPlayer02.status(tStatus02)
+  [ 38] ret
+end
+
+on timeout me, tTime
+  [  0] pushcons 8 .............................. <"TIMEOUT">
+  [  2] pusharglistnoret 1 ...................... <"TIMEOUT">
+  [  4] extcall 121 ............................. put "TIMEOUT"
+  [  6] ret
+end
+
+on endGame me, tLooser
+  [  0] getprop 88 .............................. <pGameActive>
+  [  2] not ..................................... <not pGameActive>
+  [  3] jmpifz [ 10] ............................ if not pGameActive then
+  [  6] pusharglistnoret 0 ...................... <>
+  [  8] extcall 12 .............................. return 
+  [ 10] pushsymb 302 ............................ <#paalu>
+  [ 13] pusharglist 1 ........................... <#paalu>
+  [ 15] extcall 290 ............................. <getThread(#paalu)>
+  [ 18] pusharglist 1 ........................... <getThread(#paalu)>
+  [ 20] objcall 110 ............................. <getThread(#paalu).getInterface()>
+  [ 22] pusharglistnoret 1 ...................... <getThread(#paalu).getInterface()>
+  [ 24] objcall 5 ............................... getThread(#paalu).getInterface().stop()
+  [ 26] getprop 84 .............................. <pPlayer01>
+  [ 28] pushzero ................................ <0>
+  [ 29] eq ...................................... <pPlayer01 = 0>
+  [ 30] getprop 86 .............................. <pPlayer02>
+  [ 32] pushzero ................................ <0>
+  [ 33] eq ...................................... <pPlayer02 = 0>
+  [ 34] or ...................................... <(pPlayer01 = 0) or (pPlayer02 = 0)>
+  [ 35] jmpifz [ 43] ............................ if (pPlayer01 = 0) or (pPlayer02 = 0) then
+  [ 38] pushzero ................................ <0>
+  [ 39] pusharglistnoret 1 ...................... <0>
+  [ 41] extcall 12 .............................. return 0
+  [ 43] getparam 1 .............................. <tLooser>
+  [ 45] peek 0 .................................. case tLooser of
+  [ 47] pushzero ................................ <0>
+  [ 48] eq
+  [ 49] jmpifz [121] ............................ (case) 0:
+  [ 52] getprop 84 .............................. <pPlayer01>
+  [ 54] pusharglistnoret 1 ...................... <pPlayer01>
+  [ 56] objcall 122 ............................. pPlayer01.drop()
+  [ 58] pushcons 7 .............................. <"dew_camera">
+  [ 60] pusharglist 1 ........................... <"dew_camera">
+  [ 62] extcall 94 .............................. <objectExists("dew_camera")>
+  [ 64] jmpifz [118] ............................ if objectExists("dew_camera") then
+  [ 67] pushsymb 279 ............................ <#room>
+  [ 70] pusharglist 1 ........................... <#room>
+  [ 72] extcall 290 ............................. <getThread(#room)>
+  [ 75] pusharglist 1 ........................... <getThread(#room)>
+  [ 77] objcall 141 ............................. <getThread(#room).getComponent()>
+  [ 79] getprop 86 .............................. <pPlayer02>
+  [ 81] getobjprop 124 .......................... <pPlayer02.pName>
+  [ 83] pusharglist 2 ........................... <getThread(#room).getComponent(), pPlayer02.pName>
+  [ 85] objcall 100 ............................. <getThread(#room).getComponent().getUserObject(pPlayer02.pName)>
+  [ 87] pusharglist 1 ........................... <getThread(#room).getComponent().getUserObject(pPlayer02.pName)>
+  [ 89] objcall 324 ............................. <getThread(#room).getComponent().getUserObject(pPlayer02.pName).getName()>
+  [ 92] setlocal 0 .............................. tUserName = getThread(#room).getComponent().getUserObject(pPlayer02.pName).getName()
+  [ 94] pushcons 7 .............................. <"dew_camera">
+  [ 96] pusharglist 1 ........................... <"dew_camera">
+  [ 98] extcall 85 .............................. <getObject("dew_camera")>
+  [100] pushcons 9 .............................. <"paalu.winner">
+  [102] pushcons 10 ............................. <"VOITTAJA:">
+  [104] pusharglist 2 ........................... <"paalu.winner", "VOITTAJA:">
+  [106] extcall 123 ............................. <getText("paalu.winner", "VOITTAJA:")>
+  [108] pushcons 11 ............................. <RETURN>
+  [110] joinstr ................................. <getText("paalu.winner", "VOITTAJA:") & RETURN>
+  [111] getlocal 0 .............................. <tUserName>
+  [113] joinstr ................................. <getText("paalu.winner", "VOITTAJA:") & RETURN & tUserName>
+  [114] pusharglistnoret 2 ...................... <getObject("dew_camera"), getText("paalu.winner", "VOITTAJA:") & RETURN & tUserName>
+  [116] objcall 125 ............................. getObject("dew_camera").fuseShow_showtext(getText("paalu.winner", "VOITTAJA:") & RETURN & tUserName)
+  [118] jmp [218]
+  [121] peek 0
+  [123] pushint8 1 .............................. <1>
+  [125] eq
+  [126] jmpifz [198] ............................ (case) 1:
+  [129] getprop 86 .............................. <pPlayer02>
+  [131] pusharglistnoret 1 ...................... <pPlayer02>
+  [133] objcall 122 ............................. pPlayer02.drop()
+  [135] pushcons 7 .............................. <"dew_camera">
+  [137] pusharglist 1 ........................... <"dew_camera">
+  [139] extcall 94 .............................. <objectExists("dew_camera")>
+  [141] jmpifz [195] ............................ if objectExists("dew_camera") then
+  [144] pushsymb 279 ............................ <#room>
+  [147] pusharglist 1 ........................... <#room>
+  [149] extcall 290 ............................. <getThread(#room)>
+  [152] pusharglist 1 ........................... <getThread(#room)>
+  [154] objcall 141 ............................. <getThread(#room).getComponent()>
+  [156] getprop 84 .............................. <pPlayer01>
+  [158] getobjprop 124 .......................... <pPlayer01.pName>
+  [160] pusharglist 2 ........................... <getThread(#room).getComponent(), pPlayer01.pName>
+  [162] objcall 100 ............................. <getThread(#room).getComponent().getUserObject(pPlayer01.pName)>
+  [164] pusharglist 1 ........................... <getThread(#room).getComponent().getUserObject(pPlayer01.pName)>
+  [166] objcall 324 ............................. <getThread(#room).getComponent().getUserObject(pPlayer01.pName).getName()>
+  [169] setlocal 0 .............................. tUserName = getThread(#room).getComponent().getUserObject(pPlayer01.pName).getName()
+  [171] pushcons 7 .............................. <"dew_camera">
+  [173] pusharglist 1 ........................... <"dew_camera">
+  [175] extcall 85 .............................. <getObject("dew_camera")>
+  [177] pushcons 9 .............................. <"paalu.winner">
+  [179] pushcons 10 ............................. <"VOITTAJA:">
+  [181] pusharglist 2 ........................... <"paalu.winner", "VOITTAJA:">
+  [183] extcall 123 ............................. <getText("paalu.winner", "VOITTAJA:")>
+  [185] pushcons 11 ............................. <RETURN>
+  [187] joinstr ................................. <getText("paalu.winner", "VOITTAJA:") & RETURN>
+  [188] getlocal 0 .............................. <tUserName>
+  [190] joinstr ................................. <getText("paalu.winner", "VOITTAJA:") & RETURN & tUserName>
+  [191] pusharglistnoret 2 ...................... <getObject("dew_camera"), getText("paalu.winner", "VOITTAJA:") & RETURN & tUserName>
+  [193] objcall 125 ............................. getObject("dew_camera").fuseShow_showtext(getText("paalu.winner", "VOITTAJA:") & RETURN & tUserName)
+  [195] jmp [218]
+  [198] peek 0
+  [200] pushsymb 126 ............................ <#both>
+  [202] eq
+  [203] jmpifz [218] ............................ (case) #both:
+  [206] getprop 84 .............................. <pPlayer01>
+  [208] pusharglistnoret 1 ...................... <pPlayer01>
+  [210] objcall 122 ............................. pPlayer01.drop()
+  [212] getprop 86 .............................. <pPlayer02>
+  [214] pusharglistnoret 1 ...................... <pPlayer02>
+  [216] objcall 122 ............................. pPlayer02.drop()
+  [218] pop 1 ................................... end case
+  [220] pushsymb 295 ............................ <#resume_messenger_update>
+  [223] pusharglistnoret 1 ...................... <#resume_messenger_update>
+  [225] extcall 294 ............................. executeMessage(#resume_messenger_update)
+  [228] ret
+end
+
+on resetGame me
+  [  0] pushcons 7 .............................. <"dew_camera">
+  [  2] pusharglist 1 ........................... <"dew_camera">
+  [  4] extcall 94 .............................. <objectExists("dew_camera")>
+  [  6] jmpifz [ 37] ............................ if objectExists("dew_camera") then
+  [  9] pushcons 7 .............................. <"dew_camera">
+  [ 11] pusharglist 1 ........................... <"dew_camera">
+  [ 13] extcall 85 .............................. <getObject("dew_camera")>
+  [ 15] getprop 84 .............................. <pPlayer01>
+  [ 17] getobjprop 124 .......................... <pPlayer01.pName>
+  [ 19] pusharglistnoret 2 ...................... <getObject("dew_camera"), pPlayer01.pName>
+  [ 21] objcall 128 ............................. getObject("dew_camera").deActivatePaaluPlayer(pPlayer01.pName)
+  [ 23] pushcons 7 .............................. <"dew_camera">
+  [ 25] pusharglist 1 ........................... <"dew_camera">
+  [ 27] extcall 85 .............................. <getObject("dew_camera")>
+  [ 29] getprop 86 .............................. <pPlayer02>
+  [ 31] getobjprop 124 .......................... <pPlayer02.pName>
+  [ 33] pusharglistnoret 2 ...................... <getObject("dew_camera"), pPlayer02.pName>
+  [ 35] objcall 128 ............................. getObject("dew_camera").deActivatePaaluPlayer(pPlayer02.pName)
+  [ 37] getprop 84 .............................. <pPlayer01>
+  [ 39] pushzero ................................ <0>
+  [ 40] eq ...................................... <pPlayer01 = 0>
+  [ 41] getprop 86 .............................. <pPlayer02>
+  [ 43] pushzero ................................ <0>
+  [ 44] eq ...................................... <pPlayer02 = 0>
+  [ 45] or ...................................... <(pPlayer01 = 0) or (pPlayer02 = 0)>
+  [ 46] jmpifz [ 54] ............................ if (pPlayer01 = 0) or (pPlayer02 = 0) then
+  [ 49] pushzero ................................ <0>
+  [ 50] pusharglistnoret 1 ...................... <0>
+  [ 52] extcall 12 .............................. return 0
+  [ 54] getprop 84 .............................. <pPlayer01>
+  [ 56] pusharglistnoret 1 ...................... <pPlayer01>
+  [ 58] objcall 129 ............................. pPlayer01.reset()
+  [ 60] getprop 86 .............................. <pPlayer02>
+  [ 62] pusharglistnoret 1 ...................... <pPlayer02>
+  [ 64] objcall 129 ............................. pPlayer02.reset()
+  [ 66] getparam 0 .............................. <me>
+  [ 68] pusharglist 1 ........................... <me>
+  [ 70] objcall 110 ............................. <me.getInterface()>
+  [ 72] pusharglistnoret 1 ...................... <me.getInterface()>
+  [ 74] objcall 5 ............................... me.getInterface().stop()
+  [ 76] pushzero ................................ <0>
+  [ 77] setprop 88 .............................. pGameActive = 0
+  [ 79] pushsymb 295 ............................ <#resume_messenger_update>
+  [ 82] pusharglistnoret 1 ...................... <#resume_messenger_update>
+  [ 84] extcall 294 ............................. executeMessage(#resume_messenger_update)
+  [ 87] ret
+end

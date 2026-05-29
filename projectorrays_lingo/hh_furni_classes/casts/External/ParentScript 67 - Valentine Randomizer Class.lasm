@@ -1,0 +1,376 @@
+property pRunning, pStateCount, pTargetState, pExtraStateCount, pRollStartMillis, pFlippedLayerDataList, pOriginalLayerDataList
+
+on define me, tProps
+  [  0] pushzero ................................ <0>
+  [  1] setprop 440 ............................. pRunning = 0
+  [  4] pushzero ................................ <0>
+  [  5] setprop 441 ............................. pTargetState = 0
+  [  8] pushint8 3 .............................. <3>
+  [ 10] setprop 803 ............................. pExtraStateCount = 3
+  [ 13] pushzero ................................ <0>
+  [ 14] setprop 804 ............................. pRollStartMillis = 0
+  [ 17] pushsymb 25 ............................. <#define>
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pusharglist 1 ........................... <[me]>
+  [ 23] pushlist ................................ <[me]>
+  [ 24] getparam 1 .............................. <tProps>
+  [ 26] pusharglist 3 ........................... <#define, [me], tProps>
+  [ 28] extcall 334 ............................. <callAncestor(#define, [me], tProps)>
+  [ 31] setlocal 0 .............................. tRetVal = callAncestor(#define, [me], tProps)
+  [ 33] getparam 0 .............................. <me>
+  [ 35] pushsymb 319 ............................ <#pStateSequenceList>
+  [ 38] pusharglist 2 ........................... <me, #pStateSequenceList>
+  [ 40] objcall 86 .............................. <me.pStateSequenceList.count>
+  [ 42] getprop 803 ............................. <pExtraStateCount>
+  [ 45] sub ..................................... <me.pStateSequenceList.count - pExtraStateCount>
+  [ 46] pushint8 2 .............................. <2>
+  [ 48] div ..................................... <(me.pStateSequenceList.count - pExtraStateCount) / 2>
+  [ 49] setprop 442 ............................. pStateCount = (me.pStateSequenceList.count - pExtraStateCount) / 2
+  [ 52] getparam 0 .............................. <me>
+  [ 54] getchainedprop 322 ...................... <me.pLayerDataList>
+  [ 57] pusharglist 1 ........................... <me.pLayerDataList>
+  [ 59] objcall 243 ............................. <me.pLayerDataList.duplicate()>
+  [ 61] setprop 805 ............................. pFlippedLayerDataList = me.pLayerDataList.duplicate()
+  [ 64] getparam 0 .............................. <me>
+  [ 66] getchainedprop 322 ...................... <me.pLayerDataList>
+  [ 69] pusharglist 1 ........................... <me.pLayerDataList>
+  [ 71] objcall 243 ............................. <me.pLayerDataList.duplicate()>
+  [ 73] setprop 806 ............................. pOriginalLayerDataList = me.pLayerDataList.duplicate()
+  [ 76] getprop 805 ............................. <pFlippedLayerDataList>
+  [ 79] getobjprop 86 ........................... <pFlippedLayerDataList.count>
+  [ 81] setlocal 1 .............................. tLayerCount = pFlippedLayerDataList.count
+  [ 83] pushint8 1 .............................. <1>
+  [ 85] setlocal 2
+  [ 87] getlocal 2
+  [ 89] pushint8 2 .............................. <2>
+  [ 91] lteq
+  [ 92] jmpifz [235] ............................ repeat with j = 1 to 2
+  [ 95] pushint8 1 .............................. <1>
+  [ 97] setlocal 3
+  [ 99] getlocal 3
+  [101] getprop 442 ............................. <pStateCount>
+  [104] pushint8 2 .............................. <2>
+  [106] div ..................................... <pStateCount / 2>
+  [107] lteq
+  [108] jmpifz [226] ............................ repeat with i = 1 to pStateCount / 2
+  [111] getprop 805 ............................. <pFlippedLayerDataList>
+  [114] getlocal 1 .............................. <tLayerCount>
+  [116] getprop 442 ............................. <pStateCount>
+  [119] getlocal 2 .............................. <j>
+  [121] mul ..................................... <pStateCount * j>
+  [122] sub ..................................... <tLayerCount - (pStateCount * j)>
+  [123] getlocal 3 .............................. <i>
+  [125] add ..................................... <tLayerCount - (pStateCount * j) + i>
+  [126] pusharglist 2 ........................... <pFlippedLayerDataList, tLayerCount - (pStateCount * j) + i>
+  [128] objcall 5 ............................... <pFlippedLayerDataList[tLayerCount - (pStateCount * j) + i]>
+  [130] pusharglist 1 ........................... <pFlippedLayerDataList[tLayerCount - (pStateCount * j) + i]>
+  [132] objcall 243 ............................. <pFlippedLayerDataList[tLayerCount - (pStateCount * j) + i].duplicate()>
+  [134] setlocal 4 .............................. tTmp = pFlippedLayerDataList[tLayerCount - (pStateCount * j) + i].duplicate()
+  [136] getprop 805 ............................. <pFlippedLayerDataList>
+  [139] getlocal 1 .............................. <tLayerCount>
+  [141] getprop 442 ............................. <pStateCount>
+  [144] getlocal 2 .............................. <j>
+  [146] mul ..................................... <pStateCount * j>
+  [147] sub ..................................... <tLayerCount - (pStateCount * j)>
+  [148] getprop 442 ............................. <pStateCount>
+  [151] add ..................................... <tLayerCount - (pStateCount * j) + pStateCount>
+  [152] pushint8 1 .............................. <1>
+  [154] add ..................................... <tLayerCount - (pStateCount * j) + pStateCount + 1>
+  [155] getlocal 3 .............................. <i>
+  [157] sub ..................................... <tLayerCount - (pStateCount * j) + pStateCount + 1 - i>
+  [158] pusharglist 2 ........................... <pFlippedLayerDataList, tLayerCount - (pStateCount * j) + pStateCount + 1 - i>
+  [160] objcall 5 ............................... <pFlippedLayerDataList[tLayerCount - (pStateCount * j) + pStateCount + 1 - i]>
+  [162] pusharglist 1 ........................... <pFlippedLayerDataList[tLayerCount - (pStateCount * j) + pStateCount + 1 - i]>
+  [164] objcall 243 ............................. <pFlippedLayerDataList[tLayerCount - (pStateCount * j) + pStateCount + 1 - i].duplicate()>
+  [166] setlocal 5 .............................. tTmp2 = pFlippedLayerDataList[tLayerCount - (pStateCount * j) + pStateCount + 1 - i].duplicate()
+  [168] getprop 805 ............................. <pFlippedLayerDataList>
+  [171] getlocal 1 .............................. <tLayerCount>
+  [173] getprop 442 ............................. <pStateCount>
+  [176] getlocal 2 .............................. <j>
+  [178] mul ..................................... <pStateCount * j>
+  [179] sub ..................................... <tLayerCount - (pStateCount * j)>
+  [180] getlocal 3 .............................. <i>
+  [182] add ..................................... <tLayerCount - (pStateCount * j) + i>
+  [183] getlocal 5 .............................. <tTmp2>
+  [185] pusharglistnoret 3 ...................... <pFlippedLayerDataList, tLayerCount - (pStateCount * j) + i, tTmp2>
+  [187] objcall 109 ............................. pFlippedLayerDataList[tLayerCount - (pStateCount * j) + i] = tTmp2
+  [189] getprop 805 ............................. <pFlippedLayerDataList>
+  [192] getlocal 1 .............................. <tLayerCount>
+  [194] getprop 442 ............................. <pStateCount>
+  [197] getlocal 2 .............................. <j>
+  [199] mul ..................................... <pStateCount * j>
+  [200] sub ..................................... <tLayerCount - (pStateCount * j)>
+  [201] getprop 442 ............................. <pStateCount>
+  [204] add ..................................... <tLayerCount - (pStateCount * j) + pStateCount>
+  [205] pushint8 1 .............................. <1>
+  [207] add ..................................... <tLayerCount - (pStateCount * j) + pStateCount + 1>
+  [208] getlocal 3 .............................. <i>
+  [210] sub ..................................... <tLayerCount - (pStateCount * j) + pStateCount + 1 - i>
+  [211] getlocal 4 .............................. <tTmp>
+  [213] pusharglistnoret 3 ...................... <pFlippedLayerDataList, tLayerCount - (pStateCount * j) + pStateCount + 1 - i, tTmp>
+  [215] objcall 109 ............................. pFlippedLayerDataList[tLayerCount - (pStateCount * j) + pStateCount + 1 - i] = tTmp
+  [217] pushint8 1
+  [219] getlocal 3
+  [221] add
+  [222] setlocal 3
+  [224] endrepeat [ 99]
+  [226] pushint8 1
+  [228] getlocal 2
+  [230] add
+  [231] setlocal 2
+  [233] endrepeat [ 87]
+  [235] getlocal 0 .............................. <tRetVal>
+  [237] pusharglistnoret 1 ...................... <tRetVal>
+  [239] extcall 12 .............................. return tRetVal
+  [241] ret
+end
+
+on select me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 17 ........................... <the doubleClick>
+  [  4] jmpifz [ 85] ............................ if the doubleClick then / else
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 321 .......................... <me.pState>
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] eq ...................................... <me.pState = 1>
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getobjprop 321 .......................... <me.pState>
+  [ 20] getprop 803 ............................. <pExtraStateCount>
+  [ 23] eq ...................................... <me.pState = pExtraStateCount>
+  [ 24] getmovieprop 147 ........................ <the milliSeconds>
+  [ 26] getprop 804 ............................. <pRollStartMillis>
+  [ 29] sub ..................................... <the milliSeconds - pRollStartMillis>
+  [ 30] pushint8 15 ............................. <15>
+  [ 32] pushint16 1000 .......................... <1000>
+  [ 35] mul ..................................... <15 * 1000>
+  [ 36] gt ...................................... <(the milliSeconds - pRollStartMillis) > (15 * 1000)>
+  [ 37] and ..................................... <(me.pState = pExtraStateCount) and ((the milliSeconds - pRollStartMillis) > (15 * 1000))>
+  [ 38] or ...................................... <(me.pState = 1) or ((me.pState = pExtraStateCount) and ((the milliSeconds - pRollStartMillis) > (15 * 1000)))>
+  [ 39] jmpifz [ 82] ............................ if (me.pState = 1) or ((me.pState = pExtraStateCount) and ((the milliSeconds - pRollStartMillis) > (15 * 1000))) then
+  [ 42] pushsymb 70 ............................. <#room>
+  [ 44] pusharglist 1 ........................... <#room>
+  [ 46] extcall 69 .............................. <getThread(#room)>
+  [ 48] pusharglist 1 ........................... <getThread(#room)>
+  [ 50] objcall 90 .............................. <getThread(#room).getComponent()>
+  [ 52] pusharglist 1 ........................... <getThread(#room).getComponent()>
+  [ 54] objcall 135 ............................. <getThread(#room).getComponent().getRoomConnection()>
+  [ 56] pushcons 0 .............................. <"SET_RANDOM_STATE">
+  [ 58] pushsymb 136 ............................ <#integer>
+  [ 60] getparam 0 .............................. <me>
+  [ 62] pusharglist 1 ........................... <me>
+  [ 64] objcall 21 .............................. <me.getID()>
+  [ 66] pusharglist 1 ........................... <me.getID()>
+  [ 68] extcall 136 ............................. <integer(me.getID())>
+  [ 70] pusharglist 2 ........................... <[#integer: integer(me.getID())]>
+  [ 72] pushproplist ............................ <[#integer: integer(me.getID())]>
+  [ 73] pusharglistnoret 3 ...................... <getThread(#room).getComponent().getRoomConnection(), "SET_RANDOM_STATE", [#integer: integer(me.getID())]>
+  [ 75] objcall 137 ............................. getThread(#room).getComponent().getRoomConnection().send("SET_RANDOM_STATE", [#integer: integer(me.getID())])
+  [ 77] pushint8 1 .............................. <1>
+  [ 79] setprop 440 ............................. pRunning = 1
+  [ 82] jmp [ 90]
+  [ 85] pushzero ................................ <0>
+  [ 86] pusharglistnoret 1 ...................... <0>
+  [ 88] extcall 12 .............................. return 0
+  [ 90] pushint8 1 .............................. <1>
+  [ 92] pusharglistnoret 1 ...................... <1>
+  [ 94] extcall 12 .............................. return 1
+  [ 96] ret
+end
+
+on update me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushsymb 56 ............................. <#pDirection>
+  [  4] pushint8 1 .............................. <1>
+  [  6] pusharglist 3 ........................... <me, #pDirection, 1>
+  [  8] objcall 133 ............................. <me.pDirection[1]>
+  [ 10] pushint8 4 .............................. <4>
+  [ 12] eq ...................................... <me.pDirection[1] = 4>
+  [ 13] jmpifz [ 27] ............................ if me.pDirection[1] = 4 then / else
+  [ 16] getparam 0 .............................. <me>
+  [ 18] getprop 806 ............................. <pOriginalLayerDataList>
+  [ 21] setobjprop 322 .......................... me.pLayerDataList = pOriginalLayerDataList
+  [ 24] jmp [ 35]
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getprop 805 ............................. <pFlippedLayerDataList>
+  [ 32] setobjprop 322 .......................... me.pLayerDataList = pFlippedLayerDataList
+  [ 35] getparam 0 .............................. <me>
+  [ 37] getchainedprop 332 ...................... <me.pIsAnimatingList>
+  [ 40] pushint8 1 .............................. <1>
+  [ 42] pusharglist 2 ........................... <me.pIsAnimatingList, 1>
+  [ 44] objcall 357 ............................. <me.pIsAnimatingList.findPos(1)>
+  [ 47] pushzero ................................ <0>
+  [ 48] eq ...................................... <me.pIsAnimatingList.findPos(1) = 0>
+  [ 49] jmpifz [194] ............................ if me.pIsAnimatingList.findPos(1) = 0 then
+  [ 52] getparam 0 .............................. <me>
+  [ 54] getobjprop 321 .......................... <me.pState>
+  [ 57] getprop 803 ............................. <pExtraStateCount>
+  [ 60] pushint8 1 .............................. <1>
+  [ 62] sub ..................................... <pExtraStateCount - 1>
+  [ 63] eq ...................................... <me.pState = (pExtraStateCount - 1)>
+  [ 64] jmpifz [ 80] ............................ if me.pState = (pExtraStateCount - 1) then / else
+  [ 67] getparam 0 .............................. <me>
+  [ 69] getprop 803 ............................. <pExtraStateCount>
+  [ 72] pusharglistnoret 2 ...................... <me, pExtraStateCount>
+  [ 74] objcall 802 ............................. me.setStateInternal(pExtraStateCount)
+  [ 77] jmp [194]
+  [ 80] getparam 0 .............................. <me>
+  [ 82] getobjprop 321 .......................... <me.pState>
+  [ 85] getprop 803 ............................. <pExtraStateCount>
+  [ 88] eq ...................................... <me.pState = pExtraStateCount>
+  [ 89] jmpifz [128] ............................ if me.pState = pExtraStateCount then / else
+  [ 92] getprop 441 ............................. <pTargetState>
+  [ 95] jmpifz [115] ............................ if pTargetState then / else
+  [ 98] getparam 0 .............................. <me>
+  [100] getprop 803 ............................. <pExtraStateCount>
+  [103] getprop 441 ............................. <pTargetState>
+  [106] add ..................................... <pExtraStateCount + pTargetState>
+  [107] pusharglistnoret 2 ...................... <me, pExtraStateCount + pTargetState>
+  [109] objcall 802 ............................. me.setStateInternal(pExtraStateCount + pTargetState)
+  [112] jmp [125]
+  [115] getparam 0 .............................. <me>
+  [117] getprop 803 ............................. <pExtraStateCount>
+  [120] pusharglistnoret 2 ...................... <me, pExtraStateCount>
+  [122] objcall 802 ............................. me.setStateInternal(pExtraStateCount)
+  [125] jmp [194]
+  [128] getparam 0 .............................. <me>
+  [130] getobjprop 321 .......................... <me.pState>
+  [133] getprop 803 ............................. <pExtraStateCount>
+  [136] getprop 441 ............................. <pTargetState>
+  [139] add ..................................... <pExtraStateCount + pTargetState>
+  [140] eq ...................................... <me.pState = (pExtraStateCount + pTargetState)>
+  [141] jmpifz [169] ............................ if me.pState = (pExtraStateCount + pTargetState) then / else
+  [144] getparam 0 .............................. <me>
+  [146] getprop 803 ............................. <pExtraStateCount>
+  [149] getprop 442 ............................. <pStateCount>
+  [152] add ..................................... <pExtraStateCount + pStateCount>
+  [153] getprop 441 ............................. <pTargetState>
+  [156] add ..................................... <pExtraStateCount + pStateCount + pTargetState>
+  [157] pusharglistnoret 2 ...................... <me, pExtraStateCount + pStateCount + pTargetState>
+  [159] objcall 802 ............................. me.setStateInternal(pExtraStateCount + pStateCount + pTargetState)
+  [162] pushzero ................................ <0>
+  [163] setprop 441 ............................. pTargetState = 0
+  [166] jmp [194]
+  [169] getparam 0 .............................. <me>
+  [171] getobjprop 321 .......................... <me.pState>
+  [174] getprop 803 ............................. <pExtraStateCount>
+  [177] getprop 442 ............................. <pStateCount>
+  [180] add ..................................... <pExtraStateCount + pStateCount>
+  [181] gt ...................................... <me.pState > (pExtraStateCount + pStateCount)>
+  [182] jmpifz [194] ............................ if me.pState > (pExtraStateCount + pStateCount) then
+  [185] getparam 0 .............................. <me>
+  [187] pushint8 1 .............................. <1>
+  [189] pusharglistnoret 2 ...................... <me, 1>
+  [191] objcall 802 ............................. me.setStateInternal(1)
+  [194] pushsymb 309 ............................ <#update>
+  [197] getparam 0 .............................. <me>
+  [199] pusharglist 1 ........................... <[me]>
+  [201] pushlist ................................ <[me]>
+  [202] pusharglist 2 ........................... <#update, [me]>
+  [204] extcall 334 ............................. <callAncestor(#update, [me])>
+  [207] pusharglistnoret 1 ...................... <callAncestor(#update, [me])>
+  [209] extcall 12 .............................. return callAncestor(#update, [me])
+  [211] ret
+end
+
+on setState me, tNewState
+  [  0] getparam 1 .............................. <tNewState>
+  [  2] pusharglist 1 ........................... <tNewState>
+  [  4] extcall 136 ............................. <integer(tNewState)>
+  [  6] setparam 1 .............................. tNewState = integer(tNewState)
+  [  8] getparam 1 .............................. <tNewState>
+  [ 10] pushint16 1000 .......................... <1000>
+  [ 13] gt ...................................... <tNewState > 1000>
+  [ 14] jmpifz [ 25] ............................ if tNewState > 1000 then
+  [ 17] pushzero ................................ <0>
+  [ 18] setparam 1 .............................. tNewState = 0
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] setprop 440 ............................. pRunning = 1
+  [ 25] getprop 440 ............................. <pRunning>
+  [ 28] jmpifz [ 36] ............................ if pRunning then
+  [ 31] getparam 1 .............................. <tNewState>
+  [ 33] inv ..................................... <-tNewState>
+  [ 34] setparam 1 .............................. tNewState = -tNewState
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getparam 1 .............................. <tNewState>
+  [ 40] pusharglistnoret 2 ...................... <me, tNewState>
+  [ 42] objcall 802 ............................. me.setStateInternal(tNewState)
+  [ 45] ret
+end
+
+on setStateInternal me, tNewState
+  [  0] getparam 1 .............................. <tNewState>
+  [  2] pusharglist 1 ........................... <tNewState>
+  [  4] extcall 136 ............................. <integer(tNewState)>
+  [  6] setparam 1 .............................. tNewState = integer(tNewState)
+  [  8] getprop 440 ............................. <pRunning>
+  [ 11] not ..................................... <not pRunning>
+  [ 12] jmpifz [ 26] ............................ if not pRunning then
+  [ 15] getparam 1 .............................. <tNewState>
+  [ 17] pushzero ................................ <0>
+  [ 18] gt ...................................... <tNewState > 0>
+  [ 19] jmpifz [ 26] ............................ if tNewState > 0 then
+  [ 22] pushint8 1 .............................. <1>
+  [ 24] setparam 1 .............................. tNewState = 1
+  [ 26] getparam 1 .............................. <tNewState>
+  [ 28] pushzero ................................ <0>
+  [ 29] lteq .................................... <tNewState <= 0>
+  [ 30] jmpifz [124] ............................ if tNewState <= 0 then / else
+  [ 33] getparam 1 .............................. <tNewState>
+  [ 35] inv ..................................... <-tNewState>
+  [ 36] setparam 1 .............................. tNewState = -tNewState
+  [ 38] getparam 1 .............................. <tNewState>
+  [ 40] pushzero ................................ <0>
+  [ 41] eq ...................................... <tNewState = 0>
+  [ 42] jmpifz [101] ............................ if tNewState = 0 then / else
+  [ 45] getmovieprop 147 ........................ <the milliSeconds>
+  [ 47] setprop 804 ............................. pRollStartMillis = the milliSeconds
+  [ 50] getprop 440 ............................. <pRunning>
+  [ 53] jmpifz [ 80] ............................ if pRunning then / else
+  [ 56] pushsymb 251 ............................ <#setState>
+  [ 58] getparam 0 .............................. <me>
+  [ 60] pusharglist 1 ........................... <[me]>
+  [ 62] pushlist ................................ <[me]>
+  [ 63] getprop 803 ............................. <pExtraStateCount>
+  [ 66] pushint8 1 .............................. <1>
+  [ 68] sub ..................................... <pExtraStateCount - 1>
+  [ 69] pushint8 1 .............................. <1>
+  [ 71] sub ..................................... <pExtraStateCount - 1 - 1>
+  [ 72] pusharglistnoret 3 ...................... <#setState, [me], pExtraStateCount - 1 - 1>
+  [ 74] extcall 334 ............................. callAncestor(#setState, [me], pExtraStateCount - 1 - 1)
+  [ 77] jmp [ 98]
+  [ 80] pushsymb 251 ............................ <#setState>
+  [ 82] getparam 0 .............................. <me>
+  [ 84] pusharglist 1 ........................... <[me]>
+  [ 86] pushlist ................................ <[me]>
+  [ 87] getprop 803 ............................. <pExtraStateCount>
+  [ 90] pushint8 1 .............................. <1>
+  [ 92] sub ..................................... <pExtraStateCount - 1>
+  [ 93] pusharglistnoret 3 ...................... <#setState, [me], pExtraStateCount - 1>
+  [ 95] extcall 334 ............................. callAncestor(#setState, [me], pExtraStateCount - 1)
+  [ 98] jmp [121]
+  [101] getparam 1 .............................. <tNewState>
+  [103] pushint8 1 .............................. <1>
+  [105] gteq .................................... <tNewState >= 1>
+  [106] getparam 1 .............................. <tNewState>
+  [108] getprop 442 ............................. <pStateCount>
+  [111] lteq .................................... <tNewState <= pStateCount>
+  [112] and ..................................... <(tNewState >= 1) and (tNewState <= pStateCount)>
+  [113] jmpifz [121] ............................ if (tNewState >= 1) and (tNewState <= pStateCount) then
+  [116] getparam 1 .............................. <tNewState>
+  [118] setprop 441 ............................. pTargetState = tNewState
+  [121] jmp [143]
+  [124] pushsymb 251 ............................ <#setState>
+  [126] getparam 0 .............................. <me>
+  [128] pusharglist 1 ........................... <[me]>
+  [130] pushlist ................................ <[me]>
+  [131] getparam 1 .............................. <tNewState>
+  [133] pushint8 1 .............................. <1>
+  [135] sub ..................................... <tNewState - 1>
+  [136] pusharglist 3 ........................... <#setState, [me], tNewState - 1>
+  [138] extcall 334 ............................. <callAncestor(#setState, [me], tNewState - 1)>
+  [141] setlocal 0 .............................. tRetVal = callAncestor(#setState, [me], tNewState - 1)
+  [143] getlocal 0 .............................. <tRetVal>
+  [145] pusharglistnoret 1 ...................... <tRetVal>
+  [147] extcall 12 .............................. return tRetVal
+  [149] ret
+end
